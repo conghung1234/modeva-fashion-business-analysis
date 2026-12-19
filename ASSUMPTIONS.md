@@ -1,6 +1,6 @@
 # Giả định và điểm cần kiểm chứng
 
-Sổ gồm giả định quản lý thực thi và giả định kinh doanh từ P01-01/P01-02. Các con số và phân công bên dưới là kịch bản mô phỏng do người soạn đề xuất, chưa được doanh nghiệp hoặc khảo sát thật xác nhận.
+Sổ gồm giả định quản lý thực thi, kinh doanh và lập kế hoạch Phase 1. Các con số và phân công bên dưới là kịch bản mô phỏng do người soạn đề xuất, chưa được doanh nghiệp hoặc khảo sát thật xác nhận.
 
 | ID | Giả định / điều kiện | Trạng thái | Cách xử lý |
 |---|---|---|---|
@@ -36,3 +36,11 @@ Ngày lập: 2026-12-19. Nguồn tất cả ASM-B là mô hình do người so�
 | ASM-B15 | Năm nhân viên gồm một quản lý, hai bán hàng/tư vấn, một kho, một xử lý đơn; chủ shop kiêm đầu mối quản trị tài khoản | Phân bổ vừa đủ để phân tích điểm bàn giao mà không tăng headcount. Không phải danh sách nhân sự hoặc lịch ca thật; phải hỏi cách thay ca và kiêm nhiệm khi elicitation. |
 | ASM-B16 | Điểm power/interest, lợi ích, lo ngại và thời lượng tương tác ở P01-02 là đánh giá đề xuất | Chưa có người thật chấm điểm hoặc tham gia. Cần rà lại sau elicitation, khi thay đổi scope hoặc từ mock sang tích hợp thật. |
 | ASM-B17 | Vai trò xử lý đơn dự kiến dùng tập quyền giới hạn trên Sales Staff; chưa thêm application role mới | Vai trò nghiệp vụ không đồng nghĩa role ứng dụng. Phase 4 phải xác định permission đủ hẹp, không cấp quyền duyệt hoàn tiền cho mọi Sales Staff. |
+
+## Giả định lập kế hoạch P01-03
+
+| ID | Giả định | Căn cứ / cách xác minh và xử lý khi sai |
+|---|---|---|
+| ASM-P01 | Một người học/làm với AI hỗ trợ, kịch bản 20 giờ công hữu ích/tuần | Chưa phải cam kết cá nhân; dùng sensitivity 10/20/30 giờ. Rebase khi biết công suất và remaining effort, không coi 76 lượt là 76 ngày. |
+| ASM-P02 | WBS toàn scope 976–1.580 giờ trước dự phòng, thêm 20% một lần | Ước lượng theo khối lượng đầu ra; không actual hoặc báo giá. Gồm công kiểm tra, học công cụ và quản lý trong từng gói; refine sau baseline/gate. |
+| ASM-P03 | Có thể đo baseline bốn tuần trước pilot thật và giữ log tiếp nhận/sự kiện độc lập | Chưa có cửa hàng/pilot thật; nếu thiếu sổ tiếp nhận hoặc mốc sự kiện độc lập, KPI tương ứng chưa đo được, không tự dùng 0 hoặc dữ liệu demo làm baseline. |

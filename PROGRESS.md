@@ -20,4 +20,8 @@ Nhóm B đã kiểm tra và push Power-Interest Matrix (thang điểm, chín nh�
 
 Đã kiểm coverage SH/BO, mười Document ID duy nhất, cách phân nhóm điểm, mỗi dòng RACI đúng một A và ít nhất một R, link/encoding và tính nhất quán nghiệp vụ. Bằng chứng và giới hạn tại [Review P01-02](docs/project-control/REVIEW_P01_02.md). Nhóm C ghi review/README/tiến độ này được commit riêng sau A/B; tra commit bằng `git log -1` và đối chiếu `git ls-remote origin refs/heads/main` sau push để tránh mã tự tham chiếu.
 
-Không có blocker cho P01-03; lịch ca, ủy quyền, hạn mức duyệt và permission vẫn cần refine sau elicitation/thiết kế. Chưa có xác nhận stakeholder thật hoặc independent QA. Chưa bắt đầu P01-03 và dừng chờ yêu cầu mới.
+Tại kết thúc P01-02 không có blocker cho P01-03; lịch ca, ủy quyền, hạn mức duyệt và permission vẫn cần refine sau elicitation/thiết kế. Chưa có xác nhận stakeholder thật hoặc independent QA.
+
+## P01-03 — Đang thực hiện
+
+Theo yêu cầu mới, đang hoàn thiện bảy tài liệu kế hoạch/khả thi. Đầu phiên Git sạch, HEAD local/remote cùng `95ea860237043a13f7c5e6bd8fc4a2420278329a`. Nhóm A đã soạn WBS 19 work package và Timeline theo khoảng effort/công suất, đang kiểm tra trước commit/push. Chưa tạo Risk Register, Assumptions & Constraints chi tiết, Success Metrics, Glossary hoặc Feasibility của phần này. P02-01 chưa bắt đầu.
