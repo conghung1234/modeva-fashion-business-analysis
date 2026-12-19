@@ -9,6 +9,12 @@ def model(number, variant, title, width, lanes, note):
     return m
 
 
+def external_label(m,key,bounds):
+    shape=next(e for e in m.plane if e.attrib.get('bpmnElement')==m.id(key))
+    rect=shape.find(tag('bpmndi:BPMNLabel')).find(tag('dc:Bounds'))
+    rect.attrib.update({k:str(v) for k,v in zip(['x','y','width','height'],bounds)})
+
+
 def manual_order():
     m = model(4,'as-is','PROC-004 AS-IS — Nhận đặt hàng thủ công',2700,
               [('Sales','Bán hàng / tư vấn — SH-003',250,400),('Ops','Xử lý đơn — SH-005',650,380),('Warehouse','Kho — SH-004',1030,340)],
@@ -92,7 +98,41 @@ def payment():
     return m
 
 
-BUILDERS={'PROC-004':[manual_order,order],'PROC-005':[manual_payment,payment]}
+def manual_confirmation():
+    m=model(6,'as-is','PROC-006 AS-IS — Xác nhận và bàn giao thủ công',2500,
+            [('Ops','ORD / bán hàng / quản lý đối chiếu — SH-005 / SH-003 / SH-002',250,800),('Warehouse','Kho xác minh SKU — SH-004',1050,380)],
+            'MÔ PHỎNG: đọc đúng bản phiếu / tin, hỏi kho và điều kiện tiền theo phương thức. Chưa có version guard hoặc trạng thái số MODEVA. Sửa / thông tin mâu thuẫn phải ghi việc kiểm; phiếu đã bàn giao không được sửa ngầm, gửi lại cần tra trước ghi thêm.')
+    for a in [('Start','startEvent','Có việc xác nhận / thông tin gửi lại',160,430,'Ops'),('Read','manualTask','Đọc phiếu / tin và người phụ trách',400,430,'Ops'),('Lookup','manualTask','Tra bản đã gửi / việc đã ghi',650,430,'Ops'),('Repeat','exclusiveGateway','Đã đối chiếu cùng kết quả?',900,430,'Ops'),('Existing','manualTask','Đọc kết quả / việc chờ đã có',1150,430,'Ops'),('OldEnd','endEvent','Không ghi thêm xác nhận',1400,430,'Ops'),('Stock','manualTask','Kiểm lại SKU / lượng theo phiếu',900,1200,'Warehouse'),('Enough','exclusiveGateway','Kho báo đủ / đã rõ?',1150,1200,'Warehouse'),('Review','manualTask','Rà bản / khách / tiền theo phương thức',1150,840,'Ops'),('Ready','exclusiveGateway','Đủ căn cứ nhận xử lý?',1400,840,'Ops'),('Confirm','manualTask','Ghi xác nhận / bản / người xử lý',1650,840,'Ops'),('Notify','sendTask','Trao đổi bản chốt cho khách / kho',1900,840,'Ops'),('End','endEvent','Đã ghi / gửi thông tin thủ công',2150,840,'Ops'),('Hold','manualTask','Ghi thiếu / sửa / cần người kiểm',1400,1000,'Ops'),('HoldEnd','endEvent','Có việc chờ, chưa chốt thêm',1650,1000,'Ops'),('Short','sendTask','Báo thiếu / chưa rõ đúng SKU',1400,1200,'Warehouse'),('ShortEnd','endEvent','Chưa hứa tiếp',1650,1200,'Warehouse')]:m.node(*a)
+    for s,t in [('Start','Read'),('Read','Lookup'),('Lookup','Repeat'),('Existing','OldEnd'),('Stock','Enough'),('Review','Ready'),('Confirm','Notify'),('Notify','End'),('Hold','HoldEnd'),('Short','ShortEnd')]:m.flow(s,t)
+    m.flow('Repeat','Existing','Đã rõ cùng việc');m.flow('Repeat','Stock','Mới / cần kiểm',side1='b',side2='t',default=True,label=[720,800,160,35])
+    m.flow('Enough','Review','Báo đủ',side1='t',side2='b',label=[1170,1080,130,35]);m.flow('Enough','Short','Thiếu / chưa rõ',default=True)
+    m.flow('Ready','Confirm','Đủ');m.flow('Ready','Hold','Chưa đủ / có thay đổi',side1='b',side2='t',default=True,label=[1420,915,175,35])
+    external_label(m,'Enough',[1190,1110,180,35])
+    return m
+
+
+def confirmation():
+    m=model(6,'to-be','PROC-006 TO-BE — Xác nhận đúng bản, sửa có kiểm và bàn giao',3000,
+            [('Main','Ứng dụng MODEVA — quyền / phiên bản / lịch sử, Proposed',250,1270),('Ops','ORD / bán hàng / người xét hợp lệ — SH-005 / SH-003 / SH-002',1520,480)],
+            'MÔ PHỎNG Proposed: Confirmed chỉ khi bản/quyền/khách/điều kiện tiền và cam kết PROC-007 hợp lệ tại lúc ghi. Không giữ thêm vì xác nhận lại. Sửa cần căn cứ/đồng ý/duyệt đúng bản và tác động đồng bộ. Chưa rõ ghi xác nhận/bàn giao phải tra, không nhân hiệu ứng. Chưa TTL/quyền/state matrix baseline.')
+    for a in [('Start','startEvent','Có việc xác nhận / gửi lại / sửa',160,430,'Main'),('Load','serviceTask','Tra bản / quyền / tham chiếu việc',400,430,'Main'),('Outcome','exclusiveGateway','Kết quả cùng việc đã rõ?',650,430,'Main'),('Existing','sendTask','Trả bản / kết quả / việc chờ đã có',900,430,'Main'),('OldEnd','endEvent','Không xác nhận hay giao lặp',1150,430,'Main'),('Wait','serviceTask','Ghi việc xác minh, không áp lại',900,650,'Main'),('WaitEnd','endEvent','Chưa rõ kết quả cũ',1150,650,'Main'),('Review','userTask','Rà nội dung / việc chờ với khách',650,1660,'Ops'),('Action','exclusiveGateway','Lựa chọn xử lý?',900,1660,'Ops'),('Propose','userTask','Đề nghị sửa trước / sau / lý do',1150,1660,'Ops'),('Permission','serviceTask','Kiểm quyền / mốc / bản / căn cứ sửa',1150,1240,'Main'),('Allowed','exclusiveGateway','Đủ điều kiện áp sửa?',1400,1240,'Main'),('Apply','serviceTask','Áp bản sửa / tác động đồng bộ có căn cứ',1650,1240,'Main'),('Applied','exclusiveGateway','Kết quả sửa đã rõ?',1900,1240,'Main'),('Pending','serviceTask','Ghi việc tra sửa theo tham chiếu',1900,1420,'Main'),('PendingEnd','endEvent','Chưa xác nhận bản sửa',2150,1420,'Main'),('Hold','userTask','Chờ người xét / xác minh đúng bản',1400,1780,'Ops'),('HoldEnd','endEvent','Không sửa ngoài quyền',1650,1780,'Ops'),('Stop','userTask','Ghi dừng / chuyển yêu cầu hủy riêng',900,1860,'Ops'),('StopEnd','endEvent','Không tự hủy / nhả / hoàn',1150,1860,'Ops'),('Check','serviceTask','Rà bản / quyền / khách / tiền / tồn',900,950,'Main'),('Ready','exclusiveGateway','Đủ điều kiện xác nhận?',1150,950,'Main'),('Confirm','serviceTask','Chốt Confirmed nếu bản còn hợp lệ',1400,950,'Main'),('Saved','exclusiveGateway','Kết quả xác nhận đã rõ?',1650,950,'Main'),('Handoff','serviceTask','Ghi việc soạn / bản hiệu lực PROC-008',1900,950,'Main'),('Sent','exclusiveGateway','Bàn giao đã được ghi nhận?',2150,950,'Main'),('Reply','sendTask','Trả bản xác nhận / người phụ trách',2400,950,'Main'),('End','endEvent','Đã xác nhận và ghi việc tiếp',2650,950,'Main'),('Missing','serviceTask','Ghi điều thiếu / người kiểm / tham chiếu',1150,1100,'Main'),('MissingEnd','endEvent','Chưa Confirmed mới',1400,1100,'Main'),('Recheck','serviceTask','Tra kết quả xác nhận gốc',1650,650,'Main'),('RecheckEnd','endEvent','Chưa rõ, không bàn giao mù',1900,650,'Main'),('HandoffPending','serviceTask','Tra bàn giao, giữ Confirmed đã biết',2150,1100,'Main'),('HandoffEnd','endEvent','Có việc chờ bàn giao',2400,1100,'Main')]:m.node(*a)
+    for s,t in [('Start','Load'),('Load','Outcome'),('Existing','OldEnd'),('Wait','WaitEnd'),('Review','Action'),('Propose','Permission'),('Permission','Allowed'),('Apply','Applied'),('Pending','PendingEnd'),('Hold','HoldEnd'),('Stop','StopEnd'),('Check','Ready'),('Confirm','Saved'),('Handoff','Sent'),('Reply','End'),('Missing','MissingEnd'),('Recheck','RecheckEnd'),('HandoffPending','HandoffEnd')]:m.flow(s,t,**({'side1':'t','side2':'b'} if (s,t)==('Propose','Permission') else {}))
+    m.flow('Outcome','Existing','Đã rõ cùng việc');m.flow('Outcome','Wait','Chưa rõ / xung đột',start_override=(662,443),via=[(770,443),(770,650)],default=True,label=[785,550,175,35])
+    m.flow('Outcome','Review','Chưa xử lý, được xem xét',side1='b',side2='t',label=[450,1410,190,40])
+    m.flow('Action','Check','Xem xét xác nhận',side1='t',side2='b',label=[920,1380,175,35]);m.flow('Action','Propose','Cần sửa')
+    m.flow('Action','Stop','Dừng / yêu cầu khác',side1='b',side2='t',default=True,label=[715,1750,175,35])
+    m.flow('Allowed','Apply','Đủ căn cứ');m.flow('Allowed','Hold','Chưa đủ / thiếu người xét',side1='b',side2='t',default=True,label=[1415,1600,180,35])
+    m.flow('Applied','Check','Đã rõ, rà lại toàn bộ',start_override=(1888,1253),side2='l',via=[(1800,1253),(1800,1490),(760,1490),(760,950)],label=[1220,1445,170,35])
+    m.flow('Applied','Pending','Chưa rõ / lỗi cần kiểm',start_override=(1912,1253),side2='t',via=[(2010,1253),(2010,1350),(1900,1350)],default=True,label=[2025,1290,175,35])
+    m.flow('Ready','Confirm','Đủ');m.flow('Ready','Missing','Chưa đủ / không hợp lệ',side1='b',side2='t',default=True,label=[960,1010,175,35])
+    m.flow('Saved','Handoff','Đã xác nhận');m.flow('Saved','Recheck','Chưa rõ / xung đột',side1='t',side2='b',default=True,label=[1665,800,175,35])
+    m.flow('Sent','Reply','Đã ghi nhận');m.flow('Sent','HandoffPending','Chưa rõ / lỗi',side1='b',side2='t',default=True,label=[2165,1010,150,35])
+    external_label(m,'Action',[950,1570,180,35])
+    external_label(m,'Saved',[1430,870,190,35])
+    return m
+
+
+BUILDERS={'PROC-004':[manual_order,order],'PROC-005':[manual_payment,payment],'PROC-006':[manual_confirmation,confirmation]}
 
 
 def main():

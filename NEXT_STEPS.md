@@ -1,6 +1,6 @@
 # Điểm tiếp tục
 
-Phase 1, Phase 2, P03-01 và P03-02 đã đủ đầu ra/review nội bộ. **P03-03 đang thực hiện: PROC-004 đã push cd39ffd, PROC-005 đã đủ cặp BPMN/mô tả được kiểm; còn PROC-006 và review.** Giữ công bố đầy đủ câu hỏi/transcript/biên bản/tình huống theo prompt và DEC-027, ghi rõ mô phỏng. Không gọi dữ liệu hoặc phê duyệt giả lập là kết quả doanh nghiệp thật.
+Phase 1, Phase 2, P03-01 và P03-02 đã đủ đầu ra/review nội bộ. **P03-03 đang thực hiện: PROC-004 đã push cd39ffd, PROC-005 đã push2b57989, PROC-006 đủ cặp BPMN/mô tả được kiểm; còn review/handoff.** Giữ công bố đầy đủ câu hỏi/transcript/biên bản/tình huống theo prompt và DEC-027, ghi rõ mô phỏng. Không gọi dữ liệu hoặc phê duyệt giả lập là kết quả doanh nghiệp thật.
 
 Đọc PROGRESS/TASKS/DECISION_LOG/ASSUMPTIONS/PROJECT_PLAN, Scope/BO, catalogue/MoSCoW/OQ, PP/OBS/CFX và bộ P03-01. Đọc thêm [review P03-02](docs/project-control/REVIEW_P03_02.md), [register](docs/03-business-process-analysis/PROCESS_REGISTER.md), ba mô tả tại docs/03-business-process-analysis/processes/ và [BPMN Tooling](docs/project-control/BPMN_TOOLING.md). Kiểm Git để không làm lại phần đã xong. JSON process là nguồn chỉnh sửa register/analysis; JSON context là nguồn sơ đồ context, không phải dữ liệu ứng dụng. BPMN đã công bố là tài liệu chuẩn cho sơ đồ chi tiết; builder bảo vệ file có sẵn, không chạy --force để ghi đè chỉnh sửa ngoài ý muốn.
 
