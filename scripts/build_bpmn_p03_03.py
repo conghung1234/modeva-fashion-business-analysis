@@ -38,7 +38,61 @@ def order():
     return m
 
 
-BUILDERS={'PROC-004':[manual_order,order]}
+def payment_source(m, bottom):
+    pool=m.id('Pool_PaymentSource')
+    sub(m.collab,'bpmn:participant',{'id':pool,'name':'Nguồn thanh toán / thu hộ — SH-008 / SH-007, chỉ mô phỏng'})
+    m.shape(pool,[40,bottom+140,m.width-80,80],horizontal=True)
+    for suffix,source,target,x,name in [('Query','Pool_Shop','Pool_PaymentSource',m.width-700,'Tra / yêu cầu mock; không tiền thật'),('Result','Pool_PaymentSource','Pool_Shop',m.width-350,'Nguồn / kết quả thu mô phỏng')]:
+        fid=m.id('MessageFlow_Source_'+suffix)
+        sub(m.collab,'bpmn:messageFlow',{'id':fid,'name':name,'sourceRef':m.id(source),'targetRef':m.id(target)})
+        points=[(x,bottom),(x,bottom+140)] if suffix=='Query' else [(x,bottom+140),(x,bottom)]
+        m.edge(fid,points,[x+12,bottom+45,190,50])
+
+
+def manual_payment():
+    m=model(5,'as-is','PROC-005 AS-IS — Theo dõi thu / COD thủ công',2700,
+            [('Sales','Bán hàng / thu quầy — SH-003',250,370),('Ops','ORD / quản lý đối chiếu — SH-005 / SH-002',620,800)],
+            'MÔ PHỎNG giấy, không tiền thật/gateway hiện tại. Đối chiếu mã đơn / giao dịch / số tiền / khoản đã ghi. Ảnh khách gửi hoặc đã giao không là shop đã nhận COD. Thông tin muộn/lặp/chưa rõ có việc kiểm; không tự yêu cầu trả thêm.')
+    payment_source(m,1420)
+    for a in [('Start','startEvent','Có nghĩa vụ / thông tin thu',160,430,'Sales'),('Receive','manualTask','Đọc đơn, phương thức và tham chiếu',400,430,'Sales'),('Method','exclusiveGateway','Nguồn / phương thức?',650,430,'Sales'),('Cash','manualTask','Kiểm tiền quầy trong kịch bản giấy',900,430,'Sales'),('Online','manualTask','Thu thập phản ánh / nguồn online',900,760,'Ops'),('COD','manualTask','Ghi nghĩa vụ COD, tra bảng đối soát',900,1120,'Ops'),('CODSource','exclusiveGateway','Có nguồn tiền về?',1150,1120,'Ops'),('Pending','manualTask','Ghi khoản COD còn chờ',1400,1120,'Ops'),('PendingEnd','endEvent','Chưa xác nhận shop nhận tiền',1650,1120,'Ops'),('Verify','manualTask','Đối chiếu nguồn / đơn / số / lặp',1400,760,'Ops'),('Result','exclusiveGateway','Kết quả đối chiếu?',1650,760,'Ops'),('Record','manualTask','Ghi khoản thu mới có căn cứ',1900,760,'Ops'),('Reply','sendTask','Thông tin kết quả và người xử lý',2150,760,'Ops'),('End','endEvent','Khoản thu đã ghi thủ công',2400,760,'Ops'),('Old','manualTask','Tra khoản đã ghi, không ghi thêm',1900,940,'Ops'),('OldEnd','endEvent','Dùng khoản đã có',2150,940,'Ops'),('Fail','sendTask','Báo thất bại được xác nhận',1900,430,'Sales'),('FailEnd','endEvent','Chưa có thu mới',2150,430,'Sales'),('Hold','manualTask','Ghi chưa rõ / lệch và nhờ đối chiếu',1900,1120,'Ops'),('HoldEnd','endEvent','Chờ có căn cứ',2150,1120,'Ops')]:m.node(*a)
+    for s,t in [('Start','Receive'),('Receive','Method'),('COD','CODSource'),('Pending','PendingEnd'),('Verify','Result'),('Record','Reply'),('Reply','End'),('Old','OldEnd'),('Fail','FailEnd'),('Hold','HoldEnd'),('Online','Verify')]:m.flow(s,t)
+    m.flow('Method','Cash','Quầy');m.flow('Method','Online','Online',side1='b',via=[(650,760)],label=[665,650,130,35])
+    m.flow('Method','COD','COD / cần tra',start_override=(638,443),via=[(575,443),(575,1120)],default=True,label=[400,960,150,35])
+    m.flow('Cash','Verify',side1='b',side2='t',via=[(900,570),(1400,570)])
+    m.flow('CODSource','Verify','Có',side1='t',side2='b',via=[(1150,1020),(1400,1020)],label=[1225,1025,110,35]);m.flow('CODSource','Pending','Chưa có',default=True)
+    m.flow('Result','Record','Thu mới có căn cứ');m.flow('Result','Fail','Thất bại đã rõ',side1='t',via=[(1650,430)],label=[1670,570,145,35])
+    m.flow('Result','Old','Cùng khoản đã ghi',side1='b',via=[(1650,940)],label=[1450,865,180,35])
+    m.flow('Result','Hold','Chưa rõ / lệch',start_override=(1662,773),side2='l',via=[(1760,773),(1760,1120)],default=True,label=[1780,1040,150,35])
+    return m
+
+
+def payment():
+    m=model(5,'to-be','PROC-005 TO-BE — Thu mô phỏng, lặp / muộn / chưa rõ',3800,
+            [('Main','Ứng dụng MODEVA / adapter mock — Proposed',250,1450),('Ops','Nhân viên thu quầy / ORD / quản lý kiểm việc chờ — SH-003 / SH-005 / SH-002',1700,350)],
+            'MÔ PHỎNG, không giao dịch thật. Trạng thái tiền tách đơn/giao/tồn. Chỉ ghi thu từ nguồn xác nhận đủ căn cứ, khớp tham chiếu/đơn/số/loại kết quả; nhận lặp không thêm thu. Đến muộn sau nhả: giữ dấu vết tiền, tái kiểm cấp hàng, không tự giao/hoàn. TTL/OQ-019 chưa chốt.')
+    payment_source(m,2050)
+    for a in [('Start','startEvent','Yêu cầu / gửi lại / nguồn kết quả thu',160,430,'Main'),('Load','serviceTask','Tra đơn / phương thức / tham chiếu gốc',400,430,'Main'),('Method','exclusiveGateway','Nguồn / phương thức hợp lệ?',650,430,'Main'),('COD','serviceTask','Tra nghĩa vụ và nguồn COD',900,430,'Main'),('CODSource','exclusiveGateway','Có nguồn xác nhận tiền về?',1150,430,'Main'),('Obligation','serviceTask','Ghi / đọc nghĩa vụ COD, giữ thu đã có',1150,650,'Main'),('ObReply','sendTask','Trả nghĩa vụ / việc cần đối chiếu',1400,650,'Main'),('ObEnd','endEvent','COD chưa kết luận mới, không đổi đơn',1650,650,'Main'),('Lookup','serviceTask','Tra lần thu theo tham chiếu gốc',900,1050,'Main'),('Attempt','exclusiveGateway','Kết quả tra / điều kiện gửi?',1150,1050,'Main'),('Send','sendTask','Gửi mock khi chưa có lần thu, đủ điều kiện',1150,1280,'Main'),('Receive','receiveTask','Nhận / tra kết quả mock',1400,1280,'Main'),('Unclear','sendTask','Báo đang kiểm, không yêu cầu trả thêm',900,1490,'Main'),('Wait','endEvent','Chưa rõ lần thu',1150,1490,'Main'),('Cash','userTask','Kiểm chứng từ thu quầy mô phỏng',900,1790,'Ops'),('Ingest','serviceTask','Đối chiếu nguồn / đơn / số tiền / lặp',1650,1050,'Main'),('Classify','exclusiveGateway','Loại kết quả đủ căn cứ?',1900,1050,'Main'),('Persist','serviceTask','Ghi khoản thu / tham chiếu một lần',2150,1050,'Main'),('Saved','exclusiveGateway','Ghi nhận nội bộ đã rõ?',2400,1050,'Main'),('Eligibility','serviceTask','Tra bản đơn và cam kết SKU hiện hành',2650,1050,'Main'),('Ready','exclusiveGateway','Đủ điều kiện cấp hàng tiếp?',2900,1050,'Main'),('Notify','sendTask','Trả kết quả tiền và handoff PROC-006',3150,1050,'Main'),('End','endEvent','Đã ghi thu, chưa tự giao hàng',3400,1050,'Main'),('Decline','sendTask','Trả thất bại xác nhận, không tự hủy đơn',2150,650,'Main'),('FailEnd','endEvent','Không ghi thu mới',2400,650,'Main'),('Existing','sendTask','Trả khoản đã ghi, không nhân hiệu ứng',2150,1280,'Main'),('OldEnd','endEvent','Dùng kết quả cùng khoản',2150,1440,'Main'),('SavedUnclear','serviceTask','Giữ nguồn thu, tra việc ghi còn chưa rõ',2400,1490,'Main'),('SavedEnd','endEvent','Chưa xác nhận ghi nội bộ',2650,1490,'Main'),('Investigate','userTask','Kiểm nguồn / sai số / lệch thứ tự',1900,1790,'Ops'),('InvestigateEnd','endEvent','Có việc kiểm, không ghi thu giả',2150,1790,'Ops'),('Review','userTask','Xử lý muộn / hết giữ theo OQ-019',2900,1790,'Ops'),('ReviewEnd','endEvent','Giữ khoản thu, chờ xử lý cấp / hoàn',3150,1790,'Ops')]:m.node(*a)
+    for s,t in [('Start','Load'),('Load','Method'),('COD','CODSource'),('Obligation','ObReply'),('ObReply','ObEnd'),('Lookup','Attempt'),('Send','Receive'),('Unclear','Wait'),('Ingest','Classify'),('Persist','Saved'),('Eligibility','Ready'),('Notify','End'),('Decline','FailEnd'),('SavedUnclear','SavedEnd'),('Investigate','InvestigateEnd'),('Review','ReviewEnd')]:m.flow(s,t)
+    m.flow('Existing','OldEnd',side1='b',side2='t')
+    m.flow('Method','COD','COD');m.flow('Method','Lookup','Online mock',side1='b',via=[(650,1050)],label=[665,850,140,35])
+    m.flow('Method','Cash','Quầy / nguồn khác cần kiểm',start_override=(638,443),via=[(575,443),(575,1790)],default=True,label=[375,1520,190,40])
+    m.flow('CODSource','Ingest','Có nguồn tiền về',side1='r',side2='l',via=[(1520,430),(1520,1050)],label=[1535,835,150,35])
+    m.flow('CODSource','Obligation','Chưa có / chưa rõ',side1='b',side2='t',default=True,label=[1165,530,150,35])
+    m.flow('Attempt','Ingest','Có kết quả để kiểm')
+    m.flow('Attempt','Send','Chắc chắn chưa có, đủ điều kiện',side1='b',side2='t',label=[1170,1150,190,40])
+    m.flow('Attempt','Unclear','Chưa rõ / không đủ điều kiện',start_override=(1138,1063),side2='t',via=[(1040,1063),(1040,1420),(900,1420)],default=True,label=[850,1360,185,40])
+    m.flow('Receive','Ingest',side1='r',side2='b',via=[(1650,1280)])
+    m.flow('Cash','Ingest',side1='r',side2='l',via=[(1550,1790),(1550,1050)])
+    m.flow('Classify','Persist','Thu mới đã xác nhận')
+    m.flow('Classify','Decline','Thất bại đã rõ',side1='t',via=[(1900,650)],label=[1920,850,150,35])
+    m.flow('Classify','Existing','Cùng khoản đã ghi',side1='b',via=[(1900,1280)],label=[1710,1175,180,35])
+    m.flow('Classify','Investigate','Khác / chưa rõ / lệch',start_override=(1912,1063),side2='t',via=[(2000,1063),(2000,1700),(1900,1700)],default=True,label=[1810,1580,180,40])
+    m.flow('Saved','Eligibility','Đã ghi');m.flow('Saved','SavedUnclear','Chưa rõ',side1='b',side2='t',default=True,label=[2415,1390,130,35])
+    m.flow('Ready','Notify','Đủ');m.flow('Ready','Review','Không đủ / hết giữ / chưa rõ',side1='b',side2='t',default=True,label=[2920,1600,190,40])
+    return m
+
+
+BUILDERS={'PROC-004':[manual_order,order],'PROC-005':[manual_payment,payment]}
 
 
 def main():

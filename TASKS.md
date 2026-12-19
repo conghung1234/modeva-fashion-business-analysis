@@ -113,7 +113,7 @@ Bản ghi review/README/trạng thái là nhóm riêng sau hai nhóm nghiệp v�
 
 - [x] Đọc prompt/nguồn/trạng thái Git, xác nhận phạm vi và mô phỏng.
 - [x] Tạo/kiểm nhóm A PROC-004 XML/BPMNDI/mô tả/preview/evidence; xuất bản riêng sau kiểm, tra mã/push qua Git.
-- [ ] Tạo/kiểm và push nhóm B PROC-005 thanh toán mock.
+- [x] Tạo/kiểm nhóm B PROC-005 thanh toán mock, mô tả/12 tình huống, XML/schema/Modeler và preview; xuất bản riêng sau kiểm, mã/push tra Git.
 - [ ] Tạo/kiểm và push nhóm C PROC-006 xác nhận đơn hàng.
 - [ ] Review/đồng bộ register, README và tiến độ; push nhóm D sau kiểm.
 

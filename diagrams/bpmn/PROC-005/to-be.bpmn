@@ -1,0 +1,689 @@
+<?xml version='1.0' encoding='utf-8'?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="PROC005_TOBE_Definitions" targetNamespace="urn:modeva:simulated:processes" exporter="MODEVA document bootstrap" exporterVersion="P03-03 0.1">
+  <bpmn:message id="PROC005_TOBE_Message_Request" name="Yêu cầu / thông tin bổ sung mô phỏng" />
+  <bpmn:message id="PROC005_TOBE_Message_Reply" name="Thông tin / kết quả phù hợp" />
+  <bpmn:process id="PROC005_TOBE_Process" name="PROC-005 TO-BE — Thu mô phỏng, lặp / muộn / chưa rõ" isExecutable="false">
+    <bpmn:documentation>MÔ PHỎNG HỌC TẬP. PROC-005 TO-BE — Thu mô phỏng, lặp / muộn / chưa rõ. MÔ PHỎNG, không giao dịch thật. Trạng thái tiền tách đơn/giao/tồn. Chỉ ghi thu từ nguồn xác nhận đủ căn cứ, khớp tham chiếu/đơn/số/loại kết quả; nhận lặp không thêm thu. Đến muộn sau nhả: giữ dấu vết tiền, tái kiểm cấp hàng, không tự giao/hoàn. TTL/OQ-019 chưa chốt. Không phải ứng dụng hoặc quy trình thực thi; chưa baseline policy/OQ.</bpmn:documentation>
+    <bpmn:laneSet id="PROC005_TOBE_LaneSet">
+      <bpmn:lane id="PROC005_TOBE_Lane_Main" name="Ứng dụng MODEVA / adapter mock — Proposed">
+        <bpmn:flowNodeRef>PROC005_TOBE_Start</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>PROC005_TOBE_Load</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>PROC005_TOBE_Method</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>PROC005_TOBE_COD</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>PROC005_TOBE_CODSource</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>PROC005_TOBE_Obligation</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>PROC005_TOBE_ObReply</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>PROC005_TOBE_ObEnd</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>PROC005_TOBE_Lookup</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>PROC005_TOBE_Attempt</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>PROC005_TOBE_Send</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>PROC005_TOBE_Receive</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>PROC005_TOBE_Unclear</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>PROC005_TOBE_Wait</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>PROC005_TOBE_Ingest</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>PROC005_TOBE_Classify</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>PROC005_TOBE_Persist</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>PROC005_TOBE_Saved</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>PROC005_TOBE_Eligibility</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>PROC005_TOBE_Ready</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>PROC005_TOBE_Notify</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>PROC005_TOBE_End</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>PROC005_TOBE_Decline</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>PROC005_TOBE_FailEnd</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>PROC005_TOBE_Existing</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>PROC005_TOBE_OldEnd</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>PROC005_TOBE_SavedUnclear</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>PROC005_TOBE_SavedEnd</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="PROC005_TOBE_Lane_Ops" name="Nhân viên thu quầy / ORD / quản lý kiểm việc chờ — SH-003 / SH-005 / SH-002">
+        <bpmn:flowNodeRef>PROC005_TOBE_Cash</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>PROC005_TOBE_Investigate</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>PROC005_TOBE_InvestigateEnd</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>PROC005_TOBE_Review</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>PROC005_TOBE_ReviewEnd</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="PROC005_TOBE_Start" name="Yêu cầu / gửi lại / nguồn kết quả thu">
+      <bpmn:documentation>PROC-005 to-be; mô phỏng. Tác vụ/điều kiện nghiệp vụ Proposed khi TO-BE, không phải bằng chứng thực thi.</bpmn:documentation>
+      <bpmn:outgoing>PROC005_TOBE_Flow_01</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="PROC005_TOBE_Start_Message" messageRef="PROC005_TOBE_Message_Request" />
+    </bpmn:startEvent>
+    <bpmn:serviceTask id="PROC005_TOBE_Load" name="Tra đơn / phương thức / tham chiếu gốc">
+      <bpmn:documentation>PROC-005 to-be; mô phỏng. Tác vụ/điều kiện nghiệp vụ Proposed khi TO-BE, không phải bằng chứng thực thi.</bpmn:documentation>
+      <bpmn:incoming>PROC005_TOBE_Flow_01</bpmn:incoming>
+      <bpmn:outgoing>PROC005_TOBE_Flow_02</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="PROC005_TOBE_Method" name="Nguồn / phương thức hợp lệ?" default="PROC005_TOBE_Flow_20" gatewayDirection="Diverging">
+      <bpmn:documentation>PROC-005 to-be; mô phỏng. Tác vụ/điều kiện nghiệp vụ Proposed khi TO-BE, không phải bằng chứng thực thi.</bpmn:documentation>
+      <bpmn:incoming>PROC005_TOBE_Flow_02</bpmn:incoming>
+      <bpmn:outgoing>PROC005_TOBE_Flow_18</bpmn:outgoing>
+      <bpmn:outgoing>PROC005_TOBE_Flow_19</bpmn:outgoing>
+      <bpmn:outgoing>PROC005_TOBE_Flow_20</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="PROC005_TOBE_COD" name="Tra nghĩa vụ và nguồn COD">
+      <bpmn:documentation>PROC-005 to-be; mô phỏng. Tác vụ/điều kiện nghiệp vụ Proposed khi TO-BE, không phải bằng chứng thực thi.</bpmn:documentation>
+      <bpmn:incoming>PROC005_TOBE_Flow_18</bpmn:incoming>
+      <bpmn:outgoing>PROC005_TOBE_Flow_03</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="PROC005_TOBE_CODSource" name="Có nguồn xác nhận tiền về?" default="PROC005_TOBE_Flow_22" gatewayDirection="Diverging">
+      <bpmn:documentation>PROC-005 to-be; mô phỏng. Tác vụ/điều kiện nghiệp vụ Proposed khi TO-BE, không phải bằng chứng thực thi.</bpmn:documentation>
+      <bpmn:incoming>PROC005_TOBE_Flow_03</bpmn:incoming>
+      <bpmn:outgoing>PROC005_TOBE_Flow_21</bpmn:outgoing>
+      <bpmn:outgoing>PROC005_TOBE_Flow_22</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="PROC005_TOBE_Obligation" name="Ghi / đọc nghĩa vụ COD, giữ thu đã có">
+      <bpmn:documentation>PROC-005 to-be; mô phỏng. Tác vụ/điều kiện nghiệp vụ Proposed khi TO-BE, không phải bằng chứng thực thi.</bpmn:documentation>
+      <bpmn:incoming>PROC005_TOBE_Flow_22</bpmn:incoming>
+      <bpmn:outgoing>PROC005_TOBE_Flow_04</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:sendTask id="PROC005_TOBE_ObReply" name="Trả nghĩa vụ / việc cần đối chiếu">
+      <bpmn:documentation>PROC-005 to-be; mô phỏng. Tác vụ/điều kiện nghiệp vụ Proposed khi TO-BE, không phải bằng chứng thực thi.</bpmn:documentation>
+      <bpmn:incoming>PROC005_TOBE_Flow_04</bpmn:incoming>
+      <bpmn:outgoing>PROC005_TOBE_Flow_05</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:endEvent id="PROC005_TOBE_ObEnd" name="COD chưa kết luận mới, không đổi đơn">
+      <bpmn:documentation>PROC-005 to-be; mô phỏng. Tác vụ/điều kiện nghiệp vụ Proposed khi TO-BE, không phải bằng chứng thực thi.</bpmn:documentation>
+      <bpmn:incoming>PROC005_TOBE_Flow_05</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:serviceTask id="PROC005_TOBE_Lookup" name="Tra lần thu theo tham chiếu gốc">
+      <bpmn:documentation>PROC-005 to-be; mô phỏng. Tác vụ/điều kiện nghiệp vụ Proposed khi TO-BE, không phải bằng chứng thực thi.</bpmn:documentation>
+      <bpmn:incoming>PROC005_TOBE_Flow_19</bpmn:incoming>
+      <bpmn:outgoing>PROC005_TOBE_Flow_06</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="PROC005_TOBE_Attempt" name="Kết quả tra / điều kiện gửi?" default="PROC005_TOBE_Flow_25" gatewayDirection="Diverging">
+      <bpmn:documentation>PROC-005 to-be; mô phỏng. Tác vụ/điều kiện nghiệp vụ Proposed khi TO-BE, không phải bằng chứng thực thi.</bpmn:documentation>
+      <bpmn:incoming>PROC005_TOBE_Flow_06</bpmn:incoming>
+      <bpmn:outgoing>PROC005_TOBE_Flow_23</bpmn:outgoing>
+      <bpmn:outgoing>PROC005_TOBE_Flow_24</bpmn:outgoing>
+      <bpmn:outgoing>PROC005_TOBE_Flow_25</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:sendTask id="PROC005_TOBE_Send" name="Gửi mock khi chưa có lần thu, đủ điều kiện">
+      <bpmn:documentation>PROC-005 to-be; mô phỏng. Tác vụ/điều kiện nghiệp vụ Proposed khi TO-BE, không phải bằng chứng thực thi.</bpmn:documentation>
+      <bpmn:incoming>PROC005_TOBE_Flow_24</bpmn:incoming>
+      <bpmn:outgoing>PROC005_TOBE_Flow_07</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:receiveTask id="PROC005_TOBE_Receive" name="Nhận / tra kết quả mock">
+      <bpmn:documentation>PROC-005 to-be; mô phỏng. Tác vụ/điều kiện nghiệp vụ Proposed khi TO-BE, không phải bằng chứng thực thi.</bpmn:documentation>
+      <bpmn:incoming>PROC005_TOBE_Flow_07</bpmn:incoming>
+      <bpmn:outgoing>PROC005_TOBE_Flow_26</bpmn:outgoing>
+    </bpmn:receiveTask>
+    <bpmn:sendTask id="PROC005_TOBE_Unclear" name="Báo đang kiểm, không yêu cầu trả thêm">
+      <bpmn:documentation>PROC-005 to-be; mô phỏng. Tác vụ/điều kiện nghiệp vụ Proposed khi TO-BE, không phải bằng chứng thực thi.</bpmn:documentation>
+      <bpmn:incoming>PROC005_TOBE_Flow_25</bpmn:incoming>
+      <bpmn:outgoing>PROC005_TOBE_Flow_08</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:endEvent id="PROC005_TOBE_Wait" name="Chưa rõ lần thu">
+      <bpmn:documentation>PROC-005 to-be; mô phỏng. Tác vụ/điều kiện nghiệp vụ Proposed khi TO-BE, không phải bằng chứng thực thi.</bpmn:documentation>
+      <bpmn:incoming>PROC005_TOBE_Flow_08</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:userTask id="PROC005_TOBE_Cash" name="Kiểm chứng từ thu quầy mô phỏng">
+      <bpmn:documentation>PROC-005 to-be; mô phỏng. Tác vụ/điều kiện nghiệp vụ Proposed khi TO-BE, không phải bằng chứng thực thi.</bpmn:documentation>
+      <bpmn:incoming>PROC005_TOBE_Flow_20</bpmn:incoming>
+      <bpmn:outgoing>PROC005_TOBE_Flow_27</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="PROC005_TOBE_Ingest" name="Đối chiếu nguồn / đơn / số tiền / lặp">
+      <bpmn:documentation>PROC-005 to-be; mô phỏng. Tác vụ/điều kiện nghiệp vụ Proposed khi TO-BE, không phải bằng chứng thực thi.</bpmn:documentation>
+      <bpmn:incoming>PROC005_TOBE_Flow_21</bpmn:incoming>
+      <bpmn:incoming>PROC005_TOBE_Flow_23</bpmn:incoming>
+      <bpmn:incoming>PROC005_TOBE_Flow_26</bpmn:incoming>
+      <bpmn:incoming>PROC005_TOBE_Flow_27</bpmn:incoming>
+      <bpmn:outgoing>PROC005_TOBE_Flow_09</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="PROC005_TOBE_Classify" name="Loại kết quả đủ căn cứ?" default="PROC005_TOBE_Flow_31" gatewayDirection="Diverging">
+      <bpmn:documentation>PROC-005 to-be; mô phỏng. Tác vụ/điều kiện nghiệp vụ Proposed khi TO-BE, không phải bằng chứng thực thi.</bpmn:documentation>
+      <bpmn:incoming>PROC005_TOBE_Flow_09</bpmn:incoming>
+      <bpmn:outgoing>PROC005_TOBE_Flow_28</bpmn:outgoing>
+      <bpmn:outgoing>PROC005_TOBE_Flow_29</bpmn:outgoing>
+      <bpmn:outgoing>PROC005_TOBE_Flow_30</bpmn:outgoing>
+      <bpmn:outgoing>PROC005_TOBE_Flow_31</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="PROC005_TOBE_Persist" name="Ghi khoản thu / tham chiếu một lần">
+      <bpmn:documentation>PROC-005 to-be; mô phỏng. Tác vụ/điều kiện nghiệp vụ Proposed khi TO-BE, không phải bằng chứng thực thi.</bpmn:documentation>
+      <bpmn:incoming>PROC005_TOBE_Flow_28</bpmn:incoming>
+      <bpmn:outgoing>PROC005_TOBE_Flow_10</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="PROC005_TOBE_Saved" name="Ghi nhận nội bộ đã rõ?" default="PROC005_TOBE_Flow_33" gatewayDirection="Diverging">
+      <bpmn:documentation>PROC-005 to-be; mô phỏng. Tác vụ/điều kiện nghiệp vụ Proposed khi TO-BE, không phải bằng chứng thực thi.</bpmn:documentation>
+      <bpmn:incoming>PROC005_TOBE_Flow_10</bpmn:incoming>
+      <bpmn:outgoing>PROC005_TOBE_Flow_32</bpmn:outgoing>
+      <bpmn:outgoing>PROC005_TOBE_Flow_33</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="PROC005_TOBE_Eligibility" name="Tra bản đơn và cam kết SKU hiện hành">
+      <bpmn:documentation>PROC-005 to-be; mô phỏng. Tác vụ/điều kiện nghiệp vụ Proposed khi TO-BE, không phải bằng chứng thực thi.</bpmn:documentation>
+      <bpmn:incoming>PROC005_TOBE_Flow_32</bpmn:incoming>
+      <bpmn:outgoing>PROC005_TOBE_Flow_11</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="PROC005_TOBE_Ready" name="Đủ điều kiện cấp hàng tiếp?" default="PROC005_TOBE_Flow_35" gatewayDirection="Diverging">
+      <bpmn:documentation>PROC-005 to-be; mô phỏng. Tác vụ/điều kiện nghiệp vụ Proposed khi TO-BE, không phải bằng chứng thực thi.</bpmn:documentation>
+      <bpmn:incoming>PROC005_TOBE_Flow_11</bpmn:incoming>
+      <bpmn:outgoing>PROC005_TOBE_Flow_34</bpmn:outgoing>
+      <bpmn:outgoing>PROC005_TOBE_Flow_35</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:sendTask id="PROC005_TOBE_Notify" name="Trả kết quả tiền và handoff PROC-006">
+      <bpmn:documentation>PROC-005 to-be; mô phỏng. Tác vụ/điều kiện nghiệp vụ Proposed khi TO-BE, không phải bằng chứng thực thi.</bpmn:documentation>
+      <bpmn:incoming>PROC005_TOBE_Flow_34</bpmn:incoming>
+      <bpmn:outgoing>PROC005_TOBE_Flow_12</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:endEvent id="PROC005_TOBE_End" name="Đã ghi thu, chưa tự giao hàng">
+      <bpmn:documentation>PROC-005 to-be; mô phỏng. Tác vụ/điều kiện nghiệp vụ Proposed khi TO-BE, không phải bằng chứng thực thi.</bpmn:documentation>
+      <bpmn:incoming>PROC005_TOBE_Flow_12</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sendTask id="PROC005_TOBE_Decline" name="Trả thất bại xác nhận, không tự hủy đơn">
+      <bpmn:documentation>PROC-005 to-be; mô phỏng. Tác vụ/điều kiện nghiệp vụ Proposed khi TO-BE, không phải bằng chứng thực thi.</bpmn:documentation>
+      <bpmn:incoming>PROC005_TOBE_Flow_29</bpmn:incoming>
+      <bpmn:outgoing>PROC005_TOBE_Flow_13</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:endEvent id="PROC005_TOBE_FailEnd" name="Không ghi thu mới">
+      <bpmn:documentation>PROC-005 to-be; mô phỏng. Tác vụ/điều kiện nghiệp vụ Proposed khi TO-BE, không phải bằng chứng thực thi.</bpmn:documentation>
+      <bpmn:incoming>PROC005_TOBE_Flow_13</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sendTask id="PROC005_TOBE_Existing" name="Trả khoản đã ghi, không nhân hiệu ứng">
+      <bpmn:documentation>PROC-005 to-be; mô phỏng. Tác vụ/điều kiện nghiệp vụ Proposed khi TO-BE, không phải bằng chứng thực thi.</bpmn:documentation>
+      <bpmn:incoming>PROC005_TOBE_Flow_30</bpmn:incoming>
+      <bpmn:outgoing>PROC005_TOBE_Flow_17</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:endEvent id="PROC005_TOBE_OldEnd" name="Dùng kết quả cùng khoản">
+      <bpmn:documentation>PROC-005 to-be; mô phỏng. Tác vụ/điều kiện nghiệp vụ Proposed khi TO-BE, không phải bằng chứng thực thi.</bpmn:documentation>
+      <bpmn:incoming>PROC005_TOBE_Flow_17</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:serviceTask id="PROC005_TOBE_SavedUnclear" name="Giữ nguồn thu, tra việc ghi còn chưa rõ">
+      <bpmn:documentation>PROC-005 to-be; mô phỏng. Tác vụ/điều kiện nghiệp vụ Proposed khi TO-BE, không phải bằng chứng thực thi.</bpmn:documentation>
+      <bpmn:incoming>PROC005_TOBE_Flow_33</bpmn:incoming>
+      <bpmn:outgoing>PROC005_TOBE_Flow_14</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="PROC005_TOBE_SavedEnd" name="Chưa xác nhận ghi nội bộ">
+      <bpmn:documentation>PROC-005 to-be; mô phỏng. Tác vụ/điều kiện nghiệp vụ Proposed khi TO-BE, không phải bằng chứng thực thi.</bpmn:documentation>
+      <bpmn:incoming>PROC005_TOBE_Flow_14</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:userTask id="PROC005_TOBE_Investigate" name="Kiểm nguồn / sai số / lệch thứ tự">
+      <bpmn:documentation>PROC-005 to-be; mô phỏng. Tác vụ/điều kiện nghiệp vụ Proposed khi TO-BE, không phải bằng chứng thực thi.</bpmn:documentation>
+      <bpmn:incoming>PROC005_TOBE_Flow_31</bpmn:incoming>
+      <bpmn:outgoing>PROC005_TOBE_Flow_15</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:endEvent id="PROC005_TOBE_InvestigateEnd" name="Có việc kiểm, không ghi thu giả">
+      <bpmn:documentation>PROC-005 to-be; mô phỏng. Tác vụ/điều kiện nghiệp vụ Proposed khi TO-BE, không phải bằng chứng thực thi.</bpmn:documentation>
+      <bpmn:incoming>PROC005_TOBE_Flow_15</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:userTask id="PROC005_TOBE_Review" name="Xử lý muộn / hết giữ theo OQ-019">
+      <bpmn:documentation>PROC-005 to-be; mô phỏng. Tác vụ/điều kiện nghiệp vụ Proposed khi TO-BE, không phải bằng chứng thực thi.</bpmn:documentation>
+      <bpmn:incoming>PROC005_TOBE_Flow_35</bpmn:incoming>
+      <bpmn:outgoing>PROC005_TOBE_Flow_16</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:endEvent id="PROC005_TOBE_ReviewEnd" name="Giữ khoản thu, chờ xử lý cấp / hoàn">
+      <bpmn:documentation>PROC-005 to-be; mô phỏng. Tác vụ/điều kiện nghiệp vụ Proposed khi TO-BE, không phải bằng chứng thực thi.</bpmn:documentation>
+      <bpmn:incoming>PROC005_TOBE_Flow_16</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="PROC005_TOBE_Flow_01" sourceRef="PROC005_TOBE_Start" targetRef="PROC005_TOBE_Load" />
+    <bpmn:sequenceFlow id="PROC005_TOBE_Flow_02" sourceRef="PROC005_TOBE_Load" targetRef="PROC005_TOBE_Method" />
+    <bpmn:sequenceFlow id="PROC005_TOBE_Flow_03" sourceRef="PROC005_TOBE_COD" targetRef="PROC005_TOBE_CODSource" />
+    <bpmn:sequenceFlow id="PROC005_TOBE_Flow_04" sourceRef="PROC005_TOBE_Obligation" targetRef="PROC005_TOBE_ObReply" />
+    <bpmn:sequenceFlow id="PROC005_TOBE_Flow_05" sourceRef="PROC005_TOBE_ObReply" targetRef="PROC005_TOBE_ObEnd" />
+    <bpmn:sequenceFlow id="PROC005_TOBE_Flow_06" sourceRef="PROC005_TOBE_Lookup" targetRef="PROC005_TOBE_Attempt" />
+    <bpmn:sequenceFlow id="PROC005_TOBE_Flow_07" sourceRef="PROC005_TOBE_Send" targetRef="PROC005_TOBE_Receive" />
+    <bpmn:sequenceFlow id="PROC005_TOBE_Flow_08" sourceRef="PROC005_TOBE_Unclear" targetRef="PROC005_TOBE_Wait" />
+    <bpmn:sequenceFlow id="PROC005_TOBE_Flow_09" sourceRef="PROC005_TOBE_Ingest" targetRef="PROC005_TOBE_Classify" />
+    <bpmn:sequenceFlow id="PROC005_TOBE_Flow_10" sourceRef="PROC005_TOBE_Persist" targetRef="PROC005_TOBE_Saved" />
+    <bpmn:sequenceFlow id="PROC005_TOBE_Flow_11" sourceRef="PROC005_TOBE_Eligibility" targetRef="PROC005_TOBE_Ready" />
+    <bpmn:sequenceFlow id="PROC005_TOBE_Flow_12" sourceRef="PROC005_TOBE_Notify" targetRef="PROC005_TOBE_End" />
+    <bpmn:sequenceFlow id="PROC005_TOBE_Flow_13" sourceRef="PROC005_TOBE_Decline" targetRef="PROC005_TOBE_FailEnd" />
+    <bpmn:sequenceFlow id="PROC005_TOBE_Flow_14" sourceRef="PROC005_TOBE_SavedUnclear" targetRef="PROC005_TOBE_SavedEnd" />
+    <bpmn:sequenceFlow id="PROC005_TOBE_Flow_15" sourceRef="PROC005_TOBE_Investigate" targetRef="PROC005_TOBE_InvestigateEnd" />
+    <bpmn:sequenceFlow id="PROC005_TOBE_Flow_16" sourceRef="PROC005_TOBE_Review" targetRef="PROC005_TOBE_ReviewEnd" />
+    <bpmn:sequenceFlow id="PROC005_TOBE_Flow_17" sourceRef="PROC005_TOBE_Existing" targetRef="PROC005_TOBE_OldEnd" />
+    <bpmn:sequenceFlow id="PROC005_TOBE_Flow_18" sourceRef="PROC005_TOBE_Method" targetRef="PROC005_TOBE_COD" name="COD">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression" language="urn:modeva:proposed-business-condition">COD</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="PROC005_TOBE_Flow_19" sourceRef="PROC005_TOBE_Method" targetRef="PROC005_TOBE_Lookup" name="Online mock">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression" language="urn:modeva:proposed-business-condition">Online mock</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="PROC005_TOBE_Flow_20" sourceRef="PROC005_TOBE_Method" targetRef="PROC005_TOBE_Cash" name="Quầy / nguồn khác cần kiểm" />
+    <bpmn:sequenceFlow id="PROC005_TOBE_Flow_21" sourceRef="PROC005_TOBE_CODSource" targetRef="PROC005_TOBE_Ingest" name="Có nguồn tiền về">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression" language="urn:modeva:proposed-business-condition">Có nguồn tiền về</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="PROC005_TOBE_Flow_22" sourceRef="PROC005_TOBE_CODSource" targetRef="PROC005_TOBE_Obligation" name="Chưa có / chưa rõ" />
+    <bpmn:sequenceFlow id="PROC005_TOBE_Flow_23" sourceRef="PROC005_TOBE_Attempt" targetRef="PROC005_TOBE_Ingest" name="Có kết quả để kiểm">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression" language="urn:modeva:proposed-business-condition">Có kết quả để kiểm</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="PROC005_TOBE_Flow_24" sourceRef="PROC005_TOBE_Attempt" targetRef="PROC005_TOBE_Send" name="Chắc chắn chưa có, đủ điều kiện">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression" language="urn:modeva:proposed-business-condition">Chắc chắn chưa có, đủ điều kiện</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="PROC005_TOBE_Flow_25" sourceRef="PROC005_TOBE_Attempt" targetRef="PROC005_TOBE_Unclear" name="Chưa rõ / không đủ điều kiện" />
+    <bpmn:sequenceFlow id="PROC005_TOBE_Flow_26" sourceRef="PROC005_TOBE_Receive" targetRef="PROC005_TOBE_Ingest" />
+    <bpmn:sequenceFlow id="PROC005_TOBE_Flow_27" sourceRef="PROC005_TOBE_Cash" targetRef="PROC005_TOBE_Ingest" />
+    <bpmn:sequenceFlow id="PROC005_TOBE_Flow_28" sourceRef="PROC005_TOBE_Classify" targetRef="PROC005_TOBE_Persist" name="Thu mới đã xác nhận">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression" language="urn:modeva:proposed-business-condition">Thu mới đã xác nhận</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="PROC005_TOBE_Flow_29" sourceRef="PROC005_TOBE_Classify" targetRef="PROC005_TOBE_Decline" name="Thất bại đã rõ">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression" language="urn:modeva:proposed-business-condition">Thất bại đã rõ</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="PROC005_TOBE_Flow_30" sourceRef="PROC005_TOBE_Classify" targetRef="PROC005_TOBE_Existing" name="Cùng khoản đã ghi">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression" language="urn:modeva:proposed-business-condition">Cùng khoản đã ghi</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="PROC005_TOBE_Flow_31" sourceRef="PROC005_TOBE_Classify" targetRef="PROC005_TOBE_Investigate" name="Khác / chưa rõ / lệch" />
+    <bpmn:sequenceFlow id="PROC005_TOBE_Flow_32" sourceRef="PROC005_TOBE_Saved" targetRef="PROC005_TOBE_Eligibility" name="Đã ghi">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression" language="urn:modeva:proposed-business-condition">Đã ghi</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="PROC005_TOBE_Flow_33" sourceRef="PROC005_TOBE_Saved" targetRef="PROC005_TOBE_SavedUnclear" name="Chưa rõ" />
+    <bpmn:sequenceFlow id="PROC005_TOBE_Flow_34" sourceRef="PROC005_TOBE_Ready" targetRef="PROC005_TOBE_Notify" name="Đủ">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression" language="urn:modeva:proposed-business-condition">Đủ</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="PROC005_TOBE_Flow_35" sourceRef="PROC005_TOBE_Ready" targetRef="PROC005_TOBE_Review" name="Không đủ / hết giữ / chưa rõ" />
+    <bpmn:textAnnotation id="PROC005_TOBE_Note_ScopeNote">
+      <bpmn:text>MÔ PHỎNG, không giao dịch thật. Trạng thái tiền tách đơn/giao/tồn. Chỉ ghi thu từ nguồn xác nhận đủ căn cứ, khớp tham chiếu/đơn/số/loại kết quả; nhận lặp không thêm thu. Đến muộn sau nhả: giữ dấu vết tiền, tái kiểm cấp hàng, không tự giao/hoàn. TTL/OQ-019 chưa chốt.</bpmn:text>
+    </bpmn:textAnnotation>
+  </bpmn:process>
+  <bpmn:collaboration id="PROC005_TOBE_Collaboration" name="MODEVA — mô phỏng">
+    <bpmn:participant id="PROC005_TOBE_Pool_Customer" name="Người yêu cầu — khách hoặc nhân viên (mô phỏng)" />
+    <bpmn:participant id="PROC005_TOBE_Pool_Shop" name="MODEVA TO-BE — Proposed" processRef="PROC005_TOBE_Process" />
+    <bpmn:participant id="PROC005_TOBE_Pool_PaymentSource" name="Nguồn thanh toán / thu hộ — SH-008 / SH-007, chỉ mô phỏng" />
+    <bpmn:messageFlow id="PROC005_TOBE_MessageFlow_Request" name="Yêu cầu / dữ liệu bổ sung" sourceRef="PROC005_TOBE_Pool_Customer" targetRef="PROC005_TOBE_Pool_Shop" />
+    <bpmn:messageFlow id="PROC005_TOBE_MessageFlow_Reply" name="Thông tin / kết quả phù hợp" sourceRef="PROC005_TOBE_Pool_Shop" targetRef="PROC005_TOBE_Pool_Customer" />
+    <bpmn:messageFlow id="PROC005_TOBE_MessageFlow_Source_Query" name="Tra / yêu cầu mock; không tiền thật" sourceRef="PROC005_TOBE_Pool_Shop" targetRef="PROC005_TOBE_Pool_PaymentSource" />
+    <bpmn:messageFlow id="PROC005_TOBE_MessageFlow_Source_Result" name="Nguồn / kết quả thu mô phỏng" sourceRef="PROC005_TOBE_Pool_PaymentSource" targetRef="PROC005_TOBE_Pool_Shop" />
+    <bpmn:textAnnotation id="PROC005_TOBE_Note_Title">
+      <bpmn:text>PROC-005 TO-BE — Thu mô phỏng, lặp / muộn / chưa rõ
+MÔ PHỎNG HỌC TẬP · TO-BE Proposed · chưa có ứng dụng</bpmn:text>
+    </bpmn:textAnnotation>
+  </bpmn:collaboration>
+  <bpmndi:BPMNDiagram id="PROC005_TOBE_Diagram">
+    <bpmndi:BPMNPlane id="PROC005_TOBE_Plane" bpmnElement="PROC005_TOBE_Collaboration">
+      <bpmndi:BPMNShape id="PROC005_TOBE_Pool_Customer_di" bpmnElement="PROC005_TOBE_Pool_Customer" isHorizontal="true">
+        <dc:Bounds x="40" y="100" width="3720" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PROC005_TOBE_Pool_Shop_di" bpmnElement="PROC005_TOBE_Pool_Shop" isHorizontal="true">
+        <dc:Bounds x="40" y="250" width="3720" height="1800" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PROC005_TOBE_Lane_Main_di" bpmnElement="PROC005_TOBE_Lane_Main" isHorizontal="true">
+        <dc:Bounds x="70" y="250" width="3690" height="1450" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PROC005_TOBE_Lane_Ops_di" bpmnElement="PROC005_TOBE_Lane_Ops" isHorizontal="true">
+        <dc:Bounds x="70" y="1700" width="3690" height="350" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PROC005_TOBE_Note_Title_di" bpmnElement="PROC005_TOBE_Note_Title">
+        <dc:Bounds x="45" y="5" width="3700" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PROC005_TOBE_Note_ScopeNote_di" bpmnElement="PROC005_TOBE_Note_ScopeNote">
+        <dc:Bounds x="180" y="1950" width="3400" height="75" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="PROC005_TOBE_MessageFlow_Request_di" bpmnElement="PROC005_TOBE_MessageFlow_Request">
+        <di:waypoint x="300" y="180" />
+        <di:waypoint x="300" y="250" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="312" y="197" width="170" height="36" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PROC005_TOBE_MessageFlow_Reply_di" bpmnElement="PROC005_TOBE_MessageFlow_Reply">
+        <di:waypoint x="3500" y="250" />
+        <di:waypoint x="3500" y="180" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3512" y="197" width="170" height="36" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="PROC005_TOBE_Pool_PaymentSource_di" bpmnElement="PROC005_TOBE_Pool_PaymentSource" isHorizontal="true">
+        <dc:Bounds x="40" y="2190" width="3720" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="PROC005_TOBE_MessageFlow_Source_Query_di" bpmnElement="PROC005_TOBE_MessageFlow_Source_Query">
+        <di:waypoint x="3100" y="2050" />
+        <di:waypoint x="3100" y="2190" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3112" y="2095" width="190" height="50" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PROC005_TOBE_MessageFlow_Source_Result_di" bpmnElement="PROC005_TOBE_MessageFlow_Source_Result">
+        <di:waypoint x="3450" y="2190" />
+        <di:waypoint x="3450" y="2050" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3462" y="2095" width="190" height="50" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="PROC005_TOBE_Start_di" bpmnElement="PROC005_TOBE_Start">
+        <dc:Bounds x="142.0" y="412.0" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="68" y="455" width="184" height="42" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PROC005_TOBE_Load_di" bpmnElement="PROC005_TOBE_Load">
+        <dc:Bounds x="315.0" y="388.0" width="170" height="84" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PROC005_TOBE_Method_di" bpmnElement="PROC005_TOBE_Method">
+        <dc:Bounds x="625.0" y="405.0" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="558" y="365" width="184" height="35" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PROC005_TOBE_COD_di" bpmnElement="PROC005_TOBE_COD">
+        <dc:Bounds x="815.0" y="388.0" width="170" height="84" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PROC005_TOBE_CODSource_di" bpmnElement="PROC005_TOBE_CODSource">
+        <dc:Bounds x="1125.0" y="405.0" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1058" y="365" width="184" height="35" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PROC005_TOBE_Obligation_di" bpmnElement="PROC005_TOBE_Obligation">
+        <dc:Bounds x="1065.0" y="608.0" width="170" height="84" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PROC005_TOBE_ObReply_di" bpmnElement="PROC005_TOBE_ObReply">
+        <dc:Bounds x="1315.0" y="608.0" width="170" height="84" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PROC005_TOBE_ObEnd_di" bpmnElement="PROC005_TOBE_ObEnd">
+        <dc:Bounds x="1632.0" y="632.0" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1558" y="675" width="184" height="42" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PROC005_TOBE_Lookup_di" bpmnElement="PROC005_TOBE_Lookup">
+        <dc:Bounds x="815.0" y="1008.0" width="170" height="84" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PROC005_TOBE_Attempt_di" bpmnElement="PROC005_TOBE_Attempt">
+        <dc:Bounds x="1125.0" y="1025.0" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1058" y="985" width="184" height="35" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PROC005_TOBE_Send_di" bpmnElement="PROC005_TOBE_Send">
+        <dc:Bounds x="1065.0" y="1238.0" width="170" height="84" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PROC005_TOBE_Receive_di" bpmnElement="PROC005_TOBE_Receive">
+        <dc:Bounds x="1315.0" y="1238.0" width="170" height="84" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PROC005_TOBE_Unclear_di" bpmnElement="PROC005_TOBE_Unclear">
+        <dc:Bounds x="815.0" y="1448.0" width="170" height="84" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PROC005_TOBE_Wait_di" bpmnElement="PROC005_TOBE_Wait">
+        <dc:Bounds x="1132.0" y="1472.0" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1058" y="1515" width="184" height="42" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PROC005_TOBE_Cash_di" bpmnElement="PROC005_TOBE_Cash">
+        <dc:Bounds x="815.0" y="1748.0" width="170" height="84" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PROC005_TOBE_Ingest_di" bpmnElement="PROC005_TOBE_Ingest">
+        <dc:Bounds x="1565.0" y="1008.0" width="170" height="84" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PROC005_TOBE_Classify_di" bpmnElement="PROC005_TOBE_Classify">
+        <dc:Bounds x="1875.0" y="1025.0" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1808" y="985" width="184" height="35" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PROC005_TOBE_Persist_di" bpmnElement="PROC005_TOBE_Persist">
+        <dc:Bounds x="2065.0" y="1008.0" width="170" height="84" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PROC005_TOBE_Saved_di" bpmnElement="PROC005_TOBE_Saved">
+        <dc:Bounds x="2375.0" y="1025.0" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2308" y="985" width="184" height="35" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PROC005_TOBE_Eligibility_di" bpmnElement="PROC005_TOBE_Eligibility">
+        <dc:Bounds x="2565.0" y="1008.0" width="170" height="84" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PROC005_TOBE_Ready_di" bpmnElement="PROC005_TOBE_Ready">
+        <dc:Bounds x="2875.0" y="1025.0" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2808" y="985" width="184" height="35" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PROC005_TOBE_Notify_di" bpmnElement="PROC005_TOBE_Notify">
+        <dc:Bounds x="3065.0" y="1008.0" width="170" height="84" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PROC005_TOBE_End_di" bpmnElement="PROC005_TOBE_End">
+        <dc:Bounds x="3382.0" y="1032.0" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3308" y="1075" width="184" height="42" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PROC005_TOBE_Decline_di" bpmnElement="PROC005_TOBE_Decline">
+        <dc:Bounds x="2065.0" y="608.0" width="170" height="84" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PROC005_TOBE_FailEnd_di" bpmnElement="PROC005_TOBE_FailEnd">
+        <dc:Bounds x="2382.0" y="632.0" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2308" y="675" width="184" height="42" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PROC005_TOBE_Existing_di" bpmnElement="PROC005_TOBE_Existing">
+        <dc:Bounds x="2065.0" y="1238.0" width="170" height="84" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PROC005_TOBE_OldEnd_di" bpmnElement="PROC005_TOBE_OldEnd">
+        <dc:Bounds x="2132.0" y="1422.0" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2058" y="1465" width="184" height="42" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PROC005_TOBE_SavedUnclear_di" bpmnElement="PROC005_TOBE_SavedUnclear">
+        <dc:Bounds x="2315.0" y="1448.0" width="170" height="84" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PROC005_TOBE_SavedEnd_di" bpmnElement="PROC005_TOBE_SavedEnd">
+        <dc:Bounds x="2632.0" y="1472.0" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2558" y="1515" width="184" height="42" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PROC005_TOBE_Investigate_di" bpmnElement="PROC005_TOBE_Investigate">
+        <dc:Bounds x="1815.0" y="1748.0" width="170" height="84" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PROC005_TOBE_InvestigateEnd_di" bpmnElement="PROC005_TOBE_InvestigateEnd">
+        <dc:Bounds x="2132.0" y="1772.0" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2058" y="1815" width="184" height="42" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PROC005_TOBE_Review_di" bpmnElement="PROC005_TOBE_Review">
+        <dc:Bounds x="2815.0" y="1748.0" width="170" height="84" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PROC005_TOBE_ReviewEnd_di" bpmnElement="PROC005_TOBE_ReviewEnd">
+        <dc:Bounds x="3132.0" y="1772.0" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3058" y="1815" width="184" height="42" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="PROC005_TOBE_Flow_01_di" bpmnElement="PROC005_TOBE_Flow_01">
+        <di:waypoint x="178.0" y="430" />
+        <di:waypoint x="315.0" y="430" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PROC005_TOBE_Flow_02_di" bpmnElement="PROC005_TOBE_Flow_02">
+        <di:waypoint x="485.0" y="430" />
+        <di:waypoint x="625.0" y="430" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PROC005_TOBE_Flow_03_di" bpmnElement="PROC005_TOBE_Flow_03">
+        <di:waypoint x="985.0" y="430" />
+        <di:waypoint x="1125.0" y="430" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PROC005_TOBE_Flow_04_di" bpmnElement="PROC005_TOBE_Flow_04">
+        <di:waypoint x="1235.0" y="650" />
+        <di:waypoint x="1315.0" y="650" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PROC005_TOBE_Flow_05_di" bpmnElement="PROC005_TOBE_Flow_05">
+        <di:waypoint x="1485.0" y="650" />
+        <di:waypoint x="1632.0" y="650" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PROC005_TOBE_Flow_06_di" bpmnElement="PROC005_TOBE_Flow_06">
+        <di:waypoint x="985.0" y="1050" />
+        <di:waypoint x="1125.0" y="1050" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PROC005_TOBE_Flow_07_di" bpmnElement="PROC005_TOBE_Flow_07">
+        <di:waypoint x="1235.0" y="1280" />
+        <di:waypoint x="1315.0" y="1280" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PROC005_TOBE_Flow_08_di" bpmnElement="PROC005_TOBE_Flow_08">
+        <di:waypoint x="985.0" y="1490" />
+        <di:waypoint x="1132.0" y="1490" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PROC005_TOBE_Flow_09_di" bpmnElement="PROC005_TOBE_Flow_09">
+        <di:waypoint x="1735.0" y="1050" />
+        <di:waypoint x="1875.0" y="1050" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PROC005_TOBE_Flow_10_di" bpmnElement="PROC005_TOBE_Flow_10">
+        <di:waypoint x="2235.0" y="1050" />
+        <di:waypoint x="2375.0" y="1050" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PROC005_TOBE_Flow_11_di" bpmnElement="PROC005_TOBE_Flow_11">
+        <di:waypoint x="2735.0" y="1050" />
+        <di:waypoint x="2875.0" y="1050" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PROC005_TOBE_Flow_12_di" bpmnElement="PROC005_TOBE_Flow_12">
+        <di:waypoint x="3235.0" y="1050" />
+        <di:waypoint x="3382.0" y="1050" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PROC005_TOBE_Flow_13_di" bpmnElement="PROC005_TOBE_Flow_13">
+        <di:waypoint x="2235.0" y="650" />
+        <di:waypoint x="2382.0" y="650" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PROC005_TOBE_Flow_14_di" bpmnElement="PROC005_TOBE_Flow_14">
+        <di:waypoint x="2485.0" y="1490" />
+        <di:waypoint x="2632.0" y="1490" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PROC005_TOBE_Flow_15_di" bpmnElement="PROC005_TOBE_Flow_15">
+        <di:waypoint x="1985.0" y="1790" />
+        <di:waypoint x="2132.0" y="1790" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PROC005_TOBE_Flow_16_di" bpmnElement="PROC005_TOBE_Flow_16">
+        <di:waypoint x="2985.0" y="1790" />
+        <di:waypoint x="3132.0" y="1790" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PROC005_TOBE_Flow_17_di" bpmnElement="PROC005_TOBE_Flow_17">
+        <di:waypoint x="2150" y="1322.0" />
+        <di:waypoint x="2150" y="1422.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PROC005_TOBE_Flow_18_di" bpmnElement="PROC005_TOBE_Flow_18">
+        <di:waypoint x="675.0" y="430" />
+        <di:waypoint x="815.0" y="430" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="680.0" y="405.0" width="130" height="38" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PROC005_TOBE_Flow_19_di" bpmnElement="PROC005_TOBE_Flow_19">
+        <di:waypoint x="650" y="455.0" />
+        <di:waypoint x="650" y="1050" />
+        <di:waypoint x="815.0" y="1050" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="665" y="850" width="140" height="35" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PROC005_TOBE_Flow_20_di" bpmnElement="PROC005_TOBE_Flow_20">
+        <di:waypoint x="638" y="443" />
+        <di:waypoint x="575" y="443" />
+        <di:waypoint x="575" y="1790" />
+        <di:waypoint x="815.0" y="1790" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="375" y="1520" width="190" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PROC005_TOBE_Flow_21_di" bpmnElement="PROC005_TOBE_Flow_21">
+        <di:waypoint x="1175.0" y="430" />
+        <di:waypoint x="1520" y="430" />
+        <di:waypoint x="1520" y="1050" />
+        <di:waypoint x="1565.0" y="1050" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1535" y="835" width="150" height="35" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PROC005_TOBE_Flow_22_di" bpmnElement="PROC005_TOBE_Flow_22">
+        <di:waypoint x="1150" y="455.0" />
+        <di:waypoint x="1150" y="608.0" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1165" y="530" width="150" height="35" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PROC005_TOBE_Flow_23_di" bpmnElement="PROC005_TOBE_Flow_23">
+        <di:waypoint x="1175.0" y="1050" />
+        <di:waypoint x="1565.0" y="1050" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1305.0" y="1025.0" width="130" height="38" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PROC005_TOBE_Flow_24_di" bpmnElement="PROC005_TOBE_Flow_24">
+        <di:waypoint x="1150" y="1075.0" />
+        <di:waypoint x="1150" y="1238.0" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1170" y="1150" width="190" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PROC005_TOBE_Flow_25_di" bpmnElement="PROC005_TOBE_Flow_25">
+        <di:waypoint x="1138" y="1063" />
+        <di:waypoint x="1040" y="1063" />
+        <di:waypoint x="1040" y="1420" />
+        <di:waypoint x="900" y="1420" />
+        <di:waypoint x="900" y="1448.0" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="850" y="1360" width="185" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PROC005_TOBE_Flow_26_di" bpmnElement="PROC005_TOBE_Flow_26">
+        <di:waypoint x="1485.0" y="1280" />
+        <di:waypoint x="1650" y="1280" />
+        <di:waypoint x="1650" y="1092.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PROC005_TOBE_Flow_27_di" bpmnElement="PROC005_TOBE_Flow_27">
+        <di:waypoint x="985.0" y="1790" />
+        <di:waypoint x="1550" y="1790" />
+        <di:waypoint x="1550" y="1050" />
+        <di:waypoint x="1565.0" y="1050" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PROC005_TOBE_Flow_28_di" bpmnElement="PROC005_TOBE_Flow_28">
+        <di:waypoint x="1925.0" y="1050" />
+        <di:waypoint x="2065.0" y="1050" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1930.0" y="1025.0" width="130" height="38" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PROC005_TOBE_Flow_29_di" bpmnElement="PROC005_TOBE_Flow_29">
+        <di:waypoint x="1900" y="1025.0" />
+        <di:waypoint x="1900" y="650" />
+        <di:waypoint x="2065.0" y="650" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1920" y="850" width="150" height="35" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PROC005_TOBE_Flow_30_di" bpmnElement="PROC005_TOBE_Flow_30">
+        <di:waypoint x="1900" y="1075.0" />
+        <di:waypoint x="1900" y="1280" />
+        <di:waypoint x="2065.0" y="1280" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1710" y="1175" width="180" height="35" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PROC005_TOBE_Flow_31_di" bpmnElement="PROC005_TOBE_Flow_31">
+        <di:waypoint x="1912" y="1063" />
+        <di:waypoint x="2000" y="1063" />
+        <di:waypoint x="2000" y="1700" />
+        <di:waypoint x="1900" y="1700" />
+        <di:waypoint x="1900" y="1748.0" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1810" y="1580" width="180" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PROC005_TOBE_Flow_32_di" bpmnElement="PROC005_TOBE_Flow_32">
+        <di:waypoint x="2425.0" y="1050" />
+        <di:waypoint x="2565.0" y="1050" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2430.0" y="1025.0" width="130" height="38" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PROC005_TOBE_Flow_33_di" bpmnElement="PROC005_TOBE_Flow_33">
+        <di:waypoint x="2400" y="1075.0" />
+        <di:waypoint x="2400" y="1448.0" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2415" y="1390" width="130" height="35" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PROC005_TOBE_Flow_34_di" bpmnElement="PROC005_TOBE_Flow_34">
+        <di:waypoint x="2925.0" y="1050" />
+        <di:waypoint x="3065.0" y="1050" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2930.0" y="1025.0" width="130" height="38" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PROC005_TOBE_Flow_35_di" bpmnElement="PROC005_TOBE_Flow_35">
+        <di:waypoint x="2900" y="1075.0" />
+        <di:waypoint x="2900" y="1748.0" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2920" y="1600" width="190" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
