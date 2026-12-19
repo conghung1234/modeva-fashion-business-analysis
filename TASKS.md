@@ -70,7 +70,16 @@ Bản ghi review/README/trạng thái là nhóm riêng sau hai nhóm nghiệp v�
 - [x] Kiểm tra và push nhóm B (6eb69f0).
 - [x] Review cuối: sáu transcript/ba biên bản/năm CFX, nguồn và trạng thái; đồng bộ Plan/README/trạng thái, xuất bản nhóm C riêng sau kiểm tra.
 
+## P02-04 — Đang thực hiện
+
+- [x] Đọc prompt, nguồn P02-03 và kiểm Git local/remote.
+- [x] Soạn questionnaire/codebook, tạo CSV mô phỏng và báo cáo từ dữ liệu.
+- [ ] Kiểm tra và push nhóm A khảo sát.
+- [ ] Soạn observation/workshop/pain point có nguồn, giữ phản ví dụ và giới hạn.
+- [ ] Cập nhật sơ đồ nguồn/OQ, kiểm tra và push nhóm B.
+- [ ] Review sáu đầu ra, đồng bộ trạng thái/README/điểm tiếp tục và push nhóm C.
+
 ## Phần tiếp theo
 
-- [ ] P02-04: survey/observation/workshop/pain point theo bộ prompt; chưa bắt đầu trong lượt này.
+- [ ] P02-05: catalogue/phân loại/MoSCoW; chưa bắt đầu trong lượt này.
 - [ ] Các phần sau theo bộ prompt; chỉ mở khi chủ dự án yêu cầu. DEC-027 thay giới hạn giữ riêng trước đó.

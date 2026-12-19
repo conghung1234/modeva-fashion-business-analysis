@@ -1,6 +1,6 @@
 # Tiến độ MODEVA
 
-Ngày cập nhật: 2026-12-19. **Phase 1 và P02-01/02/03 đủ đầu ra/review nội bộ; P02-04 chưa bắt đầu.** Tiếp tục công bố đầy đủ theo prompt ban đầu, ghi rõ dữ liệu mô phỏng. Đây không phải phê duyệt khách hàng thật hoặc đủ điều kiện code trước gate Phase 8.
+Ngày cập nhật: 2026-12-19. **Phase 1 và P02-01/02/03 đủ đầu ra/review nội bộ; P02-04 đang thực hiện.** Tiếp tục công bố đầy đủ theo prompt ban đầu, ghi rõ dữ liệu mô phỏng. Đây không phải phê duyệt khách hàng thật hoặc đủ điều kiện code trước gate Phase 8.
 
 Đã soạn Overview, Problem Statement và Business Objectives: 9 vấn đề PB liên kết 9 BO; các baseline được ghi rõ là giả định chưa đo. Đã tham khảo tài liệu chính thức Shopify về biến thể/trạng thái tồn và GHN về giao hàng–thu hộ–đối soát; không dùng các nguồn đó để chứng minh tỷ lệ lỗi hoặc hiệu quả của MODEVA.
 
@@ -61,3 +61,9 @@ Nhóm A đã kiểm/push tại [d504590](https://github.com/conghung1234/modeva-
 Nhóm B đã kiểm/push tại [6eb69f0](https://github.com/conghung1234/modeva-fashion-business-analysis/commit/6eb69f0267f8f54de04db9eb298f4a65faede37b), local/remote trùng sau push: REQUIREMENT_CONFLICT_RESOLUTION.md đủ năm CFX với ba/bốn phương án mỗi trường hợp, ưu/nhược, hướng chọn và lý do; MTG-002/003 có quyết định đề xuất và action Planned. Bảy OQ rõ thêm một phần/Proposed, còn 13 Open; 0 Closed và không giả Approved.
 
 Đã review toàn bộ sáu transcript (72 cặp), ba biên bản, 21 candidate Draft và 20 OQ, kiểm nguồn/anchor/trạng thái và fixture số học. [Review P02-03](docs/project-control/REVIEW_P02_03.md) ghi bằng chứng/giới hạn. Nhóm review/README/tiến độ cuối commit riêng sau A/B; mã và trạng thái cuối tra Git log/remote để tránh tự tham chiếu. Không có blocker để đề xuất P02-04 khi được giao, nhưng chưa survey/observation/catalogue, chưa đóng Phase 2. Test/build/UAT/pilot sản phẩm vẫn Not Run. Dừng trước phần tiếp theo.
+
+## P02-04 — Đang thực hiện
+
+Đầu phiên Git sạch, HEAD local/remote cùng `42adc780d8a9c4e35acde3f232b8b165eba7322a`. Người dùng giao đúng P02-04, tiếp tục công bố đủ nội dung và push từng nhóm đã kiểm tra.
+
+Nhóm A gồm questionnaire 19 câu SQ-00…18, CSV 80 dòng tổng hợp (8 bị sàng lọc, 72 đủ điều kiện; quota 24 mỗi kênh), JSON tổng hợp và báo cáo tính từ CSV. Script chuẩn thư viện Python tạo/kiểm dữ liệu và báo cáo bằng seed 20261219; đây là script tài liệu, chưa lập trình ứng dụng. Không khảo sát người thật hoặc cập nhật actual KPI. Quan sát/workshop/pain point và review cuối còn đang thực hiện.

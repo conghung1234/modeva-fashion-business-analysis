@@ -1,0 +1,202 @@
+{
+  "evidence_type": "Simulated",
+  "survey_id": "SURVEY-001",
+  "generator_version": "1",
+  "seed": 20261219,
+  "raw_n": 80,
+  "screeners": {
+    "ELIGIBLE": 72,
+    "NO_CONSENT": 4,
+    "NO_RECENT_EXPERIENCE": 4
+  },
+  "analysis_n": 72,
+  "counts": {
+    "reference_channel": {
+      "EXTERNAL_SITE": 24,
+      "SOCIAL": 24,
+      "STORE": 24
+    },
+    "receipt_state": {
+      "CANCELLED": 6,
+      "NOT_RECEIVED": 5,
+      "PENDING": 9,
+      "RECEIVED": 52
+    },
+    "payment_method": {
+      "CASH": 17,
+      "COD": 30,
+      "ONLINE": 25
+    },
+    "size_confidence": {
+      "1": 3,
+      "2": 15,
+      "3": 22,
+      "4": 16,
+      "5": 13,
+      "NO_ANSWER": 2,
+      "NO_RECALL": 1
+    },
+    "stock_experience": {
+      "NONE": 50,
+      "NO_RECALL": 6,
+      "UNAVAILABLE_AFTER_CONFIRM": 6,
+      "UNAVAILABLE_BEFORE_CONFIRM": 10
+    },
+    "size_guide_importance": {
+      "1": 5,
+      "2": 3,
+      "3": 14,
+      "4": 25,
+      "5": 23,
+      "NO_ANSWER": 2
+    },
+    "price_clarity": {
+      "1": 1,
+      "2": 8,
+      "3": 17,
+      "4": 26,
+      "5": 16,
+      "NO_ANSWER": 3,
+      "NO_RECALL": 1
+    },
+    "promotion_used": {
+      "NO": 41,
+      "YES": 31
+    },
+    "promotion_understanding": {
+      "EASY": 21,
+      "NOT_APPLICABLE": 41,
+      "NO_RECALL": 1,
+      "UNCLEAR": 9
+    },
+    "status_importance": {
+      "1": 3,
+      "2": 5,
+      "3": 20,
+      "4": 20,
+      "5": 22,
+      "NO_ANSWER": 2
+    },
+    "cancel_requested": {
+      "NO": 31,
+      "NOT_APPLICABLE": 24,
+      "YES": 17
+    },
+    "cancel_outcome": {
+      "CANCELLED_CONFIRMED": 6,
+      "NOT_APPLICABLE": 55,
+      "NOT_STOPPED": 4,
+      "NO_RECALL": 2,
+      "PENDING_UNKNOWN": 5
+    },
+    "return_requested": {
+      "NO": 36,
+      "NOT_APPLICABLE": 20,
+      "YES": 16
+    },
+    "return_difficulty": {
+      "NONE": 9,
+      "NOT_APPLICABLE": 56,
+      "POLICY_UNCLEAR": 4,
+      "SIZE_UNAVAILABLE": 3
+    },
+    "payment_uncertainty": {
+      "NO": 20,
+      "NOT_APPLICABLE": 47,
+      "NO_RECALL": 1,
+      "YES": 4
+    },
+    "top_priority": {
+      "NO_ANSWER": 1,
+      "ORDER_STATUS": 10,
+      "QUICK_ENTRY": 7,
+      "RETURN_CLARITY": 7,
+      "SIZE_INFO": 17,
+      "STOCK_RELIABILITY": 15,
+      "TOTAL_PRICE": 15
+    }
+  },
+  "strata": {
+    "STORE": {
+      "n": 24,
+      "size_confidence": {
+        "valid_n": 23,
+        "missing_n": 1,
+        "low_1_2_n": 4,
+        "median": 4
+      },
+      "price_clarity": {
+        "valid_n": 24,
+        "missing_n": 0,
+        "low_1_2_n": 2,
+        "median": 4.0
+      }
+    },
+    "SOCIAL": {
+      "n": 24,
+      "size_confidence": {
+        "valid_n": 23,
+        "missing_n": 1,
+        "low_1_2_n": 10,
+        "median": 3
+      },
+      "price_clarity": {
+        "valid_n": 23,
+        "missing_n": 1,
+        "low_1_2_n": 4,
+        "median": 3
+      }
+    },
+    "EXTERNAL_SITE": {
+      "n": 24,
+      "size_confidence": {
+        "valid_n": 23,
+        "missing_n": 1,
+        "low_1_2_n": 4,
+        "median": 3
+      },
+      "price_clarity": {
+        "valid_n": 21,
+        "missing_n": 3,
+        "low_1_2_n": 3,
+        "median": 4
+      }
+    }
+  },
+  "conditional": {
+    "promotion_understanding": {
+      "eligible_n": 31,
+      "counts": {
+        "EASY": 21,
+        "NO_RECALL": 1,
+        "UNCLEAR": 9
+      }
+    },
+    "cancel_outcome": {
+      "eligible_n": 17,
+      "counts": {
+        "CANCELLED_CONFIRMED": 6,
+        "NOT_STOPPED": 4,
+        "NO_RECALL": 2,
+        "PENDING_UNKNOWN": 5
+      }
+    },
+    "return_difficulty": {
+      "eligible_n": 16,
+      "counts": {
+        "NONE": 9,
+        "POLICY_UNCLEAR": 4,
+        "SIZE_UNAVAILABLE": 3
+      }
+    },
+    "payment_uncertainty": {
+      "eligible_n": 25,
+      "counts": {
+        "NO": 20,
+        "NO_RECALL": 1,
+        "YES": 4
+      }
+    }
+  },
+  "note_answered_n": 60
+}

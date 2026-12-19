@@ -31,4 +31,6 @@ P02-02 có ba transcript (36 cặp nguồn câu hỏi/trả lời), một biên 
 
 P02-03 đã hoàn thành: nhóm A nguồn kho/ORD/khách và cập nhật sơ đồ nguồn, nhóm B năm conflict và hai biên bản, nhóm C review/điểm tiếp tục. Tổng hiện tại sáu transcript/72 cặp, ba biên bản, 21 CND Draft và 20 OQ (7 Partially clarified — Proposed, 13 Open). Các dòng P02-02 bên trên mô tả snapshot lúc kết thúc phần cũ, không phải số hiện tại.
 
-[Review P02-03](docs/project-control/REVIEW_P02_03.md) đối chiếu nguồn/trade-off/trạng thái. Khuyến nghị chưa là baseline hoặc tính năng; TTL, quyền/hạn mức, giá/đổi-trả, nguồn đo và kiểm thử cần refine đúng phase. P02-04 và P02-05 chưa bắt đầu, Phase 2 chưa hoàn thành; không tự code hoặc mở phần mới.
+[Review P02-03](docs/project-control/REVIEW_P02_03.md) đối chiếu nguồn/trade-off/trạng thái. Khuyến nghị chưa là baseline hoặc tính năng; TTL, quyền/hạn mức, giá/đổi-trả, nguồn đo và kiểm thử cần refine đúng phase.
+
+P02-04 đang thực hiện theo ba nhóm: A questionnaire/dữ liệu/báo cáo kiểm được; B observation/workshop/pain point và nguồn bổ sung; C review/README/tiến độ. P02-05 chưa bắt đầu, Phase 2 chưa hoàn thành; không tự code hoặc mở phần mới.
