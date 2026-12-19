@@ -3,9 +3,9 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-INIT-004 |
-| Version / ngày | 0.1 / 2026-12-19 |
+| Version / ngày | 0.2 / 2026-12-19 |
 | Trạng thái | Đề xuất mô phỏng, chưa phải quyết định đầu tư hoặc báo giá |
-| Revision | 0.1: phương án, mô hình lợi ích, chi phí và độ nhạy |
+| Revision | 0.1: phương án, mô hình core và độ nhạy; 0.2: liên kết WBS/Feasibility P01-03, giữ nguyên mô hình kinh tế core chưa kiểm chứng |
 
 ## Cơ hội và phạm vi quyết định
 
@@ -48,7 +48,7 @@ Giờ công được giải phóng chỉ tạo năng lực, chưa tự làm gi�
 
 ## Chi phí và phạm vi ước lượng
 
-Ước lượng sơ bộ **chỉ cho core pilot** của [Scope](PROJECT_SCOPE.md), không bao gồm trọn bộ tính năng mở rộng, 76 lượt hoặc toàn bộ tài liệu portfolio. Chưa có WBS hoặc thiết kế để cam kết effort. Đơn giá 100.000 VNĐ/giờ là giá trị quy đổi công sức nội bộ cho bài tập, không phải đơn giá thuê ngoài được khảo sát.
+Ước lượng sơ bộ **chỉ cho core pilot** của [Scope](PROJECT_SCOPE.md), không bao gồm trọn bộ tính năng mở rộng, 76 lượt hoặc toàn bộ tài liệu portfolio. Đây là mô hình khởi tạo P01-01 trước WBS; P01-03 đã bổ sung [WBS toàn scope](WBS.md) và [Feasibility](FEASIBILITY_ANALYSIS.md), nhưng chưa có thiết kế/phân bổ core bottom-up để cam kết effort riêng core. Giữ mô hình bên dưới làm tham chiếu lịch sử, không coi là tổng dự toán full scope. Đơn giá 100.000 VNĐ/giờ là giá trị quy đổi công sức nội bộ cho bài tập, không phải đơn giá thuê ngoài được khảo sát.
 
 | Nhóm công việc | Giờ giả định | Chi phí quy đổi |
 |---|---:|---:|

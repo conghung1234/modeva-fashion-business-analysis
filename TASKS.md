@@ -35,8 +35,9 @@ Bản ghi review/README/trạng thái là nhóm riêng sau hai nhóm nghiệp v�
 - [x] Soạn WBS.md và PROJECT_TIMELINE.md, phân biệt full scope với core 400 giờ.
 - [x] Kiểm số học/phụ thuộc và commit/push nhóm A (6ba9d73).
 - [x] Soạn RISK_REGISTER.md và ASSUMPTIONS_CONSTRAINTS.md.
-- [ ] Kiểm tra và push nhóm B.
-- [ ] Soạn SUCCESS_METRICS.md, GLOSSARY.md, FEASIBILITY_ANALYSIS.md; kiểm tra và push nhóm C.
+- [x] Kiểm tra và push nhóm B (d8be82c).
+- [x] Soạn SUCCESS_METRICS.md, GLOSSARY.md, FEASIBILITY_ANALYSIS.md.
+- [ ] Kiểm tra và push nhóm C.
 - [ ] Rà đủ 18 loại đầu ra Phase 1, đồng bộ Plan/README/trạng thái và push nhóm review cuối.
 
 ## Những phần tiếp theo — Chưa bắt đầu
