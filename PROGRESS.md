@@ -46,4 +46,6 @@ Phiên bản trước đã được xuất bản trong lịch sử Git. Commit �
 
 Đầu phiên repository sạch và local/remote cùng `7f0e4e1fffe7e08c73c5beb02a2bed2ed052d8d0`. Đã đọc đầu vào và tạo nhóm bản ghi mô phỏng; trạng thái trung gian đã push tại 69d352b. Chủ dự án sau đó yêu cầu khôi phục cách làm theo prompt ban đầu (DEC-027), thay thế giới hạn giữ riêng trước đó.
 
-Nhóm khôi phục: đưa lại bản prompt đầy đủ, phần giải thích gốc Phase 1, Plan và bộ 72 câu hỏi P02-01 vào repository; đang kiểm tra trước commit/push. Nhóm bản ghi/biên bản/vấn đề mở của P02-02 sẽ công bố sau kiểm tra. Không gọi mô phỏng là dữ liệu doanh nghiệp thật; chưa baseline FR hoặc thay target BO. Các phần sau chưa bắt đầu; build/test sản phẩm/pilot vẫn Not Run.
+Nhóm khôi phục đã push tại [18f312c](https://github.com/conghung1234/modeva-fashion-business-analysis/commit/18f312c802ad9ec05ca32792c016812564351f08): prompt đầy đủ, phần giải thích gốc Phase 1, Plan và bộ 72 câu hỏi P02-01; local/remote cùng SHA sau push.
+
+Đã tạo INT-001/002/003 cho chủ shop, quản lý và bán hàng: mỗi bản có 12 câu hỏi nguồn, 12 đoạn trả lời mô phỏng, ghi chú BA tách riêng và mã candidate/vấn đề cần tổng hợp. Đang kiểm trước commit/push nhóm bản ghi. Biên bản đầu, bản đồ nguồn và Open Questions Log chưa hoàn tất. Không gọi mô phỏng là dữ liệu doanh nghiệp thật; chưa baseline FR hoặc thay target BO. Các phần sau chưa bắt đầu; build/test sản phẩm/pilot vẫn Not Run.
