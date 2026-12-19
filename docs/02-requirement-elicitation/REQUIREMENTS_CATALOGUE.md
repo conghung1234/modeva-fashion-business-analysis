@@ -1148,7 +1148,7 @@ Tổng **80 yêu cầu cấp catalogue**, không gồm BO/CND/OQ/PP và không c
 ### NFR-008 — Responsive và accessibility cơ bản
 
 - **Classification / Status / Evidence:** NFR / Needs clarification / Simulated.
-- **Description:** Luồng core dùng được trên desktop/tablet/mobile, có nhãn trường, focus/keyboard và lỗi/loading/empty rõ; không dùng màu làm tín hiệu duy nhất; tiêu chí chi tiết chốt Phase 7.
+- **Description:** Luồng core dùng được trên desktop/tablet/mobile, có nhãn trường, focus/keyboard và lỗi/loading/empty rõ; không dùng màu làm tín hiệu duy nhất; tiêu chí chi tiết chốt Phase 7. Hành động quan trọng có bước xác nhận hiển thị tác động, không chỉ nút đồng ý chung chung.
 - **Source:** [MASTER_PROMPT](../project-control/MASTER_PROMPT.txt), [PROJECT_SCOPE](../01-project-initiation/PROJECT_SCOPE.md).
 - **Stakeholder:** SH-002;SH-009. **Business Value:** Nhân viên/khách thao tác được ở thiết bị và phương thức nhập phù hợp.
 - **Related Business Objective:** BO-002;BO-003.
@@ -1178,7 +1178,7 @@ Tổng **80 yêu cầu cấp catalogue**, không gồm BO/CND/OQ/PP và không c
 ### NFR-010 — Ngân sách hiệu năng theo tải
 
 - **Classification / Status / Evidence:** NFR / Needs clarification / Simulated.
-- **Description:** Phải xác định và đo ngưỡng phản hồi cho tra cứu, checkout và báo cáo dưới bộ tải/dataset/cấu hình tái lập; chỉ kết luận đạt khi percentile, warm-up và ngưỡng OQ-021 đã chốt, không lấy thao tác nhanh bằng mắt làm bằng chứng.
+- **Description:** Danh sách dữ liệu phải phân trang thay vì tải toàn bộ cho một trang. Phải xác định và đo ngưỡng phản hồi cho tra cứu, checkout và báo cáo dưới bộ tải/dataset/cấu hình tái lập; chỉ kết luận đạt khi percentile, warm-up và ngưỡng OQ-021 đã chốt, không lấy thao tác nhanh bằng mắt làm bằng chứng.
 - **Source:** [MASTER_PROMPT](../project-control/MASTER_PROMPT.txt), [PROJECT_SCOPE](../01-project-initiation/PROJECT_SCOPE.md), [WORKSHOP_NOTES/wsd-006](WORKSHOP_NOTES.md#wsd-006).
 - **Stakeholder:** SH-002;SH-009. **Business Value:** Có căn cứ kiểm tốc độ/khả năng phục vụ thay nhận xét nhanh bằng mắt.
 - **Related Business Objective:** BO-003;BO-005.
@@ -1223,7 +1223,7 @@ Tổng **80 yêu cầu cấp catalogue**, không gồm BO/CND/OQ/PP và không c
 ### NFR-013 — Chạy lại môi trường và dữ liệu
 
 - **Classification / Status / Evidence:** NFR / Proposed / Simulated.
-- **Description:** Ứng dụng phải chạy được theo hướng dẫn Windows/Docker Compose với cấu hình mẫu không secret; migration/seed có thể chạy theo quy trình an toàn, dùng database thật, không hardcode thay dữ liệu.
+- **Description:** Ứng dụng phải chạy được theo hướng dẫn Windows/Docker Compose với cấu hình mẫu .env.example không secret; migration/seed có thể chạy theo quy trình an toàn, dùng database thật, không hardcode thay dữ liệu.
 - **Source:** [MASTER_PROMPT](../project-control/MASTER_PROMPT.txt), [PROJECT_SCOPE](../01-project-initiation/PROJECT_SCOPE.md).
 - **Stakeholder:** SH-002;SH-009. **Business Value:** Người khác tái lập demo được, tránh dữ liệu hoặc cấu hình chỉ có trên máy soạn.
 - **Related Business Objective:** BO-002;BO-009.

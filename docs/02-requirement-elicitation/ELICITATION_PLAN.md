@@ -3,10 +3,10 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-ELIC-001 |
-| Version / ngày | 0.5 / 2026-12-19 |
+| Version / ngày | 0.6 / 2026-12-19 |
 | Phần | P02-01 |
 | Trạng thái | Kế hoạch mô phỏng, chưa phỏng vấn/quan sát/khảo sát hoặc liên hệ người thật |
-| Revision | 0.1: kế hoạch đầy đủ; 0.2: tạm thu gọn; 0.3: khôi phục đầy đủ; 0.4: tracking P02-03; 0.5: tracking P02-04, không đổi lịch gốc |
+| Revision | 0.1: kế hoạch đầy đủ; 0.2: tạm thu gọn; 0.3: khôi phục; 0.4: tracking P02-03; 0.5: P02-04; 0.6: P02-05, không đổi lịch gốc |
 
 ## Mục đích và ranh giới
 
@@ -149,3 +149,11 @@ Slot S-08 đã đủ **đầu ra mô phỏng**, không phải đã tổ chức k
 | PP-001…009 | [Pain Point Analysis](PAIN_POINT_ANALYSIS.md) | Nối PB/BO/nguồn/candidate/OQ; chưa MoSCoW |
 
 ELSRC trong kế hoạch là nhóm hiện vật cần thu/kiểm khi áp dụng thật, không được tự đổi thành đã thu chỉ vì đã tạo fixture. Nhất là ELSRC-006: minh họa 155 giây công không thay baseline đo. S-09/catalogue P02-05 chưa thực hiện; 21 CND vẫn Draft/Unprioritized, 20 OQ còn 7 Partially clarified — Proposed và 13 Open. Phase 2 chưa đóng.
+
+## Theo dõi kế hoạch sau P02-05
+
+S-09 hoàn thành **đầu ra hợp nhất/phân loại/ưu tiên mô phỏng**: [Catalogue](REQUIREMENTS_CATALOGUE.md), [CSV chuẩn](requirements-catalogue.csv), [MoSCoW](MOSCOW_PRIORITIZATION.md) và [OQ](OPEN_QUESTIONS_LOG.md). Có 80 yêu cầu cấp catalogue (10 BR/9 SHR/41 FR/15 NFR/5 TR), 21 Proposed/59 Needs clarification, truy xuất 21 CND và đủ BO-001…009. Parent, dependencies, source và OQ tách riêng; không coi candidate hoặc câu hỏi là requirement mới.
+
+MoSCoW đề xuất core 68 Must/9 Should/1 Could/2 Won't core là số dòng nhiều tầng, không phải effort/capacity đã duyệt; wishlist/review/stacking đầy đủ vẫn giữ theo phạm vi. Hiện 24 OQ (8 Partially clarified — Proposed, 16 Open, 0 Closed); OQ-016 rõ thêm một phần, chưa chốt core fit 400 giờ. Các snapshot P02-03/04 bên trên không thay thế trạng thái hiện tại.
+
+[Review P02-05](../project-control/REVIEW_P02_05.md) đối chiếu đủ 12 loại hồ sơ Phase 2, ghi lỗi xuất đã sửa và giới hạn. Hoàn thành hồ sơ/review nội bộ không là đã thu nguồn thật, sign-off, đạt BO hoặc qua gate Phase 8; còn đặc tả/thiết kế/validation đúng lượt. Chưa thực hiện P03-01. Toàn bộ câu hỏi/transcript/biên bản vẫn công bố đầy đủ theo chỉ dẫn hiện hành.

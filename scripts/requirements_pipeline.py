@@ -264,7 +264,7 @@ def main() -> None:
     parser=argparse.ArgumentParser()
     parser.add_argument('--write',action='store_true')
     parser.add_argument('--check',action='store_true')
-    parser.add_argument('--include-moscow',action='store_true',help='Also render/check the prioritization view')
+    parser.add_argument('--include-moscow',action='store_true',help=argparse.SUPPRESS)
     args=parser.parse_args()
     if args.write == args.check:
         parser.error('Choose --write or --check')
@@ -281,16 +281,17 @@ def main() -> None:
         path.write_text(output,encoding='utf-8',newline='\n')
     else:
         assert path.read_text(encoding='utf-8') == output, 'Markdown differs from canonical CSV'
-    if args.include_moscow:
-        output=moscow(rows)
-        path=OUT/'MOSCOW_PRIORITIZATION.md'
-        table=output.split('## Lý do và hệ quả hoãn cho từng yêu cầu')[1].split('## Điều kiện xem lại')[0]
-        rendered=re.findall(r'^\| \[((?:BR|SHR|FR|NFR|TR)-\d{3})\]',table,re.M)
-        assert rendered==[r['Requirement_ID'] for r in rows], 'MoSCoW rows missing, duplicated or reordered'
-        if args.write:
-            path.write_text(output,encoding='utf-8',newline='\n')
-        else:
-            assert path.read_text(encoding='utf-8')==output, 'MoSCoW differs from CSV'
+    # Both views are mandatory now that the prioritization increment is complete.
+    # The old --include-moscow flag remains accepted for recorded commands.
+    output=moscow(rows)
+    path=OUT/'MOSCOW_PRIORITIZATION.md'
+    table=output.split('## Lý do và hệ quả hoãn cho từng yêu cầu')[1].split('## Điều kiện xem lại')[0]
+    rendered=re.findall(r'^\| \[((?:BR|SHR|FR|NFR|TR)-\d{3})\]',table,re.M)
+    assert rendered==[r['Requirement_ID'] for r in rows], 'MoSCoW rows missing, duplicated or reordered'
+    if args.write:
+        path.write_text(output,encoding='utf-8',newline='\n')
+    else:
+        assert path.read_text(encoding='utf-8')==output, 'MoSCoW differs from CSV'
     print(f'Passed: {len(rows)} requirements; classes={dict(Counter(r["Classification"] for r in rows))}; '
           f'priorities={dict(Counter(r["Priority"] for r in rows))}; statuses={dict(Counter(r["Status"] for r in rows))}; '
           '19 fields/source anchors/21 CND/BO coverage/parent layers/dependency DAG/Must prerequisites; documentation only.')

@@ -2,7 +2,7 @@
 
 A simulated software development project for a **Business Analyst Intern portfolio**, focused on business analysis, requirements traceability, and evidence-based delivery.
 
-**Current status:** Phase 1 and P02-01 through P02-04 have completed internal deliverables and review. Phase 2 includes six source records, three meeting minutes, five conflict analyses, 80 synthetic survey rows (72 eligible), seven paper walkthroughs, three role-play workshops, and nine pain points. P02-05 catalogue, classification, and MoSCoW work is in progress. Business metrics, stakeholder scores, effort, and conclusions remain assumed or simulated, not validated by a real business. Application development and product testing have not started; there is no live demo yet.
+**Current status:** Phase 1 and Phase 2 through P02-05 have completed internal deliverables and review. The catalogue contains 80 simulated requirements (10 BR, 9 SHR, 41 FR, 15 NFR, 5 TR): 21 Proposed and 59 Needs clarification. All 12 Phase 2 artifact types are present, with 24 open-question records (8 partially clarified, 16 Open, none Closed). Core priorities and capacity remain proposed; business assumptions and outcomes remain unverified. P03-01, application development, product testing, and the Phase 8 gate have not started; there is no live demo yet.
 
 MODEVA is a fictional Vietnamese fashion store. The project will examine fragmented sales channels, inventory by size and color, order handling, promotions, returns, and management reporting. Stakeholders, survey data, and business figures will be explicitly identified as simulated.
 
@@ -59,6 +59,12 @@ This is an AI-assisted learning and portfolio project, not evidence of employmen
 - [Pain point analysis](docs/02-requirement-elicitation/PAIN_POINT_ANALYSIS.md)
 - [P02-04 review and Phase 2 coverage](docs/project-control/REVIEW_P02_04.md)
 
-These are authored simulations, not interviews with real customers. The 21 candidate needs are Draft/Unprioritized; 13 issues are Open and 7 are Partially clarified — Proposed, with none Closed. Recommendations and business targets remain unverified in a real business.
+These are authored simulations, not interactions with real customers. The 21 source candidates remain trace records; catalogue requirements have separate proposed priorities and statuses. Eight of 24 issues are Partially clarified — Proposed, 16 are Open, and none Closed. Requirements and business targets have not been approved or validated by a real business.
 
 From the repository root, run `python -X utf8 scripts/survey_pipeline.py --check` to verify data and report consistency, and `python -X utf8 scripts/check_documents.py` to check local links, IDs, and encoding. These standard-library scripts were run with Python 3.14. The pipeline's `--write` option regenerates CSV/JSON/report from the documented seed and weights; it does not collect new responses. See the questionnaire and review for limitations; these checks are not product tests.
+
+- [Requirements catalogue](docs/02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md) and [canonical CSV](docs/02-requirement-elicitation/requirements-catalogue.csv)
+- [MoSCoW decisions and deferral impacts](docs/02-requirement-elicitation/MOSCOW_PRIORITIZATION.md)
+- [P02-05 review and full Phase 2 coverage](docs/project-control/REVIEW_P02_05.md)
+
+Run `python -X utf8 scripts/requirements_pipeline.py --check` to validate the CSV, source links, dependency/parent traces, and both generated views. Edit the CSV and run `--write` to regenerate the catalogue and MoSCoW together. These are documentation checks, not implementation or product test evidence. Continue with P03-01 only when requested.

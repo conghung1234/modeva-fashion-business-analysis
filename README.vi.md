@@ -2,7 +2,7 @@
 
 Dự án mô phỏng phục vụ học tập và portfolio ứng tuyển **Business Analyst Intern**. Trọng tâm là phân tích nghiệp vụ, tính nhất quán tài liệu và khả năng truy xuất yêu cầu.
 
-**Trạng thái hiện tại:** Phase 1 và P02-01…04 đã hoàn thành đầu ra/review nội bộ. Phase 2 có sáu bản ghi nguồn, ba biên bản, năm phân tích xung đột; survey 80 dòng tổng hợp/72 đủ điều kiện, bảy walkthrough giấy, ba workshop role-play và chín pain point. P02-05 đang thực hiện catalogue/phân loại/MoSCoW. Số liệu kinh doanh, điểm stakeholder, effort và kết luận vẫn là giả định/mô phỏng chưa được doanh nghiệp thật xác nhận. Chưa lập trình ứng dụng, chưa có kết quả kiểm thử sản phẩm hoặc website demo.
+**Trạng thái hiện tại:** Phase 1 và Phase 2 đến P02-05 đã đủ đầu ra/review nội bộ. Catalogue có 80 yêu cầu mô phỏng (10 BR, 9 SHR, 41 FR, 15 NFR, 5 TR): 21 Proposed/59 Needs clarification. Đủ 12 loại hồ sơ Phase 2; còn 24 OQ (8 rõ thêm một phần, 16 Open, 0 Closed). Core/priority/capacity vẫn là đề xuất, giả định và kết quả kinh doanh chưa xác thực. P03-01, code ứng dụng, kiểm thử sản phẩm và gate Phase 8 chưa thực hiện; chưa có website demo.
 
 MODEVA là cửa hàng thời trang giả định tại Việt Nam. Bài toán dự kiến bao gồm các kênh bán hàng phân tán, tồn kho theo size/màu, đơn hàng, khuyến mãi, đổi trả và báo cáo. Mọi stakeholder, khảo sát và số liệu giả lập sẽ được ghi nhãn mô phỏng.
 
@@ -59,6 +59,12 @@ Dự án được xây dựng với sự hỗ trợ của AI, không đại di�
 - [Phân tích pain point](docs/02-requirement-elicitation/PAIN_POINT_ANALYSIS.md)
 - [Review P02-04 và coverage Phase 2](docs/project-control/REVIEW_P02_04.md)
 
-Đây là mô phỏng do người soạn tạo, không phải phỏng vấn khách hàng thật. 21 nhu cầu vẫn Draft/Unprioritized; 13 vấn đề Open, 7 Partially clarified — Proposed, 0 Closed. Khuyến nghị và target chưa được kiểm chứng ở doanh nghiệp thật.
+Đây là nguồn mô phỏng do người soạn tạo, không phải tương tác với khách hàng thật. 21 CND được giữ để truy nguồn; các yêu cầu catalogue có priority/trạng thái riêng. Trong 24 OQ có 8 Partially clarified — Proposed, 16 Open, 0 Closed. Yêu cầu và target chưa được doanh nghiệp thật phê duyệt hoặc xác thực.
 
 Kiểm lại dữ liệu/báo cáo bằng `python -X utf8 scripts/survey_pipeline.py --check`; kiểm link/ID/encoding bằng `python -X utf8 scripts/check_documents.py`. Chạy từ thư mục repository với Python 3.14 như môi trường đã dùng; chỉ dùng thư viện chuẩn. `--write` của pipeline sinh lại CSV/JSON/báo cáo từ seed/trọng số, không phải thu khảo sát mới. Chi tiết và giới hạn tại questionnaire/review; các kiểm này không thay test sản phẩm.
+
+- [Requirements Catalogue](docs/02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md) và [CSV nguồn chỉnh sửa](docs/02-requirement-elicitation/requirements-catalogue.csv)
+- [MoSCoW, lý do và hệ quả hoãn](docs/02-requirement-elicitation/MOSCOW_PRIORITIZATION.md)
+- [Review P02-05 và đủ hồ sơ Phase 2](docs/project-control/REVIEW_P02_05.md)
+
+Chạy `python -X utf8 scripts/requirements_pipeline.py --check` để kiểm CSV, nguồn, parent/dependencies và hai bản sinh. Sửa CSV rồi chạy `--write` để sinh lại catalogue/MoSCoW cùng nhau. Đây là kiểm tài liệu, không phải bằng chứng đã triển khai hoặc kiểm thử sản phẩm. Chỉ tiếp tục P03-01 khi người dùng yêu cầu.

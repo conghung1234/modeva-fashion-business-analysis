@@ -1,6 +1,6 @@
 # Tiến độ MODEVA
 
-Ngày cập nhật: 2026-12-19. **Phase 1 và P02-01…04 đủ đầu ra/review nội bộ; P02-05 đang thực hiện.** Tiếp tục công bố đầy đủ theo prompt ban đầu, ghi rõ dữ liệu mô phỏng. Đây không phải phê duyệt khách hàng thật hoặc đủ điều kiện code trước gate Phase 8.
+Ngày cập nhật: 2026-12-19. **Phase 1 và Phase 2 (đến P02-05) đủ đầu ra/review nội bộ; P03-01 chưa bắt đầu.** Tiếp tục công bố đầy đủ theo prompt ban đầu, ghi rõ dữ liệu mô phỏng. Đây không phải phê duyệt khách hàng thật hoặc đủ điều kiện code trước gate Phase 8.
 
 Đã soạn Overview, Problem Statement và Business Objectives: 9 vấn đề PB liên kết 9 BO; các baseline được ghi rõ là giả định chưa đo. Đã tham khảo tài liệu chính thức Shopify về biến thể/trạng thái tồn và GHN về giao hàng–thu hộ–đối soát; không dùng các nguồn đó để chứng minh tỷ lệ lỗi hoặc hiệu quả của MODEVA.
 
@@ -74,7 +74,7 @@ Nhóm C: [Review P02-04](docs/project-control/REVIEW_P02_04.md), Plan/README/ti�
 
 Không có blocker tài liệu để đề xuất P02-05 khi được giao; chưa thực hiện phần đó. Không khảo sát/quan sát/workshop người thật, không chứng minh baseline/BO hoặc chốt policy còn thiếu. Build/test/UAT/pilot sản phẩm vẫn Not Run. Dừng sau P02-04.
 
-## P02-05 — Đang thực hiện
+## P02-05 — Hoàn thành đầu ra và review nội bộ
 
 Đầu phiên Git sạch, local/remote main cùng `84d629db69e75ae66fb5ba4dc4ff04241aa7ebf0`. Người dùng giao đúng P02-05, giữ đầy đủ nội dung theo prompt, mô phỏng và push từng nhóm đã kiểm tra.
 
@@ -82,4 +82,8 @@ Nhóm A: CSV nguồn chỉnh sửa 80 dòng/19 trường và catalogue sinh từ
 
 Rà lại bản sinh Markdown phát hiện loop xuất lặp cả catalogue trong mỗi nhóm. CSV vẫn 80 ID duy nhất; đã sửa bộ lọc phân loại, kiểm mỗi ID/anchor xuất đúng một lần và đúng nhóm, thêm guard duplicate anchor cho checker. Bản sửa đã kiểm/push [442a7fc](https://github.com/conghung1234/modeva-fashion-business-analysis/commit/442a7fcab32224dfa5fee0cbb4afe888dbf0fd06), local/remote khớp; không rewrite commit cũ.
 
-Nhóm B: MoSCoW có lý do/BO/hệ quả hoãn/dependency cho đủ 80 ID, phân biệt priority core với nghĩa vụ full scope và capacity chưa được chứng minh. 68 Must/9 Should/1 Could/2 Won't core là số dòng nhiều cấp, không là % effort; riêng FR là 30/8/1/2. OQ-016 rõ một phần về đề xuất ưu tiên, chưa Approved: hiện 24 OQ (8 partial/16 Open/0 Closed). Source Map/action có handoff ghi sau, không sửa lời phỏng vấn/họp cũ. Review cuối còn đang thực hiện.
+Nhóm B: MoSCoW có lý do/BO/hệ quả hoãn/dependency cho đủ 80 ID, phân biệt priority core với nghĩa vụ full scope và capacity chưa được chứng minh. 68 Must/9 Should/1 Could/2 Won't core là số dòng nhiều cấp, không là % effort; riêng FR là 30/8/1/2. OQ-016 rõ một phần về đề xuất ưu tiên, chưa Approved: hiện 24 OQ (8 partial/16 Open/0 Closed). Source Map/action có handoff ghi sau, không sửa lời phỏng vấn/họp cũ. Đã kiểm/push [e977fbd](https://github.com/conghung1234/modeva-fashion-business-analysis/commit/e977fbd382f442d008e1eba7f745e542d80e4ec9), local/remote khớp.
+
+Nhóm C: [Review P02-05](docs/project-control/REVIEW_P02_05.md) đủ 12 loại đầu ra Phase 2 và mapping 30 mục website khách/28 mục quản trị của prompt, đồng bộ Plan/README/điểm tiếp tục. Kiểm độc lập số đếm/đúng block/trạng thái và DAG, bảy trường hợp từ chối checker, link/anchor/UTF-8/ID/diff đã chạy; script mặc định kiểm cả catalogue/MoSCoW để không bỏ sót bản ưu tiên. Làm rõ pagination, bước xác nhận tác động và .env.example ở NFR khi rà phạm vi kỹ thuật. Nhóm C được commit riêng sau kiểm; mã cuối tra Git log/remote sau push để tránh tự tham chiếu.
+
+Không có blocker hồ sơ để đề xuất P03-01 khi được giao. Hồ sơ Phase 2 đủ không đồng nghĩa khách hàng phê duyệt, baseline thật, core fit effort, hoàn thành Phase 4 hoặc qua gate code. 59 dòng còn Needs clarification/24 OQ chưa đóng tiếp tục theo dõi đúng mốc. App build/test/UAT/pilot và Phase 8 gate Not Run; chưa thực hiện P03-01. Dừng sau P02-05.

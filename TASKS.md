@@ -79,14 +79,14 @@ Bản ghi review/README/trạng thái là nhóm riêng sau hai nhóm nghiệp v�
 - [x] Cập nhật sơ đồ nguồn/OQ, kiểm tra và push nhóm B (0aa600c), local/remote trùng SHA.
 - [x] Review sáu đầu ra, đồng bộ trạng thái/README/điểm tiếp tục; nhóm C commit riêng sau kiểm tra, xác minh Git sau push.
 
-## P02-05 — Đang thực hiện
+## P02-05 — Hoàn thành đầu ra và review nội bộ
 
 - [x] Đọc prompt, nguồn P02-01…04, scope và kiểm Git local/remote.
 - [x] Hợp nhất CSV/catalogue, đủ trường/loại, ID và source/BO/CND/OQ.
 - [x] Kiểm tra và push nhóm A catalogue/câu hỏi mới (ebc8f3a); sửa lỗi xuất lặp Markdown và thêm guard đúng nhóm/anchor (442a7fc), cả hai local/remote khớp.
 - [x] Soạn MoSCoW có lý do/hệ quả hoãn, kiểm dependencies và nêu rõ core/capacity chưa được chấp nhận.
-- [ ] Bổ sung mapping/source/action/OQ, kiểm và push nhóm B.
-- [ ] Review đủ 12 loại đầu ra Phase 2, đồng bộ README/tiến độ/điểm tiếp tục và push nhóm C.
+- [x] Bổ sung mapping/source/action/OQ, kiểm và push nhóm B (e977fbd), local/remote khớp.
+- [x] Review đủ 12 loại hồ sơ Phase 2 và 58 mục chức năng prompt; đồng bộ README/tiến độ/điểm tiếp tục, nhóm C commit riêng sau kiểm và xác minh Git sau push.
 
 ## Phần tiếp theo
 
