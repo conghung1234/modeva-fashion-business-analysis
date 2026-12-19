@@ -30,3 +30,4 @@ Sổ gồm quyết định quản lý thực thi và đề xuất nghiệp vụ 
 | DEC-024 | 2026-12-19 | Chi tiết một số hoạt động nguồn được quản lý riêng ngoài repository. | Bản công khai chỉ phản ánh phạm vi và trạng thái được phép công bố. |
 
 | DEC-025 | 2026-12-19 | Chủ dự án yêu cầu giữ riêng cả tài liệu khai thác trực tiếp và tài liệu chuẩn bị cá nhân. | Bản đầy đủ lưu ngoài repository; gỡ nội dung nguồn và hướng dẫn cá nhân khỏi HEAD công khai bằng commit thông thường, không sửa lịch sử remote. |
+| DEC-026 | 2026-12-19 | Thực hiện P02-02; tiếp tục áp dụng chỉ dẫn công bố mới nhất về giữ riêng toàn bộ nhóm tài liệu nguồn trực tiếp. | Chỉ push bản ghi tiến độ/review được phép, không đưa nội dung riêng qua ví dụ, dẫn nguồn chi tiết hoặc bản xuất; chưa làm phần sau. |

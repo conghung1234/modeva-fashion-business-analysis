@@ -1,6 +1,6 @@
 # Tiến độ MODEVA
 
-Ngày cập nhật: 2026-12-19. **Phase 1 đủ hồ sơ/review nội bộ; P02-01 hoàn thành đầu ra theo giới hạn công bố mới. Các phần sau chưa bắt đầu.** Đây không phải phê duyệt khách hàng thật hoặc đủ điều kiện code trước gate Phase 8.
+Ngày cập nhật: 2026-12-19. **Phase 1 và P02-01 đủ đầu ra/review nội bộ; P02-02 đang thực hiện theo yêu cầu mới.** Giữ nguyên giới hạn công bố mới nhất: tài liệu nguồn trực tiếp và tài liệu cá nhân giữ riêng. Đây không phải phê duyệt khách hàng thật hoặc đủ điều kiện code trước gate Phase 8.
 
 Đã soạn Overview, Problem Statement và Business Objectives: 9 vấn đề PB liên kết 9 BO; các baseline được ghi rõ là giả định chưa đo. Đã tham khảo tài liệu chính thức Shopify về biến thể/trạng thái tồn và GHN về giao hàng–thu hộ–đối soát; không dùng các nguồn đó để chứng minh tỷ lệ lỗi hoặc hiệu quả của MODEVA.
 
@@ -41,3 +41,9 @@ Theo giới hạn công bố mới của chủ dự án, tài liệu nguồn chi
 [Review công khai P02-01](docs/project-control/REVIEW_P02_01.md) chỉ ghi trạng thái và phạm vi được phép. Nhóm trạng thái cuối được commit/push riêng sau nhóm điều chỉnh; mã chứa chính bản ghi tra bằng Git log/remote, tránh mã tự tham chiếu. Không có blocker để tiếp tục khi được giao phần kế; không tự mở phần mới. Build/test sản phẩm/pilot vẫn Not Run.
 
 Phiên bản trước đã được xuất bản trong lịch sử Git. Commit điều chỉnh chỉ thay đổi HEAD hiện tại; chưa rewrite hoặc xóa lịch sử remote. Không coi việc gỡ file khỏi HEAD là đã xóa mọi bản lịch sử.
+
+## P02-02 — Đang thực hiện
+
+Đầu phiên repository sạch và local/remote cùng `7f0e4e1fffe7e08c73c5beb02a2bed2ed052d8d0`. Đã kiểm đầu vào tại nơi lưu riêng và hoàn thiện nhóm bản ghi nguồn đầu tiên ở ngoài cây Git. Đang tổng hợp hồ sơ hỗ trợ và kiểm tra truy xuất tại nơi lưu riêng, chưa hoàn thành toàn phần.
+
+Chỉ ghi trạng thái công việc được phép công bố; không chèn nội dung, trích dẫn, mã đoạn nguồn hoặc đường dẫn máy cá nhân vào bản công khai. Không thay BO/ASM thành dữ liệu doanh nghiệp thật, không công bố requirement mới chưa được tổng hợp đúng phần. Các phần sau chưa bắt đầu, build/test sản phẩm/pilot vẫn Not Run.

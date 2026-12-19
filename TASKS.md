@@ -49,6 +49,14 @@ Bản ghi review/README/trạng thái là nhóm riêng sau hai nhóm nghiệp v�
 - [x] Hoàn thiện tài liệu riêng và review phần này tại nơi lưu riêng.
 - [x] Đồng bộ trạng thái cuối và review công khai; xuất bản nhóm trạng thái riêng, không chuyển phần tiếp theo tự động.
 
+## P02-02 — Đang thực hiện
+
+- [x] Đọc prompt, kiểm đầu vào riêng và Git local/remote đồng bộ.
+- [x] Tạo nhóm bản ghi nguồn đầu tiên ngoài repository và kiểm liên kết với nguồn chuẩn.
+- [ ] Hoàn thiện hồ sơ hỗ trợ và truy xuất nguồn tại nơi lưu riêng.
+- [ ] Review nội bộ nội dung/trạng thái, kiểm không đưa nội dung riêng vào public.
+- [ ] Cập nhật trạng thái cuối và push hiện vật công khai được phép, không tự mở phần sau.
+
 ## Phần tiếp theo
 
 Các phần tiếp theo chưa bắt đầu; chỉ mở khi chủ dự án yêu cầu, tiếp tục giữ giới hạn công bố.
