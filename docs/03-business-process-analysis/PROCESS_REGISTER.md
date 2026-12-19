@@ -47,7 +47,8 @@ NFR-001…015 là ràng buộc xuyên luồng phù hợp, dù không lặp mọi
 
 ## Quy ước ID và hiện vật cho các lượt BPMN sau
 
-- Giữ PROC-001…015, không renumber theo thứ tự vẽ. Mỗi quy trình có ASIS và TOBE, version riêng; tên dự kiến `PROC-001_ASIS.bpmn`/`PROC-001_TOBE.bpmn`, xuất cùng gốc SVG hoặc PNG. Các file này **Planned**, chưa tạo hoặc kiểm tương thích ở P03-01.
+- Giữ PROC-001…015, không renumber theo thứ tự vẽ. PR-001…015 trong tên file gợi ý của các prompt BPMN ánh xạ1:1 sang PROC cùng phần số, không là15 quy trình khác. Dùng Process ID canonical PROC trong nội dung và trace; không nhân tài liệu để giữ hai bộ ID.
+- Mỗi quy trình có ASIS và TOBE, version riêng; đường dẫn dự kiến `diagrams/bpmn/PROC-001/as-is.bpmn`, `to-be.bpmn` và preview cùng gốc; mô tả tại `docs/03-business-process-analysis/processes/PROC-001.md`. Các file này **Planned**, chưa tạo hoặc kiểm tương thích ở P03-01. Đây là ánh xạ tên tương đương theo quy tắc file gợi ý, không thay phạm vi ba quy trình của P03-02.
 - ID phần tử dự kiến: `PROC001_ASIS_Task_01`, `PROC001_TOBE_Gateway_01`, `..._Flow_01`, `..._Pool_Shop`, `..._Lane_Warehouse`; duy nhất trong XML, nhãn tiếng Việt có động từ/đối tượng.
 - Mỗi mô hình kèm mục tiêu/actor/trigger/input/output/preconditions/main/alternative/exception/postconditions/rule notes/pain points/improvements; source/BO/requirement/OQ phải truy được. Rule notes còn Proposed, không tạo BRL giả.
 - Dùng một pool shop và lane theo trách nhiệm cho vận hành nội bộ; khách, carrier/payment mock là participant khác khi có tương tác. Chủ shop kiêm Admin không biến thành hai người độc lập. Không tạo lane cho Excel hoặc cho “phê duyệt độc lập” chưa có người.

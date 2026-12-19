@@ -2,7 +2,7 @@
 
 Dự án mô phỏng phục vụ học tập và portfolio ứng tuyển **Business Analyst Intern**. Trọng tâm là phân tích nghiệp vụ, tính nhất quán tài liệu và khả năng truy xuất yêu cầu.
 
-**Trạng thái hiện tại:** Phase 1 và Phase 2 đến P02-05 đã đủ đầu ra/review nội bộ. Catalogue có 80 yêu cầu mô phỏng (10 BR, 9 SHR, 41 FR, 15 NFR, 5 TR): 21 Proposed/59 Needs clarification. Đủ 12 loại hồ sơ Phase 2; còn 24 OQ (8 rõ thêm một phần, 16 Open, 0 Closed). Core/priority/capacity vẫn là đề xuất, giả định và kết quả kinh doanh chưa xác thực. P03-01 đang thực hiện phân tích quy trình. Code ứng dụng, kiểm thử sản phẩm và gate Phase 8 chưa thực hiện; chưa có website demo.
+**Trạng thái hiện tại:** Phase 1, Phase 2 và P03-01 đã đủ đầu ra/review nội bộ. Có15 quy trình tổng quan mô phỏng,12 GAP/12 BPI, sáu proto-persona, ba journey và context diagram xem được. BPMN chi tiết bắt đầu ở P03-02 khi được giao. Catalogue80 yêu cầu vẫn Proposed/Needs clarification (59 cần làm rõ),24 OQ chưa đóng (8 rõ một phần/16 Open). Chưa code ứng dụng, kiểm thử sản phẩm, gate Phase8 hoặc website demo.
 
 MODEVA là cửa hàng thời trang giả định tại Việt Nam. Bài toán dự kiến bao gồm các kênh bán hàng phân tán, tồn kho theo size/màu, đơn hàng, khuyến mãi, đổi trả và báo cáo. Mọi stakeholder, khảo sát và số liệu giả lập sẽ được ghi nhãn mô phỏng.
 
@@ -67,4 +67,14 @@ Kiểm lại dữ liệu/báo cáo bằng `python -X utf8 scripts/survey_pipelin
 - [MoSCoW, lý do và hệ quả hoãn](docs/02-requirement-elicitation/MOSCOW_PRIORITIZATION.md)
 - [Review P02-05 và đủ hồ sơ Phase 2](docs/project-control/REVIEW_P02_05.md)
 
-Chạy `python -X utf8 scripts/requirements_pipeline.py --check` để kiểm CSV, nguồn, parent/dependencies và hai bản sinh. Sửa CSV rồi chạy `--write` để sinh lại catalogue/MoSCoW cùng nhau. Đây là kiểm tài liệu, không phải bằng chứng đã triển khai hoặc kiểm thử sản phẩm. Chỉ tiếp tục P03-01 khi người dùng yêu cầu.
+Chạy `python -X utf8 scripts/requirements_pipeline.py --check` để kiểm CSV, nguồn, parent/dependencies và hai bản sinh. Sửa CSV rồi chạy `--write` để sinh lại catalogue/MoSCoW cùng nhau. Đây là kiểm tài liệu, không phải bằng chứng đã triển khai hoặc kiểm thử sản phẩm. Chỉ tiếp tục P03-02 khi người dùng yêu cầu.
+
+## Phân tích quy trình mô phỏng
+
+- [Danh mục và quy ước BPMN](docs/03-business-process-analysis/PROCESS_REGISTER.md), [AS-IS/TO-BE tổng quan và RCA](docs/03-business-process-analysis/PROCESS_ANALYSIS.md)
+- [GAP và hướng cải tiến](docs/03-business-process-analysis/GAP_ANALYSIS.md)
+- [Proto-persona](docs/03-business-process-analysis/PERSONAS.md), [hành trình khách hàng](docs/03-business-process-analysis/CUSTOMER_JOURNEY.md)
+- [Ranh giới hệ thống](docs/03-business-process-analysis/SYSTEM_BOUNDARY.md), [context PNG](diagrams/architecture/context.png), [SVG](diagrams/architecture/context.svg), [Mermaid](diagrams/architecture/context.mmd)
+- [Review P03-01 và giới hạn](docs/project-control/REVIEW_P03_01.md)
+
+Chạy `python -X utf8 scripts/process_pipeline.py --check`, `python -X utf8 scripts/check_process_artifacts.py` và `python -X utf8 scripts/render_context.py --check` để kiểm bản sinh, trace giữa tài liệu và context. Renderer dùng Pillow/font Segoe UI Windows, đã chạy với Pillow12.3.0; sửa JSON nguồn rồi dùng `--write` tương ứng để sinh lại. Đây là script tài liệu, không phải ứng dụng hoặc kết quả thực thi BPMN. Context không là BPMN; file AS-IS/TO-BE chi tiết còn Planned.

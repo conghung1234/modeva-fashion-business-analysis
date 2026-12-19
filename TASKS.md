@@ -88,14 +88,14 @@ Bản ghi review/README/trạng thái là nhóm riêng sau hai nhóm nghiệp v�
 - [x] Bổ sung mapping/source/action/OQ, kiểm và push nhóm B (e977fbd), local/remote khớp.
 - [x] Review đủ 12 loại hồ sơ Phase 2 và 58 mục chức năng prompt; đồng bộ README/tiến độ/điểm tiếp tục, nhóm C commit riêng sau kiểm và xác minh Git sau push.
 
-## P03-01 — Đang thực hiện
+## P03-01 — Hoàn thành đầu ra và review nội bộ
 
 - [x] Đọc prompt, nguồn Phase2/Scope và kiểm Git local/remote.
 - [x] Lập15 Process ID, register và phân tích AS-IS/TO-BE tổng quan đủ trường/source/trace, RCA và quy ước BPMN.
 - [x] Kiểm tra và push nhóm A register/analysis (4b5c593), local/remote khớp.
 - [x] Soạn GAP/cải tiến, persona/journey mô phỏng và boundary/context diagram xem được.
-- [ ] Kiểm số học/trace/luồng dữ liệu/hiển thị và push nhóm B.
-- [ ] Review toàn P03-01, đồng bộ README/tiến độ/điểm tiếp tục và push nhóm C.
+- [x] Kiểm số học/trace/luồng dữ liệu/hiển thị và push nhóm B (fd08bdd), local/remote khớp.
+- [x] Review toàn P03-01, giữ PR↔PROC alias rõ và đủ nội dung, đồng bộ README/tiến độ/điểm tiếp tục; nhóm C commit riêng sau kiểm, xác minh Git sau push.
 
 ## Phần tiếp theo
 

@@ -1,6 +1,6 @@
 # Tiến độ MODEVA
 
-Ngày cập nhật: 2026-12-19. **Phase 1 và Phase 2 (đến P02-05) đủ đầu ra/review nội bộ; P03-01 đang thực hiện.** Tiếp tục công bố đầy đủ theo prompt ban đầu, ghi rõ dữ liệu mô phỏng. Đây không phải phê duyệt khách hàng thật hoặc đủ điều kiện code trước gate Phase 8.
+Ngày cập nhật: 2026-12-19. **Phase 1, Phase 2 và P03-01 đủ đầu ra/review nội bộ; P03-02 chưa bắt đầu.** Tiếp tục công bố đầy đủ theo prompt ban đầu, ghi rõ dữ liệu mô phỏng. Đây không phải phê duyệt khách hàng thật hoặc đủ điều kiện code trước gate Phase 8.
 
 Đã soạn Overview, Problem Statement và Business Objectives: 9 vấn đề PB liên kết 9 BO; các baseline được ghi rõ là giả định chưa đo. Đã tham khảo tài liệu chính thức Shopify về biến thể/trạng thái tồn và GHN về giao hàng–thu hộ–đối soát; không dùng các nguồn đó để chứng minh tỷ lệ lỗi hoặc hiệu quả của MODEVA.
 
@@ -88,10 +88,14 @@ Nhóm C: [Review P02-05](docs/project-control/REVIEW_P02_05.md) đủ 12 loại 
 
 Không có blocker hồ sơ để đề xuất P03-01 khi được giao. Hồ sơ Phase 2 đủ không đồng nghĩa khách hàng phê duyệt, baseline thật, core fit effort, hoàn thành Phase 4 hoặc qua gate code. 59 dòng còn Needs clarification/24 OQ chưa đóng tiếp tục theo dõi đúng mốc. App build/test/UAT/pilot và Phase 8 gate Not Run; chưa thực hiện P03-01. Dừng sau P02-05.
 
-## P03-01 — Đang thực hiện
+## P03-01 — Hoàn thành đầu ra và review nội bộ
 
 Đầu phiên Git sạch, main local/remote cùng `26b0f8b55840fafc454e731ba77b28c8a52ddd4b`. Người dùng giao đúng P03-01, giữ đủ prompt/mô phỏng và commit/push từng nhóm đã kiểm tra.
 
 Nhóm A: PROCESS_REGISTER và PROCESS_ANALYSIS cho15 PROC-001…015, JSON nguồn và script tài liệu tái sinh/kiểm. Mỗi quy trình đủ nhóm mô tả từ prompt, AS-IS tách quy trình số chưa tồn tại với cách đáp ứng thủ công, TO-BE Proposed, source/BO/PP/FR/OQ; có9 chuỗi giả thuyết RCA và hướng cải tiến. Bao phủ41 FR/9 BO/9 PP. Quy ước BPMN tham chiếu tài liệu/schema OMG; chưa tạo30 sơ đồ BPMN hoặc code. Đã kiểm/push [4b5c593](https://github.com/conghung1234/modeva-fashion-business-analysis/commit/4b5c593376c737df1cec3e08f348d624ab55e5f9), local/remote khớp.
 
-Nhóm B: GAP_ANALYSIS với12 GAP/12 BPI Proposed, sáu proto-persona không có dữ liệu định danh thật, ba customer journey có AS-IS/TO-BE tách riêng, SYSTEM_BOUNDARY và CTX-001. Context có một hệ thống/sáu nhóm trao đổi/12 luồng dữ liệu, bao phủ9 SH; không biểu diễn hàng/tiền thật hoặc API production. JSON cùng script sinh SVG/PNG/Mermaid; đã kiểm XML, endpoint/trace/độ rộng nhãn và mở PNG để review bố cục. Các checker kiểm đủ sáu file/ID/nguồn/thống kê ví dụ và24 OQ giữ nguyên8 partial/16 Open; catalogue80 dòng không đổi. Review/README/điểm tiếp tục còn đang thực hiện.
+Nhóm B: GAP_ANALYSIS với12 GAP/12 BPI Proposed, sáu proto-persona không có dữ liệu định danh thật, ba customer journey có AS-IS/TO-BE tách riêng, SYSTEM_BOUNDARY và CTX-001. Context có một hệ thống/sáu nhóm trao đổi/12 luồng dữ liệu, bao phủ9 SH; không biểu diễn hàng/tiền thật hoặc API production. JSON cùng script sinh SVG/PNG/Mermaid; đã kiểm XML, endpoint/trace/độ rộng nhãn và mở PNG để review bố cục. Các checker kiểm đủ sáu file/ID/nguồn/thống kê ví dụ và24 OQ giữ nguyên8 partial/16 Open; catalogue80 dòng không đổi. Đã kiểm/push [fd08bdd](https://github.com/conghung1234/modeva-fashion-business-analysis/commit/fd08bdd957a80ca4155c81c59b6f6f7fabc45d90), local/remote khớp.
+
+Nhóm C: [Review P03-01](docs/project-control/REVIEW_P03_01.md) đối chiếu sáu tài liệu/context, đủ14 nhóm mô tả cho15 quy trình, RCA/GAP/BPI/persona/journey/nguồn, ranh giới/scope và các giới hạn. Ghi ánh xạ PR trong tên gợi ý prompt sau sang PROC canonical cùng phần số, không tạo hai bộ quy trình. Đồng bộ README/Plan/Tasks/điểm tiếp tục; mã nhóm C tra Git log/remote sau push để tránh tự tham chiếu.
+
+P03-01 đủ đầu ra/review nội bộ, không có blocker tài liệu để đề xuất P03-02 khi được giao. Phase3 chưa hoàn thành: bộ15 AS-IS+15 TO-BE BPMN/XML/BPMNDI/preview và mô tả chi tiết còn Planned ở các phần sau. Không đổi giả định/BO/catalogue/24 OQ, không có sign-off hoặc actual vận hành. App build/test/UAT/pilot và gate Phase8 Not Run. Dừng trước P03-02/code.

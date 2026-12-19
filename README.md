@@ -2,7 +2,7 @@
 
 A simulated software development project for a **Business Analyst Intern portfolio**, focused on business analysis, requirements traceability, and evidence-based delivery.
 
-**Current status:** Phase 1 and Phase 2 through P02-05 have completed internal deliverables and review. The catalogue contains 80 simulated requirements (10 BR, 9 SHR, 41 FR, 15 NFR, 5 TR): 21 Proposed and 59 Needs clarification. All 12 Phase 2 artifact types are present, with 24 open-question records (8 partially clarified, 16 Open, none Closed). Core priorities and capacity remain proposed; business assumptions and outcomes remain unverified. P03-01 process analysis is in progress. Application development, product testing, and the Phase 8 gate have not started; there is no live demo yet.
+**Current status:** Phase 1, Phase 2, and P03-01 have completed internal deliverables and review. Process analysis includes 15 simulated process overviews, 12 gaps/improvements, six proto-personas, three customer journeys, and a viewable system context. Detailed BPMN work starts in P03-02 when requested. The 80-requirement catalogue remains proposed (59 need clarification), with 24 unresolved questions (8 partially clarified, 16 Open). Application development, product testing, and the Phase 8 gate have not started; there is no live demo.
 
 MODEVA is a fictional Vietnamese fashion store. The project will examine fragmented sales channels, inventory by size and color, order handling, promotions, returns, and management reporting. Stakeholders, survey data, and business figures will be explicitly identified as simulated.
 
@@ -67,4 +67,14 @@ From the repository root, run `python -X utf8 scripts/survey_pipeline.py --check
 - [MoSCoW decisions and deferral impacts](docs/02-requirement-elicitation/MOSCOW_PRIORITIZATION.md)
 - [P02-05 review and full Phase 2 coverage](docs/project-control/REVIEW_P02_05.md)
 
-Run `python -X utf8 scripts/requirements_pipeline.py --check` to validate the CSV, source links, dependency/parent traces, and both generated views. Edit the CSV and run `--write` to regenerate the catalogue and MoSCoW together. These are documentation checks, not implementation or product test evidence. Continue with P03-01 only when requested.
+Run `python -X utf8 scripts/requirements_pipeline.py --check` to validate the CSV, source links, dependency/parent traces, and both generated views. Edit the CSV and run `--write` to regenerate the catalogue and MoSCoW together. These are documentation checks, not implementation or product test evidence. Continue with P03-02 only when requested.
+
+## Process analysis (simulated)
+
+- [Process register and BPMN conventions](docs/03-business-process-analysis/PROCESS_REGISTER.md), [AS-IS/TO-BE overview and RCA](docs/03-business-process-analysis/PROCESS_ANALYSIS.md)
+- [Gaps and improvements](docs/03-business-process-analysis/GAP_ANALYSIS.md)
+- [Proto-personas](docs/03-business-process-analysis/PERSONAS.md), [customer journeys](docs/03-business-process-analysis/CUSTOMER_JOURNEY.md)
+- [System boundary](docs/03-business-process-analysis/SYSTEM_BOUNDARY.md), [context PNG](diagrams/architecture/context.png), [SVG](diagrams/architecture/context.svg), [Mermaid](diagrams/architecture/context.mmd)
+- [P03-01 review and limits](docs/project-control/REVIEW_P03_01.md)
+
+Run `python -X utf8 scripts/process_pipeline.py --check`, `python -X utf8 scripts/check_process_artifacts.py`, and `python -X utf8 scripts/render_context.py --check` for the process views, cross-document traces, and context artifacts. The renderer uses Pillow and Windows Segoe UI fonts; it was run with Pillow 12.3.0. Use the respective `--write` option after editing the JSON source. These scripts create/check documentation, not an application or BPMN execution result. The context is not a BPMN diagram; detailed AS-IS/TO-BE files remain Planned.
