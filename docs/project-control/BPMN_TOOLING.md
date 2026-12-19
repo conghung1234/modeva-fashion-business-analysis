@@ -40,3 +40,7 @@ Khi cả ba cặp đã có, bỏ `--process` để kiểm/tạo preview cho cả
 Mọi quy trình nghiệp vụ mô phỏng có `isExecutable=false`; conditionExpression là mô tả điều kiện Proposed, không chương trình chạy. Send task trong AS-IS biểu diễn bước truyền thông tin cho bên ngoài ở mô hình, không khẳng định shop có dịch vụ gửi tự động. Không gọi các probe là product test, security test, UAT hay khách hàng sign-off. Không đặt TTL, hạn mức, số lần login hoặc policy mới chỉ để sơ đồ có giá trị cố định. Giữ OQ theo nguồn.
 
 Checker mặc định yêu cầu evidence editor còn khớp và đủ SVG/PNG. `--structural-only` chỉ dùng khi đang soạn trước bước export/editor; không dùng kết quả đó để báo đã kiểm compatible editor. XSD/source provenance public tại [manifest thực tế](BPMN_TOOLCHAIN_PROVENANCE.json).
+
+## Mở rộng P03-03
+
+[Bootstrap P03-03](../../scripts/build_bpmn_p03_03.py) dùng lại Model tài liệu P03-02, chỉ tạo PROC-004…006 đã được bổ sung theo từng nhóm; dùng `--process PROC-004` tương tự các lệnh trên. Không rebuild PROC-001…003. Modeler/checker đã nhận ID001…006; khi không truyền process sẽ kiểm các cặp đã tồn tại trong phạm vi đó, chưa giả các file Planned. PowerShell schema kiểm mọi file khớp đường dẫn. Để kiểm toàn lượt P03-03, dùng lần lượt004/005/006 sau khi đủ ba cặp. Quy trình thanh toán có thể có thêm pool nguồn thu mock; checker yêu cầu đúng một process nội bộ, các pool khác black-box và message khác pool.

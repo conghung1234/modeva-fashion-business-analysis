@@ -54,7 +54,7 @@ def check(path,require_editor=True):
                 f=by_id[fid];assert f.attrib.get('name'),(path,fid,'missing condition label')
                 assert bool(f.find('b:conditionExpression',N) is not None)==(fid!=node.attrib['default'])
     participants=root.findall('b:collaboration/b:participant',N)
-    assert len(participants)==2 and sum('processRef' in p.attrib for p in participants)==1
+    assert len(participants)>=2 and sum('processRef' in p.attrib for p in participants)==1
     owners={p.attrib['id']:p.attrib['id'] for p in participants}
     shop=next(p.attrib['id'] for p in participants if p.attrib.get('processRef')==pid)
     owners.update({key:shop for key in nodes})
@@ -102,9 +102,12 @@ def check(path,require_editor=True):
             'message_flows':len(root.findall('b:collaboration/b:messageFlow',N)),'status':'Passed'}
 
 def main():
-    parser=argparse.ArgumentParser();parser.add_argument('--process',choices=['PROC-001','PROC-002','PROC-003']);parser.add_argument('--structural-only',action='store_true');args=parser.parse_args()
-    files=sorted((ROOT/'diagrams/bpmn').glob((args.process or 'PROC-00[123]')+'/*.bpmn'))
-    assert len(files)==(2 if args.process else 6),'Expected exactly AS-IS/TO-BE for the requested processes'
+    parser=argparse.ArgumentParser();parser.add_argument('--process',choices=[f'PROC-{n:03}' for n in range(1,7)]);parser.add_argument('--structural-only',action='store_true');args=parser.parse_args()
+    files=sorted((ROOT/'diagrams/bpmn').glob((args.process or 'PROC-00[1-6]')+'/*.bpmn'))
+    assert files,'No published BPMN documents'
+    for directory in {p.parent for p in files}:
+        assert {p.stem for p in files if p.parent==directory}=={'as-is','to-be'},'Expected exactly AS-IS/TO-BE per process'
+    if args.process:assert len(files)==2,'Expected a complete requested process pair'
     for path in files:print(json.dumps(check(path,not args.structural_only),ensure_ascii=False))
     print('Passed BPMN document references/lanes/control flow/reachability/defaults/message pools/DI/node routing'+('/editor evidence/previews' if not args.structural_only else '; editor evidence not required in structural-only mode')+'; not workflow execution or product testing.')
 

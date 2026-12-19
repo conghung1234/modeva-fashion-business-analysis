@@ -109,5 +109,15 @@ Bản ghi review/README/trạng thái là nhóm riêng sau hai nhóm nghiệp v�
 
 ## Phần tiếp theo
 
-- [ ] P03-03: PROC-004 đặt hàng, PROC-005 thanh toán, PROC-006 xác nhận đơn hàng; chưa bắt đầu trong lượt này.
+## P03-03 — Đang thực hiện
+
+- [x] Đọc prompt/nguồn/trạng thái Git, xác nhận phạm vi và mô phỏng.
+- [x] Tạo/kiểm nhóm A PROC-004 XML/BPMNDI/mô tả/preview/evidence; xuất bản riêng sau kiểm, tra mã/push qua Git.
+- [ ] Tạo/kiểm và push nhóm B PROC-005 thanh toán mock.
+- [ ] Tạo/kiểm và push nhóm C PROC-006 xác nhận đơn hàng.
+- [ ] Review/đồng bộ register, README và tiến độ; push nhóm D sau kiểm.
+
+## Phần sau P03-03
+
+- [ ] P03-04; chưa bắt đầu trong lượt này.
 - [ ] Các phần sau theo bộ prompt; chỉ mở khi chủ dự án yêu cầu. DEC-027 thay giới hạn giữ riêng trước đó.

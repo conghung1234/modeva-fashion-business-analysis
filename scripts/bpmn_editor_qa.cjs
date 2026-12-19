@@ -10,7 +10,9 @@ const manifest = JSON.parse(fs.readFileSync(path.join(__dirname, 'bpmn-toolchain
 const cache = process.env.MODEVA_BPMN_CACHE || path.join(process.env.LOCALAPPDATA || process.env.HOME, manifest.cache_directory_name);
 const args = process.argv.slice(2);
 const processArg = args.includes('--process') ? args[args.indexOf('--process') + 1] : null;
-if (processArg && !['PROC-001', 'PROC-002', 'PROC-003'].includes(processArg)) throw new Error('Unknown process');
+const allowed = ['PROC-001', 'PROC-002', 'PROC-003', 'PROC-004', 'PROC-005', 'PROC-006'];
+const published = allowed.filter(pid => fs.existsSync(path.join(root, 'diagrams/bpmn', pid, 'as-is.bpmn')));
+if (processArg && !allowed.includes(processArg)) throw new Error('Unknown process');
 const write = args.includes('--write');
 if (!write && !args.includes('--check')) throw new Error('Choose --write or --check');
 const chrome = process.env.MODEVA_CHROME || 'C:/Program Files/Google/Chrome/Application/chrome.exe';
@@ -25,7 +27,7 @@ const digest = bytes => crypto.createHash('sha256').update(bytes).digest('hex');
     await page.addScriptTag({ path: path.join(cache, 'bpmn-modeler.development.js') });
     await page.evaluate(() => { window.modeler = new window.BpmnJS({ container: '#canvas' }); });
     const preview = await browser.newPage({ viewport: { width: 3500, height: 1800 }, deviceScaleFactor: 1 });
-    for (const pid of processArg ? [processArg] : ['PROC-001', 'PROC-002', 'PROC-003']) {
+    for (const pid of processArg ? [processArg] : published) {
       const directory = path.join(root, 'diagrams/bpmn', pid);
       const records = [];
       for (const variant of ['as-is', 'to-be']) {

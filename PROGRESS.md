@@ -1,6 +1,6 @@
 # Tiến độ MODEVA
 
-Ngày cập nhật: 2026-12-19. **Phase 1, Phase 2, P03-01 và P03-02 đủ đầu ra/review nội bộ; P03-03 chưa bắt đầu.** Tiếp tục công bố đầy đủ theo prompt ban đầu, ghi rõ dữ liệu mô phỏng. Đây không phải phê duyệt khách hàng thật hoặc đủ điều kiện code trước gate Phase 8.
+Ngày cập nhật: 2026-12-19. **Phase 1, Phase 2, P03-01 và P03-02 đủ đầu ra/review nội bộ; P03-03 đang thực hiện.** Tiếp tục công bố đầy đủ theo prompt ban đầu, ghi rõ dữ liệu mô phỏng. Đây không phải phê duyệt khách hàng thật hoặc đủ điều kiện code trước gate Phase 8.
 
 Đã soạn Overview, Problem Statement và Business Objectives: 9 vấn đề PB liên kết 9 BO; các baseline được ghi rõ là giả định chưa đo. Đã tham khảo tài liệu chính thức Shopify về biến thể/trạng thái tồn và GHN về giao hàng–thu hộ–đối soát; không dùng các nguồn đó để chứng minh tỷ lệ lỗi hoặc hiệu quả của MODEVA.
 
@@ -115,3 +115,9 @@ Nhóm C: PROC-003 AS-IS nháp thủ công/TO-BE giỏ có kiểm nguồn/thao t�
 Nhóm D: [Review P03-02](docs/project-control/REVIEW_P03_02.md) đối chiếu đủ6 BPMN/12 preview/3 mô tả/21 scenario, kiểm14 nhóm trường mỗi quy trình và sáu negative guard của checker. Đồng bộ register/analysis sinh từ JSON, ghi rõ PROC-001 bổ sung actor bán hàng và trace NFR-009 theo chi tiết; không đổi catalogue/BO/ASM/24 OQ. README/tiến độ/handoff được commit riêng sau kiểm, mã cuối tra Git log/remote sau push để tránh tự tham chiếu.
 
 Đủ đầu ra/review nội bộ P03-02, lũy kế6/30 BPMN và3/15 mô tả chi tiết của Phase3. Còn PROC-004…015, không phải toàn Phase3 đã xong. Chưa thực hiện P03-03, ứng dụng, workflow engine, UAT/pilot hoặc gate Phase8. Bản XSD mirror/chưa đối chiếu byte với OMG và phạm vi kiểm Modeler được ghi trong review; không coi mô hình là chức năng đang chạy. Phần tiếp theo khi được giao là P03-03: đặt hàng, thanh toán và xác nhận đơn hàng.
+
+## P03-03 — Đang thực hiện
+
+Đầu phiên Git sạch, main local/remote cùng `4565a0bd63ab290613c4d8b3409ecbb7d9cc27f0`. Đã đọc prompt11/nguồn/tiến độ, người dùng yêu cầu đúng PROC-004…006 và push từng nhóm đã kiểm; chưa P03-04 hoặc code ứng dụng.
+
+Nhóm A: PROC-004 đặt hàng AS-IS/TO-BE với XML/BPMNDI, SVG/PNG, mô tả14 nhóm trường và10 tình huống mô phỏng. Phân biệt request/đơn, đồng ý theo bản hiện hành, giỏ không giữ, kiểm/cam kết tại mốc tạo đơn qua interface PROC-007; có nhánh gửi lại/trùng/chưa rõ/từ chối. Chưa vẽ chi tiết giữ tồn hoặc tự chốt TTL. Cặp sơ đồ qua XSD cache/Modeler import-edit-save-reimport-move-undo0 warning và checker; đã mở PNG và tách route gateway chồng đường trước công bố. Mã nhóm A tra Git sau push; PROC-005/006 và review còn đang làm.
