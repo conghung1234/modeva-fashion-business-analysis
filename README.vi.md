@@ -2,7 +2,7 @@
 
 Dự án mô phỏng phục vụ học tập và portfolio ứng tuyển **Business Analyst Intern**. Trọng tâm là phân tích nghiệp vụ, tính nhất quán tài liệu và khả năng truy xuất yêu cầu.
 
-**Trạng thái hiện tại:** Hoàn thành tài liệu nền tảng và review nội bộ P01-01. Các phần còn lại của Phase 1 chưa bắt đầu; số liệu kinh doanh vẫn là giả định chưa kiểm chứng. Chưa lập trình ứng dụng, chưa có kết quả kiểm thử sản phẩm hoặc website demo.
+**Trạng thái hiện tại:** Hoàn thành tài liệu và review nội bộ P01-01 (nền tảng nghiệp vụ) cùng P01-02 (stakeholder và trách nhiệm). P01-03 chưa bắt đầu nên Phase 1 chưa hoàn thành. Số liệu kinh doanh, điểm stakeholder và phân công vẫn là mô phỏng chưa được người thật xác nhận. Chưa lập trình ứng dụng, chưa có kết quả kiểm thử sản phẩm hoặc website demo.
 
 MODEVA là cửa hàng thời trang giả định tại Việt Nam. Bài toán dự kiến bao gồm các kênh bán hàng phân tán, tồn kho theo size/màu, đơn hàng, khuyến mãi, đổi trả và báo cáo. Mọi stakeholder, phỏng vấn, khảo sát và số liệu giả lập sẽ được ghi nhãn mô phỏng.
 
@@ -22,6 +22,11 @@ MODEVA là cửa hàng thời trang giả định tại Việt Nam. Bài toán d
 - [Mục tiêu nghiệp vụ](docs/01-project-initiation/BUSINESS_OBJECTIVES.md)
 - [Phạm vi dự án](docs/01-project-initiation/PROJECT_SCOPE.md)
 - [Review P01-01 và giới hạn](docs/project-control/REVIEW_P01_01.md)
+- [Stakeholder Register](docs/01-project-initiation/STAKEHOLDER_REGISTER.md)
+- [Phân tích stakeholder](docs/01-project-initiation/STAKEHOLDER_ANALYSIS.md)
+- [Power-Interest Matrix](docs/01-project-initiation/POWER_INTEREST_MATRIX.md)
+- [RACI Matrix](docs/01-project-initiation/RACI_MATRIX.md)
+- [Review P01-02 và giới hạn](docs/project-control/REVIEW_P01_02.md)
 
 ## Công bố hỗ trợ AI
 

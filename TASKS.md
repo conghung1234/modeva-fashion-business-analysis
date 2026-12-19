@@ -16,7 +16,7 @@
 
 Bản ghi review và cập nhật trạng thái được lưu thành nhóm riêng sau A/B; xác minh commit/remote mới nhất bằng Git khi tiếp tục. Không đồng nhất review tài liệu với nghiệm thu khách hàng hoặc đạt KPI kinh doanh.
 
-## P01-02 — Đang thực hiện
+## P01-02 — Hoàn thành đầu ra và review nội bộ
 
 - [x] Đọc prompt, kiểm tra đầu vào P01-01 và Git local/remote.
 - [x] Soạn STAKEHOLDER_REGISTER.md đủ chín nhóm, giữ đúng chủ shop + năm nhân viên.
@@ -24,11 +24,12 @@ Bản ghi review và cập nhật trạng thái được lưu thành nhóm riên
 - [x] Kiểm tra và push nhóm Register/Analysis (52bcca3).
 - [x] Soạn POWER_INTEREST_MATRIX.md, thang điểm và lý do xếp nhóm.
 - [x] Soạn RACI_MATRIX.md, kiểm tra trách nhiệm và giới hạn kiêm nhiệm.
-- [ ] Kiểm tra và push nhóm Power-Interest/RACI.
-- [ ] Review cuối, đồng bộ README/tiến độ và xác minh remote.
+- [x] Kiểm tra và push nhóm Power-Interest/RACI (5660d80).
+- [x] Review cuối: coverage SH/BO, điểm/nhóm và 31 dòng RACI; đồng bộ README/tiến độ.
+
+Bản ghi review/README/trạng thái là nhóm riêng sau hai nhóm nghiệp vụ; mã và trạng thái push cuối tra từ Git để tránh tự tham chiếu. Đã xác minh remote sau từng nhóm A/B.
 
 ## Những phần tiếp theo — Chưa bắt đầu
 
-- [ ] P01-02: stakeholder identification/analysis, Power-Interest, RACI.
 - [ ] P01-03: timeline, WBS, Risk Register, KPI chi tiết, glossary và feasibility.
 - [ ] Phase 2–17 theo bộ prompt; không bắt đầu trong lượt P01-02.

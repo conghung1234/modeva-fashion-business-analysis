@@ -2,7 +2,7 @@
 
 A simulated software development project for a **Business Analyst Intern portfolio**, focused on business analysis, requirements traceability, and evidence-based delivery.
 
-**Current status:** P01-01 business framing documents and internal review are complete. The remaining Phase 1 parts have not started. Business metrics remain unverified assumptions. Application development and product testing have not started; there is no live demo yet.
+**Current status:** P01-01 business framing and P01-02 stakeholder analysis documents have completed internal review. P01-03 has not started, so Phase 1 is still in progress. Business metrics, stakeholder scores, and assignments remain simulated and unverified by real stakeholders. Application development and product testing have not started; there is no live demo yet.
 
 MODEVA is a fictional Vietnamese fashion store. The project will examine fragmented sales channels, inventory by size and color, order handling, promotions, returns, and management reporting. Interviews, stakeholders, survey data, and business figures will be explicitly identified as simulated.
 
@@ -22,6 +22,11 @@ The original execution contract is preserved in [the master prompt](docs/project
 - [Business objectives](docs/01-project-initiation/BUSINESS_OBJECTIVES.md)
 - [Project scope](docs/01-project-initiation/PROJECT_SCOPE.md)
 - [P01-01 review and limitations](docs/project-control/REVIEW_P01_01.md)
+- [Stakeholder register](docs/01-project-initiation/STAKEHOLDER_REGISTER.md)
+- [Stakeholder analysis](docs/01-project-initiation/STAKEHOLDER_ANALYSIS.md)
+- [Power-interest matrix](docs/01-project-initiation/POWER_INTEREST_MATRIX.md)
+- [RACI matrix](docs/01-project-initiation/RACI_MATRIX.md)
+- [P01-02 review and limitations](docs/project-control/REVIEW_P01_02.md)
 
 ## AI assistance disclosure
 

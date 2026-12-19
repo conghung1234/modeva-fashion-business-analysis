@@ -11,6 +11,6 @@ Ngày cập nhật: 2026-12-19. Thực hiện theo bộ 76 phần đã chia; m�
 | M5 | Phase 12–15: CR, triển khai/bàn giao, portfolio và bộ xuất | Ít nhất một CR triển khai thật, tài liệu đồng bộ, file mở được |
 | M6 | Phase 16–17: CV/phỏng vấn và audit | Chỉ dùng số liệu xác minh, công bố tình trạng cuối thực tế |
 
-Phạm vi hiện hành chỉ P01-01. Trong phần đó, chia nhóm: (A) Overview, Problem Statement, Objectives và giả định; (B) Charter, Business Case, Scope; (C) review nhất quán và cập nhật tiến độ. Mỗi nhóm đã kiểm tra được commit/push ngay theo quyền người dùng vừa cấp lại; không chờ hoàn tất cả lượt.
+P01-01 đã hoàn thành ba nhóm: (A) Overview, Problem Statement, Objectives và giả định; (B) Charter, Business Case, Scope; (C) review và tiến độ. P01-02 tiếp tục theo yêu cầu và đã hoàn thành: (A) Register/Analysis, (B) Power-Interest/RACI, (C) review và đồng bộ hồ sơ. Mỗi nhóm đã kiểm tra được commit/push ngay theo quyền người dùng cấp, không chờ hết lượt.
 
-Các phần sau chưa bắt đầu. Tên mã, đầu ra và thứ tự chi tiết nằm trong bộ prompt riêng của cuộc trò chuyện; NEXT_STEPS giữ câu lệnh và phạm vi phần kế để tiếp tục kể cả khi không còn ngữ cảnh chat. Không tự áp dụng lại lệnh làm toàn bộ trong MASTER_PROMPT.
+P01-03 và các phần sau chưa bắt đầu. Tên mã, đầu ra và thứ tự chi tiết nằm trong bộ prompt riêng của cuộc trò chuyện; NEXT_STEPS giữ câu lệnh và phạm vi phần kế để tiếp tục kể cả khi không còn ngữ cảnh chat. Không tự áp dụng lại lệnh làm toàn bộ trong MASTER_PROMPT.
