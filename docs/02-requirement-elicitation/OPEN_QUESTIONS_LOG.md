@@ -3,10 +3,10 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-ELIC-003 |
-| Version / ngày | 0.5 / 2026-12-19 |
+| Version / ngày | 0.6 / 2026-12-19 |
 | Phần | P02-02 khởi tạo, P02-03…05 bổ sung |
-| Trạng thái | 24 vấn đề: 17 Open, 7 Partially clarified — Proposed; chưa có xác nhận doanh nghiệp thật |
-| Revision | 0.1: 18 vấn đề; 0.2: OQ-019/020; 0.3: hướng CFX; 0.4: nguồn P02-04; 0.5: thêm OQ-021…024 khi lập catalogue |
+| Trạng thái | 24 vấn đề: 16 Open, 8 Partially clarified — Proposed; chưa có xác nhận doanh nghiệp thật |
+| Revision | 0.1: 18 vấn đề; 0.2: OQ-019/020; 0.3: hướng CFX; 0.4: nguồn P02-04; 0.5: OQ-021…024; 0.6: OQ-016 rõ một phần qua catalogue/MoSCoW Proposed |
 
 ## Quy tắc sử dụng
 
@@ -167,10 +167,10 @@ P02-02 khởi tạo OQ. P02-03 đã phân tích đủ năm conflict và ghi biê
 ## OQ-016 — Ưu tiên chuỗi giá trị và phạm vi core
 
 - **Nguồn:** [INT-001/12](interviews/INT-001.md#ans-001-12), [INT-002/12](interviews/INT-002.md#ans-002-12), [INT-003/12](interviews/INT-003.md#ans-003-12), [INT-006/12](interviews/INT-006.md#ans-006-12).
-- **Cần làm rõ / ảnh hưởng:** giá trị/phụ thuộc/tải thay đổi của core so toàn scope; chưa có ý kiến các vai trò còn lại hoặc MoSCoW baseline.
+- **Cần làm rõ / ảnh hưởng:** P02-05 đã có [catalogue](REQUIREMENTS_CATALOGUE.md) và [MoSCoW Proposed](MOSCOW_PRIORITIZATION.md#priority-boundary) với BO/phụ thuộc/lý do/hệ quả hoãn. Chưa có phân rã/ước lượng/capacity được chấp nhận hoặc MoSCoW baseline; số dòng Must không chứng minh fit gói core 400 giờ.
 - **Owner và bên cần tham vấn:** BA tổng hợp, SH-001/002 và các vai trò sử dụng; chủ portfolio quyết định scope học tập nếu thay đổi.
 - **Mốc:** P02-05/Phase 4, không cắt scope ngầm.
-- **Tiêu chí đóng / trạng thái:** backlog có lý do ưu tiên, phần để sau vẫn theo dõi, minh bạch khác biệt core/full và không tự gán Must toàn bộ; **Open**.
+- **Tiêu chí đóng / trạng thái:** backlog có lý do ưu tiên, phần để sau vẫn theo dõi, minh bạch khác biệt core/full; cần review phụ thuộc/capacity và quyết định phạm vi có căn cứ. P02-04 còn Open; P02-05 chỉ có đề xuất, không giả phê duyệt; **Partially clarified — Proposed**.
 
 <a id="oq-017"></a>
 ## OQ-017 — Catalogue, ảnh và bảng size theo mẫu
@@ -266,3 +266,9 @@ Các mục OQ-021…024 dưới đây xuất phát từ yêu cầu chất lượ
 - **Owner và bên cần tham vấn:** BA với SH-001/002/006/009, UX/TECH khi thiết kế.
 - **Mốc:** Phase 4/5/7 trước đặc tả và triển khai review full scope; chưa thuộc core đề xuất.
 - **Tiêu chí đóng / trạng thái:** có bảng eligibility/moderation/quyền/audit và mẫu biên, không bỏ review khỏi full scope chỉ vì Won't Have trong core; **Open**.
+
+## Trạng thái hiện hành sau P02-05
+
+24 OQ: **8 Partially clarified — Proposed** (001/003/004/006/007/010/013/016), **16 Open**, **0 Closed**. Bốn OQ mới là suy luận BA từ phạm vi; OQ-016 rõ thêm về đề xuất ưu tiên, chưa duyệt capacity. Các bảng/tóm tắt sau P02-03/04 là lịch sử, không phải số hiện tại.
+
+Mỗi dòng catalogue có cột Open Questions; [catalogue](REQUIREMENTS_CATALOGUE.md) liên kết tới từng block ở đây. OQ-009 build-versus-buy/công suất vẫn Open qua TR-004 và quyết định core, không bịa FR bảo đảm ROI. Chưa có baseline, phê duyệt khách hàng hoặc actual KPI do P02-05 tạo ra.

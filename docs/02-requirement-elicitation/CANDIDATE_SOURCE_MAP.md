@@ -3,16 +3,16 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-ELIC-004 |
-| Version / ngày | 0.4 / 2026-12-19 |
-| Phần | P02-02 khởi tạo, P02-03/04 bổ sung |
-| Trạng thái | 21 nhu cầu ứng viên, chưa phân loại/baseline catalogue |
-| Revision | 0.1: nguồn đầu tiên; 0.2: bổ sung kho/ORD/khách; 0.3: nối CFX/chống lặp; 0.4: bổ sung survey/OBS/WKS/PP, giữ 21 Draft |
+| Version / ngày | 0.5 / 2026-12-19 |
+| Phần | P02-02 khởi tạo, P02-03…05 bổ sung |
+| Trạng thái | 21 candidate nguồn Draft được ánh xạ sang catalogue Proposed/Needs clarification, chưa baseline |
+| Revision | 0.1: nguồn đầu; 0.2: kho/ORD/khách; 0.3: CFX/chống lặp; 0.4: survey/OBS/WKS/PP; 0.5: handoff catalogue/MoSCoW |
 
 ## Cách đọc và trường dùng chung
 
 CND là **candidate need do BA diễn giải**, không phải trích nguyên văn stakeholder hoặc mã BR/FR đã phê duyệt. Source dẫn tới đúng đoạn trả lời ANS của transcript; transcript dẫn ngược tới câu hỏi ELQ trong bộ P02-01. Một ý được nhiều người nhắc vẫn chỉ là một candidate, không tạo thêm FR để đủ số lượng.
 
-Mọi candidate có **Status = Draft**, **Priority = Unprioritized**, **Classification = Candidate need** và **Evidence type = Simulated**. ID/Name/Description, Source, Stakeholder, Business Value, Related BO và Dependencies ở bảng; các trường chung trên áp dụng cho từng dòng. MoSCoW và loại BR/SHR/FR/NFR/TR sẽ được đánh giá ở P02-05 dựa trên nguồn còn lại; chưa cộng các candidate vào chỉ tiêu yêu cầu Phase 4.
+Mọi candidate nguồn giữ **Status = Draft**, **Priority = Unprioritized**, **Classification = Candidate need**, **Evidence type = Simulated** như bản ghi elicitation trước phân loại; không dùng các thuộc tính này thay trạng thái/priority của yêu cầu được phân rã. ID/Name/Description, Source, Stakeholder, Business Value, Related BO và Dependencies ở bảng. P02-05 đã tạo [catalogue](REQUIREMENTS_CATALOGUE.md) và [MoSCoW](MOSCOW_PRIORITIZATION.md); chưa baseline hoặc cộng CND vào số requirement.
 
 P02-03 đã bổ sung nguồn mô phỏng kho, xử lý đơn và khách; P02-04 bổ sung survey/OBS/WKS và pain point ở bảng dưới. Liên kết [OQ](OPEN_QUESTIONS_LOG.md) giữ phần còn phải làm rõ; các CFX là khuyến nghị mô phỏng, không phải yêu cầu đã baseline. Các lợi ích là kỳ vọng nghiệp vụ, không phải actual đã đo.
 
@@ -67,3 +67,11 @@ Bảng chính giữ đường truy xuất transcript; bảng dưới bổ sung c
 | CND-004/010/015/019 | [PP-009](PAIN_POINT_ANALYSIS.md#pp-009), [OBS-006](OBSERVATION_NOTES.md#obs-006), [WSD-005](WORKSHOP_NOTES.md#wsd-005) | Sửa/duyệt và giới hạn kiêm nhiệm; không có survey đo quyền/audit |
 
 P02-04 hoàn thiện nguồn bổ sung, không biến thời gian giả lập 155 giây hay phép tính COD thành actual KPI. Catalogue, phân loại BR/SHR/FR/NFR/TR và lý do MoSCoW thuộc P02-05.
+
+## Handoff P02-05 — thuộc tính nguồn khác thuộc tính requirement
+
+Đã hợp nhất thành 80 yêu cầu cấp catalogue: 10 BR, 9 SHR, 41 FR, 15 NFR, 5 TR; 21 Proposed/59 Needs clarification, toàn bộ Simulated. Bảng ánh xạ ngược CND→Requirement ở cuối [catalogue](REQUIREMENTS_CATALOGUE.md), sinh từ CSV và bao phủ cả 21 CND; từng requirement dẫn ngược tới anchor CND và nguồn cụ thể. Không sửa lời transcript hoặc coi nhiều CND cùng vào một FR là nhiều chức năng.
+
+Nguồn Prompt/Scope có thể tạo yêu cầu bổ sung như wishlist/review, chất lượng hoặc demo data dù không có lời stakeholder trực tiếp; Source phân biệt rõ, không giả chúng đã được nói trong phỏng vấn. CND được dùng để truy nhóm nhu cầu, không khẳng định mọi chi tiết prompt là phát biểu từ CND đó. Parent Requirements, Dependencies và OQ tách cột, không coi chúng cùng một loại liên kết.
+
+Hiện có 24 OQ (8 Partially clarified — Proposed, 16 Open); Catalogue/MoSCoW Proposed không đóng toàn bộ dependency, chưa đặc tả BRL/UC/AC/API/TC hoặc phê duyệt core. Các đoạn “sau P02-03/04” ở trên là snapshot lịch sử.

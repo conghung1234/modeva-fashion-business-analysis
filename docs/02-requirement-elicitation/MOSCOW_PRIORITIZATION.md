@@ -1,0 +1,155 @@
+# MODEVA — MoSCoW Prioritization (mô phỏng)
+
+| Thuộc tính | Giá trị |
+|---|---|
+| Document ID | DOC-ELIC-012 |
+| Version / ngày | 0.1 / 2026-12-19 |
+| Phần | P02-05 |
+| Trạng thái | Đề xuất BA từ nguồn mô phỏng; chưa duyệt core/budget/baseline |
+| Revision | 0.1: ranh giới core, lý do/hệ quả hoãn từng ID, dependencies và điểm chưa đủ |
+
+<a id="priority-boundary"></a>
+## Ranh giới và tiêu chí quyết định
+
+Đây là **mô phỏng phục vụ học tập** do cùng người soạn tổng hợp, không phải workshop biểu quyết thật hoặc quyết định được owner thật phê duyệt. Priority áp dụng cho **core đề xuất** trong [Project Scope](../01-project-initiation/PROJECT_SCOPE.md), không xóa nghĩa vụ full scope. [CSV](requirements-catalogue.csv) là nguồn chỉnh sửa các priority/lý do, [catalogue](REQUIREMENTS_CATALOGUE.md) giữ nguồn, BO, parent, OQ, trạng thái và cách kiểm dự kiến. [Pipeline](../../scripts/requirements_pipeline.py) sinh các bảng, không tự tối ưu hoặc chọn priority bằng số phiếu.
+
+| Nhóm | Quy tắc áp dụng | Cách đối xử với phần để sau |
+|---|---|---|
+| Must Have | Bỏ thì core không khép được bán–cam kết–giao–tiền–hậu mãi, hoặc vi phạm toàn vẹn/quyền/đối soát/điều kiện tối thiểu bàn giao | Không được bỏ kiểm soát để fit lịch; chốt OQ/tiêu chí trước gate |
+| Should Have | Có giá trị rõ, có workaround core được mô tả và có kiểm soát | Giữ ở core nếu đủ capacity hoặc full scope sau core, theo Release Scope từng dòng |
+| Could Have | Lợi ích bổ sung, đường core đã đáp ứng nhu cầu cơ bản; riêng FR-039 còn cần quyết định có chọn không | Không hứa thêm kênh gửi hay tiền dịch vụ khi chưa chốt thiết kế |
+| Won't Have (core) | Chủ động không làm trong core, chưa nằm trên đường hoàn tất mua/đối soát cơ bản | FR-034/038 vẫn bắt buộc trong full scope, không đồng nghĩa Out of Scope |
+
+Đánh giá theo hậu quả thiếu, BO liên quan, tính toàn vẹn kho/tiền, quyền, phụ thuộc và workaround; chưa có estimate đủ để tối ưu effort. SIZE_INFO 17/72, STOCK_RELIABILITY và TOTAL_PRICE cùng 15/72 ở [SVF-003](SURVEY_RESULTS.md#svf-003) là fixture, không đại diện thị trường và không tự quyết Must. Survey không hỏi kiểm quyền/báo cáo nội bộ, nhưng đó vẫn là điều kiện core từ prompt và nguồn vai trò. Không giả SLA, ROI hoặc số giờ tiết kiệm.
+
+## Phân bố — số dòng không phải effort
+
+| Loại | Must | Should | Could | Won't core | Tổng |
+|---|---:|---:|---:|---:|---:|
+| BR | 10 | 0 | 0 | 0 | 10 |
+| SHR | 9 | 0 | 0 | 0 | 9 |
+| FR | 30 | 8 | 1 | 2 | 41 |
+| NFR | 15 | 0 | 0 | 0 | 15 |
+| TR | 4 | 1 | 0 | 0 | 5 |
+| Tổng | 68 | 9 | 1 | 2 | 80 |
+
+Các dòng BR/SHR là mục tiêu/nhu cầu, NFR là ràng buộc chất lượng và TR là chuyển tiếp; chúng không phải các feature bằng nhau. Vì vậy không diễn giải tỷ lệ Must trên tổng dòng thành % effort hoặc % sản phẩm xong. Riêng FR có 30 Must, 8 Should, 1 Could và 2 Won't core; đây là phân bố cấp catalogue, chưa phải cam kết capacity.
+
+**Chưa chứng minh fit core:** phạm vi đang khá rộng và nhiều Must còn Needs clarification. Không khẳng định 30 FR Must cùng NFR/TR tương đương gói core 400 giờ/48 triệu quy đổi của Business Case, hoặc toàn bộ WBS 976–1.580 giờ đã được refine. Phải phân rã/ước lượng sau Phase 3–7, đối chiếu capacity và replan rõ trước gate. Nếu vượt sức chứa, chủ dự án phải xem phương án lát cắt khác/điều chỉnh kế hoạch có dấu vết; không âm thầm bỏ permission, kho, hoàn hoặc gán tất cả là đã Approved.
+
+## Chuỗi năng lực core và điều kiện chất lượng
+
+Đường quầy: dữ liệu SKU → request/khách có căn cứ → giá và đơn snapshot → cam kết tồn chung → POS/thu mô phỏng → xử lý giao/tiền → đối soát/báo cáo. Đường website bổ sung tra hàng/giỏ/tài khoản/checkout và online mock; cả hai dùng chung nguồn hàng/giá, không có sổ tồn quầy riêng. Ca thất bại/hủy/đổi trả/hoàn và tranh lệch nằm trong ranh giới core, không bị bỏ để chỉ demo happy path.
+
+CSV tách dependency năng lực khỏi parent trace và OQ. Pipeline kiểm mọi Must không phụ thuộc trực tiếp Should/Could/Won't hoặc phạm vi sau core, kiểm không vòng dependency; quan hệ bắc cầu cũng chỉ đi qua Must. NFR-001…015 áp dụng xuyên luồng thích hợp; không được xem không có NFR trong ô dependency FR là được bỏ quality. Order/stock/quota/payment cần ranh giới nhất quán ở thiết kế, đây không phải sơ đồ thứ tự transaction đã chốt.
+
+Ví dụ checkout FR-009 và POS FR-011 đều phụ thuộc FR-018 để không vượt quota; cam kết SKU FR-010 cần sổ FR-025. Kiểm quyền FR-030/NFR-001 và audit NFR-002 không thể hoãn đến sau mọi màn hình. Với hoàn FR-022, việc lưu quyết định/quyền và không tạo hiệu ứng lặp là bắt buộc dù workflow đổi tự động FR-021 để sau.
+
+<a id="decision-log"></a>
+## Các đánh đổi chính — Proposed
+
+| Quyết định | Căn cứ và hướng đề xuất | Hệ quả / điều kiện còn mở |
+|---|---|---|
+| CFX-001: ưu tiên đúng lời hứa hơn nhận mọi đơn | FR-003/010 và NFR-003/004/005 là Must; kiểm/giữ chung tại mốc hợp lệ, không giữ chỉ do giỏ và không ưu tiên kênh tùy tiện | Chưa có TTL/nhả/tiền đến muộn: OQ-001/014/019; chưa test concurrency |
+| CFX-002: yêu cầu hủy khác kết quả hủy | FR-015/020/022 và thông tin trạng thái FR-014 là Must; không tự nhả hàng ngoài kho hoặc hoàn tiền khi kết quả chưa đủ | OQ-007/010/013; tám trạng thái gốc được giữ, task chờ không thành trạng thái thứ chín |
+| CFX-003: sửa có quyền theo tác động | FR-016/030, NFR-001/002 Must; sửa thường lệ có đường phù hợp, tiền/kho nhạy cảm cần căn cứ | OQ-003/006/007, chưa đặt hạn mức/người thay ca; owner/Admin vẫn một người |
+| CFX-004: core một mã cấp đơn, full scope có stacking rõ | FR-017/018/019 Must; FR-041 Should/full scope sau core, phải chốt bảng tương thích, thứ tự/cơ sở tính và hoàn | OQ-004 còn partial; 400k với15% cap50k ra350k, mã30k ra370k, không tự cộng thành320k trong core |
+| CFX-005: không hứa size chưa sẵn hoặc tự đổi/hoàn | FR-020/022 Must; FR-021 Should sau core; core ghi hồ sơ/kiểm nhận/quyết định/lựa chọn có kiểm soát thủ công, dùng FR-010 khi cam kết hàng thay | OQ-007/010; không có nút đổi tự động giả, không lặng lẽ bỏ nghĩa vụ hoặc tự đặt7/30 ngày |
+| Bàn giao nâng cao FR-007 Should/core | FR-004 đã có chủ thể và nguồn yêu cầu; tạm dùng sổ bàn giao có người chịu trách nhiệm/căn cứ trong core | Tăng công thủ công, phải theo dõi chờ/mất việc; chỉ nhận workaround khi được rà ở thiết kế |
+| Wishlist/review không ở core | FR-034/038 Won't core, full scope vẫn bắt buộc; ưu tiên khép mua/hậu mãi trước | Review cần OQ-024, không coi hoãn là xóa khỏi dự án |
+| Notification là Conditional design | FR-039 Could, core có tra trạng thái FR-014 | OQ-023 quyết định có chọn/kênh/consent/mock; chưa hứa SMS/email thật |
+
+## Lý do và hệ quả hoãn cho từng yêu cầu
+
+Các dòng dưới sinh từ CSV, không là 80 quyết định stakeholder độc lập. Cùng một nhu cầu cha có thể chi phối nhiều con; xem catalogue để đọc trạng thái/nguồn/OQ trước dùng bảng này lập kế hoạch.
+
+| Requirement | Priority / phạm vi | BO | Lý do | Nếu hoãn/bỏ | Dependency trực tiếp |
+|---|---|---|---|---|---|
+| [BR-001](REQUIREMENTS_CATALOGUE.md#br-001) | Must Have / Core | BO-001 | Thiếu nguyên tắc này có thể tạo hai lời hứa cho chiếc cuối. | Không thể tuyên bố core đáp ứng mục tiêu liên quan nếu bỏ hoàn toàn nhu cầu này. | None |
+| [BR-002](REQUIREMENTS_CATALOGUE.md#br-002) | Must Have / Core | BO-002 | Sai dữ liệu đầu vào lan sang kho, giao và tiền. | Không thể tuyên bố core đáp ứng mục tiêu liên quan nếu bỏ hoàn toàn nhu cầu này. | None |
+| [BR-003](REQUIREMENTS_CATALOGUE.md#br-003) | Must Have / Core | BO-003 | Không có tập yêu cầu và người chịu trách nhiệm sẽ mất việc khi đổi ca. | Không thể tuyên bố core đáp ứng mục tiêu liên quan nếu bỏ hoàn toàn nhu cầu này. | None |
+| [BR-004](REQUIREMENTS_CATALOGUE.md#br-004) | Must Have / Core | BO-004 | Gộp nghĩa trạng thái có thể nhả kho hoặc thu/hoàn sai. | Không thể tuyên bố core đáp ứng mục tiêu liên quan nếu bỏ hoàn toàn nhu cầu này. | None |
+| [BR-005](REQUIREMENTS_CATALOGUE.md#br-005) | Must Have / Core | BO-005 | Dashboard nhanh nhưng sai có thể dẫn quyết định nhập/giảm giá không phù hợp. | Không thể tuyên bố core đáp ứng mục tiêu liên quan nếu bỏ hoàn toàn nhu cầu này. | None |
+| [BR-006](REQUIREMENTS_CATALOGUE.md#br-006) | Must Have / Core | BO-006 | Gắn sai người có thể giao nhầm hoặc lộ lịch sử. | Không thể tuyên bố core đáp ứng mục tiêu liên quan nếu bỏ hoàn toàn nhu cầu này. | None |
+| [BR-007](REQUIREMENTS_CATALOGUE.md#br-007) | Must Have / Core | BO-007 | Cho tùy ý cộng mã ảnh hưởng tiền phải thu và xử lý hoàn. | Không thể tuyên bố core đáp ứng mục tiêu liên quan nếu bỏ hoàn toàn nhu cầu này. | None |
+| [BR-008](REQUIREMENTS_CATALOGUE.md#br-008) | Must Have / Core | BO-008 | Bỏ hậu mãi trong core để lại nghĩa vụ chưa có đường xử lý. | Không thể tuyên bố core đáp ứng mục tiêu liên quan nếu bỏ hoàn toàn nhu cầu này. | None |
+| [BR-009](REQUIREMENTS_CATALOGUE.md#br-009) | Must Have / Core | BO-009 | Thiếu quyền/audit làm thay đổi nhạy cảm không kiểm soát. | Không thể tuyên bố core đáp ứng mục tiêu liên quan nếu bỏ hoàn toàn nhu cầu này. | None |
+| [BR-010](REQUIREMENTS_CATALOGUE.md#br-010) | Must Have / Core | BO-001;BO-005;BO-009 | Không thể tin lượng sẵn bán nếu đầu vào kho không có căn cứ. | Không thể tuyên bố core đáp ứng mục tiêu liên quan nếu bỏ hoàn toàn nhu cầu này. | None |
+| [SHR-001](REQUIREMENTS_CATALOGUE.md#shr-001) | Must Have / Core | BO-001;BO-002 | Không có thông tin đúng SKU thì không thể xác nhận mua an toàn. | Dễ nhận trùng chiếc cuối hoặc hứa hàng đang về. | None |
+| [SHR-002](REQUIREMENTS_CATALOGUE.md#shr-002) | Must Have / Core | BO-002;BO-003 | Chuỗi tiếp nhận phải có một bản dữ liệu có thể tin trước giao kho/tiền. | Người sau dùng giá hoặc địa chỉ cũ, không biết ai đang xử lý. | None |
+| [SHR-003](REQUIREMENTS_CATALOGUE.md#shr-003) | Must Have / Core | BO-004;BO-008 | Nghĩa vụ chưa rõ không được che bằng thông báo thành công. | Khách tưởng đã hủy/đã trả trong khi nghĩa vụ vẫn còn. | None |
+| [SHR-004](REQUIREMENTS_CATALOGUE.md#shr-004) | Must Have / Core | BO-005;BO-001 | Báo cáo core phải đối chiếu nguồn được trước khi sử dụng ra quyết định. | Không phân biệt khác kỳ/khấu trừ với thiếu tiền hoặc sai số bán. | None |
+| [SHR-005](REQUIREMENTS_CATALOGUE.md#shr-005) | Must Have / Core | BO-006;BO-002;BO-009 | Không đánh đổi danh tính/quyền riêng tư để nhập đơn nhanh. | Đơn và lịch sử gắn nhầm người hoặc giao địa chỉ cũ. | None |
+| [SHR-006](REQUIREMENTS_CATALOGUE.md#shr-006) | Must Have / Core | BO-007;BO-002 | Xác nhận mua/thu tiền cần căn cứ tổng và điều kiện giảm có thể giải thích. | Lời hứa giá khác nhau giữa nhân viên/kênh hoặc giảm vượt quyền. | None |
+| [SHR-007](REQUIREMENTS_CATALOGUE.md#shr-007) | Must Have / Core | BO-008;BO-001;BO-009 | Core tạo nghĩa vụ hậu mãi nên không được bỏ đường tiếp nhận/kiểm nhận. | Hứa đổi size hết hoặc hàng trả chưa kiểm bị bán lại. | None |
+| [SHR-008](REQUIREMENTS_CATALOGUE.md#shr-008) | Must Have / Core | BO-009;BO-002 | Không có người chịu trách nhiệm và điểm dừng thì core không an toàn. | Sửa giá/tồn/hoàn trái quyền hoặc giả hai account là hai reviewer. | None |
+| [SHR-009](REQUIREMENTS_CATALOGUE.md#shr-009) | Must Have / Core | BO-002;BO-003;BO-005 | Cần kế hoạch tập tác vụ/đo đúng trước tuyên bố pilot core sẵn sàng. | Người dùng chưa biết xử lý ngoại lệ hoặc dùng thời gian dựng cảnh làm actual. | None |
+| [FR-001](REQUIREMENTS_CATALOGUE.md#fr-001) | Must Have / Core | BO-001;BO-002 | SKU là nền tảng của mọi lời hứa, kho và dòng đơn. | Không xác định được đúng mặt hàng để bán/kiểm. | None |
+| [FR-002](REQUIREMENTS_CATALOGUE.md#fr-002) | Must Have / Core | BO-001;BO-002;BO-003 | Khách và nhân viên phải tìm/chọn được hàng trước mua. | Không có đường chọn biến thể đúng trong core. | [FR-001](REQUIREMENTS_CATALOGUE.md#fr-001) |
+| [FR-003](REQUIREMENTS_CATALOGUE.md#fr-003) | Must Have / Core | BO-001 | Thông tin tồn đúng nghĩa là điều kiện hứa hàng. | Hai kênh có thể hứa trên cùng lượng không còn khả dụng. | [FR-001](REQUIREMENTS_CATALOGUE.md#fr-001), [FR-025](REQUIREMENTS_CATALOGUE.md#fr-025) |
+| [FR-004](REQUIREMENTS_CATALOGUE.md#fr-004) | Must Have / Core | BO-001;BO-002;BO-003 | Không được bỏ đầu vào thất bại hoặc đếm lặp để có KPI đẹp. | Mất việc hoặc sai mẫu số; không thể đo lợi ích. | [FR-001](REQUIREMENTS_CATALOGUE.md#fr-001) |
+| [FR-005](REQUIREMENTS_CATALOGUE.md#fr-005) | Must Have / Core | BO-006;BO-002;BO-009 | Danh tính đúng quan trọng hơn giảm vài thao tác nhập. | Giao nhầm hoặc lộ lịch sử khách khác. | [FR-030](REQUIREMENTS_CATALOGUE.md#fr-030) |
+| [FR-006](REQUIREMENTS_CATALOGUE.md#fr-006) | Must Have / Core | BO-002;BO-007 | Core phải có dữ liệu đơn xác nhận được trước kho/tiền. | Các bước sau dùng dữ liệu cũ hoặc giá thay đổi ngầm. | [FR-001](REQUIREMENTS_CATALOGUE.md#fr-001), [FR-004](REQUIREMENTS_CATALOGUE.md#fr-004), [FR-005](REQUIREMENTS_CATALOGUE.md#fr-005), [FR-017](REQUIREMENTS_CATALOGUE.md#fr-017) |
+| [FR-007](REQUIREMENTS_CATALOGUE.md#fr-007) | Should Have / Core | BO-003;BO-004 | Giảm hỏi lại giữa ca, nhưng có thể dùng sổ bàn giao có người chịu trách nhiệm tạm thời. | Tăng công bàn giao; workaround phải giữ nguồn request và người chịu trách nhiệm. | [FR-004](REQUIREMENTS_CATALOGUE.md#fr-004), [FR-014](REQUIREMENTS_CATALOGUE.md#fr-014) |
+| [FR-008](REQUIREMENTS_CATALOGUE.md#fr-008) | Must Have / Core | BO-001;BO-002;BO-003 | Đường mua website core cần tập hợp lựa chọn rõ ràng. | Không có giỏ hoặc giữ hàng quá sớm khiến lời hứa sai. | [FR-002](REQUIREMENTS_CATALOGUE.md#fr-002), [FR-017](REQUIREMENTS_CATALOGUE.md#fr-017) |
+| [FR-009](REQUIREMENTS_CATALOGUE.md#fr-009) | Must Have / Core | BO-001;BO-002;BO-004 | Cần điểm xác nhận rõ cho luồng mua website. | Khách không biết đã có đơn hay gửi lại tạo trùng. | [FR-006](REQUIREMENTS_CATALOGUE.md#fr-006), [FR-008](REQUIREMENTS_CATALOGUE.md#fr-008), [FR-010](REQUIREMENTS_CATALOGUE.md#fr-010), [FR-029](REQUIREMENTS_CATALOGUE.md#fr-029), [FR-018](REQUIREMENTS_CATALOGUE.md#fr-018) |
+| [FR-010](REQUIREMENTS_CATALOGUE.md#fr-010) | Must Have / Core | BO-001 | Không có workaround cho hai lời hứa cùng chiếc cuối. | Làm mất tính toàn vẹn tồn/cam kết. | [FR-001](REQUIREMENTS_CATALOGUE.md#fr-001), [FR-025](REQUIREMENTS_CATALOGUE.md#fr-025) |
+| [FR-011](REQUIREMENTS_CATALOGUE.md#fr-011) | Must Have / Core | BO-001;BO-002;BO-003 | Quầy là một kênh thuộc core, phải chia sẻ cam kết tồn. | Website đúng nhưng quầy vẫn bán trùng chiếc cuối. | [FR-006](REQUIREMENTS_CATALOGUE.md#fr-006), [FR-010](REQUIREMENTS_CATALOGUE.md#fr-010), [FR-012](REQUIREMENTS_CATALOGUE.md#fr-012), [FR-030](REQUIREMENTS_CATALOGUE.md#fr-030), [FR-018](REQUIREMENTS_CATALOGUE.md#fr-018) |
+| [FR-012](REQUIREMENTS_CATALOGUE.md#fr-012) | Must Have / Core | BO-004;BO-005 | Core phải biết nghĩa vụ tiền trước khi báo hoàn tất. | Báo đã thu sai hoặc bỏ công nợ COD. | [FR-001](REQUIREMENTS_CATALOGUE.md#fr-001) |
+| [FR-013](REQUIREMENTS_CATALOGUE.md#fr-013) | Must Have / Core | BO-001;BO-004;BO-009 | Online mock là đường tiền core bắt buộc, bao gồm kết quả chưa rõ. | Thu/hoàn lặp hoặc cam kết hàng đã nhả. | [FR-006](REQUIREMENTS_CATALOGUE.md#fr-006), [FR-010](REQUIREMENTS_CATALOGUE.md#fr-010), [FR-012](REQUIREMENTS_CATALOGUE.md#fr-012) |
+| [FR-014](REQUIREMENTS_CATALOGUE.md#fr-014) | Must Have / Core | BO-004;BO-008 | Không thể xử lý/theo dõi đơn nếu không có điều kiện trạng thái. | Các bước hiểu khác nhau và báo xong sai. | [FR-006](REQUIREMENTS_CATALOGUE.md#fr-006), [FR-028](REQUIREMENTS_CATALOGUE.md#fr-028) |
+| [FR-015](REQUIREMENTS_CATALOGUE.md#fr-015) | Must Have / Core | BO-001;BO-004;BO-008 | Bỏ nhánh hủy sẽ để nghĩa vụ hàng/tiền không kiểm soát. | Nhả kho/hoàn khi hàng vẫn ngoài kho hoặc hủy chưa thành công. | [FR-014](REQUIREMENTS_CATALOGUE.md#fr-014), [FR-010](REQUIREMENTS_CATALOGUE.md#fr-010), [FR-012](REQUIREMENTS_CATALOGUE.md#fr-012) |
+| [FR-016](REQUIREMENTS_CATALOGUE.md#fr-016) | Must Have / Core | BO-002;BO-003;BO-009 | Cần sửa lỗi mà không cấp quyền thay đổi mọi dữ liệu. | Phiếu kho/giao dùng bản cũ hoặc giá bị thay trái quyền. | [FR-006](REQUIREMENTS_CATALOGUE.md#fr-006), [FR-014](REQUIREMENTS_CATALOGUE.md#fr-014), [FR-030](REQUIREMENTS_CATALOGUE.md#fr-030) |
+| [FR-017](REQUIREMENTS_CATALOGUE.md#fr-017) | Must Have / Core | BO-007;BO-002 | Giá/tổng là điều kiện của xác nhận và tiền, không để cộng mã tùy ý. | Thu sai hoặc giảm ngoài thẩm quyền. | [FR-001](REQUIREMENTS_CATALOGUE.md#fr-001), [FR-019](REQUIREMENTS_CATALOGUE.md#fr-019) |
+| [FR-018](REQUIREMENTS_CATALOGUE.md#fr-018) | Must Have / Core | BO-007;BO-009 | Bỏ kiểm lượt dùng làm ưu đãi không còn đúng điều kiện. | Vượt quota hoặc hoàn lượt nhiều lần. | [FR-017](REQUIREMENTS_CATALOGUE.md#fr-017), [FR-030](REQUIREMENTS_CATALOGUE.md#fr-030) |
+| [FR-019](REQUIREMENTS_CATALOGUE.md#fr-019) | Must Have / Core | BO-007;BO-009 | Động cơ tính giá cần cấu hình/nguồn điều kiện có quyền. | Hardcode chương trình hoặc không biết ai thay điều kiện. | [FR-001](REQUIREMENTS_CATALOGUE.md#fr-001), [FR-030](REQUIREMENTS_CATALOGUE.md#fr-030) |
+| [FR-020](REQUIREMENTS_CATALOGUE.md#fr-020) | Must Have / Core | BO-001;BO-008 | Core phát sinh hậu mãi phải có hồ sơ và chặn tác động sớm. | Mất yêu cầu hoặc bán hàng lỗi/hoàn thiếu căn cứ. | [FR-014](REQUIREMENTS_CATALOGUE.md#fr-014), [FR-025](REQUIREMENTS_CATALOGUE.md#fr-025), [FR-030](REQUIREMENTS_CATALOGUE.md#fr-030) |
+| [FR-021](REQUIREMENTS_CATALOGUE.md#fr-021) | Should Have / Full scope after core | BO-001;BO-008 | Workflow đầy đủ có giá trị nhưng core có thể ghi quyết định kiểm soát thủ công. | Core phải giữ hồ sơ/lựa chọn và xử lý nghĩa vụ bằng FR-020/022; không có nút đổi tự động giả. | [FR-020](REQUIREMENTS_CATALOGUE.md#fr-020), [FR-010](REQUIREMENTS_CATALOGUE.md#fr-010), [FR-022](REQUIREMENTS_CATALOGUE.md#fr-022) |
+| [FR-022](REQUIREMENTS_CATALOGUE.md#fr-022) | Must Have / Core | BO-008;BO-009 | Nghĩa vụ hoàn trong core cần thực hiện/ghi kết quả có kiểm soát. | Mất dấu khoản phải hoàn hoặc hoàn quá/lặp. | [FR-020](REQUIREMENTS_CATALOGUE.md#fr-020), [FR-012](REQUIREMENTS_CATALOGUE.md#fr-012), [FR-030](REQUIREMENTS_CATALOGUE.md#fr-030) |
+| [FR-023](REQUIREMENTS_CATALOGUE.md#fr-023) | Must Have / Core | BO-001;BO-009 | Tồn core cần đầu vào đúng và có nguồn. | Lượng 9 vật lý bị coi thành9 sẵn bán dù1 lỗi. | [FR-001](REQUIREMENTS_CATALOGUE.md#fr-001), [FR-025](REQUIREMENTS_CATALOGUE.md#fr-025), [FR-030](REQUIREMENTS_CATALOGUE.md#fr-030) |
+| [FR-024](REQUIREMENTS_CATALOGUE.md#fr-024) | Must Have / Core | BO-001;BO-009 | Cần đường xử lý lệch core có kiểm soát. | Sổ tồn không truy được nguyên nhân điều chỉnh. | [FR-001](REQUIREMENTS_CATALOGUE.md#fr-001), [FR-025](REQUIREMENTS_CATALOGUE.md#fr-025), [FR-030](REQUIREMENTS_CATALOGUE.md#fr-030) |
+| [FR-025](REQUIREMENTS_CATALOGUE.md#fr-025) | Must Have / Core | BO-001;BO-004;BO-009 | Đây là nguồn giải thích lượng, chưa chọn schema database. | Không đối chiếu được lượng cam kết, nhận và điều chỉnh. | [FR-001](REQUIREMENTS_CATALOGUE.md#fr-001) |
+| [FR-026](REQUIREMENTS_CATALOGUE.md#fr-026) | Must Have / Core | BO-004;BO-005 | Tiền và giá trị hàng cần đối chiếu được trong core. | COD khác kỳ bị coi thiếu tiền hoặc ghi trùng. | [FR-012](REQUIREMENTS_CATALOGUE.md#fr-012), [FR-022](REQUIREMENTS_CATALOGUE.md#fr-022), [FR-028](REQUIREMENTS_CATALOGUE.md#fr-028) |
+| [FR-027](REQUIREMENTS_CATALOGUE.md#fr-027) | Must Have / Core | BO-005 | Core cần kiểm được đúng số trước làm dashboard đẹp. | Không xác minh được BO-005 hoặc nghĩa vụ tiền. | [FR-014](REQUIREMENTS_CATALOGUE.md#fr-014), [FR-026](REQUIREMENTS_CATALOGUE.md#fr-026) |
+| [FR-028](REQUIREMENTS_CATALOGUE.md#fr-028) | Must Have / Core | BO-004;BO-005 | Không có nguồn/mốc riêng thì không đánh giá độ trễ đúng. | KPI giả đạt do hai timestamp bị coi cùng nhau. | [FR-001](REQUIREMENTS_CATALOGUE.md#fr-001) |
+| [FR-029](REQUIREMENTS_CATALOGUE.md#fr-029) | Must Have / Core | BO-006;BO-009 | Quyền truy cập và lịch sử đúng người thuộc core website. | Khách xem lịch sử không có kiểm soát sở hữu. | [FR-030](REQUIREMENTS_CATALOGUE.md#fr-030) |
+| [FR-030](REQUIREMENTS_CATALOGUE.md#fr-030) | Must Have / Core | BO-009 | Phải có nguồn cấp/thu quyền cho các thao tác core. | Không có căn cứ ai được sửa/duyệt và account đã nghỉ còn quyền. | None |
+| [FR-031](REQUIREMENTS_CATALOGUE.md#fr-031) | Must Have / Core | BO-003;BO-008 | Khách cần biết điều kiện và đầu mối trước quyết định. | Hứa chính sách không có căn cứ hoặc khách không biết đường yêu cầu. | None |
+| [FR-032](REQUIREMENTS_CATALOGUE.md#fr-032) | Must Have / Core | BO-004;BO-008;BO-009 | Không thể bỏ phản ánh bất đồng của khách khi core có giao hàng. | Nghĩa vụ bị đóng chỉ dựa một phía. | [FR-014](REQUIREMENTS_CATALOGUE.md#fr-014), [FR-030](REQUIREMENTS_CATALOGUE.md#fr-030) |
+| [FR-033](REQUIREMENTS_CATALOGUE.md#fr-033) | Should Have / Full scope after core | BO-003;BO-009 | Có giá trị trưng bày, có thể dùng danh mục/ảnh core tạm thời. | Tạm dùng danh mục cơ bản; vẫn phải hoàn thiện phạm vi đầy đủ. | [FR-001](REQUIREMENTS_CATALOGUE.md#fr-001), [FR-030](REQUIREMENTS_CATALOGUE.md#fr-030) |
+| [FR-034](REQUIREMENTS_CATALOGUE.md#fr-034) | Won't Have (core) / Full scope after core | BO-003;BO-006 | Không nằm trên đường xác nhận/giữ/thu core; giữ trong full scope. | Core mua trực tiếp; wishlist vẫn cần thực hiện trước tuyên bố xong full scope. | [FR-002](REQUIREMENTS_CATALOGUE.md#fr-002), [FR-029](REQUIREMENTS_CATALOGUE.md#fr-029) |
+| [FR-035](REQUIREMENTS_CATALOGUE.md#fr-035) | Should Have / Full scope after core | BO-001;BO-005 | Core nhận theo chứng từ nguồn; quản trị mua đầy đủ có thể nối sau. | Tạm ghi nguồn chứng từ nhập core; thiếu planning nhà cung cấp/PO đầy đủ. | [FR-023](REQUIREMENTS_CATALOGUE.md#fr-023), [FR-030](REQUIREMENTS_CATALOGUE.md#fr-030) |
+| [FR-036](REQUIREMENTS_CATALOGUE.md#fr-036) | Should Have / Full scope after core | BO-001;BO-005 | Hỗ trợ nhập lại, nhưng core có thể xem lượng thủ công theo SKU. | Tăng công rà kho; không loại khỏi phạm vi đầy đủ. | [FR-003](REQUIREMENTS_CATALOGUE.md#fr-003), [FR-030](REQUIREMENTS_CATALOGUE.md#fr-030) |
+| [FR-037](REQUIREMENTS_CATALOGUE.md#fr-037) | Should Have / Full scope after core | BO-005 | Core ưu tiên đối chiếu đúng, rồi mới mở rộng lát cắt/biểu đồ. | Core có báo cáo nền; chưa đủ dashboard/chỉ số full scope. | [FR-027](REQUIREMENTS_CATALOGUE.md#fr-027), [FR-003](REQUIREMENTS_CATALOGUE.md#fr-003) |
+| [FR-038](REQUIREMENTS_CATALOGUE.md#fr-038) | Won't Have (core) / Full scope after core | BO-006;BO-009 | Không chặn hoàn tất giao dịch core; thuộc full scope bắt buộc. | Core chưa review; vẫn giữ yêu cầu sau core, không coi là bỏ khỏi prompt. | [FR-014](REQUIREMENTS_CATALOGUE.md#fr-014), [FR-029](REQUIREMENTS_CATALOGUE.md#fr-029), [FR-030](REQUIREMENTS_CATALOGUE.md#fr-030) |
+| [FR-039](REQUIREMENTS_CATALOGUE.md#fr-039) | Could Have / Conditional design | BO-004;BO-003 | Trạng thái tra cứu core đã phục vụ kiểm kết quả; chủ động báo là ứng viên có điều kiện. | Khách tra cứu core; chưa hứa email/SMS thật hoặc dịch vụ trả phí. | [FR-014](REQUIREMENTS_CATALOGUE.md#fr-014), [FR-028](REQUIREMENTS_CATALOGUE.md#fr-028), [FR-029](REQUIREMENTS_CATALOGUE.md#fr-029) |
+| [FR-040](REQUIREMENTS_CATALOGUE.md#fr-040) | Should Have / Full scope after core | BO-005;BO-009 | Core xem/đối chiếu trên ứng dụng được; export đầy đủ nối sau. | Tạm dùng báo cáo core; vẫn phải có Excel/CSV theo full scope. | [FR-027](REQUIREMENTS_CATALOGUE.md#fr-027), [FR-030](REQUIREMENTS_CATALOGUE.md#fr-030) |
+| [FR-041](REQUIREMENTS_CATALOGUE.md#fr-041) | Should Have / Full scope after core | BO-007;BO-009 | Core dùng một mã cấp đơn có bảng tương thích rõ; stacking đầy đủ được giữ và làm sau để chốt được thứ tự/cơ sở tính. | Chỉ hoãn khỏi core, không bỏ yêu cầu marketing/cộng dồn trong prompt hoặc tuyên bố full scope hoàn thành trước khi có. | [FR-017](REQUIREMENTS_CATALOGUE.md#fr-017), [FR-018](REQUIREMENTS_CATALOGUE.md#fr-018), [FR-019](REQUIREMENTS_CATALOGUE.md#fr-019), [FR-022](REQUIREMENTS_CATALOGUE.md#fr-022) |
+| [NFR-001](REQUIREMENTS_CATALOGUE.md#nfr-001) | Must Have / Core | BO-009 | Không có workaround cho kiểm soát quyền core. | Không được bỏ kiểm soát để core trông hoàn thành; tham số chưa rõ phải chốt trước gate. | [FR-030](REQUIREMENTS_CATALOGUE.md#fr-030) |
+| [NFR-002](REQUIREMENTS_CATALOGUE.md#nfr-002) | Must Have / Core | BO-009;BO-002 | Thiếu audit thì không truy trách nhiệm hoặc đối chiếu quyền. | Không được bỏ kiểm soát để core trông hoàn thành; tham số chưa rõ phải chốt trước gate. | [FR-030](REQUIREMENTS_CATALOGUE.md#fr-030) |
+| [NFR-003](REQUIREMENTS_CATALOGUE.md#nfr-003) | Must Have / Core | BO-001;BO-007;BO-009 | Core không an toàn nếu chỉ ghi được nửa đơn/nửa tồn. | Không được bỏ kiểm soát để core trông hoàn thành; tham số chưa rõ phải chốt trước gate. | [FR-001](REQUIREMENTS_CATALOGUE.md#fr-001), [FR-030](REQUIREMENTS_CATALOGUE.md#fr-030) |
+| [NFR-004](REQUIREMENTS_CATALOGUE.md#nfr-004) | Must Have / Core | BO-001;BO-004;BO-009 | Không chấp nhận nhân nghĩa vụ do retry. | Không được bỏ kiểm soát để core trông hoàn thành; tham số chưa rõ phải chốt trước gate. | [FR-001](REQUIREMENTS_CATALOGUE.md#fr-001) |
+| [NFR-005](REQUIREMENTS_CATALOGUE.md#nfr-005) | Must Have / Core | BO-001;BO-007 | Kiểm lại riêng lẻ không thay bảo toàn khi đồng thời. | Không được bỏ kiểm soát để core trông hoàn thành; tham số chưa rõ phải chốt trước gate. | [FR-001](REQUIREMENTS_CATALOGUE.md#fr-001) |
+| [NFR-006](REQUIREMENTS_CATALOGUE.md#nfr-006) | Must Have / Core | BO-006;BO-009 | Rò dữ liệu/credential làm core không đủ điều kiện demo công khai. | Không được bỏ kiểm soát để core trông hoàn thành; tham số chưa rõ phải chốt trước gate. | [FR-030](REQUIREMENTS_CATALOGUE.md#fr-030) |
+| [NFR-007](REQUIREMENTS_CATALOGUE.md#nfr-007) | Must Have / Core | BO-002;BO-003;BO-009 | Dữ liệu sai lan vào đơn/kho/tiền. | Không được bỏ kiểm soát để core trông hoàn thành; tham số chưa rõ phải chốt trước gate. | [FR-001](REQUIREMENTS_CATALOGUE.md#fr-001) |
+| [NFR-008](REQUIREMENTS_CATALOGUE.md#nfr-008) | Must Have / Core | BO-002;BO-003 | Core không dùng được ở thiết bị chính hoặc gây thao tác nhầm. | Không được bỏ kiểm soát để core trông hoàn thành; tham số chưa rõ phải chốt trước gate. | [FR-001](REQUIREMENTS_CATALOGUE.md#fr-001) |
+| [NFR-009](REQUIREMENTS_CATALOGUE.md#nfr-009) | Must Have / Core | BO-001;BO-003;BO-004 | Không được hứa hàng/tiền khi chưa biết kết quả. | Không được bỏ kiểm soát để core trông hoàn thành; tham số chưa rõ phải chốt trước gate. | [FR-001](REQUIREMENTS_CATALOGUE.md#fr-001) |
+| [NFR-010](REQUIREMENTS_CATALOGUE.md#nfr-010) | Must Have / Core | BO-003;BO-005 | Chưa đủ tiêu chí hiệu năng để qua gate; không phải cam kết p95 có sẵn. | Không được bỏ kiểm soát để core trông hoàn thành; tham số chưa rõ phải chốt trước gate. | [FR-001](REQUIREMENTS_CATALOGUE.md#fr-001) |
+| [NFR-011](REQUIREMENTS_CATALOGUE.md#nfr-011) | Must Have / Core | BO-001;BO-005;BO-009 | Không thể tuyên bố sẵn sàng dữ liệu nếu chưa biết phục hồi. | Không được bỏ kiểm soát để core trông hoàn thành; tham số chưa rõ phải chốt trước gate. | [FR-001](REQUIREMENTS_CATALOGUE.md#fr-001) |
+| [NFR-012](REQUIREMENTS_CATALOGUE.md#nfr-012) | Must Have / Core | BO-002;BO-005;BO-007 | Không thể giải thích cùng một tổng tiền/ngày theo hai cách. | Không được bỏ kiểm soát để core trông hoàn thành; tham số chưa rõ phải chốt trước gate. | [FR-001](REQUIREMENTS_CATALOGUE.md#fr-001) |
+| [NFR-013](REQUIREMENTS_CATALOGUE.md#nfr-013) | Must Have / Core | BO-002;BO-009 | Demo không tái lập được không đủ điều kiện bàn giao. | Không được bỏ kiểm soát để core trông hoàn thành; tham số chưa rõ phải chốt trước gate. | [FR-001](REQUIREMENTS_CATALOGUE.md#fr-001) |
+| [NFR-014](REQUIREMENTS_CATALOGUE.md#nfr-014) | Must Have / Core | BO-001;BO-002;BO-009 | Không đủ điều kiện công bố media không có nguồn/quyền. | Không được bỏ kiểm soát để core trông hoàn thành; tham số chưa rõ phải chốt trước gate. | [FR-001](REQUIREMENTS_CATALOGUE.md#fr-001) |
+| [NFR-015](REQUIREMENTS_CATALOGUE.md#nfr-015) | Must Have / Core | BO-005;BO-009 | Sai số hoặc mất nghĩa dữ liệu làm báo cáo core không kiểm được. | Không được bỏ kiểm soát để core trông hoàn thành; tham số chưa rõ phải chốt trước gate. | [FR-027](REQUIREMENTS_CATALOGUE.md#fr-027) |
+| [TR-001](REQUIREMENTS_CATALOGUE.md#tr-001) | Should Have / Full scope after core | BO-001;BO-002;BO-005 | Bộ đầy đủ phục vụ Phase 10; core có thể dùng fixture nhỏ hơn nhưng nhất quán. | Chưa đủ số lượng/chất lượng để tuyên bố hoàn thành demo data toàn dự án. | [FR-001](REQUIREMENTS_CATALOGUE.md#fr-001), [FR-023](REQUIREMENTS_CATALOGUE.md#fr-023), [FR-025](REQUIREMENTS_CATALOGUE.md#fr-025), [FR-030](REQUIREMENTS_CATALOGUE.md#fr-030), [NFR-013](REQUIREMENTS_CATALOGUE.md#nfr-013), [NFR-014](REQUIREMENTS_CATALOGUE.md#nfr-014) |
+| [TR-002](REQUIREMENTS_CATALOGUE.md#tr-002) | Must Have / Core | BO-002;BO-003 | Cần điều kiện tập thao tác trước pilot core. | Không được giả đã đào tạo/chấp nhận chỉ vì viết kế hoạch. | [FR-006](REQUIREMENTS_CATALOGUE.md#fr-006), [FR-011](REQUIREMENTS_CATALOGUE.md#fr-011), [FR-014](REQUIREMENTS_CATALOGUE.md#fr-014), [FR-020](REQUIREMENTS_CATALOGUE.md#fr-020), [FR-030](REQUIREMENTS_CATALOGUE.md#fr-030), [NFR-008](REQUIREMENTS_CATALOGUE.md#nfr-008) |
+| [TR-003](REQUIREMENTS_CATALOGUE.md#tr-003) | Must Have / Core | BO-001;BO-002;BO-005;BO-009 | Core cần runbook/dry run trước nói sẵn sàng pilot. | Không có đường quay lại hoặc không biết tồn/nghĩa vụ đầu kỳ. | [FR-001](REQUIREMENTS_CATALOGUE.md#fr-001), [FR-023](REQUIREMENTS_CATALOGUE.md#fr-023), [FR-025](REQUIREMENTS_CATALOGUE.md#fr-025), [FR-030](REQUIREMENTS_CATALOGUE.md#fr-030), [NFR-011](REQUIREMENTS_CATALOGUE.md#nfr-011), [NFR-013](REQUIREMENTS_CATALOGUE.md#nfr-013) |
+| [TR-004](REQUIREMENTS_CATALOGUE.md#tr-004) | Must Have / Core | BO-001;BO-002;BO-003;BO-004;BO-005;BO-006 | Điều kiện cần trước tuyên bố KPI có cơ sở. | Tiếp tục assumption có nhãn nếu không có nguồn; không báo đã đạt target. | [FR-004](REQUIREMENTS_CATALOGUE.md#fr-004), [FR-028](REQUIREMENTS_CATALOGUE.md#fr-028) |
+| [TR-005](REQUIREMENTS_CATALOGUE.md#tr-005) | Must Have / Core | BO-005;BO-009 | Cần gói vận hành tối thiểu trước bàn giao core. | Chạy được trên máy người soạn chưa đủ để nhận bàn giao. | [FR-030](REQUIREMENTS_CATALOGUE.md#fr-030), [NFR-006](REQUIREMENTS_CATALOGUE.md#nfr-006), [NFR-011](REQUIREMENTS_CATALOGUE.md#nfr-011), [NFR-013](REQUIREMENTS_CATALOGUE.md#nfr-013) |
+
+## Điều kiện xem lại trước baseline
+
+[OQ-016](OPEN_QUESTIONS_LOG.md#oq-016) rõ thêm một phần vì đã có catalogue/priority/hệ quả/phụ thuộc, chưa có cam kết capacity hoặc duyệt scope. Các OQ khác giữ tiêu chí riêng; thêm 021…024 không làm các policy cũ biến mất. Proposed không là Approved; priority cao không tự đủ chi tiết. Không giảm risk hoặc đóng OQ chỉ vì có bảng này.
+
+BA tiếp tục truy xuất/loại trùng/phân rã ở các phần sau; vai trò owner/quản lý trong mô phỏng cần xem giá trị/thẩm quyền, TECH/QA xem khả thi/cách kiểm; chủ portfolio quyết định nhịp/capacity học tập. Chưa có ai thật biểu quyết hoặc nhận deadline. Chỉ thay priority/phạm vi có lý do và cập nhật CSV → catalogue/MoSCoW → nguồn/OQ/tiến độ; giữ ID đã dùng, không renumber làm mất truy xuất.
+
+Phase 8 còn phải có BRD/SRS, quy trình/BRL/UC/US/AC, thiết kế/RTM, xử lý mâu thuẫn và điều kiện kiểm được của từng Must. P02-05 không thay gate đó và không cho phép code. Build/test/UAT/pilot sản phẩm Not Run.

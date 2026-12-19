@@ -138,7 +138,7 @@ Tổng **80 yêu cầu cấp catalogue**, không gồm BO/CND/OQ/PP và không c
 
 - **Classification / Status / Evidence:** BR / Proposed / Simulated.
 - **Description:** Cửa hàng cần thống nhất lời hứa theo SKU giữa quầy và kênh từ xa để không nhận quá lượng có thể bán; không coi hàng đang về hoặc chờ kiểm là có sẵn.
-- **Source:** [INT-001/ans-001-05](interviews/INT-001.md#ans-001-05), [REQUIREMENT_CONFLICT_RESOLUTION/cfx-001](REQUIREMENT_CONFLICT_RESOLUTION.md#cfx-001).
+- **Source:** [INT-001/ans-001-05](interviews/INT-001.md#ans-001-05), [REQUIREMENT_CONFLICT_RESOLUTION/cfx-001](REQUIREMENT_CONFLICT_RESOLUTION.md#cfx-001), [PAIN_POINT_ANALYSIS/pp-001](PAIN_POINT_ANALYSIS.md#pp-001).
 - **Stakeholder:** SH-001;SH-003;SH-004;SH-005;SH-006. **Business Value:** Bảo vệ lời hứa hàng, hỗ trợ BO-001; không cam kết tỷ lệ lỗi thực tế.
 - **Related Business Objective:** BO-001.
 - **Priority / Release Scope:** Must Have / Core.
@@ -168,7 +168,7 @@ Tổng **80 yêu cầu cấp catalogue**, không gồm BO/CND/OQ/PP và không c
 
 - **Classification / Status / Evidence:** BR / Proposed / Simulated.
 - **Description:** Cửa hàng cần theo dõi một ý định mua và trách nhiệm xử lý qua các kênh, kể cả chưa thành đơn, để không bỏ sót hoặc đếm lặp công việc.
-- **Source:** [INT-001/ans-001-02](interviews/INT-001.md#ans-001-02), [OBSERVATION_NOTES/obs-002](OBSERVATION_NOTES.md#obs-002).
+- **Source:** [INT-001/ans-001-02](interviews/INT-001.md#ans-001-02), [OBSERVATION_NOTES/obs-002](OBSERVATION_NOTES.md#obs-002), [PAIN_POINT_ANALYSIS/pp-003](PAIN_POINT_ANALYSIS.md#pp-003), [MTG-001](meetings/MTG-001.md).
 - **Stakeholder:** SH-001;SH-002;SH-003;SH-005. **Business Value:** Giảm hỏi lại, cung cấp tập đầu vào đo công có coverage.
 - **Related Business Objective:** BO-003.
 - **Priority / Release Scope:** Must Have / Core.
@@ -183,7 +183,7 @@ Tổng **80 yêu cầu cấp catalogue**, không gồm BO/CND/OQ/PP và không c
 
 - **Classification / Status / Evidence:** BR / Proposed / Simulated.
 - **Description:** Cửa hàng cần phân biệt trạng thái đơn, giao nhận, yêu cầu hủy và nghĩa vụ thu/hoàn, dựa trên nguồn xác nhận và việc còn chờ.
-- **Source:** [INT-005/ans-005-04](interviews/INT-005.md#ans-005-04), [MTG-002](meetings/MTG-002.md), [REQUIREMENT_CONFLICT_RESOLUTION/cfx-002](REQUIREMENT_CONFLICT_RESOLUTION.md#cfx-002).
+- **Source:** [INT-005/ans-005-04](interviews/INT-005.md#ans-005-04), [MTG-002](meetings/MTG-002.md), [REQUIREMENT_CONFLICT_RESOLUTION/cfx-002](REQUIREMENT_CONFLICT_RESOLUTION.md#cfx-002), [PAIN_POINT_ANALYSIS/pp-004](PAIN_POINT_ANALYSIS.md#pp-004).
 - **Stakeholder:** SH-001;SH-002;SH-005;SH-006. **Business Value:** Tránh thông báo hoàn tất hoặc tiền về sai, hỗ trợ BO-004.
 - **Related Business Objective:** BO-004.
 - **Priority / Release Scope:** Must Have / Core.
@@ -198,7 +198,7 @@ Tổng **80 yêu cầu cấp catalogue**, không gồm BO/CND/OQ/PP và không c
 
 - **Classification / Status / Evidence:** BR / Proposed / Simulated.
 - **Description:** Owner và quản lý cần giải thích số bán, hủy, hoàn, giảm và tiền thực nhận theo nguồn/kỳ thống nhất trước khi ra quyết định.
-- **Source:** [INT-001/ans-001-04](interviews/INT-001.md#ans-001-04), [INT-005/ans-005-08](interviews/INT-005.md#ans-005-08), [OBSERVATION_NOTES/obs-007](OBSERVATION_NOTES.md#obs-007).
+- **Source:** [INT-001/ans-001-04](interviews/INT-001.md#ans-001-04), [INT-005/ans-005-08](interviews/INT-005.md#ans-005-08), [OBSERVATION_NOTES/obs-007](OBSERVATION_NOTES.md#obs-007), [PAIN_POINT_ANALYSIS/pp-005](PAIN_POINT_ANALYSIS.md#pp-005).
 - **Stakeholder:** SH-001;SH-002;SH-004;SH-005. **Business Value:** Báo cáo có thể kiểm lại, không nhầm dòng tiền với doanh thu quản trị.
 - **Related Business Objective:** BO-005.
 - **Priority / Release Scope:** Must Have / Core.
@@ -228,7 +228,7 @@ Tổng **80 yêu cầu cấp catalogue**, không gồm BO/CND/OQ/PP và không c
 
 - **Classification / Status / Evidence:** BR / Proposed / Simulated.
 - **Description:** Cửa hàng cần áp dụng và giải thích cùng điều kiện giá/ưu đãi giữa các kênh, bảo toàn giá đã chốt và kiểm soát ngoại lệ giảm.
-- **Source:** [INT-001/ans-001-06](interviews/INT-001.md#ans-001-06), [REQUIREMENT_CONFLICT_RESOLUTION/cfx-004](REQUIREMENT_CONFLICT_RESOLUTION.md#cfx-004), [MTG-003](meetings/MTG-003.md).
+- **Source:** [INT-001/ans-001-06](interviews/INT-001.md#ans-001-06), [REQUIREMENT_CONFLICT_RESOLUTION/cfx-004](REQUIREMENT_CONFLICT_RESOLUTION.md#cfx-004), [MTG-003](meetings/MTG-003.md), [PAIN_POINT_ANALYSIS/pp-007](PAIN_POINT_ANALYSIS.md#pp-007).
 - **Stakeholder:** SH-001;SH-002;SH-003;SH-006. **Business Value:** Hạn chế hứa giảm ngoài thẩm quyền, hỗ trợ xác minh BO-007.
 - **Related Business Objective:** BO-007.
 - **Priority / Release Scope:** Must Have / Core.
@@ -442,7 +442,7 @@ Tổng **80 yêu cầu cấp catalogue**, không gồm BO/CND/OQ/PP và không c
 
 - **Classification / Status / Evidence:** FR / Needs clarification / Simulated.
 - **Description:** Cung cấp trang chủ, danh mục, tìm kiếm, lọc giá/size/màu/danh mục, sắp xếp và chi tiết có ảnh/size guide để chọn đúng biến thể; kết quả rỗng không giả có hàng.
-- **Source:** [PROJECT_SCOPE](../01-project-initiation/PROJECT_SCOPE.md), [INT-006/ans-006-01](interviews/INT-006.md#ans-006-01), [SURVEY_RESULTS/svf-003](SURVEY_RESULTS.md#svf-003).
+- **Source:** [PROJECT_SCOPE](../01-project-initiation/PROJECT_SCOPE.md), [INT-006/ans-006-01](interviews/INT-006.md#ans-006-01), [SURVEY_RESULTS/svf-003](SURVEY_RESULTS.md#svf-003), [SURVEY_RESULTS/svf-004](SURVEY_RESULTS.md#svf-004), [SURVEY_RESULTS/svf-007](SURVEY_RESULTS.md#svf-007).
 - **Stakeholder:** SH-003;SH-006. **Business Value:** Hỗ trợ BO-001;BO-002;BO-003; Tránh tác động: Không có đường chọn biến thể đúng trong core.
 - **Related Business Objective:** BO-001;BO-002;BO-003.
 - **Priority / Release Scope:** Must Have / Core.

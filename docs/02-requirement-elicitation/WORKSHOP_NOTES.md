@@ -3,7 +3,7 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-ELIC-009 |
-| Version / ngày soạn | 0.1 / 2026-12-19 |
+| Version / ngày soạn | 0.2 / 2026-12-19 |
 | Phần | P02-04 |
 | Trạng thái | Ba phiên role-play bằng văn bản, không tổ chức workshop người thật |
 | Revision | 0.1: đối chiếu nguồn, phương án, sáu kết luận Proposed và action còn mở |
@@ -84,3 +84,7 @@ Trình tự mỗi phiên: đọc một hiện vật thường lệ/ngoại lệ 
 | ACT-W05 | BA với SH-002/003/005 thiết kế lấy mẫu đo theo Success Metrics | Nguồn tập đầy đủ, cách lấy ca, missing, đồng hồ, cut-off và công thức; thực đo chỉ khi có môi trường/người được phép | Trước baseline/pilot thật / Planned |
 
 Các action ghi ở đây là kế hoạch phát sinh từ mô phỏng; không báo Completed chỉ vì đã viết tên việc. Sáu WSD đều **Proposed**, không thay quyết định kinh doanh có thẩm quyền. Sau P02-04 vẫn 21 CND Draft/Unprioritized, 20 OQ (7 Partially clarified — Proposed, 13 Open, 0 Closed); P02-05 chưa thực hiện.
+
+## Theo dõi sau P02-05 — không sửa kết luận workshop gốc
+
+ACT-W01 hoàn thành **đầu ra catalogue/ưu tiên mô phỏng**: [catalogue](REQUIREMENTS_CATALOGUE.md), [MoSCoW](MOSCOW_PRIORITIZATION.md), mapping CND và OQ. Không dùng lượt chọn survey làm priority tự động, chưa có phê duyệt/capacity. ACT-W02…05 vẫn Planned; sáu WSD vẫn Proposed. Các số trạng thái “sau P02-04” phía trên giữ như snapshot; trạng thái OQ hiện hành xem sổ riêng (24 mục: 8 partial/16 Open).
