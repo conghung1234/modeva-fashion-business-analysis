@@ -1,6 +1,6 @@
 # Giả định và điểm cần kiểm chứng
 
-Sổ gồm giả định quản lý thực thi và giả định kinh doanh P01-01. Các con số kinh doanh bên dưới là kịch bản mô phỏng do người soạn đề xuất, chưa được doanh nghiệp hoặc khảo sát thật xác nhận.
+Sổ gồm giả định quản lý thực thi và giả định kinh doanh từ P01-01/P01-02. Các con số và phân công bên dưới là kịch bản mô phỏng do người soạn đề xuất, chưa được doanh nghiệp hoặc khảo sát thật xác nhận.
 
 | ID | Giả định / điều kiện | Trạng thái | Cách xử lý |
 |---|---|---|---|
@@ -33,3 +33,6 @@ Ngày lập: 2026-12-19. Nguồn tất cả ASM-B là mô hình do người so�
 | ASM-B12 | Chi phí vận hành tăng thêm 1.000.000 VNĐ/tháng, gồm 400.000 hạ tầng + 600.000 hỗ trợ quy đổi | Chỉ là dự trù, không phải giá nền tảng được xác minh; chưa phát sinh chi tiêu. Phải khảo sát vendor và quyền triển khai sau. |
 | ASM-B13 | Mô hình lợi ích cơ sở đạt target sau 3 tháng làm quen; 12 giao dịch tránh hủy đều hoàn tất và không thay thế giao dịch khác | Giả định mạnh, cần sensitivity. Tiền hàng phục hồi không tự đồng nghĩa tiền về hoặc lợi nhuận; giờ công tiết kiệm chưa đồng nghĩa cắt chi phí. |
 | ASM-B14 | 300 đơn demo trong 6 tháng là bộ mẫu tình huống, không phải toàn bộ hoạt động 400 yêu cầu/tháng | Bảo đảm đủ tình huống, không dùng bộ demo để suy ra baseline kinh doanh hoặc chứng minh BO đạt. |
+| ASM-B15 | Năm nhân viên gồm một quản lý, hai bán hàng/tư vấn, một kho, một xử lý đơn; chủ shop kiêm đầu mối quản trị tài khoản | Phân bổ vừa đủ để phân tích điểm bàn giao mà không tăng headcount. Không phải danh sách nhân sự hoặc lịch ca thật; phải hỏi cách thay ca và kiêm nhiệm khi elicitation. |
+| ASM-B16 | Điểm power/interest, lợi ích, lo ngại và thời lượng tương tác ở P01-02 là đánh giá đề xuất | Chưa có người thật chấm điểm hoặc tham gia. Cần rà lại sau elicitation, khi thay đổi scope hoặc từ mock sang tích hợp thật. |
+| ASM-B17 | Vai trò xử lý đơn dự kiến dùng tập quyền giới hạn trên Sales Staff; chưa thêm application role mới | Vai trò nghiệp vụ không đồng nghĩa role ứng dụng. Phase 4 phải xác định permission đủ hẹp, không cấp quyền duyệt hoàn tiền cho mọi Sales Staff. |

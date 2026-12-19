@@ -17,3 +17,5 @@ Sổ gồm quyết định quản lý thực thi và đề xuất nghiệp vụ 
 | DEC-011 | 2026-12-19 | Dùng một điểm tồn, khoảng 240 SKU và 400 yêu cầu mua/tháng làm kịch bản cơ sở. | Đơn giản hóa để phân tích sâu; đây là giả định, cần kiểm chứng trước áp dụng thật. |
 | DEC-012 | 2026-12-19 | Chọn phát triển tăng dần cho portfolio; nếu là cửa hàng thật ưu tiên khảo sát giải pháp sẵn có trước. | Business Case chưa chứng minh xây riêng vượt trội về kinh tế; mục đích học tập không thay thế business value. |
 | DEC-013 | 2026-12-19 | Ước lượng chi phí ban đầu chỉ cho core pilot, phần mở rộng chưa có tổng dự toán. | Tránh gán 400 giờ/48 triệu quy đổi cho toàn bộ hệ thống và hồ sơ có phạm vi lớn hơn. |
+| DEC-014 | 2026-12-19 | Người dùng yêu cầu P01-02 và tiếp tục commit/push từng nhóm tài liệu hoàn thành. | Chỉ làm stakeholder, power-interest và RACI; chưa làm P01-03 hoặc elicitation Phase 2. |
+| DEC-015 | 2026-12-19 | Giữ chín nhóm stakeholder nhưng mô hình hóa chủ shop + năm nhân viên bằng đại diện không có tên/PII thật. | Thể hiện kiêm nhiệm và tránh nhầm stakeholder với số người; phân quyền thực tế sẽ đặc tả sau. |

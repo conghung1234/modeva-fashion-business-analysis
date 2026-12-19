@@ -8,4 +8,10 @@ Ngày cập nhật: 2026-12-19. **P01-01 hoàn thành đầu ra và review nội
 
 Git: nhánh `main`, remote [repository](https://github.com/conghung1234/modeva-fashion-business-analysis). Commit khởi tạo đã có: `f1f2a18`. Người dùng đã cho phép lại commit/push theo từng nhóm có ý nghĩa. Nhóm A đã push và đối chiếu HEAD local/remote trùng nhau tại [52ce1a5](https://github.com/conghung1234/modeva-fashion-business-analysis/commit/52ce1a5d0bebdd15c5c29370a111db5a6fb01131). Nhóm B (Charter/Case/Scope và đồng bộ README) đã push và xác minh tương tự tại [9a656c7](https://github.com/conghung1234/modeva-fashion-business-analysis/commit/9a656c79b672d192ba815168e5f557284efc26cd). Bản ghi review/tiến độ này thuộc nhóm C riêng; commit chứa chính bản ghi được tra bằng `git log -1` và đối chiếu `git ls-remote origin refs/heads/main` sau push, tránh nhúng mã commit tự tham chiếu.
 
-Kiểm tra tài liệu: đủ file, link, ID BO/PB, encoding, dấu hiệu credential, số học, scope và nhãn mô phỏng đã kiểm tra. Kiểm tra sản phẩm: Not Run vì chưa có ứng dụng. Bước tiếp theo là P01-02; dừng chờ yêu cầu của người dùng.
+Kiểm tra tài liệu P01-01: đủ file, link, ID BO/PB, encoding, dấu hiệu credential, số học, scope và nhãn mô phỏng đã kiểm tra. Kiểm tra sản phẩm: Not Run vì chưa có ứng dụng.
+
+## P01-02 — Đang thực hiện
+
+Người dùng đã yêu cầu tiếp tục P01-02, giữ quyền commit/push từng nhóm hoàn thành. Repository ban đầu sạch; HEAD local và remote cùng `ddec4fd19aa0a8e85de2793f81ad666fc0c1053f`.
+
+Nhóm A đã soạn Stakeholder Register và Stakeholder Analysis, gồm chín SH, phân bổ chủ shop + năm nhân viên, nhu cầu/thông tin/lo ngại/cách tương tác và các điểm cần khai thác ở Phase 2. Chưa có phỏng vấn hoặc khảo sát thật. Nhóm đang kiểm tra trước commit/push; Power-Interest và RACI thuộc nhóm tiếp theo. Chưa bắt đầu P01-03.
