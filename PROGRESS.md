@@ -56,4 +56,6 @@ Nhóm khôi phục đã push tại [18f312c](https://github.com/conghung1234/mod
 
 Đầu phiên Git sạch; HEAD local/remote cùng `7fe43bd8e5a9519a3b2c121ac61f1a1172bb3b9b`. Người dùng yêu cầu giữ đủ nội dung và push từng nhóm đã kiểm tra.
 
-Nhóm A đã soạn INT-004/005/006 cho kho, xử lý đơn và khách, mỗi vai trò 12 cặp hỏi–đáp có ghi chú BA; file JSON nguồn được giữ để chỉnh sửa/đối chiếu. Candidate Source Map bổ sung ba nhu cầu thành 21 CND Draft/Unprioritized; OQ bổ sung hai vấn đề thành 20 Open, liên kết nguồn cả sáu transcript. Đang kiểm tra trước commit/push. Chưa có MTG-002/003 hoặc phân tích đủ năm conflict của phần này; P02-04 chưa bắt đầu.
+Nhóm A đã kiểm/push tại [d504590](https://github.com/conghung1234/modeva-fashion-business-analysis/commit/d504590984c8c588027dad7956d5b9a7e040e1fd), local/remote trùng sau push: INT-004/005/006 mỗi vai trò 12 cặp hỏi–đáp; file JSON nguồn; Candidate Source Map 21 CND và OQ 20 mục có nguồn cả sáu transcript.
+
+Nhóm B đã soạn REQUIREMENT_CONFLICT_RESOLUTION.md đủ năm CFX với ba/bốn phương án mỗi trường hợp, ưu/nhược, hướng chọn và lý do; MTG-002/003 có quyết định đề xuất và action Planned. Bảy OQ chuyển rõ thêm một phần/Proposed, còn 13 Open; không Closed hoặc giả Approved. Đang kiểm tra trước commit/push. P02-04 chưa bắt đầu, test/build/pilot sản phẩm vẫn Not Run.

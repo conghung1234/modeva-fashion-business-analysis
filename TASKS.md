@@ -64,9 +64,10 @@ Bản ghi review/README/trạng thái là nhóm riêng sau hai nhóm nghiệp v�
 - [x] Đọc prompt, câu hỏi còn lại, nguồn cũ và kiểm Git local/remote.
 - [x] Soạn ba transcript còn lại, giữ đúng 12 câu chính/vai trò và tách lời mô phỏng/ghi chú BA.
 - [x] Bổ sung candidate/OQ có nguồn mới và giữ ID cũ.
-- [ ] Kiểm tra và push nhóm A nguồn/sơ đồ truy xuất.
-- [ ] Phân tích năm conflict đủ phương án, ưu/nhược, quyết định đề xuất và lý do; tạo MTG-002/003.
-- [ ] Cập nhật OQ/candidate theo quyết định đề xuất, không giả phê duyệt hoặc kiểm chứng dữ liệu thật; kiểm tra/push nhóm B.
+- [x] Kiểm tra và push nhóm A nguồn/sơ đồ truy xuất (d504590).
+- [x] Phân tích năm conflict đủ phương án, ưu/nhược, quyết định đề xuất và lý do; tạo MTG-002/003.
+- [x] Cập nhật OQ/candidate theo quyết định đề xuất, không giả phê duyệt hoặc kiểm chứng dữ liệu thật.
+- [ ] Kiểm tra và push nhóm B.
 - [ ] Review cuối, đồng bộ Plan/README/trạng thái và push nhóm C.
 
 ## Phần tiếp theo

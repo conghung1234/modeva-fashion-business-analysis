@@ -3,16 +3,16 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-ELIC-003 |
-| Version / ngày | 0.2 / 2026-12-19 |
+| Version / ngày | 0.3 / 2026-12-19 |
 | Phần | P02-02 khởi tạo, P02-03 bổ sung |
-| Trạng thái | 20 vấn đề Open từ phân tích nguồn mô phỏng; chưa có xác nhận doanh nghiệp thật |
-| Revision | 0.1: 18 vấn đề ban đầu; 0.2: bổ sung nguồn và OQ-019/020, chưa đổi trạng thái |
+| Trạng thái | 20 vấn đề: 13 Open, 7 Partially clarified — Proposed; chưa có xác nhận doanh nghiệp thật |
+| Revision | 0.1: 18 vấn đề; 0.2: thêm nguồn/OQ-019/020; 0.3: cập nhật hướng đề xuất từ CFX, giữ chi tiết chưa rõ |
 
 ## Quy tắc sử dụng
 
 Đây là những quyết định/thông tin nghiệp vụ cần làm rõ, không phải danh sách lỗi sản phẩm hoặc câu hỏi đã có đáp án. Nguồn là sáu bản ghi mô phỏng có câu hỏi, câu trả lời và ghi chú BA tách biệt. Toàn bộ owner dưới đây là **vai trò đề xuất trong tình huống mô phỏng**, không phải người thật đã nhận deadline. Mốc là phần/gate phụ thuộc, chưa là ngày hẹn thật.
 
-P02-02 chỉ nhận diện, chưa giải quyết đầy đủ năm xung đột thuộc P02-03. Mọi OQ hiện **Open**; chỉ đóng khi có kết luận có căn cứ, nguồn/decision, tác động và tài liệu được cập nhật. Nếu tiếp tục bằng mô phỏng, kết luận vẫn phải ghi mô phỏng, không xác nhận ASM thật. Target BO và các baseline Phase 1 giữ nguyên.
+P02-02 khởi tạo OQ. P02-03 đã phân tích đủ năm conflict và ghi biên bản mô phỏng; bảy OQ rõ thêm về hướng đề xuất, chưa đủ chi tiết/validation để đóng. Chỉ đóng khi có kết luận có căn cứ, nguồn/decision, tác động và tài liệu được cập nhật. Nếu tiếp tục bằng mô phỏng, kết luận vẫn phải ghi mô phỏng, không xác nhận ASM thật. Target BO và các baseline Phase 1 giữ nguyên.
 
 <a id="oq-001"></a>
 ## OQ-001 — Thời điểm cam kết tồn và hết hạn giữ
@@ -21,7 +21,9 @@ P02-02 chỉ nhận diện, chưa giải quyết đầy đủ năm xung đột t
 - **Cần làm rõ / ảnh hưởng:** mốc chuyển từ tư vấn sang hứa đúng SKU; điều kiện giữ/nhả, ưu tiên quầy-online và hàng chờ về. Chưa có TTL hoặc thứ tự ưu tiên được chốt; ảnh hưởng CND-002, BO-001.
 - **Owner và bên cần tham vấn:** SH-002 tổng hợp; SH-001 quyết định đề xuất, SH-003/004/005 cung cấp luồng.
 - **Mốc:** lấy thêm góc nhìn P02-03; kết luận cần trước đặc tả giữ kho Phase 4–5.
-- **Tiêu chí đóng / trạng thái:** có điểm cam kết, điều kiện hết giữ và ngoại lệ nhất quán với kho/đơn/tiền, nguồn quyết định và tác động; **Open**.
+- **Tiêu chí đóng / trạng thái:** có điểm cam kết, điều kiện hết giữ và ngoại lệ nhất quán với kho/đơn/tiền, nguồn quyết định và tác động; **Partially clarified — Proposed**.
+
+- **Cập nhật P02-03, không phải phê duyệt thật:** [CFX-001](REQUIREMENT_CONFLICT_RESOLUTION.md#cfx-001) — Điểm cam kết/giữ chung, không giữ vô hạn từ tư vấn/giỏ; chưa chốt TTL theo payment/COD, hết giữ và kết quả tiền muộn. Nguồn quyết định đề xuất: [MTG-002](meetings/MTG-002.md) / [MTG-003](meetings/MTG-003.md). Trạng thái khởi tạo Open vẫn được lưu trong revision/Git.
 
 <a id="oq-002"></a>
 ## OQ-002 — Định nghĩa request hợp lệ và không đếm lặp
@@ -39,7 +41,9 @@ P02-02 chỉ nhận diện, chưa giải quyết đầy đủ năm xung đột t
 - **Cần làm rõ / ảnh hưởng:** sửa lỗi gõ khác đổi SKU/giá/địa chỉ; cập nhật phiếu đã soạn/gửi; ai đang phụ trách khi đổi ca; ảnh hưởng CND-003/004/006.
 - **Owner và bên cần tham vấn:** SH-002; SH-003/004/005 và SH-001 với ngoại lệ giá/tiền.
 - **Mốc:** bổ sung P02-03; chốt điều kiện trong UC/permission Phase 4.
-- **Tiêu chí đóng / trạng thái:** có ma trận field–mốc–actor–duyệt–tác động và đường chuyển việc; không giao quyền toàn bộ chỉ để sửa nhanh; **Open**.
+- **Tiêu chí đóng / trạng thái:** có ma trận field–mốc–actor–duyệt–tác động và đường chuyển việc; không giao quyền toàn bộ chỉ để sửa nhanh; **Partially clarified — Proposed**.
+
+- **Cập nhật P02-03, không phải phê duyệt thật:** [CFX-003](REQUIREMENT_CONFLICT_RESOLUTION.md#cfx-003) — Chọn phân nhóm field × mốc × tác động; chưa chốt đầy đủ matrix, lock/version và điểm bàn giao từng field. Nguồn quyết định đề xuất: [MTG-002](meetings/MTG-002.md) / [MTG-003](meetings/MTG-003.md). Trạng thái khởi tạo Open vẫn được lưu trong revision/Git.
 
 <a id="oq-004"></a>
 ## OQ-004 — Giá có hiệu lực, cộng dồn ưu đãi và ngoại lệ
@@ -48,7 +52,9 @@ P02-02 chỉ nhận diện, chưa giải quyết đầy đủ năm xung đột t
 - **Cần làm rõ / ảnh hưởng:** phân biệt giá chương trình với voucher, giới hạn giảm/quota/cộng dồn, giá bài đăng và giá đã chốt; ảnh hưởng CND-005/006, BO-007.
 - **Owner và bên cần tham vấn:** SH-001 quyết định đề xuất, SH-002/003/005 phân tích cách áp dụng.
 - **Mốc:** conflict review P02-03; decision table đầy đủ Phase 5.
-- **Tiêu chí đóng / trạng thái:** có điều kiện hiệu lực, tổ hợp cho/không cho, thẩm quyền và ví dụ biên; chưa coi một voucher/core là policy được duyệt; **Open**.
+- **Tiêu chí đóng / trạng thái:** có điều kiện hiệu lực, tổ hợp cho/không cho, thẩm quyền và ví dụ biên; chưa coi một voucher/core là policy được duyệt; **Partially clarified — Proposed**.
+
+- **Cập nhật P02-03, không phải phê duyệt thật:** [CFX-004](REQUIREMENT_CONFLICT_RESOLUTION.md#cfx-004) — Core một mã cấp đơn và giải thích điều kiện; còn bảng tương thích với giá đã giảm, quota/cap/rounding và các tổ hợp full scope. Nguồn quyết định đề xuất: [MTG-002](meetings/MTG-002.md) / [MTG-003](meetings/MTG-003.md). Trạng thái khởi tạo Open vẫn được lưu trong revision/Git.
 
 <a id="oq-005"></a>
 ## OQ-005 — Công thức báo cáo và kỳ ghi nhận
@@ -66,7 +72,9 @@ P02-02 chỉ nhận diện, chưa giải quyết đầy đủ năm xung đột t
 - **Cần làm rõ / ảnh hưởng:** tập quyền ORD so với SAL, điều chỉnh tồn, giá, duyệt và thay quyền; người thay khi vắng; ảnh hưởng CND-004/010.
 - **Owner và bên cần tham vấn:** SH-001/002; SH-009 kiểm khả năng quản trị, BA/TECH kiểm thiết kế sau.
 - **Mốc:** permission matrix Phase 4 trước gate Phase 8.
-- **Tiêu chí đóng / trạng thái:** có permission và ủy quyền đúng tình huống, người duyệt độc lập khi bắt buộc, điểm dừng khi thiếu người; không tăng headcount giả; **Open**.
+- **Tiêu chí đóng / trạng thái:** có permission và ủy quyền đúng tình huống, người duyệt độc lập khi bắt buộc, điểm dừng khi thiếu người; không tăng headcount giả; **Partially clarified — Proposed**.
+
+- **Cập nhật P02-03, không phải phê duyệt thật:** [CFX-003](REQUIREMENT_CONFLICT_RESOLUTION.md#cfx-003) — Có hướng quyền theo nhiệm vụ, không dùng account chung hoặc tự duyệt; tập quyền/ủy quyền/hạn mức cụ thể và ca vắng người vẫn cần đặc tả. Nguồn quyết định đề xuất: [MTG-002](meetings/MTG-002.md) / [MTG-003](meetings/MTG-003.md). Trạng thái khởi tạo Open vẫn được lưu trong revision/Git.
 
 <a id="oq-007"></a>
 ## OQ-007 — Quyết định và thực hiện hoàn tiền
@@ -75,7 +83,9 @@ P02-02 chỉ nhận diện, chưa giải quyết đầy đủ năm xung đột t
 - **Cần làm rõ / ảnh hưởng:** hạn mức, ai đề nghị/duyệt/thực hiện, khi cùng người hoặc owner vắng, hoàn trước/sau kiểm; ảnh hưởng CND-009/010.
 - **Owner và bên cần tham vấn:** SH-001/002/005; TECH đánh giá mock/refund ở phần thiết kế.
 - **Mốc:** trước rule/payment/refund Phase 5–6.
-- **Tiêu chí đóng / trạng thái:** có thẩm quyền/điều kiện, nguồn quyết định và xử lý thiếu reviewer; không tự đặt hạn mức tiền hoặc giao dịch thật; **Open**.
+- **Tiêu chí đóng / trạng thái:** có thẩm quyền/điều kiện, nguồn quyết định và xử lý thiếu reviewer; không tự đặt hạn mức tiền hoặc giao dịch thật; **Partially clarified — Proposed**.
+
+- **Cập nhật P02-03, không phải phê duyệt thật:** [CFX-005](REQUIREMENT_CONFLICT_RESOLUTION.md#cfx-005) — Tách đề nghị/duyệt/thực hiện và căn cứ hàng/tiền; chưa chốt hạn mức, trường hợp hoàn trước kiểm hoặc policy chênh lệch. Nguồn quyết định đề xuất: [MTG-002](meetings/MTG-002.md) / [MTG-003](meetings/MTG-003.md). Trạng thái khởi tạo Open vẫn được lưu trong revision/Git.
 
 <a id="oq-008"></a>
 ## OQ-008 — Nguồn volume, lỗi và giao dịch phục hồi
@@ -102,7 +112,9 @@ P02-02 chỉ nhận diện, chưa giải quyết đầy đủ năm xung đột t
 - **Cần làm rõ / ảnh hưởng:** thời hạn, tình trạng, lỗi/nhãn, chờ kiểm, đổi size hết hàng và tác động tiền/kho; ảnh hưởng CND-009.
 - **Owner và bên cần tham vấn:** SH-002 tổng hợp, SH-001 quyết định policy đề xuất; SH-004/005/006 bổ sung.
 - **Mốc:** P02-03 lấy nguồn; Phase 5 chốt decision table.
-- **Tiêu chí đóng / trạng thái:** có điều kiện và ngoại lệ, chứng từ kiểm, lựa chọn xử lý và thông báo; không tự ghi 7/30 ngày hoặc tự cộng hàng sẵn bán; **Open**.
+- **Tiêu chí đóng / trạng thái:** có điều kiện và ngoại lệ, chứng từ kiểm, lựa chọn xử lý và thông báo; không tự ghi 7/30 ngày hoặc tự cộng hàng sẵn bán; **Partially clarified — Proposed**.
+
+- **Cập nhật P02-03, không phải phê duyệt thật:** [CFX-005](REQUIREMENT_CONFLICT_RESOLUTION.md#cfx-005) — Có hướng kiểm nhận, cách ly, lựa chọn khách và giữ hàng thay; thời hạn/điều kiện/phí/giá chênh chưa đủ để chốt. Nguồn quyết định đề xuất: [MTG-002](meetings/MTG-002.md) / [MTG-003](meetings/MTG-003.md). Trạng thái khởi tạo Open vẫn được lưu trong revision/Git.
 
 <a id="oq-011"></a>
 ## OQ-011 — Nguồn mốc sự kiện để đo độ trễ
@@ -129,7 +141,9 @@ P02-02 chỉ nhận diện, chưa giải quyết đầy đủ năm xung đột t
 - **Cần làm rõ / ảnh hưởng:** yêu cầu chặn giao khác trạng thái đơn, khi nào hủy/hoàn được coi xong, carrier mock phản hồi gì; ảnh hưởng CND-008/009.
 - **Owner và bên cần tham vấn:** SH-005/002, SH-004 về hàng về, SH-001 về ngoại lệ.
 - **Mốc:** P02-03, trước state machine Phase 5.
-- **Tiêu chí đóng / trạng thái:** có luồng thành công/thất bại/chưa rõ, điều kiện kho/tiền, không tự thêm trạng thái thay bộ gốc mà thiếu thiết kế; **Open**.
+- **Tiêu chí đóng / trạng thái:** có luồng thành công/thất bại/chưa rõ, điều kiện kho/tiền, không tự thêm trạng thái thay bộ gốc mà thiếu thiết kế; **Partially clarified — Proposed**.
+
+- **Cập nhật P02-03, không phải phê duyệt thật:** [CFX-002](REQUIREMENT_CONFLICT_RESOLUTION.md#cfx-002) — Chọn tác vụ yêu cầu hủy/chặn tách khỏi kết quả; còn mapping state, bằng chứng kết thúc và các kết quả mock cụ thể. Nguồn quyết định đề xuất: [MTG-002](meetings/MTG-002.md) / [MTG-003](meetings/MTG-003.md). Trạng thái khởi tạo Open vẫn được lưu trong revision/Git.
 
 <a id="oq-014"></a>
 ## OQ-014 — Gián đoạn và gửi lại khi kết quả chưa rõ
@@ -193,3 +207,7 @@ P02-02 chỉ nhận diện, chưa giải quyết đầy đủ năm xung đột t
 - **Owner và bên cần tham vấn:** SH-005/002, SH-001 với ngoại lệ; nguồn carrier mô phỏng và góc khách.
 - **Mốc:** Phase 4–5 trước workflow giao/hậu mãi.
 - **Tiêu chí đóng / trạng thái:** có quy trình kiểm tranh lệch, kết quả/ngoại lệ và dấu vết; không tự lấy một phía làm sự thật hoặc cam kết SLA carrier chưa có; **Open**.
+
+## Tóm tắt trạng thái sau P02-03
+
+7 Partially clarified — Proposed (OQ-001/003/004/006/007/010/013), 13 Open, 0 Closed. Khuyến nghị giải quyết hướng mâu thuẫn không tự đóng các tham số/nguồn còn thiếu hoặc xác nhận ASM ngoài đời.
