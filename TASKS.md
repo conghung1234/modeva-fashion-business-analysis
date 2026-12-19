@@ -41,7 +41,16 @@ Bản ghi review/README/trạng thái là nhóm riêng sau hai nhóm nghiệp v�
 - [x] Rà đủ 18 loại đầu ra Phase 1 trong 17 file, giữ nguyên BO/baseline/nhân sự và gate.
 - [x] Ghi review, đồng bộ Plan/README/trạng thái; xuất bản nhóm review riêng sau các nhóm A/B/C, mã và push cuối tra bằng Git.
 
+## P02-01 — Đang thực hiện
+
+- [x] Đọc prompt/đầu vào, xác minh Git sạch và local/remote đồng bộ.
+- [x] Soạn ELICITATION_PLAN.md với lịch tương đối và nguồn dự kiến có trạng thái rõ.
+- [ ] Kiểm tra và push nhóm Plan.
+- [ ] Soạn INTERVIEW_QUESTIONS.md: 12 câu chính cho mỗi vai trò trong sáu vai trò, liên kết nguồn và dữ liệu cần thu.
+- [ ] Kiểm ID/coverage/chất lượng và push nhóm Question Bank.
+- [ ] Review cuối, đồng bộ Plan/README/tiến độ và push nhóm bàn giao.
+
 ## Những phần tiếp theo — Chưa bắt đầu
 
-- [ ] P02-01: Elicitation Plan và câu hỏi cho ít nhất sáu vai trò, chưa tạo câu trả lời/transcript.
-- [ ] Các phần sau P02-01 theo bộ prompt; không tự bắt đầu trong lượt P01-03.
+- [ ] P02-02: ba phỏng vấn mô phỏng đầu, biên bản đầu và câu hỏi mở; chưa bắt đầu trong lượt này.
+- [ ] Các phần sau P02-02 theo bộ prompt; không tự chuyển phần.

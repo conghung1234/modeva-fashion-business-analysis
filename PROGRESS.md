@@ -1,6 +1,6 @@
 # Tiến độ MODEVA
 
-Ngày cập nhật: 2026-12-19. **P01-01, P01-02 và P01-03 đã hoàn thành đầu ra/review nội bộ. Phase 1 đủ 18 loại nội dung trong 17 tài liệu; Phase 2 chưa bắt đầu.** Đây không phải phê duyệt khách hàng thật hoặc đủ điều kiện code trước gate Phase 8.
+Ngày cập nhật: 2026-12-19. **Phase 1 đủ 18 loại nội dung trong 17 tài liệu, đã review nội bộ. P02-01 đang thực hiện theo yêu cầu mới; các phần sau chưa bắt đầu.** Đây không phải phê duyệt khách hàng thật hoặc đủ điều kiện code trước gate Phase 8.
 
 Đã soạn Overview, Problem Statement và Business Objectives: 9 vấn đề PB liên kết 9 BO; các baseline được ghi rõ là giả định chưa đo. Đã tham khảo tài liệu chính thức Shopify về biến thể/trạng thái tồn và GHN về giao hàng–thu hộ–đối soát; không dùng các nguồn đó để chứng minh tỷ lệ lỗi hoặc hiệu quả của MODEVA.
 
@@ -32,4 +32,8 @@ Nhóm C: Success Metrics (10 KPI cho 9 BO, nguồn/mẫu số/cut-off), Glossary
 
 Nhóm D: [Review P01-03 và coverage Phase 1](docs/project-control/REVIEW_P01_03.md), đồng bộ Plan/Task/README/điểm tiếp tục. Bản ghi nhóm D được commit/push riêng sau A/B/C; tra mã bằng `git log -1` và đối chiếu remote sau push, tránh mã tự tham chiếu.
 
-Không có blocker để đề xuất P02-01; công suất/lịch cá nhân, baseline/pilot thật, dữ liệu/ca làm, readiness môi trường và quyền deploy vẫn chưa xác minh, theo dõi đúng mốc ở Assumptions/Constraints/Risk. Dừng trước P02-01, chỉ mở khi người dùng yêu cầu. Build/test sản phẩm/UAT/pilot vẫn Not Run.
+Tại kết thúc Phase 1, không có blocker để đề xuất P02-01; công suất/lịch cá nhân, baseline/pilot thật, dữ liệu/ca làm, readiness môi trường và quyền deploy vẫn chưa xác minh, theo dõi đúng mốc ở Assumptions/Constraints/Risk. Build/test sản phẩm/UAT/pilot vẫn Not Run.
+
+## P02-01 — Đang thực hiện
+
+Đầu phiên Git sạch; local/remote cùng `24404e4dafb3397f3d798dbed8f6a405896fa9d9`. Đã đọc prompt, hồ sơ Phase 1 và chỉ dẫn commit/push từng nhóm. Nhóm A đã soạn ELICITATION_PLAN.md: mục tiêu, sáu vai trò, nguồn/phương pháp, lịch slot mô phỏng và cách ghi/kiểm yêu cầu; đang kiểm tra trước commit/push. Question bank và review cuối chưa hoàn thành. Chưa có transcript, phỏng vấn, survey hoặc câu trả lời stakeholder; P02-02 chưa bắt đầu.

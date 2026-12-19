@@ -2,7 +2,7 @@
 
 A simulated software development project for a **Business Analyst Intern portfolio**, focused on business analysis, requirements traceability, and evidence-based delivery.
 
-**Current status:** Phase 1 initiation documents have completed internal review: 18 required content types across 17 documents. Phase 2 has not started. Business metrics, stakeholder scores, assignments, effort, and capacity remain proposed or simulated, not validated by a real business. Application development and product testing have not started; there is no live demo yet.
+**Current status:** Phase 1 initiation documents have completed internal review: 18 required content types across 17 documents. P02-01 elicitation planning and interview preparation are in progress; no interviews have been conducted. Business metrics, stakeholder scores, assignments, effort, and capacity remain proposed or simulated, not validated by a real business. Application development and product testing have not started; there is no live demo yet.
 
 MODEVA is a fictional Vietnamese fashion store. The project will examine fragmented sales channels, inventory by size and color, order handling, promotions, returns, and management reporting. Interviews, stakeholders, survey data, and business figures will be explicitly identified as simulated.
 
@@ -34,6 +34,7 @@ The original execution contract is preserved in [the master prompt](docs/project
 - [Glossary](docs/01-project-initiation/GLOSSARY.md)
 - [Feasibility analysis](docs/01-project-initiation/FEASIBILITY_ANALYSIS.md)
 - [Phase 1 coverage review and limitations](docs/project-control/REVIEW_P01_03.md)
+- [Elicitation plan](docs/02-requirement-elicitation/ELICITATION_PLAN.md)
 
 ## AI assistance disclosure
 

@@ -23,4 +23,4 @@ P01-03 đã hoàn thành nhóm A kế hoạch, nhóm B rủi ro/giả định-r�
 
 Không có timesheet/công suất được xác nhận: chưa tính % effort burned. Khi mở phần tiếp theo, ghi checklist/remaining/output theo TASKS; vượt khoảng hoặc thiếu điều kiện thì replan và giữ lịch sử. M1 đủ hồ sơ không đồng nghĩa khách hàng thật sign-off hoặc tất cả rủi ro đã đóng.
 
-Phase 2 và các phần sau chưa bắt đầu. Tên mã, đầu ra và thứ tự chi tiết nằm trong bộ prompt riêng của cuộc trò chuyện; NEXT_STEPS giữ câu lệnh và phạm vi phần kế để tiếp tục kể cả khi không còn ngữ cảnh chat. Không tự áp dụng lại lệnh làm toàn bộ trong MASTER_PROMPT.
+P02-01 đang thực hiện theo yêu cầu mới: nhóm A [Elicitation Plan](docs/02-requirement-elicitation/ELICITATION_PLAN.md), nhóm B question bank, nhóm C review/đồng bộ hồ sơ. Chỉ chuẩn bị kế hoạch/câu hỏi, chưa tạo transcript/câu trả lời hoặc làm các phần sau. Tên mã, đầu ra và thứ tự chi tiết nằm trong bộ prompt riêng của cuộc trò chuyện; NEXT_STEPS giữ câu lệnh và phạm vi phần kế để tiếp tục kể cả khi không còn ngữ cảnh chat. Không tự áp dụng lại lệnh làm toàn bộ trong MASTER_PROMPT.

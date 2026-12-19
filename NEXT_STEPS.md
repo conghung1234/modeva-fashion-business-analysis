@@ -1,6 +1,6 @@
 # Điểm tiếp tục
 
-Trạng thái hiện tại: P01-01/02/03 đã hoàn thành đầu ra/review nội bộ. Phase 1 đủ 18 loại nội dung trong 17 tài liệu; P02-01 chưa bắt đầu, chờ yêu cầu mới.
+Trạng thái hiện tại: Phase 1 đã hoàn thành hồ sơ/review nội bộ. P02-01 đang làm theo yêu cầu mới: Plan đã soạn, cần kiểm tra/push, hoàn thiện question bank và review phần này. Nếu phiên gián đoạn, đọc TASKS.md và Git để tiếp tục đúng nhóm chưa hoàn thành; chưa mở P02-02.
 
 Khi tiếp tục: kiểm tra TASKS.md/Git, đọc hồ sơ khởi tạo, ASSUMPTIONS.md và ba review P01-01/02/03; không làm lại hoặc ghi đè phần hoàn thành. Chín nhóm SH khác số nhân viên và role ứng dụng. Owner kiêm Admin không tự tạo kiểm soát độc lập; mapping xử lý đơn trên tập quyền Sales Staff còn là đề xuất. Mọi điểm số/phân công là mô phỏng, chưa phỏng vấn hoặc xác nhận thật.
 
