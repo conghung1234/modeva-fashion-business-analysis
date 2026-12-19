@@ -1,6 +1,6 @@
 {
   "evidence_type": "Simulated",
-  "version": "0.1",
+  "version": "0.2",
   "authored_date": "2026-12-19",
   "purpose": "Nguồn chỉnh sửa cho register và phân tích tổng quan P03-01; không phải log thực địa hoặc BPMN đã thực thi.",
   "processes": [
@@ -11,7 +11,8 @@
       "actors": [
         "SH-006",
         "SH-009",
-        "SH-002"
+        "SH-002",
+        "SH-003"
       ],
       "objective": "Nhận diện và cấp truy cập đúng phạm vi cho khách/nhân viên, không đồng nhất tài khoản với danh tính nghiệp vụ chưa xác minh.",
       "trigger": "Khách muốn dùng không gian tài khoản hoặc nhân viên bắt đầu tác vụ cần quyền.",
@@ -69,7 +70,8 @@
         "FR-029",
         "FR-030",
         "NFR-001",
-        "NFR-006"
+        "NFR-006",
+        "NFR-009"
       ],
       "objectives": [
         "BO-006",
@@ -81,7 +83,8 @@
       ],
       "sources": [
         "../02-requirement-elicitation/interviews/INT-006.md#ans-006-07",
-        "../01-project-initiation/PROJECT_SCOPE.md"
+        "../01-project-initiation/PROJECT_SCOPE.md",
+        "../02-requirement-elicitation/interviews/INT-003.md#ans-003-08"
       ]
     },
     {

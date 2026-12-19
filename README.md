@@ -2,7 +2,7 @@
 
 A simulated software development project for a **Business Analyst Intern portfolio**, focused on business analysis, requirements traceability, and evidence-based delivery.
 
-**Current status:** Phase 1, Phase 2, and P03-01 have completed internal deliverables and review. Process analysis includes 15 simulated process overviews, 12 gaps/improvements, six proto-personas, three customer journeys, and a viewable system context. Detailed BPMN work in P03-02 is in progress. The 80-requirement catalogue remains proposed (59 need clarification), with 24 unresolved questions (8 partially clarified, 16 Open). Application development, product testing, and the Phase 8 gate have not started; there is no live demo.
+**Current status:** Phase 1, Phase 2, P03-01, and P03-02 have completed internal deliverables and review. Process analysis includes 15 simulated process overviews, 12 gaps/improvements, six proto-personas, three customer journeys, and a viewable system context. P03-02 adds six editable AS-IS/TO-BE BPMN files, 12 SVG/PNG previews, and three detailed descriptions for account access, product selection, and cart handling. The 80-requirement catalogue remains proposed (59 need clarification), with 24 unresolved questions (8 partially clarified, 16 Open). Application development, product testing, and the Phase 8 gate have not started; there is no live demo.
 
 MODEVA is a fictional Vietnamese fashion store. The project will examine fragmented sales channels, inventory by size and color, order handling, promotions, returns, and management reporting. Stakeholders, survey data, and business figures will be explicitly identified as simulated.
 
@@ -67,7 +67,7 @@ From the repository root, run `python -X utf8 scripts/survey_pipeline.py --check
 - [MoSCoW decisions and deferral impacts](docs/02-requirement-elicitation/MOSCOW_PRIORITIZATION.md)
 - [P02-05 review and full Phase 2 coverage](docs/project-control/REVIEW_P02_05.md)
 
-Run `python -X utf8 scripts/requirements_pipeline.py --check` to validate the CSV, source links, dependency/parent traces, and both generated views. Edit the CSV and run `--write` to regenerate the catalogue and MoSCoW together. These are documentation checks, not implementation or product test evidence. Continue with P03-02 only when requested.
+Run `python -X utf8 scripts/requirements_pipeline.py --check` to validate the CSV, source links, dependency/parent traces, and both generated views. Edit the CSV and run `--write` to regenerate the catalogue and MoSCoW together. These are documentation checks, not implementation or product test evidence. Continue with P03-03 only when requested.
 
 ## Process analysis (simulated)
 
@@ -77,4 +77,9 @@ Run `python -X utf8 scripts/requirements_pipeline.py --check` to validate the CS
 - [System boundary](docs/03-business-process-analysis/SYSTEM_BOUNDARY.md), [context PNG](diagrams/architecture/context.png), [SVG](diagrams/architecture/context.svg), [Mermaid](diagrams/architecture/context.mmd)
 - [P03-01 review and limits](docs/project-control/REVIEW_P03_01.md)
 
-Run `python -X utf8 scripts/process_pipeline.py --check`, `python -X utf8 scripts/check_process_artifacts.py`, and `python -X utf8 scripts/render_context.py --check` for the process views, cross-document traces, and context artifacts. The renderer uses Pillow and Windows Segoe UI fonts; it was run with Pillow 12.3.0. Use the respective `--write` option after editing the JSON source. These scripts create/check documentation, not an application or BPMN execution result. The context is not a BPMN diagram; detailed AS-IS/TO-BE files remain Planned.
+Run `python -X utf8 scripts/process_pipeline.py --check`, `python -X utf8 scripts/check_process_artifacts.py`, and `python -X utf8 scripts/render_context.py --check` for the process views, cross-document traces, and context artifacts. The renderer uses Pillow and Windows Segoe UI fonts; it was run with Pillow 12.3.0. Use the respective `--write` option after editing the JSON source. These scripts create/check documentation, not an application or BPMN execution result. The context is not a BPMN diagram. Detailed AS-IS/TO-BE files for PROC-001…003 are complete for internal review; PROC-004…015 remain Planned (6/30 BPMN files, 3/15 detailed descriptions).
+
+- Detailed simulated processes: [account access](docs/03-business-process-analysis/processes/PROC-001.md), [product selection](docs/03-business-process-analysis/processes/PROC-002.md), [cart](docs/03-business-process-analysis/processes/PROC-003.md)
+- [P03-02 review and evidence](docs/project-control/REVIEW_P03_02.md), [BPMN tools and reproduction commands](docs/project-control/BPMN_TOOLING.md)
+
+The six XML/BPMNDI files passed cached-XSD validation and local bpmn-js Modeler import, label edit/save/reimport, move/undo, and roundtrip checks with zero warnings. SVG/PNG previews were visually reviewed. Run `./scripts/check_bpmn_schema.ps1`, `python -X utf8 scripts/check_bpmn_documents.py`, and `node scripts/bpmn_editor_qa.cjs --check` after preparing the local tool cache and browser dependencies as documented. Direct OMG schema downloads returned HTTP403; the pinned bpmn-moddle schema mirror and its verification limits are documented in the tooling/review. These are non-executable process documents; application and workflow execution tests remain Not Run.

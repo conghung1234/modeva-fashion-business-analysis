@@ -18,7 +18,7 @@ def reachable(start,graph):
         seen.add(node);pending.extend(graph.get(node,[]))
     return seen
 
-def check(path):
+def check(path,require_editor=True):
     tree=ET.parse(path);root=tree.getroot()
     ids=[el.attrib['id'] for el in root.iter() if 'id' in el.attrib];assert len(ids)==len(set(ids)),(path,'duplicate ID')
     by_id={el.attrib['id']:el for el in root.iter() if 'id' in el.attrib}
@@ -90,20 +90,22 @@ def check(path):
                 else:cross=y+pad<y1<y+h-pad and max(min(x1,x2),x+pad)<min(max(x1,x2),x+w-pad)
                 assert not cross,(path,key,'edge crosses unrelated node',node_id)
     evidence_path=path.parent/'editor-validation.json'
+    if require_editor:assert evidence_path.exists(),(path,'missing editor evidence; run editor QA or use --structural-only')
     if evidence_path.exists():
         report=json.loads(evidence_path.read_text(encoding='utf-8'))
         record=next(r for r in report['diagrams'] if r['variant']==path.stem)
         assert record['status']=='Passed' and record['source_sha256']==hashlib.sha256(path.read_bytes()).hexdigest(),(path,'stale editor evidence')
         assert not record['import_warnings'] and not record['roundtrip_warnings'] and record['roundtrip_ids_preserved']
         assert all(record['edit_probe'][key] for key in ['label_saved_and_reimported','undo_restored','move_and_undo'])
+        for suffix in ['.svg','.png']:assert path.with_suffix(suffix).exists(),(path,'missing preview',suffix)
     return {'file':path.relative_to(ROOT).as_posix(),'flow_nodes':len(nodes),'sequence_flows':len(process.findall('b:sequenceFlow',N)),
             'message_flows':len(root.findall('b:collaboration/b:messageFlow',N)),'status':'Passed'}
 
 def main():
-    parser=argparse.ArgumentParser();parser.add_argument('--process',choices=['PROC-001','PROC-002','PROC-003']);args=parser.parse_args()
+    parser=argparse.ArgumentParser();parser.add_argument('--process',choices=['PROC-001','PROC-002','PROC-003']);parser.add_argument('--structural-only',action='store_true');args=parser.parse_args()
     files=sorted((ROOT/'diagrams/bpmn').glob((args.process or 'PROC-00[123]')+'/*.bpmn'))
     assert len(files)==(2 if args.process else 6),'Expected exactly AS-IS/TO-BE for the requested processes'
-    for path in files:print(json.dumps(check(path),ensure_ascii=False))
-    print('Passed BPMN document references/lanes/control flow/reachability/defaults/message pools/DI/node routing/editor evidence; not workflow execution or product testing.')
+    for path in files:print(json.dumps(check(path,not args.structural_only),ensure_ascii=False))
+    print('Passed BPMN document references/lanes/control flow/reachability/defaults/message pools/DI/node routing'+('/editor evidence/previews' if not args.structural_only else '; editor evidence not required in structural-only mode')+'; not workflow execution or product testing.')
 
 if __name__=='__main__':main()

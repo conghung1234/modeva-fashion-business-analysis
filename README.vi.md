@@ -2,7 +2,7 @@
 
 Dự án mô phỏng phục vụ học tập và portfolio ứng tuyển **Business Analyst Intern**. Trọng tâm là phân tích nghiệp vụ, tính nhất quán tài liệu và khả năng truy xuất yêu cầu.
 
-**Trạng thái hiện tại:** Phase 1, Phase 2 và P03-01 đã đủ đầu ra/review nội bộ. Có15 quy trình tổng quan mô phỏng,12 GAP/12 BPI, sáu proto-persona, ba journey và context diagram xem được. P03-02 đang thực hiện BPMN chi tiết cho ba quy trình đầu. Catalogue80 yêu cầu vẫn Proposed/Needs clarification (59 cần làm rõ),24 OQ chưa đóng (8 rõ một phần/16 Open). Chưa code ứng dụng, kiểm thử sản phẩm, gate Phase8 hoặc website demo.
+**Trạng thái hiện tại:** Phase 1, Phase 2, P03-01 và P03-02 đã đủ đầu ra/review nội bộ. Có15 quy trình tổng quan mô phỏng,12 GAP/12 BPI, sáu proto-persona, ba journey và context diagram xem được. P03-02 có6 BPMN AS-IS/TO-BE chỉnh sửa được,12 SVG/PNG và3 mô tả chi tiết về tài khoản, tìm/chọn hàng và giỏ. Catalogue80 yêu cầu vẫn Proposed/Needs clarification (59 cần làm rõ),24 OQ chưa đóng (8 rõ một phần/16 Open). Chưa code ứng dụng, kiểm thử sản phẩm, gate Phase8 hoặc website demo.
 
 MODEVA là cửa hàng thời trang giả định tại Việt Nam. Bài toán dự kiến bao gồm các kênh bán hàng phân tán, tồn kho theo size/màu, đơn hàng, khuyến mãi, đổi trả và báo cáo. Mọi stakeholder, khảo sát và số liệu giả lập sẽ được ghi nhãn mô phỏng.
 
@@ -67,7 +67,7 @@ Kiểm lại dữ liệu/báo cáo bằng `python -X utf8 scripts/survey_pipelin
 - [MoSCoW, lý do và hệ quả hoãn](docs/02-requirement-elicitation/MOSCOW_PRIORITIZATION.md)
 - [Review P02-05 và đủ hồ sơ Phase 2](docs/project-control/REVIEW_P02_05.md)
 
-Chạy `python -X utf8 scripts/requirements_pipeline.py --check` để kiểm CSV, nguồn, parent/dependencies và hai bản sinh. Sửa CSV rồi chạy `--write` để sinh lại catalogue/MoSCoW cùng nhau. Đây là kiểm tài liệu, không phải bằng chứng đã triển khai hoặc kiểm thử sản phẩm. Chỉ tiếp tục P03-02 khi người dùng yêu cầu.
+Chạy `python -X utf8 scripts/requirements_pipeline.py --check` để kiểm CSV, nguồn, parent/dependencies và hai bản sinh. Sửa CSV rồi chạy `--write` để sinh lại catalogue/MoSCoW cùng nhau. Đây là kiểm tài liệu, không phải bằng chứng đã triển khai hoặc kiểm thử sản phẩm. Chỉ tiếp tục P03-03 khi người dùng yêu cầu.
 
 ## Phân tích quy trình mô phỏng
 
@@ -77,4 +77,9 @@ Chạy `python -X utf8 scripts/requirements_pipeline.py --check` để kiểm CS
 - [Ranh giới hệ thống](docs/03-business-process-analysis/SYSTEM_BOUNDARY.md), [context PNG](diagrams/architecture/context.png), [SVG](diagrams/architecture/context.svg), [Mermaid](diagrams/architecture/context.mmd)
 - [Review P03-01 và giới hạn](docs/project-control/REVIEW_P03_01.md)
 
-Chạy `python -X utf8 scripts/process_pipeline.py --check`, `python -X utf8 scripts/check_process_artifacts.py` và `python -X utf8 scripts/render_context.py --check` để kiểm bản sinh, trace giữa tài liệu và context. Renderer dùng Pillow/font Segoe UI Windows, đã chạy với Pillow12.3.0; sửa JSON nguồn rồi dùng `--write` tương ứng để sinh lại. Đây là script tài liệu, không phải ứng dụng hoặc kết quả thực thi BPMN. Context không là BPMN; file AS-IS/TO-BE chi tiết còn Planned.
+Chạy `python -X utf8 scripts/process_pipeline.py --check`, `python -X utf8 scripts/check_process_artifacts.py` và `python -X utf8 scripts/render_context.py --check` để kiểm bản sinh, trace giữa tài liệu và context. Renderer dùng Pillow/font Segoe UI Windows, đã chạy với Pillow12.3.0; sửa JSON nguồn rồi dùng `--write` tương ứng để sinh lại. Đây là script tài liệu, không phải ứng dụng hoặc kết quả thực thi BPMN. Context không là BPMN. PROC-001…003 đã đủ AS-IS/TO-BE chi tiết cho review nội bộ; PROC-004…015 còn Planned (lũy kế6/30 BPMN,3/15 mô tả chi tiết).
+
+- Quy trình chi tiết mô phỏng: [tài khoản](docs/03-business-process-analysis/processes/PROC-001.md), [tìm/chọn sản phẩm](docs/03-business-process-analysis/processes/PROC-002.md), [giỏ hàng](docs/03-business-process-analysis/processes/PROC-003.md)
+- [Review P03-02 và bằng chứng](docs/project-control/REVIEW_P03_02.md), [công cụ BPMN và lệnh tái kiểm](docs/project-control/BPMN_TOOLING.md)
+
+Sáu XML/BPMNDI đã qua kiểm XSD cache và bpmn-js Modeler local: import, sửa nhãn/save/reimport, move/undo và roundtrip0 warning. SVG/PNG đã được mở rà bố cục. Chạy `./scripts/check_bpmn_schema.ps1`, `python -X utf8 scripts/check_bpmn_documents.py` và `node scripts/bpmn_editor_qa.cjs --check` sau khi chuẩn bị cache/các phụ thuộc trình duyệt theo tài liệu. OMG XSD tải trực tiếp trảHTTP403; nguồn mirror bpmn-moddle ghim phiên bản và giới hạn đối chiếu được ghi trong tooling/review. Đây là tài liệu quy trình non-executable; kiểm thực thi workflow và chức năng ứng dụng vẫn Not Run.

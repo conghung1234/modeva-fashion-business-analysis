@@ -3,9 +3,9 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-PROC-001 |
-| Version / ngày | 0.1 / 2026-12-19 |
-| Phần | P03-01 |
-| Trạng thái | 15 quy trình tổng quan, TO-BE Proposed; BPMN chi tiết Planned |
+| Version / ngày | 0.2 / 2026-12-19 |
+| Phần | P03-01, tracking sau P03-02 |
+| Trạng thái | 15 tổng quan; BPMN PROC-001…003 đã review tài liệu, PROC-004…015 Planned |
 
 ## Nguồn và ranh giới phần này
 
@@ -17,7 +17,7 @@ AS-IS mô tả cách đáp ứng nhu cầu **giả định** tại quầy/tin nh
 
 | Process ID / tên | Owner đề xuất | Actor | AS-IS | Trigger | Năng lực catalogue liên quan |
 |---|---|---|---|---|---|
-| <a id="proc-001"></a>[PROC-001 — Đăng ký và đăng nhập](PROCESS_ANALYSIS.md#proc-001) | SH-009 | SH-006, SH-009, SH-002 | Digital absent; manual analogue | Khách muốn dùng không gian tài khoản hoặc nhân viên bắt đầu tác vụ cần quyền. | [FR-005](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-005), [FR-029](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-029), [FR-030](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-030), [NFR-001](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#nfr-001), [NFR-006](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#nfr-006) |
+| <a id="proc-001"></a>[PROC-001 — Đăng ký và đăng nhập](PROCESS_ANALYSIS.md#proc-001) | SH-009 | SH-006, SH-009, SH-002, SH-003 | Digital absent; manual analogue | Khách muốn dùng không gian tài khoản hoặc nhân viên bắt đầu tác vụ cần quyền. | [FR-005](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-005), [FR-029](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-029), [FR-030](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-030), [NFR-001](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#nfr-001), [NFR-006](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#nfr-006), [NFR-009](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#nfr-009) |
 | <a id="proc-002"></a>[PROC-002 — Tìm kiếm và lựa chọn sản phẩm](PROCESS_ANALYSIS.md#proc-002) | SH-003 | SH-003, SH-004, SH-006 | Manual simulated | Khách có nhu cầu xem hoặc hỏi một mặt hàng. | [FR-001](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-001), [FR-002](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-002), [FR-003](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-003), [FR-033](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-033), [FR-034](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-034), [FR-038](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-038), [NFR-014](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#nfr-014) |
 | <a id="proc-003"></a>[PROC-003 — Quản lý giỏ hàng](PROCESS_ANALYSIS.md#proc-003) | SH-003 | SH-006, SH-003 | Digital absent; manual analogue | Khách thêm/bớt hoặc đổi số lượng biến thể đang xem. | [FR-008](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-008), [FR-017](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-017), [NFR-007](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#nfr-007), [NFR-009](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#nfr-009) |
 | <a id="proc-004"></a>[PROC-004 — Đặt hàng](PROCESS_ANALYSIS.md#proc-004) | SH-005 | SH-003, SH-005, SH-006 | Manual simulated | Khách muốn xác nhận mua qua quầy/social hoặc checkout website TO-BE. | [FR-004](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-004), [FR-005](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-005), [FR-006](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-006), [FR-009](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-009), [FR-016](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-016), [NFR-003](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#nfr-003), [NFR-004](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#nfr-004), [NFR-007](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#nfr-007) |
@@ -48,7 +48,7 @@ NFR-001…015 là ràng buộc xuyên luồng phù hợp, dù không lặp mọi
 ## Quy ước ID và hiện vật cho các lượt BPMN sau
 
 - Giữ PROC-001…015, không renumber theo thứ tự vẽ. PR-001…015 trong tên file gợi ý của các prompt BPMN ánh xạ1:1 sang PROC cùng phần số, không là15 quy trình khác. Dùng Process ID canonical PROC trong nội dung và trace; không nhân tài liệu để giữ hai bộ ID.
-- Mỗi quy trình có ASIS và TOBE, version riêng; đường dẫn dự kiến `diagrams/bpmn/PROC-001/as-is.bpmn`, `to-be.bpmn` và preview cùng gốc; mô tả tại `docs/03-business-process-analysis/processes/PROC-001.md`. Các file này **Planned**, chưa tạo hoặc kiểm tương thích ở P03-01. Đây là ánh xạ tên tương đương theo quy tắc file gợi ý, không thay phạm vi ba quy trình của P03-02.
+- Mỗi quy trình có ASIS và TOBE, version riêng; đường dẫn canonical `diagrams/bpmn/PROC-001/as-is.bpmn`, `to-be.bpmn` và preview cùng gốc; mô tả tại `docs/03-business-process-analysis/processes/PROC-001.md`. Khi kết thúc P03-01 các file còn Planned; trạng thái hiện hành theo bảng tracking bên dưới. Đây là tên tương đương theo quy tắc file gợi ý, không thay phạm vi từng lượt.
 - ID phần tử dự kiến: `PROC001_ASIS_Task_01`, `PROC001_TOBE_Gateway_01`, `..._Flow_01`, `..._Pool_Shop`, `..._Lane_Warehouse`; duy nhất trong XML, nhãn tiếng Việt có động từ/đối tượng.
 - Mỗi mô hình kèm mục tiêu/actor/trigger/input/output/preconditions/main/alternative/exception/postconditions/rule notes/pain points/improvements; source/BO/requirement/OQ phải truy được. Rule notes còn Proposed, không tạo BRL giả.
 - Dùng một pool shop và lane theo trách nhiệm cho vận hành nội bộ; khách, carrier/payment mock là participant khác khi có tương tác. Chủ shop kiêm Admin không biến thành hai người độc lập. Không tạo lane cho Excel hoặc cho “phê duyệt độc lập” chưa có người.
@@ -66,3 +66,14 @@ Kiểm XML/schema và reference; đúng pool/lane/sequence/message, gateway và 
 ## Trạng thái handoff
 
 Register có15 quy trình, mức phân tích tổng quan đủ P03-01. Tám trạng thái đơn gốc và ma trận quyền/TTL/policy/công thức chưa được chốt chỉ nhờ vẽ luồng. 24 OQ giữ8 Partially clarified — Proposed/16 Open/0 Closed. Catalogue vẫn80 dòng,21 Proposed/59 Needs clarification. Gate Phase8 và build/test/UAT/pilot sản phẩm Not Run.
+
+## Tracking chi tiết sau P03-02
+
+| Canonical / alias prompt | Mô tả và cặp BPMN | Kiểm tài liệu / giới hạn |
+|---|---|---|
+| PROC-001 / PR-001 | [Mô tả](processes/PROC-001.md), [AS-IS](../../diagrams/bpmn/PROC-001/as-is.bpmn), [TO-BE](../../diagrams/bpmn/PROC-001/to-be.bpmn) | XSD/reference/BPMNDI, Modeler import/edit/undo/roundtrip và preview đã kiểm; nghiệp vụ mô phỏng, chưa app |
+| PROC-002 / PR-002 | [Mô tả](processes/PROC-002.md), [AS-IS](../../diagrams/bpmn/PROC-002/as-is.bpmn), [TO-BE](../../diagrams/bpmn/PROC-002/to-be.bpmn) | Như trên; tách nguồn chưa rõ với query rỗng, xem/chọn chưa giữ |
+| PROC-003 / PR-003 | [Mô tả](processes/PROC-003.md), [AS-IS](../../diagrams/bpmn/PROC-003/as-is.bpmn), [TO-BE](../../diagrams/bpmn/PROC-003/to-be.bpmn) | Như trên; chưa giỏ số AS-IS, tổng dự kiến/chưa giữ và checkout kiểm lại |
+| PROC-004…015 / PR-004…015 | Chưa mô tả/BPMN chi tiết ở lượt này | Planned theo các phần sau; không tạo link/file giả |
+
+Hiện6/30 file BPMN AS-IS/TO-BE chi tiết,3/15 mô tả chi tiết; đây là số hiện vật, không % effort hoặc hiệu quả nghiệp vụ. Nguồn/giới hạn XSD và editor tại [BPMN Tooling](../project-control/BPMN_TOOLING.md), review phần tại [P03-02](../project-control/REVIEW_P03_02.md). Actor bán hàng SH-003 được làm rõ cho nhận diện khách AS-IS của PROC-001; không thêm nhân sự hoặc thay policy.

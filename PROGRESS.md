@@ -1,6 +1,6 @@
 # Tiến độ MODEVA
 
-Ngày cập nhật: 2026-12-19. **Phase 1, Phase 2 và P03-01 đủ đầu ra/review nội bộ; P03-02 đang thực hiện.** Tiếp tục công bố đầy đủ theo prompt ban đầu, ghi rõ dữ liệu mô phỏng. Đây không phải phê duyệt khách hàng thật hoặc đủ điều kiện code trước gate Phase 8.
+Ngày cập nhật: 2026-12-19. **Phase 1, Phase 2, P03-01 và P03-02 đủ đầu ra/review nội bộ; P03-03 chưa bắt đầu.** Tiếp tục công bố đầy đủ theo prompt ban đầu, ghi rõ dữ liệu mô phỏng. Đây không phải phê duyệt khách hàng thật hoặc đủ điều kiện code trước gate Phase 8.
 
 Đã soạn Overview, Problem Statement và Business Objectives: 9 vấn đề PB liên kết 9 BO; các baseline được ghi rõ là giả định chưa đo. Đã tham khảo tài liệu chính thức Shopify về biến thể/trạng thái tồn và GHN về giao hàng–thu hộ–đối soát; không dùng các nguồn đó để chứng minh tỷ lệ lỗi hoặc hiệu quả của MODEVA.
 
@@ -100,7 +100,7 @@ Nhóm C: [Review P03-01](docs/project-control/REVIEW_P03_01.md) đối chiếu s
 
 P03-01 đủ đầu ra/review nội bộ, không có blocker tài liệu để đề xuất P03-02 khi được giao. Phase3 chưa hoàn thành: bộ15 AS-IS+15 TO-BE BPMN/XML/BPMNDI/preview và mô tả chi tiết còn Planned ở các phần sau. Không đổi giả định/BO/catalogue/24 OQ, không có sign-off hoặc actual vận hành. App build/test/UAT/pilot và gate Phase8 Not Run. Dừng trước P03-02/code.
 
-## P03-02 — Đang thực hiện
+## P03-02 — Hoàn thành đầu ra và review nội bộ
 
 Đầu phiên Git sạch, main local/remote cùng `9504bdd903a9a47720f2b12e5af880c5f64d442d`. Người dùng giao đúng ba quy trình đầu, giữ mô phỏng và push từng nhóm đã kiểm tra.
 
@@ -110,4 +110,8 @@ Tooling chỉ tạo/kiểm tài liệu, không code MODEVA; bản XSD trực ti�
 
 Nhóm B: PROC-002 cặp AS-IS/TO-BE, mô tả/preview/evidence; kiểm XSD và Modeler0 warning/edit/undo/roundtrip. TO-BE tách nguồn query chưa rõ khỏi kết quả rỗng, kiểm lại SKU trước trả lựa chọn, xem tiếp/dừng chưa giữ tồn. AS-IS tư vấn thủ công và kiểm kho khi thiếu thông tin, không bịa search web hiện tại. Đã mở PNG để rà bố cục. Đã push [1100ea9](https://github.com/conghung1234/modeva-fashion-business-analysis/commit/1100ea9364e03f88a74e1e885ba7bf40dd7556a4), local/remote khớp.
 
-Nhóm C: PROC-003 AS-IS nháp thủ công/TO-BE giỏ có kiểm nguồn/thao tác/kết quả sau cập nhật, nhánh giỏ rỗng trước chuyển checkout và loop sửa/dừng. Giỏ không giữ tồn/thu/chiếm quota; chưa chốt giá hoặc làm đặt hàng phần sau. Cặp XML/BPMNDI/mô tả/SVG/PNG/evidence qua XSD, Modeler0 warning/edit/move/undo/roundtrip và checker; PNG đã mở/rà. Hiện đủ6/6 BPMN và3 mô tả của P03-02, review/trạng thái cuối còn đang làm.
+Nhóm C: PROC-003 AS-IS nháp thủ công/TO-BE giỏ có kiểm nguồn/thao tác/kết quả sau cập nhật, nhánh giỏ rỗng trước chuyển checkout và loop sửa/dừng. Giỏ không giữ tồn/thu/chiếm quota; chưa chốt giá hoặc làm đặt hàng phần sau. Cặp XML/BPMNDI/mô tả/SVG/PNG/evidence qua XSD, Modeler0 warning/edit/move/undo/roundtrip và checker; PNG đã mở/rà. Đã push [5b65a6e](https://github.com/conghung1234/modeva-fashion-business-analysis/commit/5b65a6e693fd707d9096d5bf2175bcc8ea4e29a2), local/remote khớp.
+
+Nhóm D: [Review P03-02](docs/project-control/REVIEW_P03_02.md) đối chiếu đủ6 BPMN/12 preview/3 mô tả/21 scenario, kiểm14 nhóm trường mỗi quy trình và sáu negative guard của checker. Đồng bộ register/analysis sinh từ JSON, ghi rõ PROC-001 bổ sung actor bán hàng và trace NFR-009 theo chi tiết; không đổi catalogue/BO/ASM/24 OQ. README/tiến độ/handoff được commit riêng sau kiểm, mã cuối tra Git log/remote sau push để tránh tự tham chiếu.
+
+Đủ đầu ra/review nội bộ P03-02, lũy kế6/30 BPMN và3/15 mô tả chi tiết của Phase3. Còn PROC-004…015, không phải toàn Phase3 đã xong. Chưa thực hiện P03-03, ứng dụng, workflow engine, UAT/pilot hoặc gate Phase8. Bản XSD mirror/chưa đối chiếu byte với OMG và phạm vi kiểm Modeler được ghi trong review; không coi mô hình là chức năng đang chạy. Phần tiếp theo khi được giao là P03-03: đặt hàng, thanh toán và xác nhận đơn hàng.

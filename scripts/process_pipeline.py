@@ -75,9 +75,9 @@ def register(rows):
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-PROC-001 |
-| Version / ngày | 0.1 / 2026-12-19 |
-| Phần | P03-01 |
-| Trạng thái | 15 quy trình tổng quan, TO-BE Proposed; BPMN chi tiết Planned |
+| Version / ngày | 0.2 / 2026-12-19 |
+| Phần | P03-01, tracking sau P03-02 |
+| Trạng thái | 15 tổng quan; BPMN PROC-001…003 đã review tài liệu, PROC-004…015 Planned |
 
 ## Nguồn và ranh giới phần này
 
@@ -108,7 +108,7 @@ NFR-001…015 là ràng buộc xuyên luồng phù hợp, dù không lặp mọi
 ## Quy ước ID và hiện vật cho các lượt BPMN sau
 
 - Giữ PROC-001…015, không renumber theo thứ tự vẽ. PR-001…015 trong tên file gợi ý của các prompt BPMN ánh xạ1:1 sang PROC cùng phần số, không là15 quy trình khác. Dùng Process ID canonical PROC trong nội dung và trace; không nhân tài liệu để giữ hai bộ ID.
-- Mỗi quy trình có ASIS và TOBE, version riêng; đường dẫn dự kiến `diagrams/bpmn/PROC-001/as-is.bpmn`, `to-be.bpmn` và preview cùng gốc; mô tả tại `docs/03-business-process-analysis/processes/PROC-001.md`. Các file này **Planned**, chưa tạo hoặc kiểm tương thích ở P03-01. Đây là ánh xạ tên tương đương theo quy tắc file gợi ý, không thay phạm vi ba quy trình của P03-02.
+- Mỗi quy trình có ASIS và TOBE, version riêng; đường dẫn canonical `diagrams/bpmn/PROC-001/as-is.bpmn`, `to-be.bpmn` và preview cùng gốc; mô tả tại `docs/03-business-process-analysis/processes/PROC-001.md`. Khi kết thúc P03-01 các file còn Planned; trạng thái hiện hành theo bảng tracking bên dưới. Đây là tên tương đương theo quy tắc file gợi ý, không thay phạm vi từng lượt.
 - ID phần tử dự kiến: `PROC001_ASIS_Task_01`, `PROC001_TOBE_Gateway_01`, `..._Flow_01`, `..._Pool_Shop`, `..._Lane_Warehouse`; duy nhất trong XML, nhãn tiếng Việt có động từ/đối tượng.
 - Mỗi mô hình kèm mục tiêu/actor/trigger/input/output/preconditions/main/alternative/exception/postconditions/rule notes/pain points/improvements; source/BO/requirement/OQ phải truy được. Rule notes còn Proposed, không tạo BRL giả.
 - Dùng một pool shop và lane theo trách nhiệm cho vận hành nội bộ; khách, carrier/payment mock là participant khác khi có tương tác. Chủ shop kiêm Admin không biến thành hai người độc lập. Không tạo lane cho Excel hoặc cho “phê duyệt độc lập” chưa có người.
@@ -126,6 +126,17 @@ Kiểm XML/schema và reference; đúng pool/lane/sequence/message, gateway và 
 ## Trạng thái handoff
 
 Register có15 quy trình, mức phân tích tổng quan đủ P03-01. Tám trạng thái đơn gốc và ma trận quyền/TTL/policy/công thức chưa được chốt chỉ nhờ vẽ luồng. 24 OQ giữ8 Partially clarified — Proposed/16 Open/0 Closed. Catalogue vẫn80 dòng,21 Proposed/59 Needs clarification. Gate Phase8 và build/test/UAT/pilot sản phẩm Not Run.
+
+## Tracking chi tiết sau P03-02
+
+| Canonical / alias prompt | Mô tả và cặp BPMN | Kiểm tài liệu / giới hạn |
+|---|---|---|
+| PROC-001 / PR-001 | [Mô tả](processes/PROC-001.md), [AS-IS](../../diagrams/bpmn/PROC-001/as-is.bpmn), [TO-BE](../../diagrams/bpmn/PROC-001/to-be.bpmn) | XSD/reference/BPMNDI, Modeler import/edit/undo/roundtrip và preview đã kiểm; nghiệp vụ mô phỏng, chưa app |
+| PROC-002 / PR-002 | [Mô tả](processes/PROC-002.md), [AS-IS](../../diagrams/bpmn/PROC-002/as-is.bpmn), [TO-BE](../../diagrams/bpmn/PROC-002/to-be.bpmn) | Như trên; tách nguồn chưa rõ với query rỗng, xem/chọn chưa giữ |
+| PROC-003 / PR-003 | [Mô tả](processes/PROC-003.md), [AS-IS](../../diagrams/bpmn/PROC-003/as-is.bpmn), [TO-BE](../../diagrams/bpmn/PROC-003/to-be.bpmn) | Như trên; chưa giỏ số AS-IS, tổng dự kiến/chưa giữ và checkout kiểm lại |
+| PROC-004…015 / PR-004…015 | Chưa mô tả/BPMN chi tiết ở lượt này | Planned theo các phần sau; không tạo link/file giả |
+
+Hiện6/30 file BPMN AS-IS/TO-BE chi tiết,3/15 mô tả chi tiết; đây là số hiện vật, không % effort hoặc hiệu quả nghiệp vụ. Nguồn/giới hạn XSD và editor tại [BPMN Tooling](../project-control/BPMN_TOOLING.md), review phần tại [P03-02](../project-control/REVIEW_P03_02.md). Actor bán hàng SH-003 được làm rõ cho nhận diện khách AS-IS của PROC-001; không thêm nhân sự hoặc thay policy.
 '''
     return text
 
@@ -136,9 +147,9 @@ def analysis(rows):
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-PROC-002 |
-| Version / ngày | 0.1 / 2026-12-19 |
-| Phần | P03-01 |
-| Trạng thái | Mô hình tổng quan Proposed, chưa BPMN chi tiết/BRL baseline hoặc quan sát thật |
+| Version / ngày | 0.2 / 2026-12-19 |
+| Phần | P03-01, nguồn/trace cập nhật sau P03-02 |
+| Trạng thái | Tài liệu tổng quan Proposed; BPMN chi tiết theo tracking register, chưa BRL baseline hoặc quan sát thật |
 
 ## Cách đọc và giới hạn
 
@@ -182,7 +193,7 @@ Nguồn gốc PP/giả thuyết: [Pain Point Analysis](../02-requirement-elicita
 
 Ưu tiên khép nghĩa vụ và kiểm soát nguồn: chuẩn SKU/size, một mốc cam kết, bản chốt có lịch sử, phân công/việc chờ, tách giao–thu–hủy, hậu mãi có kiểm, giá có điều kiện và báo cáo truy được. Cải tiến gồm cả quy ước/trách nhiệm/đo lường, không chỉ tự động hóa. Giữ ca quầy thuận lợi, không biến mọi sửa thông tin nhỏ thành chờ owner.
 
-Lợi ích chỉ là kỳ vọng theo BO. Khi có điều kiện thật phải kiểm tập request đầy đủ, lý do lỗi, mốc đối chứng, thời gian active/chờ và số đối soát; không dùng survey/role-play thay actual. Scope core/full và priority vẫn theo catalogue/MoSCoW; quy trình không tự đổi priority hoặc chốt policy. Chưa có BPMN/XML/BPMNDI hoặc test thực thi quy trình ở P03-01; phần chi tiết để các lượt sau.
+Lợi ích chỉ là kỳ vọng theo BO. Khi có điều kiện thật phải kiểm tập request đầy đủ, lý do lỗi, mốc đối chứng, thời gian active/chờ và số đối soát; không dùng survey/role-play thay actual. Scope core/full và priority vẫn theo catalogue/MoSCoW; quy trình không tự đổi priority hoặc chốt policy. Ở snapshot P03-01 chưa có BPMN/XML/BPMNDI; sau P03-02 đã có chi tiết PROC-001…003 theo [tracking register](PROCESS_REGISTER.md), còn PROC-004…015 Planned. Chưa test thực thi quy trình hoặc ứng dụng.
 '''
     return text
 
@@ -196,6 +207,6 @@ def main():
         assert anchors==[r['id'].lower() for r in rows],(name,'duplicate/missing/reordered process')
         if args.write:(OUT/name).write_text(content,encoding='utf-8',newline='\n')
         else:assert (OUT/name).read_text(encoding='utf-8')==content,(name,'differs from JSON')
-    print('Passed: 15 ordered unique processes; required fields/source/SH/BO/PP/OQ/41 FR coverage; one block per process; register/analysis match JSON. Documentation only; BPMN/app tests Not Run.')
+    print('Passed: 15 ordered unique processes; required fields/source/SH/BO/PP/OQ/41 FR coverage; one block per process; register/analysis match JSON. Documentation only; workflow execution/app tests Not Run.')
 
 if __name__=='__main__':main()

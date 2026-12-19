@@ -37,4 +37,6 @@ Khi cả ba cặp đã có, bỏ `--process` để kiểm/tạo preview cho cả
 - Modeler: import không warning, sửa nhãn rồi save/reimport được, undo về nhãn cũ, move/undo được và roundtrip giữ ID; probes không sửa source chuẩn.
 - Preview: SVG do Modeler xuất, PNG do Chrome render; mở hình để rà bố cục/nhãn/hướng. Kiểm hình không chứng minh mọi viewer/editor sẽ giống nhau.
 
-Mọi quy trình nghiệp vụ mô phỏng có `isExecutable=false`; conditionExpression là mô tả điều kiện Proposed, không chương trình chạy. Không gọi các probe là product test, security test, UAT hay khách hàng sign-off. Không đặt TTL, hạn mức, số lần login hoặc policy mới chỉ để sơ đồ có giá trị cố định. Giữ OQ theo nguồn.
+Mọi quy trình nghiệp vụ mô phỏng có `isExecutable=false`; conditionExpression là mô tả điều kiện Proposed, không chương trình chạy. Send task trong AS-IS biểu diễn bước truyền thông tin cho bên ngoài ở mô hình, không khẳng định shop có dịch vụ gửi tự động. Không gọi các probe là product test, security test, UAT hay khách hàng sign-off. Không đặt TTL, hạn mức, số lần login hoặc policy mới chỉ để sơ đồ có giá trị cố định. Giữ OQ theo nguồn.
+
+Checker mặc định yêu cầu evidence editor còn khớp và đủ SVG/PNG. `--structural-only` chỉ dùng khi đang soạn trước bước export/editor; không dùng kết quả đó để báo đã kiểm compatible editor. XSD/source provenance public tại [manifest thực tế](BPMN_TOOLCHAIN_PROVENANCE.json).

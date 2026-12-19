@@ -3,9 +3,9 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-PROC-002 |
-| Version / ngày | 0.1 / 2026-12-19 |
-| Phần | P03-01 |
-| Trạng thái | Mô hình tổng quan Proposed, chưa BPMN chi tiết/BRL baseline hoặc quan sát thật |
+| Version / ngày | 0.2 / 2026-12-19 |
+| Phần | P03-01, nguồn/trace cập nhật sau P03-02 |
+| Trạng thái | Tài liệu tổng quan Proposed; BPMN chi tiết theo tracking register, chưa BRL baseline hoặc quan sát thật |
 
 ## Cách đọc và giới hạn
 
@@ -18,7 +18,7 @@ Actor là nhóm vai trò, không phải thêm người: một owner + E01 quản
 
 **Process ID:** PROC-001. **Mục tiêu:** Nhận diện và cấp truy cập đúng phạm vi cho khách/nhân viên, không đồng nhất tài khoản với danh tính nghiệp vụ chưa xác minh.
 
-**Actor:** SH-006, SH-009, SH-002. **Owner đề xuất:** SH-009.
+**Actor:** SH-006, SH-009, SH-002, SH-003. **Owner đề xuất:** SH-009.
 
 **Trigger:** Khách muốn dùng không gian tài khoản hoặc nhân viên bắt đầu tác vụ cần quyền.
 
@@ -67,11 +67,11 @@ Actor là nhóm vai trò, không phải thêm người: một owner + E01 quản
 
 **Pain Points:** [PP-006](../02-requirement-elicitation/PAIN_POINT_ANALYSIS.md#pp-006), [PP-009](../02-requirement-elicitation/PAIN_POINT_ANALYSIS.md#pp-009). **BO:** BO-006, BO-009.
 
-**Requirements:** [FR-005](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-005), [FR-029](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-029), [FR-030](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-030), [NFR-001](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#nfr-001), [NFR-006](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#nfr-006).
+**Requirements:** [FR-005](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-005), [FR-029](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-029), [FR-030](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-030), [NFR-001](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#nfr-001), [NFR-006](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#nfr-006), [NFR-009](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#nfr-009).
 
 **Open Questions:** [OQ-006](../02-requirement-elicitation/OPEN_QUESTIONS_LOG.md#oq-006), [OQ-018](../02-requirement-elicitation/OPEN_QUESTIONS_LOG.md#oq-018).
 
-**Nguồn mô phỏng/Scope:** [INT-006/ans-006-07](../02-requirement-elicitation/interviews/INT-006.md#ans-006-07), [PROJECT_SCOPE](../01-project-initiation/PROJECT_SCOPE.md).
+**Nguồn mô phỏng/Scope:** [INT-006/ans-006-07](../02-requirement-elicitation/interviews/INT-006.md#ans-006-07), [PROJECT_SCOPE](../01-project-initiation/PROJECT_SCOPE.md), [INT-003/ans-003-08](../02-requirement-elicitation/interviews/INT-003.md#ans-003-08).
 
 <a id="proc-002"></a>
 ## PROC-002 — Tìm kiếm và lựa chọn sản phẩm
@@ -949,4 +949,4 @@ Nguồn gốc PP/giả thuyết: [Pain Point Analysis](../02-requirement-elicita
 
 Ưu tiên khép nghĩa vụ và kiểm soát nguồn: chuẩn SKU/size, một mốc cam kết, bản chốt có lịch sử, phân công/việc chờ, tách giao–thu–hủy, hậu mãi có kiểm, giá có điều kiện và báo cáo truy được. Cải tiến gồm cả quy ước/trách nhiệm/đo lường, không chỉ tự động hóa. Giữ ca quầy thuận lợi, không biến mọi sửa thông tin nhỏ thành chờ owner.
 
-Lợi ích chỉ là kỳ vọng theo BO. Khi có điều kiện thật phải kiểm tập request đầy đủ, lý do lỗi, mốc đối chứng, thời gian active/chờ và số đối soát; không dùng survey/role-play thay actual. Scope core/full và priority vẫn theo catalogue/MoSCoW; quy trình không tự đổi priority hoặc chốt policy. Chưa có BPMN/XML/BPMNDI hoặc test thực thi quy trình ở P03-01; phần chi tiết để các lượt sau.
+Lợi ích chỉ là kỳ vọng theo BO. Khi có điều kiện thật phải kiểm tập request đầy đủ, lý do lỗi, mốc đối chứng, thời gian active/chờ và số đối soát; không dùng survey/role-play thay actual. Scope core/full và priority vẫn theo catalogue/MoSCoW; quy trình không tự đổi priority hoặc chốt policy. Ở snapshot P03-01 chưa có BPMN/XML/BPMNDI; sau P03-02 đã có chi tiết PROC-001…003 theo [tracking register](PROCESS_REGISTER.md), còn PROC-004…015 Planned. Chưa test thực thi quy trình hoặc ứng dụng.
