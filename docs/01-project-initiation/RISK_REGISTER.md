@@ -3,10 +3,10 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-INIT-013 |
-| Version / ngày | 0.1 / 2026-12-19 |
+| Version / ngày | 0.2 / 2026-12-19 |
 | Phần | P01-03 |
 | Trạng thái | Sổ rủi ro mô phỏng và vấn đề môi trường đã biết; biện pháp chủ yếu chưa thực hiện |
-| Revision | 0.1: xếp mức định tính, owner đề xuất, trigger và phương án ứng phó |
+| Revision | 0.1: xếp mức định tính, owner đề xuất, trigger và phương án ứng phó; 0.2: điều chỉnh phạm vi công bố, giữ bản nguồn riêng |
 
 ## Quy tắc đánh giá và trách nhiệm
 
@@ -23,7 +23,7 @@ Owner dưới đây là người/góc nhìn theo dõi và tổng hợp xử lý 
 | ID | Nguyên nhân → sự kiện → hệ quả | P | I | Điểm / mức | Owner đề xuất | Trigger và mốc rà | Giảm thiểu dự kiến | Khi xảy ra / bằng chứng để xem xét đóng |
 |---|---|---:|---:|---|---|---|---|---|
 | RSK-001 | Scope rộng + một người → vượt effort/công suất → dang dở hoặc cắt chất lượng ngầm | 3 | 3 | 9 / Cao | PF | Vượt khoảng cao một gói hoặc dùng >50% dự phòng trước gate kế; rà mỗi phần | Dùng WBS khoảng, theo dõi remaining, giữ phần/điểm dừng; không đồng nhất core/full | Replan và nêu lựa chọn giảm phạm vi để quyết định riêng; đóng khi baseline mới và remaining đối chiếu được |
-| RSK-002 | Số giả định giống dữ liệu thật → portfolio trình bày sai nguồn → không bảo vệ được khi phỏng vấn | 2 | 3 | 6 / Cao | BA | Số liệu không có ASM/nguồn hoặc câu “đã tăng/giảm” không có pilot; rà mỗi tài liệu và trước CV | Nhãn mô phỏng, nguồn chuẩn, target khác actual; có cách giải thích | Sửa claim và artifacts bị ảnh hưởng, lưu revision; đóng khi audit nguồn không còn claim chưa chứng minh |
+| RSK-002 | Số giả định giống dữ liệu thật → portfolio trình bày sai nguồn → không chứng minh được giá trị đã công bố | 2 | 3 | 6 / Cao | BA | Số liệu không có ASM/nguồn hoặc câu “đã tăng/giảm” không có pilot; rà mỗi tài liệu và trước CV | Nhãn mô phỏng, nguồn chuẩn, target khác actual; có cách giải thích | Sửa claim và artifacts bị ảnh hưởng, lưu revision; đóng khi audit nguồn không còn claim chưa chứng minh |
 | RSK-003 | Thiếu chuẩn SKU/kiểm kê → dữ liệu mở đầu sai → báo còn hàng nhưng không tìm thấy | 2 | 3 | 6 / Cao | SH-002 | SKU trùng, lượng sổ khác đếm, hàng lỗi lẫn bán được; rà trước seed/pilot | Chuẩn catalogue, kiểm nhận, nguồn tồn chung và khu cách ly; WH chuẩn bị/MGR kiểm | Tạm ngừng bán SKU lệch, kiểm kê/điều chỉnh có lý do; evidence dữ liệu sạch và đối soát |
 | RSK-004 | Hai kênh cùng đọc chiếc cuối → giữ/bán quá tồn → hủy hoặc dữ liệu âm | 3 | 3 | 9 / Cao | TECH | Test hai yêu cầu đồng thời đều thành công khi chỉ còn một; rà thiết kế Phase 5/6 và test Phase 9/11 | Invariant, transaction và điều kiện giữ hàng nguyên tử theo thiết kế | Dừng phát hành luồng lỗi, đối soát giao dịch, sửa và chạy concurrency regression; chỉ đóng khi evidence đạt |
 | RSK-005 | Retry/sự kiện lặp → đơn/payment/refund tác động nhiều lần → lệch tiền/kho | 2 | 3 | 6 / Cao | TECH | Cùng thao tác/tham chiếu sinh nhiều hiệu ứng; rà API và payment/QA | Idempotency, khóa duy nhất và quy tắc chuyển trạng thái; kiểm cả retry thất bại | Khoanh giao dịch, không tạo thêm refund để chữa sai tùy tiện; đối soát rồi sửa, có test gửi lặp |
@@ -48,5 +48,3 @@ Chưa có timesheet, kết quả test sản phẩm hoặc dữ liệu pilot đ�
 ## Theo dõi và escalation
 
 Rà ngắn cuối mỗi phần và review chính thức ở gate trước code, test, deploy, xuất tài liệu. Rủi ro Cao phải có đầu việc giảm thiểu trong gói liên quan trước khi mở gate chịu tác động; không yêu cầu mọi rủi ro phải đóng ở Phase 1. Khi thực sự xảy ra, ghi issue/defect, phạm vi ảnh hưởng, hành động và kiểm tra lại, giữ lịch sử của risk. PF quyết định replan; vấn đề nghiệp vụ hỏi đúng SH thay vì để Admin sửa dữ liệu tùy ý.
-
-Khi phỏng vấn: “Tôi tách risk chưa xảy ra với issue Docker đã quan sát; điểm P×I chỉ giúp ưu tiên. Tôi không hạ risk sau khi mới viết biện pháp, và không dùng số phần trăm rủi ro giả để tính thiệt hại.”

@@ -2,11 +2,11 @@
 
 A simulated software development project for a **Business Analyst Intern portfolio**, focused on business analysis, requirements traceability, and evidence-based delivery.
 
-**Current status:** Phase 1 initiation documents have completed internal review: 18 required content types across 17 documents. P02-01 elicitation planning and interview preparation are in progress; no interviews have been conducted. Business metrics, stakeholder scores, assignments, effort, and capacity remain proposed or simulated, not validated by a real business. Application development and product testing have not started; there is no live demo yet.
+**Current status:** Phase 1 initiation documents have completed internal review: 18 required content types across 17 documents. P02-01 is in progress. Selected source materials and personal working notes are private; only permitted business artifacts are published. Business metrics, stakeholder scores, assignments, effort, and capacity remain proposed or simulated, not validated by a real business. Application development and product testing have not started; there is no live demo yet.
 
-MODEVA is a fictional Vietnamese fashion store. The project will examine fragmented sales channels, inventory by size and color, order handling, promotions, returns, and management reporting. Interviews, stakeholders, survey data, and business figures will be explicitly identified as simulated.
+MODEVA is a fictional Vietnamese fashion store. The project will examine fragmented sales channels, inventory by size and color, order handling, promotions, returns, and management reporting. Stakeholders, survey data, and business figures will be explicitly identified as simulated.
 
-The original execution contract is preserved in [the master prompt](docs/project-control/MASTER_PROMPT.txt); later user instructions and bounded part prompts take precedence. Work proceeds in separate user-requested turns. With the user's renewed Git authorization, completed, checked increments are committed and pushed immediately. Application development is gated on completion of analysis, design, and Phase 8 review.
+The detailed execution contract is private. Public project boundaries are documented in [the scope](docs/01-project-initiation/PROJECT_SCOPE.md); later user instructions and bounded part prompts take precedence. Work proceeds in separate user-requested turns. With the user's renewed Git authorization, completed, checked increments are committed and pushed immediately. Application development is gated on completion of analysis, design, and Phase 8 review.
 
 ## Project records
 
@@ -38,4 +38,4 @@ The original execution contract is preserved in [the master prompt](docs/project
 
 ## AI assistance disclosure
 
-This is an AI-assisted learning and portfolio project, not evidence of employment or delivery for a real client. The owner must review the artifacts, practice the analysis, and understand the implementation before presenting the project in interviews. Only actually executed checks will be reported as passed.
+This is an AI-assisted learning and portfolio project, not evidence of employment or delivery for a real client. The owner must review the artifacts, practice the analysis, and understand the implementation before presenting the portfolio. Only actually executed checks will be reported as passed.

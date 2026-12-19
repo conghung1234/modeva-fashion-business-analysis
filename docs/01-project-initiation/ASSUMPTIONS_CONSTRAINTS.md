@@ -3,10 +3,10 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-INIT-014 |
-| Version / ngày | 0.1 / 2026-12-19 |
+| Version / ngày | 0.2 / 2026-12-19 |
 | Phần | P01-03 |
 | Trạng thái | Phân loại điều đã biết, giả định và ràng buộc; chưa có doanh nghiệp thật xác nhận |
-| Revision | 0.1: trách nhiệm kiểm chứng, điều kiện đổi và ảnh hưởng |
+| Revision | 0.1: trách nhiệm kiểm chứng, điều kiện đổi và ảnh hưởng; 0.2: điều chỉnh phạm vi công bố, giữ bản nguồn riêng |
 
 ## Nguồn chuẩn và cách đọc
 
@@ -45,7 +45,7 @@ PF/BA/TECH là góc nhìn dự án; các SH là vai trò mô phỏng, không ph�
 
 | ID | Ràng buộc | Nguồn / loại | Ảnh hưởng và điều kiện thay đổi |
 |---|---|---|---|
-| CON-001 | Mỗi lượt chỉ phần được giao; P01-03 kết thúc trước P02-01 | Chỉ dẫn người dùng và prompt phần / thực thi | Có thể cập nhật file liên quan để nhất quán, không làm phỏng vấn/FR/code sớm; chỉ mở phần mới theo yêu cầu |
+| CON-001 | Mỗi lượt chỉ phần được giao; P01-03 kết thúc trước P02-01 | Chỉ dẫn người dùng và prompt phần / thực thi | Có thể cập nhật file liên quan để nhất quán, không thực hiện phần sau hoặc code sớm; chỉ mở phần mới theo yêu cầu |
 | CON-002 | Không code ứng dụng trước khi đủ phân tích, thiết kế và gate Phase 8 | Prompt / chất lượng | Prototype/script tài liệu không phải app; muốn đổi gate phải có chỉ dẫn thay đổi rõ, không tự bỏ |
 | CON-003 | Bối cảnh một điểm tồn, VNĐ, giao diện tiếng Việt responsive | Scope / baseline đề xuất | Đa kho/app native/đa tiền tệ ngoài scope; phát hiện mới phải phân tích tác động và ghi quyết định |
 | CON-004 | Payment/refund/vận chuyển dùng mock/sandbox, không tiền thật | Prompt/Scope / thực thi | Không tuyên bố kết nối production/real-time; giao dịch ngoài đời cần dự án/quyền riêng |

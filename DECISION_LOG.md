@@ -26,5 +26,7 @@ Sổ gồm quyết định quản lý thực thi và đề xuất nghiệp vụ 
 | DEC-020 | 2026-12-19 | Risk dùng P/I định tính 1–3, không xác suất %; tách issue Docker cũ khỏi risk tương lai. | Tất cả risk Open, biện pháp Planned cho đến khi có bằng chứng; không ghi residual score thấp hơn chỉ vì đã viết kế hoạch. |
 | DEC-021 | 2026-12-19 | KPI dùng mẫu số nguồn đầy đủ, missing khác zero/N/A; BO-009 có hai chỉ số quyền và audit đều phải đạt. | Không loại Not Run hoặc hồ sơ pending để đạt 100%; dữ liệu demo không là actual kinh doanh. |
 | DEC-022 | 2026-12-19 | Feasibility chỉ đề xuất tiếp tục phân tích portfolio có điều kiện, chưa duyệt code/đầu tư/production. | WBS full scope quy đổi 117,12–189,6 triệu gồm dự phòng chỉ minh họa cơ hội công sức, không cộng core 48 triệu hoặc coi là giá thuê ngoài. |
-| DEC-023 | 2026-12-19 | Thực hiện P02-01 theo yêu cầu, commit/push từng nhóm hoàn thành; chưa tạo transcript/câu trả lời. | Plan/câu hỏi chuẩn bị cho sáu vai trò, 12 câu chính/vai trò; không tự chuyển P02-02. |
-| DEC-024 | 2026-12-19 | Lịch elicitation là slot mô phỏng; 12 câu sâu có thể cần 45–60 phút, chia phiên theo ca. | Chi tiết hóa nhịp tương tác P01-02, không giả lịch hẹn thật hoặc dùng tổng phút phỏng vấn thay effort Phase 2. |
+| DEC-023 | 2026-12-19 | Thực hiện P02-01 theo yêu cầu, commit/push đầu ra được phép công bố. | Kế hoạch thu thập yêu cầu; không tự chuyển P02-02. |
+| DEC-024 | 2026-12-19 | Chi tiết một số hoạt động nguồn được quản lý riêng ngoài repository. | Bản công khai chỉ phản ánh phạm vi và trạng thái được phép công bố. |
+
+| DEC-025 | 2026-12-19 | Chủ dự án yêu cầu giữ riêng cả tài liệu khai thác trực tiếp và tài liệu chuẩn bị cá nhân. | Bản đầy đủ lưu ngoài repository; gỡ nội dung nguồn và hướng dẫn cá nhân khỏi HEAD công khai bằng commit thông thường, không sửa lịch sử remote. |

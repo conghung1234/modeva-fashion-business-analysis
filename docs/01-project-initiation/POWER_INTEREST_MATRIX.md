@@ -3,10 +3,10 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-INIT-009 |
-| Version / ngày | 0.1 / 2026-12-19 |
+| Version / ngày | 0.2 / 2026-12-19 |
 | Phần | P01-02 |
 | Trạng thái | Chấm điểm định tính mô phỏng, chưa được stakeholder xác nhận |
-| Revision | 0.1: thang điểm, phân nhóm và chiến lược điều chỉnh |
+| Revision | 0.1: thang điểm, phân nhóm và chiến lược điều chỉnh; 0.2: điều chỉnh phạm vi công bố, giữ bản nguồn riêng |
 
 ## Mục đích và căn cứ
 
@@ -59,7 +59,3 @@ Cao = 4–5; thấp/tương đối thấp = 1–3 trên từng trục. Giữ đi
 Ví dụ độ nhạy: nếu chọn thanh toán production, SH-008 có thể được đánh giá lại từ (2,2) lên (4,3), chuyển Monitor sang Keep satisfied. Đây là ví dụ giả định, **không phải mở phạm vi production**; phải có quyết định riêng, cập nhật Scope và tác động liên quan trước.
 
 Chủ shop đại diện cả SH-001 và SH-009 nên không đặt hai cuộc họp giống nhau chỉ vì có hai ID. Có thể kết hợp phiên trao đổi nhưng giữ tách nội dung business/technical, quyền ra quyết định và evidence. Không cộng power của hai vai trò để tạo ảnh hưởng “10 điểm”.
-
-## Cách giải thích khi phỏng vấn
-
-“Tôi dùng ngưỡng 4 để chia nhóm nhất quán, nhưng điểm chỉ là đánh giá định tính. Nhân viên kho power 3 vẫn được tham vấn sâu vì biết tồn thực tế. Đối tác thanh toán đang mock nên tôi không gán quyền go-live của một đối tác production chưa tồn tại. Khi phạm vi đổi, tôi rà lại ma trận.”

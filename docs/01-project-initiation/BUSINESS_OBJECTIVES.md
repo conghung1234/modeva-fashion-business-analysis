@@ -3,9 +3,9 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-INIT-003 |
-| Version / ngày | 0.1 / 2026-12-19 |
+| Version / ngày | 0.2 / 2026-12-19 |
 | Trạng thái | Mục tiêu đề xuất trong mô phỏng; chưa cam kết hoặc đạt kết quả |
-| Revision | 0.1: BO và cách đo ở mức khởi tạo |
+| Revision | 0.1: BO và cách đo ở mức khởi tạo; 0.2: điều chỉnh phạm vi công bố, giữ bản nguồn riêng |
 
 ## Cách đọc chỉ tiêu
 
@@ -44,5 +44,3 @@ Mốc T0 là ngày bắt đầu pilot có giám sát sau khi hệ thống đã q
 ## Xác minh và điều chỉnh
 
 BO là định nghĩa duy nhất tại tài liệu này; tài liệu khác tham chiếu ID thay vì tự đổi target. Baseline chưa biết được giữ “Chưa đo”, không tự điền 0%. FR/BRL/UC/TC chưa đặc tả nên chưa được gán liên kết hoàn thành. Khi Phase 2 hoặc test cho thấy mục tiêu không phù hợp, ghi lý do và revision, không sửa ngầm để làm đẹp kết quả.
-
-Khi phỏng vấn, có thể giải thích: “Tôi đặt mục tiêu có mẫu số, thời hạn tương đối và cách lấy bằng chứng. Chỉ tiêu vận hành cần pilot thật; kiểm thử chức năng không chứng minh cửa hàng đã giảm lỗi hoặc tăng doanh thu.”

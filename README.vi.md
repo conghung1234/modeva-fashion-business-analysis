@@ -2,11 +2,11 @@
 
 Dự án mô phỏng phục vụ học tập và portfolio ứng tuyển **Business Analyst Intern**. Trọng tâm là phân tích nghiệp vụ, tính nhất quán tài liệu và khả năng truy xuất yêu cầu.
 
-**Trạng thái hiện tại:** Phase 1 đủ 18 loại nội dung khởi tạo trong 17 tài liệu, đã review nội bộ. P02-01 đang chuẩn bị kế hoạch/câu hỏi elicitation; chưa thực hiện phỏng vấn. Số liệu kinh doanh, điểm stakeholder, phân công, effort và công suất vẫn là đề xuất/mô phỏng chưa được doanh nghiệp thật xác nhận. Chưa lập trình ứng dụng, chưa có kết quả kiểm thử sản phẩm hoặc website demo.
+**Trạng thái hiện tại:** Phase 1 đủ 18 loại nội dung khởi tạo trong 17 tài liệu, đã review nội bộ. P02-01 đang thực hiện; một số tài liệu nguồn và ghi chú cá nhân được giữ riêng, chỉ công bố hiện vật nghiệp vụ được phép. Số liệu kinh doanh, điểm stakeholder, phân công, effort và công suất vẫn là đề xuất/mô phỏng chưa được doanh nghiệp thật xác nhận. Chưa lập trình ứng dụng, chưa có kết quả kiểm thử sản phẩm hoặc website demo.
 
-MODEVA là cửa hàng thời trang giả định tại Việt Nam. Bài toán dự kiến bao gồm các kênh bán hàng phân tán, tồn kho theo size/màu, đơn hàng, khuyến mãi, đổi trả và báo cáo. Mọi stakeholder, phỏng vấn, khảo sát và số liệu giả lập sẽ được ghi nhãn mô phỏng.
+MODEVA là cửa hàng thời trang giả định tại Việt Nam. Bài toán dự kiến bao gồm các kênh bán hàng phân tán, tồn kho theo size/màu, đơn hàng, khuyến mãi, đổi trả và báo cáo. Mọi stakeholder, khảo sát và số liệu giả lập sẽ được ghi nhãn mô phỏng.
 
-[Prompt gốc đã chỉnh sửa](docs/project-control/MASTER_PROMPT.txt) là nguồn ban đầu; chỉ dẫn mới nhất của người dùng và prompt phần cụ thể được ưu tiên. Mỗi lượt chỉ làm một phần; người dùng yêu cầu tiếp tục để chuyển sang phần kế tiếp. Theo quyền Git người dùng vừa cấp lại, mỗi nhóm kết quả có ý nghĩa đã kiểm tra được commit và push ngay. Chỉ lập trình ứng dụng sau khi hoàn tất phân tích, thiết kế và Requirement Review Gate ở Phase 8.
+Yêu cầu gốc đầy đủ được giữ riêng; [Project Scope](docs/01-project-initiation/PROJECT_SCOPE.md) ghi phạm vi công khai; chỉ dẫn mới nhất của người dùng và prompt phần cụ thể được ưu tiên. Mỗi lượt chỉ làm một phần; người dùng yêu cầu tiếp tục để chuyển sang phần kế tiếp. Theo quyền Git người dùng vừa cấp lại, mỗi nhóm kết quả có ý nghĩa đã kiểm tra được commit và push ngay. Chỉ lập trình ứng dụng sau khi hoàn tất phân tích, thiết kế và Requirement Review Gate ở Phase 8.
 
 ## Hồ sơ dự án
 
@@ -38,4 +38,4 @@ MODEVA là cửa hàng thời trang giả định tại Việt Nam. Bài toán d
 
 ## Công bố hỗ trợ AI
 
-Dự án được xây dựng với sự hỗ trợ của AI, không đại diện cho kinh nghiệm làm việc tại doanh nghiệp hoặc sản phẩm bàn giao cho khách hàng thật. Chủ portfolio cần tự rà soát, thực hành và hiểu các tài liệu trước khi sử dụng trong CV hoặc phỏng vấn. Chỉ ghi Passed cho kiểm tra thực sự đã chạy.
+Dự án được xây dựng với sự hỗ trợ của AI, không đại diện cho kinh nghiệm làm việc tại doanh nghiệp hoặc sản phẩm bàn giao cho khách hàng thật. Chủ portfolio cần tự rà soát, thực hành và hiểu các tài liệu trước khi sử dụng trong portfolio. Chỉ ghi Passed cho kiểm tra thực sự đã chạy.

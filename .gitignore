@@ -30,3 +30,14 @@ Thumbs.db
 .idea/
 .vscode/
 tmp/
+
+# Private source and personal preparation artifacts
+.private/
+private/
+**/*INTERVIEW*
+**/*interview*
+**/*TRANSCRIPT*
+**/*transcript*
+**/interviews/
+**/transcripts/
+docs/project-control/MASTER_PROMPT.txt

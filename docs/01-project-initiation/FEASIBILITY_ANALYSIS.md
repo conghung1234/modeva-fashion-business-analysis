@@ -3,10 +3,10 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-INIT-017 |
-| Version / ngày | 0.1 / 2026-12-19 |
+| Version / ngày | 0.2 / 2026-12-19 |
 | Phần | P01-03 |
 | Trạng thái | Đánh giá sơ bộ có điều kiện cho portfolio; không phải phê duyệt đầu tư/production |
-| Revision | 0.1: khả thi kỹ thuật, kinh tế, vận hành, lịch và điều kiện kiểm chứng |
+| Revision | 0.1: khả thi kỹ thuật, kinh tế, vận hành, lịch và điều kiện kiểm chứng; 0.2: điều chỉnh phạm vi công bố, giữ bản nguồn riêng |
 
 ## Câu hỏi quyết định
 
@@ -50,5 +50,3 @@ Nếu phát hiện scope không phù hợp thời gian người học, đưa l�
 ## Kết luận sơ bộ
 
 **Tiếp tục có điều kiện ở mức phân tích portfolio**, chưa đủ cơ sở phê duyệt đầu tư hoặc vận hành production. Rủi ro lớn nhất là độ rộng scope/công suất, dữ liệu giả định và tự kiểm chứng, không phải khối lượng giao dịch cửa hàng. Việc hoàn thành Phase 1 giúp ra câu hỏi tốt hơn cho Phase 2, không thay thế bằng chứng từ elicitation và test.
-
-Khi phỏng vấn: “Tôi thấy scope đầy đủ có chi phí cơ hội lớn hơn core ban đầu. Tôi nêu khoảng effort và công suất thay vì hứa deadline; giữ phần mềm sẵn có là phương án cần khảo sát cho cửa hàng thật. Quyết định go của tôi chỉ là tiếp tục phân tích, chưa phải go-live.”

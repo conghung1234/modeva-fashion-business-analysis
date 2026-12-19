@@ -3,9 +3,9 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-INIT-002 |
-| Version / ngày | 0.1 / 2026-12-19 |
-| Trạng thái | Phân tích giả thuyết; chưa xác minh bằng dữ liệu hoặc phỏng vấn thật |
-| Revision | 0.1: nhóm vấn đề, chuỗi 5 Whys và kế hoạch xác minh |
+| Version / ngày | 0.2 / 2026-12-19 |
+| Trạng thái | Phân tích giả thuyết; chưa xác minh bằng dữ liệu doanh nghiệp thật |
+| Revision | 0.1: nhóm vấn đề, chuỗi 5 Whys và kế hoạch xác minh; 0.2: điều chỉnh phạm vi công bố, giữ bản nguồn riêng |
 
 ## Phát biểu vấn đề
 

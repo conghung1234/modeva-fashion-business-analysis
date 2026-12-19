@@ -14,7 +14,7 @@ Kiểm tra tài liệu P01-01: đủ file, link, ID BO/PB, encoding, dấu hiệ
 
 Người dùng đã yêu cầu tiếp tục P01-02, giữ quyền commit/push từng nhóm hoàn thành. Repository ban đầu sạch; HEAD local và remote cùng `ddec4fd19aa0a8e85de2793f81ad666fc0c1053f`.
 
-Nhóm A đã soạn và kiểm tra Stakeholder Register/Analysis: chín SH, chủ shop + năm nhân viên, nhu cầu/thông tin/lo ngại/cách tương tác và điểm cần khai thác Phase 2. Đã push [52bcca3](https://github.com/conghung1234/modeva-fashion-business-analysis/commit/52bcca31e9bebae5bf55396ec9468bc9bde6305b); HEAD local/remote trùng sau push. Chưa có phỏng vấn hoặc khảo sát thật.
+Nhóm A đã soạn và kiểm tra Stakeholder Register/Analysis: chín SH, chủ shop + năm nhân viên, nhu cầu/thông tin/lo ngại/cách tương tác và điểm cần khai thác Phase 2. Đã push [52bcca3](https://github.com/conghung1234/modeva-fashion-business-analysis/commit/52bcca31e9bebae5bf55396ec9468bc9bde6305b); HEAD local/remote trùng sau push. Chưa có dữ liệu khảo sát doanh nghiệp thật.
 
 Nhóm B đã kiểm tra và push Power-Interest Matrix (thang điểm, chín nhóm và căn cứ) cùng RACI (23 hoạt động vận hành, 8 hoạt động portfolio, ranh giới kiêm nhiệm) tại [5660d80](https://github.com/conghung1234/modeva-fashion-business-analysis/commit/5660d80508c709e574888e914f9b8676bc555880); HEAD local/remote trùng sau push.
 
@@ -36,4 +36,6 @@ Tại kết thúc Phase 1, không có blocker để đề xuất P02-01; công s
 
 ## P02-01 — Đang thực hiện
 
-Đầu phiên Git sạch; local/remote cùng `24404e4dafb3397f3d798dbed8f6a405896fa9d9`. Đã đọc prompt, hồ sơ Phase 1 và chỉ dẫn commit/push từng nhóm. Nhóm A đã soạn ELICITATION_PLAN.md: mục tiêu, sáu vai trò, nguồn/phương pháp, lịch slot mô phỏng và cách ghi/kiểm yêu cầu; đang kiểm tra trước commit/push. Question bank và review cuối chưa hoàn thành. Chưa có transcript, phỏng vấn, survey hoặc câu trả lời stakeholder; P02-02 chưa bắt đầu.
+Theo giới hạn công bố mới của chủ dự án, một số tài liệu nguồn và ghi chú cá nhân được lưu ngoài repository. Bản Plan đầy đủ đã được bảo toàn riêng; bản công khai được thu gọn theo phạm vi cho phép. Đang kiểm tra thay đổi công bố trước commit/push. Các phần sau chưa bắt đầu.
+
+Phiên bản trước đã được xuất bản trong lịch sử Git. Commit điều chỉnh chỉ thay đổi HEAD hiện tại; chưa rewrite hoặc xóa lịch sử remote. Không coi việc gỡ file khỏi HEAD là đã xóa mọi bản lịch sử.

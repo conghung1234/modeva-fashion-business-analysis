@@ -15,7 +15,7 @@ Sổ gồm giả định quản lý thực thi, kinh doanh và lập kế hoạc
 
 ## Giả định kinh doanh dùng chung
 
-Ngày lập: 2026-12-19. Nguồn tất cả ASM-B là mô hình do người soạn xây dựng dựa bối cảnh prompt, không phải số liệu từ nguồn công khai. Khi tiếp tục Phase 2, dùng các giả định này để thiết kế câu hỏi; không đổi nhãn thành dữ liệu thật khi mô phỏng phỏng vấn.
+Ngày lập: 2026-12-19. Nguồn tất cả ASM-B là mô hình do người soạn xây dựng dựa bối cảnh prompt, không phải số liệu từ nguồn công khai. Khi tiếp tục Phase 2, dùng các giả định này để thiết kế câu hỏi; không đổi nhãn thành dữ liệu doanh nghiệp đã xác minh.
 
 | ID | Giá trị / giả định | Lý do, nhạy cảm và cách kiểm chứng trong tình huống thật |
 |---|---|---|

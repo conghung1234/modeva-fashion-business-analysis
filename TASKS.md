@@ -43,14 +43,12 @@ Bản ghi review/README/trạng thái là nhóm riêng sau hai nhóm nghiệp v�
 
 ## P02-01 — Đang thực hiện
 
-- [x] Đọc prompt/đầu vào, xác minh Git sạch và local/remote đồng bộ.
-- [x] Soạn ELICITATION_PLAN.md với lịch tương đối và nguồn dự kiến có trạng thái rõ.
-- [ ] Kiểm tra và push nhóm Plan.
-- [ ] Soạn INTERVIEW_QUESTIONS.md: 12 câu chính cho mỗi vai trò trong sáu vai trò, liên kết nguồn và dữ liệu cần thu.
-- [ ] Kiểm ID/coverage/chất lượng và push nhóm Question Bank.
-- [ ] Review cuối, đồng bộ Plan/README/tiến độ và push nhóm bàn giao.
+- [x] Đọc đầu vào và lập bản kế hoạch nguồn.
+- [x] Bảo toàn bản đầy đủ ngoài repository theo yêu cầu mới.
+- [ ] Thu gọn hiện vật công khai, kiểm nội dung/đường dẫn và push thay đổi.
+- [ ] Hoàn thiện tài liệu riêng và review phần này.
+- [ ] Đồng bộ trạng thái cuối, không chuyển phần tiếp theo tự động.
 
-## Những phần tiếp theo — Chưa bắt đầu
+## Phần tiếp theo
 
-- [ ] P02-02: ba phỏng vấn mô phỏng đầu, biên bản đầu và câu hỏi mở; chưa bắt đầu trong lượt này.
-- [ ] Các phần sau P02-02 theo bộ prompt; không tự chuyển phần.
+Các phần tiếp theo chưa bắt đầu; chỉ mở khi chủ dự án yêu cầu, tiếp tục giữ giới hạn công bố.

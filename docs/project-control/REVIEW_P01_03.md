@@ -51,15 +51,10 @@ Passed ở đây chỉ nghĩa tài liệu được tạo và kiểm tra đủ n�
 
 Không phát hiện lỗi nội dung cần giữ mở trong phạm vi P01-03 sau review. Các uncertainty có nhãn ở risk/assumptions là đầu vào cần kiểm chứng sau, không được coi là đã giải quyết chỉ vì Phase 1 review đủ.
 
-## Điểm cần giải thích khi phỏng vấn
-
-WBS rộng hơn core trước đây vì gồm cả bộ BA chuyên sâu, tính năng hoàn thiện, QA, CR, tài liệu xuất và tuyển dụng. Chưa có timesheet để gọi đó là actual; không dùng tốc độ sinh file làm công sức người học. Scope đầy đủ tốn công, nên nếu áp dụng cho shop thật vẫn cần fit-gap giải pháp có sẵn.
-
-KPI có định nghĩa chứ chưa có actual. Cửa hàng phải ghi cả request chưa tạo đơn và sự kiện nguồn độc lập để tránh chỉ số đẹp giả. Mẫu số 0/thiếu dữ liệu không thành 100%; chưa có người thật để claim đạt BO/adoption. Hàng trả pending, test Not Run và quyền/audit thiếu một phần đều được thể hiện rõ.
 
 ## Kết luận và bàn giao phần kế
 
-**P01-03 hoàn thành đầu ra và review nội bộ; Phase 1 đủ 18 loại nội dung khởi tạo.** Có cơ sở đề xuất sang P02-01 khi người dùng yêu cầu. Không lập Elicitation Plan, câu hỏi phỏng vấn, transcript hoặc source ứng dụng trong lượt này. Phase 8 chưa thực hiện nên chưa đủ điều kiện lập trình.
+**P01-03 hoàn thành đầu ra và review nội bộ; Phase 1 đủ 18 loại nội dung khởi tạo.** Có cơ sở đề xuất sang P02-01 khi người dùng yêu cầu. Không thực hiện phần tiếp theo hoặc viết source ứng dụng trong lượt đó. Phase 8 chưa thực hiện nên chưa đủ điều kiện lập trình.
 
 Chưa xác minh công suất cá nhân, baseline kinh doanh, lịch ca/ủy quyền, môi trường dev sẵn sàng, quyền ảnh/deploy hoặc công cụ xuất. Các việc này được đặt đúng mốc trong Assumptions/Constraints/Risk, không chặn tài liệu khởi tạo hiện tại và không được ghi Passed ngoài phạm vi.
 

@@ -3,16 +3,16 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-INIT-008 |
-| Version / ngày | 0.1 / 2026-12-19 |
+| Version / ngày | 0.2 / 2026-12-19 |
 | Phần | P01-02 |
-| Trạng thái | Phân tích mô phỏng, chưa phỏng vấn hoặc quan sát người dùng thật |
-| Revision | 0.1: phân tích nhu cầu, ảnh hưởng, rào cản và chiến lược tương tác |
+| Trạng thái | Phân tích mô phỏng, chưa xác minh hoặc quan sát người dùng thật |
+| Revision | 0.1: phân tích nhu cầu, ảnh hưởng, rào cản và chiến lược tương tác; 0.2: điều chỉnh phạm vi công bố, giữ bản nguồn riêng |
 
 ## Phương pháp và phạm vi
 
-Đầu vào là [Stakeholder Register](STAKEHOLDER_REGISTER.md), [Problem Statement](PROBLEM_STATEMENT.md), [Business Objectives](BUSINESS_OBJECTIVES.md) và [Scope](PROJECT_SCOPE.md). Phân tích dựa trên nhiệm vụ và điểm bàn giao của cửa hàng nhỏ: tiếp nhận → kiểm/giữ hàng → xác nhận → giao → theo dõi tiền/hậu mãi. Không gán đặc điểm tâm lý cho người thật hoặc viết cuộc phỏng vấn chưa diễn ra.
+Đầu vào là [Stakeholder Register](STAKEHOLDER_REGISTER.md), [Problem Statement](PROBLEM_STATEMENT.md), [Business Objectives](BUSINESS_OBJECTIVES.md) và [Scope](PROJECT_SCOPE.md). Phân tích dựa trên nhiệm vụ và điểm bàn giao của cửa hàng nhỏ: tiếp nhận → kiểm/giữ hàng → xác nhận → giao → theo dõi tiền/hậu mãi. Không gán đặc điểm tâm lý cho người thật hoặc tạo evidence chưa có.
 
-“Có thể ủng hộ”, “lo ngại” và mọi hành vi dưới đây là giả thuyết cần xác minh. Nội dung cung cấp cho Phase 2, chưa phải Elicitation Plan/Interview Transcript hoặc Conflict Resolution đã thực hiện. Mức ảnh hưởng và quyền quyết định ở đây là trong bối cảnh mô phỏng, không phải quyền truy cập hệ thống.
+“Có thể ủng hộ”, “lo ngại” và mọi hành vi dưới đây là giả thuyết cần xác minh. Nội dung cung cấp cho Phase 2, chưa phải kết quả thu thập yêu cầu hoặc Conflict Resolution đã thực hiện. Mức ảnh hưởng và quyền quyết định ở đây là trong bối cảnh mô phỏng, không phải quyền truy cập hệ thống.
 
 ## Nhu cầu, ảnh hưởng và rào cản theo nhóm
 
@@ -54,7 +54,7 @@ Các thời lượng sau là **dự trù để giảm gián đoạn cửa hàng*
 | Muốn cộng dồn voucher để bán tốt hơn | SH-001/SH-002 khi làm marketing, SH-003, SH-006 | Mục tiêu doanh số so với biên đóng góp; đề xuất core một voucher chưa phải policy được xác nhận; không tạo thêm nhân viên marketing ngoài năm người | BO-007 |
 | Khách đổi size nhưng biến thể thay thế đã hết | SH-006, SH-004, SH-005, SH-002 | Hẹn chờ hàng/đổi mẫu/hoàn theo policy nào; ai kiểm nhận và ai quyết định tiền; không hứa đổi chỉ vì cùng mẫu còn size khác | BO-001, BO-008 |
 
-Không có transcript, biên bản họp hay quyết định stakeholder thực tế được tạo tại đây. Phase 2 mới triển khai elicitation mô phỏng, lập phương án/ưu nhược điểm và decision theo đúng phần tương ứng.
+Không có biên bản họp hay quyết định stakeholder thực tế được tạo tại đây. Phase 2 mới triển khai elicitation mô phỏng, lập phương án/ưu nhược điểm và decision theo đúng phần tương ứng.
 
 ## Kiêm nhiệm và ranh giới quyết định
 
@@ -65,5 +65,3 @@ Nhân viên E05 xử lý đơn là vai trò nghiệp vụ; chưa chốt thêm m�
 ## Tín hiệu đánh giá mức tham gia
 
 Khi làm elicitation sau này, kiểm tra đã nhận đủ ví dụ quầy/tin nhắn/kho/giao/tiền, có phản hồi trái chiều hay chỉ đồng ý xã giao, có ca làm/nhóm khách bị bỏ sót hay không. Nếu người dùng bỏ bước hoặc ghi ngoài hệ thống, tìm nguyên nhân thao tác và động cơ trước khi kết luận thiếu đào tạo. Chưa có điểm hài lòng, tỷ lệ adoption hoặc thái độ thực đo tại P01-02.
-
-Khi phỏng vấn tuyển dụng, có thể giải thích: “Tôi phân tích ai quyết định, ai dùng, ai cung cấp dữ liệu và ai chịu hậu quả. Kho có ít quyền đầu tư nhưng hiểu lỗi SKU; đối tác ngoài có ràng buộc dữ liệu nhưng demo của tôi chỉ mock. Tôi không dùng ý kiến chủ shop thay cho trải nghiệm khách và nhân viên.”

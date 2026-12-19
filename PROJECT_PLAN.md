@@ -9,7 +9,7 @@ Ngày cập nhật: 2026-12-19. Thực hiện theo bộ 76 phần đã chia; m�
 | M3 | Phase 6–8: thiết kế hệ thống, UI/UX, requirement gate | REQUIREMENTS_REVIEW xác nhận đủ điều kiện; chưa code trước gate |
 | M4 | Phase 9–11: phát triển, demo data, kiểm thử | Chức năng thật, kết quả thực thi và thiếu sót có bằng chứng |
 | M5 | Phase 12–15: CR, triển khai/bàn giao, portfolio và bộ xuất | Ít nhất một CR triển khai thật, tài liệu đồng bộ, file mở được |
-| M6 | Phase 16–17: CV/phỏng vấn và audit | Chỉ dùng số liệu xác minh, công bố tình trạng cuối thực tế |
+| M6 | Phase 16–17: hiện vật portfolio được phép công bố và audit | Chỉ dùng số liệu xác minh, công bố tình trạng cuối thực tế |
 
 P01-01 đã hoàn thành ba nhóm: (A) Overview, Problem Statement, Objectives và giả định; (B) Charter, Business Case, Scope; (C) review và tiến độ. P01-02 tiếp tục theo yêu cầu và đã hoàn thành: (A) Register/Analysis, (B) Power-Interest/RACI, (C) review và đồng bộ hồ sơ. Mỗi nhóm đã kiểm tra được commit/push ngay theo quyền người dùng cấp, không chờ hết lượt.
 
@@ -23,4 +23,6 @@ P01-03 đã hoàn thành nhóm A kế hoạch, nhóm B rủi ro/giả định-r�
 
 Không có timesheet/công suất được xác nhận: chưa tính % effort burned. Khi mở phần tiếp theo, ghi checklist/remaining/output theo TASKS; vượt khoảng hoặc thiếu điều kiện thì replan và giữ lịch sử. M1 đủ hồ sơ không đồng nghĩa khách hàng thật sign-off hoặc tất cả rủi ro đã đóng.
 
-P02-01 đang thực hiện theo yêu cầu mới: nhóm A [Elicitation Plan](docs/02-requirement-elicitation/ELICITATION_PLAN.md), nhóm B question bank, nhóm C review/đồng bộ hồ sơ. Chỉ chuẩn bị kế hoạch/câu hỏi, chưa tạo transcript/câu trả lời hoặc làm các phần sau. Tên mã, đầu ra và thứ tự chi tiết nằm trong bộ prompt riêng của cuộc trò chuyện; NEXT_STEPS giữ câu lệnh và phạm vi phần kế để tiếp tục kể cả khi không còn ngữ cảnh chat. Không tự áp dụng lại lệnh làm toàn bộ trong MASTER_PROMPT.
+P02-01 đang thực hiện. Theo giới hạn mới của chủ dự án, repository chỉ giữ bản kế hoạch tổng quát và hiện vật nghiệp vụ được phép công bố. Chi tiết nguồn và tài liệu cá nhân được bảo toàn riêng ngoài Git; không công bố lại qua progress, review, ví dụ hoặc bản xuất.
+
+Các phần sau chưa bắt đầu; chỉ chuyển khi có yêu cầu. Việc giữ riêng tài liệu nguồn không được diễn giải thành dữ liệu đã được doanh nghiệp thật xác minh.
