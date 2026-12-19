@@ -1,6 +1,6 @@
 # Giả định và điểm cần kiểm chứng
 
-Đây là sổ giả định quản lý thực thi, chưa phải phân tích giả định kinh doanh của Phase 1.
+Sổ gồm giả định quản lý thực thi và giả định kinh doanh P01-01. Các con số kinh doanh bên dưới là kịch bản mô phỏng do người soạn đề xuất, chưa được doanh nghiệp hoặc khảo sát thật xác nhận.
 
 | ID | Giả định / điều kiện | Trạng thái | Cách xử lý |
 |---|---|---|---|
@@ -12,3 +12,24 @@
 | ASM-006 | Có thể triển khai demo công cộng bằng dịch vụ phù hợp. | Chưa xác minh tài khoản, quota hoặc chi phí | Đánh giá tại Phase 13; không tự đăng ký dịch vụ trả phí hoặc tạo URL giả. |
 | ASM-007 | Các chỉ tiêu số lượng trong prompt là mức tối thiểu về độ bao phủ. | Được quy định trong prompt | Không tạo nội dung lặp để đạt chỉ tiêu; đo số lượng thật tại các gate. |
 | ASM-008 | Công cụ xuất tài liệu và thiết kế có thể sử dụng được ở các lượt tương ứng. | Chưa kiểm chứng | Đọc hướng dẫn công cụ khi thực hiện; kiểm tra mở file và bố cục thật, ghi Blocked khi thiếu điều kiện. |
+
+## Giả định kinh doanh dùng chung
+
+Ngày lập: 2026-12-19. Nguồn tất cả ASM-B là mô hình do người soạn xây dựng dựa bối cảnh prompt, không phải số liệu từ nguồn công khai. Khi tiếp tục Phase 2, dùng các giả định này để thiết kế câu hỏi; không đổi nhãn thành dữ liệu thật khi mô phỏng phỏng vấn.
+
+| ID | Giá trị / giả định | Lý do, nhạy cảm và cách kiểm chứng trong tình huống thật |
+|---|---|---|
+| ASM-B01 | Một cửa hàng và khu chứa hàng, một nguồn tồn dùng chung | Tránh giả định chuỗi nhiều chi nhánh. Kiểm tra sơ đồ điểm bán/kho và nơi thực sự ghi nhận hàng. |
+| ASM-B02 | 60 mẫu, 8 danh mục, khoảng 240 SKU ở baseline | Trung bình 4 SKU/mẫu, phục vụ đa biến thể và đạt mức demo tối thiểu. Kiểm tra catalogue, không tạo mọi tổ hợp nếu không kinh doanh thật. |
+| ASM-B03 | Chủ cửa hàng + 5 nhân viên, có kiêm nhiệm | Vai trò hệ thống không đồng nghĩa số người. Xác minh ca làm và trách nhiệm ở elicitation. |
+| ASM-B04 | 400 yêu cầu mua hợp lệ/tháng, 60% tại quầy và 40% tư vấn online | Tương đương khoảng 13/ngày; kịch bản nhỏ, không phải benchmark. Đếm sổ tiếp nhận, gồm trường hợp chưa tạo đơn. |
+| ASM-B05 | Giá trị tiền hàng trung bình 450.000 VNĐ/yêu cầu, chưa gồm phí giao, chưa trừ hủy/hoàn | Khoảng một đến hai món theo dải giá giả định của cửa hàng. Cần dữ liệu dòng hàng và giảm giá để đo AOV thực tế. |
+| ASM-B06 | 4% yêu cầu đã nhận bị từ chối/hủy vì thiếu SKU; target 1% | 16 xuống 4/400 là giả thuyết cải tiến, không phải tỷ lệ ngành. Đo lý do thất bại và tồn tại thời điểm nhận. |
+| ASM-B07 | 8% yêu cầu có lỗi nhập liệu; target 2% | 32 xuống 8/400, có thể trùng nhóm thiếu hàng. Rà lý do sửa, tách khách đổi ý; không cộng hai nhóm lỗi. |
+| ASM-B08 | Thời gian nhập/tra soát thường quy 12 phút/yêu cầu; target 8 phút | Loại trừ chờ khách, đóng gói, vận chuyển, xử lý ngoại lệ/hủy. Quan sát thời gian thao tác để tránh gán thời gian chờ thành tiết kiệm lao động. |
+| ASM-B09 | Báo cáo quản trị tháng cần 6 giờ công; target 1 giờ | Bao gồm tổng hợp và đối chiếu số quản trị, không phải đóng sổ kế toán. Ghi giờ thực tế mỗi bước. |
+| ASM-B10 | Giá trị quy đổi giờ công 35.000 VNĐ; biên đóng góp tăng thêm 40% tiền hàng | Tham số bài tính, không phải lương thị trường hoặc lợi nhuận ròng. Biên đã trừ giá vốn và chi phí biến đổi liên quan; phải kiểm tra sổ chi phí. |
+| ASM-B11 | Phạm vi core giả định 400 giờ × 100.000 VNĐ/giờ + 20% dự phòng = 48.000.000 VNĐ | Đơn giá quy đổi và effort học tập, không phải báo giá. Core không gồm toàn bộ phần mở rộng/portfolio; cần ước lượng bottom-up sau thiết kế. |
+| ASM-B12 | Chi phí vận hành tăng thêm 1.000.000 VNĐ/tháng, gồm 400.000 hạ tầng + 600.000 hỗ trợ quy đổi | Chỉ là dự trù, không phải giá nền tảng được xác minh; chưa phát sinh chi tiêu. Phải khảo sát vendor và quyền triển khai sau. |
+| ASM-B13 | Mô hình lợi ích cơ sở đạt target sau 3 tháng làm quen; 12 giao dịch tránh hủy đều hoàn tất và không thay thế giao dịch khác | Giả định mạnh, cần sensitivity. Tiền hàng phục hồi không tự đồng nghĩa tiền về hoặc lợi nhuận; giờ công tiết kiệm chưa đồng nghĩa cắt chi phí. |
+| ASM-B14 | 300 đơn demo trong 6 tháng là bộ mẫu tình huống, không phải toàn bộ hoạt động 400 yêu cầu/tháng | Bảo đảm đủ tình huống, không dùng bộ demo để suy ra baseline kinh doanh hoặc chứng minh BO đạt. |

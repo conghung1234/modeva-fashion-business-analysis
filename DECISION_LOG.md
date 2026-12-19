@@ -1,6 +1,6 @@
 # Nhật ký quyết định
 
-Các quyết định dưới đây thuộc quản lý thực thi; chưa phải quyết định nghiệp vụ hay phê duyệt của khách hàng.
+Sổ gồm quyết định quản lý thực thi và đề xuất nghiệp vụ mô phỏng. Không có phê duyệt khách hàng thật. Quyết định cũ được giữ để lưu lịch sử; chỉ dẫn mới nhất của người dùng được ưu tiên.
 
 | ID | Ngày | Quyết định | Cơ sở và hệ quả |
 |---|---|---|---|
@@ -11,3 +11,7 @@ Các quyết định dưới đây thuộc quản lý thực thi; chưa phải q
 | DEC-005 | 2026-12-19 | Dùng địa chỉ GitHub noreply cho email commit ở phạm vi repository. | Tránh đưa email cá nhân vào lịch sử public; không sửa cấu hình Git toàn máy. |
 | DEC-006 | 2026-12-19 | Giữ nguyên toàn bộ prompt nguồn; chia lượt bằng các ID ổn định. | Không mất yêu cầu khi tóm tắt; mọi phần phải có phụ thuộc, đầu ra, kiểm tra và điểm dừng. |
 | DEC-007 | 2026-12-19 | Chưa chốt phiên bản framework hoặc khởi tạo ứng dụng. | Lựa chọn kỹ thuật cần kết quả phân tích và thiết kế; chỉ bắt đầu triển khai sau Phase 8. |
+| DEC-008 | 2026-12-19 | Sau bước khởi tạo, người dùng giới hạn chỉ chia prompt và chưa push; đã tạo bộ 76 phần riêng ngoài repository. | Ghi lại điều chỉnh phạm vi; bộ prompt không phải sản phẩm nghiệp vụ hoàn thành. |
+| DEC-009 | 2026-12-19 | Người dùng cho phép thực thi P01-01 bằng dữ liệu mô phỏng sát tình huống cửa hàng nhỏ. | Phải giải thích căn cứ giả định và tránh trình bày dữ liệu mô phỏng như dữ liệu thu thập thật. |
+| DEC-010 | 2026-12-19 | Người dùng cho phép lại commit và push từng nhóm đầu ra đã kiểm tra, không chờ hết lượt. | Thay thế giới hạn Git ở DEC-008 cho các công việc được giao tiếp theo; không mở rộng phạm vi sang P01-02. |
+| DEC-011 | 2026-12-19 | Dùng một điểm tồn, khoảng 240 SKU và 400 yêu cầu mua/tháng làm kịch bản cơ sở. | Đơn giản hóa để phân tích sâu; đây là giả định, cần kiểm chứng trước áp dụng thật. |
