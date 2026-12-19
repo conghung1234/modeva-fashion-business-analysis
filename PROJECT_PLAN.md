@@ -1,6 +1,6 @@
 # Kế hoạch thực hiện MODEVA
 
-Ngày cập nhật: 2026-12-19. Thực hiện theo bộ 76 phần đã chia; mỗi yêu cầu tiếp tục chỉ mở một phần. P01-03 đang bổ sung [WBS](docs/01-project-initiation/WBS.md) và [Timeline](docs/01-project-initiation/PROJECT_TIMELINE.md): 976–1.580 giờ quy đổi trước dự phòng; không phải actual hoặc lịch người dùng đã cam kết.
+Ngày cập nhật: 2026-12-19. Thực hiện theo bộ 76 phần đã chia; mỗi yêu cầu tiếp tục chỉ mở một phần. Phase 1 đủ hồ sơ/review nội bộ. [WBS](docs/01-project-initiation/WBS.md) và [Timeline](docs/01-project-initiation/PROJECT_TIMELINE.md): 976–1.580 giờ quy đổi trước dự phòng, cộng một lần 20%; không phải actual hoặc lịch người dùng đã cam kết. Ở công suất giả định 20 giờ hữu ích/tuần, toàn lịch tương đối 59–95 tuần gồm cả Phase 1; không coi đó là remaining kể từ hôm nay.
 
 | Mốc | Phạm vi | Điều kiện chuyển |
 |---|---|---|
@@ -13,4 +13,14 @@ Ngày cập nhật: 2026-12-19. Thực hiện theo bộ 76 phần đã chia; m�
 
 P01-01 đã hoàn thành ba nhóm: (A) Overview, Problem Statement, Objectives và giả định; (B) Charter, Business Case, Scope; (C) review và tiến độ. P01-02 tiếp tục theo yêu cầu và đã hoàn thành: (A) Register/Analysis, (B) Power-Interest/RACI, (C) review và đồng bộ hồ sơ. Mỗi nhóm đã kiểm tra được commit/push ngay theo quyền người dùng cấp, không chờ hết lượt.
 
-P01-03 đang thực hiện: nhóm A kế hoạch, nhóm B rủi ro/giả định-ràng buộc, nhóm C KPI/glossary/khả thi, nhóm D review đóng Phase 1. Phase 2 và các phần sau chưa bắt đầu. Tên mã, đầu ra và thứ tự chi tiết nằm trong bộ prompt riêng của cuộc trò chuyện; NEXT_STEPS giữ câu lệnh và phạm vi phần kế để tiếp tục kể cả khi không còn ngữ cảnh chat. Không tự áp dụng lại lệnh làm toàn bộ trong MASTER_PROMPT.
+P01-03 đã hoàn thành nhóm A kế hoạch, nhóm B rủi ro/giả định-ràng buộc, nhóm C KPI/glossary/khả thi, nhóm D review hồ sơ Phase 1. Các kế hoạch theo dõi:
+
+- [Risk Register](docs/01-project-initiation/RISK_REGISTER.md): 14 risk Open và issue Docker đã ghi trước đây; biện pháp Planned phải kiểm chứng đúng phase.
+- [Assumptions & Constraints](docs/01-project-initiation/ASSUMPTIONS_CONSTRAINTS.md): cách kiểm 28 ASM, 10 ràng buộc, dependency; nguồn giá trị chuẩn tại ASSUMPTIONS.md.
+- [Success Metrics](docs/01-project-initiation/SUCCESS_METRICS.md): 10 KPI/9 BO; chưa có actual kinh doanh, không điền target làm actual.
+- [Feasibility](docs/01-project-initiation/FEASIBILITY_ANALYSIS.md): chỉ tiếp tục phân tích có điều kiện; chưa đủ code/đầu tư/production.
+- [Review đóng hồ sơ Phase 1](docs/project-control/REVIEW_P01_03.md): ánh xạ 18 loại nội dung, không đòi 18 file khi Scope gộp In/Out.
+
+Không có timesheet/công suất được xác nhận: chưa tính % effort burned. Khi mở phần tiếp theo, ghi checklist/remaining/output theo TASKS; vượt khoảng hoặc thiếu điều kiện thì replan và giữ lịch sử. M1 đủ hồ sơ không đồng nghĩa khách hàng thật sign-off hoặc tất cả rủi ro đã đóng.
+
+Phase 2 và các phần sau chưa bắt đầu. Tên mã, đầu ra và thứ tự chi tiết nằm trong bộ prompt riêng của cuộc trò chuyện; NEXT_STEPS giữ câu lệnh và phạm vi phần kế để tiếp tục kể cả khi không còn ngữ cảnh chat. Không tự áp dụng lại lệnh làm toàn bộ trong MASTER_PROMPT.

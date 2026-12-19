@@ -1,10 +1,10 @@
 # Tiến độ MODEVA
 
-Ngày cập nhật: 2026-12-19. **P01-01 và P01-02 hoàn thành đầu ra và review nội bộ; Phase 1 chưa hoàn thành, P01-03 chưa bắt đầu.**
+Ngày cập nhật: 2026-12-19. **P01-01, P01-02 và P01-03 đã hoàn thành đầu ra/review nội bộ. Phase 1 đủ 18 loại nội dung trong 17 tài liệu; Phase 2 chưa bắt đầu.** Đây không phải phê duyệt khách hàng thật hoặc đủ điều kiện code trước gate Phase 8.
 
 Đã soạn Overview, Problem Statement và Business Objectives: 9 vấn đề PB liên kết 9 BO; các baseline được ghi rõ là giả định chưa đo. Đã tham khảo tài liệu chính thức Shopify về biến thể/trạng thái tồn và GHN về giao hàng–thu hộ–đối soát; không dùng các nguồn đó để chứng minh tỷ lệ lỗi hoặc hiệu quả của MODEVA.
 
-Đã soạn Charter, Business Case và Scope, gồm In Scope & Out of Scope. Mô hình chi phí core không được trình bày như tổng dự toán toàn phạm vi; phân biệt giá trị giờ công quy đổi với tiền mặt. Đã rà soát đủ sáu tài liệu và lưu [kết quả kiểm tra P01-01](docs/project-control/REVIEW_P01_01.md). Tại kết thúc P01-01 chưa làm stakeholder chi tiết; nội dung đó được làm ở P01-02 bên dưới. Chưa có timeline, code hoặc kiểm thử sản phẩm; giả định kinh doanh vẫn chưa được kiểm chứng thực tế.
+Đã soạn Charter, Business Case và Scope, gồm In Scope & Out of Scope. Mô hình chi phí core không được trình bày như tổng dự toán toàn phạm vi; phân biệt giá trị giờ công quy đổi với tiền mặt. Đã rà soát đủ sáu tài liệu và lưu [kết quả kiểm tra P01-01](docs/project-control/REVIEW_P01_01.md). Tại kết thúc P01-01 chưa làm stakeholder chi tiết/timeline; nội dung đó được làm ở P01-02/03 bên dưới. Chưa code hoặc kiểm thử sản phẩm; giả định kinh doanh vẫn chưa được kiểm chứng thực tế.
 
 Git: nhánh `main`, remote [repository](https://github.com/conghung1234/modeva-fashion-business-analysis). Commit khởi tạo đã có: `f1f2a18`. Người dùng đã cho phép lại commit/push theo từng nhóm có ý nghĩa. P01-01: nhóm A đã push và đối chiếu local/remote tại [52ce1a5](https://github.com/conghung1234/modeva-fashion-business-analysis/commit/52ce1a5d0bebdd15c5c29370a111db5a6fb01131); nhóm B tương tự tại [9a656c7](https://github.com/conghung1234/modeva-fashion-business-analysis/commit/9a656c79b672d192ba815168e5f557284efc26cd); nhóm C review/tiến độ đã push tại [ddec4fd](https://github.com/conghung1234/modeva-fashion-business-analysis/commit/ddec4fd19aa0a8e85de2793f81ad666fc0c1053f).
 
@@ -22,10 +22,14 @@ Nhóm B đã kiểm tra và push Power-Interest Matrix (thang điểm, chín nh�
 
 Tại kết thúc P01-02 không có blocker cho P01-03; lịch ca, ủy quyền, hạn mức duyệt và permission vẫn cần refine sau elicitation/thiết kế. Chưa có xác nhận stakeholder thật hoặc independent QA.
 
-## P01-03 — Đang thực hiện
+## P01-03 — Hoàn thành đầu ra và review nội bộ
 
-Theo yêu cầu mới, đang hoàn thiện bảy tài liệu kế hoạch/khả thi. Đầu phiên Git sạch, HEAD local/remote cùng `95ea860237043a13f7c5e6bd8fc4a2420278329a`. Nhóm A: WBS 19 work package và Timeline đã kiểm số học/phụ thuộc và push [6ba9d73](https://github.com/conghung1234/modeva-fashion-business-analysis/commit/6ba9d731e2afc324e1da7c170f9b3b95baff0a0d), local/remote cùng SHA sau push.
+Đã hoàn thiện bảy tài liệu kế hoạch/khả thi. Đầu phiên Git sạch, HEAD local/remote cùng `95ea860237043a13f7c5e6bd8fc4a2420278329a`. Nhóm A: WBS 19 work package và Timeline đã kiểm số học/phụ thuộc và push [6ba9d73](https://github.com/conghung1234/modeva-fashion-business-analysis/commit/6ba9d731e2afc324e1da7c170f9b3b95baff0a0d), local/remote cùng SHA sau push.
 
 Nhóm B: Risk Register (14 risk Open và một issue môi trường đã biết) cùng Assumptions & Constraints (cách kiểm đủ 28 ASM, 10 CON và dependency) đã kiểm tra/push tại [d8be82c](https://github.com/conghung1234/modeva-fashion-business-analysis/commit/d8be82cfb653b38f98b2a36454e040f8a4bd96d9), local/remote trùng sau push.
 
-Nhóm C đã soạn Success Metrics (10 KPI cho 9 BO, nguồn/mẫu số/cut-off), Glossary (52 thuật ngữ) và Feasibility (tiếp tục phân tích có điều kiện, chưa duyệt code/đầu tư); đang kiểm tra trước commit/push. Chưa review đóng Phase 1. P02-01 chưa bắt đầu.
+Nhóm C: Success Metrics (10 KPI cho 9 BO, nguồn/mẫu số/cut-off), Glossary (52 thuật ngữ), Feasibility (tiếp tục phân tích có điều kiện, chưa duyệt code/đầu tư) và Business Case 0.2 đã kiểm/push [233588e](https://github.com/conghung1234/modeva-fashion-business-analysis/commit/233588e577c9e631cc14360de0a575a0832fda31), local/remote cùng SHA sau push.
+
+Nhóm D: [Review P01-03 và coverage Phase 1](docs/project-control/REVIEW_P01_03.md), đồng bộ Plan/Task/README/điểm tiếp tục. Bản ghi nhóm D được commit/push riêng sau A/B/C; tra mã bằng `git log -1` và đối chiếu remote sau push, tránh mã tự tham chiếu.
+
+Không có blocker để đề xuất P02-01; công suất/lịch cá nhân, baseline/pilot thật, dữ liệu/ca làm, readiness môi trường và quyền deploy vẫn chưa xác minh, theo dõi đúng mốc ở Assumptions/Constraints/Risk. Dừng trước P02-01, chỉ mở khi người dùng yêu cầu. Build/test sản phẩm/UAT/pilot vẫn Not Run.

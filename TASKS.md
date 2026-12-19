@@ -29,7 +29,7 @@ Bản ghi review và cập nhật trạng thái được lưu thành nhóm riên
 
 Bản ghi review/README/trạng thái là nhóm riêng sau hai nhóm nghiệp vụ; mã và trạng thái push cuối tra từ Git để tránh tự tham chiếu. Đã xác minh remote sau từng nhóm A/B.
 
-## P01-03 — Đang thực hiện
+## P01-03 — Hoàn thành đầu ra và review nội bộ
 
 - [x] Đọc prompt, đầu vào và kiểm tra local/remote sạch, đồng bộ.
 - [x] Soạn WBS.md và PROJECT_TIMELINE.md, phân biệt full scope với core 400 giờ.
@@ -37,9 +37,11 @@ Bản ghi review/README/trạng thái là nhóm riêng sau hai nhóm nghiệp v�
 - [x] Soạn RISK_REGISTER.md và ASSUMPTIONS_CONSTRAINTS.md.
 - [x] Kiểm tra và push nhóm B (d8be82c).
 - [x] Soạn SUCCESS_METRICS.md, GLOSSARY.md, FEASIBILITY_ANALYSIS.md.
-- [ ] Kiểm tra và push nhóm C.
-- [ ] Rà đủ 18 loại đầu ra Phase 1, đồng bộ Plan/README/trạng thái và push nhóm review cuối.
+- [x] Kiểm tra và push nhóm C (233588e).
+- [x] Rà đủ 18 loại đầu ra Phase 1 trong 17 file, giữ nguyên BO/baseline/nhân sự và gate.
+- [x] Ghi review, đồng bộ Plan/README/trạng thái; xuất bản nhóm review riêng sau các nhóm A/B/C, mã và push cuối tra bằng Git.
 
 ## Những phần tiếp theo — Chưa bắt đầu
 
-- [ ] Phase 2–17 theo bộ prompt; không bắt đầu trong lượt P01-03.
+- [ ] P02-01: Elicitation Plan và câu hỏi cho ít nhất sáu vai trò, chưa tạo câu trả lời/transcript.
+- [ ] Các phần sau P02-01 theo bộ prompt; không tự bắt đầu trong lượt P01-03.

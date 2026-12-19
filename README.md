@@ -2,7 +2,7 @@
 
 A simulated software development project for a **Business Analyst Intern portfolio**, focused on business analysis, requirements traceability, and evidence-based delivery.
 
-**Current status:** P01-01 business framing and P01-02 stakeholder analysis documents have completed internal review. P01-03 has not started, so Phase 1 is still in progress. Business metrics, stakeholder scores, and assignments remain simulated and unverified by real stakeholders. Application development and product testing have not started; there is no live demo yet.
+**Current status:** Phase 1 initiation documents have completed internal review: 18 required content types across 17 documents. Phase 2 has not started. Business metrics, stakeholder scores, assignments, effort, and capacity remain proposed or simulated, not validated by a real business. Application development and product testing have not started; there is no live demo yet.
 
 MODEVA is a fictional Vietnamese fashion store. The project will examine fragmented sales channels, inventory by size and color, order handling, promotions, returns, and management reporting. Interviews, stakeholders, survey data, and business figures will be explicitly identified as simulated.
 
@@ -27,6 +27,13 @@ The original execution contract is preserved in [the master prompt](docs/project
 - [Power-interest matrix](docs/01-project-initiation/POWER_INTEREST_MATRIX.md)
 - [RACI matrix](docs/01-project-initiation/RACI_MATRIX.md)
 - [P01-02 review and limitations](docs/project-control/REVIEW_P01_02.md)
+- [Work breakdown structure](docs/01-project-initiation/WBS.md) and [timeline](docs/01-project-initiation/PROJECT_TIMELINE.md)
+- [Risk register](docs/01-project-initiation/RISK_REGISTER.md)
+- [Assumptions and constraints](docs/01-project-initiation/ASSUMPTIONS_CONSTRAINTS.md)
+- [Success metrics and measurement plan](docs/01-project-initiation/SUCCESS_METRICS.md)
+- [Glossary](docs/01-project-initiation/GLOSSARY.md)
+- [Feasibility analysis](docs/01-project-initiation/FEASIBILITY_ANALYSIS.md)
+- [Phase 1 coverage review and limitations](docs/project-control/REVIEW_P01_03.md)
 
 ## AI assistance disclosure
 

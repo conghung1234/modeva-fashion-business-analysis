@@ -2,7 +2,7 @@
 
 Dự án mô phỏng phục vụ học tập và portfolio ứng tuyển **Business Analyst Intern**. Trọng tâm là phân tích nghiệp vụ, tính nhất quán tài liệu và khả năng truy xuất yêu cầu.
 
-**Trạng thái hiện tại:** Hoàn thành tài liệu và review nội bộ P01-01 (nền tảng nghiệp vụ) cùng P01-02 (stakeholder và trách nhiệm). P01-03 chưa bắt đầu nên Phase 1 chưa hoàn thành. Số liệu kinh doanh, điểm stakeholder và phân công vẫn là mô phỏng chưa được người thật xác nhận. Chưa lập trình ứng dụng, chưa có kết quả kiểm thử sản phẩm hoặc website demo.
+**Trạng thái hiện tại:** Phase 1 đủ 18 loại nội dung khởi tạo trong 17 tài liệu, đã review nội bộ P01-01/02/03. Phase 2 chưa bắt đầu. Số liệu kinh doanh, điểm stakeholder, phân công, effort và công suất vẫn là đề xuất/mô phỏng chưa được doanh nghiệp thật xác nhận. Chưa lập trình ứng dụng, chưa có kết quả kiểm thử sản phẩm hoặc website demo.
 
 MODEVA là cửa hàng thời trang giả định tại Việt Nam. Bài toán dự kiến bao gồm các kênh bán hàng phân tán, tồn kho theo size/màu, đơn hàng, khuyến mãi, đổi trả và báo cáo. Mọi stakeholder, phỏng vấn, khảo sát và số liệu giả lập sẽ được ghi nhãn mô phỏng.
 
@@ -27,6 +27,13 @@ MODEVA là cửa hàng thời trang giả định tại Việt Nam. Bài toán d
 - [Power-Interest Matrix](docs/01-project-initiation/POWER_INTEREST_MATRIX.md)
 - [RACI Matrix](docs/01-project-initiation/RACI_MATRIX.md)
 - [Review P01-02 và giới hạn](docs/project-control/REVIEW_P01_02.md)
+- [WBS](docs/01-project-initiation/WBS.md) và [Project Timeline](docs/01-project-initiation/PROJECT_TIMELINE.md)
+- [Risk Register](docs/01-project-initiation/RISK_REGISTER.md)
+- [Assumptions & Constraints](docs/01-project-initiation/ASSUMPTIONS_CONSTRAINTS.md)
+- [KPI và kế hoạch đo](docs/01-project-initiation/SUCCESS_METRICS.md)
+- [Glossary](docs/01-project-initiation/GLOSSARY.md)
+- [Feasibility Analysis](docs/01-project-initiation/FEASIBILITY_ANALYSIS.md)
+- [Review đủ hồ sơ Phase 1 và giới hạn](docs/project-control/REVIEW_P01_03.md)
 
 ## Công bố hỗ trợ AI
 
