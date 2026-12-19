@@ -238,6 +238,18 @@ Tỷ lệ một chữ số thập phân, có thể không cộng đúng 100% do 
             v = stats[key]
             text += f"| {channel} | {stats['n']} | {key} | {v['valid_n']} | {v['missing_n']} | {v['low_1_2_n']} | {pct(v['low_1_2_n'], v['valid_n'])} | {v['median'] if v['median'] is not None else 'N/A'} |\n"
     text += '\nChênh lệch giữa nhóm chịu ảnh hưởng trực tiếp trọng số đã chọn trong generator; không chứng minh kênh gây lỗi hoặc có khác biệt thị trường có ý nghĩa thống kê. Không gộp các thang đo thành một điểm hài lòng chung.\n'
+    remote_n = n - summary["counts"]["reference_channel"].get("STORE", 0)
+    received_n = summary["counts"]["receipt_state"].get("RECEIVED", 0)
+    text += '\n## Cơ sở lọc các bảng điều kiện\n\n| Điều kiện | N được hỏi câu lọc | Số dòng thỏa điều kiện vào bảng chi tiết |\n|---|---:|---:|\n'
+    for label, base, key in [
+        ("SQ-09 thử ưu đãi = YES", n, "promotion_understanding"),
+        ("SQ-12 yêu cầu hủy từ xa = YES", remote_n, "cancel_outcome"),
+        ("SQ-14 đã nhận và yêu cầu đổi/trả = YES", received_n, "return_difficulty"),
+        ("SQ-04 chọn ONLINE", n, "payment_uncertainty"),
+    ]:
+        total = summary["conditional"][key]["eligible_n"]
+        text += f'| {label} | {base} | {total} |\n'
+    text += '\nN của bảng kết quả hủy là số đã yêu cầu hủy, không phải mọi người mua từ xa; tương tự, N khó khăn đổi/trả không phải mọi người đã nhận hàng. Không dùng tỷ lệ trong bảng chi tiết làm tỷ lệ phát sinh hủy/đổi của toàn mẫu.\n'
     conditional_titles = [("SVF-008", "promotion_understanding", "Điều kiện ưu đãi — chỉ người thử ưu đãi"),
                           ("SVF-009", "cancel_outcome", "Kết quả yêu cầu hủy — chỉ nhóm đã yêu cầu từ xa"),
                           ("SVF-010", "return_difficulty", "Khó khăn đổi/trả — chỉ nhóm đã nhận và yêu cầu đổi/trả"),

@@ -66,4 +66,6 @@ Nhóm B đã kiểm/push tại [6eb69f0](https://github.com/conghung1234/modeva-
 
 Đầu phiên Git sạch, HEAD local/remote cùng `42adc780d8a9c4e35acde3f232b8b165eba7322a`. Người dùng giao đúng P02-04, tiếp tục công bố đủ nội dung và push từng nhóm đã kiểm tra.
 
-Nhóm A gồm questionnaire 19 câu SQ-00…18, CSV 80 dòng tổng hợp (8 bị sàng lọc, 72 đủ điều kiện; quota 24 mỗi kênh), JSON tổng hợp và báo cáo tính từ CSV. Script chuẩn thư viện Python tạo/kiểm dữ liệu và báo cáo bằng seed 20261219; đây là script tài liệu, chưa lập trình ứng dụng. Không khảo sát người thật hoặc cập nhật actual KPI. Quan sát/workshop/pain point và review cuối còn đang thực hiện.
+Nhóm A gồm questionnaire 19 câu SQ-00…18, CSV 80 dòng tổng hợp (8 bị sàng lọc, 72 đủ điều kiện; quota 24 mỗi kênh), JSON tổng hợp và báo cáo tính từ CSV. Script chuẩn thư viện Python tạo/kiểm dữ liệu và báo cáo bằng seed 20261219; đây là script tài liệu, chưa lập trình ứng dụng. Đã kiểm tra/push [fcc63f2](https://github.com/conghung1234/modeva-fashion-business-analysis/commit/fcc63f2c42204d91dc25e27a2cc95c87a4becf57), local/remote trùng SHA. Không khảo sát người thật hoặc cập nhật actual KPI.
+
+Nhóm B bổ sung bảy walkthrough giấy, ba workshop role-play/sáu WSD Proposed/năm action Planned và chín PP nối PB/BO/nguồn/candidate/OQ. Source Map và OQ v0.4 thêm nguồn, giữ nguyên 21 CND Draft/Unprioritized và 20 OQ (7 Partially clarified — Proposed, 13 Open, 0 Closed). Theo dõi action MTG được bổ sung riêng sau biên bản gốc; chưa gọi là thu mẫu/đo hoặc phê duyệt thật. Review cuối và đồng bộ hồ sơ còn đang thực hiện.

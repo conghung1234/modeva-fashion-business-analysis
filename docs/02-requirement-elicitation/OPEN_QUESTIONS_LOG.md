@@ -3,10 +3,10 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-ELIC-003 |
-| Version / ngày | 0.3 / 2026-12-19 |
-| Phần | P02-02 khởi tạo, P02-03 bổ sung |
+| Version / ngày | 0.4 / 2026-12-19 |
+| Phần | P02-02 khởi tạo, P02-03/04 bổ sung |
 | Trạng thái | 20 vấn đề: 13 Open, 7 Partially clarified — Proposed; chưa có xác nhận doanh nghiệp thật |
-| Revision | 0.1: 18 vấn đề; 0.2: thêm nguồn/OQ-019/020; 0.3: cập nhật hướng đề xuất từ CFX, giữ chi tiết chưa rõ |
+| Revision | 0.1: 18 vấn đề; 0.2: thêm nguồn/OQ-019/020; 0.3: hướng CFX; 0.4: nguồn bổ sung P02-04, không đổi trạng thái |
 
 ## Quy tắc sử dụng
 
@@ -211,3 +211,18 @@ P02-02 khởi tạo OQ. P02-03 đã phân tích đủ năm conflict và ghi biê
 ## Tóm tắt trạng thái sau P02-03
 
 7 Partially clarified — Proposed (OQ-001/003/004/006/007/010/013), 13 Open, 0 Closed. Khuyến nghị giải quyết hướng mâu thuẫn không tự đóng các tham số/nguồn còn thiếu hoặc xác nhận ASM ngoài đời.
+
+## Bổ sung nguồn P02-04 — không thay tiêu chí đóng
+
+Survey/quan sát/workshop đều mô phỏng; chỉ bổ sung tình huống và cách chuẩn bị kiểm chứng. Không có xác nhận độc lập hoặc dữ liệu vận hành thật để đóng OQ. Trạng thái ở từng block vẫn giữ nguyên: 7 Partially clarified — Proposed, 13 Open, 0 Closed.
+
+| OQ liên quan | Nguồn bổ sung | Vì sao vẫn chưa đóng |
+|---|---|---|
+| OQ-001/014/019 | [OBS-003](OBSERVATION_NOTES.md#obs-003), [WSD-001](WORKSHOP_NOTES.md#wsd-001), [PP-001](PAIN_POINT_ANALYSIS.md#pp-001) | Chưa chốt TTL/nhả/kết quả muộn hoặc kiểm kỹ thuật; survey không quyết tham số |
+| OQ-002/003/018 | [OBS-002](OBSERVATION_NOTES.md#obs-002), [WSD-004](WORKSHOP_NOTES.md#wsd-004), [PP-002](PAIN_POINT_ANALYSIS.md#pp-002), [PP-006](PAIN_POINT_ANALYSIS.md#pp-006) | Thiếu quy tắc valid request, phiên bản sửa và xác minh/gộp khách |
+| OQ-004/017 | [OBS-005](OBSERVATION_NOTES.md#obs-005), [WKS-002](WORKSHOP_NOTES.md#wks-002), [PP-007](PAIN_POINT_ANALYSIS.md#pp-007) | Chưa đủ công thức/phạm vi ưu đãi, nguồn ảnh/size theo mẫu và quyền sử dụng |
+| OQ-005/008/011/012 | [OBS-002](OBSERVATION_NOTES.md#obs-002), [OBS-007](OBSERVATION_NOTES.md#obs-007), [WSD-006](WORKSHOP_NOTES.md#wsd-006) | Số giấy không thay nguồn đo thật; thiếu tập đầy đủ, giờ đối chứng, cut-off và định nghĩa báo cáo |
+| OQ-006/010 | [OBS-006](OBSERVATION_NOTES.md#obs-006), [WSD-005](WORKSHOP_NOTES.md#wsd-005), [PP-009](PAIN_POINT_ANALYSIS.md#pp-009) | Thiếu hạn mức/ủy quyền/quyết định kiểm soát bù và chi tiết nhận/nhả tồn |
+| OQ-007/013/020 | [OBS-004](OBSERVATION_NOTES.md#obs-004), [OBS-007](OBSERVATION_NOTES.md#obs-007), [WSD-002](WORKSHOP_NOTES.md#wsd-002) | Chưa đủ policy/SLA/căn cứ giải quyết tranh lệch; không lấy 3/16 hết size làm chính sách đổi |
+| OQ-015/016 | [OBS-001](OBSERVATION_NOTES.md#obs-001), [WKS-003](WORKSHOP_NOTES.md#wks-003) | Chưa có người dùng thật thử tác vụ hoặc catalogue/ưu tiên P02-05 |
+| OQ-009 | [Giới hạn workshop](WORKSHOP_NOTES.md#wks-003) | P02-04 không có báo giá/giờ actual, không thêm bằng chứng tài chính; OQ vẫn Open |

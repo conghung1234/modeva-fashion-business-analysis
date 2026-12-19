@@ -98,6 +98,17 @@ Tỷ lệ một chữ số thập phân, có thể không cộng đúng 100% do 
 
 Chênh lệch giữa nhóm chịu ảnh hưởng trực tiếp trọng số đã chọn trong generator; không chứng minh kênh gây lỗi hoặc có khác biệt thị trường có ý nghĩa thống kê. Không gộp các thang đo thành một điểm hài lòng chung.
 
+## Cơ sở lọc các bảng điều kiện
+
+| Điều kiện | N được hỏi câu lọc | Số dòng thỏa điều kiện vào bảng chi tiết |
+|---|---:|---:|
+| SQ-09 thử ưu đãi = YES | 72 | 31 |
+| SQ-12 yêu cầu hủy từ xa = YES | 48 | 17 |
+| SQ-14 đã nhận và yêu cầu đổi/trả = YES | 52 | 16 |
+| SQ-04 chọn ONLINE | 72 | 25 |
+
+N của bảng kết quả hủy là số đã yêu cầu hủy, không phải mọi người mua từ xa; tương tự, N khó khăn đổi/trả không phải mọi người đã nhận hàng. Không dùng tỷ lệ trong bảng chi tiết làm tỷ lệ phát sinh hủy/đổi của toàn mẫu.
+
 <a id="svf-008"></a>
 ## SVF-008 — Điều kiện ưu đãi — chỉ người thử ưu đãi
 

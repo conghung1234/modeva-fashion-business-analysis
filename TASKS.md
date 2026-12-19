@@ -74,8 +74,8 @@ Bản ghi review/README/trạng thái là nhóm riêng sau hai nhóm nghiệp v�
 
 - [x] Đọc prompt, nguồn P02-03 và kiểm Git local/remote.
 - [x] Soạn questionnaire/codebook, tạo CSV mô phỏng và báo cáo từ dữ liệu.
-- [ ] Kiểm tra và push nhóm A khảo sát.
-- [ ] Soạn observation/workshop/pain point có nguồn, giữ phản ví dụ và giới hạn.
+- [x] Kiểm tra và push nhóm A khảo sát (fcc63f2), local/remote trùng SHA.
+- [x] Soạn observation/workshop/pain point có nguồn, giữ phản ví dụ và giới hạn.
 - [ ] Cập nhật sơ đồ nguồn/OQ, kiểm tra và push nhóm B.
 - [ ] Review sáu đầu ra, đồng bộ trạng thái/README/điểm tiếp tục và push nhóm C.
 
