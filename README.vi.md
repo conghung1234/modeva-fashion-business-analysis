@@ -2,7 +2,7 @@
 
 Dự án mô phỏng phục vụ học tập và portfolio ứng tuyển **Business Analyst Intern**. Trọng tâm là phân tích nghiệp vụ, tính nhất quán tài liệu và khả năng truy xuất yêu cầu.
 
-**Trạng thái hiện tại:** Phase 1 và P02-01…04 đã hoàn thành đầu ra/review nội bộ. Phase 2 có sáu bản ghi nguồn, ba biên bản, năm phân tích xung đột; survey 80 dòng tổng hợp/72 đủ điều kiện, bảy walkthrough giấy, ba workshop role-play và chín pain point. Còn catalogue/phân loại/MoSCoW P02-05. Số liệu kinh doanh, điểm stakeholder, effort và kết luận vẫn là giả định/mô phỏng chưa được doanh nghiệp thật xác nhận. Chưa lập trình ứng dụng, chưa có kết quả kiểm thử sản phẩm hoặc website demo.
+**Trạng thái hiện tại:** Phase 1 và P02-01…04 đã hoàn thành đầu ra/review nội bộ. Phase 2 có sáu bản ghi nguồn, ba biên bản, năm phân tích xung đột; survey 80 dòng tổng hợp/72 đủ điều kiện, bảy walkthrough giấy, ba workshop role-play và chín pain point. P02-05 đang thực hiện catalogue/phân loại/MoSCoW. Số liệu kinh doanh, điểm stakeholder, effort và kết luận vẫn là giả định/mô phỏng chưa được doanh nghiệp thật xác nhận. Chưa lập trình ứng dụng, chưa có kết quả kiểm thử sản phẩm hoặc website demo.
 
 MODEVA là cửa hàng thời trang giả định tại Việt Nam. Bài toán dự kiến bao gồm các kênh bán hàng phân tán, tồn kho theo size/màu, đơn hàng, khuyến mãi, đổi trả và báo cáo. Mọi stakeholder, khảo sát và số liệu giả lập sẽ được ghi nhãn mô phỏng.
 

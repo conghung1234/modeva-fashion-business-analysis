@@ -1,6 +1,6 @@
 # Tiến độ MODEVA
 
-Ngày cập nhật: 2026-12-19. **Phase 1 và P02-01…04 đủ đầu ra/review nội bộ; P02-05 chưa bắt đầu.** Tiếp tục công bố đầy đủ theo prompt ban đầu, ghi rõ dữ liệu mô phỏng. Đây không phải phê duyệt khách hàng thật hoặc đủ điều kiện code trước gate Phase 8.
+Ngày cập nhật: 2026-12-19. **Phase 1 và P02-01…04 đủ đầu ra/review nội bộ; P02-05 đang thực hiện.** Tiếp tục công bố đầy đủ theo prompt ban đầu, ghi rõ dữ liệu mô phỏng. Đây không phải phê duyệt khách hàng thật hoặc đủ điều kiện code trước gate Phase 8.
 
 Đã soạn Overview, Problem Statement và Business Objectives: 9 vấn đề PB liên kết 9 BO; các baseline được ghi rõ là giả định chưa đo. Đã tham khảo tài liệu chính thức Shopify về biến thể/trạng thái tồn và GHN về giao hàng–thu hộ–đối soát; không dùng các nguồn đó để chứng minh tỷ lệ lỗi hoặc hiệu quả của MODEVA.
 
@@ -73,3 +73,9 @@ Nhóm B bổ sung bảy walkthrough giấy, ba workshop role-play/sáu WSD Propo
 Nhóm C: [Review P02-04](docs/project-control/REVIEW_P02_04.md), Plan/README/tiến độ và điểm tiếp tục. Đã đối chiếu sáu đầu ra, thống kê/skip logic/missing, 9 PP→PB/BO, nguồn bổ sung 21 CND, 20 OQ và số học fixture. Hai script kiểm dữ liệu/báo cáo và tài liệu được lưu để tái chạy. Lũy kế có 11/12 loại đầu ra Phase 2, còn catalogue/phân loại/MoSCoW P02-05. Mã nhóm C tra bằng Git log/remote sau push để tránh tự tham chiếu.
 
 Không có blocker tài liệu để đề xuất P02-05 khi được giao; chưa thực hiện phần đó. Không khảo sát/quan sát/workshop người thật, không chứng minh baseline/BO hoặc chốt policy còn thiếu. Build/test/UAT/pilot sản phẩm vẫn Not Run. Dừng sau P02-04.
+
+## P02-05 — Đang thực hiện
+
+Đầu phiên Git sạch, local/remote main cùng `84d629db69e75ae66fb5ba4dc4ff04241aa7ebf0`. Người dùng giao đúng P02-05, giữ đầy đủ nội dung theo prompt, mô phỏng và push từng nhóm đã kiểm tra.
+
+Nhóm A: CSV nguồn chỉnh sửa 80 dòng/19 trường và catalogue sinh từ CSV: 10 BR, 9 SHR, 41 FR, 15 NFR, 5 TR. Mỗi dòng có nguồn, vai trò, giá trị, priority đề xuất, trạng thái, BO, dependencies, parent trace, CND/OQ và cách kiểm dự kiến. Có 21 Proposed/59 Needs clarification; chưa Approved/Implemented. Giữ đầy đủ các mục sau core, gồm stacking FR-041, wishlist và review. OQ-021…024 bổ sung ngưỡng chất lượng/notification/review chưa rõ; tổng tạm 24 OQ (7 partial/17 Open). MoSCoW chi tiết, liên kết nguồn ngược và review cuối còn đang làm.

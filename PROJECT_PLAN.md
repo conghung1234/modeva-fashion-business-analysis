@@ -34,3 +34,5 @@ P02-03 đã hoàn thành: nhóm A nguồn kho/ORD/khách và cập nhật sơ đ
 [Review P02-03](docs/project-control/REVIEW_P02_03.md) đối chiếu nguồn/trade-off/trạng thái. Khuyến nghị chưa là baseline hoặc tính năng; TTL, quyền/hạn mức, giá/đổi-trả, nguồn đo và kiểm thử cần refine đúng phase.
 
 P02-04 đã hoàn thành theo ba nhóm: A questionnaire/dữ liệu/báo cáo kiểm được; B observation/workshop/pain point và nguồn bổ sung; C review/README/tiến độ. Có 80 dòng khảo sát tổng hợp/72 đủ điều kiện, bảy walkthrough giấy, ba workshop role-play và chín PP truy xuất nguồn. [Review P02-04](docs/project-control/REVIEW_P02_04.md) ghi kiểm tra và coverage 11/12 loại đầu ra Phase 2. P02-05/catalogue/phân loại/MoSCoW chưa bắt đầu, Phase 2 chưa hoàn thành; không tự code hoặc mở phần mới. Các OQ và giả định thật vẫn chưa được xác nhận bằng dữ liệu mô phỏng.
+
+P02-05 đang thực hiện theo yêu cầu sau snapshot trên: A catalogue/CSV và OQ mới, B MoSCoW/nguồn/action, C review Phase 2 và điểm tiếp tục. Catalogue là mức elicitation, chưa BRD/SRS/FRD hoặc gate Phase 8; priority Proposed không là duyệt scope/effort. P03-01 chưa bắt đầu.

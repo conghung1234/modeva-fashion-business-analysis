@@ -1,6 +1,6 @@
 # Điểm tiếp tục
 
-Phase 1 và P02-01…04 đã hoàn thành đầu ra/review nội bộ. P02-05 chưa bắt đầu; chờ yêu cầu mới. Giữ công bố đầy đủ theo prompt, gồm câu hỏi/transcript/biên bản, ghi rõ mô phỏng; không rewrite lịch sử hoặc gọi fixture là dữ liệu doanh nghiệp thật.
+Phase 1 và P02-01…04 đã hoàn thành đầu ra/review nội bộ. P02-05 đang thực hiện theo yêu cầu mới: catalogue đã soạn, còn MoSCoW chi tiết, mapping nguồn/action và review. Nếu tiếp tục giữa lượt, đọc Git/TASKS để hoàn thành đúng P02-05. Giữ công bố đầy đủ theo prompt, gồm câu hỏi/transcript/biên bản, ghi rõ mô phỏng; không rewrite lịch sử hoặc gọi fixture là dữ liệu doanh nghiệp thật.
 
 Đọc PROGRESS/TASKS/DECISION_LOG, Elicitation Plan/question bank, INT-001…006, MTG-001…003, Candidate Source Map, Open Questions Log, REQUIREMENT_CONFLICT_RESOLUTION, SURVEY_QUESTIONNAIRE/RESULTS, OBSERVATION_NOTES, WORKSHOP_NOTES, PAIN_POINT_ANALYSIS và REVIEW_P02_04 trước khi tiếp tục; kiểm Git để không làm lại. Có 21 CND Draft/Unprioritized, 7 OQ Partially clarified — Proposed, 13 Open, 0 Closed. Survey 80 dòng/72 đủ điều kiện, 7 OBS, 3 WKS/6 WSD Proposed và 9 PP đều tổng hợp; chúng không xác nhận ASM/BO hoặc cung cấp policy/TTL/hạn mức thật.
 

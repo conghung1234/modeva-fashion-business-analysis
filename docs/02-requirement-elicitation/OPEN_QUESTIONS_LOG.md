@@ -3,10 +3,10 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-ELIC-003 |
-| Version / ngày | 0.4 / 2026-12-19 |
-| Phần | P02-02 khởi tạo, P02-03/04 bổ sung |
-| Trạng thái | 20 vấn đề: 13 Open, 7 Partially clarified — Proposed; chưa có xác nhận doanh nghiệp thật |
-| Revision | 0.1: 18 vấn đề; 0.2: thêm nguồn/OQ-019/020; 0.3: hướng CFX; 0.4: nguồn bổ sung P02-04, không đổi trạng thái |
+| Version / ngày | 0.5 / 2026-12-19 |
+| Phần | P02-02 khởi tạo, P02-03…05 bổ sung |
+| Trạng thái | 24 vấn đề: 17 Open, 7 Partially clarified — Proposed; chưa có xác nhận doanh nghiệp thật |
+| Revision | 0.1: 18 vấn đề; 0.2: OQ-019/020; 0.3: hướng CFX; 0.4: nguồn P02-04; 0.5: thêm OQ-021…024 khi lập catalogue |
 
 ## Quy tắc sử dụng
 
@@ -226,3 +226,43 @@ Survey/quan sát/workshop đều mô phỏng; chỉ bổ sung tình huống và 
 | OQ-007/013/020 | [OBS-004](OBSERVATION_NOTES.md#obs-004), [OBS-007](OBSERVATION_NOTES.md#obs-007), [WSD-002](WORKSHOP_NOTES.md#wsd-002) | Chưa đủ policy/SLA/căn cứ giải quyết tranh lệch; không lấy 3/16 hết size làm chính sách đổi |
 | OQ-015/016 | [OBS-001](OBSERVATION_NOTES.md#obs-001), [WKS-003](WORKSHOP_NOTES.md#wks-003) | Chưa có người dùng thật thử tác vụ hoặc catalogue/ưu tiên P02-05 |
 | OQ-009 | [Giới hạn workshop](WORKSHOP_NOTES.md#wks-003) | P02-04 không có báo giá/giờ actual, không thêm bằng chứng tài chính; OQ vẫn Open |
+
+## Bổ sung P02-05 — câu hỏi do BA suy ra từ phạm vi
+
+Các mục OQ-021…024 dưới đây xuất phát từ yêu cầu chất lượng/phạm vi prompt và lỗ hổng tiêu chí kiểm, **không phải phát hiện phỏng vấn người thật**. Chưa chốt tham số chỉ để đủ ô catalogue. Bảng trạng thái P02-04 phía trên là snapshot lịch sử.
+
+<a id="oq-021"></a>
+## OQ-021 — Ngưỡng hiệu năng và bộ tải tái lập
+
+- **Nguồn:** [Prompt gốc](../project-control/MASTER_PROMPT.txt), [Scope](../01-project-initiation/PROJECT_SCOPE.md), suy luận BA cho [NFR-010](REQUIREMENTS_CATALOGUE.md#nfr-010).
+- **Cần làm rõ / ảnh hưởng:** tác vụ trọng yếu, số lượng phiên/yêu cầu đồng thời, dataset, cấu hình máy/mạng, warm-up, percentile và ngưỡng lỗi/phản hồi; chưa có benchmark để hứa p95 hoặc số giây.
+- **Owner và bên cần tham vấn:** BA với SH-002/003, TECH/QA phân tích và chủ portfolio chấp nhận giới hạn demo.
+- **Mốc:** Phase 4/6/8 trước baseline chất lượng và gate; đo thật ở phase test.
+- **Tiêu chí đóng / trạng thái:** có workload/ngưỡng/cấu hình/nguồn lý do và kế hoạch đo tái lập; không gọi kế hoạch là đã đạt hiệu năng; **Open**.
+
+<a id="oq-022"></a>
+## OQ-022 — Phạm vi sao lưu và mục tiêu khôi phục
+
+- **Nguồn:** [Prompt gốc](../project-control/MASTER_PROMPT.txt), [Scope](../01-project-initiation/PROJECT_SCOPE.md), suy luận BA cho [NFR-011](REQUIREMENTS_CATALOGUE.md#nfr-011), [TR-003](REQUIREMENTS_CATALOGUE.md#tr-003), [TR-005](REQUIREMENTS_CATALOGUE.md#tr-005).
+- **Cần làm rõ / ảnh hưởng:** dữ liệu/cấu hình/asset cần bảo vệ, RPO/RTO, thời gian giữ, quyền truy cập và môi trường diễn tập restore; chưa có ngân sách hay SLA production.
+- **Owner và bên cần tham vấn:** SH-001/002/009 trong mô phỏng, TECH/DevOps/QA và chủ portfolio.
+- **Mốc:** Phase 4/6/8 chốt yêu cầu; kiểm restore ở phần triển khai được giao.
+- **Tiêu chí đóng / trạng thái:** mục tiêu/phạm vi/quyền/cách kiểm có căn cứ và runbook Planned; kết quả restore chỉ ghi sau chạy thật, không đặt số tùy ý để giả sẵn sàng; **Open**.
+
+<a id="oq-023"></a>
+## OQ-023 — Có chọn thông báo chủ động và qua kênh nào
+
+- **Nguồn:** [Scope](../01-project-initiation/PROJECT_SCOPE.md) ghi notification nếu được yêu cầu trong thiết kế; [SVF-005](SURVEY_RESULTS.md#svf-005), [FR-039](REQUIREMENTS_CATALOGUE.md#fr-039). Survey chỉ hỏi tầm quan trọng trạng thái, không chọn dịch vụ/kênh gửi.
+- **Cần làm rõ / ảnh hưởng:** có đưa ứng viên này vào thiết kế không, sự kiện/kênh/consent/mẫu nội dung, thông tin được gửi và retry/nhận lặp. Không hứa email/SMS thật hay dịch vụ trả phí từ mong muốn biết trạng thái.
+- **Owner và bên cần tham vấn:** SH-002/005/006, BA/UX/TECH và chủ portfolio quyết định scope conditional.
+- **Mốc:** Phase 4/6–7 trước baseline chức năng tương ứng; core có đường tra trạng thái FR-014.
+- **Tiêu chí đóng / trạng thái:** có quyết định chọn/không chọn được ghi lý do; nếu chọn phải có phạm vi mock/kênh và điều kiện kiểm được, không tự gửi thông báo cho người thật; **Open**.
+
+<a id="oq-024"></a>
+## OQ-024 — Điều kiện review đã mua và quyền kiểm duyệt
+
+- **Nguồn:** [Prompt gốc](../project-control/MASTER_PROMPT.txt), [Scope](../01-project-initiation/PROJECT_SCOPE.md), suy luận BA cho [FR-038](REQUIREMENTS_CATALOGUE.md#fr-038); không có chính sách review được stakeholder thật xác nhận.
+- **Cần làm rõ / ảnh hưởng:** đơn/dòng nào đủ điều kiện đánh giá, hàng đã trả, số lần/sửa/xóa, hiển thị danh tính và người được ẩn/duyệt; không coi mọi review tiêu cực là vi phạm.
+- **Owner và bên cần tham vấn:** BA với SH-001/002/006/009, UX/TECH khi thiết kế.
+- **Mốc:** Phase 4/5/7 trước đặc tả và triển khai review full scope; chưa thuộc core đề xuất.
+- **Tiêu chí đóng / trạng thái:** có bảng eligibility/moderation/quyền/audit và mẫu biên, không bỏ review khỏi full scope chỉ vì Won't Have trong core; **Open**.

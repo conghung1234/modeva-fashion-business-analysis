@@ -2,7 +2,7 @@
 
 A simulated software development project for a **Business Analyst Intern portfolio**, focused on business analysis, requirements traceability, and evidence-based delivery.
 
-**Current status:** Phase 1 and P02-01 through P02-04 have completed internal deliverables and review. Phase 2 includes six source records, three meeting minutes, five conflict analyses, 80 synthetic survey rows (72 eligible), seven paper walkthroughs, three role-play workshops, and nine pain points. The catalogue, classification, and MoSCoW work in P02-05 remain pending. Business metrics, stakeholder scores, effort, and conclusions remain assumed or simulated, not validated by a real business. Application development and product testing have not started; there is no live demo yet.
+**Current status:** Phase 1 and P02-01 through P02-04 have completed internal deliverables and review. Phase 2 includes six source records, three meeting minutes, five conflict analyses, 80 synthetic survey rows (72 eligible), seven paper walkthroughs, three role-play workshops, and nine pain points. P02-05 catalogue, classification, and MoSCoW work is in progress. Business metrics, stakeholder scores, effort, and conclusions remain assumed or simulated, not validated by a real business. Application development and product testing have not started; there is no live demo yet.
 
 MODEVA is a fictional Vietnamese fashion store. The project will examine fragmented sales channels, inventory by size and color, order handling, promotions, returns, and management reporting. Stakeholders, survey data, and business figures will be explicitly identified as simulated.
 
