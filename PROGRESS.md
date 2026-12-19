@@ -48,4 +48,6 @@ Phiên bản trước đã được xuất bản trong lịch sử Git. Commit �
 
 Nhóm khôi phục đã push tại [18f312c](https://github.com/conghung1234/modeva-fashion-business-analysis/commit/18f312c802ad9ec05ca32792c016812564351f08): prompt đầy đủ, phần giải thích gốc Phase 1, Plan và bộ 72 câu hỏi P02-01; local/remote cùng SHA sau push.
 
-Đã tạo INT-001/002/003 cho chủ shop, quản lý và bán hàng: mỗi bản có 12 câu hỏi nguồn, 12 đoạn trả lời mô phỏng, ghi chú BA tách riêng và mã candidate/vấn đề cần tổng hợp. Đang kiểm trước commit/push nhóm bản ghi. Biên bản đầu, bản đồ nguồn và Open Questions Log chưa hoàn tất. Không gọi mô phỏng là dữ liệu doanh nghiệp thật; chưa baseline FR hoặc thay target BO. Các phần sau chưa bắt đầu; build/test sản phẩm/pilot vẫn Not Run.
+Đã kiểm và push INT-001/002/003 cho chủ shop, quản lý và bán hàng tại [eb766de](https://github.com/conghung1234/modeva-fashion-business-analysis/commit/eb766de6033d053e9caf016a5fe778418353eb73): mỗi bản có 12 câu hỏi nguồn, 12 đoạn trả lời mô phỏng, ghi chú BA tách riêng; local/remote cùng SHA sau push.
+
+Đã soạn MTG-001 với sáu quyết định làm việc mô phỏng và năm action Planned, Candidate Source Map với 18 CND Draft chưa ưu tiên, Open Questions Log với 18 OQ Open. Đang kiểm liên kết hai chiều giữa đoạn trả lời–candidate–OQ và mốc xử lý, trước commit/push nhóm hỗ trợ. Không gọi mô phỏng là dữ liệu doanh nghiệp thật; chưa baseline FR hoặc thay target BO. Các phần sau chưa bắt đầu; build/test sản phẩm/pilot vẫn Not Run.

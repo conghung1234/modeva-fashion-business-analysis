@@ -55,8 +55,9 @@ Bản ghi review/README/trạng thái là nhóm riêng sau hai nhóm nghiệp v�
 - [x] Tạo nhóm bản ghi nguồn đầu tiên và kiểm liên kết với nguồn chuẩn.
 - [x] Khôi phục bộ nguồn/câu hỏi và cách công bố theo DEC-027, kiểm tra rồi push nhóm khôi phục (18f312c).
 - [x] Đưa ba bản ghi mô phỏng vào repository, đủ câu hỏi/trả lời/ghi chú BA và liên kết mã nguồn.
-- [ ] Kiểm tra và push nhóm bản ghi mô phỏng.
-- [ ] Hoàn thiện và công bố biên bản, candidate/source map và vấn đề mở.
+- [x] Kiểm tra và push nhóm bản ghi mô phỏng (eb766de).
+- [x] Soạn biên bản đầu, Candidate Source Map và Open Questions Log; bổ sung liên kết nguồn hai chiều.
+- [ ] Kiểm tra và push nhóm hồ sơ hỗ trợ.
 - [ ] Review nguồn/ID/trạng thái, phân biệt mô phỏng với dữ liệu thực và nhu cầu ứng viên với requirement đã baseline.
 - [ ] Cập nhật trạng thái cuối và push hiện vật công khai được phép, không tự mở phần sau.
 
