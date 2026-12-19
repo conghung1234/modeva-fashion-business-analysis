@@ -2,7 +2,7 @@
 
 A simulated software development project for a **Business Analyst Intern portfolio**, focused on business analysis, requirements traceability, and evidence-based delivery.
 
-**Current status:** Phase 1 initiation documents have completed internal review: 18 required content types across 17 documents. P02-01 through P02-03 are complete with internal review: six simulated source records, three meeting minutes, and five conflict analyses. P02-04 is in progress. Business metrics, stakeholder scores, assignments, effort, and capacity remain proposed or simulated, not validated by a real business. Application development and product testing have not started; there is no live demo yet.
+**Current status:** Phase 1 and P02-01 through P02-04 have completed internal deliverables and review. Phase 2 includes six source records, three meeting minutes, five conflict analyses, 80 synthetic survey rows (72 eligible), seven paper walkthroughs, three role-play workshops, and nine pain points. The catalogue, classification, and MoSCoW work in P02-05 remain pending. Business metrics, stakeholder scores, effort, and conclusions remain assumed or simulated, not validated by a real business. Application development and product testing have not started; there is no live demo yet.
 
 MODEVA is a fictional Vietnamese fashion store. The project will examine fragmented sales channels, inventory by size and color, order handling, promotions, returns, and management reporting. Stakeholders, survey data, and business figures will be explicitly identified as simulated.
 
@@ -52,5 +52,13 @@ This is an AI-assisted learning and portfolio project, not evidence of employmen
 - [Open questions](docs/02-requirement-elicitation/OPEN_QUESTIONS_LOG.md)
 - [P02-02 review and limitations](docs/project-control/REVIEW_P02_02.md)
 - [P02-03 review and limitations](docs/project-control/REVIEW_P02_03.md)
+- [Survey questionnaire and codebook](docs/02-requirement-elicitation/SURVEY_QUESTIONNAIRE.md)
+- [Synthetic CSV](docs/02-requirement-elicitation/survey-data.csv), [results computed from CSV](docs/02-requirement-elicitation/SURVEY_RESULTS.md), and [summary JSON](docs/02-requirement-elicitation/survey-summary.json)
+- [Simulated observation notes](docs/02-requirement-elicitation/OBSERVATION_NOTES.md)
+- [Simulated workshop notes](docs/02-requirement-elicitation/WORKSHOP_NOTES.md)
+- [Pain point analysis](docs/02-requirement-elicitation/PAIN_POINT_ANALYSIS.md)
+- [P02-04 review and Phase 2 coverage](docs/project-control/REVIEW_P02_04.md)
 
 These are authored simulations, not interviews with real customers. The 21 candidate needs are Draft/Unprioritized; 13 issues are Open and 7 are Partially clarified — Proposed, with none Closed. Recommendations and business targets remain unverified in a real business.
+
+From the repository root, run `python -X utf8 scripts/survey_pipeline.py --check` to verify data and report consistency, and `python -X utf8 scripts/check_documents.py` to check local links, IDs, and encoding. These standard-library scripts were run with Python 3.14. The pipeline's `--write` option regenerates CSV/JSON/report from the documented seed and weights; it does not collect new responses. See the questionnaire and review for limitations; these checks are not product tests.

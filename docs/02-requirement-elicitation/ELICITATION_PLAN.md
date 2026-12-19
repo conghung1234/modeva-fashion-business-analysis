@@ -3,10 +3,10 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-ELIC-001 |
-| Version / ngày | 0.4 / 2026-12-19 |
+| Version / ngày | 0.5 / 2026-12-19 |
 | Phần | P02-01 |
 | Trạng thái | Kế hoạch mô phỏng, chưa phỏng vấn/quan sát/khảo sát hoặc liên hệ người thật |
-| Revision | 0.1: kế hoạch đầy đủ; 0.2: tạm thu gọn; 0.3: khôi phục đầy đủ; 0.4: ghi trạng thái nguồn mô phỏng sau P02-03, không đổi lịch gốc |
+| Revision | 0.1: kế hoạch đầy đủ; 0.2: tạm thu gọn; 0.3: khôi phục đầy đủ; 0.4: tracking P02-03; 0.5: tracking P02-04, không đổi lịch gốc |
 
 ## Mục đích và ranh giới
 
@@ -135,4 +135,17 @@ Bảng slot/INT Planned ở trên là kế hoạch lúc lập P02-01, không ph�
 | MTG-001/002/003 | [Biên bản 1](meetings/MTG-001.md), [2](meetings/MTG-002.md), [3](meetings/MTG-003.md) | P02-02/03 |
 | Năm xung đột | [Phân tích và khuyến nghị CFX](REQUIREMENT_CONFLICT_RESOLUTION.md) | P02-03 |
 
-Survey/observation/workshop P02-04 và catalogue P02-05 chưa thực hiện. Các OQ/candidate giữ trạng thái cụ thể trong sổ nguồn, không coi hoàn thành transcript là đã baseline yêu cầu hoặc đạt BO.
+Ở snapshot kết thúc P02-03, survey/observation/workshop P02-04 và catalogue P02-05 chưa thực hiện. Các OQ/candidate giữ trạng thái cụ thể trong sổ nguồn, không coi hoàn thành transcript là đã baseline yêu cầu hoặc đạt BO.
+
+## Theo dõi kế hoạch sau P02-04
+
+Slot S-08 đã đủ **đầu ra mô phỏng**, không phải đã tổ chức khảo sát/quan sát/workshop với người thật. [Review P02-04](../project-control/REVIEW_P02_04.md) kiểm sáu đầu ra và coverage lũy kế Phase 2.
+
+| Nguồn | Đầu ra đã có | Giới hạn / bước tiếp |
+|---|---|---|
+| SURVEY-001 | [Questionnaire](SURVEY_QUESTIONNAIRE.md), [CSV](survey-data.csv), [Results](SURVEY_RESULTS.md), [JSON](survey-summary.json) | 80 dòng tổng hợp/72 đủ điều kiện, quota 24 mỗi kênh, seed 20261219; không xác nhận KPI |
+| OBS-001…007 | [Observation Notes](OBSERVATION_NOTES.md) | Walkthrough giấy, gồm phản ví dụ; chưa time study hoặc test sản phẩm |
+| WKS-001…003 | [Workshop Notes](WORKSHOP_NOTES.md) | Role-play, 6 WSD Proposed/5 ACT-W Planned; không sign-off |
+| PP-001…009 | [Pain Point Analysis](PAIN_POINT_ANALYSIS.md) | Nối PB/BO/nguồn/candidate/OQ; chưa MoSCoW |
+
+ELSRC trong kế hoạch là nhóm hiện vật cần thu/kiểm khi áp dụng thật, không được tự đổi thành đã thu chỉ vì đã tạo fixture. Nhất là ELSRC-006: minh họa 155 giây công không thay baseline đo. S-09/catalogue P02-05 chưa thực hiện; 21 CND vẫn Draft/Unprioritized, 20 OQ còn 7 Partially clarified — Proposed và 13 Open. Phase 2 chưa đóng.

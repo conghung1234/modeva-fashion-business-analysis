@@ -70,14 +70,14 @@ Bản ghi review/README/trạng thái là nhóm riêng sau hai nhóm nghiệp v�
 - [x] Kiểm tra và push nhóm B (6eb69f0).
 - [x] Review cuối: sáu transcript/ba biên bản/năm CFX, nguồn và trạng thái; đồng bộ Plan/README/trạng thái, xuất bản nhóm C riêng sau kiểm tra.
 
-## P02-04 — Đang thực hiện
+## P02-04 — Hoàn thành đầu ra và review nội bộ
 
 - [x] Đọc prompt, nguồn P02-03 và kiểm Git local/remote.
 - [x] Soạn questionnaire/codebook, tạo CSV mô phỏng và báo cáo từ dữ liệu.
 - [x] Kiểm tra và push nhóm A khảo sát (fcc63f2), local/remote trùng SHA.
 - [x] Soạn observation/workshop/pain point có nguồn, giữ phản ví dụ và giới hạn.
-- [ ] Cập nhật sơ đồ nguồn/OQ, kiểm tra và push nhóm B.
-- [ ] Review sáu đầu ra, đồng bộ trạng thái/README/điểm tiếp tục và push nhóm C.
+- [x] Cập nhật sơ đồ nguồn/OQ, kiểm tra và push nhóm B (0aa600c), local/remote trùng SHA.
+- [x] Review sáu đầu ra, đồng bộ trạng thái/README/điểm tiếp tục; nhóm C commit riêng sau kiểm tra, xác minh Git sau push.
 
 ## Phần tiếp theo
 

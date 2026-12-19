@@ -1,6 +1,6 @@
 # Tiến độ MODEVA
 
-Ngày cập nhật: 2026-12-19. **Phase 1 và P02-01/02/03 đủ đầu ra/review nội bộ; P02-04 đang thực hiện.** Tiếp tục công bố đầy đủ theo prompt ban đầu, ghi rõ dữ liệu mô phỏng. Đây không phải phê duyệt khách hàng thật hoặc đủ điều kiện code trước gate Phase 8.
+Ngày cập nhật: 2026-12-19. **Phase 1 và P02-01…04 đủ đầu ra/review nội bộ; P02-05 chưa bắt đầu.** Tiếp tục công bố đầy đủ theo prompt ban đầu, ghi rõ dữ liệu mô phỏng. Đây không phải phê duyệt khách hàng thật hoặc đủ điều kiện code trước gate Phase 8.
 
 Đã soạn Overview, Problem Statement và Business Objectives: 9 vấn đề PB liên kết 9 BO; các baseline được ghi rõ là giả định chưa đo. Đã tham khảo tài liệu chính thức Shopify về biến thể/trạng thái tồn và GHN về giao hàng–thu hộ–đối soát; không dùng các nguồn đó để chứng minh tỷ lệ lỗi hoặc hiệu quả của MODEVA.
 
@@ -62,10 +62,14 @@ Nhóm B đã kiểm/push tại [6eb69f0](https://github.com/conghung1234/modeva-
 
 Đã review toàn bộ sáu transcript (72 cặp), ba biên bản, 21 candidate Draft và 20 OQ, kiểm nguồn/anchor/trạng thái và fixture số học. [Review P02-03](docs/project-control/REVIEW_P02_03.md) ghi bằng chứng/giới hạn. Nhóm review/README/tiến độ cuối commit riêng sau A/B; mã và trạng thái cuối tra Git log/remote để tránh tự tham chiếu. Không có blocker để đề xuất P02-04 khi được giao, nhưng chưa survey/observation/catalogue, chưa đóng Phase 2. Test/build/UAT/pilot sản phẩm vẫn Not Run. Dừng trước phần tiếp theo.
 
-## P02-04 — Đang thực hiện
+## P02-04 — Hoàn thành đầu ra và review nội bộ
 
 Đầu phiên Git sạch, HEAD local/remote cùng `42adc780d8a9c4e35acde3f232b8b165eba7322a`. Người dùng giao đúng P02-04, tiếp tục công bố đủ nội dung và push từng nhóm đã kiểm tra.
 
 Nhóm A gồm questionnaire 19 câu SQ-00…18, CSV 80 dòng tổng hợp (8 bị sàng lọc, 72 đủ điều kiện; quota 24 mỗi kênh), JSON tổng hợp và báo cáo tính từ CSV. Script chuẩn thư viện Python tạo/kiểm dữ liệu và báo cáo bằng seed 20261219; đây là script tài liệu, chưa lập trình ứng dụng. Đã kiểm tra/push [fcc63f2](https://github.com/conghung1234/modeva-fashion-business-analysis/commit/fcc63f2c42204d91dc25e27a2cc95c87a4becf57), local/remote trùng SHA. Không khảo sát người thật hoặc cập nhật actual KPI.
 
-Nhóm B bổ sung bảy walkthrough giấy, ba workshop role-play/sáu WSD Proposed/năm action Planned và chín PP nối PB/BO/nguồn/candidate/OQ. Source Map và OQ v0.4 thêm nguồn, giữ nguyên 21 CND Draft/Unprioritized và 20 OQ (7 Partially clarified — Proposed, 13 Open, 0 Closed). Theo dõi action MTG được bổ sung riêng sau biên bản gốc; chưa gọi là thu mẫu/đo hoặc phê duyệt thật. Review cuối và đồng bộ hồ sơ còn đang thực hiện.
+Nhóm B bổ sung bảy walkthrough giấy, ba workshop role-play/sáu WSD Proposed/năm action Planned và chín PP nối PB/BO/nguồn/candidate/OQ. Source Map và OQ v0.4 thêm nguồn, giữ nguyên 21 CND Draft/Unprioritized và 20 OQ (7 Partially clarified — Proposed, 13 Open, 0 Closed). Theo dõi action MTG được bổ sung riêng sau biên bản gốc; chưa gọi là thu mẫu/đo hoặc phê duyệt thật. Đã kiểm tra/push [0aa600c](https://github.com/conghung1234/modeva-fashion-business-analysis/commit/0aa600cf2a50a8b49a76b60fabc178e9fd8822da), local/remote trùng SHA.
+
+Nhóm C: [Review P02-04](docs/project-control/REVIEW_P02_04.md), Plan/README/tiến độ và điểm tiếp tục. Đã đối chiếu sáu đầu ra, thống kê/skip logic/missing, 9 PP→PB/BO, nguồn bổ sung 21 CND, 20 OQ và số học fixture. Hai script kiểm dữ liệu/báo cáo và tài liệu được lưu để tái chạy. Lũy kế có 11/12 loại đầu ra Phase 2, còn catalogue/phân loại/MoSCoW P02-05. Mã nhóm C tra bằng Git log/remote sau push để tránh tự tham chiếu.
+
+Không có blocker tài liệu để đề xuất P02-05 khi được giao; chưa thực hiện phần đó. Không khảo sát/quan sát/workshop người thật, không chứng minh baseline/BO hoặc chốt policy còn thiếu. Build/test/UAT/pilot sản phẩm vẫn Not Run. Dừng sau P02-04.
