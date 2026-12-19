@@ -1,0 +1,1573 @@
+Bạn hãy đóng vai một đội ngũ phát triển phần mềm chuyên nghiệp bao gồm:
+
+- Senior Business Analyst
+- Product Owner
+- Project Manager
+- System Analyst
+- UI/UX Designer
+- Software Architect
+- Full-stack Developer
+- Database Designer
+- QA/QC Engineer
+- DevOps Engineer
+- Technical Writer
+
+NHIỆM VỤ
+
+Hãy xây dựng cho tôi một dự án cá nhân hoàn chỉnh để đưa vào CV và
+GitHub Portfolio nhằm ứng tuyển vị trí Business Analyst Intern.
+
+Tên dự án:
+MODEVA – Fashion E-commerce & Store Management System
+
+Tên repository:
+modeva-fashion-business-analysis
+
+Đây là dự án mô phỏng một tình huống kinh doanh thực tế, thực hiện
+đầy đủ vòng đời phát triển phần mềm SDLC, từ thu thập yêu cầu,
+phân tích nghiệp vụ, thiết kế, lập trình, kiểm thử đến bàn giao.
+
+Mục tiêu quan trọng nhất là thể hiện năng lực Business Analyst.
+Hãy ưu tiên chất lượng phân tích nghiệp vụ, khả năng giải quyết
+vấn đề kinh doanh và tính nhất quán của tài liệu.
+
+Không được bắt đầu code ứng dụng khi chưa hoàn thành các giai đoạn
+phân tích và thiết kế được quy định bên dưới.
+
+==================================================
+I. NGUYÊN TẮC THỰC HIỆN
+==================================================
+
+1. Chia prompt thành các phần thực thi riêng, có thứ tự và phụ thuộc
+   rõ ràng để hoàn thiện dự án qua nhiều lượt. Không thực hiện toàn bộ
+   dự án trong một lượt. Mỗi lượt chỉ thực hiện một phần đã xác định;
+   một phase lớn phải được chia thành nhiều phần nhỏ phù hợp.
+
+2. Trước khi bắt đầu, kiểm tra workspace, repository, các công cụ
+   và môi trường hiện có.
+
+3. Tạo các file quản lý tiến độ:
+   - PROJECT_PLAN.md
+   - PROGRESS.md
+   - TASKS.md
+   - DECISION_LOG.md
+   - ASSUMPTIONS.md
+   - NEXT_STEPS.md
+   - PROMPT_PARTS.md
+
+4. Chia dự án thành các phase, milestone và task có checklist.
+
+5. Sau mỗi task hoặc nhóm thay đổi có ý nghĩa đã hoàn thành, kể cả
+   tài liệu, sơ đồ, thiết kế, tính năng, bản sửa lỗi hoặc cải tiến:
+   - Kiểm tra chất lượng đầu ra và tính nhất quán với phần liên quan.
+   - Thực hiện kiểm tra phù hợp với phạm vi thay đổi.
+   - Cập nhật tiến độ và ghi nhận các quyết định quan trọng.
+   - Kiểm tra không đưa secret, dữ liệu cá nhân hoặc file không liên
+     quan vào commit.
+   - Commit theo Conventional Commits và push ngay lên GitHub nếu
+     đã có remote và quyền ghi. Không đợi hết phase hoặc toàn bộ dự án.
+   - Xác minh push thành công; ghi nhận commit và nhánh đã push.
+
+   Khi kết thúc phần của lượt hiện tại, báo cáo kết quả và dừng lại.
+   Không tự chuyển sang phần tiếp theo trong cùng lượt.
+
+6. Tự quyết định các vấn đề hợp lý trong phạm vi phần đang thực hiện,
+   không hỏi xác nhận cho từng task hay từng lần commit/push đã được
+   cho phép. Chỉ chuyển sang phần tiếp theo khi tôi yêu cầu tiếp tục.
+   Việc dừng giữa các phần là cách chia lượt thực hiện, không phải
+   yêu cầu tôi phê duyệt lại từng quyết định chuyên môn.
+
+7. Chỉ hỏi tôi khi thiếu thông tin bắt buộc, quyền truy cập,
+   tài khoản hoặc thông tin triển khai không thể tự xử lý.
+
+8. Không tạo tài liệu sơ sài, nội dung chung chung, file rỗng,
+   placeholder hoặc TODO rồi coi như đã hoàn thành.
+
+9. Tất cả yêu cầu nghiệp vụ phải có mã định danh duy nhất và
+   có thể truy xuất xuyên suốt dự án.
+
+10. Tài liệu nghiệp vụ viết bằng tiếng Việt chuyên nghiệp,
+    sử dụng đúng thuật ngữ tiếng Anh chuyên ngành BA.
+
+11. Source code, tên biến, tên bảng, tên API và Git commit
+    sử dụng tiếng Anh.
+
+12. Mọi cuộc phỏng vấn, số liệu kinh doanh, khảo sát, stakeholder,
+    biên bản họp giả lập phải được ghi rõ là dữ liệu mô phỏng
+    phục vụ mục đích học tập và xây dựng portfolio.
+
+13. Không giả mạo khách hàng thật, kinh nghiệm làm việc,
+    kết quả kiểm thử, chữ ký phê duyệt hoặc hiệu quả kinh doanh.
+
+14. Nếu gặp lỗi, chủ động tìm nguyên nhân, sửa lỗi và kiểm tra lại.
+
+15. Nếu phiên làm việc bị giới hạn, lưu lại trạng thái chính xác
+    để có thể tiếp tục ở phiên tiếp theo.
+
+16. Lượt đầu dùng để chia prompt và lập kế hoạch thực thi chi tiết.
+    Các lượt sau phải tạo đầu ra thực tế theo phần tương ứng, từng
+    bước hoàn thiện đầy đủ tài liệu, source code, database, bài kiểm
+    thử và sản phẩm chạy được. Không coi việc chia prompt là đã
+    hoàn thành dự án.
+
+17. Trong lượt đầu, tạo PROMPT_PARTS.md chứa các prompt con có thể
+    sử dụng lần lượt. Mỗi phần phải ghi rõ:
+    - Mã phần, tên phần và phase tương ứng.
+    - Mục tiêu và phạm vi công việc của lượt đó.
+    - Đầu vào và phần phụ thuộc phải hoàn thành trước.
+    - Nội dung yêu cầu gốc cần thực hiện, không bỏ sót yêu cầu.
+    - Các file hoặc sản phẩm đầu ra cụ thể.
+    - Tiêu chí hoàn thành và cách kiểm tra.
+    - Yêu cầu commit/push theo từng kết quả hoàn thành.
+    - Điểm dừng và prompt tiếp tục cho phần kế tiếp.
+
+    Chia đủ nhỏ để có thể hoàn thành và kiểm tra từng phần trong
+    một lượt; không gộp toàn bộ 17 phase thành một prompt thực thi.
+    Giữ nguyên thứ tự phụ thuộc và Requirement Review Gate.
+
+18. Kết thúc mỗi lượt, cập nhật PROGRESS.md và NEXT_STEPS.md, ghi rõ:
+    - Đã hoàn thành hoặc cải tiến những gì.
+    - Các file thay đổi và kết quả kiểm tra thực tế.
+    - Commit, nhánh, link GitHub và trạng thái push nếu có.
+    - Việc còn thiếu hoặc bị chặn, không đánh dấu hoàn thành giả.
+    - Phần tiếp theo và prompt để tôi yêu cầu tiếp tục.
+
+    Khi tôi yêu cầu tiếp tục, đọc lại trạng thái và kiểm tra repository
+    để làm đúng phần kế tiếp, không làm lại phần đã hoàn thành.
+
+19. Thiết lập Git local, kiểm tra remote và quyền GitHub ngay từ lượt
+    đầu để có thể push kế hoạch và các kết quả tiếp theo. Áp dụng các
+    quy tắc GitHub của Phase 14 ngay từ đầu; Phase 14 là giai đoạn
+    hoàn thiện cách trình bày portfolio, không phải lần push đầu tiên.
+    Nếu chưa có quyền hoặc push thất bại, giữ commit local, ghi rõ
+    nguyên nhân và thông tin cần bổ sung; không tuyên bố đã push.
+    Khi quyền truy cập được khôi phục, push các commit còn chờ trước
+    khi tiếp tục tích lũy thay đổi. Không force-push hoặc ghi đè lịch
+    sử remote để xử lý lỗi.
+
+==================================================
+II. BỐI CẢNH KINH DOANH
+==================================================
+
+MODEVA là một cửa hàng thời trang giả định tại Việt Nam,
+kinh doanh quần áo nam và nữ.
+
+Cửa hàng đang bán hàng thông qua:
+
+- Cửa hàng trực tiếp.
+- Facebook.
+- Instagram.
+- Tin nhắn tư vấn khách hàng.
+- Quản lý đơn hàng bằng Excel.
+- Quản lý tồn kho thủ công.
+
+Các vấn đề hiện tại:
+
+- Không kiểm soát chính xác tồn kho theo size và màu sắc.
+- Nhân viên nhập sai thông tin đơn hàng.
+- Khách đặt sản phẩm đã hết hàng.
+- Khó theo dõi trạng thái đơn hàng.
+- Mất nhiều thời gian tổng hợp doanh thu.
+- Dữ liệu khách hàng bị phân tán.
+- Khó quản lý chương trình khuyến mãi.
+- Quy trình đổi trả chưa thống nhất.
+- Không xác định được sản phẩm bán chạy.
+- Khó phân quyền và kiểm soát thao tác nhân viên.
+
+Chủ cửa hàng mong muốn xây dựng một hệ thống bán hàng trực tuyến
+kết hợp quản lý hoạt động kinh doanh tập trung.
+
+Hãy phát triển bối cảnh này thành một Business Case hợp lý,
+có giả định cụ thể và đủ chiều sâu để phân tích nghiệp vụ.
+
+==================================================
+PHASE 1 – PROJECT INITIATION
+KHỞI TẠO DỰ ÁN
+==================================================
+
+Tạo đầy đủ các tài liệu:
+
+1. Project Overview
+2. Project Charter
+3. Business Case
+4. Problem Statement
+5. Business Objectives
+6. Project Scope
+7. In Scope & Out of Scope
+8. Stakeholder Identification
+9. Stakeholder Analysis
+10. Power-Interest Matrix
+11. RACI Matrix
+12. Project Timeline
+13. Work Breakdown Structure
+14. Risk Register
+15. Assumptions & Constraints
+16. Success Metrics & KPI
+17. Glossary
+18. Feasibility Analysis
+
+Phân tích các stakeholder:
+
+- Chủ cửa hàng.
+- Quản lý cửa hàng.
+- Nhân viên bán hàng.
+- Nhân viên kho.
+- Nhân viên xử lý đơn hàng.
+- Khách hàng.
+- Đơn vị vận chuyển.
+- Đối tác thanh toán.
+- Quản trị viên hệ thống.
+
+Xác định rõ:
+
+- Vấn đề kinh doanh.
+- Nguyên nhân gốc rễ bằng phương pháp 5 Whys.
+- Tác động của từng vấn đề.
+- Mục tiêu SMART.
+- Giải pháp đề xuất.
+- Lợi ích dự kiến.
+- Chi phí và rủi ro dự kiến.
+- Các phương án giải pháp và lý do lựa chọn.
+
+Các số liệu giả định phải có cơ sở lập luận và được ghi rõ
+là giả định, không được trình bày như kết quả thực tế.
+
+==================================================
+PHASE 2 – REQUIREMENT ELICITATION
+THU THẬP YÊU CẦU
+==================================================
+
+Mô phỏng quá trình BA làm việc với khách hàng.
+
+Tạo các tài liệu:
+
+1. Requirement Elicitation Plan
+2. Stakeholder Interview Questions
+3. Simulated Interview Transcripts
+4. Meeting Minutes
+5. Customer Survey Questionnaire
+6. Simulated Survey Results
+7. Observation Notes
+8. Workshop Notes
+9. Requirements Catalogue
+10. Pain Point Analysis
+11. Requirement Conflict Resolution
+12. Open Questions Log
+
+Tạo ít nhất:
+
+- 6 cuộc phỏng vấn mô phỏng với các vai trò khác nhau.
+- 10-15 câu hỏi chuyên sâu cho mỗi vai trò.
+- 1 bảng khảo sát khách hàng.
+- 1 bộ dữ liệu khảo sát mô phỏng có thể phân tích được.
+- 3 biên bản họp có nội dung và quyết định cụ thể.
+- 5 tình huống xung đột yêu cầu giữa các stakeholder.
+
+Mỗi yêu cầu thu thập được phải có:
+
+- Requirement ID.
+- Requirement Name.
+- Description.
+- Source.
+- Stakeholder.
+- Business Value.
+- Priority.
+- Status.
+- Related Business Objective.
+- Dependencies.
+
+Phân loại yêu cầu:
+
+- Business Requirements.
+- Stakeholder Requirements.
+- Functional Requirements.
+- Non-functional Requirements.
+- Transition Requirements.
+
+Sử dụng phương pháp MoSCoW để ưu tiên yêu cầu.
+
+Phân tích ít nhất các tình huống:
+
+- Chủ shop muốn tăng doanh thu nhưng không muốn tồn kho âm.
+- Khách muốn hủy đơn sau khi đã giao cho đơn vị vận chuyển.
+- Nhân viên muốn sửa đơn hàng nhưng quản lý muốn kiểm soát.
+- Marketing muốn áp dụng nhiều mã giảm giá cùng lúc.
+- Khách yêu cầu đổi size khi size mới đã hết hàng.
+
+Đưa ra các phương án xử lý, phân tích ưu nhược điểm,
+quyết định đề xuất và lý do lựa chọn.
+
+==================================================
+PHASE 3 – BUSINESS PROCESS ANALYSIS
+PHÂN TÍCH QUY TRÌNH NGHIỆP VỤ
+==================================================
+
+Phân tích đầy đủ:
+
+- AS-IS Process.
+- TO-BE Process.
+- GAP Analysis.
+- Root Cause Analysis.
+- Business Process Improvement.
+- Customer Journey Map.
+- User Persona.
+- Context Diagram.
+- System Boundary.
+
+Xây dựng BPMN 2.0 cho cả AS-IS và TO-BE của các quy trình:
+
+1. Đăng ký và đăng nhập.
+2. Tìm kiếm và lựa chọn sản phẩm.
+3. Quản lý giỏ hàng.
+4. Đặt hàng.
+5. Thanh toán.
+6. Xác nhận đơn hàng.
+7. Kiểm tra và giữ tồn kho.
+8. Đóng gói và giao hàng.
+9. Hủy đơn hàng.
+10. Đổi trả và hoàn tiền.
+11. Nhập kho.
+12. Quản lý sản phẩm.
+13. Quản lý khuyến mãi.
+14. Báo cáo doanh thu.
+15. Bán hàng tại cửa hàng.
+
+Nếu quy trình hiện tại chưa tồn tại, ghi rõ điều đó trong AS-IS
+và mô tả cách cửa hàng đang xử lý nhu cầu tương ứng.
+
+BPMN phải có:
+
+- Pool và Lane phù hợp.
+- Start Event và End Event.
+- Task.
+- Gateway.
+- Sequence Flow.
+- Message Flow đúng ngữ nghĩa.
+- Exception Flow.
+- Các trường hợp ngoại lệ thực tế.
+
+Tạo file .bpmn chuẩn BPMN 2.0 XML có thông tin bố cục BPMNDI,
+có thể mở và chỉnh sửa bằng công cụ BPMN tương thích.
+
+Xuất thêm SVG hoặc PNG để xem trực tiếp trên GitHub.
+
+Không dùng một flowchart đơn giản rồi gọi đó là BPMN.
+
+Mỗi quy trình phải có phần mô tả:
+
+- Process ID.
+- Mục tiêu.
+- Actor.
+- Trigger.
+- Input.
+- Output.
+- Preconditions.
+- Main Flow.
+- Alternative Flow.
+- Exception Flow.
+- Postconditions.
+- Business Rules.
+- Pain Points.
+- Improvement Opportunities.
+
+==================================================
+PHASE 4 – REQUIREMENTS ANALYSIS & SPECIFICATION
+PHÂN TÍCH VÀ ĐẶC TẢ YÊU CẦU
+==================================================
+
+Xây dựng đầy đủ các tài liệu chuyên nghiệp:
+
+1. BRD – Business Requirements Document.
+2. SRS – Software Requirements Specification.
+3. FRD – Functional Requirements Document.
+4. Business Rules Catalogue.
+5. Use Case Diagram.
+6. Use Case Specification.
+7. User Stories.
+8. Acceptance Criteria.
+9. Product Backlog.
+10. Sprint Backlog.
+11. Requirements Traceability Matrix.
+12. Data Dictionary.
+13. CRUD Matrix.
+14. Role & Permission Matrix.
+15. Decision Tables.
+16. State Transition Diagrams.
+17. Change Request Log.
+18. Requirement Validation Checklist.
+
+Quy ước mã định danh:
+
+- BO-001: Business Objective.
+- BR-001: Business Requirement.
+- SHR-001: Stakeholder Requirement.
+- FR-001: Functional Requirement.
+- NFR-001: Non-functional Requirement.
+- TR-001: Transition Requirement.
+- BRL-001: Business Rule.
+- UC-001: Use Case.
+- US-001: User Story.
+- AC-001: Acceptance Criteria.
+- TC-001: Test Case.
+- BUG-001: Defect.
+- CR-001: Change Request.
+
+Mục tiêu về độ bao phủ:
+
+- Tối thiểu 10 Business Requirements.
+- Tối thiểu 40 Functional Requirements.
+- Tối thiểu 15 Non-functional Requirements.
+- Tối thiểu 30 Business Rules.
+- Tối thiểu 25 Use Case Specifications.
+- Tối thiểu 40 User Stories.
+- Tối thiểu 100 Test Cases.
+
+Không tạo nội dung trùng lặp để đạt số lượng.
+
+Mỗi Use Case Specification phải có:
+
+- Use Case ID.
+- Use Case Name.
+- Description.
+- Primary Actor.
+- Secondary Actor.
+- Trigger.
+- Preconditions.
+- Postconditions.
+- Main Success Scenario.
+- Alternative Flows.
+- Exception Flows.
+- Business Rules.
+- Priority.
+- Related Requirements.
+- Acceptance Criteria.
+
+Mỗi User Story phải viết theo cấu trúc:
+
+As a [role],
+I want [feature],
+So that [business value].
+
+Kèm bản diễn giải tiếng Việt.
+
+Acceptance Criteria sử dụng định dạng Gherkin:
+
+Given ...
+When ...
+Then ...
+
+Bao gồm trường hợp thành công, thất bại và giá trị biên.
+
+Requirements Traceability Matrix phải liên kết được:
+
+Business Objective
+→ Business Requirement
+→ Functional Requirement
+→ Business Rule
+→ Use Case
+→ User Story
+→ Acceptance Criteria
+→ Screen
+→ API
+→ Test Case
+→ Implementation Status
+→ Test Result
+
+Tạo file Excel .xlsx để quản lý RTM và các danh mục yêu cầu,
+có filter, cố định tiêu đề, định dạng rõ ràng và dễ sử dụng.
+
+==================================================
+PHASE 5 – BUSINESS RULES CHUYÊN SÂU
+==================================================
+
+Phân tích và đặc tả rõ các nghiệp vụ đặc thù ngành thời trang.
+
+1. Quản lý biến thể sản phẩm
+
+- Một sản phẩm có nhiều màu sắc và kích thước.
+- Mỗi tổ hợp màu sắc và kích thước có SKU riêng.
+- Tồn kho quản lý theo SKU.
+- Không cho phép SKU trùng lặp.
+- Có bảng hướng dẫn chọn size.
+
+2. Quản lý tồn kho
+
+- On-hand Stock.
+- Reserved Stock.
+- Available Stock.
+- Không cho phép tồn kho âm.
+- Quy định thời điểm giữ hàng và trừ kho.
+- Hoàn tồn kho khi hủy đơn theo điều kiện.
+- Xử lý hai khách cùng mua sản phẩm cuối cùng.
+- Lưu lịch sử biến động tồn kho.
+- Kiểm kê và điều chỉnh tồn kho.
+- Cảnh báo hàng sắp hết.
+
+3. Quản lý đơn hàng
+
+Thiết kế state machine cho các trạng thái:
+
+- Pending.
+- Confirmed.
+- Processing.
+- Shipping.
+- Delivered.
+- Completed.
+- Cancelled.
+- Returned.
+
+Xác định rõ các chuyển trạng thái hợp lệ, người có quyền thực hiện,
+điều kiện chuyển trạng thái và tác động tới tồn kho.
+
+4. Thanh toán
+
+Tách biệt trạng thái thanh toán với trạng thái đơn hàng.
+
+Hỗ trợ:
+
+- COD.
+- Thanh toán trực tuyến bằng môi trường sandbox hoặc mock.
+- Thanh toán thất bại.
+- Thanh toán lặp.
+- Hủy thanh toán.
+- Hoàn tiền toàn phần và một phần nếu thuộc phạm vi triển khai.
+
+Không sử dụng giao dịch tiền thật.
+
+5. Khuyến mãi
+
+- Giảm theo phần trăm.
+- Giảm số tiền cố định.
+- Giá trị đơn hàng tối thiểu.
+- Giảm tối đa.
+- Thời gian hiệu lực.
+- Số lượt sử dụng.
+- Giới hạn theo khách hàng.
+- Quy tắc cộng dồn voucher.
+- Khôi phục lượt sử dụng khi hủy đơn theo chính sách.
+
+6. Đổi trả
+
+- Thời hạn đổi trả.
+- Điều kiện sản phẩm.
+- Đổi màu.
+- Đổi size.
+- Chênh lệch giá.
+- Kiểm tra tồn kho sản phẩm thay thế.
+- Xác nhận hàng trả.
+- Hoàn tiền.
+- Xử lý sản phẩm lỗi.
+- Xử lý sản phẩm không đủ điều kiện.
+
+7. Báo cáo
+
+- Doanh thu.
+- Doanh thu thuần.
+- Số lượng đơn hàng.
+- Tỷ lệ hủy đơn.
+- Tỷ lệ đổi trả.
+- Giá trị đơn hàng trung bình.
+- Sản phẩm bán chạy.
+- Tồn kho theo SKU.
+- Khách hàng quay lại.
+- Hiệu quả chương trình khuyến mãi.
+
+Định nghĩa chính xác công thức, nguồn dữ liệu và điều kiện lọc
+cho từng chỉ số.
+
+Tạo Decision Table cho các nghiệp vụ có nhiều điều kiện.
+
+==================================================
+PHASE 6 – SYSTEM ANALYSIS & DESIGN
+PHÂN TÍCH VÀ THIẾT KẾ HỆ THỐNG
+==================================================
+
+Tạo đầy đủ các sơ đồ:
+
+1. System Context Diagram.
+2. System Architecture Diagram.
+3. Use Case Diagram.
+4. Activity Diagram.
+5. Sequence Diagram.
+6. Class Diagram.
+7. Entity Relationship Diagram.
+8. Data Flow Diagram Level 0.
+9. Data Flow Diagram Level 1.
+10. State Machine Diagram.
+11. Component Diagram.
+12. Deployment Diagram.
+13. Sitemap.
+14. Screen Flow.
+15. Navigation Flow.
+
+Tạo Sequence Diagram cho các luồng quan trọng:
+
+- Đăng nhập.
+- Thêm sản phẩm vào giỏ hàng.
+- Đặt hàng.
+- Thanh toán.
+- Xác nhận đơn hàng.
+- Giữ tồn kho.
+- Hủy đơn.
+- Đổi trả.
+- Hoàn tiền.
+- Nhập kho.
+
+Sử dụng Mermaid, PlantUML, Draw.io hoặc công cụ phù hợp.
+
+Lưu cả file nguồn có thể chỉnh sửa và bản SVG hoặc PNG xem được.
+
+Thiết kế cơ sở dữ liệu quan hệ có các thực thể phù hợp như:
+
+- Users
+- Roles
+- Permissions
+- Customers
+- Addresses
+- Categories
+- Products
+- ProductVariants
+- ProductImages
+- Sizes
+- Colors
+- Inventory
+- InventoryTransactions
+- Suppliers
+- PurchaseOrders
+- PurchaseOrderItems
+- Carts
+- CartItems
+- Orders
+- OrderItems
+- Payments
+- Shipments
+- Promotions
+- Coupons
+- CouponUsages
+- ReturnRequests
+- ReturnItems
+- Refunds
+- Reviews
+- Wishlists
+- Notifications
+- AuditLogs
+
+Có thể điều chỉnh mô hình nếu có lý do hợp lý.
+
+Đảm bảo:
+
+- Primary Key.
+- Foreign Key.
+- Cardinality.
+- Unique Constraint.
+- Index.
+- Validation.
+- Transaction.
+- Data Integrity.
+- Chuẩn hóa dữ liệu phù hợp.
+- Lưu giá sản phẩm tại thời điểm mua.
+- Lưu thông tin nhận hàng tại thời điểm đặt hàng.
+- Tính tiền chính xác, không dùng floating point cho tiền tệ.
+
+Tạo Data Dictionary đầy đủ đến từng trường dữ liệu.
+
+Thiết kế API Specification theo OpenAPI 3.x.
+
+Mỗi API phải có endpoint, method, authentication, authorization,
+request, response, validation, status code và error handling.
+
+==================================================
+PHASE 7 – UI/UX DESIGN
+THIẾT KẾ GIAO DIỆN
+==================================================
+
+Thực hiện thiết kế trước khi code ứng dụng.
+
+Tạo:
+
+- User Persona.
+- Customer Journey Map.
+- Information Architecture.
+- Sitemap.
+- Low-fidelity Wireframes.
+- High-fidelity Mockups.
+- Design System.
+- Screen Specification.
+- Screen Flow.
+- Interactive Prototype nếu môi trường cho phép.
+
+Phong cách giao diện:
+
+- Thời trang hiện đại.
+- Tối giản, sang trọng.
+- Màu trắng, đen, kem và màu trung tính.
+- Typography chuyên nghiệp.
+- Hình ảnh thời trang chất lượng cao, có quyền sử dụng.
+- Responsive Desktop, Tablet, Mobile.
+- Hỗ trợ tiếng Việt.
+- Tiền tệ VNĐ.
+- Trải nghiệm phù hợp với khách hàng Việt Nam.
+
+Thiết kế nhận diện riêng cho MODEVA.
+
+Không sao chép nguyên mẫu website hoặc logo thương hiệu khác.
+
+Mỗi màn hình phải có Screen ID và mô tả:
+
+- Mục đích.
+- Actor.
+- Thành phần giao diện.
+- Trường dữ liệu.
+- Validation.
+- Button Action.
+- Navigation.
+- Business Rules.
+- Error Message.
+- Loading State.
+- Empty State.
+- Permission.
+- Related Requirements.
+
+Tạo wireframe và mockup thực sự có thể xem được bằng SVG,
+HTML hoặc công cụ thiết kế sẵn có.
+
+Nếu không có quyền truy cập Figma, hãy tạo prototype HTML
+và file thiết kế có thể chỉnh sửa thay thế.
+
+==================================================
+PHASE 8 – REQUIREMENT REVIEW GATE
+==================================================
+
+Trước khi bắt đầu lập trình ứng dụng, bắt buộc kiểm tra:
+
+- BRD đã hoàn thành.
+- SRS đã hoàn thành.
+- AS-IS và TO-BE đã hoàn thành.
+- Business Rules đã hoàn thành.
+- Use Case đã hoàn thành.
+- User Stories và Acceptance Criteria đã hoàn thành.
+- Database Design đã hoàn thành.
+- UI/UX Design đã hoàn thành.
+- RTM đã được tạo.
+- Các yêu cầu mâu thuẫn đã được xử lý.
+- Đã xác định rõ MVP và phạm vi phát triển.
+- Mỗi yêu cầu Must Have đều có tiêu chí nghiệm thu.
+
+Tạo REQUIREMENTS_REVIEW.md ghi nhận kết quả review nội bộ.
+
+Nếu phát hiện thiếu sót, tự sửa và review lại trước khi code.
+
+Không giả mạo việc khách hàng đã phê duyệt.
+
+Sau khi hoàn thành review, ghi nhận đủ điều kiện chuyển sang phase
+lập trình. Chỉ thực hiện phần lập trình ở lượt tương ứng khi tôi
+yêu cầu tiếp tục.
+
+==================================================
+PHASE 9 – SOFTWARE DEVELOPMENT
+PHÁT TRIỂN WEBSITE HOÀN CHỈNH
+==================================================
+
+Hãy xây dựng website Full-stack thực sự hoạt động,
+có frontend, backend, database và API.
+
+Công nghệ ưu tiên:
+
+- Next.js.
+- TypeScript.
+- Tailwind CSS.
+- shadcn/ui.
+- PostgreSQL.
+- Prisma ORM.
+- Auth.js hoặc giải pháp xác thực phù hợp.
+- Zod.
+- React Hook Form.
+- Recharts.
+- Docker Compose.
+- Vitest hoặc Jest.
+- Playwright.
+- GitHub Actions.
+
+Lựa chọn các phiên bản ổn định, tương thích với nhau.
+
+Có thể thay đổi công nghệ khi cần thiết nhưng phải ghi rõ
+lý do trong DECISION_LOG.md.
+
+A. WEBSITE KHÁCH HÀNG
+
+Xây dựng các chức năng:
+
+1. Trang chủ chuyên nghiệp.
+2. Danh mục sản phẩm.
+3. Bộ sưu tập.
+4. Tìm kiếm sản phẩm.
+5. Lọc theo giá, size, màu sắc và danh mục.
+6. Sắp xếp sản phẩm.
+7. Chi tiết sản phẩm.
+8. Chọn biến thể sản phẩm.
+9. Hướng dẫn chọn size.
+10. Kiểm tra tồn kho.
+11. Đăng ký.
+12. Đăng nhập.
+13. Đăng xuất.
+14. Quản lý hồ sơ cá nhân.
+15. Quản lý địa chỉ.
+16. Danh sách yêu thích.
+17. Giỏ hàng.
+18. Áp dụng voucher.
+19. Checkout.
+20. Thanh toán COD.
+21. Thanh toán online mô phỏng.
+22. Xác nhận đơn hàng.
+23. Lịch sử đơn hàng.
+24. Theo dõi trạng thái đơn.
+25. Hủy đơn theo điều kiện.
+26. Yêu cầu đổi trả.
+27. Đánh giá sản phẩm đã mua.
+28. Chính sách giao hàng và đổi trả.
+29. Liên hệ.
+30. Trang giới thiệu thương hiệu.
+
+B. WEBSITE QUẢN TRỊ
+
+Xây dựng trang quản trị riêng, bao gồm:
+
+1. Dashboard tổng quan.
+2. Biểu đồ doanh thu theo ngày, tháng, năm.
+3. Quản lý danh mục.
+4. Quản lý sản phẩm.
+5. Quản lý SKU, màu sắc và kích thước.
+6. Quản lý hình ảnh.
+7. Quản lý tồn kho.
+8. Nhập kho.
+9. Điều chỉnh tồn kho.
+10. Lịch sử biến động kho.
+11. Quản lý nhà cung cấp.
+12. Quản lý đơn hàng.
+13. Xác nhận và xử lý đơn.
+14. Cập nhật trạng thái giao hàng.
+15. Xử lý hủy đơn.
+16. Quản lý khách hàng.
+17. Quản lý nhân viên.
+18. Phân quyền người dùng.
+19. Quản lý khuyến mãi.
+20. Quản lý voucher.
+21. Xử lý đổi trả.
+22. Xử lý hoàn tiền mô phỏng.
+23. Quản lý đánh giá.
+24. Báo cáo kinh doanh.
+25. Xuất Excel hoặc CSV.
+26. Nhật ký hoạt động.
+27. Cảnh báo tồn kho thấp.
+28. Chức năng bán hàng tại cửa hàng ở mức MVP.
+
+C. PHÂN QUYỀN
+
+Hỗ trợ các vai trò:
+
+- Admin.
+- Store Manager.
+- Sales Staff.
+- Warehouse Staff.
+- Customer.
+- Guest.
+
+Phân quyền cả frontend và backend.
+
+Không được chỉ ẩn nút trên giao diện mà bỏ qua kiểm tra quyền
+tại API và server.
+
+D. YÊU CẦU KỸ THUẬT
+
+- Không sử dụng dữ liệu hardcode thay cho database.
+- Có migration và seed database.
+- Có xử lý lỗi.
+- Có validation cả client và server.
+- Có pagination.
+- Có loading và empty state.
+- Có thông báo thành công, thất bại.
+- Có confirmation dialog cho hành động quan trọng.
+- Có transaction cho nghiệp vụ đơn hàng và tồn kho.
+- Có xử lý concurrency khi nhiều người đặt cùng một SKU.
+- Có cơ chế chống tạo đơn trùng khi gửi lại yêu cầu.
+- Có bảo vệ dữ liệu người dùng.
+- Mật khẩu được băm bằng thư viện phù hợp.
+- Không commit thông tin bí mật.
+- Có file .env.example.
+- Có hướng dẫn chạy trên Windows.
+- Có khả năng chạy bằng Docker Compose.
+- Có giao diện responsive và hỗ trợ accessibility cơ bản.
+
+Mọi chức năng thuộc MVP phải hoạt động thực sự từ giao diện
+đến database.
+
+Không tạo các button bấm không có tác dụng hoặc hiển thị
+thông báo thành công giả.
+
+==================================================
+PHASE 10 – DEMO DATA
+==================================================
+
+Tạo dữ liệu mẫu có tính thực tế và nhất quán:
+
+- Ít nhất 60 sản phẩm thời trang.
+- Ít nhất 8 danh mục.
+- Nhiều size và màu cho từng sản phẩm phù hợp.
+- Ít nhất 200 SKU.
+- 50 khách hàng giả lập.
+- 5 nhân viên với vai trò khác nhau.
+- 300 đơn hàng trải dài trong 6 tháng giả lập.
+- 10 chương trình khuyến mãi.
+- Dữ liệu nhập kho và xuất kho.
+- Đơn hàng bị hủy.
+- Đơn hàng đổi trả.
+- Đánh giá sản phẩm.
+- Sản phẩm hết hàng.
+- Sản phẩm sắp hết hàng.
+
+Dữ liệu phải bảo đảm tính nhất quán giữa đơn hàng, thanh toán,
+tồn kho, đổi trả và báo cáo doanh thu.
+
+Tạo seed script có thể chạy lại một cách an toàn.
+
+Sử dụng hình ảnh phù hợp với từng sản phẩm, có quyền sử dụng
+và lưu thông tin nguồn trong ASSET_CREDITS.md.
+
+Không sử dụng dữ liệu cá nhân thật.
+
+Cung cấp tài khoản demo cho từng vai trò trong môi trường local.
+
+Không công khai tài khoản quản trị có quyền phá hủy dữ liệu
+trên môi trường triển khai công cộng.
+
+==================================================
+PHASE 11 – TESTING & QUALITY ASSURANCE
+KIỂM THỬ PHẦN MỀM
+==================================================
+
+Xây dựng bộ tài liệu kiểm thử:
+
+1. Test Strategy.
+2. Test Plan.
+3. Test Scenarios.
+4. Test Cases.
+5. Test Data.
+6. Test Execution Report.
+7. Defect Log.
+8. Regression Test Checklist.
+9. UAT Plan.
+10. UAT Scenarios.
+11. UAT Checklist.
+12. Test Summary Report.
+13. Test Coverage Matrix.
+
+Tạo tối thiểu 100 test case có ý nghĩa.
+
+Mỗi Test Case gồm:
+
+- Test Case ID.
+- Requirement ID.
+- Module.
+- Test Scenario.
+- Preconditions.
+- Test Steps.
+- Test Data.
+- Expected Result.
+- Actual Result.
+- Status.
+- Priority.
+- Severity nếu có lỗi.
+- Evidence.
+
+Áp dụng các kỹ thuật:
+
+- Equivalence Partitioning.
+- Boundary Value Analysis.
+- Decision Table Testing.
+- State Transition Testing.
+- Positive Testing.
+- Negative Testing.
+- End-to-End Testing.
+- Role-based Access Testing.
+
+Viết và thực thi các bài kiểm thử tự động phù hợp:
+
+- Unit Test.
+- Integration Test.
+- API Test.
+- End-to-End Test bằng Playwright.
+
+Bắt buộc kiểm thử sâu các tình huống:
+
+- Hai khách cùng mua sản phẩm cuối cùng.
+- Đặt hàng vượt tồn kho.
+- Voucher hết hạn.
+- Voucher vượt số lượt.
+- Voucher không đủ điều kiện.
+- Giảm giá vượt giới hạn.
+- Thanh toán thất bại.
+- Gửi yêu cầu thanh toán lặp.
+- Hủy đơn và hoàn tồn kho.
+- Hủy đơn không hợp lệ.
+- Đổi size đã hết hàng.
+- Đổi trả quá hạn.
+- Người dùng truy cập đơn hàng của người khác.
+- Nhân viên thao tác vượt quyền.
+- Tính doanh thu sau hủy đơn và hoàn tiền.
+- Thay đổi giá sản phẩm sau khi đã đặt hàng.
+
+Thực thi thực tế:
+
+- Cài đặt dependencies.
+- Chạy database.
+- Chạy migration.
+- Chạy seed.
+- Chạy lint.
+- Chạy typecheck.
+- Chạy build.
+- Chạy automated tests.
+- Mở và kiểm tra website trên trình duyệt nếu có thể.
+- Kiểm tra desktop và mobile.
+- Chụp screenshot kết quả thực tế.
+- Sửa các lỗi phát hiện được.
+- Chạy regression test sau khi sửa.
+
+Không tự ý đánh dấu PASS nếu chưa thực thi.
+
+Sử dụng đúng các trạng thái:
+
+- Passed.
+- Failed.
+- Blocked.
+- Not Run.
+
+UAT do AI thực hiện chỉ được ghi là Simulated UAT.
+
+Cập nhật RTM sau khi kiểm thử.
+
+==================================================
+PHASE 12 – CHANGE MANAGEMENT
+QUẢN LÝ THAY ĐỔI YÊU CẦU
+==================================================
+
+Đây là phần quan trọng để thể hiện năng lực BA.
+
+Sau khi có phiên bản MVP, tạo ít nhất 3 Change Requests mô phỏng.
+
+Ví dụ:
+
+CR-001:
+Chủ cửa hàng muốn bổ sung chức năng mua online,
+nhận hàng tại cửa hàng.
+
+CR-002:
+Chủ cửa hàng muốn bổ sung chương trình khách hàng thân thiết
+và tích điểm.
+
+CR-003:
+Chủ cửa hàng muốn bổ sung quy tắc miễn phí vận chuyển
+theo giá trị đơn hàng.
+
+Với mỗi Change Request, thực hiện:
+
+- Change Description.
+- Business Justification.
+- Current State.
+- Proposed State.
+- Impact Analysis.
+- Affected Requirements.
+- Affected Business Rules.
+- Affected Screens.
+- Affected Database.
+- Affected APIs.
+- Affected Test Cases.
+- Estimated Effort.
+- Risk Analysis.
+- Priority.
+- Recommendation.
+- Decision.
+
+Lựa chọn ít nhất một Change Request phù hợp để triển khai
+thực tế sau MVP.
+
+Cập nhật đồng bộ:
+
+- BRD.
+- SRS.
+- Business Rules.
+- BPMN.
+- User Stories.
+- Backlog.
+- Database.
+- UI.
+- Source code.
+- Test Cases.
+- RTM.
+- Changelog.
+
+Lưu lại sự khác biệt giữa yêu cầu trước và sau thay đổi.
+
+==================================================
+PHASE 13 – DEPLOYMENT & HANDOVER
+TRIỂN KHAI VÀ BÀN GIAO
+==================================================
+
+Tạo đầy đủ:
+
+1. Installation Guide.
+2. Environment Setup Guide.
+3. Deployment Guide.
+4. User Manual – Customer.
+5. User Manual – Admin.
+6. User Manual – Sales Staff.
+7. User Manual – Warehouse Staff.
+8. API Documentation.
+9. Database Documentation.
+10. Backup & Recovery Guide.
+11. Troubleshooting Guide.
+12. Release Notes.
+13. Handover Checklist.
+14. Training Materials.
+15. UAT Sign-off Template.
+16. Maintenance Plan.
+17. Known Issues.
+18. Future Improvements.
+19. Project Retrospective.
+20. Lessons Learned.
+
+Tạo Dockerfile và docker-compose.yml phù hợp.
+
+Thiết lập GitHub Actions cho:
+
+- Lint.
+- Typecheck.
+- Build.
+- Automated Tests.
+
+Chuẩn bị phương án triển khai online bằng nền tảng phù hợp,
+ưu tiên phương án chi phí thấp hoặc miễn phí nếu khả dụng.
+
+Nếu có đủ quyền truy cập và cấu hình cần thiết,
+hãy triển khai website demo và kiểm tra hoạt động thực tế.
+
+Nếu thiếu tài khoản hoặc quyền truy cập, hoàn thành toàn bộ
+cấu hình có thể làm được và hướng dẫn chính xác phần còn thiếu.
+
+Không tự đăng ký dịch vụ mất phí.
+
+Không tạo đường dẫn website giả.
+
+==================================================
+PHASE 14 – GITHUB PORTFOLIO
+==================================================
+
+Tổ chức repository chuyên nghiệp theo cấu trúc gợi ý:
+
+modeva-fashion-business-analysis/
+│
+├── README.md
+├── README.vi.md
+├── PROJECT_PLAN.md
+├── PROGRESS.md
+├── TASKS.md
+├── DECISION_LOG.md
+├── ASSUMPTIONS.md
+├── CHANGELOG.md
+├── ASSET_CREDITS.md
+├── .gitignore
+├── .env.example
+│
+├── docs/
+│   ├── 01-project-initiation/
+│   ├── 02-requirement-elicitation/
+│   ├── 03-business-process-analysis/
+│   ├── 04-requirements-specification/
+│   ├── 05-business-rules/
+│   ├── 06-system-design/
+│   ├── 07-ui-ux-design/
+│   ├── 08-product-backlog/
+│   ├── 09-test-management/
+│   ├── 10-change-management/
+│   ├── 11-deployment/
+│   ├── 12-handover/
+│   └── 13-portfolio/
+│
+├── diagrams/
+│   ├── bpmn/
+│   ├── uml/
+│   ├── erd/
+│   ├── dfd/
+│   └── architecture/
+│
+├── designs/
+│   ├── wireframes/
+│   ├── mockups/
+│   ├── prototypes/
+│   └── design-system/
+│
+├── exports/
+│   ├── word/
+│   ├── excel/
+│   └── pdf/
+│
+├── screenshots/
+├── database/
+├── src/
+├── tests/
+├── scripts/
+├── docker/
+└── .github/
+    └── workflows/
+
+Có thể điều chỉnh cấu trúc cho phù hợp với framework.
+
+README.md viết bằng tiếng Anh chuyên nghiệp.
+
+README.vi.md viết bằng tiếng Việt.
+
+README phải có:
+
+- Logo và tên dự án.
+- Project Overview.
+- Business Problem.
+- Proposed Solution.
+- My Role as Business Analyst.
+- Project Scope.
+- Business Analysis Approach.
+- SDLC Process.
+- Stakeholders.
+- Key Business Requirements.
+- AS-IS & TO-BE Preview.
+- BPMN Preview.
+- Use Case Diagram.
+- ERD Preview.
+- UI/UX Preview.
+- Website Screenshots.
+- Dashboard Screenshots.
+- Key Features.
+- Technology Stack.
+- Documentation Index.
+- Testing Summary.
+- Installation Guide.
+- Demo Instructions.
+- Live Demo nếu có.
+- Lessons Learned.
+- Future Roadmap.
+- AI Assistance Disclosure.
+
+Tạo mục điều hướng để nhà tuyển dụng có thể mở trực tiếp:
+
+- BRD.
+- SRS.
+- BPMN.
+- Use Cases.
+- User Stories.
+- Business Rules.
+- RTM.
+- Wireframes.
+- ERD.
+- Test Cases.
+- UAT.
+- Change Requests.
+- Website Demo.
+
+README phải trình bày đẹp, dễ đọc và giúp nhà tuyển dụng
+hiểu giá trị dự án trong khoảng 2-3 phút.
+
+Không để link hỏng hoặc screenshot giả.
+
+Sử dụng Git commit theo Conventional Commits, ví dụ:
+
+docs: define project scope and business objectives
+docs: document stakeholder interviews and requirements
+docs: model as-is and to-be business processes
+docs: complete software requirements specification
+design: create wireframes and screen specifications
+feat: implement product variant management
+feat: implement inventory reservation
+test: add order cancellation scenarios
+fix: prevent duplicate order creation
+docs: complete handover documentation
+
+Mỗi commit phải phản ánh công việc thực sự đã thực hiện.
+
+Không tạo lịch sử commit giả hoặc thay đổi ngày commit.
+
+Ngay từ lượt đầu, nếu GitHub đã được kết nối và có quyền ghi,
+kiểm tra repository modeva-fashion-business-analysis; chỉ tạo mới
+nếu chưa tồn tại. Nếu đã tồn tại, kiểm tra đúng repository dự án
+trước khi sử dụng, không ghi đè dữ liệu có sẵn.
+
+Commit và push ngay sau mỗi task hoặc nhóm thay đổi có ý nghĩa
+đã hoàn thành và được kiểm tra, kể cả các cải tiến phát sinh.
+Không chờ đến Phase 14, cuối một phase hay lúc hoàn thành toàn bộ
+dự án mới push. Quy tắc này áp dụng xuyên suốt mọi lượt thực hiện.
+
+Ưu tiên repository public để phục vụ portfolio sau khi đã
+kiểm tra không có secret, dữ liệu cá nhân và tài liệu nhạy cảm.
+
+Không ghi đè repository có sẵn hoặc xóa dữ liệu hiện tại.
+
+Nếu chưa có quyền GitHub, hoàn thành repository Git local
+và cung cấp hướng dẫn push cụ thể.
+
+==================================================
+PHASE 15 – XUẤT BỘ TÀI LIỆU BA CHUYÊN NGHIỆP
+==================================================
+
+Ngoài Markdown để xem trên GitHub, hãy xuất các file thực tế.
+
+A. FILE WORD .DOCX
+
+- Project_Charter.docx
+- Business_Case.docx
+- Stakeholder_Analysis.docx
+- Requirement_Elicitation.docx
+- Business_Process_Analysis.docx
+- BRD.docx
+- SRS.docx
+- FRD.docx
+- Use_Case_Specification.docx
+- Business_Rules.docx
+- UI_Specification.docx
+- Test_Plan.docx
+- UAT_Plan.docx
+- Change_Request.docx
+- User_Manual.docx
+- Handover_Document.docx
+
+B. FILE EXCEL .XLSX
+
+- Requirements_Catalogue.xlsx
+- Stakeholder_Register.xlsx
+- MoSCoW_Prioritization.xlsx
+- Product_Backlog.xlsx
+- Sprint_Backlog.xlsx
+- Business_Rules.xlsx
+- Requirements_Traceability_Matrix.xlsx
+- Data_Dictionary.xlsx
+- CRUD_Matrix.xlsx
+- Permission_Matrix.xlsx
+- Decision_Tables.xlsx
+- Test_Cases.xlsx
+- Defect_Log.xlsx
+- UAT_Checklist.xlsx
+- Risk_Register.xlsx
+- Change_Request_Log.xlsx
+
+C. FILE PDF
+
+Xuất các tài liệu quan trọng thành PDF để có thể gửi
+cho nhà tuyển dụng.
+
+Yêu cầu định dạng:
+
+- Trang bìa chuyên nghiệp.
+- Logo MODEVA.
+- Document ID.
+- Version.
+- Revision History.
+- Table of Contents khi phù hợp.
+- Heading phân cấp.
+- Header và Footer.
+- Số trang.
+- Bảng biểu rõ ràng.
+- Font hỗ trợ đầy đủ tiếng Việt.
+- Màu sắc thống nhất.
+- Không bị tràn bảng hoặc mất chữ.
+
+Excel phải có:
+
+- Filter.
+- Freeze Panes.
+- Conditional Formatting phù hợp.
+- Data Validation khi cần.
+- Công thức cho các chỉ số tổng hợp.
+- Dashboard tổng hợp đối với RTM và Test Cases.
+
+Sử dụng script tự động tạo tài liệu từ nguồn dữ liệu chung
+để tránh mâu thuẫn giữa Markdown, Word, Excel và PDF.
+
+Kiểm tra file xuất ra có thể mở được và nội dung đầy đủ.
+
+==================================================
+PHASE 16 – CV & INTERVIEW PREPARATION
+==================================================
+
+Sau khi hoàn thành dự án, hãy tạo thêm bộ tài liệu hỗ trợ
+tôi ứng tuyển Business Analyst Intern.
+
+1. PROJECT_CASE_STUDY.md
+
+Trình bày dự án theo cấu trúc:
+
+- Background.
+- Business Problem.
+- Objectives.
+- My Role.
+- Approach.
+- Requirement Elicitation.
+- Business Process Analysis.
+- Key Decisions.
+- Challenges.
+- Proposed Solution.
+- Deliverables.
+- Verified Results.
+- Lessons Learned.
+
+2. CV_CONTENT.md
+
+Viết nội dung để đưa vào CV bằng tiếng Việt và tiếng Anh.
+
+Có phiên bản:
+
+- Ngắn gọn 3 bullet points.
+- Chi tiết 5 bullet points.
+- Phiên bản phù hợp với ATS.
+
+Chỉ sử dụng các số liệu thực tế đã được xác minh từ dự án.
+
+Không bịa đặt kinh nghiệm làm việc tại doanh nghiệp hoặc
+phần trăm tăng trưởng doanh thu.
+
+3. INTERVIEW_QUESTIONS.md
+
+Soạn ít nhất 50 câu hỏi phỏng vấn BA Intern liên quan trực tiếp
+đến dự án, kèm câu trả lời gợi ý bằng tiếng Việt.
+
+Bao gồm:
+
+- Tại sao chọn dự án này?
+- Bạn thu thập yêu cầu như thế nào?
+- BRD và SRS khác nhau như thế nào?
+- Bạn xử lý xung đột yêu cầu ra sao?
+- Vì sao sử dụng MoSCoW?
+- Bạn xác định MVP như thế nào?
+- Tại sao quản lý tồn kho theo SKU?
+- Xử lý hai khách mua sản phẩm cuối cùng như thế nào?
+- Tại sao cần RTM?
+- Bạn xác định Acceptance Criteria như thế nào?
+- Bạn xử lý Change Request ra sao?
+- Bạn thực hiện UAT như thế nào?
+- Khó khăn lớn nhất trong dự án là gì?
+- Bạn sử dụng AI trong dự án như thế nào?
+- Nếu làm lại bạn sẽ cải thiện điều gì?
+
+4. PROJECT_PRESENTATION.pptx
+
+Tạo bài thuyết trình 10-15 slide trình bày toàn bộ dự án,
+ưu tiên nghiệp vụ và các quyết định phân tích.
+
+5. PRESENTATION_SCRIPT.md
+
+Soạn kịch bản giới thiệu dự án với nhà tuyển dụng:
+
+- Phiên bản 1 phút.
+- Phiên bản 3 phút.
+- Phiên bản 5 phút.
+
+6. BA_LEARNING_GUIDE.md
+
+Giải thích cho tôi từng tài liệu BA đã tạo:
+
+- Tài liệu này dùng để làm gì?
+- Khi nào cần sử dụng?
+- Ai là người đọc?
+- Vì sao dự án cần tài liệu này?
+- Cách đọc và giải thích tài liệu.
+- Các thuật ngữ cần ghi nhớ.
+- Những câu hỏi nhà tuyển dụng có thể hỏi.
+- Những nội dung tôi cần tự thực hành.
+
+7. DEMO_SCRIPT.md
+
+Soạn kịch bản demo website cho nhà tuyển dụng trong 5-10 phút,
+đi từ bài toán nghiệp vụ đến chức năng giải quyết vấn đề.
+
+==================================================
+PHASE 17 – FINAL QUALITY REVIEW
+==================================================
+
+Thực hiện kiểm tra tổng thể trước khi kết thúc dự án.
+
+Tạo FINAL_AUDIT_REPORT.md và kiểm tra:
+
+- Tất cả các tài liệu đã được tạo thực sự.
+- BRD, SRS, BPMN và Business Rules nhất quán.
+- Use Case khớp với User Stories.
+- Acceptance Criteria khớp với Test Cases.
+- RTM không có liên kết sai.
+- Database khớp với ERD.
+- API khớp với API Specification.
+- Website thực hiện đúng Business Rules.
+- Website có thể chạy từ môi trường mới theo hướng dẫn.
+- Build thành công.
+- Không có lỗi nghiêm trọng chưa được ghi nhận.
+- Không có secret trong Git.
+- Không có link hỏng trong README.
+- Screenshot phản ánh đúng sản phẩm.
+- Các file Word, Excel, PDF có thể mở được.
+- Các sơ đồ có thể xem và chỉnh sửa.
+- Tài liệu bàn giao đầy đủ.
+- Các tính năng chưa hoàn thành được ghi rõ.
+- Phân biệt rõ dữ liệu mô phỏng và kết quả thực tế.
+
+Tạo script kiểm tra tự động các Requirement ID, liên kết RTM,
+file tài liệu bắt buộc và đường dẫn nội bộ.
+
+Sau cùng tạo FINAL_REPORT.md gồm:
+
+1. Tổng quan dự án.
+2. Các phase đã hoàn thành.
+3. Danh sách tài liệu đã tạo.
+4. Số lượng yêu cầu thực tế.
+5. Số lượng Use Case thực tế.
+6. Số lượng User Story thực tế.
+7. Số lượng Business Rule thực tế.
+8. Số lượng Test Case thực tế.
+9. Kết quả kiểm thử thực tế.
+10. Danh sách chức năng đã triển khai.
+11. Các vấn đề còn tồn tại.
+12. Hướng dẫn chạy website.
+13. Hướng dẫn sử dụng tài khoản demo.
+14. Link GitHub nếu đã push.
+15. Link website nếu đã deploy.
+16. Hướng dẫn đưa dự án vào CV.
+17. Những kiến thức tôi cần học để bảo vệ dự án khi phỏng vấn.
+
+==================================================
+YÊU CẦU THỰC THI CUỐI CÙNG
+==================================================
+
+Lượt đầu chỉ chia toàn bộ prompt thành các phần thực thi trong
+PROMPT_PARTS.md, tạo các file kế hoạch và quản lý tiến độ cần thiết,
+thiết lập Git/GitHub nếu có quyền, kiểm tra rồi commit và push ngay
+các đầu ra đã hoàn thành. Sau đó báo cáo cách chia và dừng lại.
+Chưa thực hiện nội dung chuyên môn của Phase 1 trong lượt đầu.
+
+Khi tôi yêu cầu tiếp tục, thực hiện phần đầu tiên của Phase 1 theo
+kế hoạch. Mỗi lượt tiếp theo chỉ hoàn thành một phần; kiểm tra,
+commit và push từng kết quả hoàn thành trong phần đó, cập nhật
+trạng thái, rồi dừng tại điểm đã xác định.
+
+Tôi muốn bạn trực tiếp tạo file vào workspace, viết tài liệu,
+vẽ sơ đồ, thiết kế giao diện, lập trình, chạy kiểm thử,
+sửa lỗi và hoàn thiện repository.
+
+Không chỉ trả lời bằng hướng dẫn lý thuyết.
+
+Không bỏ qua giai đoạn phân tích nghiệp vụ để lập trình sớm.
+
+Sau lượt chia prompt, các lượt tiếp theo phải tạo sản phẩm thực tế
+đúng phạm vi từng phần, không chỉ tiếp tục lập kế hoạch.
+
+Không tự tuyên bố hoàn thành khi chưa kiểm tra sản phẩm.
+
+Hãy ưu tiên chất lượng, tính thực tế, khả năng truy xuất yêu cầu
+và giá trị của dự án đối với vị trí Business Analyst Intern.
+
+Nếu khối lượng công việc vượt quá một phiên làm việc, hãy lưu
+trạng thái chi tiết trong PROGRESS.md và NEXT_STEPS.md để phiên
+tiếp theo có thể tiếp tục chính xác mà không làm lại từ đầu.
+
+Bắt đầu ngay bằng lượt chia prompt và thiết lập kế hoạch thực thi.
