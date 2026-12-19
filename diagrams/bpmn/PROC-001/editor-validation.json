@@ -1,0 +1,54 @@
+{
+  "scope": "BPMN document compatibility only; not workflow execution, product test or stakeholder approval",
+  "process_id": "PROC-001",
+  "evidence_type": "Simulated business process",
+  "tool": {
+    "bpmn_js": "18.33.1",
+    "playwright": "1.62.1",
+    "browser": "159.0.8154.110"
+  },
+  "diagrams": [
+    {
+      "variant": "as-is",
+      "status": "Passed",
+      "source_sha256": "364c0623f5a9b3d4376224d6f5cd6b091c5b6525cd498af9ec67d33591df134c",
+      "import_warnings": [],
+      "roundtrip_warnings": [],
+      "roundtrip_ids_preserved": true,
+      "edit_probe": {
+        "task_id": "PROC001_ASIS_Receive",
+        "label_saved_and_reimported": true,
+        "undo_restored": true,
+        "move_and_undo": true
+      },
+      "rendered_elements": 33,
+      "preview": {
+        "svg": "as-is.svg",
+        "png": "as-is.png",
+        "width": 1930,
+        "height": 995
+      }
+    },
+    {
+      "variant": "to-be",
+      "status": "Passed",
+      "source_sha256": "30017d67e6c6807e437d30a7690d3c49826d9ce3e6c1c9ddbcbd1abc38883ab3",
+      "import_warnings": [],
+      "roundtrip_warnings": [],
+      "roundtrip_ids_preserved": true,
+      "edit_probe": {
+        "task_id": "PROC001_TOBE_Input",
+        "label_saved_and_reimported": true,
+        "undo_restored": true,
+        "move_and_undo": true
+      },
+      "rendered_elements": 60,
+      "preview": {
+        "svg": "to-be.svg",
+        "png": "to-be.png",
+        "width": 2180,
+        "height": 1385
+      }
+    }
+  ]
+}

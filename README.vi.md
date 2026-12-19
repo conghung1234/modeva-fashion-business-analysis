@@ -2,7 +2,7 @@
 
 Dự án mô phỏng phục vụ học tập và portfolio ứng tuyển **Business Analyst Intern**. Trọng tâm là phân tích nghiệp vụ, tính nhất quán tài liệu và khả năng truy xuất yêu cầu.
 
-**Trạng thái hiện tại:** Phase 1, Phase 2 và P03-01 đã đủ đầu ra/review nội bộ. Có15 quy trình tổng quan mô phỏng,12 GAP/12 BPI, sáu proto-persona, ba journey và context diagram xem được. BPMN chi tiết bắt đầu ở P03-02 khi được giao. Catalogue80 yêu cầu vẫn Proposed/Needs clarification (59 cần làm rõ),24 OQ chưa đóng (8 rõ một phần/16 Open). Chưa code ứng dụng, kiểm thử sản phẩm, gate Phase8 hoặc website demo.
+**Trạng thái hiện tại:** Phase 1, Phase 2 và P03-01 đã đủ đầu ra/review nội bộ. Có15 quy trình tổng quan mô phỏng,12 GAP/12 BPI, sáu proto-persona, ba journey và context diagram xem được. P03-02 đang thực hiện BPMN chi tiết cho ba quy trình đầu. Catalogue80 yêu cầu vẫn Proposed/Needs clarification (59 cần làm rõ),24 OQ chưa đóng (8 rõ một phần/16 Open). Chưa code ứng dụng, kiểm thử sản phẩm, gate Phase8 hoặc website demo.
 
 MODEVA là cửa hàng thời trang giả định tại Việt Nam. Bài toán dự kiến bao gồm các kênh bán hàng phân tán, tồn kho theo size/màu, đơn hàng, khuyến mãi, đổi trả và báo cáo. Mọi stakeholder, khảo sát và số liệu giả lập sẽ được ghi nhãn mô phỏng.
 

@@ -1,0 +1,66 @@
+[
+  {
+    "file": "bpmn-modeler.development.js",
+    "url": "https://unpkg.com/bpmn-js@18.33.1/dist/bpmn-modeler.development.js",
+    "bytes": 1738919,
+    "sha256": "4870e216c9a4466bce2d7b07001d7bf5bb3ee3de8f14d64382aa90cea4d00a37"
+  },
+  {
+    "file": "diagram-js.css",
+    "url": "https://unpkg.com/bpmn-js@18.33.1/dist/assets/diagram-js.css",
+    "bytes": 28471,
+    "sha256": "73f990dcd6cd2ed696aa63a3c73822a97f0ea69a221d76ebe6cf24b01111df21"
+  },
+  {
+    "file": "bpmn-js.css",
+    "url": "https://unpkg.com/bpmn-js@18.33.1/dist/assets/bpmn-js.css",
+    "bytes": 3673,
+    "sha256": "a1add5dca479c779a54adda507f26796f4d61a5ae15f6cc14a1b017ff65b4015"
+  },
+  {
+    "file": "LICENSE-bpmn-js",
+    "url": "https://unpkg.com/bpmn-js@18.33.1/LICENSE",
+    "bytes": 1390,
+    "sha256": "5788cf8bd61481776cee1c943595525499a1355c045e9244f92e6c8092c06770"
+  },
+  {
+    "file": "schema/BPMN20.xsd",
+    "url": "https://registry.npmjs.org/bpmn-moddle/-/bpmn-moddle-10.4.0.tgz",
+    "member": "package/resources/bpmn/xsd/BPMN20.xsd",
+    "direct_source_status": "HTTP 403",
+    "bytes": 1905,
+    "sha256": "4c5e3d2c8e14c9e51cd0fc9f857ab9f53d761d04ba405be0e652efe8953204a7"
+  },
+  {
+    "file": "schema/BPMNDI.xsd",
+    "url": "https://registry.npmjs.org/bpmn-moddle/-/bpmn-moddle-10.4.0.tgz",
+    "member": "package/resources/bpmn/xsd/BPMNDI.xsd",
+    "direct_source_status": "HTTP 403",
+    "bytes": 3910,
+    "sha256": "1bfaab6a1e3b4184055100b15d1404e3414601fd47768feb7e932b4cd49fe77f"
+  },
+  {
+    "file": "schema/Semantic.xsd",
+    "url": "https://registry.npmjs.org/bpmn-moddle/-/bpmn-moddle-10.4.0.tgz",
+    "member": "package/resources/bpmn/xsd/Semantic.xsd",
+    "direct_source_status": "HTTP 403",
+    "bytes": 60946,
+    "sha256": "aa37542753e49d53838fc91da3581cf2de28dabd0244ce71ace1baaa707fdadc"
+  },
+  {
+    "file": "schema/DC.xsd",
+    "url": "https://registry.npmjs.org/bpmn-moddle/-/bpmn-moddle-10.4.0.tgz",
+    "member": "package/resources/bpmn/xsd/DC.xsd",
+    "direct_source_status": "HTTP 403",
+    "bytes": 1295,
+    "sha256": "b325cd3c0d03628d5a4e10f78a1e8816b4344a2b35c459b4f5ca1a9c71097590"
+  },
+  {
+    "file": "schema/DI.xsd",
+    "url": "https://registry.npmjs.org/bpmn-moddle/-/bpmn-moddle-10.4.0.tgz",
+    "member": "package/resources/bpmn/xsd/DI.xsd",
+    "direct_source_status": "HTTP 403",
+    "bytes": 3370,
+    "sha256": "62fa0d89138ac5de62152061be07c899a74e7b983c0486dc6803113e1a5f94a2"
+  }
+]

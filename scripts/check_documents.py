@@ -5,7 +5,7 @@ import re
 
 ROOT = Path(__file__).resolve().parents[1]
 files = sorted(p for p in ROOT.rglob("*") if p.is_file() and ".git" not in p.parts
-               and p.suffix in {".md", ".csv", ".json", ".py"})
+               and p.suffix in {".md", ".csv", ".json", ".py", ".bpmn", ".cjs", ".ps1", ".svg", ".mmd"})
 errors = []
 doc_ids = {}
 link_count = 0

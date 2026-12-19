@@ -1,6 +1,6 @@
 # Tiến độ MODEVA
 
-Ngày cập nhật: 2026-12-19. **Phase 1, Phase 2 và P03-01 đủ đầu ra/review nội bộ; P03-02 chưa bắt đầu.** Tiếp tục công bố đầy đủ theo prompt ban đầu, ghi rõ dữ liệu mô phỏng. Đây không phải phê duyệt khách hàng thật hoặc đủ điều kiện code trước gate Phase 8.
+Ngày cập nhật: 2026-12-19. **Phase 1, Phase 2 và P03-01 đủ đầu ra/review nội bộ; P03-02 đang thực hiện.** Tiếp tục công bố đầy đủ theo prompt ban đầu, ghi rõ dữ liệu mô phỏng. Đây không phải phê duyệt khách hàng thật hoặc đủ điều kiện code trước gate Phase 8.
 
 Đã soạn Overview, Problem Statement và Business Objectives: 9 vấn đề PB liên kết 9 BO; các baseline được ghi rõ là giả định chưa đo. Đã tham khảo tài liệu chính thức Shopify về biến thể/trạng thái tồn và GHN về giao hàng–thu hộ–đối soát; không dùng các nguồn đó để chứng minh tỷ lệ lỗi hoặc hiệu quả của MODEVA.
 
@@ -99,3 +99,11 @@ Nhóm B: GAP_ANALYSIS với12 GAP/12 BPI Proposed, sáu proto-persona không có
 Nhóm C: [Review P03-01](docs/project-control/REVIEW_P03_01.md) đối chiếu sáu tài liệu/context, đủ14 nhóm mô tả cho15 quy trình, RCA/GAP/BPI/persona/journey/nguồn, ranh giới/scope và các giới hạn. Ghi ánh xạ PR trong tên gợi ý prompt sau sang PROC canonical cùng phần số, không tạo hai bộ quy trình. Đồng bộ README/Plan/Tasks/điểm tiếp tục; mã nhóm C tra Git log/remote sau push để tránh tự tham chiếu.
 
 P03-01 đủ đầu ra/review nội bộ, không có blocker tài liệu để đề xuất P03-02 khi được giao. Phase3 chưa hoàn thành: bộ15 AS-IS+15 TO-BE BPMN/XML/BPMNDI/preview và mô tả chi tiết còn Planned ở các phần sau. Không đổi giả định/BO/catalogue/24 OQ, không có sign-off hoặc actual vận hành. App build/test/UAT/pilot và gate Phase8 Not Run. Dừng trước P03-02/code.
+
+## P03-02 — Đang thực hiện
+
+Đầu phiên Git sạch, main local/remote cùng `9504bdd903a9a47720f2b12e5af880c5f64d442d`. Người dùng giao đúng ba quy trình đầu, giữ mô phỏng và push từng nhóm đã kiểm tra.
+
+Nhóm A: PROC-001 có AS-IS/TO-BE BPMN2.0 XML/BPMNDI, SVG/PNG do Modeler xuất/render và tài liệu đủ trường. AS-IS là nhận diện khách thủ công, không bịa website; TO-BE có đăng ký/login/logout và nhánh kết quả chưa rõ, không báo xong trước xác nhận. XSD/reference/lanes/control/message/DI đã kiểm; Modeler18.33.1 trong Chrome qua Playwright đã import, sửa nhãn/save/reimport, move/undo, roundtrip giữ ID và0 warning. PNG đã mở/rà và sửa chồng nhãn/data association trước công bố.
+
+Tooling chỉ tạo/kiểm tài liệu, không code MODEVA; bản XSD trực tiếp OMG trả403, dùng nguồn XSD kèm bpmn-moddle10.4.0 có provenance, không giả đối chiếu normative byte-identical. PROC-002/003 và review cuối còn đang thực hiện; hiện2/6 BPMN chi tiết của P03-02.

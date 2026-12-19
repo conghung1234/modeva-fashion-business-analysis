@@ -1,0 +1,26 @@
+{
+  "purpose": "Document-only BPMN authoring/compatibility checks; not MODEVA application dependencies",
+  "bpmn_js_version": "18.33.1",
+  "playwright_version_used": "1.62.1",
+  "schema_version": "OMG BPMN 2.0.2",
+  "schema_fallback_archive": "https://registry.npmjs.org/bpmn-moddle/-/bpmn-moddle-10.4.0.tgz",
+  "schema_fallback_note": "If direct OMG download is unavailable, use the BPMN XSD resources supplied by bpmn-moddle 10.4.0; provenance records actual archive/member, not byte-identical verification against OMG.",
+  "cache_directory_name": "MODEVA-bpmn-tools",
+  "assets": [
+    {"file": "bpmn-modeler.development.js", "url": "https://unpkg.com/bpmn-js@18.33.1/dist/bpmn-modeler.development.js"},
+    {"file": "diagram-js.css", "url": "https://unpkg.com/bpmn-js@18.33.1/dist/assets/diagram-js.css"},
+    {"file": "bpmn-js.css", "url": "https://unpkg.com/bpmn-js@18.33.1/dist/assets/bpmn-js.css"},
+    {"file": "LICENSE-bpmn-js", "url": "https://unpkg.com/bpmn-js@18.33.1/LICENSE"},
+    {"file": "schema/BPMN20.xsd", "url": "https://www.omg.org/spec/BPMN/20100501/BPMN20.xsd"},
+    {"file": "schema/BPMNDI.xsd", "url": "https://www.omg.org/spec/BPMN/20100501/BPMNDI.xsd"},
+    {"file": "schema/Semantic.xsd", "url": "https://www.omg.org/spec/BPMN/20100501/Semantic.xsd"},
+    {"file": "schema/DC.xsd", "url": "https://www.omg.org/spec/BPMN/20100501/DC.xsd"},
+    {"file": "schema/DI.xsd", "url": "https://www.omg.org/spec/BPMN/20100501/DI.xsd"}
+  ],
+  "references": [
+    "https://bpmn.io/toolkit/bpmn-js/walkthrough/",
+    "https://github.com/bpmn-io/bpmn-js-examples/blob/main/starter/modeler.html",
+    "https://www.omg.org/spec/BPMN/2.0.2/About-BPMN/",
+    "https://playwright.dev/docs/api/class-browsertype"
+  ]
+}

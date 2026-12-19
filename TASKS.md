@@ -97,7 +97,17 @@ Bản ghi review/README/trạng thái là nhóm riêng sau hai nhóm nghiệp v�
 - [x] Kiểm số học/trace/luồng dữ liệu/hiển thị và push nhóm B (fd08bdd), local/remote khớp.
 - [x] Review toàn P03-01, giữ PR↔PROC alias rõ và đủ nội dung, đồng bộ README/tiến độ/điểm tiếp tục; nhóm C commit riêng sau kiểm, xác minh Git sau push.
 
+## P03-02 — Đang thực hiện
+
+- [x] Đọc prompt/nguồn/quy ước PROC và kiểm Git local/remote.
+- [x] Chuẩn bị công cụ tài liệu/nguồn XSD, ghi giới hạn mirror; không khởi tạo ứng dụng.
+- [x] Tạo và kiểm PROC-001 AS-IS/TO-BE, mô tả và preview bằng Modeler.
+- [ ] Push nhóm A PROC-001/tooling.
+- [ ] Tạo/kiểm và push nhóm B PROC-002.
+- [ ] Tạo/kiểm và push nhóm C PROC-003.
+- [ ] Review sáu BPMN/ba mô tả, đồng bộ trạng thái/README/điểm tiếp tục và push nhóm D.
+
 ## Phần tiếp theo
 
-- [ ] P03-02: bộ BPMN đầu tiên theo prompt phần sau; chưa bắt đầu trong lượt này.
+- [ ] P03-03: bộ BPMN tiếp theo theo prompt; chưa bắt đầu trong lượt này.
 - [ ] Các phần sau theo bộ prompt; chỉ mở khi chủ dự án yêu cầu. DEC-027 thay giới hạn giữ riêng trước đó.
