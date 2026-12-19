@@ -17,6 +17,9 @@ for path in files:
         errors.append(f"{path.relative_to(ROOT)}: possible secret")
     if path.suffix != ".md":
         continue
+    anchors = re.findall(r'<a id="([^"]+)"></a>', content)
+    if len(anchors) != len(set(anchors)):
+        errors.append(f"{path.relative_to(ROOT)}: duplicate explicit anchor")
     for doc_id in re.findall(r"\| Document ID \| (DOC-[A-Z]+-\d+) \|", content):
         if doc_id in doc_ids:
             errors.append(f"Duplicate Document ID: {doc_id}")

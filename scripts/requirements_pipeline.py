@@ -146,6 +146,8 @@ Các trường CSV: Requirement_ID, Classification, Name, Description, Source, S
     for kind in CLASSES:
         text += f'\n## {kind} — Yêu cầu chi tiết ở mức catalogue\n'
         for r in rows:
+            if r['Classification'] != kind:
+                continue
             rid=r['Requirement_ID']
             text += f'\n<a id="{rid.lower()}"></a>\n### {rid} — {r["Name"]}\n\n'
             text += f'- **Classification / Status / Evidence:** {kind} / {r["Status"]} / Simulated.\n'
@@ -178,6 +180,12 @@ def main() -> None:
         parser.error('Choose --write or --check')
     rows=load_validate()
     output=catalogue(rows)
+    anchors=re.findall(r'<a id="((?:br|shr|fr|nfr|tr)-\d{3})"></a>',output)
+    assert anchors == [r['Requirement_ID'].lower() for r in rows], 'Rendered IDs duplicated, missing or reordered'
+    for kind in CLASSES:
+        section=output.split(f'## {kind} — Yêu cầu chi tiết ở mức catalogue\n')[1].split('\n## ')[0]
+        expected=[r['Requirement_ID'].lower() for r in rows if r['Classification']==kind]
+        assert re.findall(r'<a id="([^"]+)"></a>',section)==expected, ('Wrong rendered classification',kind)
     path=OUT/'REQUIREMENTS_CATALOGUE.md'
     if args.write:
         path.write_text(output,encoding='utf-8',newline='\n')
