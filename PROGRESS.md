@@ -14,4 +14,6 @@ Kiểm tra tài liệu P01-01: đủ file, link, ID BO/PB, encoding, dấu hiệ
 
 Người dùng đã yêu cầu tiếp tục P01-02, giữ quyền commit/push từng nhóm hoàn thành. Repository ban đầu sạch; HEAD local và remote cùng `ddec4fd19aa0a8e85de2793f81ad666fc0c1053f`.
 
-Nhóm A đã soạn Stakeholder Register và Stakeholder Analysis, gồm chín SH, phân bổ chủ shop + năm nhân viên, nhu cầu/thông tin/lo ngại/cách tương tác và các điểm cần khai thác ở Phase 2. Chưa có phỏng vấn hoặc khảo sát thật. Nhóm đang kiểm tra trước commit/push; Power-Interest và RACI thuộc nhóm tiếp theo. Chưa bắt đầu P01-03.
+Nhóm A đã soạn và kiểm tra Stakeholder Register/Analysis: chín SH, chủ shop + năm nhân viên, nhu cầu/thông tin/lo ngại/cách tương tác và điểm cần khai thác Phase 2. Đã push [52bcca3](https://github.com/conghung1234/modeva-fashion-business-analysis/commit/52bcca31e9bebae5bf55396ec9468bc9bde6305b); HEAD local/remote trùng sau push. Chưa có phỏng vấn hoặc khảo sát thật.
+
+Nhóm B đã soạn Power-Interest Matrix (thang điểm, chín nhóm và căn cứ) cùng RACI (23 hoạt động vận hành, 8 hoạt động portfolio, ranh giới kiêm nhiệm). Đang kiểm tra trước commit/push, chưa ghi là đã xuất bản. Chưa bắt đầu P01-03.

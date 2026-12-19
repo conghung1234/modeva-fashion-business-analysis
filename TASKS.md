@@ -21,9 +21,9 @@ Bản ghi review và cập nhật trạng thái được lưu thành nhóm riên
 - [x] Đọc prompt, kiểm tra đầu vào P01-01 và Git local/remote.
 - [x] Soạn STAKEHOLDER_REGISTER.md đủ chín nhóm, giữ đúng chủ shop + năm nhân viên.
 - [x] Soạn STAKEHOLDER_ANALYSIS.md gồm nhu cầu, ảnh hưởng, thông tin, tương tác và giả thuyết xung đột.
-- [ ] Kiểm tra và push nhóm Register/Analysis.
-- [ ] Soạn POWER_INTEREST_MATRIX.md, thang điểm và lý do xếp nhóm.
-- [ ] Soạn RACI_MATRIX.md, kiểm tra trách nhiệm và giới hạn kiêm nhiệm.
+- [x] Kiểm tra và push nhóm Register/Analysis (52bcca3).
+- [x] Soạn POWER_INTEREST_MATRIX.md, thang điểm và lý do xếp nhóm.
+- [x] Soạn RACI_MATRIX.md, kiểm tra trách nhiệm và giới hạn kiêm nhiệm.
 - [ ] Kiểm tra và push nhóm Power-Interest/RACI.
 - [ ] Review cuối, đồng bộ README/tiến độ và xác minh remote.
 
