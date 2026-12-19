@@ -1,0 +1,1341 @@
+{
+  "evidence_type": "Simulated",
+  "version": "0.1",
+  "authored_date": "2026-12-19",
+  "purpose": "Nguồn chỉnh sửa cho register và phân tích tổng quan P03-01; không phải log thực địa hoặc BPMN đã thực thi.",
+  "processes": [
+    {
+      "id": "PROC-001",
+      "name": "Đăng ký và đăng nhập",
+      "owner": "SH-009",
+      "actors": [
+        "SH-006",
+        "SH-009",
+        "SH-002"
+      ],
+      "objective": "Nhận diện và cấp truy cập đúng phạm vi cho khách/nhân viên, không đồng nhất tài khoản với danh tính nghiệp vụ chưa xác minh.",
+      "trigger": "Khách muốn dùng không gian tài khoản hoặc nhân viên bắt đầu tác vụ cần quyền.",
+      "inputs": [
+        "Yêu cầu truy cập",
+        "Thông tin đăng ký/xác thực mô phỏng",
+        "Tập quyền và trạng thái tài khoản cần đặc tả"
+      ],
+      "outputs": [
+        "Kết quả đăng ký/xác thực hoặc từ chối có lý do phù hợp",
+        "Phiên truy cập đúng phạm vi hoặc đã đăng xuất",
+        "Dấu vết cấp/thu quyền theo policy"
+      ],
+      "preconditions": [
+        "AS-IS không có tài khoản website MODEVA",
+        "TO-BE có ma trận quyền được chốt trước code; P03-01 chưa có ứng dụng"
+      ],
+      "asis_state": "Digital absent; manual analogue",
+      "asis_steps": [
+        "Khách mua quầy hoặc nhắn qua kênh xã hội; nhân viên nhận diện theo cuộc trao đổi và thông tin khách cung cấp.",
+        "Tên/số liên hệ hoặc địa chỉ được chép vào phiếu/Excel trong kịch bản; không có bước khách đăng nhập MODEVA.",
+        "Người tiếp nhận hỏi lại khi không chắc; cách giao quyền xem/sửa dữ liệu nội bộ còn chưa được xác nhận."
+      ],
+      "tobe_steps": [
+        "Phân biệt Guest, Customer và tài khoản nhân viên theo nhiệm vụ; tiếp nhận đăng ký/đăng nhập đúng luồng.",
+        "Kiểm dữ liệu/trạng thái/xác thực và quyền server; chỉ cho truy đối tượng thuộc phạm vi được phép.",
+        "Trả kết quả có thể hiểu, quản lý phiên/đăng xuất và dấu vết phù hợp; không lấy việc ẩn nút làm kiểm quyền."
+      ],
+      "alternative": [
+        "Khách quầy không có tài khoản vẫn được ghi đơn qua nhân viên, không ép đăng ký để nhập nhanh.",
+        "Không đủ căn cứ liên kết khách cũ thì giữ riêng và xử lý xác minh, không tự gộp."
+      ],
+      "exceptions": [
+        "Thông tin trùng hoặc không khớp: không tiết lộ lịch sử người khác.",
+        "Tài khoản bị thu quyền/phiên không hợp lệ: dừng tác vụ và thông báo phù hợp; không mượn account."
+      ],
+      "postconditions": [
+        "Không có phiên/quyền mới nếu thất bại",
+        "Hồ sơ khách, tài khoản và quyền giữ quan hệ có căn cứ"
+      ],
+      "rule_notes": [
+        "Quyền phải kiểm ở server và theo đối tượng; ma trận chi tiết còn OQ-006.",
+        "Owner kiêm Admin vẫn một người; chưa có BRL hoặc thiết kế session được baseline."
+      ],
+      "pain_points": [
+        "PP-006",
+        "PP-009"
+      ],
+      "improvements": [
+        "Giảm nhận nhầm khách và chia sẻ account",
+        "Ghi rõ ai cấp/thu quyền, không tăng nhân sự giả"
+      ],
+      "requirements": [
+        "FR-005",
+        "FR-029",
+        "FR-030",
+        "NFR-001",
+        "NFR-006"
+      ],
+      "objectives": [
+        "BO-006",
+        "BO-009"
+      ],
+      "open_questions": [
+        "OQ-006",
+        "OQ-018"
+      ],
+      "sources": [
+        "../02-requirement-elicitation/interviews/INT-006.md#ans-006-07",
+        "../01-project-initiation/PROJECT_SCOPE.md"
+      ]
+    },
+    {
+      "id": "PROC-002",
+      "name": "Tìm kiếm và lựa chọn sản phẩm",
+      "owner": "SH-003",
+      "actors": [
+        "SH-003",
+        "SH-004",
+        "SH-006"
+      ],
+      "objective": "Chọn đúng mẫu/màu/size dựa trên thông tin có nguồn, phân biệt xem hàng với cam kết tồn.",
+      "trigger": "Khách có nhu cầu xem hoặc hỏi một mặt hàng.",
+      "inputs": [
+        "Ảnh/mã/thuộc tính khách quan tâm",
+        "Catalogue/bảng size/giá có nguồn",
+        "Thông tin lượng có thể hứa từ PROC-007"
+      ],
+      "outputs": [
+        "Lựa chọn SKU hoặc kết quả chưa chọn/hết hàng",
+        "Thông tin size/giá/tồn được giải thích",
+        "Danh sách lựa chọn cho PROC-003 hoặc yêu cầu cho PROC-004"
+      ],
+      "preconditions": [
+        "Không có website MODEVA AS-IS",
+        "TO-BE dữ liệu mẫu/SKU được quản lý ở PROC-012"
+      ],
+      "asis_state": "Manual simulated",
+      "asis_steps": [
+        "Khách xem tại quầy hoặc gửi ảnh/bài đăng qua tin nhắn; nhân viên tìm mẫu gần giống trong danh sách thủ công.",
+        "Nhân viên hỏi size/màu và nhờ kho xem lại khi chưa chắc; nhãn M không tự bảo đảm cùng số đo giữa mẫu.",
+        "Khách thử hoặc hỏi thêm; ca thuận lợi chọn đúng ngay, ca thiếu thông tin phải trao đổi lại."
+      ],
+      "tobe_steps": [
+        "Khách/nhân viên tra danh mục, tìm/lọc/sắp xếp và xem chi tiết có ảnh/size guide gắn mẫu.",
+        "Chọn biến thể hợp lệ, đọc lượng sẵn bán đúng nghĩa và giá dự kiến; không giữ hàng ở bước xem.",
+        "Chuyển lựa chọn sang giỏ hoặc tiếp nhận yêu cầu; phần bộ sưu tập/wishlist là full scope sau core, không coi đã có ở AS-IS."
+      ],
+      "alternative": [
+        "Không tìm được mẫu: ghi thông tin cần bổ sung, không tự chọn mẫu gần giống thay khách.",
+        "Hết size: giải thích lựa chọn khác/chờ nếu có căn cứ, khách có quyền không mua."
+      ],
+      "exceptions": [
+        "Ảnh/bảng size thiếu nguồn hoặc dữ liệu lỗi: đánh dấu cần kiểm, không gán như thông tin hãng xác nhận.",
+        "Lượng vừa thay đổi: kiểm lại ở PROC-007 trước cam kết, không dùng màn hình tra cũ làm bằng chứng giữ."
+      ],
+      "postconditions": [
+        "Chỉ có lựa chọn đã xác nhận thuộc tính, chưa tạo nghĩa vụ giữ/thu",
+        "Yêu cầu không thành mua được ghi đúng khi đủ tiêu chí cần chốt"
+      ],
+      "rule_notes": [
+        "Hàng đang về/đã dành/chờ kiểm không được hứa như sẵn bán.",
+        "Wishlist không giữ tồn; review đã mua và moderation là năng lực bổ trợ full scope, eligibility còn OQ-024."
+      ],
+      "pain_points": [
+        "PP-001",
+        "PP-002",
+        "PP-003"
+      ],
+      "improvements": [
+        "Tra một nguồn SKU/size thay ảnh/tên rời rạc",
+        "Giữ phản ví dụ ca quầy đơn giản, không thêm phê duyệt không cần thiết"
+      ],
+      "requirements": [
+        "FR-001",
+        "FR-002",
+        "FR-003",
+        "FR-033",
+        "FR-034",
+        "FR-038",
+        "NFR-014"
+      ],
+      "objectives": [
+        "BO-001",
+        "BO-002",
+        "BO-003"
+      ],
+      "open_questions": [
+        "OQ-017",
+        "OQ-024"
+      ],
+      "sources": [
+        "../02-requirement-elicitation/interviews/INT-006.md#ans-006-01",
+        "../02-requirement-elicitation/OBSERVATION_NOTES.md#obs-001",
+        "../02-requirement-elicitation/SURVEY_RESULTS.md#svf-004"
+      ]
+    },
+    {
+      "id": "PROC-003",
+      "name": "Quản lý giỏ hàng",
+      "owner": "SH-003",
+      "actors": [
+        "SH-006",
+        "SH-003"
+      ],
+      "objective": "Giữ tập lựa chọn và tổng dự kiến rõ ràng trước khi khách xác nhận mua, không khóa tồn chỉ vì quan tâm.",
+      "trigger": "Khách thêm/bớt hoặc đổi số lượng biến thể đang xem.",
+      "inputs": [
+        "SKU/số lượng lựa chọn",
+        "Giá và điều kiện giảm dự kiến từ PROC-013"
+      ],
+      "outputs": [
+        "Giỏ/nháp lựa chọn cập nhật",
+        "Tổng dự kiến và lý do thay đổi",
+        "Dữ liệu sang PROC-004 hoặc dừng mua"
+      ],
+      "preconditions": [
+        "AS-IS chưa có giỏ hàng số",
+        "Lựa chọn SKU đủ xác định từ PROC-002"
+      ],
+      "asis_state": "Digital absent; manual analogue",
+      "asis_steps": [
+        "Khách gom món tại quầy hoặc nhắn nhiều mẫu; nhân viên ghi nháp các món đang hỏi.",
+        "Khi khách thay món/số lượng, nhân viên rà lại tin/phiếu; tổng có thể cần báo lại.",
+        "Nháp này chưa có quy tắc số hóa giỏ và không là cam kết giữ hàng đã được thống nhất."
+      ],
+      "tobe_steps": [
+        "Lưu lựa chọn đúng SKU, thêm/xóa/đổi số lượng có kiểm tra.",
+        "Tính lại tổng dự kiến và điều kiện ưu đãi, phân biệt dự kiến với giá snapshot lúc xác nhận.",
+        "Khách chọn tiếp tục PROC-004 hoặc bỏ; tới điểm cam kết mới kiểm/giữ ở PROC-007."
+      ],
+      "alternative": [
+        "Khách bỏ giỏ: không phát sinh nhả kho nếu chưa từng giữ.",
+        "Mua quầy có thể đi từ lựa chọn sang POS, không bắt khách tạo giỏ online."
+      ],
+      "exceptions": [
+        "SKU ngừng bán/giá đổi: nêu thay đổi trước khách đồng ý.",
+        "Số lượng không hợp lệ hoặc phản hồi mất: không tự nhân đôi dòng mua."
+      ],
+      "postconditions": [
+        "Giỏ có lựa chọn hiện hành hoặc rỗng",
+        "Chưa tự tạo đơn/giữ tồn/ghi thu"
+      ],
+      "rule_notes": [
+        "Xem hàng/thêm giỏ không tự giữ; không tự chọn TTL giỏ hoặc giữ tồn.",
+        "Tổng phải được kiểm lại tại xác nhận, không hứa giá cũ vô thời hạn."
+      ],
+      "pain_points": [
+        "PP-001",
+        "PP-002",
+        "PP-007"
+      ],
+      "improvements": [
+        "Giảm copy lựa chọn nhiều lần",
+        "Tránh khóa chiếc cuối do giỏ không mua"
+      ],
+      "requirements": [
+        "FR-008",
+        "FR-017",
+        "NFR-007",
+        "NFR-009"
+      ],
+      "objectives": [
+        "BO-001",
+        "BO-002",
+        "BO-007"
+      ],
+      "open_questions": [
+        "OQ-001",
+        "OQ-004",
+        "OQ-014"
+      ],
+      "sources": [
+        "../01-project-initiation/PROJECT_SCOPE.md",
+        "../02-requirement-elicitation/REQUIREMENT_CONFLICT_RESOLUTION.md#cfx-001",
+        "../02-requirement-elicitation/interviews/INT-006.md#ans-006-04"
+      ]
+    },
+    {
+      "id": "PROC-004",
+      "name": "Đặt hàng",
+      "owner": "SH-005",
+      "actors": [
+        "SH-003",
+        "SH-005",
+        "SH-006"
+      ],
+      "objective": "Tiếp nhận đúng ý định mua và nội dung xác nhận, giữ đường tra kết quả kể cả chưa thành đơn.",
+      "trigger": "Khách muốn xác nhận mua qua quầy/social hoặc checkout website TO-BE.",
+      "inputs": [
+        "Giỏ/nháp SKU/số lượng",
+        "Thông tin nhận hiện tại và căn cứ nhận diện",
+        "Giá/giảm/phí, phương thức tiền"
+      ],
+      "outputs": [
+        "Request liên kết đơn hoặc kết quả còn thiếu/từ chối/chưa rõ",
+        "Snapshot nội dung đã chốt",
+        "Tham chiếu để tra lại và người phụ trách"
+      ],
+      "preconditions": [
+        "Định nghĩa valid request còn OQ-002",
+        "Giá/địa chỉ cần xác nhận; xem hàng chưa là hứa giữ"
+      ],
+      "asis_state": "Manual simulated",
+      "asis_steps": [
+        "Nhân viên gom ảnh/mẫu/size/địa chỉ từ cuộc trao đổi rồi ghi phiếu/Excel.",
+        "Thiếu mã mẫu hoặc địa chỉ mới thì hỏi lại; đổi người có thể phải đọc lại tin.",
+        "Yêu cầu hết hàng trước tạo dòng đơn và tin gửi lại có nguy cơ bị bỏ/đếm lặp; chưa có số đo tần suất."
+      ],
+      "tobe_steps": [
+        "Ghi request và tình trạng đủ/thiếu thông tin, giữ một liên kết cho cùng ý định mua theo quy tắc sẽ chốt.",
+        "Xác minh khách/địa chỉ hiện tại, trình nội dung/tổng/phương thức để đồng ý; gọi kiểm cam kết PROC-007 tại mốc hợp lệ.",
+        "Tạo đơn/snapshot và tham chiếu trong ranh giới nhất quán; trả kết quả rõ hoặc chờ xác minh trước retry.",
+        "Chuyển nghĩa vụ thanh toán PROC-005 và xác nhận/xử lý PROC-006 theo phương thức; không mặc định thu trước hoặc sau cho mọi nhánh."
+      ],
+      "alternative": [
+        "Khách quầy ẩn danh được nhân viên ghi đúng phạm vi; không ép account.",
+        "Thiếu thông tin: giữ request chờ và người xử lý, chưa hứa hàng/giá vô điều kiện."
+      ],
+      "exceptions": [
+        "Hai lần gửi cùng ý định hoặc mất phản hồi: tra tham chiếu trước tạo thêm đơn.",
+        "SKU hết hoặc giá thay đổi trước xác nhận: báo lại lựa chọn, ghi kết quả không thành thay vì xóa."
+      ],
+      "postconditions": [
+        "Có đúng kết quả/việc chờ truy được, không thành công giả",
+        "Không có hiệu ứng giữ/thu lặp do gửi lại"
+      ],
+      "rule_notes": [
+        "Snapshot không bị giá catalogue mới đè lịch sử.",
+        "Bàn giao/nguồn request khác với trạng thái đơn; không tự đóng OQ về dedup, quyền sửa hoặc cam kết."
+      ],
+      "pain_points": [
+        "PP-002",
+        "PP-003",
+        "PP-006"
+      ],
+      "improvements": [
+        "Một bản dữ liệu hiện hành thay nhiều mảnh tin",
+        "Giữ cả yêu cầu chưa thành đơn để có nguồn đo đầy đủ"
+      ],
+      "requirements": [
+        "FR-004",
+        "FR-005",
+        "FR-006",
+        "FR-009",
+        "FR-016",
+        "NFR-003",
+        "NFR-004",
+        "NFR-007"
+      ],
+      "objectives": [
+        "BO-001",
+        "BO-002",
+        "BO-003",
+        "BO-006"
+      ],
+      "open_questions": [
+        "OQ-001",
+        "OQ-002",
+        "OQ-003",
+        "OQ-004",
+        "OQ-014",
+        "OQ-018"
+      ],
+      "sources": [
+        "../02-requirement-elicitation/interviews/INT-005.md#ans-005-03",
+        "../02-requirement-elicitation/OBSERVATION_NOTES.md#obs-002",
+        "../02-requirement-elicitation/WORKSHOP_NOTES.md#wsd-003"
+      ]
+    },
+    {
+      "id": "PROC-005",
+      "name": "Thanh toán",
+      "owner": "SH-005",
+      "actors": [
+        "SH-003",
+        "SH-005",
+        "SH-006",
+        "SH-008",
+        "SH-002"
+      ],
+      "objective": "Phân biệt khoản phải thu, xác nhận thu và kết quả chưa rõ, không nhân hiệu ứng do gửi lại.",
+      "trigger": "Đơn có phương thức/giá trị phải thu hoặc nhận kết quả giao dịch/thu hộ.",
+      "inputs": [
+        "Đơn/snapshot và phương thức tiền",
+        "Tham chiếu mock/COD/phiếu thu",
+        "Nguồn đối chứng và mốc thời gian"
+      ],
+      "outputs": [
+        "Nghĩa vụ thu/kết quả thu/chờ xác minh có tham chiếu",
+        "Thông tin cho xử lý đơn và PROC-014",
+        "Việc cần kiểm nếu đến muộn hoặc không khớp"
+      ],
+      "preconditions": [
+        "P03-01 không có giao dịch thật",
+        "Cần nguồn đủ tin và quy tắc kết quả muộn trước thiết kế"
+      ],
+      "asis_state": "Manual simulated",
+      "asis_steps": [
+        "Ca quầy ghi thu tiền mô phỏng trên phiếu; ca từ xa theo dõi COD hoặc phản ánh chuyển tiền trong kịch bản.",
+        "ORD/manager đối chiếu nguồn thủ công; ảnh khách gửi hoặc báo đã giao không tự là xác nhận shop đã nhận tiền.",
+        "Khi kết quả chưa rõ phải hỏi/tra lại, chưa có gateway MODEVA hoặc webhook thật."
+      ],
+      "tobe_steps": [
+        "Tách phương thức/nghĩa vụ phải thu và kết quả thu; dùng mock/sandbox, không xử lý tiền thật.",
+        "Ghi nguồn/tham chiếu/kết quả duy nhất; ca online chưa rõ đi nhánh xác minh, không báo thành công từ trang quay về.",
+        "Đối chiếu kết quả với đơn/cam kết; nhận lặp không tạo thêm khoản thu, đến muộn sau hết giữ cần quyết định phù hợp.",
+        "Chuyển dữ liệu đối soát PROC-014; nghĩa vụ hoàn đi PROC-010, không đảo lịch sử thu."
+      ],
+      "alternative": [
+        "COD: đơn có thể được giao trong khi shop chưa nhận tiền đối soát.",
+        "Thanh toán thất bại: báo đúng và giữ/nhả theo policy chưa chốt, không tự gộp thất bại đơn với thất bại thu."
+      ],
+      "exceptions": [
+        "Phản hồi muộn/trùng/trái nguồn hoặc khách thử lại: giữ tham chiếu và việc kiểm, không thu thêm mặc định.",
+        "Đã thu nhưng lượng đã nhả: không tự hứa lại hàng hoặc hoàn thật; theo OQ-019."
+      ],
+      "postconditions": [
+        "Kết quả tiền có nguồn hoặc còn chờ, không giả đã xong",
+        "Dấu vết thu/hoàn và đơn giữ liên hệ có thể đối chiếu"
+      ],
+      "rule_notes": [
+        "Giao thành công khác shop đã thu COD; không tự ghi nhận doanh thu kế toán.",
+        "Mock là nguồn thử, không chứng minh gateway/đối tác production."
+      ],
+      "pain_points": [
+        "PP-004",
+        "PP-005",
+        "PP-009"
+      ],
+      "improvements": [
+        "Kết quả chưa rõ có đường xử lý thay bấm lại mù",
+        "Tách nghĩa vụ và dòng tiền theo kỳ/tham chiếu"
+      ],
+      "requirements": [
+        "FR-012",
+        "FR-013",
+        "FR-026",
+        "NFR-003",
+        "NFR-004",
+        "NFR-009"
+      ],
+      "objectives": [
+        "BO-001",
+        "BO-004",
+        "BO-005",
+        "BO-009"
+      ],
+      "open_questions": [
+        "OQ-005",
+        "OQ-014",
+        "OQ-019"
+      ],
+      "sources": [
+        "../02-requirement-elicitation/interviews/INT-005.md#ans-005-05",
+        "../02-requirement-elicitation/OBSERVATION_NOTES.md#obs-007",
+        "../02-requirement-elicitation/SURVEY_RESULTS.md#svf-011"
+      ]
+    },
+    {
+      "id": "PROC-006",
+      "name": "Xác nhận đơn hàng",
+      "owner": "SH-005",
+      "actors": [
+        "SH-005",
+        "SH-003",
+        "SH-004",
+        "SH-002",
+        "SH-006"
+      ],
+      "objective": "Xác nhận đúng bản nội dung và điều kiện xử lý, biết người chịu trách nhiệm trước bàn giao.",
+      "trigger": "Có request/đơn đủ thông tin để xem xét nhận xử lý hoặc có yêu cầu sửa trước bàn giao.",
+      "inputs": [
+        "Snapshot đơn/request",
+        "Kết quả cam kết SKU và nghĩa vụ tiền",
+        "Quyền/mốc tác động và việc chờ"
+      ],
+      "outputs": [
+        "Kết quả xác nhận/chưa đủ/từ chối có căn cứ",
+        "Bản hiện hành và người phụ trách",
+        "Yêu cầu soạn/bàn giao PROC-008"
+      ],
+      "preconditions": [
+        "Không mặc định mọi đơn phải trả online trước",
+        "Không gọi Confirmed khi chưa đáp ứng điều kiện sẽ được đặc tả"
+      ],
+      "asis_state": "Manual simulated",
+      "asis_steps": [
+        "E05 đọc phiếu/Excel/tin xác nhận nội dung và hỏi kho; người tạo không luôn là người tiếp tục xử lý.",
+        "Nếu thiếu dữ liệu hoặc thay ca, hỏi lại và ghi chú rời.",
+        "Sửa địa chỉ/SKU/giá có thể làm phiếu người sau dùng khác bản mới; đây là rủi ro dựng, không tần suất đã đo."
+      ],
+      "tobe_steps": [
+        "Rà bản hiện hành, thông tin đủ, cam kết từ PROC-007 và điều kiện tiền từ PROC-005 theo nhánh.",
+        "Xác nhận hoặc ghi rõ việc thiếu/chờ và người phụ trách; gửi nội dung khách cần biết.",
+        "Sửa theo field × mốc × tác động/quyền, giữ trước/sau/lý do; bảo đảm kho/giao dùng bản còn hiệu lực.",
+        "Chuyển xử lý tiếp theo có dấu vết; hàng đợi nâng cao FR-007 là Should, workaround core vẫn phải có chủ thể/căn cứ."
+      ],
+      "alternative": [
+        "Không đủ dữ liệu: chờ có người phụ trách, chưa hứa hoàn tất.",
+        "Khách đổi ý đúng mốc: đi nhánh sửa/hủy có kiểm, không coi là lỗi gõ tự động."
+      ],
+      "exceptions": [
+        "Hai người sửa hoặc phiếu đã bàn giao: kiểm phiên bản/tác động, dừng thay đổi không được phép.",
+        "Thiếu người duyệt hợp lệ: giữ việc chờ, không cho account khác của cùng người giả duyệt độc lập."
+      ],
+      "postconditions": [
+        "Trách nhiệm và bản xử lý hiện hành truy được",
+        "Không có thay đổi nhạy cảm ngoài quyền"
+      ],
+      "rule_notes": [
+        "Giữ tám trạng thái đơn gốc; chờ khách/chờ duyệt có thể là tác vụ, không tự thêm trạng thái thứ chín.",
+        "Ma trận chuyển trạng thái/quyền chưa baseline ở P03-01."
+      ],
+      "pain_points": [
+        "PP-002",
+        "PP-003",
+        "PP-009"
+      ],
+      "improvements": [
+        "Giảm đọc lại cả cuộc trao đổi khi đổi người",
+        "Tách sửa thường lệ với thay đổi ảnh hưởng kho/tiền"
+      ],
+      "requirements": [
+        "FR-006",
+        "FR-007",
+        "FR-014",
+        "FR-016",
+        "FR-028",
+        "NFR-001",
+        "NFR-002"
+      ],
+      "objectives": [
+        "BO-002",
+        "BO-003",
+        "BO-004",
+        "BO-009"
+      ],
+      "open_questions": [
+        "OQ-003",
+        "OQ-006",
+        "OQ-011",
+        "OQ-013"
+      ],
+      "sources": [
+        "../02-requirement-elicitation/interviews/INT-002.md#ans-002-02",
+        "../02-requirement-elicitation/REQUIREMENT_CONFLICT_RESOLUTION.md#cfx-003",
+        "../02-requirement-elicitation/WORKSHOP_NOTES.md#wsd-005"
+      ]
+    },
+    {
+      "id": "PROC-007",
+      "name": "Kiểm tra và giữ tồn kho",
+      "owner": "SH-004",
+      "actors": [
+        "SH-003",
+        "SH-004",
+        "SH-005",
+        "SH-002"
+      ],
+      "objective": "Chỉ hứa lượng có thể cam kết đúng SKU, dùng chung quầy/từ xa và bảo toàn dấu vết giữ/nhả.",
+      "trigger": "Có yêu cầu tra hoặc cam kết/nhả một lượng SKU theo sự kiện hợp lệ.",
+      "inputs": [
+        "SKU/số lượng/tham chiếu ý định",
+        "Sổ lượng đủ điều kiện/đã dành/chờ kiểm",
+        "Mốc cam kết/nhả và kết quả tiền/đơn liên quan"
+      ],
+      "outputs": [
+        "Kết quả có thể hứa/không đủ/chưa rõ",
+        "Biến động giữ/nhả một lần có nguồn",
+        "Lịch sử và cảnh báo cần kiểm"
+      ],
+      "preconditions": [
+        "Một nguồn tồn chung, không nhiều kho/ưu tiên kênh tự phát",
+        "TTL và điều kiện nhả chưa chốt"
+      ],
+      "asis_state": "Manual simulated",
+      "asis_steps": [
+        "Quầy/social tra bảng hoặc hỏi E04 ở các thời điểm khác nhau.",
+        "Trong ca chiếc cuối dựng, cả hai cùng đọc còn1 trước khi cập nhật cam kết chung và có thể cùng hứa.",
+        "Hàng lỗi/chờ kiểm/đang về dễ bị hiểu như bán được nếu chỉ đọc tổng vật lý; ca khác đủ hàng có thể xử lý thuận lợi."
+      ],
+      "tobe_steps": [
+        "Định danh SKU và đọc đúng loại lượng, không coi tra cứu là giữ.",
+        "Ở điểm cam kết hợp lệ, kiểm/dành chung có tính nhất quán để chỉ một bên nhận chiếc cuối.",
+        "Ghi giữ/nhả theo nguồn và kết quả, tránh tác động lại khi retry; việc chưa rõ được đối soát.",
+        "Theo dõi lượng thấp/đang về cho nhập hàng về sau; cảnh báo không tự thành đơn mua."
+      ],
+      "alternative": [
+        "Không đủ: báo lựa chọn khác/chờ có căn cứ hoặc dừng, không âm kho.",
+        "Mới xem/giỏ: không giữ nên không tự nhả lượng chưa từng cam kết."
+      ],
+      "exceptions": [
+        "Tranh chấp SKU cuối: bên không cam kết được nhận kết quả rõ, không tự ưu tiên quầy.",
+        "Hết giữ rồi payment đến muộn hoặc phản hồi mất: giữ việc xác minh, không cấp lại/hoàn lặp ngầm."
+      ],
+      "postconditions": [
+        "Lượng hứa không vượt lượng được phép",
+        "Giữ/nhả có tham chiếu và không nhân hiệu ứng"
+      ],
+      "rule_notes": [
+        "Ví dụ mô phỏng trước xuất: đủ điều kiện1/đã dành0/có thể hứa1 → 1/1/0 sau một cam kết.",
+        "Đây không phải thiết kế schema hoặc kiểm concurrency đã chạy; TTL còn OQ-001."
+      ],
+      "pain_points": [
+        "PP-001",
+        "PP-004",
+        "PP-009"
+      ],
+      "improvements": [
+        "Một mốc cam kết thay hai lời hứa trên ảnh chụp tồn",
+        "Phân biệt lượng, nguồn và nhánh kết quả chưa rõ"
+      ],
+      "requirements": [
+        "FR-003",
+        "FR-010",
+        "FR-024",
+        "FR-025",
+        "FR-036",
+        "NFR-003",
+        "NFR-004",
+        "NFR-005"
+      ],
+      "objectives": [
+        "BO-001",
+        "BO-004",
+        "BO-009"
+      ],
+      "open_questions": [
+        "OQ-001",
+        "OQ-010",
+        "OQ-014",
+        "OQ-019"
+      ],
+      "sources": [
+        "../02-requirement-elicitation/OBSERVATION_NOTES.md#obs-003",
+        "../02-requirement-elicitation/interviews/INT-004.md#ans-004-03",
+        "../02-requirement-elicitation/REQUIREMENT_CONFLICT_RESOLUTION.md#cfx-001"
+      ]
+    },
+    {
+      "id": "PROC-008",
+      "name": "Đóng gói và giao hàng",
+      "owner": "SH-005",
+      "actors": [
+        "SH-004",
+        "SH-005",
+        "SH-006",
+        "SH-007",
+        "SH-002"
+      ],
+      "objective": "Soạn đúng bản đơn, ghi bàn giao và xử lý nguồn giao nhận/tranh lệch mà không đồng nhất với thu tiền.",
+      "trigger": "Đơn đáp ứng điều kiện soạn/giao hoặc nhận sự kiện/khách phản ánh giao nhận.",
+      "inputs": [
+        "Bản đơn hiện hành/SKU/địa chỉ",
+        "Lượng đã cam kết",
+        "Phiếu bàn giao/trạng thái carrier mock/đối chứng khách"
+      ],
+      "outputs": [
+        "Kết quả soạn/bàn giao hoặc việc lệch/chờ",
+        "Mốc/nguồn giao nhận",
+        "Hồ sơ tranh lệch và thông tin COD cho PROC-005/014"
+      ],
+      "preconditions": [
+        "Mô phỏng carrier, không API production hoặc SLA real-time",
+        "Sửa đơn đã bàn giao phải qua quy tắc tác động"
+      ],
+      "asis_state": "Manual simulated",
+      "asis_steps": [
+        "E04 soạn theo phiếu; E05 trao đổi/bàn giao và ghi mốc thủ công trong kịch bản.",
+        "Thay đổi bản đơn hoặc thiếu mốc có thể khiến người sau dùng nhầm.",
+        "Khi nguồn báo giao nhưng khách chưa nhận, E05 phải hỏi/kiểm thêm; chưa có tracking MODEVA thật."
+      ],
+      "tobe_steps": [
+        "Rà SKU/số lượng/địa chỉ bản còn hiệu lực trước đóng gói.",
+        "Ghi nhận soạn/bàn giao với nguồn, giờ xảy ra nếu có và giờ ghi riêng; cập nhật trạng thái đúng điều kiện.",
+        "Nhận dữ liệu carrier mock hoặc nhập có audit; giữ nghĩa kết quả giao riêng khỏi thu COD.",
+        "Nếu khách phản ánh trái nguồn, mở việc kiểm với người phụ trách/bằng chứng, không xóa một phía để đóng.",
+        "Notification chủ động chỉ là conditional design; core có đường tra trạng thái, không hứa SMS/email thật."
+      ],
+      "alternative": [
+        "Đơn quầy giao trực tiếp theo PROC-015, không bắt tạo chuyến carrier.",
+        "Không liên hệ/không giao được: giữ lý do/kết quả nguồn và bước tiếp theo được đặc tả."
+      ],
+      "exceptions": [
+        "Thiếu/sai SKU trước giao: dừng bàn giao và kiểm lại, không xuất hàng thay tùy ý.",
+        "Nguồn giao lặp/đến muộn hoặc khách chưa nhận: theo dõi tranh lệch, không tự hoàn/thu hoặc tuyên bố xong."
+      ],
+      "postconditions": [
+        "Hàng/đơn có nguồn bàn giao và việc còn chờ rõ",
+        "Trạng thái giao không tự xóa nghĩa vụ thu/hoàn"
+      ],
+      "rule_notes": [
+        "Không sửa giờ giao thành ngày tiền về để khớp báo cáo.",
+        "Kết quả nhận vật lý/kiểm hàng quay về thuộc PROC-010 trước ảnh hưởng lượng bán."
+      ],
+      "pain_points": [
+        "PP-002",
+        "PP-004",
+        "PP-005"
+      ],
+      "improvements": [
+        "Gắn mốc với nguồn và bản đơn",
+        "Có đầu mối khi hai nguồn giao nhận trái nhau"
+      ],
+      "requirements": [
+        "FR-014",
+        "FR-028",
+        "FR-032",
+        "FR-039",
+        "NFR-002",
+        "NFR-004",
+        "NFR-009"
+      ],
+      "objectives": [
+        "BO-002",
+        "BO-004",
+        "BO-008"
+      ],
+      "open_questions": [
+        "OQ-003",
+        "OQ-011",
+        "OQ-020",
+        "OQ-023"
+      ],
+      "sources": [
+        "../02-requirement-elicitation/interviews/INT-005.md#ans-005-11",
+        "../02-requirement-elicitation/interviews/INT-006.md#ans-006-08",
+        "../02-requirement-elicitation/OBSERVATION_NOTES.md#obs-007"
+      ]
+    },
+    {
+      "id": "PROC-009",
+      "name": "Hủy đơn hàng",
+      "owner": "SH-005",
+      "actors": [
+        "SH-005",
+        "SH-004",
+        "SH-006",
+        "SH-007",
+        "SH-002"
+      ],
+      "objective": "Tiếp nhận hủy và theo dõi kết quả đúng mốc, không nhả kho/hoàn tiền chỉ vì đã nhận yêu cầu.",
+      "trigger": "Khách hoặc vai trò hợp lệ đề nghị hủy đơn.",
+      "inputs": [
+        "Đơn/bản hiện hành và lý do",
+        "Mốc bàn giao/cam kết/thu",
+        "Kết quả chặn giao mock hoặc nguồn kiểm"
+      ],
+      "outputs": [
+        "Yêu cầu hủy có tham chiếu",
+        "Kết quả chấp nhận/từ chối/chưa rõ",
+        "Nghĩa vụ kho/tiền được chuyển xử lý khi đủ căn cứ"
+      ],
+      "preconditions": [
+        "Phải biết mốc/nguồn hiện hành",
+        "Policy hủy, quyền hoàn và nhả lượng chưa đủ để gọi Approved"
+      ],
+      "asis_state": "Manual simulated",
+      "asis_steps": [
+        "Khách nhắn hủy; E05 dò phiếu và hỏi hàng đã giao đi chưa.",
+        "Nếu đã bàn giao, phải liên hệ/kiểm kết quả; lời khách đề nghị không chứng minh chặn thành công.",
+        "Trong kịch bản ghi rời, ghi chữ hủy quá sớm có thể làm người khác hiểu đã xong và cộng hàng/hoàn thiếu căn cứ."
+      ],
+      "tobe_steps": [
+        "Nhận yêu cầu/lý do, kiểm quyền và mốc đơn/giao/tiền.",
+        "Nếu còn được hủy trước bàn giao, xử lý trạng thái và giữ/nhả theo điều kiện đã đặc tả.",
+        "Nếu đã bàn giao, theo dõi tác vụ chặn/xác minh độc lập; thông báo đang kiểm, không đổi đơn sang Cancelled chỉ do nhận yêu cầu.",
+        "Khi có kết quả đủ tin, quyết định bước hủy/tiếp tục/hậu mãi và điều phối PROC-007/010; giữ lịch sử."
+      ],
+      "alternative": [
+        "Không chặn được: báo đúng kết quả và giải thích hậu mãi theo điều kiện, không hứa hủy chắc.",
+        "Khách rút yêu cầu trước quyết định: lưu dấu vết và rà tác động đã phát sinh."
+      ],
+      "exceptions": [
+        "Kết quả muộn/trái nguồn hoặc hàng chưa về: giữ việc chờ, không tự sẵn bán/hoàn.",
+        "Yêu cầu lặp: gắn tham chiếu gốc thay sinh nhiều lần nhả/hoàn."
+      ],
+      "postconditions": [
+        "Khách biết kết quả đã chắc hoặc việc còn chờ",
+        "Tác động đơn/kho/tiền chỉ theo căn cứ hợp lệ"
+      ],
+      "rule_notes": [
+        "Task yêu cầu hủy khác trạng thái đơn; không tự thêm trạng thái thứ chín.",
+        "Điều kiện hoàn và hàng quay về phải qua PROC-010/kiểm nhận; không giả đã kiểm thực tế."
+      ],
+      "pain_points": [
+        "PP-004",
+        "PP-008",
+        "PP-009"
+      ],
+      "improvements": [
+        "Không báo hủy thành công quá sớm",
+        "Theo dõi nghĩa vụ còn lại sau bàn giao"
+      ],
+      "requirements": [
+        "FR-015",
+        "FR-014",
+        "FR-010",
+        "FR-020",
+        "FR-022",
+        "NFR-004"
+      ],
+      "objectives": [
+        "BO-001",
+        "BO-004",
+        "BO-008"
+      ],
+      "open_questions": [
+        "OQ-007",
+        "OQ-010",
+        "OQ-013",
+        "OQ-019"
+      ],
+      "sources": [
+        "../02-requirement-elicitation/REQUIREMENT_CONFLICT_RESOLUTION.md#cfx-002",
+        "../02-requirement-elicitation/OBSERVATION_NOTES.md#obs-004",
+        "../02-requirement-elicitation/SURVEY_RESULTS.md#svf-009"
+      ]
+    },
+    {
+      "id": "PROC-010",
+      "name": "Đổi trả và hoàn tiền",
+      "owner": "SH-002",
+      "actors": [
+        "SH-001",
+        "SH-002",
+        "SH-004",
+        "SH-005",
+        "SH-006",
+        "SH-008"
+      ],
+      "objective": "Giữ hồ sơ yêu cầu, kiểm hàng/căn cứ và lựa chọn khách trước quyết định kho/tiền; không hứa size chưa có.",
+      "trigger": "Tiếp nhận đề nghị đổi/trả, hàng quay về hoặc khoản hoàn cần quyết định.",
+      "inputs": [
+        "Đơn/dòng gốc và lý do",
+        "Hàng/biên bản kiểm mô phỏng",
+        "Lượng thay thế, nghĩa vụ thu/hoàn và quyền quyết định"
+      ],
+      "outputs": [
+        "Hồ sơ nhận/kể cả từ chối",
+        "Kết quả kiểm và phân loại hàng",
+        "Lựa chọn/consent và quyết định đổi/hoàn mock/việc chờ",
+        "Dấu vết ảnh hưởng kho/tiền"
+      ],
+      "preconditions": [
+        "Không tự đặt thời hạn7/30 ngày/hạn mức hoàn",
+        "Nhận vật lý không đồng nghĩa hàng sẵn bán"
+      ],
+      "asis_state": "Manual simulated",
+      "asis_steps": [
+        "Khách hỏi đổi size, E05 tra đơn và E04 kiểm hàng/size còn; trao đổi và quyết định được ghi thủ công trong kịch bản.",
+        "Khi size L hết, shop phải hỏi lại lựa chọn; không có căn cứ hứa ngày có L.",
+        "Việc nhận về, kiểm hàng và xác nhận hoàn có thể rời nhau; không giả mọi ca đều khó hoặc đã có workflow số."
+      ],
+      "tobe_steps": [
+        "Ghi yêu cầu và liên kết đơn/dòng gốc, kiểm điều kiện; giữ cả trường hợp bị từ chối và lý do.",
+        "Nhận/kiểm/phân loại hàng về, giữ phần chờ kiểm/không đạt ngoài lượng bán.",
+        "Kiểm/giữ được SKU thay thế trước hứa; nếu hết, giải thích phương án chờ/mẫu khác/hoàn theo điều kiện và lấy lựa chọn rõ.",
+        "Người đủ quyền quyết định; thực hiện tác động kho/hoàn mock có nguồn, số còn được hoàn và chống lặp.",
+        "Core có thể ghi quyết định kiểm soát thủ công qua FR-020/022; workflow đổi/chênh lệch đầy đủ FR-021 thuộc sau core, không có nút tự động giả."
+      ],
+      "alternative": [
+        "Hàng không đủ điều kiện: ghi kết quả và thông báo rõ, không xóa yêu cầu để làm đẹp KPI.",
+        "Khách không đồng ý lựa chọn thay: giữ việc chờ hoặc kết quả từ chối theo policy sẽ chốt."
+      ],
+      "exceptions": [
+        "Thiếu người duyệt hợp lệ hoặc owner tự tạo/tự kiểm bằng account khác: dừng/ghi giới hạn, không giả maker-checker.",
+        "Hoàn chưa rõ/lặp hoặc hàng thay vừa hết: tra lại nguồn và chưa hứa hoàn tất."
+      ],
+      "postconditions": [
+        "Mọi yêu cầu nhận có nguồn và kết quả/việc chờ",
+        "Hàng/tiền không tác động sớm hoặc lặp, nghĩa vụ chưa xong được giữ"
+      ],
+      "rule_notes": [
+        "CFX-005 là khuyến nghị, chưa policy đã duyệt; consent không thay việc đủ điều kiện/thẩm quyền.",
+        "Số kiểm nhận và giao dịch hoàn tách riêng; hoàn không tự cộng tồn."
+      ],
+      "pain_points": [
+        "PP-001",
+        "PP-008",
+        "PP-009"
+      ],
+      "improvements": [
+        "Không hứa đổi size hết",
+        "Tách hàng quay về, kiểm đạt và tiền hoàn theo căn cứ"
+      ],
+      "requirements": [
+        "FR-020",
+        "FR-021",
+        "FR-022",
+        "FR-010",
+        "NFR-001",
+        "NFR-002",
+        "NFR-004",
+        "FR-031"
+      ],
+      "objectives": [
+        "BO-001",
+        "BO-008",
+        "BO-009"
+      ],
+      "open_questions": [
+        "OQ-006",
+        "OQ-007",
+        "OQ-010",
+        "OQ-019"
+      ],
+      "sources": [
+        "../02-requirement-elicitation/interviews/INT-004.md#ans-004-09",
+        "../02-requirement-elicitation/REQUIREMENT_CONFLICT_RESOLUTION.md#cfx-005",
+        "../02-requirement-elicitation/SURVEY_RESULTS.md#svf-010"
+      ]
+    },
+    {
+      "id": "PROC-011",
+      "name": "Nhập kho",
+      "owner": "SH-004",
+      "actors": [
+        "SH-004",
+        "SH-002",
+        "SH-001"
+      ],
+      "objective": "Ghi đúng thực nhận/đạt/cách ly/thiếu theo SKU với chứng từ, không biến hàng đang về thành có sẵn.",
+      "trigger": "Có lô giao và chứng từ cần đối chiếu hoặc bổ sung hàng theo nhu cầu.",
+      "inputs": [
+        "Chứng từ/PO tham chiếu nếu có",
+        "Kết quả đếm/kiểm từng SKU",
+        "Quyền quyết định chênh lệch"
+      ],
+      "outputs": [
+        "Phiếu thực nhận và phần đạt/cách ly/thiếu",
+        "Biến động kho có nguồn",
+        "Việc xử lý lệch và thông tin lượng đang về còn lại"
+      ],
+      "preconditions": [
+        "SKU đã định danh ở PROC-012",
+        "Nhà cung cấp là nguồn chứng từ thủ công, không có API production trong scope"
+      ],
+      "asis_state": "Manual simulated",
+      "asis_steps": [
+        "E04 nhận phiếu và đếm/kiểm theo mẫu, màu, size; ghi Excel/phiếu thủ công.",
+        "Ca dựng dự kiến10/thực9 gồm8 đạt1 lỗi/1 thiếu phải được phản ánh riêng.",
+        "Copy lượng10 từ phiếu hoặc coi9 vật lý là9 bán được sẽ làm sai nguồn tồn; không gọi đây là số lệch thực địa."
+      ],
+      "tobe_steps": [
+        "Tra SKU/chứng từ nguồn và ghi lượng thực nhận, không sửa phiếu gốc để che thiếu.",
+        "Tách phần đạt/cách ly/thiếu, tạo biến động một lần có tham chiếu.",
+        "Gửi chênh lệch/đề nghị điều chỉnh tới người đủ quyền; phần chờ kiểm không vào lượng bán.",
+        "Quản trị NCC/PO và cảnh báo nhập lại đầy đủ nối sau core; đơn mua chưa nhận không tạo lượng sẵn bán."
+      ],
+      "alternative": [
+        "Nhận nhiều đợt: giữ tham chiếu và lượng còn lại, không nhập trùng cả lô.",
+        "Không có PO số ở core: dùng chứng từ nguồn có căn cứ; không giả module mua đã có."
+      ],
+      "exceptions": [
+        "Sai SKU/thiếu mã/ảnh không rõ: cách ly kiểm, không tự gán mẫu gần giống.",
+        "Gửi lại phiếu hoặc thiếu reviewer: kiểm hiệu ứng đã có/giữ chờ, không cộng lần nữa."
+      ],
+      "postconditions": [
+        "8 đạt+1 lỗi+1 thiếu=10 dự kiến;9 thực có trong ví dụ, chưa phải toàn kho",
+        "Nguồn lượng tăng và việc lệch truy được"
+      ],
+      "rule_notes": [
+        "Số dự kiến/thực nhận/đạt/cách ly là các khái niệm khác nhau.",
+        "Hạn mức/ủy quyền điều chỉnh còn OQ-006; không tự sửa tồn chỉ để khớp phiếu."
+      ],
+      "pain_points": [
+        "PP-001",
+        "PP-005",
+        "PP-009"
+      ],
+      "improvements": [
+        "Chỉ đưa phần được bán vào lượng phù hợp",
+        "Theo dõi nguồn nhận/đang về thay một số tổng không giải thích được"
+      ],
+      "requirements": [
+        "FR-023",
+        "FR-024",
+        "FR-025",
+        "FR-035",
+        "FR-036",
+        "NFR-002",
+        "NFR-004"
+      ],
+      "objectives": [
+        "BO-001",
+        "BO-005",
+        "BO-009"
+      ],
+      "open_questions": [
+        "OQ-006",
+        "OQ-010",
+        "OQ-017"
+      ],
+      "sources": [
+        "../02-requirement-elicitation/interviews/INT-004.md#ans-004-01",
+        "../02-requirement-elicitation/OBSERVATION_NOTES.md#obs-006",
+        "../01-project-initiation/PROJECT_SCOPE.md"
+      ]
+    },
+    {
+      "id": "PROC-012",
+      "name": "Quản lý sản phẩm",
+      "owner": "SH-002",
+      "actors": [
+        "SH-002",
+        "SH-003",
+        "SH-004",
+        "SH-009"
+      ],
+      "objective": "Giữ dữ liệu mẫu/SKU/ảnh/bảng đo có nguồn và quyền, thay đổi không phá lịch sử giao dịch.",
+      "trigger": "Thêm/sửa/ngừng mẫu hoặc cần chỉnh dữ liệu/ảnh/size guide.",
+      "inputs": [
+        "Thông tin mẫu/màu/size/mã",
+        "Ảnh/bảng đo có nguồn/quyền",
+        "Quyền quản trị và dữ liệu liên quan đã phát sinh"
+      ],
+      "outputs": [
+        "Catalogue/SKU hiện hành",
+        "Nguồn/credit và lịch sử thay đổi",
+        "Mẫu ngừng bán vẫn giữ tham chiếu lịch sử"
+      ],
+      "preconditions": [
+        "Chưa có catalogue/asset hãng được xác nhận thật",
+        "Một nguồn định danh sản phẩm dùng chung các kênh"
+      ],
+      "asis_state": "Manual simulated",
+      "asis_steps": [
+        "Thông tin nằm ở bảng ghi/ảnh bài đăng/nhãn; nhân viên phải phân biệt mẫu gần giống.",
+        "Bảng size hoặc giá sửa ở một chỗ có thể chưa tới phiếu/bài đăng khác.",
+        "Chưa có workflow CMS MODEVA hoặc quyền ảnh được kiểm thực tế."
+      ],
+      "tobe_steps": [
+        "Chuẩn hóa mã mẫu/SKU và thuộc tính thực kinh doanh, không tự sinh mọi tổ hợp.",
+        "Quản lý ảnh/size guide/credit, giá trị hiện hành theo quyền; kiểm thiếu/trùng và nguồn.",
+        "Ngừng hiển thị/bán phù hợp nhưng không xóa quan hệ đơn/kho; snapshot đơn cũ không bị đè.",
+        "Bộ sưu tập/media mở rộng và moderation review là phần bổ trợ full scope, cần điều kiện quyền/eligibility riêng."
+      ],
+      "alternative": [
+        "Mẫu mới thiếu ảnh có quyền hoặc số đo: giữ cần bổ sung, không công bố như đầy đủ.",
+        "Một size dùng nhiều mẫu: vẫn giữ số đo theo nguồn từng mẫu, không mặc định giống nhau."
+      ],
+      "exceptions": [
+        "Mã trùng/asset không có quyền: từ chối công bố hoặc chuyển kiểm.",
+        "Đổi/xóa SKU có giao dịch: giữ tham chiếu/historical trace, không làm mất dòng nguồn."
+      ],
+      "postconditions": [
+        "Dữ liệu hiện hành và lịch sử tách rõ",
+        "Asset công bố có nguồn/quyền đã được kiểm khi thực hiện"
+      ],
+      "rule_notes": [
+        "Không biến ảnh/nhãn giả lập thành dữ liệu thương hiệu đã xác nhận.",
+        "Review sau core vẫn giữ trong full scope; moderation không tự xóa đánh giá tiêu cực."
+      ],
+      "pain_points": [
+        "PP-001",
+        "PP-002",
+        "PP-007",
+        "PP-009"
+      ],
+      "improvements": [
+        "Giảm chọn nhầm mẫu/SKU",
+        "Không làm thay đổi giá/thuộc tính lịch sử chỉ vì sửa catalogue"
+      ],
+      "requirements": [
+        "FR-001",
+        "FR-033",
+        "FR-038",
+        "NFR-002",
+        "NFR-014"
+      ],
+      "objectives": [
+        "BO-001",
+        "BO-002",
+        "BO-007",
+        "BO-009"
+      ],
+      "open_questions": [
+        "OQ-006",
+        "OQ-017",
+        "OQ-024"
+      ],
+      "sources": [
+        "../02-requirement-elicitation/interviews/INT-004.md#ans-004-02",
+        "../02-requirement-elicitation/interviews/INT-003.md#ans-003-09",
+        "../01-project-initiation/PROJECT_SCOPE.md"
+      ]
+    },
+    {
+      "id": "PROC-013",
+      "name": "Quản lý khuyến mãi",
+      "owner": "SH-001",
+      "actors": [
+        "SH-001",
+        "SH-002",
+        "SH-003",
+        "SH-006",
+        "SH-009"
+      ],
+      "objective": "Áp dụng cùng điều kiện giá/ưu đãi và giải thích tổng, kiểm lượt dùng và giữ căn cứ xử lý hoàn.",
+      "trigger": "Tạo/sửa chương trình hoặc khách thử mã, xác nhận mua, hủy/hoàn tác động lượt dùng.",
+      "inputs": [
+        "Điều kiện chương trình/giỏ/khách",
+        "Thời hạn/minimum/cap/quota",
+        "Bảng tương thích và quyền quyết định chưa chốt"
+      ],
+      "outputs": [
+        "Quyết định giá/giảm/phí/tổng có căn cứ",
+        "Lượt dùng/khôi phục đúng điều kiện",
+        "Lý do từ chối hoặc việc cần duyệt"
+      ],
+      "preconditions": [
+        "Một mã cấp đơn/core là khuyến nghị Proposed, không policy đã được duyệt",
+        "Cần đặc tả thứ tự/cơ sở tính/làm tròn/hoàn"
+      ],
+      "asis_state": "Manual simulated",
+      "asis_steps": [
+        "Khách đưa mã/ảnh chương trình; nhân viên tra điều kiện và tính/báo tổng thủ công.",
+        "Nếu có hai mã hoặc giá bài đăng khác, phải hỏi quản lý/owner thay vì cộng tùy ý.",
+        "Chưa có engine/quota MODEVA đang chạy hoặc số thiệt hại do ưu đãi đã đo."
+      ],
+      "tobe_steps": [
+        "Người đủ quyền cấu hình/hiệu lực/ngừng chương trình có lịch sử.",
+        "Kiểm điều kiện/tương thích/giới hạn; core một mã cấp đơn, hiển thị rõ phần giảm và lý do mã bị từ chối.",
+        "Cam kết lượt dùng theo ranh giới nhất quán; nhận lặp/hủy/hoàn không tự khôi phục nhiều lần.",
+        "Giữ snapshot quyết định giá; full scope vẫn làm stacking FR-041 qua bảng tổ hợp/ thứ tự/cap và phân bổ hoàn."
+      ],
+      "alternative": [
+        "Không dùng ưu đãi: vẫn có tổng tiền hàng/phí rõ.",
+        "Hai mã không tương thích: giải thích phương án được phép để khách chọn, không tự áp phương án bất lợi không báo."
+      ],
+      "exceptions": [
+        "Quota cuối có hai yêu cầu hoặc kết quả chưa rõ: không cho vượt/khôi phục lặp.",
+        "Giá/catalogue đổi sau chốt: giữ căn cứ cũ, sửa có quyền nếu thực sự cần."
+      ],
+      "postconditions": [
+        "Tổng và lượt dùng giải thích được theo policy sẽ chốt",
+        "Không có giảm ngoài quyền hoặc sửa lịch sử ngầm"
+      ],
+      "rule_notes": [
+        "Ví dụ riêng:400.000đ ×15%=60.000đ, cap50.000đ →350.000đ; mã khác giảm30.000đ →370.000đ.",
+        "Không tự cộng thành320.000đ trong core; phí/thuế/làm tròn/khôi phục chưa phải policy cố định."
+      ],
+      "pain_points": [
+        "PP-007",
+        "PP-002",
+        "PP-009"
+      ],
+      "improvements": [
+        "Một quyết định giá có thể giải thích giữa các kênh",
+        "Giữ stacking trong full scope mà không cho cộng mã tùy tiện"
+      ],
+      "requirements": [
+        "FR-017",
+        "FR-018",
+        "FR-019",
+        "FR-041",
+        "NFR-003",
+        "NFR-005",
+        "NFR-012"
+      ],
+      "objectives": [
+        "BO-002",
+        "BO-007",
+        "BO-009"
+      ],
+      "open_questions": [
+        "OQ-003",
+        "OQ-004",
+        "OQ-006",
+        "OQ-019"
+      ],
+      "sources": [
+        "../02-requirement-elicitation/REQUIREMENT_CONFLICT_RESOLUTION.md#cfx-004",
+        "../02-requirement-elicitation/OBSERVATION_NOTES.md#obs-005",
+        "../02-requirement-elicitation/SURVEY_RESULTS.md#svf-008"
+      ]
+    },
+    {
+      "id": "PROC-014",
+      "name": "Báo cáo doanh thu quản trị",
+      "owner": "SH-002",
+      "actors": [
+        "SH-001",
+        "SH-002",
+        "SH-005",
+        "SH-004"
+      ],
+      "objective": "Tổng hợp/đối chiếu số bán và tiền theo nguồn/kỳ/công thức thống nhất, không coi tiền COD về là doanh thu mặc định.",
+      "trigger": "Owner/manager cần xem hoặc chốt kỳ quản trị và kiểm chênh lệch.",
+      "inputs": [
+        "Dòng đơn/giảm/hủy/trả/hoàn",
+        "Giao dịch tiền/COD/phí và nguồn kỳ",
+        "Định nghĩa chỉ tiêu/cut-off và dữ liệu thiếu"
+      ],
+      "outputs": [
+        "Số tổng và dòng nguồn đối chiếu được",
+        "Danh sách chờ/thiếu/chênh lệch",
+        "Dashboard/export full scope theo quyền",
+        "Coverage và công thực đo nếu có"
+      ],
+      "preconditions": [
+        "Công thức/cut-off vẫn OQ-005",
+        "6 giờ baseline và1 giờ target là giả định, không actual"
+      ],
+      "asis_state": "Manual simulated",
+      "asis_steps": [
+        "Manager gom phiếu/Excel và bảng thu hộ, so số tổng bằng tay trong kịch bản.",
+        "Đơn giao D1 nhưng COD chuyển D3 dễ bị so khác kỳ; phí chưa tách có thể bị hiểu là thiếu tiền.",
+        "Chưa có dataset thật để xác nhận thời gian báo cáo hoặc sản phẩm bán chạy."
+      ],
+      "tobe_steps": [
+        "Dùng định nghĩa số/kỳ/nguồn đã được thống nhất sau refinement, giữ mốc xảy ra và ghi nhận riêng.",
+        "Đối chiếu đơn–giao–thu–hoàn, phân biệt giá trị hàng và tiền ròng, hiển thị phần thiếu/chờ thay zero.",
+        "Cho drill-down dòng nguồn; kiểm độc lập tổng trước dùng quyết định.",
+        "Dashboard ngày/tháng/năm, chỉ số đầy đủ và export Excel/CSV nối sau core, phải dùng cùng định nghĩa; bảo vệ file xuất và quyền dữ liệu."
+      ],
+      "alternative": [
+        "Chưa đủ nguồn: báo chưa đo/chưa chốt số và coverage, không điền target làm actual.",
+        "Chênh lệch giải thích được bởi phí/khác kỳ thì giữ lời giải có nguồn, không tự quy thất thoát."
+      ],
+      "exceptions": [
+        "Hoàn khác kỳ, dòng lặp hoặc thiếu sự kiện: đưa vào đối chiếu, không âm thầm loại khỏi mẫu số.",
+        "Xuất dữ liệu trái quyền hoặc chuỗi có ký tự công thức: kiểm quyền/định dạng phù hợp, không thực thi ngoài ý muốn."
+      ],
+      "postconditions": [
+        "Số có công thức/nguồn/coverage và phần chưa rõ được công bố",
+        "Không tuyên bố chuẩn kế toán/thuế pháp định hoặc đạt KPI từ fixture"
+      ],
+      "rule_notes": [
+        "Ví dụ dựng:350.000đ phải thu−25.000đ phí=325.000đ chuyển ròng; ngày giao khác ngày tiền về.",
+        "So thời gian công chủ động, chờ và tổng trôi qua riêng; không lấy155 giây dựng cảnh làm baseline."
+      ],
+      "pain_points": [
+        "PP-004",
+        "PP-005",
+        "PP-009"
+      ],
+      "improvements": [
+        "Một định nghĩa số nguồn dùng cho báo cáo/biểu đồ/export",
+        "Có cách kiểm thiếu và khác kỳ thay đối chiếu số tổng đơn lẻ"
+      ],
+      "requirements": [
+        "FR-026",
+        "FR-027",
+        "FR-028",
+        "FR-037",
+        "FR-040",
+        "NFR-010",
+        "NFR-012",
+        "NFR-015",
+        "TR-004"
+      ],
+      "objectives": [
+        "BO-004",
+        "BO-005",
+        "BO-009"
+      ],
+      "open_questions": [
+        "OQ-005",
+        "OQ-008",
+        "OQ-009",
+        "OQ-011",
+        "OQ-012",
+        "OQ-021"
+      ],
+      "sources": [
+        "../02-requirement-elicitation/interviews/INT-001.md#ans-001-04",
+        "../02-requirement-elicitation/OBSERVATION_NOTES.md#obs-007",
+        "../01-project-initiation/SUCCESS_METRICS.md"
+      ]
+    },
+    {
+      "id": "PROC-015",
+      "name": "Bán hàng tại cửa hàng",
+      "owner": "SH-003",
+      "actors": [
+        "SH-003",
+        "SH-004",
+        "SH-002",
+        "SH-006"
+      ],
+      "objective": "Khép ca mua quầy đơn giản nhưng dùng chung giá/tồn/quyền với từ xa, không hi sinh kiểm soát để nhanh.",
+      "trigger": "Khách tại quầy chọn mua và yêu cầu thanh toán/nhận hàng.",
+      "inputs": [
+        "Lựa chọn SKU/số lượng",
+        "Dữ liệu khách đủ/ẩn danh và giá/voucher",
+        "Lượng có thể hứa, phương thức thu mô phỏng"
+      ],
+      "outputs": [
+        "Đơn quầy/phiếu thu/giao có nguồn",
+        "Tác động tồn đúng một lần",
+        "Kết quả chưa rõ/ngoại lệ được bàn giao"
+      ],
+      "preconditions": [
+        "POS TO-BE không là sổ tồn riêng",
+        "Ca thường lệ không bắt mọi nhân viên/khách qua phê duyệt nhiều tầng"
+      ],
+      "asis_state": "Manual simulated",
+      "asis_steps": [
+        "Khách xem/thử, E02 đối chiếu đúng áo đen M giá250.000đ trong ca thuận lợi dựng.",
+        "Khách xác nhận một chiếc, ghi bán/thu và giao; không cần hỏi lại hoặc reviewer ở ca này.",
+        "Cuối ca chuyển phiếu; ca SKU cuối đồng thời social hoặc mạng/kết quả chưa rõ phải kiểm riêng, chưa có POS MODEVA hiện tại."
+      ],
+      "tobe_steps": [
+        "Nhân viên tra đúng SKU, ghi dữ liệu cần thiết hoặc khách ẩn danh hợp lệ.",
+        "Dùng cùng giá/voucher và điểm cam kết PROC-007; kiểm quota, xác nhận tổng trước thu.",
+        "Ghi đơn/thu mô phỏng và giao quầy theo quyền, lưu biến động/audit phù hợp.",
+        "Nếu cần sửa/hủy/đổi, liên kết hồ sơ gốc và đi đúng quy trình tương ứng; cuối ca bàn giao khoản/việc chờ."
+      ],
+      "alternative": [
+        "Không ưu đãi/không tài khoản khách: giữ luồng thường lệ ngắn với dữ liệu tối thiểu.",
+        "Khách đổi ý trước hoàn tất: cập nhật kết quả/nhả theo căn cứ, không xóa dấu vết."
+      ],
+      "exceptions": [
+        "Quầy và social tranh SKU cuối: cùng kiểm nguồn, không mặc định quầy thắng.",
+        "Mất mạng/kết quả không rõ: tra tham chiếu, không hứa bán offline hoặc ghi thu/giao lặp."
+      ],
+      "postconditions": [
+        "Một giao dịch có căn cứ và lượng/tiền nhất quán hoặc việc chờ rõ",
+        "Không thêm lời hứa/kho riêng cho quầy"
+      ],
+      "rule_notes": [
+        "Vai trò E02/E03 không là hai nguồn tồn; chỉ có chủ shop+năm nhân viên.",
+        "Khách quầy ẩn danh tách mẫu định danh BO-006 nhưng không mất tổng đơn kiểm soát."
+      ],
+      "pain_points": [
+        "PP-001",
+        "PP-002",
+        "PP-003",
+        "PP-007"
+      ],
+      "improvements": [
+        "Giữ điểm tốt của ca quầy thuận lợi",
+        "POS và website dùng chung kiểm soát thay hai sổ tồn/giá"
+      ],
+      "requirements": [
+        "FR-011",
+        "FR-004",
+        "FR-006",
+        "FR-010",
+        "FR-012",
+        "FR-018",
+        "NFR-008",
+        "NFR-009"
+      ],
+      "objectives": [
+        "BO-001",
+        "BO-002",
+        "BO-003",
+        "BO-007"
+      ],
+      "open_questions": [
+        "OQ-001",
+        "OQ-002",
+        "OQ-004",
+        "OQ-014"
+      ],
+      "sources": [
+        "../02-requirement-elicitation/OBSERVATION_NOTES.md#obs-001",
+        "../02-requirement-elicitation/interviews/INT-003.md#ans-003-01",
+        "../01-project-initiation/PROJECT_SCOPE.md"
+      ]
+    }
+  ]
+}

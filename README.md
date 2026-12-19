@@ -2,7 +2,7 @@
 
 A simulated software development project for a **Business Analyst Intern portfolio**, focused on business analysis, requirements traceability, and evidence-based delivery.
 
-**Current status:** Phase 1 and Phase 2 through P02-05 have completed internal deliverables and review. The catalogue contains 80 simulated requirements (10 BR, 9 SHR, 41 FR, 15 NFR, 5 TR): 21 Proposed and 59 Needs clarification. All 12 Phase 2 artifact types are present, with 24 open-question records (8 partially clarified, 16 Open, none Closed). Core priorities and capacity remain proposed; business assumptions and outcomes remain unverified. P03-01, application development, product testing, and the Phase 8 gate have not started; there is no live demo yet.
+**Current status:** Phase 1 and Phase 2 through P02-05 have completed internal deliverables and review. The catalogue contains 80 simulated requirements (10 BR, 9 SHR, 41 FR, 15 NFR, 5 TR): 21 Proposed and 59 Needs clarification. All 12 Phase 2 artifact types are present, with 24 open-question records (8 partially clarified, 16 Open, none Closed). Core priorities and capacity remain proposed; business assumptions and outcomes remain unverified. P03-01 process analysis is in progress. Application development, product testing, and the Phase 8 gate have not started; there is no live demo yet.
 
 MODEVA is a fictional Vietnamese fashion store. The project will examine fragmented sales channels, inventory by size and color, order handling, promotions, returns, and management reporting. Stakeholders, survey data, and business figures will be explicitly identified as simulated.
 

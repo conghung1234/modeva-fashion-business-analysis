@@ -1,6 +1,6 @@
 # Điểm tiếp tục
 
-Phase 1 và Phase 2 (đến P02-05) đã đủ đầu ra/review nội bộ. P03-01 chưa bắt đầu, chờ yêu cầu mới. Giữ đầy đủ câu hỏi/transcript/biên bản theo prompt và nhãn mô phỏng; không rewrite lịch sử hoặc gọi fixture là dữ liệu doanh nghiệp thật.
+Phase 1 và Phase 2 (đến P02-05) đã đủ đầu ra/review nội bộ. P03-01 đang thực hiện theo yêu cầu mới: nhóm register/analysis đã soạn, còn GAP/persona/journey/boundary/context và review. Nếu tiếp tục giữa lượt, kiểm Git/TASKS để làm nốt đúng P03-01. Giữ đầy đủ câu hỏi/transcript/biên bản theo prompt và nhãn mô phỏng; không rewrite lịch sử hoặc gọi fixture là dữ liệu doanh nghiệp thật.
 
 Đọc PROGRESS/TASKS/DECISION_LOG/ASSUMPTIONS/PROJECT_PLAN, Scope/BO, Elicitation Plan, sáu INT/ba MTG, năm CFX, survey/OBS/WKS/PP, CANDIDATE_SOURCE_MAP, REQUIREMENTS_CATALOGUE.md, requirements-catalogue.csv, MOSCOW_PRIORITIZATION.md, OPEN_QUESTIONS_LOG.md và REVIEW_P02_05 trước khi tiếp tục. Kiểm Git để không làm lại phần đã xong.
 
