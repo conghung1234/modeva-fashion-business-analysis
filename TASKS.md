@@ -1,6 +1,6 @@
 # Checklist phần hiện hành
 
-## P01-01 — Đang thực hiện
+## P01-01 — Hoàn thành đầu ra và review nội bộ
 
 - [x] Đọc prompt, trạng thái repository và chỉ dẫn hiện hành.
 - [x] Xác định bối cảnh và quy mô, phân biệt giả định/nguồn tham khảo.
@@ -8,11 +8,13 @@
 - [x] Soạn PROBLEM_STATEMENT.md với nguyên nhân ứng viên và 5 Whys.
 - [x] Soạn BUSINESS_OBJECTIVES.md với 9 BO có cách đo và thời hạn.
 - [x] Cập nhật giả định và quyền Git mới nhất.
-- [ ] Soạn PROJECT_CHARTER.md.
-- [ ] Soạn BUSINESS_CASE.md, kiểm tra số học và độ nhạy.
-- [ ] Soạn PROJECT_SCOPE.md, gồm In Scope & Out of Scope.
-- [ ] Rà soát đủ đầu ra, tính nhất quán và link nội bộ.
-- [ ] Cập nhật trạng thái cuối và xác minh push các nhóm đã hoàn thành.
+- [x] Soạn PROJECT_CHARTER.md.
+- [x] Soạn BUSINESS_CASE.md, kiểm tra số học và độ nhạy.
+- [x] Soạn PROJECT_SCOPE.md, gồm In Scope & Out of Scope.
+- [x] Rà soát đủ đầu ra, tính nhất quán và link nội bộ.
+- [x] Cập nhật trạng thái cuối và xác minh push nhóm A (52ce1a5) / B (9a656c7).
+
+Bản ghi review và cập nhật trạng thái được lưu thành nhóm riêng sau A/B; xác minh commit/remote mới nhất bằng Git khi tiếp tục. Không đồng nhất review tài liệu với nghiệm thu khách hàng hoặc đạt KPI kinh doanh.
 
 ## Những phần tiếp theo — Chưa bắt đầu
 
