@@ -24,4 +24,6 @@ Tại kết thúc P01-02 không có blocker cho P01-03; lịch ca, ủy quyền,
 
 ## P01-03 — Đang thực hiện
 
-Theo yêu cầu mới, đang hoàn thiện bảy tài liệu kế hoạch/khả thi. Đầu phiên Git sạch, HEAD local/remote cùng `95ea860237043a13f7c5e6bd8fc4a2420278329a`. Nhóm A đã soạn WBS 19 work package và Timeline theo khoảng effort/công suất, đang kiểm tra trước commit/push. Chưa tạo Risk Register, Assumptions & Constraints chi tiết, Success Metrics, Glossary hoặc Feasibility của phần này. P02-01 chưa bắt đầu.
+Theo yêu cầu mới, đang hoàn thiện bảy tài liệu kế hoạch/khả thi. Đầu phiên Git sạch, HEAD local/remote cùng `95ea860237043a13f7c5e6bd8fc4a2420278329a`. Nhóm A: WBS 19 work package và Timeline đã kiểm số học/phụ thuộc và push [6ba9d73](https://github.com/conghung1234/modeva-fashion-business-analysis/commit/6ba9d731e2afc324e1da7c170f9b3b95baff0a0d), local/remote cùng SHA sau push.
+
+Nhóm B đã soạn Risk Register (14 risk Open và một issue môi trường đã biết) cùng Assumptions & Constraints (cách kiểm ASM, 10 CON và dependency); đang kiểm trước commit/push. Success Metrics, Glossary và Feasibility của phần này chưa tạo. P02-01 chưa bắt đầu.
