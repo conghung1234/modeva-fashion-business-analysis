@@ -15,3 +15,5 @@ Sổ gồm quyết định quản lý thực thi và đề xuất nghiệp vụ 
 | DEC-009 | 2026-12-19 | Người dùng cho phép thực thi P01-01 bằng dữ liệu mô phỏng sát tình huống cửa hàng nhỏ. | Phải giải thích căn cứ giả định và tránh trình bày dữ liệu mô phỏng như dữ liệu thu thập thật. |
 | DEC-010 | 2026-12-19 | Người dùng cho phép lại commit và push từng nhóm đầu ra đã kiểm tra, không chờ hết lượt. | Thay thế giới hạn Git ở DEC-008 cho các công việc được giao tiếp theo; không mở rộng phạm vi sang P01-02. |
 | DEC-011 | 2026-12-19 | Dùng một điểm tồn, khoảng 240 SKU và 400 yêu cầu mua/tháng làm kịch bản cơ sở. | Đơn giản hóa để phân tích sâu; đây là giả định, cần kiểm chứng trước áp dụng thật. |
+| DEC-012 | 2026-12-19 | Chọn phát triển tăng dần cho portfolio; nếu là cửa hàng thật ưu tiên khảo sát giải pháp sẵn có trước. | Business Case chưa chứng minh xây riêng vượt trội về kinh tế; mục đích học tập không thay thế business value. |
+| DEC-013 | 2026-12-19 | Ước lượng chi phí ban đầu chỉ cho core pilot, phần mở rộng chưa có tổng dự toán. | Tránh gán 400 giờ/48 triệu quy đổi cho toàn bộ hệ thống và hồ sơ có phạm vi lớn hơn. |

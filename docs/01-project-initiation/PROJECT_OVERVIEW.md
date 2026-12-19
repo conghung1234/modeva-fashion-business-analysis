@@ -20,7 +20,7 @@ Cần đánh giá riêng hai loại thành công: (1) chất lượng hồ sơ v
 | Nội dung | Kịch bản cơ sở | Căn cứ lựa chọn và giới hạn |
 |---|---|---|
 | Điểm bán | Một cửa hàng kèm khu chứa hàng, một nguồn tồn dùng chung | Giới hạn phù hợp dự án cá nhân; chưa quản lý chuyển kho nhiều chi nhánh (ASM-B01) |
-| Hàng hóa | 60 mẫu ban đầu, 8 danh mục, khoảng 240 SKU | Ví dụ 40 mẫu × 2 màu × 2 size + 20 mẫu × 2 màu × 2 size = 240 SKU; danh mục thực tế có thể phân bổ size khác, không ép mọi mẫu đủ mọi tổ hợp (ASM-B02) |
+| Hàng hóa | 60 mẫu ban đầu, 8 danh mục, khoảng 240 SKU | Ví dụ 40 mẫu × 1 màu × 3 size + 20 mẫu × 2 màu × 3 size = 240 SKU; danh mục thực tế có thể phân bổ size khác, không ép mọi mẫu đủ mọi tổ hợp (ASM-B02) |
 | Vận hành | Chủ cửa hàng và 5 nhân viên kiêm nhiệm; không giả định mỗi vai trò là một người riêng | Vai trò sẽ phân tích ở P01-02; chưa phỏng vấn hoặc phân công thật (ASM-B03) |
 | Khối lượng | 400 yêu cầu mua hợp lệ/tháng: 240 tại quầy, 160 từ Facebook/Instagram/tin nhắn | Khoảng 13 yêu cầu/ngày trên 30 ngày; đủ thể hiện xung đột kho nhưng không phải doanh nghiệp lớn (ASM-B04) |
 | Giỏ trung bình | 450.000 VNĐ tiền hàng/yêu cầu trước hủy/hoàn, không gồm phí giao hàng | Giá trị mô hình tính toán, không phải AOV doanh thu đã thực hiện hoặc số liệu ngành (ASM-B05) |
@@ -38,7 +38,7 @@ Dữ liệu đơn, tồn và trạng thái nằm rải rác khiến việc kiể
 
 P01-01 tạo nền tảng nghiệp vụ; stakeholder chi tiết ở P01-02, khả thi/timeline/risk register ở P01-03. Elicitation Phase 2 sẽ dùng các giả định hiện tại làm câu hỏi kiểm chứng, không được mô phỏng câu trả lời để tạo cảm giác đã xác nhận khách quan. Phase 8 là gate trước code; UI prototype hoặc tài liệu không được tính là chức năng đã triển khai.
 
-MVP là lát cắt ưu tiên để chứng minh luồng mua–giữ kho–thanh toán–xử lý đơn–báo cáo, nằm trong phạm vi đầy đủ của prompt. Tài liệu Project Scope thuộc nhóm đầu ra tiếp theo của P01-01 sẽ tách phạm vi MVP, phần hoàn thiện sau MVP và nội dung loại trừ; không lược bỏ yêu cầu chỉ vì chưa đưa vào lần phát hành đầu.
+MVP là lát cắt ưu tiên để chứng minh luồng mua–giữ kho–thanh toán–xử lý đơn–báo cáo, nằm trong phạm vi đầy đủ của prompt. [Project Scope](PROJECT_SCOPE.md) tách phạm vi MVP, phần hoàn thiện sau MVP và nội dung loại trừ; không lược bỏ yêu cầu chỉ vì chưa đưa vào lần phát hành đầu.
 
 ## Nguồn tham khảo nghiệp vụ công khai
 
@@ -47,7 +47,7 @@ MVP là lát cắt ưu tiên để chứng minh luồng mua–giữ kho–thanh 
 | ID | Nguồn | Nội dung tham khảo / cách sử dụng |
 |---|---|---|
 | SRC-001 | [Shopify — Variants](https://help.shopify.com/en/manual/products/variants) | Tổ hợp size/màu tạo thành biến thể. Áp dụng cách nhìn tồn theo biến thể; không áp đặt cấu trúc dữ liệu Shopify. |
-| SRC-002 | [Shopify — Inventory states](https://help.shopify.com/en/manual/inventory-and-locations/fundamentals/inventory-states) | Phân biệt tồn vật lý, lượng sẵn bán, đã cam kết, hàng không sẵn bán và hàng đang về. MODEVA cần xác định rõ cách cách ly hàng lỗi trước khi chốt công thức tồn. |
+| SRC-002 | [Shopify — Inventory states](https://help.shopify.com/en/manual/inventory-and-locations/fundamentals/inventory-states) | Phân biệt tồn vật lý, lượng sẵn bán, đã cam kết, hàng không sẵn bán và hàng đang về. MODEVA cần xác định cách ly hàng lỗi trước khi chốt công thức tồn. |
 | SRC-003 | [GHN — Quy trình gửi hàng](https://ghn.vn/pages/dich-vu-giao-hang) | Có bước giao hàng, thu hộ và đối soát. MODEVA tách theo dõi giao hàng khỏi tiền thu hộ; đây không phải cam kết tích hợp GHN thật. |
 
 ## Cách giải thích khi phỏng vấn
