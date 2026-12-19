@@ -33,3 +33,4 @@ Sổ gồm quyết định quản lý thực thi và đề xuất nghiệp vụ 
 | DEC-026 | 2026-12-19 | Thực hiện P02-02; tiếp tục áp dụng chỉ dẫn công bố mới nhất về giữ riêng toàn bộ nhóm tài liệu nguồn trực tiếp. | Chỉ push bản ghi tiến độ/review được phép, không đưa nội dung riêng qua ví dụ, dẫn nguồn chi tiết hoặc bản xuất; chưa làm phần sau. |
 
 | DEC-027 | 2026-12-19 | Chủ dự án yêu cầu trở lại prompt ban đầu: khôi phục và công bố đầy đủ câu hỏi, bản ghi mô phỏng và tài liệu nghiệp vụ liên quan. | Thay thế giới hạn giữ riêng ở DEC-025/026; khôi phục bằng commit mới, không sửa lịch sử. Chỉ thực hiện đến P02-02 trong lượt này. |
+| DEC-028 | 2026-12-19 | Thực hiện P02-03 theo yêu cầu mới: ba nguồn còn lại, hai biên bản và đủ năm conflict, công bố/commit/push từng nhóm đã kiểm tra. | Chưa làm P02-04; nguồn vẫn mô phỏng, không thay ASM thành actual hoặc ghi sign-off của khách hàng thật. |

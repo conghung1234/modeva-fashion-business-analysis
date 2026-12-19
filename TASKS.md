@@ -59,7 +59,17 @@ Bản ghi review/README/trạng thái là nhóm riêng sau hai nhóm nghiệp v�
 - [x] Review nguồn/ID/trạng thái, phân biệt mô phỏng với dữ liệu thực và nhu cầu ứng viên với requirement đã baseline.
 - [x] Cập nhật review/README/trạng thái cuối thành nhóm riêng; xác minh bằng Git sau push, không tự mở phần sau.
 
+## P02-03 — Đang thực hiện
+
+- [x] Đọc prompt, câu hỏi còn lại, nguồn cũ và kiểm Git local/remote.
+- [x] Soạn ba transcript còn lại, giữ đúng 12 câu chính/vai trò và tách lời mô phỏng/ghi chú BA.
+- [x] Bổ sung candidate/OQ có nguồn mới và giữ ID cũ.
+- [ ] Kiểm tra và push nhóm A nguồn/sơ đồ truy xuất.
+- [ ] Phân tích năm conflict đủ phương án, ưu/nhược, quyết định đề xuất và lý do; tạo MTG-002/003.
+- [ ] Cập nhật OQ/candidate theo quyết định đề xuất, không giả phê duyệt hoặc kiểm chứng dữ liệu thật; kiểm tra/push nhóm B.
+- [ ] Review cuối, đồng bộ Plan/README/trạng thái và push nhóm C.
+
 ## Phần tiếp theo
 
-- [ ] P02-03: nguồn mô phỏng kho/ORD/khách, biên bản 002/003 và giải quyết năm xung đột.
+- [ ] P02-04: survey/observation/workshop/pain point theo bộ prompt; chưa bắt đầu trong lượt này.
 - [ ] Các phần sau theo bộ prompt; chỉ mở khi chủ dự án yêu cầu. DEC-027 thay giới hạn giữ riêng trước đó.

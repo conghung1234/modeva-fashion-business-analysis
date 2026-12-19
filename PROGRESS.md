@@ -1,6 +1,6 @@
 # Tiến độ MODEVA
 
-Ngày cập nhật: 2026-12-19. **Phase 1, P02-01 và P02-02 đủ đầu ra/review nội bộ; P02-03 chưa bắt đầu.** Chỉ dẫn công bố hiện hành theo DEC-027: khôi phục cách làm đầy đủ theo prompt ban đầu, ghi rõ dữ liệu mô phỏng. Đây không phải phê duyệt khách hàng thật hoặc đủ điều kiện code trước gate Phase 8.
+Ngày cập nhật: 2026-12-19. **Phase 1, P02-01 và P02-02 đủ đầu ra/review nội bộ; P02-03 đang thực hiện theo yêu cầu mới.** Tiếp tục công bố đầy đủ theo prompt ban đầu, ghi rõ dữ liệu mô phỏng. Đây không phải phê duyệt khách hàng thật hoặc đủ điều kiện code trước gate Phase 8.
 
 Đã soạn Overview, Problem Statement và Business Objectives: 9 vấn đề PB liên kết 9 BO; các baseline được ghi rõ là giả định chưa đo. Đã tham khảo tài liệu chính thức Shopify về biến thể/trạng thái tồn và GHN về giao hàng–thu hộ–đối soát; không dùng các nguồn đó để chứng minh tỷ lệ lỗi hoặc hiệu quả của MODEVA.
 
@@ -51,3 +51,9 @@ Nhóm khôi phục đã push tại [18f312c](https://github.com/conghung1234/mod
 Đã kiểm và push MTG-001, Candidate Source Map và Open Questions Log tại [36eca6c](https://github.com/conghung1234/modeva-fashion-business-analysis/commit/36eca6cafc3cab5b9679cd5cb56d021343de7908), local/remote trùng sau push. Có sáu quyết định làm việc mô phỏng, năm action Planned, 18 CND Draft/Unprioritized và 18 OQ Open; liên kết hai chiều đoạn trả lời–candidate–OQ đã kiểm. Không gọi mô phỏng là dữ liệu doanh nghiệp thật; chưa baseline FR hoặc thay target BO. Các phần sau chưa bắt đầu; build/test sản phẩm/pilot vẫn Not Run.
 
 [Review P02-02](docs/project-control/REVIEW_P02_02.md) ghi phạm vi, kiểm tra và giới hạn. Nhóm review/README/trạng thái cuối được commit riêng; mã tự tham chiếu tra bằng Git log/remote sau push. Không có blocker để đề xuất P02-03 khi được yêu cầu; các nguồn kho/ORD/khách và năm conflict vẫn chưa thực hiện. Dừng ở đây, không tự mở phần sau.
+
+## P02-03 — Đang thực hiện
+
+Đầu phiên Git sạch; HEAD local/remote cùng `7fe43bd8e5a9519a3b2c121ac61f1a1172bb3b9b`. Người dùng yêu cầu giữ đủ nội dung và push từng nhóm đã kiểm tra.
+
+Nhóm A đã soạn INT-004/005/006 cho kho, xử lý đơn và khách, mỗi vai trò 12 cặp hỏi–đáp có ghi chú BA; file JSON nguồn được giữ để chỉnh sửa/đối chiếu. Candidate Source Map bổ sung ba nhu cầu thành 21 CND Draft/Unprioritized; OQ bổ sung hai vấn đề thành 20 Open, liên kết nguồn cả sáu transcript. Đang kiểm tra trước commit/push. Chưa có MTG-002/003 hoặc phân tích đủ năm conflict của phần này; P02-04 chưa bắt đầu.

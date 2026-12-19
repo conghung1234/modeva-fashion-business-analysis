@@ -3,21 +3,21 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-ELIC-003 |
-| Version / ngày | 0.1 / 2026-12-19 |
-| Phần | P02-02 |
-| Trạng thái | 18 vấn đề Open từ phân tích nguồn mô phỏng; chưa có xác nhận doanh nghiệp thật |
-| Revision | 0.1: điều chưa rõ, người cần tham vấn, mốc và tiêu chí đóng |
+| Version / ngày | 0.2 / 2026-12-19 |
+| Phần | P02-02 khởi tạo, P02-03 bổ sung |
+| Trạng thái | 20 vấn đề Open từ phân tích nguồn mô phỏng; chưa có xác nhận doanh nghiệp thật |
+| Revision | 0.1: 18 vấn đề ban đầu; 0.2: bổ sung nguồn và OQ-019/020, chưa đổi trạng thái |
 
 ## Quy tắc sử dụng
 
-Đây là những quyết định/thông tin nghiệp vụ cần làm rõ, không phải danh sách lỗi sản phẩm hoặc câu hỏi đã có đáp án. Nguồn là ba bản ghi mô phỏng có câu hỏi, câu trả lời và ghi chú BA tách biệt. Toàn bộ owner dưới đây là **vai trò đề xuất trong tình huống mô phỏng**, không phải người thật đã nhận deadline. Mốc là phần/gate phụ thuộc, chưa là ngày hẹn thật.
+Đây là những quyết định/thông tin nghiệp vụ cần làm rõ, không phải danh sách lỗi sản phẩm hoặc câu hỏi đã có đáp án. Nguồn là sáu bản ghi mô phỏng có câu hỏi, câu trả lời và ghi chú BA tách biệt. Toàn bộ owner dưới đây là **vai trò đề xuất trong tình huống mô phỏng**, không phải người thật đã nhận deadline. Mốc là phần/gate phụ thuộc, chưa là ngày hẹn thật.
 
 P02-02 chỉ nhận diện, chưa giải quyết đầy đủ năm xung đột thuộc P02-03. Mọi OQ hiện **Open**; chỉ đóng khi có kết luận có căn cứ, nguồn/decision, tác động và tài liệu được cập nhật. Nếu tiếp tục bằng mô phỏng, kết luận vẫn phải ghi mô phỏng, không xác nhận ASM thật. Target BO và các baseline Phase 1 giữ nguyên.
 
 <a id="oq-001"></a>
 ## OQ-001 — Thời điểm cam kết tồn và hết hạn giữ
 
-- **Nguồn:** [INT-001/01](interviews/INT-001.md#ans-001-01), [INT-001/05](interviews/INT-001.md#ans-001-05), [INT-003/04](interviews/INT-003.md#ans-003-04), [INT-003/05](interviews/INT-003.md#ans-003-05).
+- **Nguồn:** [INT-001/01](interviews/INT-001.md#ans-001-01), [INT-001/05](interviews/INT-001.md#ans-001-05), [INT-003/04](interviews/INT-003.md#ans-003-04), [INT-003/05](interviews/INT-003.md#ans-003-05), [INT-004/03](interviews/INT-004.md#ans-004-03), [INT-004/04](interviews/INT-004.md#ans-004-04), [INT-004/05](interviews/INT-004.md#ans-004-05), [INT-004/11](interviews/INT-004.md#ans-004-11), [INT-005/03](interviews/INT-005.md#ans-005-03), [INT-005/05](interviews/INT-005.md#ans-005-05), [INT-005/09](interviews/INT-005.md#ans-005-09), [INT-006/05](interviews/INT-006.md#ans-006-05), [INT-006/09](interviews/INT-006.md#ans-006-09), [INT-006/10](interviews/INT-006.md#ans-006-10).
 - **Cần làm rõ / ảnh hưởng:** mốc chuyển từ tư vấn sang hứa đúng SKU; điều kiện giữ/nhả, ưu tiên quầy-online và hàng chờ về. Chưa có TTL hoặc thứ tự ưu tiên được chốt; ảnh hưởng CND-002, BO-001.
 - **Owner và bên cần tham vấn:** SH-002 tổng hợp; SH-001 quyết định đề xuất, SH-003/004/005 cung cấp luồng.
 - **Mốc:** lấy thêm góc nhìn P02-03; kết luận cần trước đặc tả giữ kho Phase 4–5.
@@ -26,7 +26,7 @@ P02-02 chỉ nhận diện, chưa giải quyết đầy đủ năm xung đột t
 <a id="oq-002"></a>
 ## OQ-002 — Định nghĩa request hợp lệ và không đếm lặp
 
-- **Nguồn:** [INT-001/02](interviews/INT-001.md#ans-001-02), [INT-001/10](interviews/INT-001.md#ans-001-10), [INT-002/04](interviews/INT-002.md#ans-002-04), [INT-003/01](interviews/INT-003.md#ans-003-01), [INT-003/04](interviews/INT-003.md#ans-003-04).
+- **Nguồn:** [INT-001/02](interviews/INT-001.md#ans-001-02), [INT-001/10](interviews/INT-001.md#ans-001-10), [INT-002/04](interviews/INT-002.md#ans-002-04), [INT-003/01](interviews/INT-003.md#ans-003-01), [INT-003/04](interviews/INT-003.md#ans-003-04), [INT-005/03](interviews/INT-005.md#ans-005-03), [INT-006/01](interviews/INT-006.md#ans-006-01), [INT-006/03](interviews/INT-006.md#ans-006-03).
 - **Cần làm rõ / ảnh hưởng:** trường hợp hỏi giá, thiếu thông tin, nhắn lại, hết SKU trước tạo đơn và cùng ý định qua nhiều kênh; ảnh hưởng CND-001, KPI-001/002.
 - **Owner và bên cần tham vấn:** SH-002 cùng SH-003/005; BA đối chiếu định nghĩa BO.
 - **Mốc:** trước catalogue P02-05 và thiết kế dữ liệu đo.
@@ -35,7 +35,7 @@ P02-02 chỉ nhận diện, chưa giải quyết đầy đủ năm xung đột t
 <a id="oq-003"></a>
 ## OQ-003 — Trường được sửa theo mốc và điểm bàn giao
 
-- **Nguồn:** [INT-002/02](interviews/INT-002.md#ans-002-02), [INT-002/03](interviews/INT-002.md#ans-002-03), [INT-002/05](interviews/INT-002.md#ans-002-05), [INT-003/01](interviews/INT-003.md#ans-003-01), [INT-003/03](interviews/INT-003.md#ans-003-03), [INT-003/07](interviews/INT-003.md#ans-003-07), [INT-003/09](interviews/INT-003.md#ans-003-09).
+- **Nguồn:** [INT-002/02](interviews/INT-002.md#ans-002-02), [INT-002/03](interviews/INT-002.md#ans-002-03), [INT-002/05](interviews/INT-002.md#ans-002-05), [INT-003/01](interviews/INT-003.md#ans-003-01), [INT-003/03](interviews/INT-003.md#ans-003-03), [INT-003/07](interviews/INT-003.md#ans-003-07), [INT-003/09](interviews/INT-003.md#ans-003-09), [INT-004/03](interviews/INT-004.md#ans-004-03), [INT-004/12](interviews/INT-004.md#ans-004-12), [INT-005/02](interviews/INT-005.md#ans-005-02), [INT-005/03](interviews/INT-005.md#ans-005-03), [INT-005/07](interviews/INT-005.md#ans-005-07), [INT-005/12](interviews/INT-005.md#ans-005-12), [INT-006/06](interviews/INT-006.md#ans-006-06).
 - **Cần làm rõ / ảnh hưởng:** sửa lỗi gõ khác đổi SKU/giá/địa chỉ; cập nhật phiếu đã soạn/gửi; ai đang phụ trách khi đổi ca; ảnh hưởng CND-003/004/006.
 - **Owner và bên cần tham vấn:** SH-002; SH-003/004/005 và SH-001 với ngoại lệ giá/tiền.
 - **Mốc:** bổ sung P02-03; chốt điều kiện trong UC/permission Phase 4.
@@ -44,7 +44,7 @@ P02-02 chỉ nhận diện, chưa giải quyết đầy đủ năm xung đột t
 <a id="oq-004"></a>
 ## OQ-004 — Giá có hiệu lực, cộng dồn ưu đãi và ngoại lệ
 
-- **Nguồn:** [INT-001/06](interviews/INT-001.md#ans-001-06), [INT-003/06](interviews/INT-003.md#ans-003-06), [INT-003/09](interviews/INT-003.md#ans-003-09).
+- **Nguồn:** [INT-001/06](interviews/INT-001.md#ans-001-06), [INT-003/06](interviews/INT-003.md#ans-003-06), [INT-003/09](interviews/INT-003.md#ans-003-09), [INT-006/04](interviews/INT-006.md#ans-006-04).
 - **Cần làm rõ / ảnh hưởng:** phân biệt giá chương trình với voucher, giới hạn giảm/quota/cộng dồn, giá bài đăng và giá đã chốt; ảnh hưởng CND-005/006, BO-007.
 - **Owner và bên cần tham vấn:** SH-001 quyết định đề xuất, SH-002/003/005 phân tích cách áp dụng.
 - **Mốc:** conflict review P02-03; decision table đầy đủ Phase 5.
@@ -53,7 +53,7 @@ P02-02 chỉ nhận diện, chưa giải quyết đầy đủ năm xung đột t
 <a id="oq-005"></a>
 ## OQ-005 — Công thức báo cáo và kỳ ghi nhận
 
-- **Nguồn:** [INT-001/04](interviews/INT-001.md#ans-001-04), [INT-002/08](interviews/INT-002.md#ans-002-08).
+- **Nguồn:** [INT-001/04](interviews/INT-001.md#ans-001-04), [INT-002/08](interviews/INT-002.md#ans-002-08), [INT-005/01](interviews/INT-005.md#ans-005-01), [INT-005/04](interviews/INT-005.md#ans-005-04), [INT-005/08](interviews/INT-005.md#ans-005-08).
 - **Cần làm rõ / ảnh hưởng:** mốc ghi nhận bán quản trị, hủy/hoàn/giảm/ship, hoàn tiền khác kỳ và đối soát COD; ảnh hưởng CND-008/013, BO-005.
 - **Owner và bên cần tham vấn:** SH-002 chuẩn bị ví dụ, SH-001 quyết định nhu cầu quản trị; SH-005 bổ sung tham chiếu.
 - **Mốc:** trước công thức chỉ số Phase 5 và thiết kế báo cáo.
@@ -62,7 +62,7 @@ P02-02 chỉ nhận diện, chưa giải quyết đầy đủ năm xung đột t
 <a id="oq-006"></a>
 ## OQ-006 — Phân quyền theo nhiệm vụ và người thay ca
 
-- **Nguồn:** [INT-001/07](interviews/INT-001.md#ans-001-07), [INT-001/11](interviews/INT-001.md#ans-001-11), [INT-002/01](interviews/INT-002.md#ans-002-01), [INT-002/03](interviews/INT-002.md#ans-002-03), [INT-002/07](interviews/INT-002.md#ans-002-07), [INT-003/07](interviews/INT-003.md#ans-003-07).
+- **Nguồn:** [INT-001/07](interviews/INT-001.md#ans-001-07), [INT-001/11](interviews/INT-001.md#ans-001-11), [INT-002/01](interviews/INT-002.md#ans-002-01), [INT-002/03](interviews/INT-002.md#ans-002-03), [INT-002/07](interviews/INT-002.md#ans-002-07), [INT-003/07](interviews/INT-003.md#ans-003-07), [INT-004/01](interviews/INT-004.md#ans-004-01), [INT-004/06](interviews/INT-004.md#ans-004-06), [INT-004/07](interviews/INT-004.md#ans-004-07), [INT-005/07](interviews/INT-005.md#ans-005-07).
 - **Cần làm rõ / ảnh hưởng:** tập quyền ORD so với SAL, điều chỉnh tồn, giá, duyệt và thay quyền; người thay khi vắng; ảnh hưởng CND-004/010.
 - **Owner và bên cần tham vấn:** SH-001/002; SH-009 kiểm khả năng quản trị, BA/TECH kiểm thiết kế sau.
 - **Mốc:** permission matrix Phase 4 trước gate Phase 8.
@@ -71,7 +71,7 @@ P02-02 chỉ nhận diện, chưa giải quyết đầy đủ năm xung đột t
 <a id="oq-007"></a>
 ## OQ-007 — Quyết định và thực hiện hoàn tiền
 
-- **Nguồn:** [INT-001/07](interviews/INT-001.md#ans-001-07), [INT-001/09](interviews/INT-001.md#ans-001-09), [INT-001/11](interviews/INT-001.md#ans-001-11), [INT-002/07](interviews/INT-002.md#ans-002-07).
+- **Nguồn:** [INT-001/07](interviews/INT-001.md#ans-001-07), [INT-001/09](interviews/INT-001.md#ans-001-09), [INT-001/11](interviews/INT-001.md#ans-001-11), [INT-002/07](interviews/INT-002.md#ans-002-07), [INT-004/07](interviews/INT-004.md#ans-004-07), [INT-004/09](interviews/INT-004.md#ans-004-09), [INT-005/06](interviews/INT-005.md#ans-005-06), [INT-005/07](interviews/INT-005.md#ans-005-07), [INT-005/09](interviews/INT-005.md#ans-005-09), [INT-006/09](interviews/INT-006.md#ans-006-09).
 - **Cần làm rõ / ảnh hưởng:** hạn mức, ai đề nghị/duyệt/thực hiện, khi cùng người hoặc owner vắng, hoàn trước/sau kiểm; ảnh hưởng CND-009/010.
 - **Owner và bên cần tham vấn:** SH-001/002/005; TECH đánh giá mock/refund ở phần thiết kế.
 - **Mốc:** trước rule/payment/refund Phase 5–6.
@@ -80,7 +80,7 @@ P02-02 chỉ nhận diện, chưa giải quyết đầy đủ năm xung đột t
 <a id="oq-008"></a>
 ## OQ-008 — Nguồn volume, lỗi và giao dịch phục hồi
 
-- **Nguồn:** [INT-001/01](interviews/INT-001.md#ans-001-01), [INT-001/03](interviews/INT-001.md#ans-001-03), [INT-001/10](interviews/INT-001.md#ans-001-10), [INT-002/04](interviews/INT-002.md#ans-002-04).
+- **Nguồn:** [INT-001/01](interviews/INT-001.md#ans-001-01), [INT-001/03](interviews/INT-001.md#ans-001-03), [INT-001/10](interviews/INT-001.md#ans-001-10), [INT-002/04](interviews/INT-002.md#ans-002-04), [INT-004/08](interviews/INT-004.md#ans-004-08), [INT-006/05](interviews/INT-006.md#ans-006-05).
 - **Cần làm rõ / ảnh hưởng:** ASM-B04/05/06/07/13 chưa có sổ thật; yêu cầu không thành đơn và giao dịch thay thế phải được ghi; ảnh hưởng mô hình lợi ích và KPI.
 - **Owner và bên cần tham vấn:** SH-002/BA, SH-001 cung cấp cơ sở nếu là dự án thật.
 - **Mốc:** trước bất kỳ claim baseline/hiệu quả thực; portfolio giữ nhãn giả định.
@@ -98,7 +98,7 @@ P02-02 chỉ nhận diện, chưa giải quyết đầy đủ năm xung đột t
 <a id="oq-010"></a>
 ## OQ-010 — Điều kiện đổi/trả và phân loại hàng về
 
-- **Nguồn:** [INT-001/09](interviews/INT-001.md#ans-001-09), [INT-002/06](interviews/INT-002.md#ans-002-06), [INT-002/09](interviews/INT-002.md#ans-002-09).
+- **Nguồn:** [INT-001/09](interviews/INT-001.md#ans-001-09), [INT-002/06](interviews/INT-002.md#ans-002-06), [INT-002/09](interviews/INT-002.md#ans-002-09), [INT-004/04](interviews/INT-004.md#ans-004-04), [INT-004/09](interviews/INT-004.md#ans-004-09), [INT-004/11](interviews/INT-004.md#ans-004-11), [INT-005/06](interviews/INT-005.md#ans-005-06), [INT-005/09](interviews/INT-005.md#ans-005-09), [INT-006/02](interviews/INT-006.md#ans-006-02), [INT-006/05](interviews/INT-006.md#ans-006-05), [INT-006/09](interviews/INT-006.md#ans-006-09).
 - **Cần làm rõ / ảnh hưởng:** thời hạn, tình trạng, lỗi/nhãn, chờ kiểm, đổi size hết hàng và tác động tiền/kho; ảnh hưởng CND-009.
 - **Owner và bên cần tham vấn:** SH-002 tổng hợp, SH-001 quyết định policy đề xuất; SH-004/005/006 bổ sung.
 - **Mốc:** P02-03 lấy nguồn; Phase 5 chốt decision table.
@@ -107,7 +107,7 @@ P02-02 chỉ nhận diện, chưa giải quyết đầy đủ năm xung đột t
 <a id="oq-011"></a>
 ## OQ-011 — Nguồn mốc sự kiện để đo độ trễ
 
-- **Nguồn:** [INT-002/10](interviews/INT-002.md#ans-002-10).
+- **Nguồn:** [INT-002/10](interviews/INT-002.md#ans-002-10), [INT-004/10](interviews/INT-004.md#ans-004-10), [INT-005/04](interviews/INT-005.md#ans-005-04), [INT-006/10](interviews/INT-006.md#ans-006-10).
 - **Cần làm rõ / ảnh hưởng:** nguồn occurred_at độc lập với recorded_at và cách biết mốc bị thiếu log; ảnh hưởng CND-011, KPI-004.
 - **Owner và bên cần tham vấn:** SH-002/005/004, BA/TECH thiết kế phép đo.
 - **Mốc:** trước định nghĩa dữ liệu sự kiện và kiểm KPI.
@@ -125,7 +125,7 @@ P02-02 chỉ nhận diện, chưa giải quyết đầy đủ năm xung đột t
 <a id="oq-013"></a>
 ## OQ-013 — Hủy sau bàn giao và ngữ nghĩa tác vụ chờ
 
-- **Nguồn:** [INT-002/06](interviews/INT-002.md#ans-002-06).
+- **Nguồn:** [INT-002/06](interviews/INT-002.md#ans-002-06), [INT-004/11](interviews/INT-004.md#ans-004-11), [INT-005/01](interviews/INT-005.md#ans-005-01), [INT-005/06](interviews/INT-005.md#ans-005-06), [INT-006/06](interviews/INT-006.md#ans-006-06), [INT-006/08](interviews/INT-006.md#ans-006-08).
 - **Cần làm rõ / ảnh hưởng:** yêu cầu chặn giao khác trạng thái đơn, khi nào hủy/hoàn được coi xong, carrier mock phản hồi gì; ảnh hưởng CND-008/009.
 - **Owner và bên cần tham vấn:** SH-005/002, SH-004 về hàng về, SH-001 về ngoại lệ.
 - **Mốc:** P02-03, trước state machine Phase 5.
@@ -134,7 +134,7 @@ P02-02 chỉ nhận diện, chưa giải quyết đầy đủ năm xung đột t
 <a id="oq-014"></a>
 ## OQ-014 — Gián đoạn và gửi lại khi kết quả chưa rõ
 
-- **Nguồn:** [INT-002/11](interviews/INT-002.md#ans-002-11), [INT-003/11](interviews/INT-003.md#ans-003-11).
+- **Nguồn:** [INT-002/11](interviews/INT-002.md#ans-002-11), [INT-003/11](interviews/INT-003.md#ans-003-11), [INT-005/10](interviews/INT-005.md#ans-005-10), [INT-006/10](interviews/INT-006.md#ans-006-10).
 - **Cần làm rõ / ảnh hưởng:** giới hạn ghi tạm, kiểm đơn đã có trước retry, cảnh báo lời hứa SKU cuối và cách đối soát phục hồi; ảnh hưởng CND-014/015/017.
 - **Owner và bên cần tham vấn:** SH-002/003/005, TECH đánh giá khả năng kỹ thuật sau.
 - **Mốc:** trước SRS/thiết kế và test concurrency/idempotency.
@@ -143,7 +143,7 @@ P02-02 chỉ nhận diện, chưa giải quyết đầy đủ năm xung đột t
 <a id="oq-015"></a>
 ## OQ-015 — Hướng dẫn và điều kiện thử tác vụ
 
-- **Nguồn:** [INT-002/12](interviews/INT-002.md#ans-002-12), [INT-003/12](interviews/INT-003.md#ans-003-12).
+- **Nguồn:** [INT-002/12](interviews/INT-002.md#ans-002-12), [INT-003/12](interviews/INT-003.md#ans-003-12), [INT-004/12](interviews/INT-004.md#ans-004-12), [INT-005/12](interviews/INT-005.md#ans-005-12), [INT-006/12](interviews/INT-006.md#ans-006-12).
 - **Cần làm rõ / ảnh hưởng:** người/ca cần thử, tác vụ chính và lỗi, chuyển cách ghi cũ và hỗ trợ; ảnh hưởng CND-016.
 - **Owner và bên cần tham vấn:** SH-002, BA, SH-003/004/005.
 - **Mốc:** UI/UX và UAT Plan ở các phase tương ứng.
@@ -152,7 +152,7 @@ P02-02 chỉ nhận diện, chưa giải quyết đầy đủ năm xung đột t
 <a id="oq-016"></a>
 ## OQ-016 — Ưu tiên chuỗi giá trị và phạm vi core
 
-- **Nguồn:** [INT-001/12](interviews/INT-001.md#ans-001-12), [INT-002/12](interviews/INT-002.md#ans-002-12), [INT-003/12](interviews/INT-003.md#ans-003-12).
+- **Nguồn:** [INT-001/12](interviews/INT-001.md#ans-001-12), [INT-002/12](interviews/INT-002.md#ans-002-12), [INT-003/12](interviews/INT-003.md#ans-003-12), [INT-006/12](interviews/INT-006.md#ans-006-12).
 - **Cần làm rõ / ảnh hưởng:** giá trị/phụ thuộc/tải thay đổi của core so toàn scope; chưa có ý kiến các vai trò còn lại hoặc MoSCoW baseline.
 - **Owner và bên cần tham vấn:** BA tổng hợp, SH-001/002 và các vai trò sử dụng; chủ portfolio quyết định scope học tập nếu thay đổi.
 - **Mốc:** P02-05/Phase 4, không cắt scope ngầm.
@@ -161,7 +161,7 @@ P02-02 chỉ nhận diện, chưa giải quyết đầy đủ năm xung đột t
 <a id="oq-017"></a>
 ## OQ-017 — Catalogue, ảnh và bảng size theo mẫu
 
-- **Nguồn:** [INT-003/02](interviews/INT-003.md#ans-003-02).
+- **Nguồn:** [INT-003/02](interviews/INT-003.md#ans-003-02), [INT-004/01](interviews/INT-004.md#ans-004-01), [INT-004/02](interviews/INT-004.md#ans-004-02), [INT-004/04](interviews/INT-004.md#ans-004-04), [INT-004/08](interviews/INT-004.md#ans-004-08), [INT-006/01](interviews/INT-006.md#ans-006-01), [INT-006/02](interviews/INT-006.md#ans-006-02).
 - **Cần làm rõ / ảnh hưởng:** nguồn mã/ảnh/bảng đo từng mẫu/đợt, cách phân biệt mẫu gần giống và cập nhật; ảnh hưởng CND-018, BO-001/002.
 - **Owner và bên cần tham vấn:** SH-004/003/002, BA chuẩn hóa, TECH kiểm asset khi dùng.
 - **Mốc:** elicitation kho P02-03 và thiết kế catalog trước seed/UI.
@@ -170,8 +170,26 @@ P02-02 chỉ nhận diện, chưa giải quyết đầy đủ năm xung đột t
 <a id="oq-018"></a>
 ## OQ-018 — Nhận diện khách và dùng lại dữ liệu
 
-- **Nguồn:** [INT-003/03](interviews/INT-003.md#ans-003-03), [INT-003/08](interviews/INT-003.md#ans-003-08).
+- **Nguồn:** [INT-003/03](interviews/INT-003.md#ans-003-03), [INT-003/08](interviews/INT-003.md#ans-003-08), [INT-006/03](interviews/INT-006.md#ans-006-03), [INT-006/07](interviews/INT-006.md#ans-006-07).
 - **Cần làm rõ / ảnh hưởng:** tiêu chí tra/gộp hồ sơ, số điện thoại dùng chung, xác nhận địa chỉ mới và quyền xem lịch sử; ảnh hưởng CND-007.
 - **Owner và bên cần tham vấn:** SH-002/003/005/006, BA/TECH kiểm giới hạn dữ liệu.
 - **Mốc:** P02-03 lấy góc khách/ORD, trước permission/data model Phase 4–6.
 - **Tiêu chí đóng / trạng thái:** có tiêu chí đủ định danh và xử lý không chắc, không mặc định số điện thoại hoặc tên gần giống là cùng người; **Open**.
+
+<a id="oq-019"></a>
+## OQ-019 — Kết quả payment chưa rõ, đến muộn và xử lý lặp
+
+- **Nguồn:** [INT-005/05](interviews/INT-005.md#ans-005-05), [INT-005/10](interviews/INT-005.md#ans-005-10), [INT-006/11](interviews/INT-006.md#ans-006-11).
+- **Cần làm rõ / ảnh hưởng:** nguồn đối soát đáng tin, phản hồi chậm/mâu thuẫn, hết giữ hàng trước kết quả thu và cách tránh thu/hoàn lặp; ảnh hưởng CND-008/015/017 và BO-001/004/009.
+- **Owner và bên cần tham vấn:** SH-002/005, TECH đánh giá mock/giao dịch; SH-001 với quyết định tiền.
+- **Mốc:** Phase 5–6 trước thiết kế payment/idempotency; không chờ tới demo mới quyết.
+- **Tiêu chí đóng / trạng thái:** có nhánh chưa rõ/đến muộn, nguồn quyết định, điều kiện cấp lại hàng/hoàn mock và regression dự kiến; không giả gateway thật đã xác nhận; **Open**.
+
+<a id="oq-020"></a>
+## OQ-020 — Nguồn báo đã giao nhưng khách chưa nhận
+
+- **Nguồn:** [INT-005/11](interviews/INT-005.md#ans-005-11), [INT-005/12](interviews/INT-005.md#ans-005-12), [INT-006/08](interviews/INT-006.md#ans-006-08).
+- **Cần làm rõ / ảnh hưởng:** đầu mối, bằng chứng cần thu, cách thông báo tiến độ, người quyết định và ranh giới điều chỉnh đơn/tiền; ảnh hưởng CND-021, BO-004/008/009.
+- **Owner và bên cần tham vấn:** SH-005/002, SH-001 với ngoại lệ; nguồn carrier mô phỏng và góc khách.
+- **Mốc:** Phase 4–5 trước workflow giao/hậu mãi.
+- **Tiêu chí đóng / trạng thái:** có quy trình kiểm tranh lệch, kết quả/ngoại lệ và dấu vết; không tự lấy một phía làm sự thật hoặc cam kết SLA carrier chưa có; **Open**.
