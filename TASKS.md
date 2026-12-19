@@ -107,17 +107,15 @@ Bản ghi review/README/trạng thái là nhóm riêng sau hai nhóm nghiệp v�
 - [x] Tạo/kiểm và push nhóm C PROC-003 (5b65a6e), local/remote khớp.
 - [x] Review sáu BPMN/ba mô tả,14 nhóm trường/21 scenario và sáu negative guard; đồng bộ trạng thái/README/điểm tiếp tục. Xuất bản nhóm D riêng sau kiểm, mã và push cuối tra Git.
 
-## Phần tiếp theo
-
-## P03-03 — Đang thực hiện
+## P03-03 — Hoàn thành đầu ra và review nội bộ
 
 - [x] Đọc prompt/nguồn/trạng thái Git, xác nhận phạm vi và mô phỏng.
-- [x] Tạo/kiểm nhóm A PROC-004 XML/BPMNDI/mô tả/preview/evidence; xuất bản riêng sau kiểm, tra mã/push qua Git.
-- [x] Tạo/kiểm nhóm B PROC-005 thanh toán mock, mô tả/12 tình huống, XML/schema/Modeler và preview; xuất bản riêng sau kiểm, mã/push tra Git.
-- [x] Tạo/kiểm nhóm C PROC-006 xác nhận đơn hàng, mô tả/12 tình huống, XML/schema/Modeler và preview; xuất bản riêng sau kiểm, mã/push tra Git.
-- [ ] Review/đồng bộ register, README và tiến độ; push nhóm D sau kiểm.
+- [x] Tạo/kiểm và push nhóm A PROC-004/tooling (cd39ffd), local/remote khớp.
+- [x] Tạo/kiểm và push nhóm B PROC-005 thanh toán mock (2b57989), local/remote khớp.
+- [x] Tạo/kiểm và push nhóm C PROC-006 xác nhận đơn hàng (349f5d7), local/remote khớp.
+- [x] Review6 BPMN/3 mô tả/34 tình huống/14 trường và handoff; sáu negative guard, nguồn nền giữ nguyên; đồng bộ register/analysis, README và tiến độ. Xuất bản nhóm D riêng sau kiểm, mã/push cuối tra Git.
 
 ## Phần sau P03-03
 
-- [ ] P03-04; chưa bắt đầu trong lượt này.
+- [ ] P03-04: PROC-007 kiểm/giữ tồn, PROC-008 đóng gói/giao, PROC-009 hủy đơn; chưa bắt đầu trong lượt này.
 - [ ] Các phần sau theo bộ prompt; chỉ mở khi chủ dự án yêu cầu. DEC-027 thay giới hạn giữ riêng trước đó.

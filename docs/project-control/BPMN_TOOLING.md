@@ -3,7 +3,7 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Control ID | CTRL-TOOL-001 |
-| Version / ngày | 0.1 / 2026-12-19 |
+| Version / ngày | 0.2 / 2026-12-19 |
 | Mục đích | Công cụ tài liệu, không phải source ứng dụng MODEVA hoặc process engine |
 
 ## Nguồn và phạm vi kiểm
@@ -28,7 +28,7 @@ python -X utf8 scripts/check_bpmn_documents.py --process PROC-001
 
 Node script cần module Playwright và Chrome đã cài. Khi module không resolve mặc định, đặt biến môi trường `MODEVA_PLAYWRIGHT_MODULE` trỏ tới module có sẵn; `MODEVA_CHROME` đổi executable, `MODEVA_BPMN_CACHE` đổi cache. Không lưu đường dẫn máy cá nhân vào evidence public. Cache mặc định nằm trong local app data; Python có `--cache`, PowerShell có `-Cache`. Không tự cài/chốt thư viện ứng dụng từ các công cụ này.
 
-Khi cả ba cặp đã có, bỏ `--process` để kiểm/tạo preview cho cả sáu; `--check` của Node mở/kiểm lại mà không thay source/preview. Evidence hiện hành nằm trong `editor-validation.json` từng quy trình, ghi SHA-256 file nguồn cho kiểm tính còn khớp, tool/browser version và kết quả probe. Script Python kiểm source hash trước chấp nhận evidence cũ; khi `.bpmn` đổi, phải chạy lại `--write` để cập nhật.
+Sau P03-03, bỏ `--process` để kiểm/tạo preview cho các cặp đã có trong PROC-001…006 (hiện12 XML); `--check` của Node mở/kiểm lại mà không thay source/preview. Evidence hiện hành nằm trong `editor-validation.json` từng quy trình, ghi SHA-256 file nguồn cho kiểm tính còn khớp, tool/browser version và kết quả probe. Script Python kiểm source hash trước chấp nhận evidence cũ; khi `.bpmn` đổi, phải chạy lại `--write` để cập nhật.
 
 ## Ý nghĩa Passed và giới hạn
 
@@ -43,4 +43,6 @@ Checker mặc định yêu cầu evidence editor còn khớp và đủ SVG/PNG. 
 
 ## Mở rộng P03-03
 
-[Bootstrap P03-03](../../scripts/build_bpmn_p03_03.py) dùng lại Model tài liệu P03-02, chỉ tạo PROC-004…006 đã được bổ sung theo từng nhóm; dùng `--process PROC-004` tương tự các lệnh trên. Không rebuild PROC-001…003. Modeler/checker đã nhận ID001…006; khi không truyền process sẽ kiểm các cặp đã tồn tại trong phạm vi đó, chưa giả các file Planned. PowerShell schema kiểm mọi file khớp đường dẫn. Để kiểm toàn lượt P03-03, dùng lần lượt004/005/006 sau khi đủ ba cặp. Quy trình thanh toán có thể có thêm pool nguồn thu mock; checker yêu cầu đúng một process nội bộ, các pool khác black-box và message khác pool.
+[Bootstrap P03-03](../../scripts/build_bpmn_p03_03.py) dùng lại Model tài liệu P03-02, chỉ tạo PROC-004…006; dùng `--process PROC-004` tương tự các lệnh trên. Không rebuild PROC-001…003. Modeler/checker đã nhận ID001…006; khi không truyền process sẽ kiểm các cặp đã tồn tại trong phạm vi đó, chưa giả các file Planned. PowerShell schema kiểm mọi file khớp đường dẫn. Để kiểm toàn lượt P03-03, dùng lần lượt004/005/006 sau khi đủ ba cặp. Quy trình thanh toán có thể có thêm pool nguồn thu mock; checker yêu cầu đúng một process nội bộ, các pool khác black-box và message khác pool.
+
+Các nguồn và giới hạn phiên bản/cache giữ nguyên P03-02; P03-03 bổ sung ba cặp và kiểm participant ngoài shop, không tải mới/chọn thư viện ứng dụng. Sau khi chỉnh file XML, chạy lại schema/editor export/checker và review hình cho đúng cặp; không sửa báo cáo evidence bằng tay.

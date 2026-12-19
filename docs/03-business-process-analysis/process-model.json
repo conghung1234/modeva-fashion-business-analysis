@@ -1,8 +1,8 @@
 {
   "evidence_type": "Simulated",
-  "version": "0.2",
+  "version": "0.3",
   "authored_date": "2026-12-19",
-  "purpose": "Nguồn chỉnh sửa cho register và phân tích tổng quan P03-01; không phải log thực địa hoặc BPMN đã thực thi.",
+  "purpose": "Nguồn chỉnh sửa register/phân tích tổng quan P03-01, trace làm rõ sau P03-02/03; không log thực địa hoặc BPMN đã thực thi.",
   "processes": [
     {
       "id": "PROC-001",
@@ -260,7 +260,9 @@
       "actors": [
         "SH-003",
         "SH-005",
-        "SH-006"
+        "SH-006",
+        "SH-004",
+        "SH-002"
       ],
       "objective": "Tiếp nhận đúng ý định mua và nội dung xác nhận, giữ đường tra kết quả kể cả chưa thành đơn.",
       "trigger": "Khách muốn xác nhận mua qua quầy/social hoặc checkout website TO-BE.",
@@ -309,7 +311,8 @@
       "pain_points": [
         "PP-002",
         "PP-003",
-        "PP-006"
+        "PP-006",
+        "PP-001"
       ],
       "improvements": [
         "Một bản dữ liệu hiện hành thay nhiều mảnh tin",
@@ -323,13 +326,20 @@
         "FR-016",
         "NFR-003",
         "NFR-004",
-        "NFR-007"
+        "NFR-007",
+        "FR-010",
+        "FR-017",
+        "FR-018",
+        "NFR-005",
+        "NFR-009"
       ],
       "objectives": [
         "BO-001",
         "BO-002",
         "BO-003",
-        "BO-006"
+        "BO-006",
+        "BO-007",
+        "BO-009"
       ],
       "open_questions": [
         "OQ-001",
@@ -337,12 +347,15 @@
         "OQ-003",
         "OQ-004",
         "OQ-014",
-        "OQ-018"
+        "OQ-018",
+        "OQ-019"
       ],
       "sources": [
         "../02-requirement-elicitation/interviews/INT-005.md#ans-005-03",
         "../02-requirement-elicitation/OBSERVATION_NOTES.md#obs-002",
-        "../02-requirement-elicitation/WORKSHOP_NOTES.md#wsd-003"
+        "../02-requirement-elicitation/WORKSHOP_NOTES.md#wsd-003",
+        "../02-requirement-elicitation/REQUIREMENT_CONFLICT_RESOLUTION.md#cfx-001",
+        "../02-requirement-elicitation/REQUIREMENT_CONFLICT_RESOLUTION.md#cfx-004"
       ]
     },
     {
@@ -354,7 +367,9 @@
         "SH-005",
         "SH-006",
         "SH-008",
-        "SH-002"
+        "SH-002",
+        "SH-007",
+        "SH-001"
       ],
       "objective": "Phân biệt khoản phải thu, xác nhận thu và kết quả chưa rõ, không nhân hiệu ứng do gửi lại.",
       "trigger": "Đơn có phương thức/giá trị phải thu hoặc nhận kết quả giao dịch/thu hộ.",
@@ -415,7 +430,12 @@
         "FR-026",
         "NFR-003",
         "NFR-004",
-        "NFR-009"
+        "NFR-009",
+        "FR-010",
+        "FR-014",
+        "NFR-001",
+        "NFR-002",
+        "NFR-007"
       ],
       "objectives": [
         "BO-001",
@@ -426,12 +446,18 @@
       "open_questions": [
         "OQ-005",
         "OQ-014",
-        "OQ-019"
+        "OQ-019",
+        "OQ-001",
+        "OQ-011",
+        "OQ-007"
       ],
       "sources": [
         "../02-requirement-elicitation/interviews/INT-005.md#ans-005-05",
         "../02-requirement-elicitation/OBSERVATION_NOTES.md#obs-007",
-        "../02-requirement-elicitation/SURVEY_RESULTS.md#svf-011"
+        "../02-requirement-elicitation/SURVEY_RESULTS.md#svf-011",
+        "../02-requirement-elicitation/interviews/INT-005.md#ans-005-08",
+        "../02-requirement-elicitation/interviews/INT-005.md#ans-005-10",
+        "../02-requirement-elicitation/REQUIREMENT_CONFLICT_RESOLUTION.md#cfx-001"
       ]
     },
     {
@@ -443,7 +469,8 @@
         "SH-003",
         "SH-004",
         "SH-002",
-        "SH-006"
+        "SH-006",
+        "SH-001"
       ],
       "objective": "Xác nhận đúng bản nội dung và điều kiện xử lý, biết người chịu trách nhiệm trước bàn giao.",
       "trigger": "Có request/đơn đủ thông tin để xem xét nhận xử lý hoặc có yêu cầu sửa trước bàn giao.",
@@ -505,7 +532,14 @@
         "FR-016",
         "FR-028",
         "NFR-001",
-        "NFR-002"
+        "NFR-002",
+        "FR-010",
+        "FR-012",
+        "FR-013",
+        "NFR-003",
+        "NFR-004",
+        "NFR-007",
+        "NFR-009"
       ],
       "objectives": [
         "BO-002",
@@ -517,12 +551,17 @@
         "OQ-003",
         "OQ-006",
         "OQ-011",
-        "OQ-013"
+        "OQ-013",
+        "OQ-001",
+        "OQ-014",
+        "OQ-019"
       ],
       "sources": [
         "../02-requirement-elicitation/interviews/INT-002.md#ans-002-02",
         "../02-requirement-elicitation/REQUIREMENT_CONFLICT_RESOLUTION.md#cfx-003",
-        "../02-requirement-elicitation/WORKSHOP_NOTES.md#wsd-005"
+        "../02-requirement-elicitation/WORKSHOP_NOTES.md#wsd-005",
+        "../02-requirement-elicitation/interviews/INT-005.md#ans-005-03",
+        "../02-requirement-elicitation/REQUIREMENT_CONFLICT_RESOLUTION.md#cfx-001"
       ]
     },
     {
