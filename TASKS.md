@@ -41,15 +41,13 @@ Bản ghi review/README/trạng thái là nhóm riêng sau hai nhóm nghiệp v�
 - [x] Rà đủ 18 loại đầu ra Phase 1 trong 17 file, giữ nguyên BO/baseline/nhân sự và gate.
 - [x] Ghi review, đồng bộ Plan/README/trạng thái; xuất bản nhóm review riêng sau các nhóm A/B/C, mã và push cuối tra bằng Git.
 
-## P02-01 — Hoàn thành theo giới hạn công bố mới
+## P02-01 — Hoàn thành, bản đầy đủ đã khôi phục
 
-- [x] Đọc đầu vào và lập bản kế hoạch nguồn.
-- [x] Bảo toàn bản đầy đủ ngoài repository theo yêu cầu mới.
-- [x] Thu gọn hiện vật công khai, kiểm nội dung/đường dẫn và push thay đổi (8dfd293).
-- [x] Hoàn thiện tài liệu riêng và review phần này tại nơi lưu riêng.
-- [x] Đồng bộ trạng thái cuối và review công khai; xuất bản nhóm trạng thái riêng, không chuyển phần tiếp theo tự động.
+- [x] Soạn và review Elicitation Plan cùng 72 câu hỏi có mã/nguồn.
+- [x] Cập nhật quyền công bố mới nhất DEC-027, khôi phục Plan/question bank vào repository.
+- [x] Giữ nhãn mô phỏng và không gọi kế hoạch là kết quả doanh nghiệp thật.
 
-## P02-02 — Đang thực hiện theo chỉ dẫn công bố khôi phục
+## P02-02 — Hoàn thành đầu ra và review nội bộ
 
 - [x] Đọc prompt, kiểm đầu vào riêng và Git local/remote đồng bộ.
 - [x] Tạo nhóm bản ghi nguồn đầu tiên và kiểm liên kết với nguồn chuẩn.
@@ -57,10 +55,11 @@ Bản ghi review/README/trạng thái là nhóm riêng sau hai nhóm nghiệp v�
 - [x] Đưa ba bản ghi mô phỏng vào repository, đủ câu hỏi/trả lời/ghi chú BA và liên kết mã nguồn.
 - [x] Kiểm tra và push nhóm bản ghi mô phỏng (eb766de).
 - [x] Soạn biên bản đầu, Candidate Source Map và Open Questions Log; bổ sung liên kết nguồn hai chiều.
-- [ ] Kiểm tra và push nhóm hồ sơ hỗ trợ.
-- [ ] Review nguồn/ID/trạng thái, phân biệt mô phỏng với dữ liệu thực và nhu cầu ứng viên với requirement đã baseline.
-- [ ] Cập nhật trạng thái cuối và push hiện vật công khai được phép, không tự mở phần sau.
+- [x] Kiểm tra và push nhóm hồ sơ hỗ trợ (36eca6c).
+- [x] Review nguồn/ID/trạng thái, phân biệt mô phỏng với dữ liệu thực và nhu cầu ứng viên với requirement đã baseline.
+- [x] Cập nhật review/README/trạng thái cuối thành nhóm riêng; xác minh bằng Git sau push, không tự mở phần sau.
 
 ## Phần tiếp theo
 
-Các phần tiếp theo chưa bắt đầu; chỉ mở khi chủ dự án yêu cầu. DEC-027 thay giới hạn giữ riêng trước đó; các mục lịch sử P02-01 phản ánh trạng thái thời điểm đó.
+- [ ] P02-03: nguồn mô phỏng kho/ORD/khách, biên bản 002/003 và giải quyết năm xung đột.
+- [ ] Các phần sau theo bộ prompt; chỉ mở khi chủ dự án yêu cầu. DEC-027 thay giới hạn giữ riêng trước đó.

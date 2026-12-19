@@ -2,7 +2,7 @@
 
 A simulated software development project for a **Business Analyst Intern portfolio**, focused on business analysis, requirements traceability, and evidence-based delivery.
 
-**Current status:** Phase 1 initiation documents have completed internal review: 18 required content types across 17 documents. P02-01 is complete; P02-02 is in progress. The owner has restored the original publication scope, including explicitly labeled simulated source materials. Business metrics, stakeholder scores, assignments, effort, and capacity remain proposed or simulated, not validated by a real business. Application development and product testing have not started; there is no live demo yet.
+**Current status:** Phase 1 initiation documents have completed internal review: 18 required content types across 17 documents. P02-01 and P02-02 are complete with internal review; P02-03 has not started. The owner has restored the original publication scope, including explicitly labeled simulated source materials. Business metrics, stakeholder scores, assignments, effort, and capacity remain proposed or simulated, not validated by a real business. Application development and product testing have not started; there is no live demo yet.
 
 MODEVA is a fictional Vietnamese fashion store. The project will examine fragmented sales channels, inventory by size and color, order handling, promotions, returns, and management reporting. Stakeholders, survey data, and business figures will be explicitly identified as simulated.
 
@@ -41,3 +41,13 @@ The original execution contract is preserved in [the master prompt](docs/project
 ## AI assistance disclosure
 
 This is an AI-assisted learning and portfolio project, not evidence of employment or delivery for a real client. The owner must review the artifacts, practice the analysis, and understand the implementation before presenting the portfolio. Only actually executed checks will be reported as passed.
+
+## Elicitation records (simulated)
+
+- [Owner](docs/02-requirement-elicitation/interviews/INT-001.md), [manager](docs/02-requirement-elicitation/interviews/INT-002.md), [sales](docs/02-requirement-elicitation/interviews/INT-003.md) source records
+- [First meeting minutes](docs/02-requirement-elicitation/meetings/MTG-001.md)
+- [Candidate needs and source map](docs/02-requirement-elicitation/CANDIDATE_SOURCE_MAP.md)
+- [Open questions](docs/02-requirement-elicitation/OPEN_QUESTIONS_LOG.md)
+- [P02-02 review and limitations](docs/project-control/REVIEW_P02_02.md)
+
+These are authored simulations, not interviews with real customers. Candidate needs are Draft/Unprioritized and open questions remain Open; no business targets have been verified.

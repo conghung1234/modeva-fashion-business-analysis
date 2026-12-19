@@ -25,4 +25,6 @@ Không có timesheet/công suất được xác nhận: chưa tính % effort bur
 
 P02-01 đã hoàn thành. Theo chỉ dẫn mới nhất DEC-027, khôi phục cách công bố đầy đủ theo prompt gốc: Plan, câu hỏi, bản ghi mô phỏng và tài liệu nghiệp vụ liên quan được đưa vào repository sau kiểm tra. Giới hạn giữ riêng trước đó đã được thay thế; các quyết định cũ được giữ như lịch sử, không còn là chỉ dẫn hiện hành.
 
-P02-02 đang thực hiện: nhóm khôi phục nguồn, nhóm bản ghi và nhóm biên bản/vấn đề mở/review. Không tự chuyển sang phần sau; không biến dữ liệu mô phỏng thành kết quả ngoài đời. [Review P02-01](docs/project-control/REVIEW_P02_01.md) phản ánh trạng thái khôi phục hiện hành.
+P02-02 đã hoàn thành nhóm khôi phục nguồn, nhóm bản ghi và nhóm biên bản/vấn đề mở/review. Không tự chuyển sang phần sau; không biến dữ liệu mô phỏng thành kết quả ngoài đời. [Review P02-01](docs/project-control/REVIEW_P02_01.md) phản ánh trạng thái khôi phục hiện hành.
+
+P02-02 có ba transcript (36 cặp nguồn câu hỏi/trả lời), một biên bản, 18 candidate Draft và 18 vấn đề Open; chưa là catalogue baseline. [Review phần này](docs/project-control/REVIEW_P02_02.md) và NEXT_STEPS mô tả bước P02-03. Chưa thực hiện nguồn còn lại hoặc năm conflict của phần sau.

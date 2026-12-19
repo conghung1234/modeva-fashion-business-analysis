@@ -1,6 +1,6 @@
 # Tiến độ MODEVA
 
-Ngày cập nhật: 2026-12-19. **Phase 1 và P02-01 đủ đầu ra/review nội bộ; P02-02 đang thực hiện theo yêu cầu mới.** Chỉ dẫn công bố hiện hành theo DEC-027: khôi phục cách làm đầy đủ theo prompt ban đầu, ghi rõ dữ liệu mô phỏng. Đây không phải phê duyệt khách hàng thật hoặc đủ điều kiện code trước gate Phase 8.
+Ngày cập nhật: 2026-12-19. **Phase 1, P02-01 và P02-02 đủ đầu ra/review nội bộ; P02-03 chưa bắt đầu.** Chỉ dẫn công bố hiện hành theo DEC-027: khôi phục cách làm đầy đủ theo prompt ban đầu, ghi rõ dữ liệu mô phỏng. Đây không phải phê duyệt khách hàng thật hoặc đủ điều kiện code trước gate Phase 8.
 
 Đã soạn Overview, Problem Statement và Business Objectives: 9 vấn đề PB liên kết 9 BO; các baseline được ghi rõ là giả định chưa đo. Đã tham khảo tài liệu chính thức Shopify về biến thể/trạng thái tồn và GHN về giao hàng–thu hộ–đối soát; không dùng các nguồn đó để chứng minh tỷ lệ lỗi hoặc hiệu quả của MODEVA.
 
@@ -34,15 +34,13 @@ Nhóm D: [Review P01-03 và coverage Phase 1](docs/project-control/REVIEW_P01_03
 
 Tại kết thúc Phase 1, không có blocker để đề xuất P02-01; công suất/lịch cá nhân, baseline/pilot thật, dữ liệu/ca làm, readiness môi trường và quyền deploy vẫn chưa xác minh, theo dõi đúng mốc ở Assumptions/Constraints/Risk. Build/test sản phẩm/UAT/pilot vẫn Not Run.
 
-## P02-01 — Hoàn thành theo giới hạn công bố mới
+## P02-01 — Hoàn thành, đã khôi phục công bố đầy đủ
 
-Giai đoạn trước, chủ dự án tạm yêu cầu giữ riêng tài liệu nguồn; bản ghi sau đây lưu lịch sử, đã được thay thế bởi DEC-027. Bản Plan đầy đủ được bảo toàn riêng, bộ nguồn riêng đã hoàn thiện và review; bản công khai thu gọn theo phạm vi cho phép. Điều chỉnh công bố đã push tại [8dfd293](https://github.com/conghung1234/modeva-fashion-business-analysis/commit/8dfd29346f1ff3e5e4024807767266b134d69a51), local/remote cùng SHA sau push.
+Đã tạo Plan và bộ 72 câu hỏi cho sáu vai trò. Tài liệu từng được tạm giữ riêng và bản công khai thu gọn theo yêu cầu ở giai đoạn trước; các thay đổi đó nằm trong lịch sử 8dfd293/7f0e4e1. Chỉ dẫn DEC-027 đã thay thế giới hạn này: bản đầy đủ hiện có trong repository, được khôi phục bằng commit 18f312c, không rewrite lịch sử.
 
-[Review công khai P02-01](docs/project-control/REVIEW_P02_01.md) chỉ ghi trạng thái và phạm vi được phép. Nhóm trạng thái cuối được commit/push riêng sau nhóm điều chỉnh; mã chứa chính bản ghi tra bằng Git log/remote, tránh mã tự tham chiếu. Không có blocker để tiếp tục khi được giao phần kế; không tự mở phần mới. Build/test sản phẩm/pilot vẫn Not Run.
+[Review P02-01](docs/project-control/REVIEW_P02_01.md) phản ánh đầu ra và quyền công bố hiện hành. Bản sao làm việc cũ không được dùng như nguồn chuẩn thay cho version hiện tại trong repository. Các baseline kinh doanh vẫn là giả định; chưa có dữ liệu doanh nghiệp thật.
 
-Phiên bản trước đã được xuất bản trong lịch sử Git. Commit điều chỉnh chỉ thay đổi HEAD hiện tại; chưa rewrite hoặc xóa lịch sử remote. Không coi việc gỡ file khỏi HEAD là đã xóa mọi bản lịch sử.
-
-## P02-02 — Đang thực hiện
+## P02-02 — Hoàn thành đầu ra và review nội bộ
 
 Đầu phiên repository sạch và local/remote cùng `7f0e4e1fffe7e08c73c5beb02a2bed2ed052d8d0`. Đã đọc đầu vào và tạo nhóm bản ghi mô phỏng; trạng thái trung gian đã push tại 69d352b. Chủ dự án sau đó yêu cầu khôi phục cách làm theo prompt ban đầu (DEC-027), thay thế giới hạn giữ riêng trước đó.
 
@@ -50,4 +48,6 @@ Nhóm khôi phục đã push tại [18f312c](https://github.com/conghung1234/mod
 
 Đã kiểm và push INT-001/002/003 cho chủ shop, quản lý và bán hàng tại [eb766de](https://github.com/conghung1234/modeva-fashion-business-analysis/commit/eb766de6033d053e9caf016a5fe778418353eb73): mỗi bản có 12 câu hỏi nguồn, 12 đoạn trả lời mô phỏng, ghi chú BA tách riêng; local/remote cùng SHA sau push.
 
-Đã soạn MTG-001 với sáu quyết định làm việc mô phỏng và năm action Planned, Candidate Source Map với 18 CND Draft chưa ưu tiên, Open Questions Log với 18 OQ Open. Đang kiểm liên kết hai chiều giữa đoạn trả lời–candidate–OQ và mốc xử lý, trước commit/push nhóm hỗ trợ. Không gọi mô phỏng là dữ liệu doanh nghiệp thật; chưa baseline FR hoặc thay target BO. Các phần sau chưa bắt đầu; build/test sản phẩm/pilot vẫn Not Run.
+Đã kiểm và push MTG-001, Candidate Source Map và Open Questions Log tại [36eca6c](https://github.com/conghung1234/modeva-fashion-business-analysis/commit/36eca6cafc3cab5b9679cd5cb56d021343de7908), local/remote trùng sau push. Có sáu quyết định làm việc mô phỏng, năm action Planned, 18 CND Draft/Unprioritized và 18 OQ Open; liên kết hai chiều đoạn trả lời–candidate–OQ đã kiểm. Không gọi mô phỏng là dữ liệu doanh nghiệp thật; chưa baseline FR hoặc thay target BO. Các phần sau chưa bắt đầu; build/test sản phẩm/pilot vẫn Not Run.
+
+[Review P02-02](docs/project-control/REVIEW_P02_02.md) ghi phạm vi, kiểm tra và giới hạn. Nhóm review/README/trạng thái cuối được commit riêng; mã tự tham chiếu tra bằng Git log/remote sau push. Không có blocker để đề xuất P02-03 khi được yêu cầu; các nguồn kho/ORD/khách và năm conflict vẫn chưa thực hiện. Dừng ở đây, không tự mở phần sau.
