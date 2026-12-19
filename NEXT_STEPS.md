@@ -1,6 +1,6 @@
 # Điểm tiếp tục
 
-Phase 1, Phase 2 và P03-01 đã đủ đầu ra/review nội bộ. P03-02 đang thực hiện theo yêu cầu mới: PROC-001 đã có cặp BPMN/preview/mô tả kiểm Modeler; còn PROC-002/003 và review. Nếu tiếp tục giữa lượt, kiểm Git/TASKS để làm nốt đúng P03-02. Giữ công bố đầy đủ câu hỏi/transcript/biên bản/tình huống theo prompt, ghi rõ mô phỏng; không rewrite lịch sử hoặc gọi mô hình là quan sát doanh nghiệp thật.
+Phase 1, Phase 2 và P03-01 đã đủ đầu ra/review nội bộ. P03-02 đang thực hiện theo yêu cầu mới: PROC-001 đã push4355583; PROC-002 đã có cặp BPMN/preview/mô tả kiểm Modeler, còn PROC-003 và review. Nếu tiếp tục giữa lượt, kiểm Git/TASKS để làm nốt đúng P03-02. Giữ công bố đầy đủ câu hỏi/transcript/biên bản/tình huống theo prompt, ghi rõ mô phỏng; không rewrite lịch sử hoặc gọi mô hình là quan sát doanh nghiệp thật.
 
 Đọc PROGRESS/TASKS/DECISION_LOG/ASSUMPTIONS/PROJECT_PLAN, Scope/BO, catalogue/MoSCoW/OQ, PP/OBS/CFX và bộ P03-01: PROCESS_REGISTER.md, PROCESS_ANALYSIS.md, GAP_ANALYSIS.md, PERSONAS.md, CUSTOMER_JOURNEY.md, SYSTEM_BOUNDARY.md, process-model.json cùng context-model/SVG/PNG/Mermaid và REVIEW_P03_01. Kiểm Git để không làm lại phần đã xong. JSON process là nguồn chỉnh sửa register/analysis; JSON context là nguồn sơ đồ, không phải dữ liệu ứng dụng.
 

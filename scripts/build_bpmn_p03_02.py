@@ -178,16 +178,23 @@ def manual_selection():
 
 
 def selection():
-    m=Model(2,'to-be','PROC-002 TO-BE — Tra cứu và chọn đúng biến thể',3100,
-            [('Main','Ứng dụng MODEVA — Proposed',250,770)],
+    m=Model(2,'to-be','PROC-002 TO-BE — Tra cứu và chọn đúng biến thể',3400,
+            [('Main','Ứng dụng MODEVA — Proposed',250,1100)],
             'Xem/tra/chọn chưa giữ tồn hoặc tạo đơn. Hàng đang về, đã dành, chờ kiểm không được hứa như sẵn bán; kiểm lại tại cam kết PROC-007 sau này. Size guide/ảnh cần nguồn; OQ-017 chưa đóng. Bộ sưu tập/wishlist/review full scope là bổ trợ, không bắt mọi lần chọn phải đi qua.')
     for args in [('Start','startEvent','Có yêu cầu tìm / xem',160,430),('Input','serviceTask','Kiểm tiêu chí tìm / lọc / sắp xếp',400,430),('Valid','exclusiveGateway','Tiêu chí hợp lệ?',650,430),('Query','serviceTask','Tra dữ liệu mẫu / SKU hiện hành',880,430),('Found','exclusiveGateway','Có kết quả phù hợp?',1130,430),('Present','serviceTask','Hiển thị chi tiết / size / giá / lượng',1380,430),('Receive','receiveTask','Nhận lựa chọn tiếp theo',1630,430),('Action','exclusiveGateway','Khách muốn gì?',1880,430),('Check','serviceTask','Kiểm lại SKU lựa chọn',2130,430),('ChoiceOK','exclusiveGateway','SKU còn hợp lệ?',2380,430),('Selected','sendTask','Trả lựa chọn SKU, chưa giữ',2630,430),('End','endEvent','Có lựa chọn hợp lệ',2860,430),('Bad','sendTask','Nêu tiêu chí cần sửa',650,760),('BadEnd','endEvent','Chưa có kết quả tìm',880,760),('NoMatch','sendTask','Nêu không có / gợi ý đổi tiêu chí',1130,760),('NoEnd','endEvent','Chưa chọn được',1380,760),('Leave','endEvent','Dừng xem, chưa cam kết',2130,760),('Unavailable','sendTask','Báo cần chọn lại, không hứa hàng',2630,760),('Stop','endEvent','Chưa có lựa chọn hợp lệ',2860,760)]:m.node(*args)
-    for s,t in [('Start','Input'),('Input','Valid'),('Query','Found'),('Present','Receive'),('Receive','Action'),('Check','ChoiceOK'),('Selected','End'),('Bad','BadEnd'),('NoMatch','NoEnd'),('Unavailable','Stop')]:m.flow(s,t)
+    for key in ['Found','Present','Receive','Action','Check','ChoiceOK','Selected','End','NoMatch','NoEnd','Leave','Unavailable','Stop']:
+        m.move(key,m.nodes[key]['x']+240,m.nodes[key]['y'])
+    m.node('QueryKnown','exclusiveGateway','Nguồn tra đã rõ?',1130,430)
+    m.node('QueryUnclear','sendTask','Báo chưa lấy được nguồn / cần kiểm',1130,1100)
+    m.node('QueryWait','endEvent','Chưa kết luận có / hết hàng',1380,1100)
+    m.nodes['Unavailable']['element'].set('name','Báo cần chọn lại / chờ kiểm, chưa hứa')
+    for s,t in [('Start','Input'),('Input','Valid'),('Query','QueryKnown'),('Present','Receive'),('Receive','Action'),('Check','ChoiceOK'),('Selected','End'),('Bad','BadEnd'),('NoMatch','NoEnd'),('Unavailable','Stop'),('QueryUnclear','QueryWait')]:m.flow(s,t)
+    m.flow('QueryKnown','Found','Đã rõ');m.flow('QueryKnown','QueryUnclear','Chưa rõ',side1='b',side2='t',default=True,label=[1145,930,140,35])
     m.flow('Valid','Query','Hợp lệ');m.flow('Valid','Bad','Cần sửa',side1='b',side2='t',default=True,label=[665,575,140,35])
-    m.flow('Found','Present','Có');m.flow('Found','NoMatch','Không có',side1='b',side2='t',default=True,label=[1145,575,140,35])
-    m.flow('Action','Check','Chọn SKU');m.flow('Action','Query','Xem tiếp',side1='b',side2='b',via=[(1880,610),(880,610)],label=[1340,615,130,35])
-    m.flow('Action','Leave','Dừng',side1='r',side2='t',via=[(2000,430),(2000,690),(2130,690)],default=True,label=[2010,600,130,35])
-    m.flow('ChoiceOK','Selected','Còn hợp lệ');m.flow('ChoiceOK','Unavailable','Không còn',side1='b',via=[(2380,760)],default=True,label=[2400,600,130,35])
+    m.flow('Found','Present','Có');m.flow('Found','NoMatch','Không có',side1='b',side2='t',default=True,label=[1385,575,140,35])
+    m.flow('Action','Check','Chọn SKU');m.flow('Action','Query','Xem tiếp',side1='b',side2='b',via=[(2120,610),(880,610)],label=[1580,615,130,35])
+    m.flow('Action','Leave','Dừng',start_override=(2132,443),side2='t',via=[(2240,443),(2240,690),(2370,690)],default=True,label=[2250,600,130,35])
+    m.flow('ChoiceOK','Selected','Còn hợp lệ');m.flow('ChoiceOK','Unavailable','Không còn / chưa rõ',side1='b',via=[(2620,760)],default=True,label=[2640,600,160,35])
     return m
 
 

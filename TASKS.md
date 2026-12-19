@@ -102,7 +102,7 @@ Bản ghi review/README/trạng thái là nhóm riêng sau hai nhóm nghiệp v�
 - [x] Đọc prompt/nguồn/quy ước PROC và kiểm Git local/remote.
 - [x] Chuẩn bị công cụ tài liệu/nguồn XSD, ghi giới hạn mirror; không khởi tạo ứng dụng.
 - [x] Tạo và kiểm PROC-001 AS-IS/TO-BE, mô tả và preview bằng Modeler.
-- [ ] Push nhóm A PROC-001/tooling.
+- [x] Push nhóm A PROC-001/tooling (4355583), local/remote khớp.
 - [ ] Tạo/kiểm và push nhóm B PROC-002.
 - [ ] Tạo/kiểm và push nhóm C PROC-003.
 - [ ] Review sáu BPMN/ba mô tả, đồng bộ trạng thái/README/điểm tiếp tục và push nhóm D.

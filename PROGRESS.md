@@ -106,4 +106,6 @@ P03-01 đủ đầu ra/review nội bộ, không có blocker tài liệu để �
 
 Nhóm A: PROC-001 có AS-IS/TO-BE BPMN2.0 XML/BPMNDI, SVG/PNG do Modeler xuất/render và tài liệu đủ trường. AS-IS là nhận diện khách thủ công, không bịa website; TO-BE có đăng ký/login/logout và nhánh kết quả chưa rõ, không báo xong trước xác nhận. XSD/reference/lanes/control/message/DI đã kiểm; Modeler18.33.1 trong Chrome qua Playwright đã import, sửa nhãn/save/reimport, move/undo, roundtrip giữ ID và0 warning. PNG đã mở/rà và sửa chồng nhãn/data association trước công bố.
 
-Tooling chỉ tạo/kiểm tài liệu, không code MODEVA; bản XSD trực tiếp OMG trả403, dùng nguồn XSD kèm bpmn-moddle10.4.0 có provenance, không giả đối chiếu normative byte-identical. PROC-002/003 và review cuối còn đang thực hiện; hiện2/6 BPMN chi tiết của P03-02.
+Tooling chỉ tạo/kiểm tài liệu, không code MODEVA; bản XSD trực tiếp OMG trả403, dùng nguồn XSD kèm bpmn-moddle10.4.0 có provenance, không giả đối chiếu normative byte-identical. Nhóm A đã push [4355583](https://github.com/conghung1234/modeva-fashion-business-analysis/commit/4355583ee8e4f4e95fe8018c52cdfda000841686), local/remote khớp.
+
+Nhóm B: PROC-002 cặp AS-IS/TO-BE, mô tả/preview/evidence; kiểm XSD và Modeler0 warning/edit/undo/roundtrip. TO-BE tách nguồn query chưa rõ khỏi kết quả rỗng, kiểm lại SKU trước trả lựa chọn, xem tiếp/dừng chưa giữ tồn. AS-IS tư vấn thủ công và kiểm kho khi thiếu thông tin, không bịa search web hiện tại. Đã mở PNG để rà bố cục. Hiện4/6 BPMN chi tiết; PROC-003 và review cuối còn đang thực hiện.
