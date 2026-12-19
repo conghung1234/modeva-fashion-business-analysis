@@ -1,6 +1,6 @@
 # Tiến độ MODEVA
 
-Ngày cập nhật: 2026-12-19. **Phase 1 đủ 18 loại nội dung trong 17 tài liệu, đã review nội bộ. P02-01 đang thực hiện theo yêu cầu mới; các phần sau chưa bắt đầu.** Đây không phải phê duyệt khách hàng thật hoặc đủ điều kiện code trước gate Phase 8.
+Ngày cập nhật: 2026-12-19. **Phase 1 đủ hồ sơ/review nội bộ; P02-01 hoàn thành đầu ra theo giới hạn công bố mới. Các phần sau chưa bắt đầu.** Đây không phải phê duyệt khách hàng thật hoặc đủ điều kiện code trước gate Phase 8.
 
 Đã soạn Overview, Problem Statement và Business Objectives: 9 vấn đề PB liên kết 9 BO; các baseline được ghi rõ là giả định chưa đo. Đã tham khảo tài liệu chính thức Shopify về biến thể/trạng thái tồn và GHN về giao hàng–thu hộ–đối soát; không dùng các nguồn đó để chứng minh tỷ lệ lỗi hoặc hiệu quả của MODEVA.
 
@@ -34,8 +34,10 @@ Nhóm D: [Review P01-03 và coverage Phase 1](docs/project-control/REVIEW_P01_03
 
 Tại kết thúc Phase 1, không có blocker để đề xuất P02-01; công suất/lịch cá nhân, baseline/pilot thật, dữ liệu/ca làm, readiness môi trường và quyền deploy vẫn chưa xác minh, theo dõi đúng mốc ở Assumptions/Constraints/Risk. Build/test sản phẩm/UAT/pilot vẫn Not Run.
 
-## P02-01 — Đang thực hiện
+## P02-01 — Hoàn thành theo giới hạn công bố mới
 
-Theo giới hạn công bố mới của chủ dự án, một số tài liệu nguồn và ghi chú cá nhân được lưu ngoài repository. Bản Plan đầy đủ đã được bảo toàn riêng; bản công khai được thu gọn theo phạm vi cho phép. Đang kiểm tra thay đổi công bố trước commit/push. Các phần sau chưa bắt đầu.
+Theo giới hạn công bố mới của chủ dự án, tài liệu nguồn chi tiết và ghi chú cá nhân được lưu ngoài repository. Bản Plan đầy đủ được bảo toàn riêng, bộ nguồn riêng đã hoàn thiện và review; bản công khai thu gọn theo phạm vi cho phép. Điều chỉnh công bố đã push tại [8dfd293](https://github.com/conghung1234/modeva-fashion-business-analysis/commit/8dfd29346f1ff3e5e4024807767266b134d69a51), local/remote cùng SHA sau push.
+
+[Review công khai P02-01](docs/project-control/REVIEW_P02_01.md) chỉ ghi trạng thái và phạm vi được phép. Nhóm trạng thái cuối được commit/push riêng sau nhóm điều chỉnh; mã chứa chính bản ghi tra bằng Git log/remote, tránh mã tự tham chiếu. Không có blocker để tiếp tục khi được giao phần kế; không tự mở phần mới. Build/test sản phẩm/pilot vẫn Not Run.
 
 Phiên bản trước đã được xuất bản trong lịch sử Git. Commit điều chỉnh chỉ thay đổi HEAD hiện tại; chưa rewrite hoặc xóa lịch sử remote. Không coi việc gỡ file khỏi HEAD là đã xóa mọi bản lịch sử.

@@ -41,13 +41,13 @@ Bản ghi review/README/trạng thái là nhóm riêng sau hai nhóm nghiệp v�
 - [x] Rà đủ 18 loại đầu ra Phase 1 trong 17 file, giữ nguyên BO/baseline/nhân sự và gate.
 - [x] Ghi review, đồng bộ Plan/README/trạng thái; xuất bản nhóm review riêng sau các nhóm A/B/C, mã và push cuối tra bằng Git.
 
-## P02-01 — Đang thực hiện
+## P02-01 — Hoàn thành theo giới hạn công bố mới
 
 - [x] Đọc đầu vào và lập bản kế hoạch nguồn.
 - [x] Bảo toàn bản đầy đủ ngoài repository theo yêu cầu mới.
-- [ ] Thu gọn hiện vật công khai, kiểm nội dung/đường dẫn và push thay đổi.
-- [ ] Hoàn thiện tài liệu riêng và review phần này.
-- [ ] Đồng bộ trạng thái cuối, không chuyển phần tiếp theo tự động.
+- [x] Thu gọn hiện vật công khai, kiểm nội dung/đường dẫn và push thay đổi (8dfd293).
+- [x] Hoàn thiện tài liệu riêng và review phần này tại nơi lưu riêng.
+- [x] Đồng bộ trạng thái cuối và review công khai; xuất bản nhóm trạng thái riêng, không chuyển phần tiếp theo tự động.
 
 ## Phần tiếp theo
 
