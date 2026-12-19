@@ -92,8 +92,8 @@ Bản ghi review/README/trạng thái là nhóm riêng sau hai nhóm nghiệp v�
 
 - [x] Đọc prompt, nguồn Phase2/Scope và kiểm Git local/remote.
 - [x] Lập15 Process ID, register và phân tích AS-IS/TO-BE tổng quan đủ trường/source/trace, RCA và quy ước BPMN.
-- [ ] Kiểm tra và push nhóm A register/analysis.
-- [ ] Soạn GAP/cải tiến, persona/journey mô phỏng và boundary/context diagram xem được.
+- [x] Kiểm tra và push nhóm A register/analysis (4b5c593), local/remote khớp.
+- [x] Soạn GAP/cải tiến, persona/journey mô phỏng và boundary/context diagram xem được.
 - [ ] Kiểm số học/trace/luồng dữ liệu/hiển thị và push nhóm B.
 - [ ] Review toàn P03-01, đồng bộ README/tiến độ/điểm tiếp tục và push nhóm C.
 

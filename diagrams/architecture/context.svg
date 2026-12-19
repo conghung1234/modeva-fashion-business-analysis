@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1650" height="1080" viewBox="0 0 1650 1080">
+<title>CTX-001 MODEVA — Context Diagram, mô phỏng, TO-BE Proposed</title>
+<desc>Một hệ thống logic và sáu nhóm tương tác, 12 luồng dữ liệu. Carrier/payment chỉ mock. Không phải BPMN hoặc hệ thống đang chạy.</desc>
+<rect width="1650" height="1080" fill="#f5f4ef"/>
+<text x="40" y="55" font-family="Segoe UI, Arial, sans-serif" font-size="34" font-weight="700" fill="#263d50" text-anchor="start" dominant-baseline="central">MODEVA / SYSTEM CONTEXT</text>
+<text x="40" y="104" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="400" fill="#263d50" text-anchor="start" dominant-baseline="central">CTX-001 · Mô phỏng học tập · TO-BE Proposed · P03-01</text>
+<text x="40" y="153" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="400" fill="#263d50" text-anchor="start" dominant-baseline="central">Đường nối chỉ trao đổi DỮ LIỆU. Payload theo mã DF trong SYSTEM_BOUNDARY.md.</text>
+<rect x="40" y="250" width="350" height="150" rx="14" fill="#ffffff" stroke="#c9d1d8" stroke-width="2"/>
+<text x="215.0" y="286" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="700" fill="#263d50" text-anchor="middle" dominant-baseline="central">Khách hàng</text>
+<text x="215.0" y="324" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#263d50" text-anchor="middle" dominant-baseline="central">Guest / Customer · SH-006</text>
+<text x="215.0" y="362" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#263d50" text-anchor="middle" dominant-baseline="central">Chọn mua · Tra kết quả · Hậu mãi</text>
+<rect x="40" y="490" width="350" height="150" rx="14" fill="#ffffff" stroke="#c9d1d8" stroke-width="2"/>
+<text x="215.0" y="526" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="700" fill="#263d50" text-anchor="middle" dominant-baseline="central">Bán hàng &amp; xử lý đơn</text>
+<text x="215.0" y="564" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#263d50" text-anchor="middle" dominant-baseline="central">E02/E03 + E05 · SH-003/005</text>
+<text x="215.0" y="602" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#263d50" text-anchor="middle" dominant-baseline="central">Quầy / Social nhập thủ công</text>
+<rect x="40" y="730" width="350" height="150" rx="14" fill="#ffffff" stroke="#c9d1d8" stroke-width="2"/>
+<text x="215.0" y="766" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="700" fill="#263d50" text-anchor="middle" dominant-baseline="central">Nhân viên kho</text>
+<text x="215.0" y="804" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#263d50" text-anchor="middle" dominant-baseline="central">E04 · SH-004</text>
+<text x="215.0" y="842" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#263d50" text-anchor="middle" dominant-baseline="central">Nhận / Kiểm / Soạn hàng</text>
+<rect x="1260" y="250" width="350" height="150" rx="14" fill="#ffffff" stroke="#c9d1d8" stroke-width="2"/>
+<text x="1435.0" y="286" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="700" fill="#263d50" text-anchor="middle" dominant-baseline="central">Owner · Quản lý · Admin</text>
+<text x="1435.0" y="324" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#263d50" text-anchor="middle" dominant-baseline="central">SH-001/002/009</text>
+<text x="1435.0" y="362" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#263d50" text-anchor="middle" dominant-baseline="central">Owner kiêm Admin: cùng người</text>
+<rect x="1260" y="490" width="350" height="150" rx="14" fill="#fff9e9" stroke="#c9d1d8" stroke-width="2"/>
+<text x="1435.0" y="526" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="700" fill="#263d50" text-anchor="middle" dominant-baseline="central">Nguồn vận chuyển MOCK</text>
+<text x="1435.0" y="564" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#263d50" text-anchor="middle" dominant-baseline="central">SH-007 · Không API production</text>
+<text x="1435.0" y="602" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#263d50" text-anchor="middle" dominant-baseline="central">Kết quả giao / chặn / COD thử</text>
+<rect x="1260" y="730" width="350" height="150" rx="14" fill="#fff9e9" stroke="#c9d1d8" stroke-width="2"/>
+<text x="1435.0" y="766" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="700" fill="#263d50" text-anchor="middle" dominant-baseline="central">Nguồn thanh toán MOCK</text>
+<text x="1435.0" y="804" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#263d50" text-anchor="middle" dominant-baseline="central">SH-008 · Không tiền thật</text>
+<text x="1435.0" y="842" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#263d50" text-anchor="middle" dominant-baseline="central">Kết quả thu / hoàn thử</text>
+<rect x="585" y="230" width="480" height="650" rx="22" fill="#e7eef3" stroke="#294e68" stroke-width="2"/>
+<text x="825.0" y="277" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#263d50" text-anchor="middle" dominant-baseline="central">MỘT RANH GIỚI PHẦN MỀM LOGIC</text>
+<text x="825.0" y="338" font-family="Segoe UI, Arial, sans-serif" font-size="43" font-weight="700" fill="#263d50" text-anchor="middle" dominant-baseline="central">MODEVA</text>
+<text x="825.0" y="385" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="400" fill="#263d50" text-anchor="middle" dominant-baseline="central">TO-BE · chưa có ứng dụng</text>
+<text x="825.0" y="472" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" fill="#263d50" text-anchor="middle" dominant-baseline="central">Website khách hàng</text>
+<text x="825.0" y="520" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" fill="#263d50" text-anchor="middle" dominant-baseline="central">Quản trị / POS</text>
+<text x="825.0" y="568" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="400" fill="#263d50" text-anchor="middle" dominant-baseline="central">Đơn · SKU/Tồn · Ưu đãi</text>
+<text x="825.0" y="616" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="400" fill="#263d50" text-anchor="middle" dominant-baseline="central">Hậu mãi · Quyền/Audit · Báo cáo</text>
+<text x="825.0" y="717" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" fill="#263d50" text-anchor="middle" dominant-baseline="central">1 nguồn tồn dùng chung</text>
+<text x="825.0" y="768" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="400" fill="#263d50" text-anchor="middle" dominant-baseline="central">Carrier / payment: chỉ MOCK</text>
+<text x="825.0" y="826" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" fill="#263d50" text-anchor="middle" dominant-baseline="central">Context diagram · Không phải BPMN</text>
+<g id="DF-001"><path d="M 390 307 L 585 307" fill="none" stroke="#456a85" stroke-width="3"/><polygon points="585,307 574,301 574,313" fill="#456a85"/></g>
+<text x="487.5" y="292" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#456a85" text-anchor="middle" dominant-baseline="central">DF-001</text>
+<g id="DF-002"><path d="M 585 343 L 390 343" fill="none" stroke="#456a85" stroke-width="3"/><polygon points="390,343 401,337 401,349" fill="#456a85"/></g>
+<text x="487.5" y="328" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#456a85" text-anchor="middle" dominant-baseline="central">DF-002</text>
+<g id="DF-003"><path d="M 390 547 L 585 547" fill="none" stroke="#456a85" stroke-width="3"/><polygon points="585,547 574,541 574,553" fill="#456a85"/></g>
+<text x="487.5" y="532" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#456a85" text-anchor="middle" dominant-baseline="central">DF-003</text>
+<g id="DF-004"><path d="M 585 583 L 390 583" fill="none" stroke="#456a85" stroke-width="3"/><polygon points="390,583 401,577 401,589" fill="#456a85"/></g>
+<text x="487.5" y="568" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#456a85" text-anchor="middle" dominant-baseline="central">DF-004</text>
+<g id="DF-005"><path d="M 390 787 L 585 787" fill="none" stroke="#456a85" stroke-width="3"/><polygon points="585,787 574,781 574,793" fill="#456a85"/></g>
+<text x="487.5" y="772" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#456a85" text-anchor="middle" dominant-baseline="central">DF-005</text>
+<g id="DF-006"><path d="M 585 823 L 390 823" fill="none" stroke="#456a85" stroke-width="3"/><polygon points="390,823 401,817 401,829" fill="#456a85"/></g>
+<text x="487.5" y="808" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#456a85" text-anchor="middle" dominant-baseline="central">DF-006</text>
+<g id="DF-007"><path d="M 1260 307 L 1065 307" fill="none" stroke="#456a85" stroke-width="3"/><polygon points="1065,307 1076,301 1076,313" fill="#456a85"/></g>
+<text x="1162.5" y="292" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#456a85" text-anchor="middle" dominant-baseline="central">DF-007</text>
+<g id="DF-008"><path d="M 1065 343 L 1260 343" fill="none" stroke="#456a85" stroke-width="3"/><polygon points="1260,343 1249,337 1249,349" fill="#456a85"/></g>
+<text x="1162.5" y="328" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#456a85" text-anchor="middle" dominant-baseline="central">DF-008</text>
+<g id="DF-009"><path d="M 1065 547 L 1260 547" fill="none" stroke="#997538" stroke-width="3"/><polygon points="1260,547 1249,541 1249,553" fill="#997538"/></g>
+<text x="1162.5" y="532" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#997538" text-anchor="middle" dominant-baseline="central">DF-009</text>
+<g id="DF-010"><path d="M 1260 583 L 1065 583" fill="none" stroke="#997538" stroke-width="3"/><polygon points="1065,583 1076,577 1076,589" fill="#997538"/></g>
+<text x="1162.5" y="568" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#997538" text-anchor="middle" dominant-baseline="central">DF-010</text>
+<g id="DF-011"><path d="M 1065 787 L 1260 787" fill="none" stroke="#997538" stroke-width="3"/><polygon points="1260,787 1249,781 1249,793" fill="#997538"/></g>
+<text x="1162.5" y="772" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#997538" text-anchor="middle" dominant-baseline="central">DF-011</text>
+<g id="DF-012"><path d="M 1260 823 L 1065 823" fill="none" stroke="#997538" stroke-width="3"/><polygon points="1065,823 1076,817 1076,829" fill="#997538"/></g>
+<text x="1162.5" y="808" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#997538" text-anchor="middle" dominant-baseline="central">DF-012</text>
+<rect x="40" y="940" width="1570" height="102" rx="10" fill="#ffffff" stroke="#d5d8dc" stroke-width="2"/>
+<text x="64" y="972" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="400" fill="#263d50" text-anchor="start" dominant-baseline="central">Social / Excel / nhà cung cấp: nguồn thủ công qua nhân viên; không có API production.</text>
+<text x="64" y="1011" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="400" fill="#263d50" text-anchor="start" dominant-baseline="central">Không biểu diễn luồng hàng / tiền thật. Nhân viên ở ngoài ranh giới phần mềm, vẫn thuộc tổ chức MODEVA.</text>
+</svg>

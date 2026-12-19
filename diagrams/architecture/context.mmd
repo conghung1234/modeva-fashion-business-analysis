@@ -1,0 +1,21 @@
+flowchart LR
+  %% CTX-001; Simulated; TO-BE Proposed; data exchange only; not BPMN
+  MODEVA["MODEVA<br/>Website / Quản trị / POS<br/>TO-BE Proposed · Mô phỏng"]
+  CUSTOMER["Khách hàng<br/>Guest / Customer · SH-006<br/>Chọn mua · Tra kết quả · Hậu mãi"]
+  SALES_OPS["Bán hàng & xử lý đơn<br/>E02/E03 + E05 · SH-003/005<br/>Quầy / Social nhập thủ công"]
+  WAREHOUSE["Nhân viên kho<br/>E04 · SH-004<br/>Nhận / Kiểm / Soạn hàng"]
+  MANAGEMENT["Owner · Quản lý · Admin<br/>SH-001/002/009<br/>Owner kiêm Admin: cùng người"]
+  CARRIER_MOCK["Nguồn vận chuyển MOCK<br/>SH-007 · Không API production<br/>Kết quả giao / chặn / COD thử"]
+  PAYMENT_MOCK["Nguồn thanh toán MOCK<br/>SH-008 · Không tiền thật<br/>Kết quả thu / hoàn thử"]
+  CUSTOMER -->|DF-001| MODEVA
+  MODEVA -->|DF-002| CUSTOMER
+  SALES_OPS -->|DF-003| MODEVA
+  MODEVA -->|DF-004| SALES_OPS
+  WAREHOUSE -->|DF-005| MODEVA
+  MODEVA -->|DF-006| WAREHOUSE
+  MANAGEMENT -->|DF-007| MODEVA
+  MODEVA -->|DF-008| MANAGEMENT
+  MODEVA -->|DF-009| CARRIER_MOCK
+  CARRIER_MOCK -->|DF-010| MODEVA
+  MODEVA -->|DF-011| PAYMENT_MOCK
+  PAYMENT_MOCK -->|DF-012| MODEVA
