@@ -3,9 +3,9 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-INIT-004 |
-| Version / ngày | 0.3 / 2026-12-19 |
+| Version / ngày | 0.4 / 2026-12-19 |
 | Trạng thái | Đề xuất mô phỏng, chưa phải quyết định đầu tư hoặc báo giá |
-| Revision | 0.1: phương án, mô hình core và độ nhạy; 0.2: liên kết WBS/Feasibility P01-03, giữ nguyên mô hình kinh tế core chưa kiểm chứng; 0.3: điều chỉnh phạm vi công bố, giữ bản nguồn riêng |
+| Revision | 0.1: phương án, mô hình core và độ nhạy; 0.2: liên kết WBS/Feasibility P01-03, giữ nguyên mô hình kinh tế core chưa kiểm chứng; 0.3: điều chỉnh phạm vi công bố, giữ bản nguồn riêng; 0.4: khôi phục đầy đủ theo chỉ dẫn mới nhất |
 
 ## Cơ hội và phạm vi quyết định
 
@@ -93,3 +93,5 @@ Giả định ba tháng đầu **không ghi nhận lợi ích** nhưng vẫn có
 ## Kết luận đề xuất và cách trình bày
 
 Tiếp tục phương án D cho mục tiêu học tập với phạm vi tăng dần, không cam kết doanh thu. Với cửa hàng thật, cần khảo sát phương án B, xác minh số liệu và khả năng vận hành trước quyết định xây riêng. Gate trước phát triển cần phân tích/thiết kế đầy đủ, không chỉ Business Case này.
+
+Khi phỏng vấn: “Tôi không khẳng định giải pháp tự xây tốt nhất cho cửa hàng nhỏ. Tôi tách business value khỏi learning value, dùng 400 yêu cầu/tháng làm kịch bản, không gọi giờ công giải phóng là tiền mặt, và chỉ ra cả trường hợp dự án không hoàn vốn.”

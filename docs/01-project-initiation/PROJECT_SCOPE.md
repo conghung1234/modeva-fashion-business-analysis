@@ -3,9 +3,9 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-INIT-005 |
-| Version / ngày | 0.2 / 2026-12-19 |
+| Version / ngày | 0.3 / 2026-12-19 |
 | Trạng thái | Phạm vi đề xuất, sẽ refine sau elicitation và gate Phase 8 |
-| Revision | 0.1: phân biệt core pilot, phạm vi đầy đủ và loại trừ; 0.2: điều chỉnh phạm vi công bố, giữ bản nguồn riêng |
+| Revision | 0.1: phân biệt core pilot, phạm vi đầy đủ và loại trừ; 0.2: điều chỉnh phạm vi công bố, giữ bản nguồn riêng; 0.3: khôi phục đầy đủ theo chỉ dẫn mới nhất |
 
 ## Ranh giới
 
@@ -38,7 +38,7 @@ Phạm vi sản phẩm là toàn bộ yêu cầu gốc Phase 9 và các nghiệp
 - Ít nhất 100 TC có ý nghĩa, automated tests phù hợp, kiểm tra desktop/mobile, evidence thật; UAT do AI ghi Simulated UAT.
 - Ba Change Requests mô phỏng sau MVP, triển khai ít nhất một CR; cập nhật đồng bộ tài liệu–thiết kế–source–test.
 - Docker/CI, hướng dẫn Windows, bàn giao, README hai ngôn ngữ, disclosure AI; demo public chỉ khi đủ điều kiện và quyền.
-- Đủ bộ Word/Excel/PDF, các hiện vật portfolio được phép công bố theo Phase 15–16; tài liệu nguồn và tài liệu cá nhân có thể được giữ riêng; final audit và report theo Phase 17.
+- Đủ bộ Word/Excel/PDF, case study, CV, câu hỏi phỏng vấn, PPTX và kịch bản theo Phase 15–16; final audit và report theo Phase 17.
 
 Các con số trên là yêu cầu hoàn thành toàn dự án, không phải kết quả của P01-01. Chưa có FR, TC hay ứng dụng được xác minh ở phần này.
 

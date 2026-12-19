@@ -3,10 +3,10 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-INIT-010 |
-| Version / ngày | 0.2 / 2026-12-19 |
+| Version / ngày | 0.3 / 2026-12-19 |
 | Phần | P01-02 |
 | Trạng thái | Phân công đề xuất trong mô phỏng; không phải bằng chứng công việc đã thực hiện hoặc được nghiệm thu |
-| Revision | 0.1: trách nhiệm vận hành, trách nhiệm dự án và kiểm soát kiêm nhiệm; 0.2: điều chỉnh phạm vi công bố, giữ bản nguồn riêng |
+| Revision | 0.1: trách nhiệm vận hành, trách nhiệm dự án và kiểm soát kiêm nhiệm; 0.2: điều chỉnh phạm vi công bố, giữ bản nguồn riêng; 0.3: khôi phục đầy đủ theo chỉ dẫn mới nhất |
 
 ## Quy ước
 
@@ -90,3 +90,5 @@ Các cơ chế trên là đề xuất trách nhiệm để elicitation, không p
 ## Kiểm tra tính nhất quán và phạm vi tiếp theo
 
 Kiểm tra từng dòng có đúng một A, ít nhất một R; tham chiếu SH khớp register; không gán tiền thật/integration production cho mock; không nhầm người có kỹ năng kỹ thuật với người có quyền chấp thuận nghiệp vụ. Kiểm tra cú pháp ma trận không chứng minh khả năng bố trí người thật; Phase 2 cần hỏi lịch ca, người thay thế và tải phê duyệt.
+
+Khi phỏng vấn có thể nói: “RACI giúp tôi phát hiện điểm nghẽn phê duyệt và trường hợp kiêm nhiệm. Tôi tách người tạo, người quyết định và người kiểm tra. Cửa hàng nhỏ có chủ shop kiêm Admin, nên tôi công bố giới hạn thay vì vẽ hai cột rồi tuyên bố đã tách trách nhiệm.”

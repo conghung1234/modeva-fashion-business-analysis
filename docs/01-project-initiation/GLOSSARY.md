@@ -3,10 +3,10 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-INIT-016 |
-| Version / ngày | 0.2 / 2026-12-19 |
+| Version / ngày | 0.3 / 2026-12-19 |
 | Phần | P01-03 |
 | Trạng thái | Thuật ngữ làm việc Phase 1; chi tiết rule sẽ refine sau elicitation |
-| Revision | 0.1: thống nhất thuật ngữ nghiệp vụ, đo lường và quản lý; 0.2: giữ phần giải thích cá nhân ngoài bản công khai |
+| Revision | 0.1: thống nhất thuật ngữ nghiệp vụ, đo lường và quản lý; 0.2: giữ phần giải thích cá nhân ngoài bản công khai; 0.3: khôi phục đầy đủ theo chỉ dẫn mới nhất |
 
 Nguồn nghĩa trong dự án: Scope, Objectives, Business Case, Register/RACI và tài liệu tham khảo được ghi tại Overview. Bảng diễn giải bằng lời của người soạn cho MODEVA; không phải trích nguyên văn một tiêu chuẩn hoặc cam kết tuân thủ. Không bổ sung trạng thái, hạn mức hoặc chính sách đã được phê duyệt khi chưa có.
 
@@ -64,3 +64,5 @@ Nguồn nghĩa trong dự án: Scope, Objectives, Business Case, Register/RACI v
 | GLO-050 | Mock / Sandbox / Production | Mô phỏng đối tác / môi trường thử của dịch vụ / vận hành thật; mock không chứng minh tích hợp hoặc thu/hoàn tiền thật |
 | GLO-051 | CI / Migration / Backup–restore | Kiểm tra tự động khi thay đổi / quản lý thay đổi schema / sao lưu và phục hồi; cấu hình tồn tại chưa nghĩa đã chạy thành công |
 | GLO-052 | Change Request (CR) | Đề xuất thay đổi sau baseline có lý do và phân tích tác động; không triển khai trước rồi dựng CR giả mô tả đã làm |
+
+Khi giải thích dự án, nên dùng ví dụ “size M cuối”, “hàng trả chờ kiểm” và “COD chưa đối soát” để nối thuật ngữ với quyết định nghiệp vụ. Không cần học thuộc toàn bộ chữ viết tắt nhưng phải biết chúng làm thay đổi cách thu thập, đặc tả và kiểm chứng như thế nào.

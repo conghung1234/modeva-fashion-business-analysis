@@ -3,10 +3,10 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-INIT-011 |
-| Version / ngày | 0.2 / 2026-12-19 |
+| Version / ngày | 0.3 / 2026-12-19 |
 | Phần | P01-03 |
 | Trạng thái | Ước lượng sơ bộ theo đầu ra, chưa baseline sau thiết kế |
-| Revision | 0.1: phân rã đủ 17 phase, ranh giới công sức và phụ thuộc; 0.2: điều chỉnh phạm vi công bố, giữ bản nguồn riêng |
+| Revision | 0.1: phân rã đủ 17 phase, ranh giới công sức và phụ thuộc; 0.2: điều chỉnh phạm vi công bố, giữ bản nguồn riêng; 0.3: khôi phục đầy đủ theo chỉ dẫn mới nhất |
 
 ## Cơ sở ước lượng
 
@@ -21,7 +21,7 @@ BA/TECH là góc nhìn thực hiện, PF là chủ portfolio chịu trách nhi�
 | WBS ID | Phase / phần | Đầu ra và tiêu chí đóng gói | Giờ thấp | Giờ cao | Phụ thuộc | Góc nhìn R |
 |---|---|---|---:|---:|---|---|
 | WP-01 | Phase 1 / P01-01…03 | Hồ sơ khởi tạo đủ 18 loại nội dung; giả định/nguồn rõ; review nhất quán | 24 | 40 | Không | BA |
-| WP-02 | Phase 2 / P02-01…05 | Elicitation mô phỏng theo yêu cầu gốc, survey/data, biên bản, xung đột và catalogue/MoSCoW có nguồn; hiện vật nguồn có thể giữ riêng | 40 | 64 | WP-01 | BA |
+| WP-02 | Phase 2 / P02-01…05 | Elicitation mô phỏng, ≥6 phỏng vấn, survey/data, ≥3 biên bản, 5 xung đột, catalogue/MoSCoW có nguồn | 40 | 64 | WP-01 | BA |
 | WP-03 | Phase 3 / P03-01…06 | 15 đặc tả quy trình, 30 BPMN XML có BPMNDI và preview; AS-IS/TO-BE/GAP/Journey | 60 | 100 | WP-02 | BA |
 | WP-04 | Phase 4 / P04-01…07 | BRD/SRS/FRD, ≥10 BR/40 FR/15 NFR/25 UC/40 US, AC, BRL nền, backlog, RTM và Excel bước đầu | 100 | 160 | WP-03 | BA |
 | WP-05 | Phase 5 / P05-01…04 | ≥30 BRL có nghĩa, decision tables, trạng thái và công thức báo cáo; đồng bộ đặc tả | 32 | 48 | WP-04 | BA |

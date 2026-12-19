@@ -2,11 +2,11 @@
 
 A simulated software development project for a **Business Analyst Intern portfolio**, focused on business analysis, requirements traceability, and evidence-based delivery.
 
-**Current status:** Phase 1 initiation documents have completed internal review: 18 required content types across 17 documents. P02-01 is complete under the owner's updated publication scope; later parts have not started. Detailed source materials and personal working notes are private; only permitted business artifacts are published. Business metrics, stakeholder scores, assignments, effort, and capacity remain proposed or simulated, not validated by a real business. Application development and product testing have not started; there is no live demo yet.
+**Current status:** Phase 1 initiation documents have completed internal review: 18 required content types across 17 documents. P02-01 is complete; P02-02 is in progress. The owner has restored the original publication scope, including explicitly labeled simulated source materials. Business metrics, stakeholder scores, assignments, effort, and capacity remain proposed or simulated, not validated by a real business. Application development and product testing have not started; there is no live demo yet.
 
 MODEVA is a fictional Vietnamese fashion store. The project will examine fragmented sales channels, inventory by size and color, order handling, promotions, returns, and management reporting. Stakeholders, survey data, and business figures will be explicitly identified as simulated.
 
-The detailed execution contract is private. Public project boundaries are documented in [the scope](docs/01-project-initiation/PROJECT_SCOPE.md); later user instructions and bounded part prompts take precedence. Work proceeds in separate user-requested turns. With the user's renewed Git authorization, completed, checked increments are committed and pushed immediately. Application development is gated on completion of analysis, design, and Phase 8 review.
+The original execution contract is preserved in [the master prompt](docs/project-control/MASTER_PROMPT.txt). Project boundaries are documented in [the scope](docs/01-project-initiation/PROJECT_SCOPE.md); later user instructions and bounded part prompts take precedence. Work proceeds in separate user-requested turns. With the user's renewed Git authorization, completed, checked increments are committed and pushed immediately. Application development is gated on completion of analysis, design, and Phase 8 review.
 
 ## Project records
 
@@ -35,7 +35,8 @@ The detailed execution contract is private. Public project boundaries are docume
 - [Feasibility analysis](docs/01-project-initiation/FEASIBILITY_ANALYSIS.md)
 - [Phase 1 coverage review and limitations](docs/project-control/REVIEW_P01_03.md)
 - [Elicitation plan](docs/02-requirement-elicitation/ELICITATION_PLAN.md)
-- [P02-01 publication scope review](docs/project-control/REVIEW_P02_01.md)
+- [Interview question bank](docs/02-requirement-elicitation/INTERVIEW_QUESTIONS.md)
+- [P02-01 review](docs/project-control/REVIEW_P02_01.md)
 
 ## AI assistance disclosure
 

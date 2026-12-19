@@ -3,9 +3,9 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-INIT-006 |
-| Version / ngày | 0.2 / 2026-12-19 |
+| Version / ngày | 0.3 / 2026-12-19 |
 | Trạng thái | Charter mô phỏng, chưa có phê duyệt doanh nghiệp |
-| Revision | 0.1: thiết lập mục đích, quyền hạn, ranh giới và gate; 0.2: điều chỉnh phạm vi công bố, giữ bản nguồn riêng |
+| Revision | 0.1: thiết lập mục đích, quyền hạn, ranh giới và gate; 0.2: điều chỉnh phạm vi công bố, giữ bản nguồn riêng; 0.3: khôi phục đầy đủ theo chỉ dẫn mới nhất |
 
 ## Lý do khởi tạo
 
@@ -19,7 +19,7 @@ Mục tiêu trực tiếp của dự án cá nhân là tạo bằng chứng năn
 - Tạo bộ yêu cầu/quy trình/quy tắc có nguồn, ID và liên kết từ BO tới kiểm thử.
 - Thiết kế hệ thống và UI trước phát triển; triển khai tăng dần để kiểm chứng nghiệp vụ cốt lõi.
 - Hoàn thiện tài liệu, phần mềm chạy được, dữ liệu mô phỏng, kiểm thử, quản lý thay đổi và bàn giao theo prompt.
-- Chuẩn bị portfolio/CV trung thực về AI và mức độ xác minh, giúp người làm hiểu và kiểm chứng được các quyết định.
+- Chuẩn bị portfolio/CV trung thực về AI và mức độ xác minh, giúp người làm giải thích được các quyết định khi phỏng vấn.
 
 Định nghĩa SMART cụ thể nằm tại [Business Objectives](BUSINESS_OBJECTIVES.md); Charter không tạo một bộ target khác. Giảm lỗi từ 4% xuống 1% là mục tiêu giả định trong điều kiện pilot, không phải kết quả dự án đã mang lại.
 

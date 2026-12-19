@@ -1,6 +1,6 @@
 # Tiến độ MODEVA
 
-Ngày cập nhật: 2026-12-19. **Phase 1 và P02-01 đủ đầu ra/review nội bộ; P02-02 đang thực hiện theo yêu cầu mới.** Giữ nguyên giới hạn công bố mới nhất: tài liệu nguồn trực tiếp và tài liệu cá nhân giữ riêng. Đây không phải phê duyệt khách hàng thật hoặc đủ điều kiện code trước gate Phase 8.
+Ngày cập nhật: 2026-12-19. **Phase 1 và P02-01 đủ đầu ra/review nội bộ; P02-02 đang thực hiện theo yêu cầu mới.** Chỉ dẫn công bố hiện hành theo DEC-027: khôi phục cách làm đầy đủ theo prompt ban đầu, ghi rõ dữ liệu mô phỏng. Đây không phải phê duyệt khách hàng thật hoặc đủ điều kiện code trước gate Phase 8.
 
 Đã soạn Overview, Problem Statement và Business Objectives: 9 vấn đề PB liên kết 9 BO; các baseline được ghi rõ là giả định chưa đo. Đã tham khảo tài liệu chính thức Shopify về biến thể/trạng thái tồn và GHN về giao hàng–thu hộ–đối soát; không dùng các nguồn đó để chứng minh tỷ lệ lỗi hoặc hiệu quả của MODEVA.
 
@@ -36,7 +36,7 @@ Tại kết thúc Phase 1, không có blocker để đề xuất P02-01; công s
 
 ## P02-01 — Hoàn thành theo giới hạn công bố mới
 
-Theo giới hạn công bố mới của chủ dự án, tài liệu nguồn chi tiết và ghi chú cá nhân được lưu ngoài repository. Bản Plan đầy đủ được bảo toàn riêng, bộ nguồn riêng đã hoàn thiện và review; bản công khai thu gọn theo phạm vi cho phép. Điều chỉnh công bố đã push tại [8dfd293](https://github.com/conghung1234/modeva-fashion-business-analysis/commit/8dfd29346f1ff3e5e4024807767266b134d69a51), local/remote cùng SHA sau push.
+Giai đoạn trước, chủ dự án tạm yêu cầu giữ riêng tài liệu nguồn; bản ghi sau đây lưu lịch sử, đã được thay thế bởi DEC-027. Bản Plan đầy đủ được bảo toàn riêng, bộ nguồn riêng đã hoàn thiện và review; bản công khai thu gọn theo phạm vi cho phép. Điều chỉnh công bố đã push tại [8dfd293](https://github.com/conghung1234/modeva-fashion-business-analysis/commit/8dfd29346f1ff3e5e4024807767266b134d69a51), local/remote cùng SHA sau push.
 
 [Review công khai P02-01](docs/project-control/REVIEW_P02_01.md) chỉ ghi trạng thái và phạm vi được phép. Nhóm trạng thái cuối được commit/push riêng sau nhóm điều chỉnh; mã chứa chính bản ghi tra bằng Git log/remote, tránh mã tự tham chiếu. Không có blocker để tiếp tục khi được giao phần kế; không tự mở phần mới. Build/test sản phẩm/pilot vẫn Not Run.
 
@@ -44,6 +44,6 @@ Phiên bản trước đã được xuất bản trong lịch sử Git. Commit �
 
 ## P02-02 — Đang thực hiện
 
-Đầu phiên repository sạch và local/remote cùng `7f0e4e1fffe7e08c73c5beb02a2bed2ed052d8d0`. Đã kiểm đầu vào tại nơi lưu riêng và hoàn thiện nhóm bản ghi nguồn đầu tiên ở ngoài cây Git. Đang tổng hợp hồ sơ hỗ trợ và kiểm tra truy xuất tại nơi lưu riêng, chưa hoàn thành toàn phần.
+Đầu phiên repository sạch và local/remote cùng `7f0e4e1fffe7e08c73c5beb02a2bed2ed052d8d0`. Đã đọc đầu vào và tạo nhóm bản ghi mô phỏng; trạng thái trung gian đã push tại 69d352b. Chủ dự án sau đó yêu cầu khôi phục cách làm theo prompt ban đầu (DEC-027), thay thế giới hạn giữ riêng trước đó.
 
-Chỉ ghi trạng thái công việc được phép công bố; không chèn nội dung, trích dẫn, mã đoạn nguồn hoặc đường dẫn máy cá nhân vào bản công khai. Không thay BO/ASM thành dữ liệu doanh nghiệp thật, không công bố requirement mới chưa được tổng hợp đúng phần. Các phần sau chưa bắt đầu, build/test sản phẩm/pilot vẫn Not Run.
+Nhóm khôi phục: đưa lại bản prompt đầy đủ, phần giải thích gốc Phase 1, Plan và bộ 72 câu hỏi P02-01 vào repository; đang kiểm tra trước commit/push. Nhóm bản ghi/biên bản/vấn đề mở của P02-02 sẽ công bố sau kiểm tra. Không gọi mô phỏng là dữ liệu doanh nghiệp thật; chưa baseline FR hoặc thay target BO. Các phần sau chưa bắt đầu; build/test sản phẩm/pilot vẫn Not Run.

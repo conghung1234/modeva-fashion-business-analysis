@@ -23,6 +23,6 @@ P01-03 đã hoàn thành nhóm A kế hoạch, nhóm B rủi ro/giả định-r�
 
 Không có timesheet/công suất được xác nhận: chưa tính % effort burned. Khi mở phần tiếp theo, ghi checklist/remaining/output theo TASKS; vượt khoảng hoặc thiếu điều kiện thì replan và giữ lịch sử. M1 đủ hồ sơ không đồng nghĩa khách hàng thật sign-off hoặc tất cả rủi ro đã đóng.
 
-P02-01 đã hoàn thành theo giới hạn mới của chủ dự án: repository chỉ giữ bản kế hoạch tổng quát và hiện vật nghiệp vụ được phép công bố. Chi tiết nguồn và tài liệu cá nhân đã hoàn thiện, được bảo toàn riêng ngoài Git; không công bố lại qua progress, review, ví dụ hoặc bản xuất. [Review công khai](docs/project-control/REVIEW_P02_01.md) không chứa nội dung riêng.
+P02-01 đã hoàn thành. Theo chỉ dẫn mới nhất DEC-027, khôi phục cách công bố đầy đủ theo prompt gốc: Plan, câu hỏi, bản ghi mô phỏng và tài liệu nghiệp vụ liên quan được đưa vào repository sau kiểm tra. Giới hạn giữ riêng trước đó đã được thay thế; các quyết định cũ được giữ như lịch sử, không còn là chỉ dẫn hiện hành.
 
-Các phần sau chưa bắt đầu; chỉ chuyển khi có yêu cầu. Việc giữ riêng tài liệu nguồn không được diễn giải thành dữ liệu đã được doanh nghiệp thật xác minh.
+P02-02 đang thực hiện: nhóm khôi phục nguồn, nhóm bản ghi và nhóm biên bản/vấn đề mở/review. Không tự chuyển sang phần sau; không biến dữ liệu mô phỏng thành kết quả ngoài đời. [Review P02-01](docs/project-control/REVIEW_P02_01.md) phản ánh trạng thái khôi phục hiện hành.

@@ -30,14 +30,14 @@ Bốn đầu ra có Document ID riêng:
 | Mẫu credential phổ biến | Passed trong phạm vi kiểm tra | Không phát hiện mẫu GitHub token/private-key trong Markdown kiểm tra; không coi đây là chứng nhận bao phủ mọi dạng secret |
 | Push nhóm A | Passed | 52bcca3, kiểm local/remote cùng SHA sau push |
 | Push nhóm B | Passed | 5660d80, kiểm local/remote cùng SHA sau push |
-| Xác nhận của stakeholder thật | Not Run | Không có dữ liệu người dùng hoặc hợp đồng thật; điểm số và phân công chưa xác nhận |
+| Xác nhận của stakeholder thật | Not Run | Không có người thật/phỏng vấn/hợp đồng; điểm số và phân công chưa xác nhận |
 | Kiểm thử sản phẩm / Simulated UAT | Not Run | Chưa có ứng dụng, đây không phải phase thực thi UAT |
 
 `A/R` là một ô đồng thời có A và R. Kiểm cú pháp không chứng minh người làm thực tế có đủ thời gian, kỹ năng hoặc quyền; những điều đó phải hỏi và refine sau. Reviewer trong lượt này là cùng người soạn với AI hỗ trợ, không phải đánh giá độc lập.
 
 ## Điều chỉnh qua review
 
-Làm rõ diễn đạt về dữ liệu thanh toán để không tạo hiểu nhầm ứng dụng tự lưu thông tin thẻ. Giữ giới hạn cần dùng của từng nhóm; không tạo thêm NFR hoặc policy thẻ đã được chốt. Các nhãn thái độ và thời lượng trao đổi đều được ghi giả định, không tạo hiện vật nguồn ngoài phạm vi.
+Làm rõ diễn đạt về dữ liệu thanh toán để không tạo hiểu nhầm ứng dụng tự lưu thông tin thẻ. Giữ giới hạn cần dùng của từng nhóm; không tạo thêm NFR hoặc policy thẻ đã được chốt. Các nhãn thái độ và thời lượng trao đổi đều được ghi giả định, không viết transcript hoặc biên bản họp ngoài phạm vi.
 
 ## Kết luận và tồn đọng đúng phạm vi
 

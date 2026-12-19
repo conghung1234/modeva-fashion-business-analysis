@@ -1,33 +1,22 @@
-# Review P02-01 — Phạm vi công bố
+# Review P02-01 — Kế hoạch và câu hỏi
 
 | Thuộc tính | Giá trị |
 |---|---|
 | Review ID | CTRL-REVIEW-004 |
-| Version / ngày | 0.1 / 2026-12-19 |
-| Loại | Kiểm tra tài liệu nội bộ và phạm vi công bố |
-| Trạng thái | Hoàn thành đầu ra P02-01 theo chỉ dẫn công bố mới; chưa làm phần tiếp theo |
+| Version / ngày | 0.2 / 2026-12-19 |
+| Revision | 0.1: ghi nhận phạm vi giữ riêng tạm thời; 0.2: khôi phục công bố theo DEC-027 |
+| Loại | Review nội bộ, không phải khách hàng thật phê duyệt |
 
-## Kết quả được phép công bố
+## Đầu ra và nguồn gốc
 
-[Elicitation Plan](../02-requirement-elicitation/ELICITATION_PLAN.md) bản công khai 0.2 giữ mục tiêu nghiệp vụ, nguồn đầu vào công khai, nguyên tắc kiểm chứng và cách quản lý yêu cầu. Tài liệu nguồn chi tiết và ghi chú cá nhân được giữ riêng theo yêu cầu chủ dự án; không công bố bản sao, ví dụ trích lại, đường dẫn máy hoặc chi tiết qua review/README/bộ xuất.
+Đã hoàn thành [Elicitation Plan](../02-requirement-elicitation/ELICITATION_PLAN.md) và [Interview Questions](../02-requirement-elicitation/INTERVIEW_QUESTIONS.md) cho P02-01. Theo chỉ dẫn mới nhất, bản đầy đủ được công bố; giới hạn giữ riêng trước đó đã được thay thế. Không rewrite/force-push lịch sử.
 
-Giới hạn mới thay cho quy tắc push mọi tài liệu của phần ở prompt cũ. Tiếp tục push các hiện vật nghiệp vụ **được phép** đã kiểm tra theo từng nhóm. Giữ riêng không có nghĩa tài liệu đã được doanh nghiệp thật xác nhận.
+## Kiểm tra
 
-## Kiểm tra đã thực hiện
+- Plan có sáu mục tiêu, sáu vai trò, tám nhóm nguồn và mười slot kế hoạch; sáu phiên dự trù 255–345 phút, không phải giờ thực hoặc WBS toàn Phase 2.
+- Bộ câu hỏi có 72 ID duy nhất: 12 mỗi vai trò OWN/MGR/SAL/WH/ORD/CUS; mỗi vai trò gồm 5 câu Mở, 3 Xác minh, 4 Ngoại lệ.
+- Mỗi câu có nội dung, gợi ý hỏi sâu, bằng chứng cần thu và PB/BO hợp lệ; ASM nếu có đều từ nguồn chuẩn. Tổng coverage đủ chín PB và chín BO.
+- Không có câu trả lời ở P02-01; đoạn trả lời và biên bản thuộc phần được yêu cầu tiếp theo. Không dùng câu hỏi/Plan để xác nhận baseline hoặc target đã đạt.
+- Đã kiểm link/UTF-8/metadata và nội dung mô phỏng; tên file và link được sửa khi chuyển từ bản làm việc sang repository.
 
-| Nội dung | Kết quả / giới hạn |
-|---|---|
-| Bảo toàn bản đầy đủ | Đã lưu ngoài cây Git trước khi điều chỉnh, kiểm tồn tại và khả năng đọc; không phát hành lại bản sao |
-| Bản công khai hiện tại | Đã gỡ phần nguồn/cá nhân không được công bố và bỏ nguồn đầy đủ khỏi HEAD; metadata nghiệp vụ có revision điều chỉnh phạm vi |
-| Nội dung và link | Rà toàn bộ Markdown public, link nội bộ và UTF-8; không còn trích đoạn nguồn bị loại hoặc link tới file đã gỡ |
-| Bộ tài liệu riêng | Đã hoàn thiện và review tại nơi lưu riêng; không chèn nội dung hoặc chi tiết bộ nguồn vào bản ghi này |
-| Chống đưa nhầm vào Git | Tài liệu riêng ngoài repository; gitignore bổ sung cho các đường dẫn/tên hiện vật nguồn đã xác định; vẫn phải kiểm diff và nội dung trước mỗi lần xuất bản |
-| Phạm vi sản phẩm | Không đổi BO, baseline quy mô, số nhân viên hoặc giới hạn mock/sandbox; không tạo dữ liệu đã thực thi giả |
-| Git | Commit 8dfd293 đã push và local/remote cùng SHA sau push; commit review này đối chiếu tương tự sau khi xuất bản |
-| Build/test sản phẩm/pilot | Not Run; chưa có ứng dụng hoặc dữ liệu kinh doanh thật |
-
-Kiểm tra tên/mẫu nội dung không thay việc rà ý nghĩa của tài liệu. Bản hiện tại đã thu gọn không đồng nghĩa lịch sử đã xóa: các phiên bản xuất bản trước đó vẫn có thể truy cập qua lịch sử Git. Chưa rewrite hoặc force-push lịch sử remote.
-
-## Điểm dừng
-
-P02-01 hoàn thành theo giới hạn mới. Các phần tiếp theo chưa bắt đầu; chỉ mở theo yêu cầu của chủ dự án và tiếp tục giữ phạm vi công bố. Không tự đưa dữ liệu riêng vào catalogue, ví dụ, report hoặc bản xuất public trái chỉ dẫn.
+Đây là review tài liệu cùng người soạn với AI hỗ trợ, không phải independent QA hoặc phỏng vấn người thật. Các phiên bản cũ trong lịch sử phản ánh điều kiện công bố lúc đó, không phải chỉ dẫn hiện hành.

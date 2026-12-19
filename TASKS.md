@@ -49,14 +49,15 @@ Bản ghi review/README/trạng thái là nhóm riêng sau hai nhóm nghiệp v�
 - [x] Hoàn thiện tài liệu riêng và review phần này tại nơi lưu riêng.
 - [x] Đồng bộ trạng thái cuối và review công khai; xuất bản nhóm trạng thái riêng, không chuyển phần tiếp theo tự động.
 
-## P02-02 — Đang thực hiện
+## P02-02 — Đang thực hiện theo chỉ dẫn công bố khôi phục
 
 - [x] Đọc prompt, kiểm đầu vào riêng và Git local/remote đồng bộ.
-- [x] Tạo nhóm bản ghi nguồn đầu tiên ngoài repository và kiểm liên kết với nguồn chuẩn.
-- [ ] Hoàn thiện hồ sơ hỗ trợ và truy xuất nguồn tại nơi lưu riêng.
-- [ ] Review nội bộ nội dung/trạng thái, kiểm không đưa nội dung riêng vào public.
+- [x] Tạo nhóm bản ghi nguồn đầu tiên và kiểm liên kết với nguồn chuẩn.
+- [ ] Khôi phục bộ nguồn/câu hỏi và cách công bố theo DEC-027, kiểm tra rồi push nhóm khôi phục.
+- [ ] Hoàn thiện và công bố bản ghi mô phỏng, biên bản, candidate/source map và vấn đề mở.
+- [ ] Review nguồn/ID/trạng thái, phân biệt mô phỏng với dữ liệu thực và nhu cầu ứng viên với requirement đã baseline.
 - [ ] Cập nhật trạng thái cuối và push hiện vật công khai được phép, không tự mở phần sau.
 
 ## Phần tiếp theo
 
-Các phần tiếp theo chưa bắt đầu; chỉ mở khi chủ dự án yêu cầu, tiếp tục giữ giới hạn công bố.
+Các phần tiếp theo chưa bắt đầu; chỉ mở khi chủ dự án yêu cầu. DEC-027 thay giới hạn giữ riêng trước đó; các mục lịch sử P02-01 phản ánh trạng thái thời điểm đó.

@@ -3,14 +3,14 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-INIT-007 |
-| Version / ngày | 0.2 / 2026-12-19 |
+| Version / ngày | 0.3 / 2026-12-19 |
 | Phần | P01-02 — Stakeholder và trách nhiệm |
-| Trạng thái | Danh mục mô phỏng, chưa xác nhận từ doanh nghiệp hoặc hợp đồng thật |
-| Revision | 0.1: nhận diện chín nhóm, đại diện và đầu mối tương tác; 0.2: điều chỉnh phạm vi công bố, giữ bản nguồn riêng |
+| Trạng thái | Danh mục mô phỏng, chưa xác nhận bằng phỏng vấn hoặc hợp đồng thật |
+| Revision | 0.1: nhận diện chín nhóm, đại diện và đầu mối tương tác; 0.2: điều chỉnh phạm vi công bố, giữ bản nguồn riêng; 0.3: khôi phục đầy đủ theo chỉ dẫn mới nhất |
 
 ## Mục đích, nguồn gốc và quy ước
 
-Nhận diện ai quyết định, ai thực hiện, ai chịu tác động và ai cung cấp thông tin trước khi elicitation. Nguồn đầu vào là chín nhóm trong yêu cầu gốc của chủ dự án (bản đầy đủ giữ riêng), [Charter](PROJECT_CHARTER.md), [Scope](PROJECT_SCOPE.md) và ASM-B01/03 tại [sổ giả định](../../ASSUMPTIONS.md). Mọi đại diện dưới đây đều là **vai trò giả định**, không phải người đã được tiếp xúc. Không có số điện thoại, email hoặc tên nhân viên thật.
+Nhận diện ai quyết định, ai thực hiện, ai chịu tác động và ai cung cấp thông tin trước khi elicitation. Nguồn đầu vào là chín nhóm của [prompt gốc](../project-control/MASTER_PROMPT.txt), [Charter](PROJECT_CHARTER.md), [Scope](PROJECT_SCOPE.md) và ASM-B01/03 tại [sổ giả định](../../ASSUMPTIONS.md). Mọi đại diện dưới đây đều là **vai trò giả định**, không phải người đã được tiếp xúc. Không có số điện thoại, email hoặc tên nhân viên thật.
 
 `SH-001` đến `SH-009` là ID nhóm stakeholder ổn định, không phải User ID, Requirement ID hoặc mã tài khoản. `REP-…` chỉ là đại diện trong kịch bản. Một người có thể đại diện nhiều nhóm; một nhóm có thể gồm nhiều người. Danh mục không cấp quyền ứng dụng hoặc xác nhận bất kỳ đối tác nào đã đồng ý tham gia.
 
@@ -51,4 +51,4 @@ Nhà cung cấp hàng có liên quan nhập kho, nên ghi là đầu mối cần
 
 ## Cách duy trì danh mục
 
-Chỉ cập nhật SH khi vai trò/đầu mối/ảnh hưởng thay đổi có lý do và revision. Điểm power/interest thuộc tài liệu ma trận riêng sau nhóm này, không suy từ chức danh để cấp quyền phần mềm. Nếu tìm được người thật ở dự án khác, cần thay nhãn “mô phỏng” đúng phạm vi và có căn cứ; tuyệt đối không trình bày dữ liệu mô phỏng như evidence doanh nghiệp thật.
+Chỉ cập nhật SH khi vai trò/đầu mối/ảnh hưởng thay đổi có lý do và revision. Điểm power/interest thuộc tài liệu ma trận riêng sau nhóm này, không suy từ chức danh để cấp quyền phần mềm. Nếu tìm được người thật ở dự án khác, cần thay nhãn “mô phỏng” đúng phạm vi và có căn cứ; tuyệt đối không chuyển transcript mô phỏng thành evidence phỏng vấn thật.
