@@ -204,26 +204,41 @@ def manual_cart():
             'Chưa có giỏ hàng số. Danh sách món trên phiếu/tin nhắn chỉ là cách đáp ứng nhu cầu; chưa có quy tắc giữ tồn MODEVA được xác nhận. Kết thúc nháp không tự thành đơn/thu/giữ. Giá tổng minh họa chưa là snapshot đã chốt; OQ-001/004/014 vẫn cần làm rõ.')
     for args in [('Start','startEvent','Khách gom / thay món',160,430,'Sales'),('Collect','manualTask','Gom SKU / số lượng từ trao đổi',400,430,'Sales'),('Update','manualTask','Sửa nháp theo yêu cầu hiện tại',650,430,'Sales'),('Clear','exclusiveGateway','Món / lượng đã rõ?',880,430,'Sales'),('Total','manualTask','Tính / báo lại tổng dự kiến',1130,430,'Sales'),('Decision','exclusiveGateway','Khách quyết định?',1380,430,'Sales'),('Handoff','manualTask','Chuyển nháp để xác nhận mua',1630,430,'Sales'),('End','endEvent','Bàn giao sang PROC-004',1870,430,'Sales'),('Ask','sendTask','Hỏi bổ sung thông tin thiếu',1130,760,'Sales'),('Wait','endEvent','Nháp còn chờ bổ sung',1380,760,'Sales'),('Leave','manualTask','Ghi dừng / bỏ nháp phù hợp',1630,760,'Sales'),('Stop','endEvent','Chưa xác nhận mua',1870,760,'Sales')]:m.node(*args)
     for s,t in [('Start','Collect'),('Collect','Update'),('Update','Clear'),('Total','Decision'),('Handoff','End'),('Ask','Wait'),('Leave','Stop')]:m.flow(s,t)
-    m.flow('Clear','Total','Đã rõ');m.flow('Clear','Ask','Chưa rõ',side1='b',via=[(880,760)],default=True,label=[895,600,140,35])
+    m.flow('Clear','Total','Đã rõ');m.flow('Clear','Ask','Chưa rõ',side1='b',via=[(880,760)],default=True,label=[895,650,140,35])
     m.flow('Decision','Handoff','Muốn chốt');m.flow('Decision','Collect','Sửa / thêm',side1='b',side2='b',via=[(1380,610),(400,610)],label=[520,615,130,35])
-    m.flow('Decision','Leave','Dừng mua',side1='r',side2='t',via=[(1500,430),(1500,690),(1630,690)],default=True,label=[1510,600,130,35])
+    m.flow('Decision','Leave','Dừng mua',start_override=(1392,443),side2='t',via=[(1500,443),(1500,690),(1630,690)],default=True,label=[1510,600,130,35])
     return m
 
 
 def cart():
-    m=Model(3,'to-be','PROC-003 TO-BE — Giỏ và tổng dự kiến',3100,
-            [('Main','Ứng dụng MODEVA — Proposed',250,1060)],
+    m=Model(3,'to-be','PROC-003 TO-BE — Giỏ và tổng dự kiến',3400,
+            [('Main','Ứng dụng MODEVA — Proposed',250,1350)],
             'Thêm/sửa/xóa giỏ không giữ/nhả tồn, không tạo đơn/thu hoặc chiếm quota voucher. Tổng chỉ dự kiến; checkout PROC-004/007 kiểm lại. Kết quả chưa rõ: giữ tham chiếu/tra lại, không tự thêm lần nữa. Không tự đặt TTL giỏ, chi tiết còn OQ-001/004/014.')
     for args in [('Start','startEvent','Mở giỏ / có thao tác',160,430),('Load','serviceTask','Tra giỏ / tham chiếu hiện hành',400,430),('Known','exclusiveGateway','Nguồn / kết quả rõ?',650,430),('Action','receiveTask','Nhận thêm / sửa / xóa / tiếp tục',880,430),('Type','exclusiveGateway','Loại hành động?',1130,430),('Validate','serviceTask','Kiểm SKU / lượng / thao tác',1380,430),('Valid','exclusiveGateway','Đủ điều kiện cập nhật?',1630,430),('Apply','serviceTask','Cập nhật đúng ý định giỏ',1880,430),('Price','serviceTask','Tính lại giá / ưu đãi dự kiến',2130,430),('Reply','sendTask','Trả giỏ / tổng và thay đổi rõ',2380,430),('Next','exclusiveGateway','Tiếp tục thế nào?',2630,430),('Checkout','sendTask','Chuyển lựa chọn sang checkout',2860,760),('End','endEvent','Sang PROC-004, chưa giữ',2860,970),('Unclear','sendTask','Báo chưa rõ / tra tham chiếu',650,1100),('UnclearEnd','endEvent','Chưa cập nhật chắc chắn',880,1100),('Bad','sendTask','Nêu dữ liệu cần sửa / SKU đổi',1880,1100),('BadEnd','endEvent','Giỏ cũ / kết quả bị từ chối',2130,1100),('Leave','endEvent','Dừng, không tạo cam kết',1380,760)]:m.node(*args)
-    for s,t in [('Start','Load'),('Load','Known'),('Action','Type'),('Validate','Valid'),('Apply','Price'),('Price','Reply'),('Reply','Next'),('Unclear','UnclearEnd'),('Bad','BadEnd')]:m.flow(s,t)
+    for key,x,y in [('Reply',2630,430),('Next',2880,430),('Checkout',3110,760),('End',2630,970)]:m.move(key,x,y)
+    m.nodes['Checkout']['element'].tag=tag('bpmn:serviceTask');m.nodes['Checkout']['kind']='serviceTask'
+    m.nodes['Checkout']['element'].set('name','Kiểm điều kiện chuyển giỏ')
+    m.nodes['Price']['element'].set('name','Tra kết quả / tính tổng khi đủ nguồn')
+    m.node('ResultKnown','exclusiveGateway','Cập nhật / tổng đã rõ?',2380,430)
+    m.node('MutationUnclear','sendTask','Báo chưa rõ; tra lại, không thêm mù',2380,1100)
+    m.node('MutationWait','endEvent','Giữ tham chiếu để xác minh',2630,1100)
+    m.node('LeaveAfterUpdate','endEvent','Dừng với giỏ, chưa cam kết',2880,1100)
+    m.node('CheckoutReady','exclusiveGateway','Giỏ đủ điều kiện chuyển?',3110,970)
+    m.node('Handoff','sendTask','Chuyển lựa chọn để checkout kiểm lại',2860,970)
+    m.node('CheckoutBad','sendTask','Báo giỏ rỗng / cần kiểm trước chuyển',3110,1380)
+    m.node('CheckoutWait','endEvent','Chưa chuyển mua, chưa giữ',2860,1380)
+    for s,t in [('Start','Load'),('Load','Known'),('Action','Type'),('Validate','Valid'),('Apply','Price'),('Price','ResultKnown'),('Reply','Next'),('Unclear','UnclearEnd'),('Bad','BadEnd'),('MutationUnclear','MutationWait')]:m.flow(s,t)
+    m.flow('ResultKnown','Reply','Đã rõ');m.flow('ResultKnown','MutationUnclear','Chưa rõ',side1='b',side2='t',default=True,label=[2395,930,140,35])
     m.flow('Known','Action','Rõ');m.flow('Known','Unclear','Chưa rõ',side1='b',side2='t',default=True,label=[665,930,140,35])
     m.flow('Type','Validate','Thêm / sửa / xóa');m.flow('Type','Leave','Dừng',side1='b',via=[(1130,760)],default=True,label=[1145,660,130,35])
-    m.flow('Type','Checkout','Tiếp tục mua',side1='t',side2='t',via=[(1130,300),(2860,300)],label=[1930,305,150,35])
+    m.flow('Type','Checkout','Tiếp tục mua',side1='t',side2='t',via=[(1130,300),(3110,300)],label=[1930,305,150,35])
     m.flow('Valid','Apply','Hợp lệ');m.flow('Valid','Bad','Không hợp lệ',side1='b',via=[(1630,1100)],default=True,label=[1645,930,150,35])
-    m.flow('Next','Action','Sửa tiếp',side1='b',side2='b',via=[(2630,610),(880,610)],label=[2310,615,130,35])
-    m.flow('Next','Checkout','Checkout',side1='r',side2='l',via=[(2750,430),(2750,760)],label=[2700,630,130,35])
-    m.flow('Next','Leave','Dừng',side1='t',side2='b',via=[(2630,270),(3050,270),(3050,1260),(1380,1260)],default=True,label=[2890,1240,130,35])
-    m.flow('Checkout','End',side1='b',side2='t')
+    m.flow('Next','Action','Sửa tiếp',side1='b',side2='b',via=[(2880,610),(880,610)],label=[2560,615,130,35])
+    m.flow('Next','Checkout','Checkout',side1='r',side2='l',via=[(2990,430),(2990,760)],label=[2950,630,130,35])
+    m.flow('Next','LeaveAfterUpdate','Dừng',start_override=(2892,443),side2='t',via=[(2960,443),(2960,1030),(2880,1030)],default=True,label=[2800,1000,130,35])
+    m.flow('Checkout','CheckoutReady',side1='b',side2='t')
+    m.flow('CheckoutReady','Handoff','Đủ',side1='l',side2='r',label=[2930,935,130,35]);m.flow('Handoff','End',side1='l',side2='r')
+    m.flow('CheckoutReady','CheckoutBad','Chưa đủ',side1='b',side2='t',default=True,label=[3125,1190,130,35]);m.flow('CheckoutBad','CheckoutWait',side1='l',side2='r')
     return m
 
 BUILDERS={'PROC-001':[manual_identity,account],'PROC-002':[manual_selection,selection],'PROC-003':[manual_cart,cart]}
