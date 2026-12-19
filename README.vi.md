@@ -2,7 +2,7 @@
 
 Dự án mô phỏng phục vụ học tập và portfolio ứng tuyển **Business Analyst Intern**. Trọng tâm là phân tích nghiệp vụ, tính nhất quán tài liệu và khả năng truy xuất yêu cầu.
 
-**Trạng thái hiện tại:** Phase 1 đủ 18 loại nội dung khởi tạo trong 17 tài liệu, đã review nội bộ. P02-01/P02-02 hoàn thành đầu ra và review nội bộ; P02-03 chưa bắt đầu. Chủ dự án đã khôi phục cách công bố đầy đủ theo prompt ban đầu, gồm tài liệu nguồn có nhãn mô phỏng. Số liệu kinh doanh, điểm stakeholder, phân công, effort và công suất vẫn là đề xuất/mô phỏng chưa được doanh nghiệp thật xác nhận. Chưa lập trình ứng dụng, chưa có kết quả kiểm thử sản phẩm hoặc website demo.
+**Trạng thái hiện tại:** Phase 1 đủ 18 loại nội dung khởi tạo trong 17 tài liệu, đã review nội bộ. P02-01…03 hoàn thành đầu ra/review nội bộ: sáu bản ghi nguồn mô phỏng, ba biên bản và năm phân tích xung đột. P02-04 chưa bắt đầu. Số liệu kinh doanh, điểm stakeholder, phân công, effort và công suất vẫn là đề xuất/mô phỏng chưa được doanh nghiệp thật xác nhận. Chưa lập trình ứng dụng, chưa có kết quả kiểm thử sản phẩm hoặc website demo.
 
 MODEVA là cửa hàng thời trang giả định tại Việt Nam. Bài toán dự kiến bao gồm các kênh bán hàng phân tán, tồn kho theo size/màu, đơn hàng, khuyến mãi, đổi trả và báo cáo. Mọi stakeholder, khảo sát và số liệu giả lập sẽ được ghi nhãn mô phỏng.
 
@@ -45,9 +45,12 @@ Dự án được xây dựng với sự hỗ trợ của AI, không đại di�
 ## Nguồn elicitation mô phỏng
 
 - Bản ghi [chủ shop](docs/02-requirement-elicitation/interviews/INT-001.md), [quản lý](docs/02-requirement-elicitation/interviews/INT-002.md), [bán hàng](docs/02-requirement-elicitation/interviews/INT-003.md)
-- [Biên bản đầu tiên](docs/02-requirement-elicitation/meetings/MTG-001.md)
+- Bản ghi [kho](docs/02-requirement-elicitation/interviews/INT-004.md), [xử lý đơn](docs/02-requirement-elicitation/interviews/INT-005.md), [khách](docs/02-requirement-elicitation/interviews/INT-006.md)
+- Biên bản [1](docs/02-requirement-elicitation/meetings/MTG-001.md), [2](docs/02-requirement-elicitation/meetings/MTG-002.md), [3](docs/02-requirement-elicitation/meetings/MTG-003.md)
+- [Năm xung đột và khuyến nghị](docs/02-requirement-elicitation/REQUIREMENT_CONFLICT_RESOLUTION.md)
 - [Nhu cầu ứng viên và nguồn](docs/02-requirement-elicitation/CANDIDATE_SOURCE_MAP.md)
 - [Vấn đề còn mở](docs/02-requirement-elicitation/OPEN_QUESTIONS_LOG.md)
 - [Review P02-02 và giới hạn](docs/project-control/REVIEW_P02_02.md)
+- [Review P02-03 và giới hạn](docs/project-control/REVIEW_P02_03.md)
 
-Đây là mô phỏng do người soạn tạo, không phải phỏng vấn khách hàng thật. Nhu cầu còn Draft/Unprioritized, vấn đề còn Open; chưa xác nhận target kinh doanh đạt.
+Đây là mô phỏng do người soạn tạo, không phải phỏng vấn khách hàng thật. 21 nhu cầu vẫn Draft/Unprioritized; 13 vấn đề Open, 7 Partially clarified — Proposed, 0 Closed. Khuyến nghị và target chưa được kiểm chứng ở doanh nghiệp thật.

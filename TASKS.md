@@ -59,7 +59,7 @@ Bản ghi review/README/trạng thái là nhóm riêng sau hai nhóm nghiệp v�
 - [x] Review nguồn/ID/trạng thái, phân biệt mô phỏng với dữ liệu thực và nhu cầu ứng viên với requirement đã baseline.
 - [x] Cập nhật review/README/trạng thái cuối thành nhóm riêng; xác minh bằng Git sau push, không tự mở phần sau.
 
-## P02-03 — Đang thực hiện
+## P02-03 — Hoàn thành đầu ra và review nội bộ
 
 - [x] Đọc prompt, câu hỏi còn lại, nguồn cũ và kiểm Git local/remote.
 - [x] Soạn ba transcript còn lại, giữ đúng 12 câu chính/vai trò và tách lời mô phỏng/ghi chú BA.
@@ -67,8 +67,8 @@ Bản ghi review/README/trạng thái là nhóm riêng sau hai nhóm nghiệp v�
 - [x] Kiểm tra và push nhóm A nguồn/sơ đồ truy xuất (d504590).
 - [x] Phân tích năm conflict đủ phương án, ưu/nhược, quyết định đề xuất và lý do; tạo MTG-002/003.
 - [x] Cập nhật OQ/candidate theo quyết định đề xuất, không giả phê duyệt hoặc kiểm chứng dữ liệu thật.
-- [ ] Kiểm tra và push nhóm B.
-- [ ] Review cuối, đồng bộ Plan/README/trạng thái và push nhóm C.
+- [x] Kiểm tra và push nhóm B (6eb69f0).
+- [x] Review cuối: sáu transcript/ba biên bản/năm CFX, nguồn và trạng thái; đồng bộ Plan/README/trạng thái, xuất bản nhóm C riêng sau kiểm tra.
 
 ## Phần tiếp theo
 

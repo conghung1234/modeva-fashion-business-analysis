@@ -3,10 +3,10 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-ELIC-001 |
-| Version / ngày | 0.3 / 2026-12-19 |
+| Version / ngày | 0.4 / 2026-12-19 |
 | Phần | P02-01 |
 | Trạng thái | Kế hoạch mô phỏng, chưa phỏng vấn/quan sát/khảo sát hoặc liên hệ người thật |
-| Revision | 0.1: kế hoạch đầy đủ; 0.2: tạm thu gọn; 0.3: khôi phục đầy đủ theo chỉ dẫn mới nhất |
+| Revision | 0.1: kế hoạch đầy đủ; 0.2: tạm thu gọn; 0.3: khôi phục đầy đủ; 0.4: ghi trạng thái nguồn mô phỏng sau P02-03, không đổi lịch gốc |
 
 ## Mục đích và ranh giới
 
@@ -123,3 +123,16 @@ Kiểm ID không trùng, link đúng, đủ coverage và không có câu trả l
 ## Cập nhật phạm vi công bố
 
 Chủ dự án đã yêu cầu trở lại cách công bố đầy đủ theo prompt ban đầu. Bộ [câu hỏi](INTERVIEW_QUESTIONS.md), bản ghi mô phỏng và biên bản liên quan được đưa vào repository sau kiểm tra. Nội dung mô phỏng không phải dữ liệu người thật hoặc sign-off. Tiến độ actual từng phần theo PROGRESS.md, không suy từ lịch Planned bên trên.
+
+## Theo dõi kế hoạch sau P02-03
+
+Bảng slot/INT Planned ở trên là kế hoạch lúc lập P02-01, không phải lịch cuộc gặp thật. Đến P02-03 đã soạn sáu bản ghi mô phỏng và ba biên bản theo phần được giao; không gọi đây là hoạt động với người thật hoặc đo actual thời lượng.
+
+| Nguồn | Hoàn thành đầu ra mô phỏng | Phần soạn |
+|---|---|---|
+| INT-001/002/003 | [Chủ shop](interviews/INT-001.md), [quản lý](interviews/INT-002.md), [bán hàng](interviews/INT-003.md) | P02-02 |
+| INT-004/005/006 | [Kho](interviews/INT-004.md), [xử lý đơn](interviews/INT-005.md), [khách](interviews/INT-006.md) | P02-03 |
+| MTG-001/002/003 | [Biên bản 1](meetings/MTG-001.md), [2](meetings/MTG-002.md), [3](meetings/MTG-003.md) | P02-02/03 |
+| Năm xung đột | [Phân tích và khuyến nghị CFX](REQUIREMENT_CONFLICT_RESOLUTION.md) | P02-03 |
+
+Survey/observation/workshop P02-04 và catalogue P02-05 chưa thực hiện. Các OQ/candidate giữ trạng thái cụ thể trong sổ nguồn, không coi hoàn thành transcript là đã baseline yêu cầu hoặc đạt BO.

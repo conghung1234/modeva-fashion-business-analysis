@@ -3,11 +3,11 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-ELIC-002 |
-| Version / ngày | 0.2 / 2026-12-19 |
+| Version / ngày | 0.3 / 2026-12-19 |
 | Phần | P02-01 |
-| Trạng thái | Chuẩn bị 72 câu chính cho sáu vai trò; chưa có câu trả lời hoặc phỏng vấn đã thực hiện |
+| Trạng thái | Question bank 72 câu cho sáu vai trò đã soạn; kết quả mô phỏng ở các file INT, không có phỏng vấn người thật |
 | Phân phối | Công bố theo chỉ dẫn mới nhất của chủ dự án; dữ liệu mô phỏng |
-| Revision | 0.1: soạn riêng; 0.2: cho phép công bố, cập nhật liên kết nguồn |
+| Revision | 0.1: soạn riêng; 0.2: công bố; 0.3: cập nhật trạng thái tham chiếu sau P02-03, giữ nguyên câu hỏi |
 
 Đọc cùng [Elicitation Plan](ELICITATION_PLAN.md). Các vai trò là mô phỏng của MODEVA, không phải người thật đã được tiếp xúc. Mỗi câu gắn PB/BO từ Phase 1; ASM là giả định cần kiểm chứng, không phải đáp án gợi ý. Bối cảnh chuẩn tại [Project Overview](../01-project-initiation/PROJECT_OVERVIEW.md).
 
@@ -136,6 +136,6 @@ Hỏi bằng ngôn ngữ mua hàng, không dùng FR, SKU, RTM hay yêu cầu kh�
 
 ## Điểm dừng và cách tiếp tục
 
-Đây là bộ câu hỏi, không phải kết quả. Chưa có câu trả lời, trích dẫn stakeholder, requirements catalogue hoặc biên bản. Khi được yêu cầu P02-02, dùng nhóm OWN/MGR/SAL để tạo ba transcript mô phỏng đầu, ghi câu hỏi nguồn và đoạn trả lời; các bản ghi mô phỏng đó được công bố sau kiểm tra theo chỉ dẫn mới nhất.
+Đây là bộ câu hỏi, không phải kết quả. Nhãn INT Planned ở các tiêu đề giữ lịch dự kiến lúc soạn P02-01. P02-02/03 đã tạo sáu bản ghi có câu trả lời mô phỏng ở thư mục interviews; trạng thái theo dõi trong Elicitation Plan/PROGRESS. Nội dung câu hỏi được giữ nguyên để truy xuất; không có người thật được phỏng vấn hoặc catalogue requirements baseline từ file này.
 
 Nội dung chuẩn bị tuyển dụng thuộc Phase 16; P02-01 không tự triển khai thêm phần đó.
