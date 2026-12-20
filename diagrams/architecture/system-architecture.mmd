@@ -1,0 +1,15 @@
+%% Generated from JSON; preview renderer uses JSON coordinates, not Mermaid.
+flowchart TB
+  BROWSER["Browser · Shop / khu vận hành / Admin<br/>Giao diện dự kiến: responsive, loading / empty / error / unknown"]
+  BOUNDARY["Server boundary · Route Handlers / server entry points<br/>Session + capability + ownership + field + version + validation"]
+  APP["Use cases + business modules trong cùng codebase Node.js<br/>Danh mục/quyền · Đơn · Kho/hậu mãi · Tiền/giao mock · Báo cáo/audit<br/>Một coordinator cho thay đổi liên quan đơn / SKU / quota / intent"]
+  REPO["Data access · MongoDB Node.js driver<br/>Repository + transaction session + unique intent / source refs"]
+  ADAPTER["Mock adapters có nhãn<br/>Thu / hoàn / giao / COD<br/>Nguồn tin cậy do server kiểm soát"]
+  DB["MongoDB · Nguồn dữ liệu bền vững<br/>Đơn/snapshot · kho/quota · tiền/intent/nguồn · audit<br/>Đề xuất Atlas replica set phù hợp transaction"]
+  MOCK["Payment mock / Carrier mock<br/>Tách logic, có thể cùng deployment<br/>Không gateway hoặc chuyến giao thật"]
+  BROWSER -->|"HTTPS / DTO theo quyền"| BOUNDARY
+  BOUNDARY -->|"Input đã kiểm; quyền vẫn kiểm trong use case"| APP
+  APP -->|"Đọc / ghi có điều kiện; transaction cục bộ"| REPO
+  APP -->|"Sau khi lưu intent; không HTTP trong transaction"| ADAPTER
+  REPO -->|"Kết nối server-only; pool tái sử dụng"| DB
+  ADAPTER -->|"Ref / kết quả mô phỏng, có thể unknown"| MOCK

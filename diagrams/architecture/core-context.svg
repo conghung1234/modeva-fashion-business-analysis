@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="1350" viewBox="0 0 2000 1350"><title>System Context · CTX-001 / core projection</title><rect width="2000" height="1350" fill="white"/>
+<text x="1000.0" y="45.0" font-family="Segoe UI,sans-serif" font-size="28" font-weight="700" text-anchor="middle" dominant-baseline="central">System Context · CTX-001 / core projection</text>
+<text x="1000.0" y="88.0" font-family="Segoe UI,sans-serif" font-size="20" font-weight="400" text-anchor="middle" dominant-baseline="central">MODEVA · MÔ PHỎNG · Proposed · Chưa triển khai</text>
+<polyline points="435,328 730,328" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="716,335 730,328 716,321" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="730,392 435,392" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="449,385 435,392 449,399" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="435,678 730,678" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="716,685 730,678 716,671" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="730,742 435,742" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="449,735 435,742 449,749" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="435,1028 730,1028" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="716,1035 730,1028 716,1021" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="730,1092 435,1092" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="449,1085 435,1092 449,1099" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="1565,328 1270,328" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="1284,321 1270,328 1284,335" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="1270,392 1565,392" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="1551,399 1565,392 1551,385" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="1270,678 1565,678" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="1551,685 1565,678 1551,671" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="1565,742 1270,742" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="1284,735 1270,742 1284,749" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="1270,1028 1565,1028" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="1551,1035 1565,1028 1551,1021" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="1565,1092 1270,1092" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="1284,1085 1270,1092 1284,1099" fill="none" stroke="black" stroke-width="2"/>
+<rect x="730.0" y="175.0" width="540" height="1040" rx="10" fill="white" stroke="black" stroke-width="2"/>
+<text x="1000" y="637.0" font-family="Segoe UI,sans-serif" font-size="22" font-weight="400" text-anchor="middle" dominant-baseline="central">MODEVA WEB CORE</text>
+<text x="1000" y="666.0" font-family="Segoe UI,sans-serif" font-size="22" font-weight="400" text-anchor="middle" dominant-baseline="central">Cửa hàng + vận hành</text>
+<text x="1000" y="695.0" font-family="Segoe UI,sans-serif" font-size="22" font-weight="400" text-anchor="middle" dominant-baseline="central">Một ranh giới phần mềm</text>
+<text x="1000" y="724.0" font-family="Segoe UI,sans-serif" font-size="22" font-weight="400" text-anchor="middle" dominant-baseline="central">6 role ứng dụng</text>
+<text x="1000" y="753.0" font-family="Segoe UI,sans-serif" font-size="22" font-weight="400" text-anchor="middle" dominant-baseline="central">MongoDB là hạ tầng nội bộ</text>
+<rect x="35.0" y="280.0" width="400" height="160" rx="0" fill="white" stroke="black" stroke-width="2"/>
+<text x="235" y="331.0" font-family="Segoe UI,sans-serif" font-size="22" font-weight="400" text-anchor="middle" dominant-baseline="central">Khách hàng</text>
+<text x="235" y="360.0" font-family="Segoe UI,sans-serif" font-size="22" font-weight="400" text-anchor="middle" dominant-baseline="central">CUSTOMER</text>
+<text x="235" y="389.0" font-family="Segoe UI,sans-serif" font-size="22" font-weight="400" text-anchor="middle" dominant-baseline="central">Guest / Customer</text>
+<rect x="35.0" y="630.0" width="400" height="160" rx="0" fill="white" stroke="black" stroke-width="2"/>
+<text x="235" y="695.5" font-family="Segoe UI,sans-serif" font-size="22" font-weight="400" text-anchor="middle" dominant-baseline="central">Bán hàng &amp; xử lý đơn</text>
+<text x="235" y="724.5" font-family="Segoe UI,sans-serif" font-size="22" font-weight="400" text-anchor="middle" dominant-baseline="central">SALES_OPS</text>
+<rect x="35.0" y="980.0" width="400" height="160" rx="0" fill="white" stroke="black" stroke-width="2"/>
+<text x="235" y="1045.5" font-family="Segoe UI,sans-serif" font-size="22" font-weight="400" text-anchor="middle" dominant-baseline="central">Nhân viên kho</text>
+<text x="235" y="1074.5" font-family="Segoe UI,sans-serif" font-size="22" font-weight="400" text-anchor="middle" dominant-baseline="central">WAREHOUSE</text>
+<rect x="1565.0" y="280.0" width="400" height="160" rx="0" fill="white" stroke="black" stroke-width="2"/>
+<text x="1765" y="331.0" font-family="Segoe UI,sans-serif" font-size="22" font-weight="400" text-anchor="middle" dominant-baseline="central">Owner · Quản lý · Admin</text>
+<text x="1765" y="360.0" font-family="Segoe UI,sans-serif" font-size="22" font-weight="400" text-anchor="middle" dominant-baseline="central">MANAGEMENT</text>
+<text x="1765" y="389.0" font-family="Segoe UI,sans-serif" font-size="22" font-weight="400" text-anchor="middle" dominant-baseline="central">Manager / Admin khác quyền</text>
+<rect x="1565.0" y="630.0" width="400" height="160" rx="0" fill="white" stroke="black" stroke-width="2"/>
+<text x="1765" y="695.5" font-family="Segoe UI,sans-serif" font-size="22" font-weight="400" text-anchor="middle" dominant-baseline="central">Nguồn vận chuyển MOCK</text>
+<text x="1765" y="724.5" font-family="Segoe UI,sans-serif" font-size="22" font-weight="400" text-anchor="middle" dominant-baseline="central">CARRIER_MOCK</text>
+<rect x="1565.0" y="980.0" width="400" height="160" rx="0" fill="white" stroke="black" stroke-width="2"/>
+<text x="1765" y="1045.5" font-family="Segoe UI,sans-serif" font-size="22" font-weight="400" text-anchor="middle" dominant-baseline="central">Nguồn thanh toán MOCK</text>
+<text x="1765" y="1074.5" font-family="Segoe UI,sans-serif" font-size="22" font-weight="400" text-anchor="middle" dominant-baseline="central">PAYMENT_MOCK</text>
+<rect x="551.5" y="283.5" width="62.0" height="22" fill="white"/>
+<text x="582.5" y="294.5" font-family="Segoe UI,sans-serif" font-size="16" font-weight="400" text-anchor="middle" dominant-baseline="central">DF-001</text>
+<rect x="484.0" y="306.5" width="197.0" height="22" fill="white"/>
+<text x="582.5" y="317.5" font-family="Segoe UI,sans-serif" font-size="16" font-weight="400" text-anchor="middle" dominant-baseline="central">Chọn hàng / giỏ / đơn / trả</text>
+<rect x="551.5" y="347.5" width="62.0" height="22" fill="white"/>
+<text x="582.5" y="358.5" font-family="Segoe UI,sans-serif" font-size="16" font-weight="400" text-anchor="middle" dominant-baseline="central">DF-002</text>
+<rect x="475.5" y="370.5" width="214.0" height="22" fill="white"/>
+<text x="582.5" y="381.5" font-family="Segoe UI,sans-serif" font-size="16" font-weight="400" text-anchor="middle" dominant-baseline="central">Giá / đơn của mình / việc chờ</text>
+<rect x="551.5" y="633.5" width="62.0" height="22" fill="white"/>
+<text x="582.5" y="644.5" font-family="Segoe UI,sans-serif" font-size="16" font-weight="400" text-anchor="middle" dominant-baseline="central">DF-003</text>
+<rect x="460.0" y="656.5" width="245.0" height="22" fill="white"/>
+<text x="582.5" y="667.5" font-family="Segoe UI,sans-serif" font-size="16" font-weight="400" text-anchor="middle" dominant-baseline="central">Đơn quầy-social / nguồn thu-giao</text>
+<rect x="551.5" y="697.5" width="62.0" height="22" fill="white"/>
+<text x="582.5" y="708.5" font-family="Segoe UI,sans-serif" font-size="16" font-weight="400" text-anchor="middle" dominant-baseline="central">DF-004</text>
+<rect x="477.0" y="720.5" width="211.0" height="22" fill="white"/>
+<text x="582.5" y="731.5" font-family="Segoe UI,sans-serif" font-size="16" font-weight="400" text-anchor="middle" dominant-baseline="central">Đơn / tồn khả dụng / kết quả</text>
+<rect x="551.5" y="983.5" width="62.0" height="22" fill="white"/>
+<text x="582.5" y="994.5" font-family="Segoe UI,sans-serif" font-size="16" font-weight="400" text-anchor="middle" dominant-baseline="central">DF-005</text>
+<rect x="474.5" y="1006.5" width="216.0" height="22" fill="white"/>
+<text x="582.5" y="1017.5" font-family="Segoe UI,sans-serif" font-size="16" font-weight="400" text-anchor="middle" dominant-baseline="central">Thực nhận / kiểm / điều chỉnh</text>
+<rect x="551.5" y="1047.5" width="62.0" height="22" fill="white"/>
+<text x="582.5" y="1058.5" font-family="Segoe UI,sans-serif" font-size="16" font-weight="400" text-anchor="middle" dominant-baseline="central">DF-006</text>
+<rect x="483.0" y="1070.5" width="199.0" height="22" fill="white"/>
+<text x="582.5" y="1081.5" font-family="Segoe UI,sans-serif" font-size="16" font-weight="400" text-anchor="middle" dominant-baseline="central">Phiếu soạn / lượng / lịch sử</text>
+<rect x="1386.5" y="283.5" width="62.0" height="22" fill="white"/>
+<text x="1417.5" y="294.5" font-family="Segoe UI,sans-serif" font-size="16" font-weight="400" text-anchor="middle" dominant-baseline="central">DF-007</text>
+<rect x="1294.5" y="306.5" width="246.0" height="22" fill="white"/>
+<text x="1417.5" y="317.5" font-family="Segoe UI,sans-serif" font-size="16" font-weight="400" text-anchor="middle" dominant-baseline="central">Danh mục / policy / quyền / duyệt</text>
+<rect x="1386.5" y="347.5" width="62.0" height="22" fill="white"/>
+<text x="1417.5" y="358.5" font-family="Segoe UI,sans-serif" font-size="16" font-weight="400" text-anchor="middle" dominant-baseline="central">DF-008</text>
+<rect x="1308.5" y="370.5" width="218.0" height="22" fill="white"/>
+<text x="1417.5" y="381.5" font-family="Segoe UI,sans-serif" font-size="16" font-weight="400" text-anchor="middle" dominant-baseline="central">Báo cáo core / audit / việc chờ</text>
+<rect x="1386.5" y="633.5" width="62.0" height="22" fill="white"/>
+<text x="1417.5" y="644.5" font-family="Segoe UI,sans-serif" font-size="16" font-weight="400" text-anchor="middle" dominant-baseline="central">DF-009</text>
+<rect x="1306.5" y="656.5" width="222.0" height="22" fill="white"/>
+<text x="1417.5" y="667.5" font-family="Segoe UI,sans-serif" font-size="16" font-weight="400" text-anchor="middle" dominant-baseline="central">Dữ liệu giao / chặn / tra nguồn</text>
+<rect x="1386.5" y="697.5" width="62.0" height="22" fill="white"/>
+<text x="1417.5" y="708.5" font-family="Segoe UI,sans-serif" font-size="16" font-weight="400" text-anchor="middle" dominant-baseline="central">DF-010</text>
+<rect x="1311.5" y="720.5" width="212.0" height="22" fill="white"/>
+<text x="1417.5" y="731.5" font-family="Segoe UI,sans-serif" font-size="16" font-weight="400" text-anchor="middle" dominant-baseline="central">Kết quả giao / COD có nguồn</text>
+<rect x="1386.5" y="983.5" width="62.0" height="22" fill="white"/>
+<text x="1417.5" y="994.5" font-family="Segoe UI,sans-serif" font-size="16" font-weight="400" text-anchor="middle" dominant-baseline="central">DF-011</text>
+<rect x="1302.0" y="1006.5" width="231.0" height="22" fill="white"/>
+<text x="1417.5" y="1017.5" font-family="Segoe UI,sans-serif" font-size="16" font-weight="400" text-anchor="middle" dominant-baseline="central">Ý định thu / hoàn có tham chiếu</text>
+<rect x="1386.5" y="1047.5" width="62.0" height="22" fill="white"/>
+<text x="1417.5" y="1058.5" font-family="Segoe UI,sans-serif" font-size="16" font-weight="400" text-anchor="middle" dominant-baseline="central">DF-012</text>
+<rect x="1314.0" y="1070.5" width="207.0" height="22" fill="white"/>
+<text x="1417.5" y="1081.5" font-family="Segoe UI,sans-serif" font-size="16" font-weight="400" text-anchor="middle" dominant-baseline="central">Kết quả thu / hoàn có nguồn</text>
+<text x="1000" y="1257.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">Giữ 12 cổng/chiều CTX-001; payload core được phân hoạch ở DFD.</text>
+<text x="1000" y="1283.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">6 nhóm ngoài gồm 4 nhóm người + 2 mock; không phải 6 người hoặc 8 role.</text>
+</svg>

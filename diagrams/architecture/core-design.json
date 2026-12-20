@@ -1,0 +1,1278 @@
+{
+  "version": "0.1",
+  "evidence_type": "Simulated",
+  "database": "MongoDB",
+  "deployment_style": "single-application",
+  "views": {
+    "core-context": {
+      "title": "System Context · CTX-001 / core projection",
+      "subtitle": "MODEVA · MÔ PHỎNG · Proposed · Chưa triển khai",
+      "size": [
+        2000,
+        1350
+      ],
+      "nodes": [
+        {
+          "id": "MODEVA",
+          "box": [
+            1000,
+            695,
+            540,
+            1040
+          ],
+          "lines": [
+            "MODEVA WEB CORE",
+            "Cửa hàng + vận hành",
+            "Một ranh giới phần mềm",
+            "6 role ứng dụng",
+            "MongoDB là hạ tầng nội bộ"
+          ],
+          "kind": "component"
+        },
+        {
+          "id": "CUSTOMER",
+          "box": [
+            235,
+            360,
+            400,
+            160
+          ],
+          "lines": [
+            "Khách hàng",
+            "CUSTOMER",
+            "Guest / Customer"
+          ],
+          "kind": "external"
+        },
+        {
+          "id": "SALES_OPS",
+          "box": [
+            235,
+            710,
+            400,
+            160
+          ],
+          "lines": [
+            "Bán hàng & xử lý đơn",
+            "SALES_OPS"
+          ],
+          "kind": "external"
+        },
+        {
+          "id": "WAREHOUSE",
+          "box": [
+            235,
+            1060,
+            400,
+            160
+          ],
+          "lines": [
+            "Nhân viên kho",
+            "WAREHOUSE"
+          ],
+          "kind": "external"
+        },
+        {
+          "id": "MANAGEMENT",
+          "box": [
+            1765,
+            360,
+            400,
+            160
+          ],
+          "lines": [
+            "Owner · Quản lý · Admin",
+            "MANAGEMENT",
+            "Manager / Admin khác quyền"
+          ],
+          "kind": "external"
+        },
+        {
+          "id": "CARRIER_MOCK",
+          "box": [
+            1765,
+            710,
+            400,
+            160
+          ],
+          "lines": [
+            "Nguồn vận chuyển MOCK",
+            "CARRIER_MOCK"
+          ],
+          "kind": "external"
+        },
+        {
+          "id": "PAYMENT_MOCK",
+          "box": [
+            1765,
+            1060,
+            400,
+            160
+          ],
+          "lines": [
+            "Nguồn thanh toán MOCK",
+            "PAYMENT_MOCK"
+          ],
+          "kind": "external"
+        }
+      ],
+      "edges": [
+        {
+          "source": "CUSTOMER",
+          "target": "MODEVA",
+          "points": [
+            [
+              435,
+              328
+            ],
+            [
+              730,
+              328
+            ]
+          ],
+          "label": [
+            "DF-001",
+            "Chọn hàng / giỏ / đơn / trả"
+          ],
+          "at": [
+            582.5,
+            306
+          ],
+          "dashed": false,
+          "font": 16,
+          "label_width": 350
+        },
+        {
+          "source": "MODEVA",
+          "target": "CUSTOMER",
+          "points": [
+            [
+              730,
+              392
+            ],
+            [
+              435,
+              392
+            ]
+          ],
+          "label": [
+            "DF-002",
+            "Giá / đơn của mình / việc chờ"
+          ],
+          "at": [
+            582.5,
+            370
+          ],
+          "dashed": false,
+          "font": 16,
+          "label_width": 350
+        },
+        {
+          "source": "SALES_OPS",
+          "target": "MODEVA",
+          "points": [
+            [
+              435,
+              678
+            ],
+            [
+              730,
+              678
+            ]
+          ],
+          "label": [
+            "DF-003",
+            "Đơn quầy-social / nguồn thu-giao"
+          ],
+          "at": [
+            582.5,
+            656
+          ],
+          "dashed": false,
+          "font": 16,
+          "label_width": 350
+        },
+        {
+          "source": "MODEVA",
+          "target": "SALES_OPS",
+          "points": [
+            [
+              730,
+              742
+            ],
+            [
+              435,
+              742
+            ]
+          ],
+          "label": [
+            "DF-004",
+            "Đơn / tồn khả dụng / kết quả"
+          ],
+          "at": [
+            582.5,
+            720
+          ],
+          "dashed": false,
+          "font": 16,
+          "label_width": 350
+        },
+        {
+          "source": "WAREHOUSE",
+          "target": "MODEVA",
+          "points": [
+            [
+              435,
+              1028
+            ],
+            [
+              730,
+              1028
+            ]
+          ],
+          "label": [
+            "DF-005",
+            "Thực nhận / kiểm / điều chỉnh"
+          ],
+          "at": [
+            582.5,
+            1006
+          ],
+          "dashed": false,
+          "font": 16,
+          "label_width": 350
+        },
+        {
+          "source": "MODEVA",
+          "target": "WAREHOUSE",
+          "points": [
+            [
+              730,
+              1092
+            ],
+            [
+              435,
+              1092
+            ]
+          ],
+          "label": [
+            "DF-006",
+            "Phiếu soạn / lượng / lịch sử"
+          ],
+          "at": [
+            582.5,
+            1070
+          ],
+          "dashed": false,
+          "font": 16,
+          "label_width": 350
+        },
+        {
+          "source": "MANAGEMENT",
+          "target": "MODEVA",
+          "points": [
+            [
+              1565,
+              328
+            ],
+            [
+              1270,
+              328
+            ]
+          ],
+          "label": [
+            "DF-007",
+            "Danh mục / policy / quyền / duyệt"
+          ],
+          "at": [
+            1417.5,
+            306
+          ],
+          "dashed": false,
+          "font": 16,
+          "label_width": 350
+        },
+        {
+          "source": "MODEVA",
+          "target": "MANAGEMENT",
+          "points": [
+            [
+              1270,
+              392
+            ],
+            [
+              1565,
+              392
+            ]
+          ],
+          "label": [
+            "DF-008",
+            "Báo cáo core / audit / việc chờ"
+          ],
+          "at": [
+            1417.5,
+            370
+          ],
+          "dashed": false,
+          "font": 16,
+          "label_width": 350
+        },
+        {
+          "source": "MODEVA",
+          "target": "CARRIER_MOCK",
+          "points": [
+            [
+              1270,
+              678
+            ],
+            [
+              1565,
+              678
+            ]
+          ],
+          "label": [
+            "DF-009",
+            "Dữ liệu giao / chặn / tra nguồn"
+          ],
+          "at": [
+            1417.5,
+            656
+          ],
+          "dashed": false,
+          "font": 16,
+          "label_width": 350
+        },
+        {
+          "source": "CARRIER_MOCK",
+          "target": "MODEVA",
+          "points": [
+            [
+              1565,
+              742
+            ],
+            [
+              1270,
+              742
+            ]
+          ],
+          "label": [
+            "DF-010",
+            "Kết quả giao / COD có nguồn"
+          ],
+          "at": [
+            1417.5,
+            720
+          ],
+          "dashed": false,
+          "font": 16,
+          "label_width": 350
+        },
+        {
+          "source": "MODEVA",
+          "target": "PAYMENT_MOCK",
+          "points": [
+            [
+              1270,
+              1028
+            ],
+            [
+              1565,
+              1028
+            ]
+          ],
+          "label": [
+            "DF-011",
+            "Ý định thu / hoàn có tham chiếu"
+          ],
+          "at": [
+            1417.5,
+            1006
+          ],
+          "dashed": false,
+          "font": 16,
+          "label_width": 350
+        },
+        {
+          "source": "PAYMENT_MOCK",
+          "target": "MODEVA",
+          "points": [
+            [
+              1565,
+              1092
+            ],
+            [
+              1270,
+              1092
+            ]
+          ],
+          "label": [
+            "DF-012",
+            "Kết quả thu / hoàn có nguồn"
+          ],
+          "at": [
+            1417.5,
+            1070
+          ],
+          "dashed": false,
+          "font": 16,
+          "label_width": 350
+        }
+      ],
+      "groups": [],
+      "notes": [
+        {
+          "at": [
+            1000,
+            1270
+          ],
+          "lines": [
+            "Giữ 12 cổng/chiều CTX-001; payload core được phân hoạch ở DFD.",
+            "6 nhóm ngoài gồm 4 nhóm người + 2 mock; không phải 6 người hoặc 8 role."
+          ]
+        }
+      ]
+    },
+    "system-architecture": {
+      "title": "System Architecture · Một ứng dụng Next.js + MongoDB",
+      "subtitle": "MODEVA · MÔ PHỎNG · Proposed · Chưa triển khai",
+      "size": [
+        1900,
+        1490
+      ],
+      "nodes": [
+        {
+          "id": "BROWSER",
+          "box": [
+            950,
+            185,
+            1050,
+            100
+          ],
+          "lines": [
+            "Browser · Shop / khu vận hành / Admin",
+            "Giao diện dự kiến: responsive, loading / empty / error / unknown"
+          ],
+          "kind": "component"
+        },
+        {
+          "id": "BOUNDARY",
+          "box": [
+            950,
+            430,
+            1350,
+            115
+          ],
+          "lines": [
+            "Server boundary · Route Handlers / server entry points",
+            "Session + capability + ownership + field + version + validation"
+          ],
+          "kind": "component"
+        },
+        {
+          "id": "APP",
+          "box": [
+            950,
+            680,
+            1350,
+            135
+          ],
+          "lines": [
+            "Use cases + business modules trong cùng codebase Node.js",
+            "Danh mục/quyền · Đơn · Kho/hậu mãi · Tiền/giao mock · Báo cáo/audit",
+            "Một coordinator cho thay đổi liên quan đơn / SKU / quota / intent"
+          ],
+          "kind": "component"
+        },
+        {
+          "id": "REPO",
+          "box": [
+            650,
+            940,
+            790,
+            120
+          ],
+          "lines": [
+            "Data access · MongoDB Node.js driver",
+            "Repository + transaction session + unique intent / source refs"
+          ],
+          "kind": "component"
+        },
+        {
+          "id": "ADAPTER",
+          "box": [
+            1530,
+            940,
+            520,
+            120
+          ],
+          "lines": [
+            "Mock adapters có nhãn",
+            "Thu / hoàn / giao / COD",
+            "Nguồn tin cậy do server kiểm soát"
+          ],
+          "kind": "component"
+        },
+        {
+          "id": "DB",
+          "box": [
+            650,
+            1220,
+            790,
+            140
+          ],
+          "lines": [
+            "MongoDB · Nguồn dữ liệu bền vững",
+            "Đơn/snapshot · kho/quota · tiền/intent/nguồn · audit",
+            "Đề xuất Atlas replica set phù hợp transaction"
+          ],
+          "kind": "store"
+        },
+        {
+          "id": "MOCK",
+          "box": [
+            1530,
+            1220,
+            520,
+            140
+          ],
+          "lines": [
+            "Payment mock / Carrier mock",
+            "Tách logic, có thể cùng deployment",
+            "Không gateway hoặc chuyến giao thật"
+          ],
+          "kind": "external"
+        }
+      ],
+      "edges": [
+        {
+          "source": "BROWSER",
+          "target": "BOUNDARY",
+          "points": [
+            [
+              950,
+              235
+            ],
+            [
+              950,
+              372
+            ]
+          ],
+          "label": "HTTPS / DTO theo quyền",
+          "at": [
+            1150,
+            303
+          ],
+          "dashed": false
+        },
+        {
+          "source": "BOUNDARY",
+          "target": "APP",
+          "points": [
+            [
+              950,
+              488
+            ],
+            [
+              950,
+              612
+            ]
+          ],
+          "label": "Input đã kiểm; quyền vẫn kiểm trong use case",
+          "at": [
+            1240,
+            550
+          ],
+          "dashed": false
+        },
+        {
+          "source": "APP",
+          "target": "REPO",
+          "points": [
+            [
+              650,
+              748
+            ],
+            [
+              650,
+              880
+            ]
+          ],
+          "label": "Đọc / ghi có điều kiện; transaction cục bộ",
+          "at": [
+            650,
+            815
+          ],
+          "dashed": false
+        },
+        {
+          "source": "APP",
+          "target": "ADAPTER",
+          "points": [
+            [
+              1530,
+              748
+            ],
+            [
+              1530,
+              880
+            ]
+          ],
+          "label": "Sau khi lưu intent; không HTTP trong transaction",
+          "at": [
+            1480,
+            815
+          ],
+          "dashed": false
+        },
+        {
+          "source": "REPO",
+          "target": "DB",
+          "points": [
+            [
+              650,
+              1000
+            ],
+            [
+              650,
+              1150
+            ]
+          ],
+          "label": "Kết nối server-only; pool tái sử dụng",
+          "at": [
+            650,
+            1080
+          ],
+          "dashed": false
+        },
+        {
+          "source": "ADAPTER",
+          "target": "MOCK",
+          "points": [
+            [
+              1530,
+              1000
+            ],
+            [
+              1530,
+              1150
+            ]
+          ],
+          "label": "Ref / kết quả mô phỏng, có thể unknown",
+          "at": [
+            1490,
+            1080
+          ],
+          "dashed": false
+        }
+      ],
+      "groups": [
+        {
+          "id": "APP_BOUNDARY",
+          "box": [
+            1015,
+            705,
+            1630,
+            800
+          ],
+          "lines": [
+            "Một ứng dụng triển khai · các hộp là trách nhiệm logic"
+          ],
+          "kind": "component"
+        }
+      ],
+      "notes": [
+        {
+          "at": [
+            950,
+            1400
+          ],
+          "lines": [
+            "Mọi response quay qua server boundary; browser không ghi trực tiếp DB.",
+            "Không tách NestJS / microservices / Redis / queue / search cluster cho core."
+          ]
+        }
+      ]
+    },
+    "components": {
+      "title": "Component · Module gọn theo nghiệp vụ core",
+      "subtitle": "MODEVA · MÔ PHỎNG · Proposed · Chưa triển khai",
+      "size": [
+        2100,
+        1550
+      ],
+      "nodes": [
+        {
+          "id": "ENTRY",
+          "box": [
+            1050,
+            200,
+            1500,
+            110
+          ],
+          "lines": [
+            "Server entry points + AccessPolicy + validation dùng chung",
+            "Mọi module kiểm capability/object/field/stage; Admin kỹ thuật không tự business approval"
+          ],
+          "kind": "component"
+        },
+        {
+          "id": "M1",
+          "box": [
+            500,
+            470,
+            730,
+            170
+          ],
+          "lines": [
+            "1. AccessCatalogue",
+            "Tài khoản/phiên/quyền · mẫu/SKU/giá/policy",
+            "Khuyến mãi core; không chốt policy còn mở"
+          ],
+          "kind": "component"
+        },
+        {
+          "id": "M2",
+          "box": [
+            1600,
+            470,
+            730,
+            170
+          ],
+          "lines": [
+            "2. Orders · use-case coordinator",
+            "Giỏ/báo giá · online/POS/social · trạng thái",
+            "Snapshot/consent · cùng ý định trả cùng kết quả"
+          ],
+          "kind": "component"
+        },
+        {
+          "id": "M3",
+          "box": [
+            500,
+            780,
+            730,
+            170
+          ],
+          "lines": [
+            "3. InventoryReturns",
+            "Nhập/kiểm/giữ/nhả/xuất · Q−R",
+            "Hàng trả kiểm trước nhập; duyệt có điều kiện"
+          ],
+          "kind": "component"
+        },
+        {
+          "id": "M4",
+          "box": [
+            1600,
+            780,
+            730,
+            170
+          ],
+          "lines": [
+            "4. PaymentsFulfillment",
+            "Intent/inbox/kết quả nguồn/posting",
+            "Thu/hoàn/COD/giao mock · đối soát unknown"
+          ],
+          "kind": "component"
+        },
+        {
+          "id": "M5",
+          "box": [
+            1050,
+            1060,
+            950,
+            150
+          ],
+          "lines": [
+            "5. ReportingAudit",
+            "Báo cáo core chỉ đọc / audit theo quyền",
+            "Grain, kỳ, as-of, coverage; không tự coi Delivered là revenue"
+          ],
+          "kind": "component"
+        },
+        {
+          "id": "DAL",
+          "box": [
+            1050,
+            1350,
+            1500,
+            130
+          ],
+          "lines": [
+            "Shared data access · transaction session · audit writer · redacted logs",
+            "MongoDB repositories + Node.js driver; không Prisma/Mongoose cho lựa chọn khởi đầu"
+          ],
+          "kind": "component"
+        }
+      ],
+      "edges": [
+        {
+          "source": "ENTRY",
+          "target": "M1",
+          "points": [
+            [
+              500,
+              255
+            ],
+            [
+              500,
+              385
+            ]
+          ],
+          "label": "Điều phối theo use case",
+          "at": [
+            500,
+            320
+          ],
+          "dashed": false
+        },
+        {
+          "source": "ENTRY",
+          "target": "M2",
+          "points": [
+            [
+              1600,
+              255
+            ],
+            [
+              1600,
+              385
+            ]
+          ],
+          "label": "Điều phối theo use case",
+          "at": [
+            1600,
+            320
+          ],
+          "dashed": false
+        },
+        {
+          "source": "M2",
+          "target": "M3",
+          "points": [
+            [
+              1235,
+              510
+            ],
+            [
+              1090,
+              510
+            ],
+            [
+              1090,
+              720
+            ],
+            [
+              865,
+              720
+            ]
+          ],
+          "label": "Phối hợp kho trong cùng use case",
+          "at": [
+            1000,
+            635
+          ],
+          "dashed": false
+        },
+        {
+          "source": "M2",
+          "target": "M4",
+          "points": [
+            [
+              1600,
+              555
+            ],
+            [
+              1600,
+              695
+            ]
+          ],
+          "label": "Ý định / kết quả có nguồn",
+          "at": [
+            1600,
+            620
+          ],
+          "dashed": false
+        },
+        {
+          "source": "M3",
+          "target": "M5",
+          "points": [
+            [
+              500,
+              865
+            ],
+            [
+              500,
+              1060
+            ],
+            [
+              575,
+              1060
+            ]
+          ],
+          "label": "Dữ liệu đã ghi nhận",
+          "at": [
+            340,
+            969
+          ],
+          "dashed": false
+        },
+        {
+          "source": "M4",
+          "target": "M5",
+          "points": [
+            [
+              1600,
+              865
+            ],
+            [
+              1600,
+              1060
+            ],
+            [
+              1525,
+              1060
+            ]
+          ],
+          "label": "Dữ liệu đã ghi nhận",
+          "at": [
+            1790,
+            969
+          ],
+          "dashed": false
+        },
+        {
+          "source": "M5",
+          "target": "DAL",
+          "points": [
+            [
+              1050,
+              1135
+            ],
+            [
+              1050,
+              1285
+            ]
+          ],
+          "label": "Đọc qua DAL; các module ghi qua cùng DAL",
+          "at": [
+            1050,
+            1210
+          ],
+          "dashed": false
+        }
+      ],
+      "groups": [],
+      "notes": [
+        {
+          "at": [
+            1050,
+            1490
+          ],
+          "lines": [
+            "Đường nối là phụ thuộc/phối hợp tiêu biểu; xem DFD cho toàn bộ luồng dữ liệu."
+          ]
+        }
+      ]
+    },
+    "deployment": {
+      "title": "Deployment · Phương án demo dự kiến",
+      "subtitle": "MODEVA · MÔ PHỎNG · Proposed · Chưa triển khai",
+      "size": [
+        2200,
+        1490
+      ],
+      "nodes": [
+        {
+          "id": "WEB",
+          "box": [
+            270,
+            360,
+            440,
+            150
+          ],
+          "lines": [
+            "Browser",
+            "Khách / staff / quản lý / Admin",
+            "Giao diện chưa dựng"
+          ],
+          "kind": "external"
+        },
+        {
+          "id": "VERCEL",
+          "box": [
+            1050,
+            360,
+            650,
+            180
+          ],
+          "lines": [
+            "Vercel · Next.js App Router",
+            "Node.js server functions",
+            "Một codebase, không lưu trạng thái trong RAM"
+          ],
+          "kind": "component"
+        },
+        {
+          "id": "SECRET",
+          "box": [
+            1050,
+            700,
+            650,
+            130
+          ],
+          "lines": [
+            "Cấu hình theo môi trường",
+            "DB credential / session secret ở server",
+            "Không NEXT_PUBLIC, không đưa vào Git"
+          ],
+          "kind": "component"
+        },
+        {
+          "id": "MONGO",
+          "box": [
+            1900,
+            360,
+            480,
+            180
+          ],
+          "lines": [
+            "MongoDB Atlas · đề xuất",
+            "Replica set hỗ trợ transaction",
+            "Provider/region/quota kiểm trước deploy"
+          ],
+          "kind": "store"
+        },
+        {
+          "id": "ASSET",
+          "box": [
+            1900,
+            830,
+            480,
+            160
+          ],
+          "lines": [
+            "Asset demo công khai đã cấp quyền",
+            "Ban đầu file tĩnh trong repo",
+            "Upload/ảnh riêng cần storage sau"
+          ],
+          "kind": "component"
+        },
+        {
+          "id": "GIT",
+          "box": [
+            270,
+            990,
+            440,
+            150
+          ],
+          "lines": [
+            "GitHub repository",
+            "Nguồn docs hiện có",
+            "Build/test app: Planned"
+          ],
+          "kind": "external"
+        },
+        {
+          "id": "LOCAL",
+          "box": [
+            1050,
+            1120,
+            650,
+            160
+          ],
+          "lines": [
+            "Local Windows · môi trường sau gate8",
+            "Next.js dev + MongoDB replica set phù hợp",
+            "Có thể Atlas dev tách riêng; seed mô phỏng"
+          ],
+          "kind": "component"
+        }
+      ],
+      "edges": [
+        {
+          "source": "WEB",
+          "target": "VERCEL",
+          "points": [
+            [
+              490,
+              360
+            ],
+            [
+              725,
+              360
+            ]
+          ],
+          "label": "HTTPS",
+          "at": [
+            605,
+            330
+          ],
+          "dashed": false
+        },
+        {
+          "source": "VERCEL",
+          "target": "MONGO",
+          "points": [
+            [
+              1375,
+              360
+            ],
+            [
+              1660,
+              360
+            ]
+          ],
+          "label": [
+            "Kết nối bảo vệ",
+            "Server-only"
+          ],
+          "at": [
+            1515,
+            312
+          ],
+          "dashed": false
+        },
+        {
+          "source": "SECRET",
+          "target": "VERCEL",
+          "points": [
+            [
+              1050,
+              635
+            ],
+            [
+              1050,
+              450
+            ]
+          ],
+          "label": "Cấp cấu hình runtime",
+          "at": [
+            1250,
+            540
+          ],
+          "dashed": false
+        },
+        {
+          "source": "VERCEL",
+          "target": "ASSET",
+          "points": [
+            [
+              1375,
+              410
+            ],
+            [
+              1515,
+              410
+            ],
+            [
+              1515,
+              830
+            ],
+            [
+              1660,
+              830
+            ]
+          ],
+          "label": "Đọc asset công khai",
+          "at": [
+            1735,
+            690
+          ],
+          "dashed": false
+        },
+        {
+          "source": "GIT",
+          "target": "VERCEL",
+          "points": [
+            [
+              270,
+              915
+            ],
+            [
+              270,
+              660
+            ],
+            [
+              650,
+              660
+            ],
+            [
+              650,
+              240
+            ],
+            [
+              1050,
+              240
+            ],
+            [
+              1050,
+              270
+            ]
+          ],
+          "label": [
+            "Build / deploy sau này",
+            "Chưa kết nối Vercel"
+          ],
+          "at": [
+            440,
+            760
+          ],
+          "dashed": true
+        },
+        {
+          "source": "LOCAL",
+          "target": "GIT",
+          "points": [
+            [
+              725,
+              1120
+            ],
+            [
+              270,
+              1120
+            ],
+            [
+              270,
+              1065
+            ]
+          ],
+          "label": "Commit / push theo từng phần",
+          "at": [
+            490,
+            1170
+          ],
+          "dashed": true
+        }
+      ],
+      "groups": [
+        {
+          "id": "HOST",
+          "box": [
+            1050,
+            525,
+            790,
+            690
+          ],
+          "lines": [
+            "Hosting demo · chưa provision"
+          ],
+          "kind": "component"
+        }
+      ],
+      "notes": [
+        {
+          "at": [
+            1100,
+            1390
+          ],
+          "lines": [
+            "Chưa chọn tier/region hoặc đăng ký dịch vụ; không giả định free tier luôn đủ.",
+            "/tmp và RAM của function không lưu đơn/tồn/tiền; không giả có worker/cron chạy bền."
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,21 @@
+%% Generated from JSON; preview renderer uses JSON coordinates, not Mermaid.
+flowchart TB
+  MODEVA["MODEVA WEB CORE<br/>Cửa hàng + vận hành<br/>Một ranh giới phần mềm<br/>6 role ứng dụng<br/>MongoDB là hạ tầng nội bộ"]
+  CUSTOMER["Khách hàng<br/>CUSTOMER<br/>Guest / Customer"]
+  SALES_OPS["Bán hàng &amp; xử lý đơn<br/>SALES_OPS"]
+  WAREHOUSE["Nhân viên kho<br/>WAREHOUSE"]
+  MANAGEMENT["Owner · Quản lý · Admin<br/>MANAGEMENT<br/>Manager / Admin khác quyền"]
+  CARRIER_MOCK["Nguồn vận chuyển MOCK<br/>CARRIER_MOCK"]
+  PAYMENT_MOCK["Nguồn thanh toán MOCK<br/>PAYMENT_MOCK"]
+  CUSTOMER -->|"DF-001 / Chọn hàng / giỏ / đơn / trả"| MODEVA
+  MODEVA -->|"DF-002 / Giá / đơn của mình / việc chờ"| CUSTOMER
+  SALES_OPS -->|"DF-003 / Đơn quầy-social / nguồn thu-giao"| MODEVA
+  MODEVA -->|"DF-004 / Đơn / tồn khả dụng / kết quả"| SALES_OPS
+  WAREHOUSE -->|"DF-005 / Thực nhận / kiểm / điều chỉnh"| MODEVA
+  MODEVA -->|"DF-006 / Phiếu soạn / lượng / lịch sử"| WAREHOUSE
+  MANAGEMENT -->|"DF-007 / Danh mục / policy / quyền / duyệt"| MODEVA
+  MODEVA -->|"DF-008 / Báo cáo core / audit / việc chờ"| MANAGEMENT
+  MODEVA -->|"DF-009 / Dữ liệu giao / chặn / tra nguồn"| CARRIER_MOCK
+  CARRIER_MOCK -->|"DF-010 / Kết quả giao / COD có nguồn"| MODEVA
+  MODEVA -->|"DF-011 / Ý định thu / hoàn có tham chiếu"| PAYMENT_MOCK
+  PAYMENT_MOCK -->|"DF-012 / Kết quả thu / hoàn có nguồn"| MODEVA

@@ -1,0 +1,15 @@
+%% Generated from JSON; preview renderer uses JSON coordinates, not Mermaid.
+flowchart TB
+  WEB["Browser<br/>Khách / staff / quản lý / Admin<br/>Giao diện chưa dựng"]
+  VERCEL["Vercel · Next.js App Router<br/>Node.js server functions<br/>Một codebase, không lưu trạng thái trong RAM"]
+  SECRET["Cấu hình theo môi trường<br/>DB credential / session secret ở server<br/>Không NEXT_PUBLIC, không đưa vào Git"]
+  MONGO["MongoDB Atlas · đề xuất<br/>Replica set hỗ trợ transaction<br/>Provider/region/quota kiểm trước deploy"]
+  ASSET["Asset demo công khai đã cấp quyền<br/>Ban đầu file tĩnh trong repo<br/>Upload/ảnh riêng cần storage sau"]
+  GIT["GitHub repository<br/>Nguồn docs hiện có<br/>Build/test app: Planned"]
+  LOCAL["Local Windows · môi trường sau gate8<br/>Next.js dev + MongoDB replica set phù hợp<br/>Có thể Atlas dev tách riêng; seed mô phỏng"]
+  WEB -->|"HTTPS"| VERCEL
+  VERCEL -->|"Kết nối bảo vệ / Server-only"| MONGO
+  SECRET -->|"Cấp cấu hình runtime"| VERCEL
+  VERCEL -->|"Đọc asset công khai"| ASSET
+  GIT -->|"Build / deploy sau này / Chưa kết nối Vercel"| VERCEL
+  LOCAL -->|"Commit / push theo từng phần"| GIT

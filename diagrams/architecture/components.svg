@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2100" height="1550" viewBox="0 0 2100 1550"><title>Component · Module gọn theo nghiệp vụ core</title><rect width="2100" height="1550" fill="white"/>
+<text x="1050.0" y="45.0" font-family="Segoe UI,sans-serif" font-size="28" font-weight="700" text-anchor="middle" dominant-baseline="central">Component · Module gọn theo nghiệp vụ core</text>
+<text x="1050.0" y="88.0" font-family="Segoe UI,sans-serif" font-size="20" font-weight="400" text-anchor="middle" dominant-baseline="central">MODEVA · MÔ PHỎNG · Proposed · Chưa triển khai</text>
+<polyline points="500,255 500,385" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="493,371 500,385 507,371" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="1600,255 1600,385" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="1593,371 1600,385 1607,371" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="1235,510 1090,510 1090,720 865,720" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="879,713 865,720 879,727" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="1600,555 1600,695" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="1593,681 1600,695 1607,681" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="500,865 500,1060 575,1060" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="561,1067 575,1060 561,1053" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="1600,865 1600,1060 1525,1060" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="1539,1053 1525,1060 1539,1067" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="1050,1135 1050,1285" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="1043,1271 1050,1285 1057,1271" fill="none" stroke="black" stroke-width="2"/>
+<rect x="300.0" y="145.0" width="1500" height="110" rx="10" fill="white" stroke="black" stroke-width="2"/>
+<text x="1050" y="185.5" font-family="Segoe UI,sans-serif" font-size="22" font-weight="400" text-anchor="middle" dominant-baseline="central">Server entry points + AccessPolicy + validation dùng chung</text>
+<text x="1050" y="214.5" font-family="Segoe UI,sans-serif" font-size="22" font-weight="400" text-anchor="middle" dominant-baseline="central">Mọi module kiểm capability/object/field/stage; Admin kỹ thuật không tự business approval</text>
+<rect x="135.0" y="385.0" width="730" height="170" rx="10" fill="white" stroke="black" stroke-width="2"/>
+<text x="500" y="441.0" font-family="Segoe UI,sans-serif" font-size="22" font-weight="400" text-anchor="middle" dominant-baseline="central">1. AccessCatalogue</text>
+<text x="500" y="470.0" font-family="Segoe UI,sans-serif" font-size="22" font-weight="400" text-anchor="middle" dominant-baseline="central">Tài khoản/phiên/quyền · mẫu/SKU/giá/policy</text>
+<text x="500" y="499.0" font-family="Segoe UI,sans-serif" font-size="22" font-weight="400" text-anchor="middle" dominant-baseline="central">Khuyến mãi core; không chốt policy còn mở</text>
+<rect x="1235.0" y="385.0" width="730" height="170" rx="10" fill="white" stroke="black" stroke-width="2"/>
+<text x="1600" y="441.0" font-family="Segoe UI,sans-serif" font-size="22" font-weight="400" text-anchor="middle" dominant-baseline="central">2. Orders · use-case coordinator</text>
+<text x="1600" y="470.0" font-family="Segoe UI,sans-serif" font-size="22" font-weight="400" text-anchor="middle" dominant-baseline="central">Giỏ/báo giá · online/POS/social · trạng thái</text>
+<text x="1600" y="499.0" font-family="Segoe UI,sans-serif" font-size="22" font-weight="400" text-anchor="middle" dominant-baseline="central">Snapshot/consent · cùng ý định trả cùng kết quả</text>
+<rect x="135.0" y="695.0" width="730" height="170" rx="10" fill="white" stroke="black" stroke-width="2"/>
+<text x="500" y="751.0" font-family="Segoe UI,sans-serif" font-size="22" font-weight="400" text-anchor="middle" dominant-baseline="central">3. InventoryReturns</text>
+<text x="500" y="780.0" font-family="Segoe UI,sans-serif" font-size="22" font-weight="400" text-anchor="middle" dominant-baseline="central">Nhập/kiểm/giữ/nhả/xuất · Q−R</text>
+<text x="500" y="809.0" font-family="Segoe UI,sans-serif" font-size="22" font-weight="400" text-anchor="middle" dominant-baseline="central">Hàng trả kiểm trước nhập; duyệt có điều kiện</text>
+<rect x="1235.0" y="695.0" width="730" height="170" rx="10" fill="white" stroke="black" stroke-width="2"/>
+<text x="1600" y="751.0" font-family="Segoe UI,sans-serif" font-size="22" font-weight="400" text-anchor="middle" dominant-baseline="central">4. PaymentsFulfillment</text>
+<text x="1600" y="780.0" font-family="Segoe UI,sans-serif" font-size="22" font-weight="400" text-anchor="middle" dominant-baseline="central">Intent/inbox/kết quả nguồn/posting</text>
+<text x="1600" y="809.0" font-family="Segoe UI,sans-serif" font-size="22" font-weight="400" text-anchor="middle" dominant-baseline="central">Thu/hoàn/COD/giao mock · đối soát unknown</text>
+<rect x="575.0" y="985.0" width="950" height="150" rx="10" fill="white" stroke="black" stroke-width="2"/>
+<text x="1050" y="1031.0" font-family="Segoe UI,sans-serif" font-size="22" font-weight="400" text-anchor="middle" dominant-baseline="central">5. ReportingAudit</text>
+<text x="1050" y="1060.0" font-family="Segoe UI,sans-serif" font-size="22" font-weight="400" text-anchor="middle" dominant-baseline="central">Báo cáo core chỉ đọc / audit theo quyền</text>
+<text x="1050" y="1089.0" font-family="Segoe UI,sans-serif" font-size="22" font-weight="400" text-anchor="middle" dominant-baseline="central">Grain, kỳ, as-of, coverage; không tự coi Delivered là revenue</text>
+<rect x="300.0" y="1285.0" width="1500" height="130" rx="10" fill="white" stroke="black" stroke-width="2"/>
+<text x="1050" y="1335.5" font-family="Segoe UI,sans-serif" font-size="22" font-weight="400" text-anchor="middle" dominant-baseline="central">Shared data access · transaction session · audit writer · redacted logs</text>
+<text x="1050" y="1364.5" font-family="Segoe UI,sans-serif" font-size="22" font-weight="400" text-anchor="middle" dominant-baseline="central">MongoDB repositories + Node.js driver; không Prisma/Mongoose cho lựa chọn khởi đầu</text>
+<rect x="400.5" y="308.0" width="199.0" height="24" fill="white"/>
+<text x="500" y="320.0" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">Điều phối theo use case</text>
+<rect x="1500.5" y="308.0" width="199.0" height="24" fill="white"/>
+<text x="1600" y="320.0" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">Điều phối theo use case</text>
+<rect x="859.5" y="623.0" width="281.0" height="24" fill="white"/>
+<text x="1000" y="635.0" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">Phối hợp kho trong cùng use case</text>
+<rect x="1491.5" y="608.0" width="217.0" height="24" fill="white"/>
+<text x="1600" y="620.0" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">Ý định / kết quả có nguồn</text>
+<rect x="257.5" y="957.0" width="165.0" height="24" fill="white"/>
+<text x="340" y="969.0" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">Dữ liệu đã ghi nhận</text>
+<rect x="1707.5" y="957.0" width="165.0" height="24" fill="white"/>
+<text x="1790" y="969.0" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">Dữ liệu đã ghi nhận</text>
+<rect x="869.0" y="1198.0" width="362.0" height="24" fill="white"/>
+<text x="1050" y="1210.0" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">Đọc qua DAL; các module ghi qua cùng DAL</text>
+<text x="1050" y="1490.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">Đường nối là phụ thuộc/phối hợp tiêu biểu; xem DFD cho toàn bộ luồng dữ liệu.</text>
+</svg>

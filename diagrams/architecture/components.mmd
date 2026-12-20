@@ -1,0 +1,16 @@
+%% Generated from JSON; preview renderer uses JSON coordinates, not Mermaid.
+flowchart TB
+  ENTRY["Server entry points + AccessPolicy + validation dùng chung<br/>Mọi module kiểm capability/object/field/stage; Admin kỹ thuật không tự business approval"]
+  M1["1. AccessCatalogue<br/>Tài khoản/phiên/quyền · mẫu/SKU/giá/policy<br/>Khuyến mãi core; không chốt policy còn mở"]
+  M2["2. Orders · use-case coordinator<br/>Giỏ/báo giá · online/POS/social · trạng thái<br/>Snapshot/consent · cùng ý định trả cùng kết quả"]
+  M3["3. InventoryReturns<br/>Nhập/kiểm/giữ/nhả/xuất · Q−R<br/>Hàng trả kiểm trước nhập; duyệt có điều kiện"]
+  M4["4. PaymentsFulfillment<br/>Intent/inbox/kết quả nguồn/posting<br/>Thu/hoàn/COD/giao mock · đối soát unknown"]
+  M5["5. ReportingAudit<br/>Báo cáo core chỉ đọc / audit theo quyền<br/>Grain, kỳ, as-of, coverage; không tự coi Delivered là revenue"]
+  DAL["Shared data access · transaction session · audit writer · redacted logs<br/>MongoDB repositories + Node.js driver; không Prisma/Mongoose cho lựa chọn khởi đầu"]
+  ENTRY -->|"Điều phối theo use case"| M1
+  ENTRY -->|"Điều phối theo use case"| M2
+  M2 -->|"Phối hợp kho trong cùng use case"| M3
+  M2 -->|"Ý định / kết quả có nguồn"| M4
+  M3 -->|"Dữ liệu đã ghi nhận"| M5
+  M4 -->|"Dữ liệu đã ghi nhận"| M5
+  M5 -->|"Đọc qua DAL; các module ghi qua cùng DAL"| DAL

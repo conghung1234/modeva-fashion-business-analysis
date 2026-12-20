@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1900" height="1490" viewBox="0 0 1900 1490"><title>System Architecture · Một ứng dụng Next.js + MongoDB</title><rect width="1900" height="1490" fill="white"/>
+<text x="950.0" y="45.0" font-family="Segoe UI,sans-serif" font-size="28" font-weight="700" text-anchor="middle" dominant-baseline="central">System Architecture · Một ứng dụng Next.js + MongoDB</text>
+<text x="950.0" y="88.0" font-family="Segoe UI,sans-serif" font-size="20" font-weight="400" text-anchor="middle" dominant-baseline="central">MODEVA · MÔ PHỎNG · Proposed · Chưa triển khai</text>
+<rect x="200.0" y="305.0" width="1630" height="800" rx="18" fill="#f8fafc" stroke="black" stroke-width="2"/>
+<text x="1015" y="330.0" font-family="Segoe UI,sans-serif" font-size="21" font-weight="700" text-anchor="middle" dominant-baseline="central">Một ứng dụng triển khai · các hộp là trách nhiệm logic</text>
+<polyline points="950,235 950,372" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="943,358 950,372 957,358" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="950,488 950,612" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="943,598 950,612 957,598" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="650,748 650,880" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="643,866 650,880 657,866" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="1530,748 1530,880" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="1523,866 1530,880 1537,866" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="650,1000 650,1150" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="643,1136 650,1150 657,1136" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="1530,1000 1530,1150" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="1523,1136 1530,1150 1537,1136" fill="none" stroke="black" stroke-width="2"/>
+<rect x="425.0" y="135.0" width="1050" height="100" rx="10" fill="white" stroke="black" stroke-width="2"/>
+<text x="950" y="170.5" font-family="Segoe UI,sans-serif" font-size="22" font-weight="400" text-anchor="middle" dominant-baseline="central">Browser · Shop / khu vận hành / Admin</text>
+<text x="950" y="199.5" font-family="Segoe UI,sans-serif" font-size="22" font-weight="400" text-anchor="middle" dominant-baseline="central">Giao diện dự kiến: responsive, loading / empty / error / unknown</text>
+<rect x="275.0" y="372.5" width="1350" height="115" rx="10" fill="white" stroke="black" stroke-width="2"/>
+<text x="950" y="415.5" font-family="Segoe UI,sans-serif" font-size="22" font-weight="400" text-anchor="middle" dominant-baseline="central">Server boundary · Route Handlers / server entry points</text>
+<text x="950" y="444.5" font-family="Segoe UI,sans-serif" font-size="22" font-weight="400" text-anchor="middle" dominant-baseline="central">Session + capability + ownership + field + version + validation</text>
+<rect x="275.0" y="612.5" width="1350" height="135" rx="10" fill="white" stroke="black" stroke-width="2"/>
+<text x="950" y="651.0" font-family="Segoe UI,sans-serif" font-size="22" font-weight="400" text-anchor="middle" dominant-baseline="central">Use cases + business modules trong cùng codebase Node.js</text>
+<text x="950" y="680.0" font-family="Segoe UI,sans-serif" font-size="22" font-weight="400" text-anchor="middle" dominant-baseline="central">Danh mục/quyền · Đơn · Kho/hậu mãi · Tiền/giao mock · Báo cáo/audit</text>
+<text x="950" y="709.0" font-family="Segoe UI,sans-serif" font-size="22" font-weight="400" text-anchor="middle" dominant-baseline="central">Một coordinator cho thay đổi liên quan đơn / SKU / quota / intent</text>
+<rect x="255.0" y="880.0" width="790" height="120" rx="10" fill="white" stroke="black" stroke-width="2"/>
+<text x="650" y="925.5" font-family="Segoe UI,sans-serif" font-size="22" font-weight="400" text-anchor="middle" dominant-baseline="central">Data access · MongoDB Node.js driver</text>
+<text x="650" y="954.5" font-family="Segoe UI,sans-serif" font-size="22" font-weight="400" text-anchor="middle" dominant-baseline="central">Repository + transaction session + unique intent / source refs</text>
+<rect x="1270.0" y="880.0" width="520" height="120" rx="10" fill="white" stroke="black" stroke-width="2"/>
+<text x="1530" y="911.0" font-family="Segoe UI,sans-serif" font-size="22" font-weight="400" text-anchor="middle" dominant-baseline="central">Mock adapters có nhãn</text>
+<text x="1530" y="940.0" font-family="Segoe UI,sans-serif" font-size="22" font-weight="400" text-anchor="middle" dominant-baseline="central">Thu / hoàn / giao / COD</text>
+<text x="1530" y="969.0" font-family="Segoe UI,sans-serif" font-size="22" font-weight="400" text-anchor="middle" dominant-baseline="central">Nguồn tin cậy do server kiểm soát</text>
+<rect x="255.0" y="1150.0" width="790" height="140" rx="10" fill="#f0fdf4" stroke="black" stroke-width="2"/>
+<polyline points="281.0,1150.0 281.0,1290.0" fill="none" stroke="black" stroke-width="2"/>
+<text x="650" y="1191.0" font-family="Segoe UI,sans-serif" font-size="22" font-weight="400" text-anchor="middle" dominant-baseline="central">MongoDB · Nguồn dữ liệu bền vững</text>
+<text x="650" y="1220.0" font-family="Segoe UI,sans-serif" font-size="22" font-weight="400" text-anchor="middle" dominant-baseline="central">Đơn/snapshot · kho/quota · tiền/intent/nguồn · audit</text>
+<text x="650" y="1249.0" font-family="Segoe UI,sans-serif" font-size="22" font-weight="400" text-anchor="middle" dominant-baseline="central">Đề xuất Atlas replica set phù hợp transaction</text>
+<rect x="1270.0" y="1150.0" width="520" height="140" rx="0" fill="white" stroke="black" stroke-width="2"/>
+<text x="1530" y="1191.0" font-family="Segoe UI,sans-serif" font-size="22" font-weight="400" text-anchor="middle" dominant-baseline="central">Payment mock / Carrier mock</text>
+<text x="1530" y="1220.0" font-family="Segoe UI,sans-serif" font-size="22" font-weight="400" text-anchor="middle" dominant-baseline="central">Tách logic, có thể cùng deployment</text>
+<text x="1530" y="1249.0" font-family="Segoe UI,sans-serif" font-size="22" font-weight="400" text-anchor="middle" dominant-baseline="central">Không gateway hoặc chuyến giao thật</text>
+<rect x="1045.515625" y="291.0" width="208.96875" height="24" fill="white"/>
+<text x="1150" y="303.0" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">HTTPS / DTO theo quyền</text>
+<rect x="1053.0" y="538.0" width="374.0" height="24" fill="white"/>
+<text x="1240" y="550.0" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">Input đã kiểm; quyền vẫn kiểm trong use case</text>
+<rect x="481.0" y="803.0" width="338.0" height="24" fill="white"/>
+<text x="650" y="815.0" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">Đọc / ghi có điều kiện; transaction cục bộ</text>
+<rect x="1283.0" y="803.0" width="394.0" height="24" fill="white"/>
+<text x="1480" y="815.0" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">Sau khi lưu intent; không HTTP trong transaction</text>
+<rect x="500.5" y="1068.0" width="299.0" height="24" fill="white"/>
+<text x="650" y="1080.0" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">Kết nối server-only; pool tái sử dụng</text>
+<rect x="1321.0" y="1068.0" width="338.0" height="24" fill="white"/>
+<text x="1490" y="1080.0" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">Ref / kết quả mô phỏng, có thể unknown</text>
+<text x="950" y="1387.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">Mọi response quay qua server boundary; browser không ghi trực tiếp DB.</text>
+<text x="950" y="1413.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">Không tách NestJS / microservices / Redis / queue / search cluster cho core.</text>
+</svg>

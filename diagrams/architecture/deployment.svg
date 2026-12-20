@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2200" height="1490" viewBox="0 0 2200 1490"><title>Deployment · Phương án demo dự kiến</title><rect width="2200" height="1490" fill="white"/>
+<text x="1100.0" y="45.0" font-family="Segoe UI,sans-serif" font-size="28" font-weight="700" text-anchor="middle" dominant-baseline="central">Deployment · Phương án demo dự kiến</text>
+<text x="1100.0" y="88.0" font-family="Segoe UI,sans-serif" font-size="20" font-weight="400" text-anchor="middle" dominant-baseline="central">MODEVA · MÔ PHỎNG · Proposed · Chưa triển khai</text>
+<rect x="655.0" y="180.0" width="790" height="690" rx="18" fill="#f8fafc" stroke="black" stroke-width="2"/>
+<text x="1050" y="205.0" font-family="Segoe UI,sans-serif" font-size="21" font-weight="700" text-anchor="middle" dominant-baseline="central">Hosting demo · chưa provision</text>
+<polyline points="490,360 725,360" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="711,367 725,360 711,353" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="1375,360 1660,360" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="1646,367 1660,360 1646,353" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="1050,635 1050,450" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="1057,464 1050,450 1043,464" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="1375,410 1515,410 1515,830 1660,830" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="1646,837 1660,830 1646,823" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="270,915 270,660 650,660 650,240 1050,240 1050,270" fill="none" stroke="black" stroke-width="2" stroke-dasharray="8 7"/>
+<polyline points="1043,256 1050,270 1057,256" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="725,1120 270,1120 270,1065" fill="none" stroke="black" stroke-width="2" stroke-dasharray="8 7"/>
+<polyline points="277,1079 270,1065 263,1079" fill="none" stroke="black" stroke-width="2"/>
+<rect x="50.0" y="285.0" width="440" height="150" rx="0" fill="white" stroke="black" stroke-width="2"/>
+<text x="270" y="331.0" font-family="Segoe UI,sans-serif" font-size="22" font-weight="400" text-anchor="middle" dominant-baseline="central">Browser</text>
+<text x="270" y="360.0" font-family="Segoe UI,sans-serif" font-size="22" font-weight="400" text-anchor="middle" dominant-baseline="central">Khách / staff / quản lý / Admin</text>
+<text x="270" y="389.0" font-family="Segoe UI,sans-serif" font-size="22" font-weight="400" text-anchor="middle" dominant-baseline="central">Giao diện chưa dựng</text>
+<rect x="725.0" y="270.0" width="650" height="180" rx="10" fill="white" stroke="black" stroke-width="2"/>
+<text x="1050" y="331.0" font-family="Segoe UI,sans-serif" font-size="22" font-weight="400" text-anchor="middle" dominant-baseline="central">Vercel · Next.js App Router</text>
+<text x="1050" y="360.0" font-family="Segoe UI,sans-serif" font-size="22" font-weight="400" text-anchor="middle" dominant-baseline="central">Node.js server functions</text>
+<text x="1050" y="389.0" font-family="Segoe UI,sans-serif" font-size="22" font-weight="400" text-anchor="middle" dominant-baseline="central">Một codebase, không lưu trạng thái trong RAM</text>
+<rect x="725.0" y="635.0" width="650" height="130" rx="10" fill="white" stroke="black" stroke-width="2"/>
+<text x="1050" y="671.0" font-family="Segoe UI,sans-serif" font-size="22" font-weight="400" text-anchor="middle" dominant-baseline="central">Cấu hình theo môi trường</text>
+<text x="1050" y="700.0" font-family="Segoe UI,sans-serif" font-size="22" font-weight="400" text-anchor="middle" dominant-baseline="central">DB credential / session secret ở server</text>
+<text x="1050" y="729.0" font-family="Segoe UI,sans-serif" font-size="22" font-weight="400" text-anchor="middle" dominant-baseline="central">Không NEXT_PUBLIC, không đưa vào Git</text>
+<rect x="1660.0" y="270.0" width="480" height="180" rx="10" fill="#f0fdf4" stroke="black" stroke-width="2"/>
+<polyline points="1686.0,270.0 1686.0,450.0" fill="none" stroke="black" stroke-width="2"/>
+<text x="1900" y="331.0" font-family="Segoe UI,sans-serif" font-size="22" font-weight="400" text-anchor="middle" dominant-baseline="central">MongoDB Atlas · đề xuất</text>
+<text x="1900" y="360.0" font-family="Segoe UI,sans-serif" font-size="22" font-weight="400" text-anchor="middle" dominant-baseline="central">Replica set hỗ trợ transaction</text>
+<text x="1900" y="389.0" font-family="Segoe UI,sans-serif" font-size="22" font-weight="400" text-anchor="middle" dominant-baseline="central">Provider/region/quota kiểm trước deploy</text>
+<rect x="1660.0" y="750.0" width="480" height="160" rx="10" fill="white" stroke="black" stroke-width="2"/>
+<text x="1900" y="801.0" font-family="Segoe UI,sans-serif" font-size="22" font-weight="400" text-anchor="middle" dominant-baseline="central">Asset demo công khai đã cấp quyền</text>
+<text x="1900" y="830.0" font-family="Segoe UI,sans-serif" font-size="22" font-weight="400" text-anchor="middle" dominant-baseline="central">Ban đầu file tĩnh trong repo</text>
+<text x="1900" y="859.0" font-family="Segoe UI,sans-serif" font-size="22" font-weight="400" text-anchor="middle" dominant-baseline="central">Upload/ảnh riêng cần storage sau</text>
+<rect x="50.0" y="915.0" width="440" height="150" rx="0" fill="white" stroke="black" stroke-width="2"/>
+<text x="270" y="961.0" font-family="Segoe UI,sans-serif" font-size="22" font-weight="400" text-anchor="middle" dominant-baseline="central">GitHub repository</text>
+<text x="270" y="990.0" font-family="Segoe UI,sans-serif" font-size="22" font-weight="400" text-anchor="middle" dominant-baseline="central">Nguồn docs hiện có</text>
+<text x="270" y="1019.0" font-family="Segoe UI,sans-serif" font-size="22" font-weight="400" text-anchor="middle" dominant-baseline="central">Build/test app: Planned</text>
+<rect x="725.0" y="1040.0" width="650" height="160" rx="10" fill="white" stroke="black" stroke-width="2"/>
+<text x="1050" y="1091.0" font-family="Segoe UI,sans-serif" font-size="22" font-weight="400" text-anchor="middle" dominant-baseline="central">Local Windows · môi trường sau gate8</text>
+<text x="1050" y="1120.0" font-family="Segoe UI,sans-serif" font-size="22" font-weight="400" text-anchor="middle" dominant-baseline="central">Next.js dev + MongoDB replica set phù hợp</text>
+<text x="1050" y="1149.0" font-family="Segoe UI,sans-serif" font-size="22" font-weight="400" text-anchor="middle" dominant-baseline="central">Có thể Atlas dev tách riêng; seed mô phỏng</text>
+<rect x="574.5" y="318.0" width="61.0" height="24" fill="white"/>
+<text x="605" y="330.0" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">HTTPS</text>
+<rect x="1453.0" y="287.5" width="124.0" height="24" fill="white"/>
+<text x="1515" y="299.5" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">Kết nối bảo vệ</text>
+<rect x="1465.0" y="312.5" width="100.0" height="24" fill="white"/>
+<text x="1515" y="324.5" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">Server-only</text>
+<rect x="1161.0" y="528.0" width="178.0" height="24" fill="white"/>
+<text x="1250" y="540.0" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">Cấp cấu hình runtime</text>
+<rect x="1650.5" y="678.0" width="169.0" height="24" fill="white"/>
+<text x="1735" y="690.0" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">Đọc asset công khai</text>
+<rect x="347.0" y="735.5" width="186.0" height="24" fill="white"/>
+<text x="440" y="747.5" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">Build / deploy sau này</text>
+<rect x="359.0078125" y="760.5" width="161.984375" height="24" fill="white"/>
+<text x="440" y="772.5" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">Chưa kết nối Vercel</text>
+<rect x="360.5" y="1158.0" width="259.0" height="24" fill="white"/>
+<text x="490" y="1170.0" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">Commit / push theo từng phần</text>
+<text x="1100" y="1377.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">Chưa chọn tier/region hoặc đăng ký dịch vụ; không giả định free tier luôn đủ.</text>
+<text x="1100" y="1403.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">/tmp và RAM của function không lưu đơn/tồn/tiền; không giả có worker/cron chạy bền.</text>
+</svg>
