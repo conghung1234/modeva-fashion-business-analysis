@@ -135,7 +135,7 @@ Cùng ý định/event/lần nhận tra kết quả gốc, không tạo tác đ�
 
 **FR:** [FR-009](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-009), [FR-012](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-012), [FR-013](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-013), [FR-023](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-023), [FR-028](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-028). **Nguồn:** [UC-010/R3](use-cases/UC-010.md), [UC-011/R2](use-cases/UC-011.md), [UC-020/R3](use-cases/UC-020.md).
 
-**Refinement Phase5:** [Chi tiết 1](../05-business-rules/INVENTORY_RULES.md#effect-identity). Giữ nguyên ID và quan hệ UC/Rn; không tự đóng OQ.
+**Refinement Phase5:** [Chi tiết 1](../05-business-rules/INVENTORY_RULES.md#effect-identity), [Chi tiết 2](../05-business-rules/PAYMENT_RULES.md#source-and-posting). Giữ nguyên ID và quan hệ UC/Rn; không tự đóng OQ.
 
 <a id="brl-018"></a>
 ## BRL-018 — Bằng chứng thu online
@@ -144,6 +144,8 @@ Payment mock đúng intent/amount/event và nguồn hợp lệ mới là căn c�
 
 **FR:** [FR-013](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-013). **Nguồn:** [UC-011/R1](use-cases/UC-011.md).
 
+**Refinement Phase5:** [Chi tiết 1](../05-business-rules/PAYMENT_RULES.md#source-and-posting). Giữ nguyên ID và quan hệ UC/Rn; không tự đóng OQ.
+
 <a id="brl-019"></a>
 ## BRL-019 — Thu muộn
 
@@ -151,7 +153,7 @@ Thu muộn sau hủy/hết giữ vẫn có lịch sử và nghĩa vụ xử lý;
 
 **FR:** [FR-013](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-013). **Nguồn:** [UC-011/R3](use-cases/UC-011.md).
 
-**Refinement Phase5:** [Chi tiết 1](../05-business-rules/ORDER_STATE_RULES.md#pos-and-evidence). Giữ nguyên ID và quan hệ UC/Rn; không tự đóng OQ.
+**Refinement Phase5:** [Chi tiết 1](../05-business-rules/ORDER_STATE_RULES.md#pos-and-evidence), [Chi tiết 2](../05-business-rules/PAYMENT_RULES.md#source-and-posting). Giữ nguyên ID và quan hệ UC/Rn; không tự đóng OQ.
 
 <a id="brl-020"></a>
 ## BRL-020 — Tách các chiều trạng thái
@@ -168,6 +170,8 @@ Thu muộn sau hủy/hết giữ vẫn có lịch sử và nghĩa vụ xử lý;
 Giữ nguồn và thời điểm sự kiện khác thời điểm ghi nhận; mốc thiếu đánh dấu chưa rõ, bổ sung giữ dấu vết. Không lấy thời điểm nhập thay mốc thực.
 
 **FR:** [FR-006](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-006), [FR-011](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-011), [FR-023](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-023), [FR-026](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-026), [FR-028](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-028). **Nguồn:** [UC-013/R3](use-cases/UC-013.md), [UC-016/R3](use-cases/UC-016.md), [UC-020/R3](use-cases/UC-020.md), [UC-023/R3](use-cases/UC-023.md), [UC-027/R3](use-cases/UC-027.md).
+
+**Refinement Phase5:** [Chi tiết 1](../05-business-rules/PAYMENT_RULES.md#source-and-posting). Giữ nguyên ID và quan hệ UC/Rn; không tự đóng OQ.
 
 <a id="brl-022"></a>
 ## BRL-022 — Vai trò và phạm vi việc
@@ -226,6 +230,8 @@ Trần còn hoàn = capture hợp lệ − hoàn xác nhận − nghĩa vụ pen
 
 **FR:** [FR-022](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-022). **Nguồn:** [UC-019/R1](use-cases/UC-019.md).
 
+**Refinement Phase5:** [Chi tiết 1](../05-business-rules/PAYMENT_RULES.md#refund-cap). Giữ nguyên ID và quan hệ UC/Rn; không tự đóng OQ.
+
 <a id="brl-029"></a>
 ## BRL-029 — Tách request, approve, execute
 
@@ -233,7 +239,7 @@ Capability và authority theo người/action/scope. Admin technical không tự
 
 **FR:** [FR-022](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-022), [FR-024](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-024), [FR-030](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-030). **Nguồn:** [UC-019/R2](use-cases/UC-019.md), [UC-021/R1](use-cases/UC-021.md), [UC-025/R2](use-cases/UC-025.md).
 
-**Refinement Phase5:** [Chi tiết 1](../05-business-rules/INVENTORY_RULES.md#stock-count), [Chi tiết 2](../05-business-rules/ORDER_STATE_RULES.md#transition-matrix). Giữ nguyên ID và quan hệ UC/Rn; không tự đóng OQ.
+**Refinement Phase5:** [Chi tiết 1](../05-business-rules/INVENTORY_RULES.md#stock-count), [Chi tiết 2](../05-business-rules/ORDER_STATE_RULES.md#transition-matrix), [Chi tiết 3](../05-business-rules/PAYMENT_RULES.md#refund-workflow). Giữ nguyên ID và quan hệ UC/Rn; không tự đóng OQ.
 
 <a id="brl-030"></a>
 ## BRL-030 — Nguồn tiền và ghi nội bộ
@@ -241,6 +247,8 @@ Capability và authority theo người/action/scope. Admin technical không tự
 Nguồn xác nhận thu/hoàn khác internal posting. Pending không là hoàn chắc; bất định tra tác động cũ trước retry. Hoàn tiền không tự cộng hàng.
 
 **FR:** [FR-013](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-013), [FR-022](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-022). **Nguồn:** [UC-019/R3](use-cases/UC-019.md), [UC-023/R2](use-cases/UC-023.md).
+
+**Refinement Phase5:** [Chi tiết 1](../05-business-rules/PAYMENT_RULES.md#source-and-posting). Giữ nguyên ID và quan hệ UC/Rn; không tự đóng OQ.
 
 <a id="brl-031"></a>
 ## BRL-031 — Sổ append-only
@@ -273,6 +281,8 @@ Ngoài core: cần basis/thứ tự/cap/phân bổ đã quyết định trước
 Tách gross/phí/net và tiền nhận/trả. COD gross350k−phí25k=net325k, không675k; quầy nhận300k−trả50k=250k, không350k. Không suy thành doanh thu pháp định.
 
 **FR:** [FR-012](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-012), [FR-026](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-026). **Nguồn:** [UC-023/R1](use-cases/UC-023.md), [UC-026/R2](use-cases/UC-026.md).
+
+**Refinement Phase5:** [Chi tiết 1](../05-business-rules/PAYMENT_RULES.md#collection-and-cod). Giữ nguyên ID và quan hệ UC/Rn; không tự đóng OQ.
 
 <a id="brl-035"></a>
 ## BRL-035 — Grain báo cáo

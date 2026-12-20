@@ -177,7 +177,8 @@
         "UC-020/R3"
       ],
       "refinements": [
-        "../05-business-rules/INVENTORY_RULES.md#effect-identity"
+        "../05-business-rules/INVENTORY_RULES.md#effect-identity",
+        "../05-business-rules/PAYMENT_RULES.md#source-and-posting"
       ]
     },
     {
@@ -186,6 +187,9 @@
       "text": "Payment mock đúng intent/amount/event và nguồn hợp lệ mới là căn cứ thu; ảnh/return page không chứng minh paid.",
       "refs": [
         "UC-011/R1"
+      ],
+      "refinements": [
+        "../05-business-rules/PAYMENT_RULES.md#source-and-posting"
       ]
     },
     {
@@ -196,7 +200,8 @@
         "UC-011/R3"
       ],
       "refinements": [
-        "../05-business-rules/ORDER_STATE_RULES.md#pos-and-evidence"
+        "../05-business-rules/ORDER_STATE_RULES.md#pos-and-evidence",
+        "../05-business-rules/PAYMENT_RULES.md#source-and-posting"
       ]
     },
     {
@@ -222,6 +227,9 @@
         "UC-020/R3",
         "UC-023/R3",
         "UC-027/R3"
+      ],
+      "refinements": [
+        "../05-business-rules/PAYMENT_RULES.md#source-and-posting"
       ]
     },
     {
@@ -296,6 +304,9 @@
       "text": "Trần còn hoàn = capture hợp lệ − hoàn xác nhận − nghĩa vụ pending, kiểm nhất quán tại lúc nhận thực hiện. Chưa rõ nguồn thu không tự coi0 hoặc cho hoàn.",
       "refs": [
         "UC-019/R1"
+      ],
+      "refinements": [
+        "../05-business-rules/PAYMENT_RULES.md#refund-cap"
       ]
     },
     {
@@ -309,7 +320,8 @@
       ],
       "refinements": [
         "../05-business-rules/INVENTORY_RULES.md#stock-count",
-        "../05-business-rules/ORDER_STATE_RULES.md#transition-matrix"
+        "../05-business-rules/ORDER_STATE_RULES.md#transition-matrix",
+        "../05-business-rules/PAYMENT_RULES.md#refund-workflow"
       ]
     },
     {
@@ -319,6 +331,9 @@
       "refs": [
         "UC-019/R3",
         "UC-023/R2"
+      ],
+      "refinements": [
+        "../05-business-rules/PAYMENT_RULES.md#source-and-posting"
       ]
     },
     {
@@ -360,6 +375,9 @@
       "refs": [
         "UC-023/R1",
         "UC-026/R2"
+      ],
+      "refinements": [
+        "../05-business-rules/PAYMENT_RULES.md#collection-and-cod"
       ]
     },
     {
