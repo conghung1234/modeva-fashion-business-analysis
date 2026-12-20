@@ -133,5 +133,5 @@ Bản ghi review/README/trạng thái là nhóm riêng sau hai nhóm nghiệp v�
 
 ## Phần sau P03-05
 
-- [ ] P03-06: PROC-013 khuyến mãi,014 báo cáo doanh thu,015 bán tại quầy; hoàn thiện GAP/cải tiến theo prompt14. Chưa bắt đầu.
+- [ ] P03-06 đang thực hiện: A PROC-013 đủ hiện vật/14 tình huống và kiểm trước commit/push;014/015/GAP-cải tiến/review chưa hoàn thành.
 - [ ] Các phần sau theo bộ prompt; chỉ mở khi chủ dự án yêu cầu. DEC-027 thay giới hạn giữ riêng trước đó.

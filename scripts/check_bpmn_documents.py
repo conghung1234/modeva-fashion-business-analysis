@@ -102,7 +102,7 @@ def check(path,require_editor=True):
             'message_flows':len(root.findall('b:collaboration/b:messageFlow',N)),'status':'Passed'}
 
 def main():
-    allowed={f'PROC-{n:03}' for n in range(1,13)}
+    allowed={f'PROC-{n:03}' for n in range(1,16)}
     parser=argparse.ArgumentParser();parser.add_argument('--process',choices=sorted(allowed));parser.add_argument('--structural-only',action='store_true');args=parser.parse_args()
     files=sorted(p for p in (ROOT/'diagrams/bpmn').glob((args.process or 'PROC-*')+'/*.bpmn') if p.parent.name in allowed)
     assert files,'No published BPMN documents'

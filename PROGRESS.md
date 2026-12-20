@@ -1,6 +1,6 @@
 # Tiến độ MODEVA
 
-Ngày cập nhật: 2026-12-20. **Phase 1, Phase 2 và P03-01…05 đủ đầu ra/review nội bộ; P03-06 chưa bắt đầu.** Giữ công bố đầy đủ theo prompt/DEC-027 và ghi rõ mô phỏng. Lũy kế24/30 BPMN,48 preview,12/15 mô tả và132 tình huống kỳ vọng; không là kết quả test sản phẩm hoặc đủ điều kiện code trước gate Phase8.
+Ngày cập nhật: 2026-12-20. **P03-06 đang thực hiện theo DEC-058; Phase1/2 và P03-01…05 đủ đầu ra nội bộ.** Nhóm A PROC-013 đủ2 BPMN/4 preview/mô tả14 trường/14 tình huống, đã kiểm XSD/Modeler0 warning/checker và mở hình trước commit/push.014/015/GAP-cải tiến/review còn chờ; chưa P04-01 hoặc code.
 
 Đã soạn Overview, Problem Statement và Business Objectives: 9 vấn đề PB liên kết 9 BO; các baseline được ghi rõ là giả định chưa đo. Đã tham khảo tài liệu chính thức Shopify về biến thể/trạng thái tồn và GHN về giao hàng–thu hộ–đối soát; không dùng các nguồn đó để chứng minh tỷ lệ lỗi hoặc hiệu quả của MODEVA.
 
