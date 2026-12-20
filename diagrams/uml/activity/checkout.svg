@@ -43,8 +43,8 @@
 <polyline points="468,407 482,400 468,393" fill="none" stroke="black" stroke-width="2"/>
 </g>
 <g data-flow="retry:abort">
-<polyline points="544,820 804,820" fill="none" stroke="black" stroke-width="2"/>
-<polyline points="790,827 804,820 790,813" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="544,820 1014,820" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="1000,827 1014,820 1000,813" fill="none" stroke="black" stroke-width="2"/>
 </g>
 <g data-flow="valid:quote">
 <polyline points="1400,694 1400,953" fill="none" stroke="black" stroke-width="2"/>
@@ -67,8 +67,8 @@
 <polyline points="814,1373 800,1380 814,1387" fill="none" stroke="black" stroke-width="2"/>
 </g>
 <g data-flow="rejected:rejected_end">
-<polyline points="200,1380 116,1380" fill="none" stroke="black" stroke-width="2"/>
-<polyline points="130,1373 116,1380 130,1387" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="500,1427 500,1440 1014,1440" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="1000,1447 1014,1440 1000,1433" fill="none" stroke="black" stroke-width="2"/>
 </g>
 <g data-flow="result:confirmed">
 <polyline points="1400,1424 1400,1493" fill="none" stroke="black" stroke-width="2"/>
@@ -79,8 +79,8 @@
 <polyline points="814,1533 800,1540 814,1547" fill="none" stroke="black" stroke-width="2"/>
 </g>
 <g data-flow="read:done">
-<polyline points="500,1587 500,1684" fill="none" stroke="black" stroke-width="2"/>
-<polyline points="493,1670 500,1684 507,1670" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="500,1587 500,1700 1384,1700" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="1370,1707 1384,1700 1370,1693" fill="none" stroke="black" stroke-width="2"/>
 </g>
 <g data-flow="result:unknown">
 <polyline points="1444,1380 1790,1380 1790,1920 1700,1920" fill="none" stroke="black" stroke-width="2"/>
@@ -91,8 +91,8 @@
 <polyline points="814,1913 800,1920 814,1927" fill="none" stroke="black" stroke-width="2"/>
 </g>
 <g data-flow="pending:pending_end">
-<polyline points="500,1967 500,2064" fill="none" stroke="black" stroke-width="2"/>
-<polyline points="493,2050 500,2064 507,2050" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="500,1967 500,2080 1384,2080" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="1370,2087 1384,2080 1370,2073" fill="none" stroke="black" stroke-width="2"/>
 </g>
 <g id="activity-start" data-kind="start">
 <ellipse cx="500" cy="220" rx="13.0" ry="13.0" fill="black" stroke="black" stroke-width="2"/>
@@ -129,8 +129,8 @@
 <text x="690" y="744.0" font-family="Segoe UI,sans-serif" font-size="21" font-weight="400" text-anchor="middle" dominant-baseline="central">Sửa lại?</text>
 </g>
 <g id="activity-abort" data-kind="final">
-<ellipse cx="820" cy="820" rx="16.0" ry="16.0" fill="white" stroke="black" stroke-width="2"/>
-<ellipse cx="820" cy="820" rx="10.0" ry="10.0" fill="black" stroke="black" stroke-width="2"/>
+<ellipse cx="1030" cy="820" rx="16.0" ry="16.0" fill="white" stroke="black" stroke-width="2"/>
+<ellipse cx="1030" cy="820" rx="10.0" ry="10.0" fill="black" stroke="black" stroke-width="2"/>
 </g>
 <g id="activity-quote" data-kind="action">
 <rect x="1100.0" y="953.0" width="600" height="94" rx="25" fill="#7dd3ee" stroke="black" stroke-width="2"/>
@@ -155,8 +155,8 @@
 <text x="500" y="1394.5" font-family="Segoe UI,sans-serif" font-size="22" font-weight="400" text-anchor="middle" dominant-baseline="central">Có thể sửa và bắt đầu lại bằng lựa chọn mới</text>
 </g>
 <g id="activity-rejected_end" data-kind="final">
-<ellipse cx="100" cy="1380" rx="16.0" ry="16.0" fill="white" stroke="black" stroke-width="2"/>
-<ellipse cx="100" cy="1380" rx="10.0" ry="10.0" fill="black" stroke="black" stroke-width="2"/>
+<ellipse cx="1030" cy="1440" rx="16.0" ry="16.0" fill="white" stroke="black" stroke-width="2"/>
+<ellipse cx="1030" cy="1440" rx="10.0" ry="10.0" fill="black" stroke="black" stroke-width="2"/>
 </g>
 <g id="activity-confirmed" data-kind="action">
 <rect x="1100.0" y="1493.0" width="600" height="94" rx="25" fill="#7dd3ee" stroke="black" stroke-width="2"/>
@@ -168,8 +168,8 @@
 <text x="500" y="1540.0" font-family="Segoe UI,sans-serif" font-size="22" font-weight="400" text-anchor="middle" dominant-baseline="central">Xem kết quả đặt hàng và bước tiếp</text>
 </g>
 <g id="activity-done" data-kind="final">
-<ellipse cx="500" cy="1700" rx="16.0" ry="16.0" fill="white" stroke="black" stroke-width="2"/>
-<ellipse cx="500" cy="1700" rx="10.0" ry="10.0" fill="black" stroke="black" stroke-width="2"/>
+<ellipse cx="1400" cy="1700" rx="16.0" ry="16.0" fill="white" stroke="black" stroke-width="2"/>
+<ellipse cx="1400" cy="1700" rx="10.0" ry="10.0" fill="black" stroke="black" stroke-width="2"/>
 </g>
 <g id="activity-unknown" data-kind="action">
 <rect x="1100.0" y="1873.0" width="600" height="94" rx="25" fill="#7dd3ee" stroke="black" stroke-width="2"/>
@@ -182,8 +182,8 @@
 <text x="500" y="1934.5" font-family="Segoe UI,sans-serif" font-size="22" font-weight="400" text-anchor="middle" dominant-baseline="central">Giữ tham chiếu để tra tiếp</text>
 </g>
 <g id="activity-pending_end" data-kind="final">
-<ellipse cx="500" cy="2080" rx="16.0" ry="16.0" fill="white" stroke="black" stroke-width="2"/>
-<ellipse cx="500" cy="2080" rx="10.0" ry="10.0" fill="black" stroke="black" stroke-width="2"/>
+<ellipse cx="1400" cy="2080" rx="16.0" ry="16.0" fill="white" stroke="black" stroke-width="2"/>
+<ellipse cx="1400" cy="2080" rx="10.0" ry="10.0" fill="black" stroke="black" stroke-width="2"/>
 </g>
 <text x="1070" y="620.0" font-family="Segoe UI,sans-serif" font-size="20" font-weight="400" text-anchor="middle" dominant-baseline="central">[Không]</text>
 <text x="230" y="790.0" font-family="Segoe UI,sans-serif" font-size="20" font-weight="400" text-anchor="middle" dominant-baseline="central">[Có]</text>
