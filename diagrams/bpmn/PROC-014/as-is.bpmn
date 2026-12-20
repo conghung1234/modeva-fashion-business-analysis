@@ -1,0 +1,588 @@
+<?xml version='1.0' encoding='utf-8'?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="PROC014_ASIS_Definitions" targetNamespace="urn:modeva:simulated:processes" exporter="MODEVA document bootstrap" exporterVersion="P03-06 0.1">
+  <bpmn:message id="PROC014_ASIS_Message_Request" name="Yêu cầu / thông tin bổ sung mô phỏng" />
+  <bpmn:message id="PROC014_ASIS_Message_Reply" name="Thông tin / kết quả phù hợp" />
+  <bpmn:process id="PROC014_ASIS_Process" name="PROC-014 AS-IS — Báo cáo quản trị / đối chiếu nguồn" isExecutable="false">
+    <bpmn:documentation>MÔ PHỎNG HỌC TẬP. PROC-014 AS-IS — Báo cáo quản trị / đối chiếu nguồn. MÔ PHỎNG. Công thức/kỳ/cut-off/as-of có nguồn, chưa policy kế toán/thuế. Giá trị hàng, gross COD, phí và tiền ròng tách riêng. Missing/đang chờ khác0; dòng nguồn có grain/tham chiếu, không nhân do join/retry. Bản thiếu chưa là chốt cuối. Dashboard/export full scope dùng cùng định nghĩa, chưa chức năng chạy. Không phải ứng dụng hoặc quy trình thực thi; chưa baseline policy/OQ.</bpmn:documentation>
+    <bpmn:laneSet id="PROC014_ASIS_LaneSet">
+      <bpmn:lane id="PROC014_ASIS_Lane_Main" name="Shop: trách nhiệm ghi trên tác vụ; thủ công mô phỏng">
+        <bpmn:flowNodeRef>PROC014_ASIS_Start</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>PROC014_ASIS_Definition</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>PROC014_ASIS_DefinitionOK</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>PROC014_ASIS_DefinitionHold</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>PROC014_ASIS_DefinitionWait</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>PROC014_ASIS_Collect</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>PROC014_ASIS_CollectOK</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>PROC014_ASIS_CollectHold</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>PROC014_ASIS_CollectWait</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>PROC014_ASIS_Reconcile</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>PROC014_ASIS_ReconcileOK</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>PROC014_ASIS_ReconcileHold</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>PROC014_ASIS_ReconcileWait</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>PROC014_ASIS_Aggregate</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>PROC014_ASIS_AggregateOK</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>PROC014_ASIS_AggregateHold</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>PROC014_ASIS_AggregateWait</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>PROC014_ASIS_Publish</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>PROC014_ASIS_PublishOK</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>PROC014_ASIS_PublishHold</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>PROC014_ASIS_PublishWait</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>PROC014_ASIS_View</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>PROC014_ASIS_Mode</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>PROC014_ASIS_ViewEnd</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>PROC014_ASIS_Export</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>PROC014_ASIS_ExportOK</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>PROC014_ASIS_Deliver</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>PROC014_ASIS_ExportEnd</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>PROC014_ASIS_ExportHold</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>PROC014_ASIS_ExportWait</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="PROC014_ASIS_Start" name="Có nguồn / nhu cầu tổng hợp kỳ">
+      <bpmn:documentation>PROC-014 as-is; mô phỏng. Tác vụ/điều kiện nghiệp vụ Proposed khi TO-BE, không phải bằng chứng thực thi.</bpmn:documentation>
+      <bpmn:outgoing>PROC014_ASIS_Flow_04</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="PROC014_ASIS_Start_Message" messageRef="PROC014_ASIS_Message_Request" />
+    </bpmn:startEvent>
+    <bpmn:manualTask id="PROC014_ASIS_Definition" name="QL: chọn định nghĩa / kỳ / phạm vi / as-of">
+      <bpmn:documentation>PROC-014 as-is; mô phỏng. Tác vụ/điều kiện nghiệp vụ Proposed khi TO-BE, không phải bằng chứng thực thi.</bpmn:documentation>
+      <bpmn:incoming>PROC014_ASIS_Flow_04</bpmn:incoming>
+      <bpmn:outgoing>PROC014_ASIS_Flow_01</bpmn:outgoing>
+    </bpmn:manualTask>
+    <bpmn:exclusiveGateway id="PROC014_ASIS_DefinitionOK" name="Đủ quyền và định nghĩa rõ?" default="PROC014_ASIS_Flow_02" gatewayDirection="Diverging">
+      <bpmn:documentation>PROC-014 as-is; mô phỏng. Tác vụ/điều kiện nghiệp vụ Proposed khi TO-BE, không phải bằng chứng thực thi.</bpmn:documentation>
+      <bpmn:incoming>PROC014_ASIS_Flow_01</bpmn:incoming>
+      <bpmn:outgoing>PROC014_ASIS_Flow_02</bpmn:outgoing>
+      <bpmn:outgoing>PROC014_ASIS_Flow_08</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:manualTask id="PROC014_ASIS_DefinitionHold" name="QL: ghi bản nháp / điểm cần chốt, chưa số cuối">
+      <bpmn:documentation>PROC-014 as-is; mô phỏng. Tác vụ/điều kiện nghiệp vụ Proposed khi TO-BE, không phải bằng chứng thực thi.</bpmn:documentation>
+      <bpmn:incoming>PROC014_ASIS_Flow_02</bpmn:incoming>
+      <bpmn:outgoing>PROC014_ASIS_Flow_03</bpmn:outgoing>
+    </bpmn:manualTask>
+    <bpmn:endEvent id="PROC014_ASIS_DefinitionWait" name="Giữ kết quả / việc tiếp">
+      <bpmn:documentation>PROC-014 as-is; mô phỏng. Tác vụ/điều kiện nghiệp vụ Proposed khi TO-BE, không phải bằng chứng thực thi.</bpmn:documentation>
+      <bpmn:incoming>PROC014_ASIS_Flow_03</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="PROC014_ASIS_Flow_01" sourceRef="PROC014_ASIS_Definition" targetRef="PROC014_ASIS_DefinitionOK" />
+    <bpmn:sequenceFlow id="PROC014_ASIS_Flow_02" sourceRef="PROC014_ASIS_DefinitionOK" targetRef="PROC014_ASIS_DefinitionHold" name="Chưa đủ / cần xử lý" />
+    <bpmn:sequenceFlow id="PROC014_ASIS_Flow_03" sourceRef="PROC014_ASIS_DefinitionHold" targetRef="PROC014_ASIS_DefinitionWait" />
+    <bpmn:sequenceFlow id="PROC014_ASIS_Flow_04" sourceRef="PROC014_ASIS_Start" targetRef="PROC014_ASIS_Definition" />
+    <bpmn:manualTask id="PROC014_ASIS_Collect" name="QL / ORD: gom dòng nguồn và coverage">
+      <bpmn:documentation>PROC-014 as-is; mô phỏng. Tác vụ/điều kiện nghiệp vụ Proposed khi TO-BE, không phải bằng chứng thực thi.</bpmn:documentation>
+      <bpmn:incoming>PROC014_ASIS_Flow_08</bpmn:incoming>
+      <bpmn:outgoing>PROC014_ASIS_Flow_05</bpmn:outgoing>
+    </bpmn:manualTask>
+    <bpmn:exclusiveGateway id="PROC014_ASIS_CollectOK" name="Nguồn và coverage đủ rõ?" default="PROC014_ASIS_Flow_06" gatewayDirection="Diverging">
+      <bpmn:documentation>PROC-014 as-is; mô phỏng. Tác vụ/điều kiện nghiệp vụ Proposed khi TO-BE, không phải bằng chứng thực thi.</bpmn:documentation>
+      <bpmn:incoming>PROC014_ASIS_Flow_05</bpmn:incoming>
+      <bpmn:outgoing>PROC014_ASIS_Flow_06</bpmn:outgoing>
+      <bpmn:outgoing>PROC014_ASIS_Flow_12</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:manualTask id="PROC014_ASIS_CollectHold" name="QL / ORD: báo thiếu / lỗi truy vấn, không điền0">
+      <bpmn:documentation>PROC-014 as-is; mô phỏng. Tác vụ/điều kiện nghiệp vụ Proposed khi TO-BE, không phải bằng chứng thực thi.</bpmn:documentation>
+      <bpmn:incoming>PROC014_ASIS_Flow_06</bpmn:incoming>
+      <bpmn:outgoing>PROC014_ASIS_Flow_07</bpmn:outgoing>
+    </bpmn:manualTask>
+    <bpmn:endEvent id="PROC014_ASIS_CollectWait" name="Giữ kết quả / việc tiếp">
+      <bpmn:documentation>PROC-014 as-is; mô phỏng. Tác vụ/điều kiện nghiệp vụ Proposed khi TO-BE, không phải bằng chứng thực thi.</bpmn:documentation>
+      <bpmn:incoming>PROC014_ASIS_Flow_07</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="PROC014_ASIS_Flow_05" sourceRef="PROC014_ASIS_Collect" targetRef="PROC014_ASIS_CollectOK" />
+    <bpmn:sequenceFlow id="PROC014_ASIS_Flow_06" sourceRef="PROC014_ASIS_CollectOK" targetRef="PROC014_ASIS_CollectHold" name="Chưa đủ / cần xử lý" />
+    <bpmn:sequenceFlow id="PROC014_ASIS_Flow_07" sourceRef="PROC014_ASIS_CollectHold" targetRef="PROC014_ASIS_CollectWait" />
+    <bpmn:sequenceFlow id="PROC014_ASIS_Flow_08" sourceRef="PROC014_ASIS_DefinitionOK" targetRef="PROC014_ASIS_Collect" name="Đủ căn cứ">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression" language="urn:modeva:proposed-business-condition">Đủ căn cứ</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:manualTask id="PROC014_ASIS_Reconcile" name="QL / ORD: đối chiếu bán / giao / thu / hoàn / phí">
+      <bpmn:documentation>PROC-014 as-is; mô phỏng. Tác vụ/điều kiện nghiệp vụ Proposed khi TO-BE, không phải bằng chứng thực thi.</bpmn:documentation>
+      <bpmn:incoming>PROC014_ASIS_Flow_12</bpmn:incoming>
+      <bpmn:outgoing>PROC014_ASIS_Flow_09</bpmn:outgoing>
+    </bpmn:manualTask>
+    <bpmn:exclusiveGateway id="PROC014_ASIS_ReconcileOK" name="Lệch / chờ được giải thích rõ?" default="PROC014_ASIS_Flow_10" gatewayDirection="Diverging">
+      <bpmn:documentation>PROC-014 as-is; mô phỏng. Tác vụ/điều kiện nghiệp vụ Proposed khi TO-BE, không phải bằng chứng thực thi.</bpmn:documentation>
+      <bpmn:incoming>PROC014_ASIS_Flow_09</bpmn:incoming>
+      <bpmn:outgoing>PROC014_ASIS_Flow_10</bpmn:outgoing>
+      <bpmn:outgoing>PROC014_ASIS_Flow_16</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:manualTask id="PROC014_ASIS_ReconcileHold" name="QL: giữ nguồn / việc tra, không sửa để khớp tổng">
+      <bpmn:documentation>PROC-014 as-is; mô phỏng. Tác vụ/điều kiện nghiệp vụ Proposed khi TO-BE, không phải bằng chứng thực thi.</bpmn:documentation>
+      <bpmn:incoming>PROC014_ASIS_Flow_10</bpmn:incoming>
+      <bpmn:outgoing>PROC014_ASIS_Flow_11</bpmn:outgoing>
+    </bpmn:manualTask>
+    <bpmn:endEvent id="PROC014_ASIS_ReconcileWait" name="Giữ kết quả / việc tiếp">
+      <bpmn:documentation>PROC-014 as-is; mô phỏng. Tác vụ/điều kiện nghiệp vụ Proposed khi TO-BE, không phải bằng chứng thực thi.</bpmn:documentation>
+      <bpmn:incoming>PROC014_ASIS_Flow_11</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="PROC014_ASIS_Flow_09" sourceRef="PROC014_ASIS_Reconcile" targetRef="PROC014_ASIS_ReconcileOK" />
+    <bpmn:sequenceFlow id="PROC014_ASIS_Flow_10" sourceRef="PROC014_ASIS_ReconcileOK" targetRef="PROC014_ASIS_ReconcileHold" name="Chưa đủ / cần xử lý" />
+    <bpmn:sequenceFlow id="PROC014_ASIS_Flow_11" sourceRef="PROC014_ASIS_ReconcileHold" targetRef="PROC014_ASIS_ReconcileWait" />
+    <bpmn:sequenceFlow id="PROC014_ASIS_Flow_12" sourceRef="PROC014_ASIS_CollectOK" targetRef="PROC014_ASIS_Reconcile" name="Đủ căn cứ">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression" language="urn:modeva:proposed-business-condition">Đủ căn cứ</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:manualTask id="PROC014_ASIS_Aggregate" name="Tổng hợp theo grain / bộ lọc / bản định nghĩa">
+      <bpmn:documentation>PROC-014 as-is; mô phỏng. Tác vụ/điều kiện nghiệp vụ Proposed khi TO-BE, không phải bằng chứng thực thi.</bpmn:documentation>
+      <bpmn:incoming>PROC014_ASIS_Flow_16</bpmn:incoming>
+      <bpmn:outgoing>PROC014_ASIS_Flow_13</bpmn:outgoing>
+    </bpmn:manualTask>
+    <bpmn:exclusiveGateway id="PROC014_ASIS_AggregateOK" name="Tổng và dòng nguồn đối chiếu được?" default="PROC014_ASIS_Flow_14" gatewayDirection="Diverging">
+      <bpmn:documentation>PROC-014 as-is; mô phỏng. Tác vụ/điều kiện nghiệp vụ Proposed khi TO-BE, không phải bằng chứng thực thi.</bpmn:documentation>
+      <bpmn:incoming>PROC014_ASIS_Flow_13</bpmn:incoming>
+      <bpmn:outgoing>PROC014_ASIS_Flow_14</bpmn:outgoing>
+      <bpmn:outgoing>PROC014_ASIS_Flow_20</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:manualTask id="PROC014_ASIS_AggregateHold" name="QL: tra lặp / join / khác kỳ, chưa chốt số">
+      <bpmn:documentation>PROC-014 as-is; mô phỏng. Tác vụ/điều kiện nghiệp vụ Proposed khi TO-BE, không phải bằng chứng thực thi.</bpmn:documentation>
+      <bpmn:incoming>PROC014_ASIS_Flow_14</bpmn:incoming>
+      <bpmn:outgoing>PROC014_ASIS_Flow_15</bpmn:outgoing>
+    </bpmn:manualTask>
+    <bpmn:endEvent id="PROC014_ASIS_AggregateWait" name="Giữ kết quả / việc tiếp">
+      <bpmn:documentation>PROC-014 as-is; mô phỏng. Tác vụ/điều kiện nghiệp vụ Proposed khi TO-BE, không phải bằng chứng thực thi.</bpmn:documentation>
+      <bpmn:incoming>PROC014_ASIS_Flow_15</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="PROC014_ASIS_Flow_13" sourceRef="PROC014_ASIS_Aggregate" targetRef="PROC014_ASIS_AggregateOK" />
+    <bpmn:sequenceFlow id="PROC014_ASIS_Flow_14" sourceRef="PROC014_ASIS_AggregateOK" targetRef="PROC014_ASIS_AggregateHold" name="Chưa đủ / cần xử lý" />
+    <bpmn:sequenceFlow id="PROC014_ASIS_Flow_15" sourceRef="PROC014_ASIS_AggregateHold" targetRef="PROC014_ASIS_AggregateWait" />
+    <bpmn:sequenceFlow id="PROC014_ASIS_Flow_16" sourceRef="PROC014_ASIS_ReconcileOK" targetRef="PROC014_ASIS_Aggregate" name="Đủ căn cứ">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression" language="urn:modeva:proposed-business-condition">Đủ căn cứ</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:manualTask id="PROC014_ASIS_Publish" name="QL: rà quyền, coverage và nhãn nháp / cuối">
+      <bpmn:documentation>PROC-014 as-is; mô phỏng. Tác vụ/điều kiện nghiệp vụ Proposed khi TO-BE, không phải bằng chứng thực thi.</bpmn:documentation>
+      <bpmn:incoming>PROC014_ASIS_Flow_20</bpmn:incoming>
+      <bpmn:outgoing>PROC014_ASIS_Flow_17</bpmn:outgoing>
+    </bpmn:manualTask>
+    <bpmn:exclusiveGateway id="PROC014_ASIS_PublishOK" name="Đủ điều kiện công bố bản này?" default="PROC014_ASIS_Flow_18" gatewayDirection="Diverging">
+      <bpmn:documentation>PROC-014 as-is; mô phỏng. Tác vụ/điều kiện nghiệp vụ Proposed khi TO-BE, không phải bằng chứng thực thi.</bpmn:documentation>
+      <bpmn:incoming>PROC014_ASIS_Flow_17</bpmn:incoming>
+      <bpmn:outgoing>PROC014_ASIS_Flow_18</bpmn:outgoing>
+      <bpmn:outgoing>PROC014_ASIS_Flow_21</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:manualTask id="PROC014_ASIS_PublishHold" name="QL: giữ bản / việc thiếu, không giả đã đủ dữ liệu">
+      <bpmn:documentation>PROC-014 as-is; mô phỏng. Tác vụ/điều kiện nghiệp vụ Proposed khi TO-BE, không phải bằng chứng thực thi.</bpmn:documentation>
+      <bpmn:incoming>PROC014_ASIS_Flow_18</bpmn:incoming>
+      <bpmn:outgoing>PROC014_ASIS_Flow_19</bpmn:outgoing>
+    </bpmn:manualTask>
+    <bpmn:endEvent id="PROC014_ASIS_PublishWait" name="Giữ kết quả / việc tiếp">
+      <bpmn:documentation>PROC-014 as-is; mô phỏng. Tác vụ/điều kiện nghiệp vụ Proposed khi TO-BE, không phải bằng chứng thực thi.</bpmn:documentation>
+      <bpmn:incoming>PROC014_ASIS_Flow_19</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="PROC014_ASIS_Flow_17" sourceRef="PROC014_ASIS_Publish" targetRef="PROC014_ASIS_PublishOK" />
+    <bpmn:sequenceFlow id="PROC014_ASIS_Flow_18" sourceRef="PROC014_ASIS_PublishOK" targetRef="PROC014_ASIS_PublishHold" name="Chưa đủ / cần xử lý" />
+    <bpmn:sequenceFlow id="PROC014_ASIS_Flow_19" sourceRef="PROC014_ASIS_PublishHold" targetRef="PROC014_ASIS_PublishWait" />
+    <bpmn:sequenceFlow id="PROC014_ASIS_Flow_20" sourceRef="PROC014_ASIS_AggregateOK" targetRef="PROC014_ASIS_Publish" name="Đủ căn cứ">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression" language="urn:modeva:proposed-business-condition">Đủ căn cứ</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:manualTask id="PROC014_ASIS_View" name="Owner / QL: xem số, mở dòng nguồn / phần chờ">
+      <bpmn:documentation>PROC-014 as-is; mô phỏng. Tác vụ/điều kiện nghiệp vụ Proposed khi TO-BE, không phải bằng chứng thực thi.</bpmn:documentation>
+      <bpmn:incoming>PROC014_ASIS_Flow_21</bpmn:incoming>
+      <bpmn:outgoing>PROC014_ASIS_Flow_22</bpmn:outgoing>
+    </bpmn:manualTask>
+    <bpmn:exclusiveGateway id="PROC014_ASIS_Mode" name="Cần xuất, đúng quyền/phạm vi?" default="PROC014_ASIS_Flow_23" gatewayDirection="Diverging">
+      <bpmn:documentation>PROC-014 as-is; mô phỏng. Tác vụ/điều kiện nghiệp vụ Proposed khi TO-BE, không phải bằng chứng thực thi.</bpmn:documentation>
+      <bpmn:incoming>PROC014_ASIS_Flow_22</bpmn:incoming>
+      <bpmn:outgoing>PROC014_ASIS_Flow_23</bpmn:outgoing>
+      <bpmn:outgoing>PROC014_ASIS_Flow_24</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:endEvent id="PROC014_ASIS_ViewEnd" name="Bản có nguồn và giới hạn">
+      <bpmn:documentation>PROC-014 as-is; mô phỏng. Tác vụ/điều kiện nghiệp vụ Proposed khi TO-BE, không phải bằng chứng thực thi.</bpmn:documentation>
+      <bpmn:incoming>PROC014_ASIS_Flow_23</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="PROC014_ASIS_Flow_21" sourceRef="PROC014_ASIS_PublishOK" targetRef="PROC014_ASIS_View" name="Đủ căn cứ">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression" language="urn:modeva:proposed-business-condition">Đủ căn cứ</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="PROC014_ASIS_Flow_22" sourceRef="PROC014_ASIS_View" targetRef="PROC014_ASIS_Mode" />
+    <bpmn:sequenceFlow id="PROC014_ASIS_Flow_23" sourceRef="PROC014_ASIS_Mode" targetRef="PROC014_ASIS_ViewEnd" name="Chỉ xem / không đủ quyền xuất" />
+    <bpmn:manualTask id="PROC014_ASIS_Export" name="Xuất bản có quyền, cùng số/kỳ, văn bản an toàn">
+      <bpmn:documentation>PROC-014 as-is; mô phỏng. Tác vụ/điều kiện nghiệp vụ Proposed khi TO-BE, không phải bằng chứng thực thi.</bpmn:documentation>
+      <bpmn:incoming>PROC014_ASIS_Flow_24</bpmn:incoming>
+      <bpmn:outgoing>PROC014_ASIS_Flow_25</bpmn:outgoing>
+    </bpmn:manualTask>
+    <bpmn:exclusiveGateway id="PROC014_ASIS_ExportOK" name="File đọc được / tổng đúng / quyền đủ?" default="PROC014_ASIS_Flow_28" gatewayDirection="Diverging">
+      <bpmn:documentation>PROC-014 as-is; mô phỏng. Tác vụ/điều kiện nghiệp vụ Proposed khi TO-BE, không phải bằng chứng thực thi.</bpmn:documentation>
+      <bpmn:incoming>PROC014_ASIS_Flow_25</bpmn:incoming>
+      <bpmn:outgoing>PROC014_ASIS_Flow_26</bpmn:outgoing>
+      <bpmn:outgoing>PROC014_ASIS_Flow_28</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:manualTask id="PROC014_ASIS_Deliver" name="Bàn giao file / bộ lọc / bản / giới hạn">
+      <bpmn:documentation>PROC-014 as-is; mô phỏng. Tác vụ/điều kiện nghiệp vụ Proposed khi TO-BE, không phải bằng chứng thực thi.</bpmn:documentation>
+      <bpmn:incoming>PROC014_ASIS_Flow_26</bpmn:incoming>
+      <bpmn:outgoing>PROC014_ASIS_Flow_27</bpmn:outgoing>
+    </bpmn:manualTask>
+    <bpmn:endEvent id="PROC014_ASIS_ExportEnd" name="Bản xuất kiểm được, chưa số pháp định">
+      <bpmn:documentation>PROC-014 as-is; mô phỏng. Tác vụ/điều kiện nghiệp vụ Proposed khi TO-BE, không phải bằng chứng thực thi.</bpmn:documentation>
+      <bpmn:incoming>PROC014_ASIS_Flow_27</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:manualTask id="PROC014_ASIS_ExportHold" name="Giữ lỗi xuất / quyền, không công bố file sai">
+      <bpmn:documentation>PROC-014 as-is; mô phỏng. Tác vụ/điều kiện nghiệp vụ Proposed khi TO-BE, không phải bằng chứng thực thi.</bpmn:documentation>
+      <bpmn:incoming>PROC014_ASIS_Flow_28</bpmn:incoming>
+      <bpmn:outgoing>PROC014_ASIS_Flow_29</bpmn:outgoing>
+    </bpmn:manualTask>
+    <bpmn:endEvent id="PROC014_ASIS_ExportWait" name="Cần xử lý bản xuất">
+      <bpmn:documentation>PROC-014 as-is; mô phỏng. Tác vụ/điều kiện nghiệp vụ Proposed khi TO-BE, không phải bằng chứng thực thi.</bpmn:documentation>
+      <bpmn:incoming>PROC014_ASIS_Flow_29</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="PROC014_ASIS_Flow_24" sourceRef="PROC014_ASIS_Mode" targetRef="PROC014_ASIS_Export" name="Xuất full scope đủ quyền">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression" language="urn:modeva:proposed-business-condition">Xuất full scope đủ quyền</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="PROC014_ASIS_Flow_25" sourceRef="PROC014_ASIS_Export" targetRef="PROC014_ASIS_ExportOK" />
+    <bpmn:sequenceFlow id="PROC014_ASIS_Flow_26" sourceRef="PROC014_ASIS_ExportOK" targetRef="PROC014_ASIS_Deliver" name="Đủ căn cứ">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression" language="urn:modeva:proposed-business-condition">Đủ căn cứ</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="PROC014_ASIS_Flow_27" sourceRef="PROC014_ASIS_Deliver" targetRef="PROC014_ASIS_ExportEnd" />
+    <bpmn:sequenceFlow id="PROC014_ASIS_Flow_28" sourceRef="PROC014_ASIS_ExportOK" targetRef="PROC014_ASIS_ExportHold" name="Sai / thiếu / chưa rõ" />
+    <bpmn:sequenceFlow id="PROC014_ASIS_Flow_29" sourceRef="PROC014_ASIS_ExportHold" targetRef="PROC014_ASIS_ExportWait" />
+    <bpmn:textAnnotation id="PROC014_ASIS_Note_ScopeNote">
+      <bpmn:text>MÔ PHỎNG. Công thức/kỳ/cut-off/as-of có nguồn, chưa policy kế toán/thuế. Giá trị hàng, gross COD, phí và tiền ròng tách riêng. Missing/đang chờ khác0; dòng nguồn có grain/tham chiếu, không nhân do join/retry. Bản thiếu chưa là chốt cuối. Dashboard/export full scope dùng cùng định nghĩa, chưa chức năng chạy.</bpmn:text>
+    </bpmn:textAnnotation>
+  </bpmn:process>
+  <bpmn:collaboration id="PROC014_ASIS_Collaboration" name="MODEVA — mô phỏng">
+    <bpmn:participant id="PROC014_ASIS_Pool_Customer" name="Bên yêu cầu / cung cấp thông tin — black-box mô phỏng" />
+    <bpmn:participant id="PROC014_ASIS_Pool_Shop" name="Shop thủ công — mô phỏng" processRef="PROC014_ASIS_Process" />
+    <bpmn:messageFlow id="PROC014_ASIS_MessageFlow_Request" name="Yêu cầu / dữ liệu bổ sung" sourceRef="PROC014_ASIS_Pool_Customer" targetRef="PROC014_ASIS_Pool_Shop" />
+    <bpmn:messageFlow id="PROC014_ASIS_MessageFlow_Reply" name="Thông tin / kết quả phù hợp" sourceRef="PROC014_ASIS_Pool_Shop" targetRef="PROC014_ASIS_Pool_Customer" />
+    <bpmn:textAnnotation id="PROC014_ASIS_Note_Title">
+      <bpmn:text>PROC-014 AS-IS — Báo cáo quản trị / đối chiếu nguồn
+MÔ PHỎNG HỌC TẬP · AS-IS dựng từ nguồn, không thực địa</bpmn:text>
+    </bpmn:textAnnotation>
+  </bpmn:collaboration>
+  <bpmndi:BPMNDiagram id="PROC014_ASIS_Diagram">
+    <bpmndi:BPMNPlane id="PROC014_ASIS_Plane" bpmnElement="PROC014_ASIS_Collaboration">
+      <bpmndi:BPMNShape id="PROC014_ASIS_Pool_Customer_di" bpmnElement="PROC014_ASIS_Pool_Customer" isHorizontal="true">
+        <dc:Bounds x="40" y="100" width="1770" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PROC014_ASIS_Pool_Shop_di" bpmnElement="PROC014_ASIS_Pool_Shop" isHorizontal="true">
+        <dc:Bounds x="40" y="250" width="1770" height="2500" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PROC014_ASIS_Lane_Main_di" bpmnElement="PROC014_ASIS_Lane_Main" isHorizontal="true">
+        <dc:Bounds x="70" y="250" width="1740" height="2500" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PROC014_ASIS_Note_Title_di" bpmnElement="PROC014_ASIS_Note_Title">
+        <dc:Bounds x="45" y="5" width="1750" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PROC014_ASIS_Note_ScopeNote_di" bpmnElement="PROC014_ASIS_Note_ScopeNote">
+        <dc:Bounds x="180" y="2650" width="1450" height="75" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="PROC014_ASIS_MessageFlow_Request_di" bpmnElement="PROC014_ASIS_MessageFlow_Request">
+        <di:waypoint x="300" y="180" />
+        <di:waypoint x="300" y="250" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="312" y="197" width="170" height="36" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PROC014_ASIS_MessageFlow_Reply_di" bpmnElement="PROC014_ASIS_MessageFlow_Reply">
+        <di:waypoint x="1550" y="250" />
+        <di:waypoint x="1550" y="180" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1562" y="197" width="170" height="36" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="PROC014_ASIS_Start_di" bpmnElement="PROC014_ASIS_Start">
+        <dc:Bounds x="232.0" y="412.0" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="158" y="455" width="184" height="42" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PROC014_ASIS_Definition_di" bpmnElement="PROC014_ASIS_Definition">
+        <dc:Bounds x="415.0" y="388.0" width="170" height="84" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PROC014_ASIS_DefinitionOK_di" bpmnElement="PROC014_ASIS_DefinitionOK">
+        <dc:Bounds x="775.0" y="405.0" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="708" y="365" width="184" height="35" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PROC014_ASIS_DefinitionHold_di" bpmnElement="PROC014_ASIS_DefinitionHold">
+        <dc:Bounds x="1065.0" y="388.0" width="170" height="84" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PROC014_ASIS_DefinitionWait_di" bpmnElement="PROC014_ASIS_DefinitionWait">
+        <dc:Bounds x="1382.0" y="412.0" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1308" y="455" width="184" height="42" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="PROC014_ASIS_Flow_01_di" bpmnElement="PROC014_ASIS_Flow_01">
+        <di:waypoint x="585.0" y="430" />
+        <di:waypoint x="775.0" y="430" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PROC014_ASIS_Flow_02_di" bpmnElement="PROC014_ASIS_Flow_02">
+        <di:waypoint x="825.0" y="430" />
+        <di:waypoint x="1065.0" y="430" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="845" y="382" width="185" height="35" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PROC014_ASIS_Flow_03_di" bpmnElement="PROC014_ASIS_Flow_03">
+        <di:waypoint x="1235.0" y="430" />
+        <di:waypoint x="1382.0" y="430" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PROC014_ASIS_Flow_04_di" bpmnElement="PROC014_ASIS_Flow_04">
+        <di:waypoint x="268.0" y="430" />
+        <di:waypoint x="415.0" y="430" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="PROC014_ASIS_Collect_di" bpmnElement="PROC014_ASIS_Collect">
+        <dc:Bounds x="415.0" y="688.0" width="170" height="84" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PROC014_ASIS_CollectOK_di" bpmnElement="PROC014_ASIS_CollectOK">
+        <dc:Bounds x="775.0" y="705.0" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="708" y="665" width="184" height="35" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PROC014_ASIS_CollectHold_di" bpmnElement="PROC014_ASIS_CollectHold">
+        <dc:Bounds x="1065.0" y="688.0" width="170" height="84" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PROC014_ASIS_CollectWait_di" bpmnElement="PROC014_ASIS_CollectWait">
+        <dc:Bounds x="1382.0" y="712.0" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1308" y="755" width="184" height="42" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="PROC014_ASIS_Flow_05_di" bpmnElement="PROC014_ASIS_Flow_05">
+        <di:waypoint x="585.0" y="730" />
+        <di:waypoint x="775.0" y="730" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PROC014_ASIS_Flow_06_di" bpmnElement="PROC014_ASIS_Flow_06">
+        <di:waypoint x="825.0" y="730" />
+        <di:waypoint x="1065.0" y="730" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="845" y="682" width="185" height="35" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PROC014_ASIS_Flow_07_di" bpmnElement="PROC014_ASIS_Flow_07">
+        <di:waypoint x="1235.0" y="730" />
+        <di:waypoint x="1382.0" y="730" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PROC014_ASIS_Flow_08_di" bpmnElement="PROC014_ASIS_Flow_08">
+        <di:waypoint x="800" y="455.0" />
+        <di:waypoint x="800" y="570" />
+        <di:waypoint x="500" y="570" />
+        <di:waypoint x="500" y="688.0" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="815" y="498" width="175" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="PROC014_ASIS_Reconcile_di" bpmnElement="PROC014_ASIS_Reconcile">
+        <dc:Bounds x="415.0" y="988.0" width="170" height="84" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PROC014_ASIS_ReconcileOK_di" bpmnElement="PROC014_ASIS_ReconcileOK">
+        <dc:Bounds x="775.0" y="1005.0" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="708" y="965" width="184" height="35" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PROC014_ASIS_ReconcileHold_di" bpmnElement="PROC014_ASIS_ReconcileHold">
+        <dc:Bounds x="1065.0" y="988.0" width="170" height="84" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PROC014_ASIS_ReconcileWait_di" bpmnElement="PROC014_ASIS_ReconcileWait">
+        <dc:Bounds x="1382.0" y="1012.0" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1308" y="1055" width="184" height="42" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="PROC014_ASIS_Flow_09_di" bpmnElement="PROC014_ASIS_Flow_09">
+        <di:waypoint x="585.0" y="1030" />
+        <di:waypoint x="775.0" y="1030" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PROC014_ASIS_Flow_10_di" bpmnElement="PROC014_ASIS_Flow_10">
+        <di:waypoint x="825.0" y="1030" />
+        <di:waypoint x="1065.0" y="1030" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="845" y="982" width="185" height="35" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PROC014_ASIS_Flow_11_di" bpmnElement="PROC014_ASIS_Flow_11">
+        <di:waypoint x="1235.0" y="1030" />
+        <di:waypoint x="1382.0" y="1030" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PROC014_ASIS_Flow_12_di" bpmnElement="PROC014_ASIS_Flow_12">
+        <di:waypoint x="800" y="755.0" />
+        <di:waypoint x="800" y="870" />
+        <di:waypoint x="500" y="870" />
+        <di:waypoint x="500" y="988.0" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="815" y="798" width="175" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="PROC014_ASIS_Aggregate_di" bpmnElement="PROC014_ASIS_Aggregate">
+        <dc:Bounds x="415.0" y="1288.0" width="170" height="84" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PROC014_ASIS_AggregateOK_di" bpmnElement="PROC014_ASIS_AggregateOK">
+        <dc:Bounds x="775.0" y="1305.0" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="708" y="1265" width="184" height="35" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PROC014_ASIS_AggregateHold_di" bpmnElement="PROC014_ASIS_AggregateHold">
+        <dc:Bounds x="1065.0" y="1288.0" width="170" height="84" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PROC014_ASIS_AggregateWait_di" bpmnElement="PROC014_ASIS_AggregateWait">
+        <dc:Bounds x="1382.0" y="1312.0" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1308" y="1355" width="184" height="42" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="PROC014_ASIS_Flow_13_di" bpmnElement="PROC014_ASIS_Flow_13">
+        <di:waypoint x="585.0" y="1330" />
+        <di:waypoint x="775.0" y="1330" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PROC014_ASIS_Flow_14_di" bpmnElement="PROC014_ASIS_Flow_14">
+        <di:waypoint x="825.0" y="1330" />
+        <di:waypoint x="1065.0" y="1330" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="845" y="1282" width="185" height="35" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PROC014_ASIS_Flow_15_di" bpmnElement="PROC014_ASIS_Flow_15">
+        <di:waypoint x="1235.0" y="1330" />
+        <di:waypoint x="1382.0" y="1330" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PROC014_ASIS_Flow_16_di" bpmnElement="PROC014_ASIS_Flow_16">
+        <di:waypoint x="800" y="1055.0" />
+        <di:waypoint x="800" y="1170" />
+        <di:waypoint x="500" y="1170" />
+        <di:waypoint x="500" y="1288.0" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="815" y="1098" width="175" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="PROC014_ASIS_Publish_di" bpmnElement="PROC014_ASIS_Publish">
+        <dc:Bounds x="415.0" y="1588.0" width="170" height="84" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PROC014_ASIS_PublishOK_di" bpmnElement="PROC014_ASIS_PublishOK">
+        <dc:Bounds x="775.0" y="1605.0" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="708" y="1565" width="184" height="35" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PROC014_ASIS_PublishHold_di" bpmnElement="PROC014_ASIS_PublishHold">
+        <dc:Bounds x="1065.0" y="1588.0" width="170" height="84" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PROC014_ASIS_PublishWait_di" bpmnElement="PROC014_ASIS_PublishWait">
+        <dc:Bounds x="1382.0" y="1612.0" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1308" y="1655" width="184" height="42" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="PROC014_ASIS_Flow_17_di" bpmnElement="PROC014_ASIS_Flow_17">
+        <di:waypoint x="585.0" y="1630" />
+        <di:waypoint x="775.0" y="1630" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PROC014_ASIS_Flow_18_di" bpmnElement="PROC014_ASIS_Flow_18">
+        <di:waypoint x="825.0" y="1630" />
+        <di:waypoint x="1065.0" y="1630" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="845" y="1582" width="185" height="35" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PROC014_ASIS_Flow_19_di" bpmnElement="PROC014_ASIS_Flow_19">
+        <di:waypoint x="1235.0" y="1630" />
+        <di:waypoint x="1382.0" y="1630" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PROC014_ASIS_Flow_20_di" bpmnElement="PROC014_ASIS_Flow_20">
+        <di:waypoint x="800" y="1355.0" />
+        <di:waypoint x="800" y="1470" />
+        <di:waypoint x="500" y="1470" />
+        <di:waypoint x="500" y="1588.0" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="815" y="1398" width="175" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="PROC014_ASIS_View_di" bpmnElement="PROC014_ASIS_View">
+        <dc:Bounds x="415.0" y="1888.0" width="170" height="84" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PROC014_ASIS_Mode_di" bpmnElement="PROC014_ASIS_Mode">
+        <dc:Bounds x="775.0" y="1905.0" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="708" y="1865" width="184" height="35" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PROC014_ASIS_ViewEnd_di" bpmnElement="PROC014_ASIS_ViewEnd">
+        <dc:Bounds x="1132.0" y="1912.0" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1058" y="1955" width="184" height="42" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="PROC014_ASIS_Flow_21_di" bpmnElement="PROC014_ASIS_Flow_21">
+        <di:waypoint x="800" y="1655.0" />
+        <di:waypoint x="800" y="1770" />
+        <di:waypoint x="500" y="1770" />
+        <di:waypoint x="500" y="1888.0" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="815" y="1698" width="175" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PROC014_ASIS_Flow_22_di" bpmnElement="PROC014_ASIS_Flow_22">
+        <di:waypoint x="585.0" y="1930" />
+        <di:waypoint x="775.0" y="1930" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PROC014_ASIS_Flow_23_di" bpmnElement="PROC014_ASIS_Flow_23">
+        <di:waypoint x="825.0" y="1930" />
+        <di:waypoint x="1132.0" y="1930" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="845" y="1880" width="220" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="PROC014_ASIS_Export_di" bpmnElement="PROC014_ASIS_Export">
+        <dc:Bounds x="415.0" y="2188.0" width="170" height="84" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PROC014_ASIS_ExportOK_di" bpmnElement="PROC014_ASIS_ExportOK">
+        <dc:Bounds x="775.0" y="2205.0" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="708" y="2165" width="184" height="35" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PROC014_ASIS_Deliver_di" bpmnElement="PROC014_ASIS_Deliver">
+        <dc:Bounds x="1065.0" y="2188.0" width="170" height="84" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PROC014_ASIS_ExportEnd_di" bpmnElement="PROC014_ASIS_ExportEnd">
+        <dc:Bounds x="1382.0" y="2212.0" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1308" y="2255" width="184" height="42" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PROC014_ASIS_ExportHold_di" bpmnElement="PROC014_ASIS_ExportHold">
+        <dc:Bounds x="715.0" y="2408.0" width="170" height="84" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PROC014_ASIS_ExportWait_di" bpmnElement="PROC014_ASIS_ExportWait">
+        <dc:Bounds x="1132.0" y="2432.0" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1058" y="2475" width="184" height="42" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="PROC014_ASIS_Flow_24_di" bpmnElement="PROC014_ASIS_Flow_24">
+        <di:waypoint x="800" y="1955.0" />
+        <di:waypoint x="800" y="2070" />
+        <di:waypoint x="500" y="2070" />
+        <di:waypoint x="500" y="2188.0" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="815" y="1998" width="175" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PROC014_ASIS_Flow_25_di" bpmnElement="PROC014_ASIS_Flow_25">
+        <di:waypoint x="585.0" y="2230" />
+        <di:waypoint x="775.0" y="2230" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PROC014_ASIS_Flow_26_di" bpmnElement="PROC014_ASIS_Flow_26">
+        <di:waypoint x="825.0" y="2230" />
+        <di:waypoint x="1065.0" y="2230" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="845" y="2180" width="180" height="35" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PROC014_ASIS_Flow_27_di" bpmnElement="PROC014_ASIS_Flow_27">
+        <di:waypoint x="1235.0" y="2230" />
+        <di:waypoint x="1382.0" y="2230" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PROC014_ASIS_Flow_28_di" bpmnElement="PROC014_ASIS_Flow_28">
+        <di:waypoint x="800" y="2255.0" />
+        <di:waypoint x="800" y="2408.0" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="815" y="2330" width="180" height="35" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PROC014_ASIS_Flow_29_di" bpmnElement="PROC014_ASIS_Flow_29">
+        <di:waypoint x="885.0" y="2450" />
+        <di:waypoint x="1132.0" y="2450" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

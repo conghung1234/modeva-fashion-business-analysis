@@ -40,7 +40,38 @@ def promotions(variant):
     return m
 
 
-BUILDERS={'PROC-013':[lambda:promotions('as-is'),lambda:promotions('to-be')]}
+def reporting(variant):
+    manual=variant=='as-is';k='manualTask' if manual else 'userTask';s='manualTask' if manual else 'serviceTask'
+    m=model(14,variant,'PROC-014 '+variant.upper()+' — Báo cáo quản trị / đối chiếu nguồn',2750,
+            'MÔ PHỎNG. Công thức/kỳ/cut-off/as-of có nguồn, chưa policy kế toán/thuế. Giá trị hàng, gross COD, phí và tiền ròng tách riêng. Missing/đang chờ khác0; dòng nguồn có grain/tham chiếu, không nhân do join/retry. Bản thiếu chưa là chốt cuối. Dashboard/export full scope dùng cùng định nghĩa, chưa chức năng chạy.',width=1850)
+    m.node('Start','startEvent','Có nguồn / nhu cầu tổng hợp kỳ',250,430)
+    stage(m,'Definition','QL: chọn định nghĩa / kỳ / phạm vi / as-of','Đủ quyền và định nghĩa rõ?','QL: ghi bản nháp / điểm cần chốt, chưa số cuối',430,manual=manual)
+    m.flow('Start','Definition')
+    stage(m,'Collect','QL / ORD: gom dòng nguồn và coverage' if manual else 'Ứng dụng: đọc dòng nguồn / mốc / coverage','Nguồn và coverage đủ rõ?','QL / ORD: báo thiếu / lỗi truy vấn, không điền0',730,manual=manual,kind=s)
+    advance(m,'DefinitionOK','Collect')
+    stage(m,'Reconcile','QL / ORD: đối chiếu bán / giao / thu / hoàn / phí','Lệch / chờ được giải thích rõ?','QL: giữ nguồn / việc tra, không sửa để khớp tổng',1030,manual=manual)
+    advance(m,'CollectOK','Reconcile')
+    stage(m,'Aggregate','Tổng hợp theo grain / bộ lọc / bản định nghĩa','Tổng và dòng nguồn đối chiếu được?','QL: tra lặp / join / khác kỳ, chưa chốt số',1330,manual=manual,kind=s)
+    advance(m,'ReconcileOK','Aggregate')
+    stage(m,'Publish','QL: rà quyền, coverage và nhãn nháp / cuối','Đủ điều kiện công bố bản này?','QL: giữ bản / việc thiếu, không giả đã đủ dữ liệu',1630,manual=manual)
+    advance(m,'AggregateOK','Publish')
+    m.node('View',k,'Owner / QL: xem số, mở dòng nguồn / phần chờ',500,1930)
+    m.node('Mode','exclusiveGateway','Cần xuất, đúng quyền/phạm vi?',800,1930)
+    m.node('ViewEnd','endEvent','Bản có nguồn và giới hạn',1150,1930)
+    advance(m,'PublishOK','View');m.flow('View','Mode');m.flow('Mode','ViewEnd','Chỉ xem / không đủ quyền xuất',default=True,label=[845,1880,220,40])
+    m.node('Export',s,'Xuất bản có quyền, cùng số/kỳ, văn bản an toàn',500,2230)
+    m.node('ExportOK','exclusiveGateway','File đọc được / tổng đúng / quyền đủ?',800,2230)
+    m.node('Deliver',k,'Bàn giao file / bộ lọc / bản / giới hạn',1150,2230)
+    m.node('ExportEnd','endEvent','Bản xuất kiểm được, chưa số pháp định',1400,2230)
+    m.node('ExportHold',k,'Giữ lỗi xuất / quyền, không công bố file sai',800,2450)
+    m.node('ExportWait','endEvent','Cần xử lý bản xuất',1150,2450)
+    advance(m,'Mode','Export','Xuất full scope đủ quyền');m.flow('Export','ExportOK');m.flow('ExportOK','Deliver','Đủ căn cứ',label=[845,2180,180,35]);m.flow('Deliver','ExportEnd')
+    m.flow('ExportOK','ExportHold','Sai / thiếu / chưa rõ',side1='b',side2='t',default=True,label=[815,2330,180,35]);m.flow('ExportHold','ExportWait')
+    return m
+
+
+BUILDERS={'PROC-013':[lambda:promotions('as-is'),lambda:promotions('to-be')],
+          'PROC-014':[lambda:reporting('as-is'),lambda:reporting('to-be')]}
 
 
 def main():

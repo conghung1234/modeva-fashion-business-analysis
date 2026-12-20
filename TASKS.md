@@ -133,5 +133,5 @@ Bản ghi review/README/trạng thái là nhóm riêng sau hai nhóm nghiệp v�
 
 ## Phần sau P03-05
 
-- [ ] P03-06 đang thực hiện: A PROC-013 đủ hiện vật/14 tình huống và kiểm trước commit/push;014/015/GAP-cải tiến/review chưa hoàn thành.
+- [ ] P03-06: A013 đã kiểm/pushfed4791; B014 đủ hiện vật/14 tình huống đã kiểm trước commit/push;015/GAP-cải tiến/review còn chờ.
 - [ ] Các phần sau theo bộ prompt; chỉ mở khi chủ dự án yêu cầu. DEC-027 thay giới hạn giữ riêng trước đó.
