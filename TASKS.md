@@ -157,7 +157,16 @@ Bản ghi review/README/trạng thái là nhóm riêng sau hai nhóm nghiệp v�
 - [x] D86 action/6 role/516 ô, scope/field/mốc/condition/guards, auth Warehouse/Guest context refinement; kiểm/push5a66f07 và local-remote khớp.
 - [x] E review/README/tiến độ/handoff;5 source-view checks/12 negative source guards/source preservation/regression/links. Commit/push E riêng sau kiểm, mã cuối tra Git log/remote. NFR-010/011 quantitative acceptance còn Blocked OQ-021/022, không claim product tests.
 
-## Phần sau P04-02
+## P04-03 — Hoàn thành đầu ra/review nội bộ
 
-- [ ] P04-03 khi được giao: Use Case Diagram và13 UC-001…013 đầu theo prompt17, đầy đủ trường và trace nguồn/FR/BRL/AC đúng trạng thái; chưa thực hiện.
-- [ ] Các phần sau chỉ mở khi chủ dự án yêu cầu. Giữ full scope/mô phỏng; chưa code trước gate Phase8.
+- [x] Đọc prompt17/16 trường nguồn, đầu vào/Git; giữ mô phỏng/full scope và DEC-027/068.
+- [x] A UC-001…004 và JSON/register/pipeline: kiểm/push129bb90, local-remote khớp.
+- [x] B UC-005…008: kiểm/push933ac13, local-remote khớp.
+- [x] C UC-009…013: kiểm/push8fc0e6c, local-remote khớp; lũy kế13 UC/39 Gherkin dự thảo.
+- [x] D UML SVG/PNG/PlantUML text và2 view/43 association/6 role/1 mock, mở hình/kiểm, phân bổ UC trong ID conventions; pushc273fea/local-remote khớp.
+- [x] E review/README Anh-Việt/phân quyền tách Admin/tiến độ/handoff,4 negative guards/regression/source preservation/links. Commit/push E riêng sau kiểm, mã cuối tra Git log/remote; chưa app/deploy hoặc product tests.
+
+## Phần sau P04-03
+
+- [ ] P04-04 khi được giao: ít nhất12 UC vận hành tiếp theo từUC-014, bao phủ kho/sản phẩm/đơn/hủy/đổi trả/khuyến mãi/báo cáo/phân quyền/POS và thêm nếu25 chưa đủ coverage; cập nhật diagram theo prompt18.
+- [ ] Các phần sau chỉ mở khi chủ dự án yêu cầu; full scope/mô phỏng và chưa code trước gate8.

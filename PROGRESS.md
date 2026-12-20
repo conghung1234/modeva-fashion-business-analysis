@@ -1,6 +1,6 @@
 # Tiến độ MODEVA
 
-Ngày cập nhật: 2026-12-20. **P04-03 đủ13 UC và diagram, đang review cuối**. A129bb90/B933ac13/C8fc0e6c đã push/local-remote khớp. D diagram13 UC/6 role/1 mock/43 association, SVG/PNG/PlantUML source và update phân bổ UC đã kiểm/mở hình trước commit/push. Còn E review/handoff; mô phỏng, chưa P04-04/code.
+Ngày cập nhật: 2026-12-20. **P04-03 đủ13 UC và Use Case Diagram/review nội bộ**. A129bb90/B933ac13/C8fc0e6c/Dc273fea đã push/local-remote khớp. E review/README Anh-Việt giải thích dự án và6 quyền tách Admin/tiến độ được commit/push sau kiểm. Mô phỏng/Draft/Proposed; chưa P04-04/code/deploy; BRL/AC canonical Planned, product tests Not Run.
 
 Đã soạn Overview, Problem Statement và Business Objectives: 9 vấn đề PB liên kết 9 BO; các baseline được ghi rõ là giả định chưa đo. Đã tham khảo tài liệu chính thức Shopify về biến thể/trạng thái tồn và GHN về giao hàng–thu hộ–đối soát; không dùng các nguồn đó để chứng minh tỷ lệ lỗi hoặc hiệu quả của MODEVA.
 
@@ -179,3 +179,13 @@ Thực hiện đúng prompt16/DEC-065, giữ mô phỏng/đầy đủ nguồn th
 [Review P04-02](docs/project-control/REVIEW_P04_02.md) đối chiếu tiêu chí/flow/data/permission/fixture.5 view/source pipeline,12 negative source guards trong bộ nhớ, catalogue/BRD/MVP/process regression và artifact checker Passed. Bảo toàn ASSUMPTIONS/Phase1/2/3/diagrams/master prompt/P04-01 so bd93055; CSV80 dòng/19 trường không đổi,24 OQ8 partial/16 Open/0 Closed giữ nguyên. Không chạy lại Modeler/XSD vì XML không đổi. E review/README/handoff commit/push riêng sau kiểm; mã cuối tra Git log/remote để tránh tự tham chiếu.
 
 Kiểm Markdown/local links/anchors/Document ID/UTF-8/limited secret patterns Passed:94 Markdown/59 business Document ID duy nhất/6273 local links và explicit anchors. Acceptance định lượng performance NFR-010 và recovery NFR-011 vẫn Blocked OQ-021/022; hồ sơ Draft/Proposed không baseline/policy Approved/Phase4 hoàn tất. Product/transaction/race/idempotency/permission/UX/performance/exporter/restore/UAT/pilot/gate8 Not Run. Chưa code hoặc P04-03; phần tiếp khi được giao chỉ Use Case Diagram và13 UC đầu theo prompt17.
+
+## P04-03 — Đủ đầu ra và review nội bộ
+
+A129bb90 có4 UC tài khoản/phiên/hồ sơ, B933ac13 có4 UC khám phá/tìm/chọn hàng/giỏ, C8fc0e6c có5 UC báo giá/checkout/online mock/lịch sử/theo dõi.13 UC đủ16 trường nguồn/64 bước chính/26 alternative/26 exception/39 rule cục bộ/39 Gherkin dự thảo; source JSON và pipeline/register có thật.15 FR trực tiếp được tham chiếu, không41 FR hoặc25 UC hoàn tất; BRL/AC canonical vẫn Planned, không tính mệnh đề/scenario cục bộ thành ID catalogue/test Passed.
+
+Dc273fea có diagram13 unique UC/6 app role/1 Payment mock/43 association,2 view cùng hệ thống, SVG/PNG/PlantUML text/renderer và hướng dẫn; mở PNG rà chữ/boundary/đường nối. Chỉ cập nhật phân bổ UC trong ID_CONVENTIONS, nguồn ASM/Phase1/2/3/BPMN/context/master/catalogue và các P04-01/02 khác giữ nguyên so36c59ce. A/B/C/D đã kiểm/push riêng, local/remote khớp từng nhóm.
+
+[Review P04-03](docs/project-control/REVIEW_P04_03.md) và README Anh-Việt mới đáp ứng yêu cầu đẩy nhanh/giải thích dự án/phân quyền khác Admin. Vai trò staff/customer/guest có action/object/field scope riêng; Admin kỹ thuật không tự business approval, C thiếu policy thì deny/chờ. Next.js/Node.js/PostgreSQL/Prisma/Vercel là định hướng tương lai, không app hoặc deploy đã có, chưa dự kiến NestJS riêng. E review/README/tracking/handoff commit/push riêng sau kiểm, mã cuối tra Git log/remote tránh tự tham chiếu.
+
+UC/diagram pipelines,4 negative guards trong bộ nhớ, catalogue/5 P04-02 view regression/source preservation/Markdown/local links/UTF-8/limited secret patterns Passed; 110 Markdown/73 business Document ID duy nhất/6767 local links và explicit anchors. PlantUML engine/ứng dụng/transaction/race/permission/performance/restore/UAT/pilot/gate8 Not Run.80 yêu cầu/24 OQ8 partial/16 Open giữ nguyên; NFR-010/011 acceptance định lượng Blocked OQ-021/022. Chưa toàn Phase4 hoặc P04-04; phần tiếp chỉ UC vận hành theo prompt18 khi được giao.
