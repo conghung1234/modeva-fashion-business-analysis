@@ -1,4 +1,4 @@
-"""Validate and render simulated P04-03 use-case documents, not application code."""
+"""Validate/render simulated P04-03/04 use cases; no application code."""
 import argparse
 import json
 import os
@@ -18,6 +18,20 @@ GOALS = [
     'Xem báo giá và xét mã ưu đãi core', 'Checkout và xác nhận tạo đơn',
     'Thanh toán online mô phỏng', 'Xem lịch sử đơn của tài khoản',
     'Theo dõi chi tiết và tiến độ đơn',
+    'Quản lý sản phẩm và nội dung công bố',
+    'Tiếp nhận, bàn giao việc và xử lý đơn',
+    'Chuẩn bị và bàn giao hàng',
+    'Yêu cầu hủy và xác minh kết quả',
+    'Tiếp nhận và xử lý đổi trả',
+    'Xét duyệt và hoàn tiền mô phỏng',
+    'Nhận kho và kiểm nhận hàng',
+    'Kiểm kê và điều chỉnh tồn có kiểm soát',
+    'Quản lý khuyến mãi và quy tắc áp dụng',
+    'Đối soát giao dịch tiền và COD',
+    'Xem báo cáo, dashboard và xuất dữ liệu',
+    'Quản trị nhân viên và tập quyền',
+    'Bán hàng tại quầy dùng chung nguồn',
+    'Xử lý phản ánh tranh lệch giao nhận',
 ]
 
 
@@ -29,7 +43,7 @@ def load_validate(model=None):
     model = json.loads(SOURCE.read_text(encoding='utf-8')) if model is None else model
     assert model['evidence_type'] == 'Simulated' and model['status'] == 'Draft/Proposed'
     items = model['use_cases']
-    assert 1 <= len(items) <= 13
+    assert 13 <= len(items) <= 27
     assert [u['id'] for u in items] == [f'UC-{i:03}' for i in range(1, len(items)+1)]
     known_data = {e['name'] for e in data['entities']}
     for i, u in enumerate(items):
@@ -38,7 +52,7 @@ def load_validate(model=None):
                                   'requirements', 'processes', 'actions', 'questions', 'main',
                                   'alternatives', 'exceptions', 'rules', 'acceptance', 'data', 'boundary'])
         assert set(u['primary']) <= set(ROLES) and len(u['primary']) == len(set(u['primary']))
-        assert set(u['secondary']) <= {'Payment mock'}, (u['id'], 'internal handler is not external actor')
+        assert set(u['secondary']) <= {'Payment mock', 'Carrier mock'}, (u['id'], 'internal handler is not external actor')
         assert len(u['preconditions']) >= 2 and set(u['postconditions']) == {'success', 'minimal'}
         assert 4 <= len(u['main']) <= 10 and all(set(x) == {'actor', 'system'} and all(x.values()) for x in u['main'])
         assert len(u['alternatives']) >= 2 and len(u['exceptions']) >= 2
@@ -65,6 +79,15 @@ def load_validate(model=None):
             assert rule['text'] and rule['fr'] and set(rule['fr']) <= set(u['requirements'])
         assert [a['kind'] for a in u['acceptance']] == ['positive', 'negative', 'boundary']
         assert all(set(a) == {'kind', 'given', 'when', 'then'} and all(a.values()) for a in u['acceptance'])
+    deferred=model.get('deferred_uc_details',[])
+    assert {d['fr'] for d in deferred}=={'FR-034','FR-035','FR-036','FR-038','FR-039'}
+    assert all(d['reason'] and by_id[d['fr']]['Release_Scope']!='Core' for d in deferred)
+    if len(items)==27:
+        covered={r for u in items for r in u['requirements'] if r.startswith('FR-')}
+        all_fr={r['Requirement_ID'] for r in rows if r['Classification']=='FR'}
+        core_fr={r['Requirement_ID'] for r in rows if r['Classification']=='FR' and r['Release_Scope']=='Core'}
+        assert core_fr<=covered and covered|{d['fr'] for d in deferred}==all_fr
+        assert not covered & {d['fr'] for d in deferred}
     return rows, model
 
 
@@ -95,7 +118,7 @@ def render_uc(u, rows):
 | Document ID | DOC-SPEC-{9+int(u['id'][3:]):03} |
 | Use Case ID | {u['id']} |
 | Use Case Name | {u['name']} |
-| Version / ngày / phần | 0.1 / 2026-12-20 / P04-03 |
+| Version / ngày / phần | 0.1 / 2026-12-20 / {'P04-03' if int(u['id'][3:])<=13 else 'P04-04'} |
 | Trạng thái | Draft/Proposed — mô phỏng phục vụ học tập, chưa baseline/phê duyệt/triển khai |
 | Primary Actor | {', '.join(u['primary'])} |
 | Secondary Actor | {', '.join(u['secondary']) or 'Không; handler nội bộ thuộc MODEVA, không external actor'} |
@@ -158,9 +181,9 @@ def render_index(model):
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-SPEC-009 |
-| Version / ngày | 0.1 / 2026-12-20 |
-| Phần / trạng thái | P04-03 / Draft/Proposed, mô phỏng phục vụ học tập |
-| Đã đặc tả trong nhóm hiện tại | {len(items)}/13 UC; không phải toàn Phase4 |
+| Version / ngày | 0.2 / 2026-12-20 |
+| Phần / trạng thái | P04-03/04 / Draft/Proposed, mô phỏng phục vụ học tập |
+| Đã đặc tả | {len(items)}/27 UC theo phạm vi ưu tiên thiết kế core; không phải toàn Phase4 |
 
 **Mô phỏng phục vụ học tập.** Đọc [ID conventions](../ID_CONVENTIONS.md), [SRS](../SRS.md), [FRD](../FRD.md), [quyền](../ROLE_PERMISSION_MATRIX.md), [data](../DATA_DICTIONARY.md) và process theo từng UC. Catalogue80 ID/priority/status/release/OQ không bị sửa để khớp UC. Nguồn chuẩn đặc tả là [use-cases.json](../use-cases.json); [pipeline](../../../scripts/use_case_pipeline.py) sinh/kiểm index và UC, không ứng dụng.
 
@@ -181,8 +204,11 @@ def render_index(model):
     text = text.replace('\n-6 ', '\n- 6 ')
     for u in items:
         text += f"| [{u['id']} — {u['name']}]({u['id']}.md) | {', '.join(u['primary'])} | {', '.join(r for r in u['requirements'] if r.startswith('FR-'))} | Draft/Proposed; implementation Not Started; tests Not Run |\n"
-    text += '\nCác UC kho/sản phẩm/vận hành đơn/hủy/đổi trả/khuyến mãi quản trị/báo cáo/phân quyền/POS và fullscope còn Planned cho P04-04 khi được giao; chưa cấp định nghĩa UC-014 trở đi. Diagram chỉ phản ánh nhóm đã đặc tả, chưa toàn hệ thống/25 UC. Không code trước gate Phase8.\n'
-    if len(items) == 13:
+    text += '\n## Phần để sau theo yêu cầu đẩy nhanh tới thiết kế web\n\nNgười dùng cho phép bỏ qua phần chưa cần ngay. Chỉ hoãn **UC chi tiết** của5 FR ngoài core dưới đây; catalogue/SRS/FRD/full scope vẫn giữ, không đổi release hoặc tuyên bố đã triển khai. Khi chọn phát hành những chức năng này phải bổ sung UC/AC/design tương ứng trước code.\n\n| FR | Lý do hoãn UC chi tiết |\n|---|---|\n'
+    for deferred in model['deferred_uc_details']:
+        text += f"| {req_link(deferred['fr'])} | {deferred['reason']} |\n"
+    text += '\nUC-014…027 là nhóm vận hành P04-04. Các file chưa được ghi trong register vẫn chưa hoàn thành; chỉ chốt P04-04 khi đủ27. BRL/AC canonical và các phần tiếp theo vẫn Planned đúng phần. Không code trước gate Phase8.\n'
+    if len(items) >= 13:
         text += '\n[Sơ đồ tổng quan MODEVA](../../../diagrams/uml/use-cases.svg), [bản chi tiết13 UC](../../../diagrams/uml/use-cases-details.svg), [nguồn UML chỉnh sửa](../../../diagrams/uml/use-cases.puml) và [hướng dẫn/phạm vi kiểm](../../../diagrams/uml/README.md). Bản tổng quan có mục tiêu Planned, không tăng số UC đã đặc tả. Bản chi tiết có hai view cùng hệ thống; lặp hình một UC không tạo thêm định nghĩa.\n'
     return text
 

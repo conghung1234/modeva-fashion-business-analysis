@@ -3,9 +3,9 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-SPEC-009 |
-| Version / ngày | 0.1 / 2026-12-20 |
-| Phần / trạng thái | P04-03 / Draft/Proposed, mô phỏng phục vụ học tập |
-| Đã đặc tả trong nhóm hiện tại | 13/13 UC; không phải toàn Phase4 |
+| Version / ngày | 0.2 / 2026-12-20 |
+| Phần / trạng thái | P04-03/04 / Draft/Proposed, mô phỏng phục vụ học tập |
+| Đã đặc tả | 17/27 UC theo phạm vi ưu tiên thiết kế core; không phải toàn Phase4 |
 
 **Mô phỏng phục vụ học tập.** Đọc [ID conventions](../ID_CONVENTIONS.md), [SRS](../SRS.md), [FRD](../FRD.md), [quyền](../ROLE_PERMISSION_MATRIX.md), [data](../DATA_DICTIONARY.md) và process theo từng UC. Catalogue80 ID/priority/status/release/OQ không bị sửa để khớp UC. Nguồn chuẩn đặc tả là [use-cases.json](../use-cases.json); [pipeline](../../../scripts/use_case_pipeline.py) sinh/kiểm index và UC, không ứng dụng.
 
@@ -35,7 +35,23 @@
 | [UC-011 — Thanh toán online mô phỏng](UC-011.md) | Customer, Guest | FR-013, FR-028 | Draft/Proposed; implementation Not Started; tests Not Run |
 | [UC-012 — Xem lịch sử đơn của tài khoản](UC-012.md) | Customer | FR-029, FR-014 | Draft/Proposed; implementation Not Started; tests Not Run |
 | [UC-013 — Theo dõi chi tiết và tiến độ đơn](UC-013.md) | Customer, Guest | FR-014, FR-029, FR-006, FR-028 | Draft/Proposed; implementation Not Started; tests Not Run |
+| [UC-014 — Quản lý sản phẩm và nội dung công bố](UC-014.md) | Store Manager, Warehouse Staff | FR-001, FR-033, FR-031 | Draft/Proposed; implementation Not Started; tests Not Run |
+| [UC-015 — Tiếp nhận, bàn giao việc và xử lý đơn](UC-015.md) | Sales Staff, Store Manager | FR-004, FR-005, FR-006, FR-007, FR-014, FR-016, FR-028 | Draft/Proposed; implementation Not Started; tests Not Run |
+| [UC-016 — Chuẩn bị và bàn giao hàng](UC-016.md) | Warehouse Staff, Sales Staff, Store Manager | FR-014, FR-025, FR-028, FR-011 | Draft/Proposed; implementation Not Started; tests Not Run |
+| [UC-017 — Yêu cầu hủy và xác minh kết quả](UC-017.md) | Customer, Guest, Sales Staff, Store Manager | FR-015, FR-010, FR-018 | Draft/Proposed; implementation Not Started; tests Not Run |
 
-Các UC kho/sản phẩm/vận hành đơn/hủy/đổi trả/khuyến mãi quản trị/báo cáo/phân quyền/POS và fullscope còn Planned cho P04-04 khi được giao; chưa cấp định nghĩa UC-014 trở đi. Diagram chỉ phản ánh nhóm đã đặc tả, chưa toàn hệ thống/25 UC. Không code trước gate Phase8.
+## Phần để sau theo yêu cầu đẩy nhanh tới thiết kế web
+
+Người dùng cho phép bỏ qua phần chưa cần ngay. Chỉ hoãn **UC chi tiết** của5 FR ngoài core dưới đây; catalogue/SRS/FRD/full scope vẫn giữ, không đổi release hoặc tuyên bố đã triển khai. Khi chọn phát hành những chức năng này phải bổ sung UC/AC/design tương ứng trước code.
+
+| FR | Lý do hoãn UC chi tiết |
+|---|---|
+| [FR-034](../../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-034) | Wishlist ngoài core; không cần để khép luồng bán/đơn/kho/tiền cho thiết kế đầu. |
+| [FR-035](../../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-035) | Quản lý NCC/PO đầy đủ ngoài core; core vẫn nhận kho từ chứng từ có nguồn, chưa hứa phần mềm mua hàng. |
+| [FR-036](../../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-036) | Cảnh báo tồn thấp ngoài core; core tra/kiểm/đối chiếu lượng vẫn được đặc tả, không tự đặt ngưỡng mua. |
+| [FR-038](../../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-038) | Review/kiểm duyệt ngoài core; chưa cần cho giao dịch đầu, không tự hứa đã xác minh người mua. |
+| [FR-039](../../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-039) | Thông báo tự động conditional; chưa chọn kênh/consent/provider, không cản trả kết quả trực tiếp trên UI. |
+
+UC-014…027 là nhóm vận hành P04-04. Các file chưa được ghi trong register vẫn chưa hoàn thành; chỉ chốt P04-04 khi đủ27. BRL/AC canonical và các phần tiếp theo vẫn Planned đúng phần. Không code trước gate Phase8.
 
 [Sơ đồ tổng quan MODEVA](../../../diagrams/uml/use-cases.svg), [bản chi tiết13 UC](../../../diagrams/uml/use-cases-details.svg), [nguồn UML chỉnh sửa](../../../diagrams/uml/use-cases.puml) và [hướng dẫn/phạm vi kiểm](../../../diagrams/uml/README.md). Bản tổng quan có mục tiêu Planned, không tăng số UC đã đặc tả. Bản chi tiết có hai view cùng hệ thống; lặp hình một UC không tạo thêm định nghĩa.

@@ -1,6 +1,6 @@
 # Tiến độ MODEVA
 
-Ngày cập nhật: 2026-12-20. **Đã chỉnh Use Case/Activity/Sequence theo3 mẫu người dùng**. Use Case4ce6258/Activity338b9ac/sửa4 final sang System5201b1a/Sequence49fb850 đã push/local-remote khớp. Nhóm review/README/tracking cuối commit/push riêng sau kiểm.13 UC chi tiết không đổi; chưa P04-04/toàn Phase6/code/deploy.
+Ngày cập nhật: 2026-12-20. **P04-04 đang thực hiện theo hướng ưu tiên thiết kế core** (DEC-072). Nhóm A có UC-014…017/catalogue-media, vận hành đơn, bàn giao, hủy; đang kiểm trước push. Còn018…027/diagram/review.5 UC chi tiết ngoài core hoãn rõ, không xóa FR hoặc đổi release; mô phỏng, chưa code.
 
 Đã soạn Overview, Problem Statement và Business Objectives: 9 vấn đề PB liên kết 9 BO; các baseline được ghi rõ là giả định chưa đo. Đã tham khảo tài liệu chính thức Shopify về biến thể/trạng thái tồn và GHN về giao hàng–thu hộ–đối soát; không dùng các nguồn đó để chứng minh tỷ lệ lỗi hoặc hiệu quả của MODEVA.
 

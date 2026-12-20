@@ -117,7 +117,8 @@ def generate_details(model):
 
 def generate(model):
     from render_use_case_overview import generate_overview
-    outputs={name.replace('use-cases.', 'use-cases-details.'):content for name,content in generate_details(model).items()}
+    customer_model={**model,'use_cases':model['use_cases'][:13]}
+    outputs={name.replace('use-cases.', 'use-cases-details.'):content for name,content in generate_details(customer_model).items()}
     outputs.update(generate_overview())
     return outputs
 
