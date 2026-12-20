@@ -1,0 +1,793 @@
+{
+  "evidence_type": "Simulated",
+  "status": "Draft/Proposed",
+  "version": "0.1",
+  "deferred": [
+    "FR-021",
+    "FR-041"
+  ],
+  "outside_core_implementation": false,
+  "tables": [
+    {
+      "id": "PR-DT01",
+      "title": "Chốt ưu đãi core theo bản và quota",
+      "conditions": [
+        "Operation/nội dung",
+        "Rule/hiệu lực/basis/tương thích",
+        "Quota tổng/theo khách tại ghi"
+      ],
+      "domains": [
+        [
+          "New",
+          "Replay",
+          "Conflict"
+        ],
+        [
+          "Valid",
+          "Invalid",
+          "Unknown"
+        ],
+        [
+          "Available",
+          "Exhausted",
+          "Unknown"
+        ]
+      ],
+      "rows": [
+        {
+          "when": [
+            "Replay",
+            "-",
+            "-"
+          ],
+          "outcome": "ReturnExisting",
+          "result": "Tra kết quả/snapshot cũ đúng scope, không chiếm lượt/SKU thêm hoặc đổi giá đơn vì rule mới."
+        },
+        {
+          "when": [
+            "Conflict",
+            "-",
+            "-"
+          ],
+          "outcome": "Reconcile",
+          "result": "Cùng key khác nội dung giữ việc tra, không overwrite hoặc tạo cam kết mới mù."
+        },
+        {
+          "when": [
+            "New",
+            "Invalid",
+            "-"
+          ],
+          "outcome": "Deny",
+          "result": "Nêu điều kiện không đạt, giữ giỏ để chọn/đồng ý lại; không commit mã hoặc giảm tiền tay."
+        },
+        {
+          "when": [
+            "New",
+            "Unknown",
+            "-"
+          ],
+          "outcome": "Wait",
+          "result": "Chờ rule/rounding/nguồn/phí cần cho tổng, không hứa đã chốt thành công."
+        },
+        {
+          "when": [
+            "New",
+            "Valid",
+            "Exhausted"
+          ],
+          "outcome": "Deny",
+          "result": "Quota tổng hoặc theo khách không đủ, không ưu tiên kênh hoặc giả identity."
+        },
+        {
+          "when": [
+            "New",
+            "Valid",
+            "Unknown"
+          ],
+          "outcome": "Reconcile",
+          "result": "Tra usage/identity/nguồn quota, không coi chưa rõ là còn lượt."
+        },
+        {
+          "when": [
+            "New",
+            "Valid",
+            "Available"
+          ],
+          "outcome": "CommitOnce",
+          "result": "Cam kết đúng usage cùng đơn/SKU/snapshot một lần sau tái kiểm mọi guard."
+        }
+      ]
+    },
+    {
+      "id": "PR-DT02",
+      "title": "Khôi phục usage đã có nguồn",
+      "conditions": [
+        "Operation/nội dung",
+        "Usage gốc",
+        "Kết quả/authority/policy khôi phục"
+      ],
+      "domains": [
+        [
+          "New",
+          "Replay",
+          "Conflict"
+        ],
+        [
+          "Active",
+          "Restored",
+          "Unknown"
+        ],
+        [
+          "Allow",
+          "Deny",
+          "Unknown"
+        ]
+      ],
+      "rows": [
+        {
+          "when": [
+            "Replay",
+            "-",
+            "-"
+          ],
+          "outcome": "ReturnExisting",
+          "result": "Trả kết quả khôi phục cũ, không tăng quota lần hai."
+        },
+        {
+          "when": [
+            "Conflict",
+            "-",
+            "-"
+          ],
+          "outcome": "Reconcile",
+          "result": "Giữ nguồn xung đột, chưa sửa usage/counter."
+        },
+        {
+          "when": [
+            "New",
+            "Restored",
+            "-"
+          ],
+          "outcome": "ReturnExisting",
+          "result": "Usage đã khôi phục đúng phần thì không tạo effect thêm dù request ID mới."
+        },
+        {
+          "when": [
+            "New",
+            "Unknown",
+            "-"
+          ],
+          "outcome": "Reconcile",
+          "result": "Tra usage gốc/phần đã xử lý, không reset counter để khớp mong muốn."
+        },
+        {
+          "when": [
+            "New",
+            "Active",
+            "Deny"
+          ],
+          "outcome": "NoRestore",
+          "result": "Giữ quyết định/lý do, không khôi phục."
+        },
+        {
+          "when": [
+            "New",
+            "Active",
+            "Unknown"
+          ],
+          "outcome": "Wait",
+          "result": "Giữ chờ nguồn/policy, hủy request/hoàn phần không tự trả lượt."
+        },
+        {
+          "when": [
+            "New",
+            "Active",
+            "Allow"
+          ],
+          "outcome": "RestoreOnce",
+          "result": "Ghi restoration đúng usage/phần một lần; không xóa lịch sử hoặc bật lại campaign hết hạn."
+        }
+      ]
+    },
+    {
+      "id": "PR-DT03",
+      "title": "Xét phương án trả theo đúng quyền và căn cứ",
+      "conditions": [
+        "Quyền/proof/scope",
+        "Eligibility theo policy",
+        "Căn cứ cần cho phương án"
+      ],
+      "domains": [
+        [
+          "Enough",
+          "Denied",
+          "Unknown"
+        ],
+        [
+          "Eligible",
+          "Ineligible",
+          "Unknown"
+        ],
+        [
+          "Enough",
+          "Missing",
+          "Unknown"
+        ]
+      ],
+      "rows": [
+        {
+          "when": [
+            "Denied",
+            "-",
+            "-"
+          ],
+          "outcome": "DenyAccess",
+          "result": "Không lộ/sửa case ngoài scope; chưa được đọc private order để xét tiếp."
+        },
+        {
+          "when": [
+            "Unknown",
+            "-",
+            "-"
+          ],
+          "outcome": "WaitProof",
+          "result": "Chờ proof/scope, không dùng số điện thoại làm quyền."
+        },
+        {
+          "when": [
+            "Enough",
+            "Ineligible",
+            "-"
+          ],
+          "outcome": "RejectWithReason",
+          "result": "Giữ yêu cầu/lý do/version/evidence hợp lệ, không xóa vì bị từ chối."
+        },
+        {
+          "when": [
+            "Enough",
+            "Unknown",
+            "-"
+          ],
+          "outcome": "WaitPolicy",
+          "result": "Chờ rule/ngoại lệ/mốc rõ; quá hạn đơn lẻ hoặc hàng lỗi chưa đủ tự kết luận."
+        },
+        {
+          "when": [
+            "Enough",
+            "Eligible",
+            "Missing"
+          ],
+          "outcome": "WaitEvidence",
+          "result": "Giữ chờ/bổ sung đúng phần, chưa hứa đã nhận đủ/hoàn/sẵn bán."
+        },
+        {
+          "when": [
+            "Enough",
+            "Eligible",
+            "Unknown"
+          ],
+          "outcome": "Reconcile",
+          "result": "Tra nguồn nhận/kiểm/tiền cần cho phương án, không gán chưa rõ thành0."
+        },
+        {
+          "when": [
+            "Enough",
+            "Eligible",
+            "Enough"
+          ],
+          "outcome": "ReadyToAssess",
+          "result": "Đưa phương án tới người đủ authority và khách chọn khi cần; chưa tự refund/restock/đổi hàng."
+        }
+      ]
+    }
+  ],
+  "fixtures": [
+    {
+      "id": "PR-F01",
+      "title": "400k giảm15% cap50k còn350k",
+      "kind": "price",
+      "items": 400000,
+      "basis_min": 400000,
+      "basis_discount": 400000,
+      "minimum": 300000,
+      "discount_type": "percent",
+      "value": 15,
+      "cap": 50000,
+      "coupons": 1,
+      "product_discount": false,
+      "compatibility": "Allowed",
+      "fees": 0,
+      "expected_status": "QuoteOnly",
+      "discount": 50000,
+      "total": 350000
+    },
+    {
+      "id": "PR-F02",
+      "title": "Thay bằng mã30k còn370k",
+      "kind": "price",
+      "items": 400000,
+      "basis_min": 400000,
+      "basis_discount": 400000,
+      "minimum": 300000,
+      "discount_type": "fixed",
+      "value": 30000,
+      "cap": null,
+      "coupons": 1,
+      "product_discount": false,
+      "compatibility": "Allowed",
+      "fees": 0,
+      "expected_status": "QuoteOnly",
+      "discount": 30000,
+      "total": 370000
+    },
+    {
+      "id": "PR-F03",
+      "title": "Đúng minimum300k",
+      "kind": "price",
+      "items": 300000,
+      "basis_min": 300000,
+      "basis_discount": 300000,
+      "minimum": 300000,
+      "discount_type": "percent",
+      "value": 15,
+      "cap": 50000,
+      "coupons": 1,
+      "product_discount": false,
+      "compatibility": "Allowed",
+      "fees": 0,
+      "expected_status": "QuoteOnly",
+      "discount": 45000,
+      "total": 255000
+    },
+    {
+      "id": "PR-F04",
+      "title": "Thiếu minimum1 VND",
+      "kind": "price",
+      "items": 299999,
+      "basis_min": 299999,
+      "basis_discount": 299999,
+      "minimum": 300000,
+      "discount_type": "percent",
+      "value": 15,
+      "cap": 50000,
+      "coupons": 1,
+      "product_discount": false,
+      "compatibility": "Allowed",
+      "fees": 0,
+      "expected_status": "BelowMinimum",
+      "discount": null,
+      "total": null
+    },
+    {
+      "id": "PR-F05",
+      "title": "Hai mã core không tự ra320k",
+      "kind": "price",
+      "items": 400000,
+      "basis_min": 400000,
+      "basis_discount": 400000,
+      "minimum": 300000,
+      "discount_type": "percent",
+      "value": 15,
+      "cap": 50000,
+      "coupons": 2,
+      "product_discount": false,
+      "compatibility": "Allowed",
+      "fees": 0,
+      "expected_status": "TooManyCoupons",
+      "discount": null,
+      "total": null
+    },
+    {
+      "id": "PR-F06",
+      "title": "Số giảm lẻ chưa có rounding",
+      "kind": "price",
+      "items": 333333,
+      "basis_min": 333333,
+      "basis_discount": 333333,
+      "minimum": 300000,
+      "discount_type": "percent",
+      "value": 15,
+      "cap": 50000,
+      "coupons": 1,
+      "product_discount": false,
+      "compatibility": "Allowed",
+      "fees": 0,
+      "expected_status": "NeedsRounding",
+      "discount": null,
+      "total": null
+    },
+    {
+      "id": "PR-F07",
+      "title": "Phí chưa rõ không coi0",
+      "kind": "price",
+      "items": 400000,
+      "basis_min": 400000,
+      "basis_discount": 400000,
+      "minimum": 300000,
+      "discount_type": "percent",
+      "value": 15,
+      "cap": 50000,
+      "coupons": 1,
+      "product_discount": false,
+      "compatibility": "Allowed",
+      "fees": null,
+      "expected_status": "NeedsFees",
+      "discount": 50000,
+      "total": null
+    },
+    {
+      "id": "PR-F08",
+      "title": "Giá sản phẩm đã giảm320k, mã30k được phép",
+      "kind": "price",
+      "items": 320000,
+      "basis_min": 320000,
+      "basis_discount": 320000,
+      "minimum": 300000,
+      "discount_type": "fixed",
+      "value": 30000,
+      "cap": null,
+      "coupons": 1,
+      "product_discount": true,
+      "compatibility": "Allowed",
+      "fees": 0,
+      "expected_status": "QuoteOnly",
+      "discount": 30000,
+      "total": 290000
+    },
+    {
+      "id": "PR-F09",
+      "title": "Tương thích giảm sản phẩm chưa rõ",
+      "kind": "price",
+      "items": 320000,
+      "basis_min": 320000,
+      "basis_discount": 320000,
+      "minimum": 300000,
+      "discount_type": "fixed",
+      "value": 30000,
+      "cap": null,
+      "coupons": 1,
+      "product_discount": true,
+      "compatibility": "Unknown",
+      "fees": 0,
+      "expected_status": "NeedsCompatibility",
+      "discount": null,
+      "total": null
+    },
+    {
+      "id": "PR-F10",
+      "title": "Giảm vượt tiền hàng bị chặn, không clamp",
+      "kind": "price",
+      "items": 80000,
+      "basis_min": 80000,
+      "basis_discount": 80000,
+      "minimum": 0,
+      "discount_type": "fixed",
+      "value": 100000,
+      "cap": null,
+      "coupons": 1,
+      "product_discount": false,
+      "compatibility": "Allowed",
+      "fees": 0,
+      "expected_status": "InvalidDiscount",
+      "discount": null,
+      "total": null
+    },
+    {
+      "id": "PR-F11",
+      "title": "Biên hiệu lực giả định[start,end)",
+      "kind": "validity",
+      "start": 0,
+      "end": 10,
+      "points": [
+        {
+          "at": 0,
+          "eligible": true
+        },
+        {
+          "at": 9,
+          "eligible": true
+        },
+        {
+          "at": 10,
+          "eligible": false
+        }
+      ]
+    },
+    {
+      "id": "PR-F12",
+      "title": "Quá hạn rõ, không ngoại lệ áp dụng",
+      "kind": "window",
+      "window": "OverKnownWindow",
+      "exception": "NoApplicableException",
+      "eligibility": "Ineligible",
+      "keep_case": true
+    },
+    {
+      "id": "PR-F13",
+      "title": "Quá hạn nhưng ngoại lệ còn chưa rõ",
+      "kind": "window",
+      "window": "OverKnownWindow",
+      "exception": "Unknown",
+      "eligibility": "Unknown",
+      "keep_case": true
+    },
+    {
+      "id": "PR-F14",
+      "title": "Nhận2/kiểm1 đạt1 lỗi, eligibility tiền riêng",
+      "kind": "inspection",
+      "before": [
+        0,
+        0,
+        2,
+        0
+      ],
+      "good": 1,
+      "fault_or_wait": 1,
+      "after": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "refund_eligible_parts": 2,
+      "refund_sent": 0
+    },
+    {
+      "id": "PR-F15",
+      "title": "Đã giao3/đã trả1, yêu cầu3 vượt phần còn2",
+      "kind": "quantity",
+      "delivered": 3,
+      "received": 1,
+      "pending_other": 0,
+      "requested": 3,
+      "remaining": 2,
+      "eligibility": "Ineligible",
+      "keep_case": true
+    },
+    {
+      "id": "PR-F16",
+      "title": "Hết L: chờ khách chọn, không tự đổi/hoàn",
+      "kind": "replacement",
+      "sku": "SIM-TEE-BLK-L",
+      "before": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "after": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "choice": "Pending",
+      "outcome": "WaitChoice",
+      "exchange_implemented": false,
+      "refund_sent": 0
+    },
+    {
+      "id": "PR-F17",
+      "title": "Restore1 lượt rồi replay không thêm, mã vẫn hết hạn",
+      "kind": "restoration",
+      "before": {
+        "total": 100,
+        "customer": 2
+      },
+      "units": 1,
+      "policy": "Allow",
+      "after": {
+        "total": 99,
+        "customer": 1
+      },
+      "replay_after": {
+        "total": 99,
+        "customer": 1
+      },
+      "campaign_before": "Expired",
+      "campaign_after": "Expired",
+      "keep_original_usage": true
+    },
+    {
+      "id": "PR-F18",
+      "title": "Hoàn phần không tự restore cả lượt",
+      "kind": "partial_refund",
+      "before": {
+        "total": 100,
+        "customer": 2
+      },
+      "after": {
+        "total": 100,
+        "customer": 2
+      },
+      "restoration_policy": "Unknown",
+      "outcome": "WaitPolicy"
+    },
+    {
+      "id": "PR-F19",
+      "title": "Rule cấm mã trên hàng đã giảm phải từ chối",
+      "kind": "price",
+      "items": 320000,
+      "basis_min": 320000,
+      "basis_discount": 320000,
+      "minimum": 300000,
+      "discount_type": "fixed",
+      "value": 30000,
+      "cap": null,
+      "coupons": 1,
+      "product_discount": true,
+      "compatibility": "Forbidden",
+      "fees": 0,
+      "expected_status": "Incompatible",
+      "discount": null,
+      "total": null
+    }
+  ],
+  "races": [
+    {
+      "id": "PR-H01",
+      "order": [
+        "SIM-ORDER-A",
+        "SIM-ORDER-B"
+      ],
+      "customer_by_order": {
+        "SIM-ORDER-A": "SIM-CUST-A",
+        "SIM-ORDER-B": "SIM-CUST-B"
+      },
+      "global_used": 99,
+      "global_limit": 100,
+      "customer_used": {
+        "SIM-CUST-A": 0,
+        "SIM-CUST-B": 0
+      },
+      "customer_limit": 1,
+      "winner": "SIM-ORDER-A",
+      "after_global": 100,
+      "after_customer": {
+        "SIM-CUST-A": 1,
+        "SIM-CUST-B": 0
+      }
+    },
+    {
+      "id": "PR-H02",
+      "order": [
+        "SIM-ORDER-B",
+        "SIM-ORDER-A"
+      ],
+      "customer_by_order": {
+        "SIM-ORDER-A": "SIM-CUST-A",
+        "SIM-ORDER-B": "SIM-CUST-B"
+      },
+      "global_used": 99,
+      "global_limit": 100,
+      "customer_used": {
+        "SIM-CUST-A": 0,
+        "SIM-CUST-B": 0
+      },
+      "customer_limit": 1,
+      "winner": "SIM-ORDER-B",
+      "after_global": 100,
+      "after_customer": {
+        "SIM-CUST-A": 0,
+        "SIM-CUST-B": 1
+      }
+    },
+    {
+      "id": "PR-H03",
+      "order": [
+        "SIM-ORDER-A",
+        "SIM-ORDER-B"
+      ],
+      "customer_by_order": {
+        "SIM-ORDER-A": "SIM-CUST-A",
+        "SIM-ORDER-B": "SIM-CUST-A"
+      },
+      "global_used": 90,
+      "global_limit": 100,
+      "customer_used": {
+        "SIM-CUST-A": 1
+      },
+      "customer_limit": 2,
+      "winner": "SIM-ORDER-A",
+      "after_global": 91,
+      "after_customer": {
+        "SIM-CUST-A": 2
+      }
+    }
+  ],
+  "trace": [
+    {
+      "story": "US-009",
+      "fr": [
+        "FR-017",
+        "FR-018"
+      ],
+      "uc": [
+        "UC-009"
+      ],
+      "ac": [
+        "AC-025",
+        "AC-026",
+        "AC-027"
+      ]
+    },
+    {
+      "story": "US-036",
+      "fr": [
+        "FR-019",
+        "FR-017",
+        "FR-018"
+      ],
+      "uc": [
+        "UC-022"
+      ],
+      "ac": [
+        "AC-106",
+        "AC-107",
+        "AC-108"
+      ]
+    },
+    {
+      "story": "US-018",
+      "fr": [
+        "FR-020"
+      ],
+      "uc": [
+        "UC-018"
+      ],
+      "ac": [
+        "AC-052",
+        "AC-053",
+        "AC-054"
+      ]
+    },
+    {
+      "story": "US-030",
+      "fr": [
+        "FR-020",
+        "FR-023"
+      ],
+      "uc": [
+        "UC-018",
+        "UC-020"
+      ],
+      "ac": [
+        "AC-088",
+        "AC-089",
+        "AC-090"
+      ]
+    },
+    {
+      "story": "US-019",
+      "fr": [
+        "FR-022"
+      ],
+      "uc": [
+        "UC-018",
+        "UC-019"
+      ],
+      "ac": [
+        "AC-055",
+        "AC-056",
+        "AC-057"
+      ]
+    },
+    {
+      "story": "US-029",
+      "fr": [
+        "FR-015",
+        "FR-010",
+        "FR-018"
+      ],
+      "uc": [
+        "UC-017"
+      ],
+      "ac": [
+        "AC-085",
+        "AC-086",
+        "AC-087"
+      ]
+    }
+  ]
+}

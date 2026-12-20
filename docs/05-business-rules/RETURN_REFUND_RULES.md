@@ -81,3 +81,5 @@ Tái dùng L=C−Rf−P tại [Payment Rules](PAYMENT_RULES.md#refund-cap). Ph�
 | [US-019](../04-requirements-specification/user-stories/US-019.md) / UC-018/019 | [AC-055](../04-requirements-specification/ACCEPTANCE_CRITERIA.md#ac-055), [056](../04-requirements-specification/ACCEPTANCE_CRITERIA.md#ac-056), [057](../04-requirements-specification/ACCEPTANCE_CRITERIA.md#ac-057) | Chỉ gửi đề nghị, không approve/execute, kết quả chưa rõ tra cùng tham chiếu |
 
 Form khách chọn dòng/SKU/lượng, lý do và bằng chứng đúng phạm vi; giữ dữ liệu khi lỗi, nêu phần vượt/thiếu và trạng thái chờ rõ. Trang case tách “Yêu cầu”, “Hàng đã nhận/kiểm”, “Quyết định”, “Tiền/việc còn”. Phần từ chối có lý do và cách bổ sung phù hợp, không chỉ đổi màu đỏ. UI kho không có nút duyệt hoàn; khách không raw ledger hoặc quyền staff. Dùng [hướng UI core](../04-requirements-specification/REQUIREMENT_VALIDATION.md#web-design-handoff), chưa Screen ID/prototype/UX test.
+
+[Decision Table eligibility](PROMOTION_RETURN_DECISION_TABLES.md#pr-dt03) và [fixture trả hàng](PROMOTION_RETURN_DECISION_TABLES.md#promotion-return-fixtures) giữ rõ điều kiện từ chối/chờ/xét, không tự chuyển thành refund hoặc nhập kho.

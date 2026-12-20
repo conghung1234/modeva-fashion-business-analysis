@@ -73,3 +73,5 @@ Giữ usage gốc, nguồn quyết định và bản ghi restoration liên kết
 | [US-029](../04-requirements-specification/user-stories/US-029.md) / UC-017 | [AC-085](../04-requirements-specification/ACCEPTANCE_CRITERIA.md#ac-085), [087](../04-requirements-specification/ACCEPTANCE_CRITERIA.md#ac-087) | Hủy có kết quả khác request/ACK; kho/tiền/quota theo rule riêng |
 
 UI chỉ một ô mã/mã đang chọn, nút thay/xóa rõ; tách tiền hàng, giảm theo mã, cap, phí và tổng. Lý do sát ô mã: chưa đạt ngưỡng, hết hiệu lực/lượt, không tương thích hoặc đang xác minh. Khi thay đổi tại commit, giữ giỏ và xin lựa chọn lại, không báo đặt thành công giả. Dùng [UI direction core](../04-requirements-specification/REQUIREMENT_VALIDATION.md#web-design-handoff); chưa Screen ID/prototype hoặc kiểm UX.
+
+[Bảng chốt quota](PROMOTION_RETURN_DECISION_TABLES.md#pr-dt01), [khôi phục usage](PROMOTION_RETURN_DECISION_TABLES.md#pr-dt02) và [fixture số học](PROMOTION_RETURN_DECISION_TABLES.md#promotion-return-fixtures) là ca kỳ vọng để review, không TC/product tests đã chạy.
