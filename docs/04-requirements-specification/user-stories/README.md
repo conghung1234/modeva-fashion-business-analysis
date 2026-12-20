@@ -5,7 +5,7 @@
 | Document ID | DOC-SPEC-038 |
 | Phần / ngày | P04-05 / 2026-12-20 |
 | Trạng thái | Draft/Proposed; mô phỏng phục vụ học tập |
-| Hiện có | 14/20 stories, 42 AC canonical dự thảo |
+| Hiện có | 20/20 stories, 60 AC canonical dự thảo |
 
 [AC Gherkin chung](../ACCEPTANCE_CRITERIA.md) · [UC](../use-cases/README.md) · [Nguồn JSON](../web-core-stories.json).
 
@@ -29,3 +29,9 @@ BRL canonical chưa có: từng story dẫn đúng rule cục bộ trong UC và 
 | [US-012 — Chọn COD và hiểu nghĩa vụ tiền](US-012.md) | Customer, Guest | FR-009, FR-012 | UC-010 | Checkout / lựa chọn COD / kết quả đơn |
 | [US-013 — Thanh toán online mô phỏng](US-013.md) | Customer, Guest | FR-013 | UC-011 | Thanh toán mock / kết quả thanh toán |
 | [US-014 — Đọc chính sách và liên hệ](US-014.md) | Customer, Guest | FR-031 | UC-005 | Chính sách / liên hệ / giới thiệu |
+| [US-015 — Xem lịch sử đơn của mình](US-015.md) | Customer | FR-029, FR-014 | UC-012 | Tài khoản / danh sách đơn |
+| [US-016 — Theo dõi một đơn đã chứng minh quyền](US-016.md) | Customer, Guest | FR-014, FR-029, FR-028 | UC-013 | Chi tiết đơn / tiến độ |
+| [US-017 — Gửi yêu cầu hủy và biết kết quả](US-017.md) | Customer, Guest | FR-015, FR-010, FR-018 | UC-017 | Chi tiết đơn / đề nghị hủy |
+| [US-018 — Gửi và theo dõi yêu cầu trả hàng](US-018.md) | Customer, Guest | FR-020 | UC-018 | Hậu mãi / case trả hàng |
+| [US-019 — Gửi đề nghị hoàn tiền từ case của mình](US-019.md) | Customer, Guest | FR-022 | UC-018, UC-019 | Hậu mãi / đề nghị hoàn |
+| [US-020 — Phản ánh tranh lệch giao nhận](US-020.md) | Customer, Guest | FR-032, FR-028 | UC-027 | Chi tiết đơn / phản ánh giao nhận |

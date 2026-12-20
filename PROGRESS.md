@@ -1,6 +1,6 @@
 # Tiến độ MODEVA
 
-Ngày cập nhật: 2026-12-20. **P04-05 đang thực hiện**: A7 stories/21 AC đã push3cf8bb7/local-remote khớp; B008…014/AC022…042 giỏ-giá-checkout-COD-online mock/chính sách đã kiểm trước push. Còn015…020/AC043…060 và bàn giao; core Customer/Guest, BRL Planned, chưa P04-06/code.
+Ngày cập nhật: 2026-12-20. **P04-05 đã có20 stories/60 AC, đang bàn giao cuối**. A3cf8bb7/Bfdbdcaf đã push/local-remote khớp; C015…020/AC043…060 theo dõi đơn/hậu mãi đã kiểm trước push. Còn review/README/handoff; core Customer/Guest, BRL Planned theo rule UC, chưa P04-06/code.
 
 Đã soạn Overview, Problem Statement và Business Objectives: 9 vấn đề PB liên kết 9 BO; các baseline được ghi rõ là giả định chưa đo. Đã tham khảo tài liệu chính thức Shopify về biến thể/trạng thái tồn và GHN về giao hàng–thu hộ–đối soát; không dùng các nguồn đó để chứng minh tỷ lệ lỗi hoặc hiệu quả của MODEVA.
 

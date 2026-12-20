@@ -933,6 +933,417 @@
           "then": "nêu đúng phần chưa xác định hoặc giới hạn công bố, không tự hứa số ngày/miễn phí"
         }
       ]
+    },
+    {
+      "id": "US-015",
+      "title": "Xem lịch sử đơn của mình",
+      "roles": [
+        "Customer"
+      ],
+      "story": {
+        "as_a": "a signed-in customer",
+        "want": "view orders linked to my verified account",
+        "so_that": "find a previous purchase"
+      },
+      "vi": "Khách xem danh sách đơn thuộc tài khoản đã xác minh để chọn một đơn cần xem lại.",
+      "fr": [
+        "FR-029",
+        "FR-014"
+      ],
+      "uc": [
+        "UC-012"
+      ],
+      "local_rules": [
+        {
+          "uc": "UC-012",
+          "number": 1
+        },
+        {
+          "uc": "UC-012",
+          "number": 2
+        },
+        {
+          "uc": "UC-012",
+          "number": 3
+        }
+      ],
+      "actions": [
+        "order.read_scope"
+      ],
+      "entry": "Chỉ lịch sử account own; Guest tra từng đơn qua proof là story khác, không mở lịch sử mọi đơn cùng số liên hệ.",
+      "ui_scope": "Tài khoản / danh sách đơn",
+      "questions": [
+        "OQ-003",
+        "OQ-013",
+        "OQ-018",
+        "OQ-020"
+      ],
+      "criteria": [
+        {
+          "id": "AC-043",
+          "kind": "positive",
+          "given": "Customer SIM-A có hai đơn đã liên kết và SIM-B có một đơn",
+          "when": "A mở lịch sử và chuyển trang hợp lệ",
+          "then": "chỉ hai đơn của A trong scope/phân trang, có đường mở chi tiết và không tổng của B"
+        },
+        {
+          "id": "AC-044",
+          "kind": "negative",
+          "given": "A thay account ID hoặc filter để đọc lịch sử B",
+          "when": "gửi truy vấn",
+          "then": "server không trả danh sách/tổng hoặc thông tin giúp suy dữ liệu của B"
+        },
+        {
+          "id": "AC-045",
+          "kind": "boundary",
+          "given": "tài khoản mới chưa có đơn nhưng dùng chung số liên hệ với hồ sơ khác",
+          "when": "mở lịch sử",
+          "then": "hiện rỗng theo ownership có căn cứ, không tự gộp đơn; lỗi nguồn vẫn phải báo riêng"
+        }
+      ]
+    },
+    {
+      "id": "US-016",
+      "title": "Theo dõi một đơn đã chứng minh quyền",
+      "roles": [
+        "Customer",
+        "Guest"
+      ],
+      "story": {
+        "as_a": "a shopper",
+        "want": "view the confirmed contents and progress of my order",
+        "so_that": "understand what is known and what is still pending"
+      },
+      "vi": "Khách xem snapshot, timeline và trạng thái đơn/tiền/giao được phép của một đơn thuộc quyền.",
+      "fr": [
+        "FR-014",
+        "FR-029",
+        "FR-028"
+      ],
+      "uc": [
+        "UC-013"
+      ],
+      "local_rules": [
+        {
+          "uc": "UC-013",
+          "number": 1
+        },
+        {
+          "uc": "UC-013",
+          "number": 2
+        },
+        {
+          "uc": "UC-013",
+          "number": 3
+        }
+      ],
+      "actions": [
+        "order.read_scope"
+      ],
+      "entry": "Customer own hoặc Guest proof từng đơn khi policy đủ; chỉ field khách cần, không raw tài chính/ghi chú nội bộ.",
+      "ui_scope": "Chi tiết đơn / tiến độ",
+      "questions": [
+        "OQ-003",
+        "OQ-011",
+        "OQ-013",
+        "OQ-018",
+        "OQ-020"
+      ],
+      "criteria": [
+        {
+          "id": "AC-046",
+          "kind": "positive",
+          "given": "SIM-ORDER-A chốt450k, catalogue sau470k; giao Delivered nhưng COD chưa xác nhận về",
+          "when": "chủ thể đủ quyền mở chi tiết",
+          "then": "giữ snapshot450k, tách trạng thái giao/tiền và nêu mốc có nguồn"
+        },
+        {
+          "id": "AC-047",
+          "kind": "negative",
+          "given": "Guest chỉ biết order ID/số điện thoại hoặc Customer đổi sang đơn khác",
+          "when": "tra đơn",
+          "then": "không lộ chi tiết/PII hoặc mở mọi đơn cùng liên hệ"
+        },
+        {
+          "id": "AC-048",
+          "kind": "boundary",
+          "given": "nguồn giao chậm/trái nhau hoặc chỉ có mốc ghi chưa biết mốc thực",
+          "when": "làm mới timeline",
+          "then": "giữ nguồn/điểm chưa rõ, không bịa giờ giao/paid/Cancelled hoặc thay mốc thực bằng giờ nhập"
+        }
+      ]
+    },
+    {
+      "id": "US-017",
+      "title": "Gửi yêu cầu hủy và biết kết quả",
+      "roles": [
+        "Customer",
+        "Guest"
+      ],
+      "story": {
+        "as_a": "a shopper",
+        "want": "request cancellation and see its confirmed or pending outcome",
+        "so_that": "avoid assuming a shipment has stopped before it is verified"
+      },
+      "vi": "Khách gửi đề nghị hủy và phân biệt đã tiếp nhận, đã xác minh hủy hoặc còn chờ chặn giao.",
+      "fr": [
+        "FR-015",
+        "FR-010",
+        "FR-018"
+      ],
+      "uc": [
+        "UC-017"
+      ],
+      "local_rules": [
+        {
+          "uc": "UC-017",
+          "number": 1
+        },
+        {
+          "uc": "UC-017",
+          "number": 2
+        },
+        {
+          "uc": "UC-017",
+          "number": 3
+        }
+      ],
+      "actions": [
+        "cancel.request"
+      ],
+      "entry": "Đơn own/proven, đúng policy/mốc; khách chỉ gửi yêu cầu, không tự quyết định/nhả tồn/khôi phục lượt/hoàn.",
+      "ui_scope": "Chi tiết đơn / đề nghị hủy",
+      "questions": [
+        "OQ-001",
+        "OQ-004",
+        "OQ-007",
+        "OQ-010",
+        "OQ-013",
+        "OQ-014",
+        "OQ-019"
+      ],
+      "criteria": [
+        {
+          "id": "AC-049",
+          "kind": "positive",
+          "given": "SIM-CANCEL-A thuộc khách và cho phép tiếp nhận đề nghị",
+          "when": "khách gửi yêu cầu hủy hợp lệ",
+          "then": "nhận tham chiếu/trạng thái đề nghị và đường xem kết quả, chưa khẳng định Cancelled từ request"
+        },
+        {
+          "id": "AC-050",
+          "kind": "negative",
+          "given": "khách đổi order ID sang đơn B hoặc Guest chưa đủ proof",
+          "when": "gửi hủy",
+          "then": "không lộ hoặc thay đơn B và không dùng số điện thoại đơn thuần làm quyền"
+        },
+        {
+          "id": "AC-051",
+          "kind": "boundary",
+          "given": "carrier chỉ ACK yêu cầu chặn, hàng có thể đã bàn giao",
+          "when": "khách xem kết quả hủy",
+          "then": "hiện chờ xác minh có nguồn, không tự Cancelled/nhả phần đã xuất/hoàn tiền hoặc hứa đã chặn"
+        }
+      ]
+    },
+    {
+      "id": "US-018",
+      "title": "Gửi và theo dõi yêu cầu trả hàng",
+      "roles": [
+        "Customer",
+        "Guest"
+      ],
+      "story": {
+        "as_a": "a shopper",
+        "want": "submit and follow my return request",
+        "so_that": "receive a reasoned decision without losing my case history"
+      },
+      "vi": "Khách gửi và xem case trả hàng của mình, kể cả bị từ chối hoặc đang chờ kiểm nhận.",
+      "fr": [
+        "FR-020"
+      ],
+      "uc": [
+        "UC-018"
+      ],
+      "local_rules": [
+        {
+          "uc": "UC-018",
+          "number": 1
+        },
+        {
+          "uc": "UC-018",
+          "number": 3
+        }
+      ],
+      "actions": [
+        "return.request",
+        "return.read_scope"
+      ],
+      "entry": "Chỉ trả hàng/tiếp nhận core; workflow đổi size đầy đủ FR-021 vẫn sau core. Thời hạn/phí/eligibility chưa chốt không tự hứa.",
+      "ui_scope": "Hậu mãi / case trả hàng",
+      "questions": [
+        "OQ-007",
+        "OQ-010",
+        "OQ-018"
+      ],
+      "criteria": [
+        {
+          "id": "AC-052",
+          "kind": "positive",
+          "given": "SIM-RETURN-A gắn đơn/dòng thuộc khách, dữ liệu đủ để tiếp nhận",
+          "when": "gửi và đọc lại case đúng quyền",
+          "then": "case có tham chiếu, yêu cầu/lý do và tình trạng xử lý phù hợp, không mất lịch sử khi bị từ chối"
+        },
+        {
+          "id": "AC-053",
+          "kind": "negative",
+          "given": "khách tự khai eligible=true hoặc yêu cầu vượt phần có thể xét",
+          "when": "gửi đề nghị",
+          "then": "không nhận cờ client làm quyết định; nêu phần bị từ chối/chờ kiểm và giữ dấu vết yêu cầu đúng phạm vi"
+        },
+        {
+          "id": "AC-054",
+          "kind": "boundary",
+          "given": "nguồn carrier/ảnh báo hàng quay về nhưng kho chưa xác minh nhận và kiểm",
+          "when": "khách xem case",
+          "then": "thể hiện chờ kiểm nhận; không gọi đã nhận đủ/sẵn bán hoặc đã hoàn tiền"
+        }
+      ]
+    },
+    {
+      "id": "US-019",
+      "title": "Gửi đề nghị hoàn tiền từ case của mình",
+      "roles": [
+        "Customer",
+        "Guest"
+      ],
+      "story": {
+        "as_a": "a shopper",
+        "want": "submit a refund request linked to my own case",
+        "so_that": "have the request assessed by an authorized person"
+      },
+      "vi": "Khách đề nghị hoàn gắn case/khoản tham chiếu; chỉ nhận kết quả tiếp nhận, việc duyệt/chạy hoàn thuộc người đủ quyền.",
+      "fr": [
+        "FR-022"
+      ],
+      "uc": [
+        "UC-018",
+        "UC-019"
+      ],
+      "local_rules": [
+        {
+          "uc": "UC-019",
+          "number": 2
+        },
+        {
+          "uc": "UC-019",
+          "number": 1
+        },
+        {
+          "uc": "UC-018",
+          "number": 3
+        }
+      ],
+      "actions": [
+        "refund.request"
+      ],
+      "entry": "Điểm vào là case own của UC-018; UC-019 là bước xử lý nội bộ của Manager. Không suy quyền khách duyệt/chạy hoặc đọc raw hồ sơ tiền từ liên kết UC.",
+      "ui_scope": "Hậu mãi / đề nghị hoàn",
+      "questions": [
+        "OQ-007",
+        "OQ-018",
+        "OQ-019"
+      ],
+      "criteria": [
+        {
+          "id": "AC-055",
+          "kind": "positive",
+          "given": "SIM-CASE-A là case own và khách có căn cứ tham chiếu khoản cần xét",
+          "when": "gửi số đề nghị/lý do hợp lệ",
+          "then": "nhận tham chiếu/kết quả tiếp nhận để chờ xét, không hiển thị đã hoàn chỉ từ việc gửi"
+        },
+        {
+          "id": "AC-056",
+          "kind": "negative",
+          "given": "Customer gửi thêm approve=true hoặc gọi thực hiện hoàn",
+          "when": "server nhận yêu cầu",
+          "then": "không cấp approve/execute hoặc ghi tiền hoàn thành công; quyền chỉ đề nghị"
+        },
+        {
+          "id": "AC-057",
+          "kind": "boundary",
+          "given": "nguồn tiền hoặc kết quả lần gửi trước chưa rõ",
+          "when": "khách tra/gửi lại cùng đề nghị",
+          "then": "tra cùng tham chiếu và giữ chờ nguồn, không hoàn lặp hoặc gán tiền chưa rõ thành0 chắc chắn"
+        }
+      ]
+    },
+    {
+      "id": "US-020",
+      "title": "Phản ánh tranh lệch giao nhận",
+      "roles": [
+        "Customer",
+        "Guest"
+      ],
+      "story": {
+        "as_a": "a shopper",
+        "want": "report that delivery information conflicts with what I received",
+        "so_that": "have both sources reviewed through a traceable case"
+      },
+      "vi": "Khách phản ánh chưa nhận dù hệ thống có nguồn báo đã giao và theo dõi việc kiểm đúng case của mình.",
+      "fr": [
+        "FR-032",
+        "FR-028"
+      ],
+      "uc": [
+        "UC-027"
+      ],
+      "local_rules": [
+        {
+          "uc": "UC-027",
+          "number": 1
+        },
+        {
+          "uc": "UC-027",
+          "number": 2
+        },
+        {
+          "uc": "UC-027",
+          "number": 3
+        }
+      ],
+      "actions": [
+        "dispute.request"
+      ],
+      "entry": "Chỉ đơn đã chứng minh quyền; phản ánh không tự là bằng chứng hủy/hoàn. Người kết luận và tác động hậu mãi có capability riêng.",
+      "ui_scope": "Chi tiết đơn / phản ánh giao nhận",
+      "questions": [
+        "OQ-011",
+        "OQ-020"
+      ],
+      "criteria": [
+        {
+          "id": "AC-058",
+          "kind": "positive",
+          "given": "SIM-DELIVERY-A có nguồn Delivered nhưng khách own nói chưa nhận",
+          "when": "gửi phản ánh hợp lệ",
+          "then": "case giữ cả phản ánh và nguồn gốc, có người/việc kiểm và tham chiếu, không tự bác khách"
+        },
+        {
+          "id": "AC-059",
+          "kind": "negative",
+          "given": "người chưa chứng minh ownership gửi claim để xin dữ liệu đơn",
+          "when": "gửi hoặc mở case",
+          "then": "không lộ dữ liệu đích hoặc dùng claim thay proof"
+        },
+        {
+          "id": "AC-060",
+          "kind": "boundary",
+          "given": "sự kiện giao được gửi lại/trễ và giờ giao thực chưa rõ",
+          "when": "bổ sung nguồn vào cùng phản ánh",
+          "then": "không nhân case/tác động tiền, không xóa một phía hoặc dùng giờ nhập giả giờ giao"
+        }
+      ]
     }
   ]
 }
