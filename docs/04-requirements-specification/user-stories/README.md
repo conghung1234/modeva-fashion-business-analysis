@@ -5,7 +5,7 @@
 | Document ID | DOC-SPEC-038 |
 | Phần / ngày | P04-05/06 / 2026-12-20 |
 | Trạng thái | Draft/Proposed; mô phỏng phục vụ học tập |
-| Hiện có | 34/40 stories, 102 AC canonical dự thảo |
+| Hiện có | 40/40 stories, 120 AC canonical dự thảo |
 
 [AC Gherkin chung](../ACCEPTANCE_CRITERIA.md) · [UC](../use-cases/README.md) · [Nguồn JSON](../web-core-stories.json).
 
@@ -49,3 +49,9 @@ BRL canonical chưa có: từng story dẫn đúng rule UC/Rn và ghi Planned, k
 | [US-032 — Thực hiện và tra hoàn mô phỏng](US-032.md) | Store Manager | FR-022 | UC-019 | Hoàn mock / kết quả xử lý |
 | [US-033 — Nhận kho và phân loại hàng](US-033.md) | Warehouse Staff, Store Manager | FR-023, FR-025, FR-028 | UC-020 | Nhập kho / kiểm nhận |
 | [US-034 — Kiểm kê và đề nghị điều chỉnh](US-034.md) | Warehouse Staff, Store Manager | FR-024, FR-025 | UC-021 | Kiểm kê / đề nghị lệch |
+| [US-035 — Duyệt và áp điều chỉnh có căn cứ](US-035.md) | Store Manager | FR-024, FR-025 | UC-021 | Kiểm kê / xét và áp điều chỉnh |
+| [US-036 — Quản lý khuyến mãi và quota core](US-036.md) | Store Manager | FR-019, FR-017, FR-018 | UC-022 | Quản trị ưu đãi / mã core |
+| [US-037 — Ghi thu quầy và đối soát COD](US-037.md) | Sales Staff, Store Manager | FR-012, FR-026, FR-028 | UC-023, UC-026 | Thu mock / đối soát COD |
+| [US-038 — Bán tại quầy bằng nguồn chung](US-038.md) | Sales Staff, Store Manager | FR-011, FR-012, FR-006, FR-010, FR-017, FR-018, FR-028 | UC-026 | POS / kết quả bán quầy |
+| [US-039 — Xem báo cáo và tra dòng nguồn](US-039.md) | Store Manager, Sales Staff | FR-027, FR-028 | UC-024, UC-023 | Báo cáo core / dòng nguồn |
+| [US-040 — Quản trị nhân viên và tập quyền](US-040.md) | Admin, Store Manager | FR-030 | UC-025 | Quản trị nhân viên / quyền |

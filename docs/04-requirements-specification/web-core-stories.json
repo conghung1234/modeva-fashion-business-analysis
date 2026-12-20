@@ -2312,6 +2312,433 @@
           "then": "giữ mốc/chuyển động để xét lại, không điều chỉnh ép khớp số đếm cũ hoặc giải phóng R sai"
         }
       ]
+    },
+    {
+      "id": "US-035",
+      "title": "Duyệt và áp điều chỉnh có căn cứ",
+      "roles": [
+        "Store Manager"
+      ],
+      "story": {
+        "as_a": "a stock adjustment approver",
+        "want": "approve or apply a supported adjustment within my capability",
+        "so_that": "correct a verified discrepancy without concealing history"
+      },
+      "vi": "Manager xét nguyên nhân/bằng chứng và chỉ áp quyết định đủ điều kiện, không sửa total tùy ý.",
+      "fr": [
+        "FR-024",
+        "FR-025"
+      ],
+      "uc": [
+        "UC-021"
+      ],
+      "local_rules": [
+        {
+          "uc": "UC-021",
+          "number": 1
+        },
+        {
+          "uc": "UC-021",
+          "number": 2
+        },
+        {
+          "uc": "UC-021",
+          "number": 3
+        }
+      ],
+      "actions": [
+        "inventory.adjust_approve",
+        "inventory.adjust_apply"
+      ],
+      "entry": "Quyền approve/apply và reviewer khi cần phải hợp lệ theo người thật; thiếu thì chờ. Không tự đặt hạn mức hoặc tạo reviewer mới.",
+      "ui_scope": "Kiểm kê / xét và áp điều chỉnh",
+      "questions": [
+        "OQ-006",
+        "OQ-010",
+        "OQ-011"
+      ],
+      "criteria": [
+        {
+          "id": "AC-103",
+          "kind": "positive",
+          "given": "SIM-ADJ có nguồn lệch, quyết định và authority/reviewer phù hợp",
+          "when": "người đúng capability áp rồi nhận lại cùng operation",
+          "then": "chỉ một journal/effect, giữ trước/sau/lý do và nguồn kiểm"
+        },
+        {
+          "id": "AC-104",
+          "kind": "negative",
+          "given": "người đếm hoặc owner hai account chưa đủ separation-of-duties",
+          "when": "yêu cầu duyệt/áp",
+          "then": "không coi hai account là hai người hoặc tự cấp quyền để thông luồng"
+        },
+        {
+          "id": "AC-105",
+          "kind": "boundary",
+          "given": "bản/mốc lượng đã đổi hoặc ghi điều chỉnh bất định",
+          "when": "tra trước áp tiếp",
+          "then": "không chỉnh lần hai cho số khớp mong muốn, giữ operation và phần cần đối chiếu"
+        }
+      ]
+    },
+    {
+      "id": "US-036",
+      "title": "Quản lý khuyến mãi và quota core",
+      "roles": [
+        "Store Manager"
+      ],
+      "story": {
+        "as_a": "a promotion manager",
+        "want": "maintain the core coupon conditions and usage rules",
+        "so_that": "publish explainable offers without rewriting old orders"
+      },
+      "vi": "Manager đủ authority tạo/sửa/ngừng ưu đãi core, xét usage/khôi phục theo nguồn; chưa full stacking.",
+      "fr": [
+        "FR-019",
+        "FR-017",
+        "FR-018"
+      ],
+      "uc": [
+        "UC-022"
+      ],
+      "local_rules": [
+        {
+          "uc": "UC-022",
+          "number": 1
+        },
+        {
+          "uc": "UC-022",
+          "number": 2
+        }
+      ],
+      "actions": [
+        "promotion.configure",
+        "promotion.restore_assess",
+        "price.preview"
+      ],
+      "entry": "Core một mã cấp đơn và tương thích giảm sản phẩm đủ rule; thiếu phí/rounding/quota policy thì nháp/chờ, không tự activate.",
+      "ui_scope": "Quản trị ưu đãi / mã core",
+      "questions": [
+        "OQ-004",
+        "OQ-006",
+        "OQ-019"
+      ],
+      "criteria": [
+        {
+          "id": "AC-106",
+          "kind": "positive",
+          "given": "SIM-PROMO400k có rule15% cap50k đủ nguồn và quyền",
+          "when": "lưu/công bố rồi preview",
+          "then": "giảm50k cho350k trước phí khác nếu có, chưa dùng lượt và đơn cũ giữ snapshot"
+        },
+        {
+          "id": "AC-107",
+          "kind": "negative",
+          "given": "Admin chỉ technical hoặc cấu hình chưa đủ rule/authority",
+          "when": "yêu cầu activate/khôi phục usage",
+          "then": "không công bố hoặc reset lượt để bỏ qua điều kiện"
+        },
+        {
+          "id": "AC-108",
+          "kind": "boundary",
+          "given": "quota còn một, có cam kết đồng thời và chương trình đang bị sửa/ngừng",
+          "when": "xét theo bản/nguồn",
+          "then": "không vượt/reset usage hoặc đổi giá đơn đã chốt, khôi phục chỉ theo kết quả/policy một lần"
+        }
+      ]
+    },
+    {
+      "id": "US-037",
+      "title": "Ghi thu quầy và đối soát COD",
+      "roles": [
+        "Sales Staff",
+        "Store Manager"
+      ],
+      "story": {
+        "as_a": "a payment operations employee",
+        "want": "record sourced mock collections and reconcile COD",
+        "so_that": "separate obligations from money the store has actually verified"
+      },
+      "vi": "Sales ghi thu mock trong scope; COD/đối soát C cần authority riêng và nguồn, không coi giao là tiền đã về.",
+      "fr": [
+        "FR-012",
+        "FR-026",
+        "FR-028"
+      ],
+      "uc": [
+        "UC-023",
+        "UC-026"
+      ],
+      "local_rules": [
+        {
+          "uc": "UC-023",
+          "number": 1
+        },
+        {
+          "uc": "UC-023",
+          "number": 2
+        },
+        {
+          "uc": "UC-023",
+          "number": 3
+        },
+        {
+          "uc": "UC-026",
+          "number": 2
+        }
+      ],
+      "actions": [
+        "cash.record_mock",
+        "cod.record_evidence",
+        "money.reconcile"
+      ],
+      "entry": "W ghi thu quầy khác C ghi COD/đối soát; không được tự hoàn hay sửa event gốc. Các mốc thực/ghi và khoản có ID riêng.",
+      "ui_scope": "Thu mock / đối soát COD",
+      "questions": [
+        "OQ-005",
+        "OQ-006",
+        "OQ-011",
+        "OQ-019"
+      ],
+      "criteria": [
+        {
+          "id": "AC-109",
+          "kind": "positive",
+          "given": "SIM-COD D1 giao, D3 gross350k/phí25k/net325k và nguồn đủ",
+          "when": "người được cấp đối soát",
+          "then": "giữ các mốc/khoản riêng, net325k không cộng gross+net thành675k hoặc giao thành đã thu"
+        },
+        {
+          "id": "AC-110",
+          "kind": "negative",
+          "given": "nhân viên có quyền ghi cash nhưng chưa có authority COD/reconcile",
+          "when": "gửi đối soát hoặc sửa MoneyEvent",
+          "then": "từ chối phần ngoài quyền, giữ lịch sử gốc"
+        },
+        {
+          "id": "AC-111",
+          "kind": "boundary",
+          "given": "settlement lặp hoặc hai khoản thật khác ID cùng số tiền",
+          "when": "đối chiếu",
+          "then": "lặp không thêm tiền; hai khoản thật không tự gộp; thiếu nguồn giữ pending thay0"
+        }
+      ]
+    },
+    {
+      "id": "US-038",
+      "title": "Bán tại quầy bằng nguồn chung",
+      "roles": [
+        "Sales Staff",
+        "Store Manager"
+      ],
+      "story": {
+        "as_a": "a sales employee",
+        "want": "complete a counter sale using the shared order stock and price rules",
+        "so_that": "serve walk-in shoppers without a separate inventory ledger"
+      },
+      "vi": "Ca quầy thuận lợi có thể ẩn danh hợp lệ, dùng chung nguồn SKU/giá/quota/đơn và giữ kết quả thu/giao có căn cứ.",
+      "fr": [
+        "FR-011",
+        "FR-012",
+        "FR-006",
+        "FR-010",
+        "FR-017",
+        "FR-018",
+        "FR-028"
+      ],
+      "uc": [
+        "UC-026"
+      ],
+      "local_rules": [
+        {
+          "uc": "UC-026",
+          "number": 1
+        },
+        {
+          "uc": "UC-026",
+          "number": 2
+        },
+        {
+          "uc": "UC-026",
+          "number": 3
+        }
+      ],
+      "actions": [
+        "order.create",
+        "cash.record_mock",
+        "fulfillment.handoff",
+        "price.preview"
+      ],
+      "entry": "Không hứa offline hoặc ép account/carrier/reviewer cho ca thường lệ; ẩn danh không bịa ID né quota.",
+      "ui_scope": "POS / kết quả bán quầy",
+      "questions": [
+        "OQ-001",
+        "OQ-002",
+        "OQ-003",
+        "OQ-004",
+        "OQ-005",
+        "OQ-006",
+        "OQ-011",
+        "OQ-014",
+        "OQ-019"
+      ],
+      "criteria": [
+        {
+          "id": "AC-112",
+          "kind": "positive",
+          "given": "SIM-POS đơn250k, khách đưa mock300k/trả50k và SKU/quyền đủ",
+          "when": "chốt và giao quầy có nguồn",
+          "then": "áp250k, một đơn/snapshot và một effect xuất/giữ; không cộng nhận/trả thành350k"
+        },
+        {
+          "id": "AC-113",
+          "kind": "negative",
+          "given": "nhân viên bịa customer ID né quota hoặc giữ sổ tồn POS riêng",
+          "when": "gửi chốt",
+          "then": "không tạo cam kết trái policy/nguồn, không mặc định quầy thắng online"
+        },
+        {
+          "id": "AC-114",
+          "kind": "boundary",
+          "given": "online tranh SKU cuối hoặc response thu/giao bị mất",
+          "when": "tra ý định gốc trước làm tiếp",
+          "then": "không hai cam kết thắng hoặc thu/giao/nhả thêm khi kết quả chưa rõ"
+        }
+      ]
+    },
+    {
+      "id": "US-039",
+      "title": "Xem báo cáo và tra dòng nguồn",
+      "roles": [
+        "Store Manager",
+        "Sales Staff"
+      ],
+      "story": {
+        "as_a": "a reporting user",
+        "want": "view core totals with their source rows and data coverage",
+        "so_that": "explain discrepancies without hiding missing information"
+      },
+      "vi": "Người đúng scope xem số bán/hủy/hoàn/tiền và truy nguồn theo grain/kỳ/as-of; chưa dashboard/export mở rộng.",
+      "fr": [
+        "FR-027",
+        "FR-028"
+      ],
+      "uc": [
+        "UC-024",
+        "UC-023"
+      ],
+      "local_rules": [
+        {
+          "uc": "UC-024",
+          "number": 1
+        },
+        {
+          "uc": "UC-023",
+          "number": 3
+        }
+      ],
+      "actions": [
+        "report.view_drilldown"
+      ],
+      "entry": "Manager domain, Sales C chỉ phần được cấp; định nghĩa/cutoff/timezone chưa chốt thì không tự ra số chốt cuối hoặc chuẩn kế toán pháp định.",
+      "ui_scope": "Báo cáo core / dòng nguồn",
+      "questions": [
+        "OQ-005",
+        "OQ-006",
+        "OQ-011",
+        "OQ-012"
+      ],
+      "criteria": [
+        {
+          "id": "AC-115",
+          "kind": "positive",
+          "given": "SIM-REPORT một đơn hai dòng hàng, một khoản thu350k và nguồn đủ",
+          "when": "tổng hợp theo grain/filter/kỳ rồi mở nguồn",
+          "then": "tiền vẫn350k, có nguồn/coverage/as-of đúng quyền và mốc thực/ghi phân biệt"
+        },
+        {
+          "id": "AC-116",
+          "kind": "negative",
+          "given": "Sales chưa được cấp dữ liệu toàn shop hoặc quyền export",
+          "when": "đọc scope khác/yêu cầu file",
+          "then": "không lộ dữ liệu/file ngoài quyền, quyền đọc không tự quyền tải"
+        },
+        {
+          "id": "AC-117",
+          "kind": "boundary",
+          "given": "query lỗi, nguồn thiếu hoặc sự kiện tiền về muộn sau kỳ",
+          "when": "đọc báo cáo",
+          "then": "missing/pending khác0, giữ as-of/kỳ/bản có nguồn thay sửa lịch sử hoặc báo chốt cuối giả"
+        }
+      ]
+    },
+    {
+      "id": "US-040",
+      "title": "Quản trị nhân viên và tập quyền",
+      "roles": [
+        "Admin",
+        "Store Manager"
+      ],
+      "story": {
+        "as_a": "a technical identity administrator",
+        "want": "maintain authorized staff accounts and scoped grants",
+        "so_that": "enforce current responsibilities while retaining audit history"
+      },
+      "vi": "Admin technical quản identity/grant được cấp; Manager chỉ ủy quyền giới hạn, không suy quyền nghiệp vụ từ tên role.",
+      "fr": [
+        "FR-030"
+      ],
+      "uc": [
+        "UC-025"
+      ],
+      "local_rules": [
+        {
+          "uc": "UC-025",
+          "number": 1
+        },
+        {
+          "uc": "UC-025",
+          "number": 2
+        },
+        {
+          "uc": "UC-025",
+          "number": 3
+        }
+      ],
+      "actions": [
+        "staff.manage_identity",
+        "role.manage_grant",
+        "account.inspect_scope",
+        "audit.read_scope"
+      ],
+      "entry": "Giữ sáu role và owner+5 nhân viên; ORD là subset Sales. Không self-elevation, không xóa dấu vết actor cũ hoặc mặc định Admin duyệt tiền/kho.",
+      "ui_scope": "Quản trị nhân viên / quyền",
+      "questions": [
+        "OQ-006"
+      ],
+      "criteria": [
+        {
+          "id": "AC-118",
+          "kind": "positive",
+          "given": "SIM-E05 dùng Order Ops thuộc Sales và người quản có capability đúng phạm vi",
+          "when": "cấp/thu đúng nhiệm vụ có nguồn",
+          "then": "chỉ grant đã được phép, giữ audit/actor history, không thêm role/headcount"
+        },
+        {
+          "id": "AC-119",
+          "kind": "negative",
+          "given": "client tự gán role hoặc Admin chỉ technical gọi approve refund/adjustment",
+          "when": "server kiểm capability/business authority",
+          "then": "không tự có quyền kinh doanh từ Admin hoặc nâng quyền qua UI grant"
+        },
+        {
+          "id": "AC-120",
+          "kind": "boundary",
+          "given": "quyền bị thu giữa phiên hoặc cùng owner dùng hai account làm reviewer",
+          "when": "thực hiện action nhạy cảm tiếp",
+          "then": "server kiểm quyền/người hiện hành, không bypass hoặc giả reviewer độc lập"
+        }
+      ]
     }
   ]
 }
