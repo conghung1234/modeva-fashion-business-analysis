@@ -1,6 +1,14 @@
 # Tiến độ MODEVA
 
-Ngày cập nhật: 2026-12-20. **P05-04 đủ đầu ra core và review nội bộ**, xem [review](docs/project-control/REVIEW_P05_04.md). Ab253be9/B1686ebb/C696b82c đã kiểm/push/main khớp; D README/review/tracking sau kiểm. Bước tiếp là P06-01 thiết kế hệ thống, chưa tự thực hiện/app/deploy.
+Ngày cập nhật: 2026-12-20. **P06-01 đủ đầu ra core và review nội bộ**, xem [kiến trúc](docs/06-system-design/SYSTEM_ARCHITECTURE.md), [DFD](diagrams/dfd/README.md), [review](docs/project-control/REVIEW_P06_01.md). A4853aa5/B5539a65 đã kiểm/push/main khớp; C README/SRS/review/tracking commit sau kiểm, mã cuối tra Git log/remote. Bước tiếp P06-02 dữ liệu MongoDB, chưa thực hiện/app/UI/DB/report query/deploy.
+
+## P06-01 — Điểm bàn giao mới nhất
+
+Theo DEC-088/089, thiết kế một ứng dụng Next.js/TypeScript + Node.js + MongoDB Node.js driver, dự kiến Vercel/Atlas; ưu tiên đơn giản và sớm tới UI đẹp/dễ dùng/đủ core. Thay hướng PostgreSQL/Prisma ở snapshot cũ, không sửa master prompt/nguồn nghiệp vụ. DOC-SPEC-098 gồm context/architecture/component/deployment, trách nhiệm5 nhóm module, transaction/intent/quyền server/unknown, ràng buộc15 NFR và nguồn chính thức đã tra.
+
+DFD giữ12 cổng/chiều CTX-001, core projection có refinement rõ và không kéo FR ngoài core vào. Level0 gồm5 tiến trình/5 kho logic/6 nhóm ngoài,51 luồng (23 ngoài/7 nội bộ/21 kho) trên3 trang bổ sung; Level1 chỉ mở2.0,3 tiến trình con/18 luồng, cân bằng15 cổng cha theo endpoint/chiều/từng payload. Tổng8 view có nguồn JSON/Mermaid và16 SVG/PNG; renderer source-view/coverage/XML/nhãn và6 negative source guards Passed, đã mở hình rà bố cục. Đây là kiểm tài liệu, không test sản phẩm.
+
+SRS giữ đoạn stack P04 như nguồn lịch sử, thêm note từ renderer chỉ rõ MongoDB hiện hành; README Anh-Việt/ID allocation/Plan/TASKS/NEXT_STEPS đồng bộ. Nguồn80 yêu cầu/27 UC/40 US/120 AC/38 BRL/quyền/RTM/Excel/CTX-UML-BPMN cũ/24 OQ giữ nguyên; NFR010/011 quantitative và15 nhánh thiếu rule trực tiếp vẫn mở theo review. P06-02 khi được giao chỉ thiết kế document/quan hệ MongoDB/Class/từ điển field/CRUD; chưa code hoặc tự đi tiếp. Các mục sau là snapshot lịch sử.
 
 ## P05-04 — Điểm bàn giao mới nhất
 

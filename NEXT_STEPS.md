@@ -1,6 +1,24 @@
 # Điểm tiếp tục
 
-**Bàn giao hiện hành: P05-04 đã đủ đầu ra core/review nội bộ, kết thúc hồ sơ phân tích Phase5 theo ưu tiên hiện tại.** [10 chỉ số/2 snapshot](docs/05-business-rules/REPORTING_METRICS.md), [Business Rules Review](docs/05-business-rules/BUSINESS_RULES_REVIEW.md), [review lượt](docs/project-control/REVIEW_P05_04.md). Ab253be9/B1686ebb/C696b82c đã push/local-remote khớp; D README/review/tracking sau kiểm, mã cuối tra Git log/remote. Các mục dưới phần lịch sử không phải trạng thái hiện hành.
+**Bàn giao hiện hành: P06-01 đủ kiến trúc/DFD core và review nội bộ.** [System Architecture](docs/06-system-design/SYSTEM_ARCHITECTURE.md), [DFD/từ điển](diagrams/dfd/README.md), [review lượt](docs/project-control/REVIEW_P06_01.md). A4853aa5/B5539a65 đã push riêng, HEAD/remote main khớp sau mỗi nhóm. C README/SRS/review/tracking sau kiểm, mã cuối tra Git log/remote. Các phần lịch sử bên dưới không phải trạng thái hiện hành.
+
+Theo gợi ý MongoDB của người dùng và ưu tiên đơn giản/đẩy nhanh/đủ nghiệp vụ để sớm tới UI đẹp/dễ dùng, thiết kế hiện hành là một ứng dụng Next.js/TypeScript + Node.js + MongoDB Node.js driver, đề xuất Vercel/Atlas. Thay định hướng PostgreSQL/Prisma ở snapshot cũ; chưa cần NestJS riêng, microservices, Redis hoặc queue. Chưa chọn/cài phiên bản, tạo tài khoản dịch vụ hoặc deploy. SRS giữ nguồn master-stack P04 và thêm note DEC-088 từ renderer; không sửa master prompt.
+
+Nguồn4 hình kiến trúc: diagrams/architecture/core-design.json. Nguồn DFD: diagrams/dfd/core-flows.json. Sinh/kiểm bằng `python -X utf8 scripts/design_diagrams.py --write` / `--check`;8 view có8 Mermaid/8 SVG/8 PNG, từ điển README sinh cùng nguồn. SVG/PNG vẽ trực tiếp từ JSON, không claim Mermaid engine. DFD0 có3 trang bổ sung cùng mức/51 luồng; DFD1 chỉ mở2.0,18 luồng/15 cổng cha cân bằng cả endpoint/chiều/payload. D1…D5 là kho logic, không số collection bị chốt. CTX-001 gốc/UML/BPMN/Excel giữ nguyên; core projection không kéo FR ngoài core vào.
+
+**Phần tiếp P06-02, chỉ khi được giao:** docs/06-system-design/DATABASE_DESIGN.md và DATA_DICTIONARY.md, diagrams/erd/*, diagrams/uml/classes.*, cập nhật CRUD_MATRIX.md theo prompt27. Áp dụng MongoDB: mô hình document/collection và quan hệ logic, embed/reference có lý do, `_id`/business key/reference integrity/cardinality, unique/index/validation/transaction/snapshot/kiểu tiền chính xác. Các mục PK/FK/normalization của prompt phải giải thích tương đương MongoDB, không vẽ foreign key SQL đang được DB tự cưỡng chế. Xem xét toàn bộ thực thể gợi ý, nêu phần core/ngoài core/thêm-bớt; chưa chạy migration, query report, seed ứng dụng hoặc dựng UI. Chưa OpenAPI/API implementation hoặc tự chuyển P06-03.
+
+Giữ invariant Q/R/A/H/I, commit tất cả SKU/quota/snapshot/intent có điều kiện trong transaction nhiều document được deployment hỗ trợ; không standalone rồi bỏ transaction. Gọi mock sau commit, source-confirmed/local-posting/unknown khác nhau, không tự thu/hoàn/khôi phục quota/hàng từ nút bấm. Guard server theo6 role/object/field/mốc; Admin kỹ thuật không tự business approval. Guest proof/TTL/timezone/cut-off/rounding/fees/authority/reviewer/mốc Pending/Completed/Returned/POS vẫn mở. Report giữ grain/period/as-of/coverage; chưa báo cáo DB thật.
+
+Nguồn80 yêu cầu/31 core FR/27 UC/40 US/120 AC/38 BRL/RTM/24 OQ không đổi. NFR010/011 quantitative Blocked OQ-021/022 và15 nhánh thiếu BRL trực tiếp/11 FR có hướng xử lý theo review rules; FR-004 cần refinement đúng nguồn trước code. Giữ mẫu Use Case một boundary, Activity mọi final/stop ở System, Sequence1 actor+2 Boundary+1 Control+1 Entity. Không áp BCE/swimlane cho DFD. Chưa baseline/gate8/app/UI/DB/UX/UAT/deploy.
+
+Lần cấp tiếp DOC-SPEC-099/BRL-039/US-041/AC-121; Screen/API/TC/CR chính thức chưa cấp trong lượt này. Commit/push từng nhóm đã kiểm theo quyền người dùng đang có hiệu lực, không hỏi lại. Lệnh tiếp tục đề xuất:
+
+> Tiếp tục P06-02, thiết kế dữ liệu MongoDB và Class Diagram cho web core, viết gọn để sớm tới giao diện đẹp/dễ dùng; ghi rõ mô phỏng và commit, push từng phần hoàn thành.
+
+## Lịch sử bàn giao P05-04
+
+**Bàn giao tại P05-04 đã đủ đầu ra core/review nội bộ, kết thúc hồ sơ phân tích Phase5 theo ưu tiên hiện tại.** [10 chỉ số/2 snapshot](docs/05-business-rules/REPORTING_METRICS.md), [Business Rules Review](docs/05-business-rules/BUSINESS_RULES_REVIEW.md), [review lượt](docs/project-control/REVIEW_P05_04.md). Ab253be9/B1686ebb/C696b82c đã push/local-remote khớp; D README/review/tracking sau kiểm, mã cuối tra Git log/remote. Các mục dưới phần lịch sử không phải trạng thái hiện hành.
 
 Reporting Metrics viết trực tiếp10 định nghĩa, riêng block reporting-fixtures:start/end sinh từ docs/05-business-rules/reporting-fixtures.json qua scripts/reporting_pipeline.py --write/--check.2 snapshot cùng kỳ khác as-of, probes grain/duplicate/conflict/equal amounts/adjustment trùng phần/late/filter/cohort/empty/query/stock đã chạy; không reporting API/database tests. Mốc bán Proposed có source riêng, không lấy Delivered/cash làm revenue; G850k−D70k=780k,điều chỉnh175k đủ nguồn cho N605k, cash kỳ tương ứng755k là dòng riêng.
 

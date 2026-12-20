@@ -98,6 +98,6 @@ Ba trang Level 0 là ba lớp nhìn bổ sung của cùng đồ thị:23 luồng
 
 Sinh/kiểm mọi view: `python -X utf8 scripts/design_diagrams.py --write` / `--check`. SVG/PNG vẽ trực tiếp từ nguồn JSON bằng renderer của repo; Mermaid là nguồn trao đổi được sinh cùng nội dung, chưa tuyên bố chạy Mermaid engine. Checker đối chiếu chiều/endpoint/phân hoạch payload/cổng cha-con, mọi luồng có mặt đúng một lần trên bộ view từng mức, XML SVG, độ rộng nhãn và source-view.
 
-P06-01 chưa thiết kế collection/field/index hoàn chỉnh hoặc OpenAPI (P06-02), chưa thay đổi UML theo mẫu người dùng. Use Case giữ boundary/actor; Activity mọi final/stop ở System; Sequence giữ1 actor+2 Boundary+1 Control+1 Entity. Không áp ký pháp BCE/swimlane cho DFD.
+P06-01 chưa thiết kế collection/field/index hoàn chỉnh (P06-02) hoặc OpenAPI (phần API sau đó), chưa thay đổi UML theo mẫu người dùng. Use Case giữ boundary/actor; Activity mọi final/stop ở System; Sequence giữ1 actor+2 Boundary+1 Control+1 Entity. Không áp ký pháp BCE/swimlane cho DFD.
 
 24 OQ (8 partial/16 Open/0 Closed) và15 nhánh RTM thiếu BRL trực tiếp/11 FR vẫn theo [review rules](../05-business-rules/BUSINESS_RULES_REVIEW.md#issues-and-actions); FR-004 cần refinement đúng nguồn trước code. Pending/Confirmed/Completed/Returned/POS, Guest identity/TTL/window/phí/rounding/authority/reviewer còn Proposed/conditional. Có thể tiếp tục thiết kế có đánh dấu khoảng trống; chưa baseline hoặc qua gate8. **App/UI/API/DB/report query/concurrency/permission/restore/UAT/deploy: Not Run.**

@@ -97,3 +97,5 @@ P05-02 cấp DOC-SPEC-090…092 cho trạng thái đơn/payment/bảng quyết �
 P05-03 cấp DOC-SPEC-093…095 cho promotion/return/decision tables; PR-F01…19/PR-H01…03/PR-DT01…03 là nhãn cục bộ, không TC/AC/BRL mới. Giữ38 BRL, version0.4 có34 refinement link; FR-021/041 không đổi release ngoài core. Lần cấp kế tiếp DOC-SPEC-096/BRL-039/US-041/AC-121 khi có nội dung thật.
 
 P05-04 cấp DOC-SPEC-096/097 cho Reporting Metrics/Business Rules Review; RPT-01…10/REP-S1/S2/SIM-REP chỉ nhãn metric/snapshot/fixture cục bộ, khác10 KPI Phase1 và không TC/FR/BRL mới. Giữ38 BRL version0.5 có38 refinement link; không đồng nhất số link với số rule. Tiếp DOC-SPEC-098/BRL-039/US-041/AC-121 khi có nội dung thật; chưa CR chính thức.
+
+P06-01 cấp DOC-SPEC-098 cho System Architecture. CTX-001 core projection kế thừa12 cổng DF-001…012 lịch sử; hậu tố .a…d là phần payload, không cổng nghiệp vụ mới. P1…P5/1.0…5.0, D1…D5, I01…07/S01…21/C_*/L01…02 là ID cục bộ mô hình DFD; P21…23 biểu diễn2.1…2.3, không Process ID PROC hoặc collection vật lý. Không cấp Screen/API/TC hoặc CR chính thức. Tiếp DOC-SPEC-099/BRL-039/US-041/AC-121 khi có nội dung thật.

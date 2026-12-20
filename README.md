@@ -15,7 +15,7 @@ These are proposed outcomes, **not measured business improvements**. MODEVA, sta
 
 ## Current delivery
 
-**Completed internal documentation: Phase 1–3, P04-01…07 and P05-01…04 within the prioritized core scope. System design comes next. Application implementation has not started. There is no deployed website yet.**
+**Completed internal documentation: Phase 1–3, P04-01…07, P05-01…04 and P06-01 architecture/DFD within the prioritized core scope. The current design uses MongoDB and one Next.js application. Application implementation has not started. There is no deployed website yet.**
 
 | Area | Available evidence |
 |---|---|
@@ -30,6 +30,7 @@ These are proposed outcomes, **not measured business improvements**. MODEVA, sta
 | Orders and mock money | [8×8 matrix/12 guarded edges](docs/05-business-rules/ORDER_STATE_RULES.md), [payment/refund/COD](docs/05-business-rules/PAYMENT_RULES.md), [2 tables/18 money fixtures](docs/05-business-rules/ORDER_PAYMENT_DECISION_TABLES.md), [separate order/source/posting diagram](diagrams/uml/order-payment-states.md) |
 | Core promotions/returns | [Pricing/coupon/quota](docs/05-business-rules/PROMOTION_RULES.md), [eligibility/inspection/refund links](docs/05-business-rules/RETURN_REFUND_RULES.md), [3 tables/19 simulated fixtures](docs/05-business-rules/PROMOTION_RETURN_DECISION_TABLES.md); full exchange/stacking remain outside core |
 | Reporting and rule review | [10 metrics/grain/period/as-of/coverage and2 simulated snapshots](docs/05-business-rules/REPORTING_METRICS.md), [38-rule review/design handoff](docs/05-business-rules/BUSINESS_RULES_REVIEW.md); no live database reporting yet |
+| Core system design | [Architecture/components/deployment](docs/06-system-design/SYSTEM_ARCHITECTURE.md), [context](diagrams/architecture/core-context.svg), [balanced DFD Level 0/1](diagrams/dfd/README.md); editable JSON/Mermaid and SVG/PNG, no running application |
 | Review evidence | Source/coverage/link checks and internal review reports; product tests and UAT remain Not Run |
 
 Requirements remain Proposed/Needs clarification; 24 open questions are tracked. Quantitative performance/recovery targets and several business policies are not baselined. A completed document does not mean the functionality works in an application.
@@ -41,7 +42,7 @@ Requirements remain Proposed/Needs clarification; 24 open questions are tracked.
 3. [Proposed MVP and retained full scope](docs/04-requirements-specification/MVP_SCOPE.md): release boundaries and trade-offs.
 4. [SRS](docs/04-requirements-specification/SRS.md), [FRD](docs/04-requirements-specification/FRD.md) and [data dictionary](docs/04-requirements-specification/DATA_DICTIONARY.md): expected behavior and logical data.
 5. [27 use cases](docs/04-requirements-specification/use-cases/README.md), [editable diagram source](diagrams/uml/use-cases.puml) and [diagram notes](diagrams/uml/README.md): actors, main/alternative/exception flows and draft Gherkin criteria.
-6. [Permission matrix](docs/04-requirements-specification/ROLE_PERMISSION_MATRIX.md) and [P05-04 review](docs/project-control/REVIEW_P05_04.md): scope, limitations and checks actually run.
+6. [Permission matrix](docs/04-requirements-specification/ROLE_PERMISSION_MATRIX.md), [system architecture](docs/06-system-design/SYSTEM_ARCHITECTURE.md) and [P06-01 review](docs/project-control/REVIEW_P06_01.md): scope, limitations and checks actually run.
 
 The [core UI handoff](docs/04-requirements-specification/REQUIREMENT_VALIDATION.md#web-design-handoff) proposes a light fashion storefront, explicit size/color choices, clear checkout, separate order/payment/delivery information and distinct operations/Admin areas. Three simulated walkthroughs can support a future prototype presentation. There is no interactive web demo yet; policy/state decisions and trace gaps remain visible.
 
@@ -71,8 +72,8 @@ Server-side checks must cover role/capability, ownership/assignment, field, stag
 |---|---|
 | Web and application API | Next.js + TypeScript, using Node.js for server logic |
 | UI | Tailwind CSS and shadcn/ui |
-| Database and access | PostgreSQL + Prisma |
-| Demo hosting | Vercel for the web/application deployment; database hosting to be selected |
+| Database and access | MongoDB + official Node.js driver; supersedes the earlier PostgreSQL/Prisma direction |
+| Demo hosting | Vercel for Next.js and MongoDB Atlas proposed; configuration/access/limits still to verify before deployment |
 | Backend structure | Start with application/API modules in Next.js; a separate NestJS service is not currently planned |
 
 This is an implementation direction, not an installed stack or deployment claim. Versions, hosting access, constraints and costs must be checked during technical design/deployment. The demo must eventually perform real UI–API–database operations; payment/carrier behavior remains explicitly mocked. No paid service is activated here.
@@ -81,6 +82,6 @@ This is an implementation direction, not an installed stack or deployment claim.
 
 `docs/` holds business/specification/review materials; `diagrams/` holds editable models and previews; `scripts/` contains documentation generation/validation tools, **not the MODEVA application**. Edit source CSV/JSON and regenerate views; instructions are linked from each register/review. All previous source/interview content remains available in Git.
 
-Next requested part: **P04-07**, core business rules, decision/state models, validation and traceability before the later design phases. Further story/AC IDs start at US-041/AC-121. Application coding starts after the Phase 8 requirement review gate in the original sequence. Completed, checked groups are committed and pushed separately.
+Next part, when requested: **P06-02**, MongoDB document/relationship design, Class Diagram, field dictionary and CRUD refinement. Keep the core simple and prepare for attractive, usable UI design in the following steps. Further story/AC IDs start at US-041/AC-121. Application coding starts after the Phase 8 requirement review gate in the original sequence. Completed, checked groups are committed and pushed separately.
 
 To reach core web design sooner, detailed UCs for wishlist, supplier/purchasing, stock alerts, product reviews and automatic notifications are deferred explicitly. Their five source requirements remain in the catalogue/SRS/FRD; no feature or release decision was deleted. P04-04 adds42 draft Gherkin scenarios (81 total), not executed product tests.

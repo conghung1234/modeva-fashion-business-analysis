@@ -243,4 +243,11 @@ Bản ghi review/README/trạng thái là nhóm riêng sau hai nhóm nghiệp v�
 - [x] B2 snapshot/fixture/probe replay/join/as-of/filter/cohort/missing và pipeline: push1686ebb, main khớp.
 - [x] C review9 nhóm đủ38 rules, gap/actions, catalogue refinement và note BRD/MVP/SRS/FRD/PROC-014: push696b82c, main khớp.
 - [x] D README/review/ID allocation/tracking, regression/preservation/link/diff; commit/push sau kiểm, mã cuối tra Git log/remote.
-- [ ] P06-01 khi được giao:context/architecture/component/deployment/DFD0–1 core, source/SVG-PNG, chưa khởi tạo app hoặc code.
+- [x] P06-01 architecture/DFD core, xem bàn giao dưới.
+
+## P06-01 — Hoàn thành kiến trúc và DFD core
+
+- [x] A kiến trúc MongoDB đơn giản/Node.js/Next.js,4 view nguồn+SVG/PNG, nguồn chính thức/NFR/invariant: push4853aa5, main khớp.
+- [x] B DFD0 ba lớp nhìn/51 luồng và DFD1 đơn hàng/18 luồng/15 cổng cha cân bằng payload; source-view/6 guard/hình đã kiểm: push5539a65, main khớp.
+- [x] C README/SRS nguồn-view/review/ID allocation/tracking, preservation/link/diff; commit/push sau kiểm, mã cuối tra Git log/remote.
+- [ ] P06-02 khi được giao: document/quan hệ MongoDB, Class Diagram, từ điển từng field và CRUD; chưa thực hiện hoặc khởi tạo app/UI/chạy DB.

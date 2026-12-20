@@ -58,6 +58,8 @@ Giữ80 yêu cầu catalogue:10 BR/9 SHR/41 FR/15 NFR/5 TR,21 Proposed/59 Needs 
 
 Master prompt ưu tiên Next.js/TypeScript/Tailwind/shadcn-ui/PostgreSQL/Prisma/Auth.js hoặc giải pháp phù hợp/Zod/React Hook Form/Recharts/Docker Compose/Vitest hoặc Jest/Playwright/GitHub Actions. Đây là định hướng nguồn cho phase thiết kế/triển khai, **chưa chọn phiên bản/cài đặt/khẳng định tương thích** ở P04-02. Khi thay công nghệ cần decision có lý do, chưa dựng stack hoặc dịch vụ trả phí.
 
+**Cập nhật P06-01 / DEC-088:** theo gợi ý MongoDB và ưu tiên kiến trúc đơn giản của người dùng, hướng hiện hành là một ứng dụng Next.js/TypeScript, Node.js + MongoDB Node.js driver, dự kiến Vercel/Atlas; thay định hướng PostgreSQL/Prisma ở snapshot trên. [Kiến trúc hiện hành](../06-system-design/SYSTEM_ARCHITECTURE.md#architecture-decision) giữ nguyên yêu cầu nghiệp vụ/quyền/tính nhất quán; chưa cài stack, dựng UI, chạy DB/báo cáo hoặc qua gate8.
+
 Chưa có số concurrency/dataset/workload/ngưỡng response/RPO/RTO/retention được thống nhất.400 request/tháng,60 mẫu/~240 SKU và mục tiêu6h→1h là giả định, không benchmark hệ thống. Không chuyển ASM thành SLA. Không hứa bán offline, real-time carrier hoặc báo cáo pháp định.
 
 ## Giao diện ngoài và hợp đồng thông tin mức phân tích

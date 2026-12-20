@@ -15,7 +15,7 @@ Dự án **mô phỏng phục vụ học tập và portfolio Business Analyst**,
 
 ## Đã làm đến đâu?
 
-**Đã hoàn thành đầu ra và review nội bộ Phase 1–3, P04-01…07 và P05-01…04 theo phạm vi core ưu tiên. Phần tiếp là thiết kế hệ thống. Chưa lập trình ứng dụng, chưa có website được deploy.**
+**Đã hoàn thành đầu ra và review nội bộ Phase 1–3, P04-01…07, P05-01…04 và P06-01 kiến trúc/DFD theo phạm vi core ưu tiên. Thiết kế hiện hành dùng MongoDB và một ứng dụng Next.js. Chưa lập trình ứng dụng, chưa có website được deploy.**
 
 | Nhóm | Đầu ra hiện có |
 |---|---|
@@ -30,6 +30,7 @@ Dự án **mô phỏng phục vụ học tập và portfolio Business Analyst**,
 | Đơn và tiền mock | [Ma trận8×8/12 cạnh có guard](docs/05-business-rules/ORDER_STATE_RULES.md), [payment/refund/COD](docs/05-business-rules/PAYMENT_RULES.md), [2 bảng/18 fixture tiền](docs/05-business-rules/ORDER_PAYMENT_DECISION_TABLES.md), [sơ đồ tách đơn/nguồn tiền/posting](diagrams/uml/order-payment-states.md) |
 | Khuyến mãi/trả hàng core | [Giá/mã/quota](docs/05-business-rules/PROMOTION_RULES.md), [điều kiện/nhận kiểm/liên kết hoàn](docs/05-business-rules/RETURN_REFUND_RULES.md), [3 bảng/19 fixture mô phỏng](docs/05-business-rules/PROMOTION_RETURN_DECISION_TABLES.md); đổi đầy đủ/full stacking vẫn ngoài core |
 | Báo cáo và review rules | [10 chỉ số/grain/kỳ/as-of/coverage và2 snapshot mô phỏng](docs/05-business-rules/REPORTING_METRICS.md), [review38 rules/điểm bàn giao thiết kế](docs/05-business-rules/BUSINESS_RULES_REVIEW.md); chưa báo cáo chạy từ database |
+| Thiết kế hệ thống core | [Kiến trúc/component/deployment](docs/06-system-design/SYSTEM_ARCHITECTURE.md), [context](diagrams/architecture/core-context.svg), [DFD Level0/1 cân bằng](diagrams/dfd/README.md); nguồn JSON/Mermaid và SVG/PNG, chưa ứng dụng chạy |
 | Bằng chứng review | Kiểm nguồn, coverage, liên kết và biên bản nội bộ; test sản phẩm/UAT vẫn Not Run |
 
 Yêu cầu còn Proposed/Needs clarification, 24 OQ chưa đóng. Ngưỡng hiệu năng/khôi phục và một số policy chưa baseline; tài liệu hoàn thành không đồng nghĩa chức năng đã hoạt động.
@@ -41,7 +42,7 @@ Yêu cầu còn Proposed/Needs clarification, 24 OQ chưa đóng. Ngưỡng hi�
 3. [MVP và phạm vi đầy đủ được giữ lại](docs/04-requirements-specification/MVP_SCOPE.md): ranh giới phát hành, lý do và trade-off.
 4. [SRS](docs/04-requirements-specification/SRS.md), [FRD](docs/04-requirements-specification/FRD.md), [Data Dictionary](docs/04-requirements-specification/DATA_DICTIONARY.md): hành vi mong đợi và dữ liệu logic.
 5. [27 Use Case Specifications](docs/04-requirements-specification/use-cases/README.md), [nguồn UML chỉnh sửa](diagrams/uml/use-cases.puml), [hướng dẫn sơ đồ](diagrams/uml/README.md): actor, luồng chính/thay thế/ngoại lệ và Gherkin dự thảo.
-6. [Role & Permission Matrix](docs/04-requirements-specification/ROLE_PERMISSION_MATRIX.md), [Review P05-04](docs/project-control/REVIEW_P05_04.md): phạm vi quyền, kiểm đã chạy và giới hạn.
+6. [Role & Permission Matrix](docs/04-requirements-specification/ROLE_PERMISSION_MATRIX.md), [kiến trúc hệ thống](docs/06-system-design/SYSTEM_ARCHITECTURE.md), [Review P06-01](docs/project-control/REVIEW_P06_01.md): phạm vi quyền, kiểm đã chạy và giới hạn.
 
 Đầu vào thiết kế tiếp theo: [hướng giao diện web core](docs/04-requirements-specification/REQUIREMENT_VALIDATION.md#web-design-handoff) đề xuất cửa hàng sáng/thoáng, chọn size/màu rõ, checkout dễ hiểu, timeline đơn tách tiền/giao và khu vận hành/Admin riêng. Có ba hành trình mô phỏng để trình bày khi có prototype; hiện chưa là demo web tương tác. Các điều kiện state/policy và khoảng trống trace vẫn được nêu rõ.
 
@@ -71,8 +72,8 @@ Server phải kiểm role/capability, ownership/phân công, field, mốc, bản
 |---|---|
 | Web và API ứng dụng | Next.js + TypeScript, Node.js chạy logic server |
 | Giao diện | Tailwind CSS, shadcn/ui |
-| Database/truy cập dữ liệu | PostgreSQL + Prisma |
-| Hosting demo | Vercel cho web/ứng dụng; nơi đặt database sẽ chọn ở thiết kế |
+| Database/truy cập dữ liệu | MongoDB + Node.js driver chính thức; thay định hướng PostgreSQL/Prisma trước đó |
+| Hosting demo | Dự kiến Vercel cho Next.js và MongoDB Atlas; còn kiểm cấu hình/quyền/giới hạn trước deploy |
 | Cấu trúc backend | Ban đầu tổ chức module/API trong Next.js, hiện chưa dự kiến tách NestJS riêng |
 
 Đây là định hướng, chưa cài stack hoặc xác nhận deploy. Phiên bản, quyền hosting, giới hạn và chi phí sẽ kiểm ở phần thiết kế/triển khai. Demo sau này phải có luồng UI–API–database chạy thật; payment/carrier mock ghi rõ. Chưa kích hoạt dịch vụ trả phí.
@@ -81,6 +82,6 @@ Server phải kiểm role/capability, ownership/phân công, field, mốc, bản
 
 `docs/` chứa hồ sơ nghiệp vụ/đặc tả/review; `diagrams/` chứa nguồn sơ đồ và hình xem; `scripts/` là công cụ tạo/kiểm tài liệu, **chưa phải ứng dụng MODEVA**. Chỉnh CSV/JSON nguồn rồi sinh lại view theo hướng dẫn trong register/review. Toàn bộ nguồn/phỏng vấn cũ được giữ trong Git.
 
-Phần tiếp theo khi được giao là **P04-07**: rules, decision/state models, validation và traceability core trước các phần thiết kế sau. ID story/AC mới tiếp US-041/AC-121. Code ứng dụng bắt đầu sau Requirement Review Gate Phase 8 theo trình tự gốc. Mỗi nhóm hoàn thành đã kiểm được commit/push riêng.
+Phần tiếp theo khi được giao là **P06-02**: mô hình document/quan hệ MongoDB, Class Diagram, từ điển từng field và refinement CRUD. Giữ core gọn để sớm tới thiết kế giao diện đẹp/dễ dùng ở các bước sau. ID story/AC mới tiếp US-041/AC-121. Code ứng dụng bắt đầu sau Requirement Review Gate Phase 8 theo trình tự gốc. Mỗi nhóm hoàn thành đã kiểm được commit/push riêng.
 
 Để sớm tới thiết kế web core, hoãn UC chi tiết cho wishlist, NCC/đơn mua, cảnh báo tồn, review và thông báo tự động.5 FR nguồn vẫn trong catalogue/SRS/FRD, không xóa chức năng hoặc đổi release. P04-04 thêm42 scenario Gherkin dự thảo (lũy kế81), chưa phải test sản phẩm đã chạy.
