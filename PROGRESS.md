@@ -1,6 +1,16 @@
 # Tiến độ MODEVA
 
-Ngày cập nhật: 2026-12-20. **P06-01 đủ đầu ra core và review nội bộ**, xem [kiến trúc](docs/06-system-design/SYSTEM_ARCHITECTURE.md), [DFD](diagrams/dfd/README.md), [review](docs/project-control/REVIEW_P06_01.md). A4853aa5/B5539a65 đã kiểm/push/main khớp; C README/SRS/review/tracking commit sau kiểm, mã cuối tra Git log/remote. Bước tiếp P06-02 dữ liệu MongoDB, chưa thực hiện/app/UI/DB/report query/deploy.
+Ngày cập nhật: 2026-12-20. **P06-02 đủ đầu ra core và review nội bộ**, xem [dữ liệu MongoDB](docs/06-system-design/DATABASE_DESIGN.md), [ERD/Class](diagrams/erd/README.md), [review](docs/project-control/REVIEW_P06_02.md). A3dfa978/B72877b8 đã kiểm/push/main khớp; C README/review/tracking commit sau kiểm, mã cuối tra Git log/remote. Bước tiếp P06-03 tương tác core, chưa tự thực hiện/app/UI/DB/report query/deploy.
+
+## P06-02 — Điểm bàn giao mới nhất
+
+DOC-SPEC-099/100 thiết kế MongoDB cho một ứng dụng/một shop,24 collection/21 shape/368 định nghĩa field (8 field chung đếm một lần), PK/ObjectId/business key, refs/cardinality, embed/reference có lý do,44 index bổ sung dự kiến và validation/transaction. Bridge đủ46 khái niệm/32 thực thể gợi ý/38 BRL, nêu rõ core-limited/derived/deferred/conditional; không biến phần hoãn thành storage/chức năng đã chạy.
+
+Snapshot/revision giá/địa chỉ/dòng và mốc có occurred/recorded; recognitionRevision/điều chỉnh thương mại tách tiền/refund, source event khác economic posting. Trần hoàn gồm pending unknown, SKU/q−r/quota/intent/ledger có guard một lần. StoreConfig một doc là guard critical transaction bảo thủ, đổi giá/policy/quyền cũng tham gia; trade-off contention cần đo, không SLA tự đặt. Tiền BSON long/BigInt/DTO string, không double; TTL/identity/window/fees/rounding/authority vẫn có điều kiện.
+
+B có4 góc ERD phủ24 collection và Class Diagram12 lớp tiêu biểu/association-composition/multiplicity/hợp đồng method,10 SVG/PNG/4 Mermaid/1 PlantUML, JSON source và register79 Ref path. Các field hiển thị resolve từ schema, không gõ lại loại dữ liệu; preview vẽ trực tiếp từ JSON, không claim UML engine chạy. CRUD giữ thân41 FR/46 concept, append13 nhóm tác động MongoDB/guard từ cùng nguồn; không quyền ghi SQL/collection cho người dùng. Đã kiểm nguồn/view/refs/index/coverage/immutable CRUD/8 negative guards, mở5 hình và kiểm PNG/XML/nhãn.
+
+Nguồn80 yêu cầu/31 core FR/27 UC/40 US/120 AC/38 BRL/quyền/RTM/Excel/ASM/Phase1-3/CTX-BPMN-UML-DFD cũ giữ nguyên,24 OQ/NFR010/011 quantitative Blocked và15 nhánh thiếu BRL trực tiếp vẫn theo review. P06-03 khi được giao chỉ sequence đăng nhập/giỏ/đặt/thanh toán/xác nhận cùng Activity/State/UseCase liên quan theo mẫu; chưa code/UI/API/MongoDB/migration/seed/report query/UAT/gate8/deploy. Các mục sau là snapshot lịch sử.
 
 ## P06-01 — Điểm bàn giao mới nhất
 

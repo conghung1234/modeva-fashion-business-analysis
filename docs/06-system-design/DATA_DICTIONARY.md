@@ -230,6 +230,12 @@ Sổ tác động kho append-only, không set tổng cho khớp. **Append-only.*
 | balanceVersionBefore | Int64 | R | internal | Bản balance trước apply. |
 | balanceVersionAfter | Int64 | R | internal | Bản sau apply cùng transaction. |
 | reservationId | Nullable Ref → [stockReservations](#collection-stockreservations) | R | internal | Có khi reserve/release/issue liên quan allocation. |
+| qBefore | Qty | R | internal | Q ngay trước tác động theo cùng snapshot transaction. |
+| rBefore | Qty | R | internal | R ngay trước, thuộc qBefore. |
+| hBefore | Qty | R | internal | H ngay trước, ngoài Q. |
+| qAfter | Qty | R | internal | qBefore + deltaQ, không âm; cùng transaction projection. |
+| rAfter | Qty | R | internal | rBefore + deltaR, 0<=rAfter<=qAfter. |
+| hAfter | Qty | R | internal | hBefore + deltaH, không âm; không lấy snapshot sau từ thời điểm khác. |
 | documentId | Nullable Ref → [stockDocuments](#collection-stockdocuments) | R | internal | Receipt/count/adjustment khi áp dụng. |
 | documentLineId | Nullable String | R | internal | Cặp ID dòng trong documentId. |
 | correctsId | Nullable Ref → [stockMovements](#collection-stockmovements) | R | internal | Correction mới tham chiếu tác động gốc. |
@@ -760,4 +766,4 @@ Con trỏ rule hiện hành của shop, một key→một immutable version.
 
 ## Độ bao phủ và giới hạn
 
-24 collection đề xuất +21 shape nhúng, 362 định nghĩa field (field chung chỉ đếm một lần; không tính thành chức năng/test). Mọi `Shape` và `Ref` được checker resolve; từng collection còn kế thừa8 field chung. Giới hạn array/text và ràng buộc liên field theo [Database Design](DATABASE_DESIGN.md); ví dụ/code nguồn không chứng minh schema validator hoặc MongoDB thực thi Passed.
+24 collection đề xuất +21 shape nhúng, 368 định nghĩa field (field chung chỉ đếm một lần; không tính thành chức năng/test). Mọi `Shape` và `Ref` được checker resolve; từng collection còn kế thừa8 field chung. Giới hạn array/text và ràng buộc liên field theo [Database Design](DATABASE_DESIGN.md); ví dụ/code nguồn không chứng minh schema validator hoặc MongoDB thực thi Passed.

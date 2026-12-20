@@ -2307,6 +2307,54 @@
           "example": "null"
         },
         {
+          "name": "qBefore",
+          "type": "Qty",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Q ngay trước tác động theo cùng snapshot transaction.",
+          "example": "1"
+        },
+        {
+          "name": "rBefore",
+          "type": "Qty",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "R ngay trước, thuộc qBefore.",
+          "example": "1"
+        },
+        {
+          "name": "hBefore",
+          "type": "Qty",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "H ngay trước, ngoài Q.",
+          "example": "1"
+        },
+        {
+          "name": "qAfter",
+          "type": "Qty",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "qBefore + deltaQ, không âm; cùng transaction projection.",
+          "example": "1"
+        },
+        {
+          "name": "rAfter",
+          "type": "Qty",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "rBefore + deltaR, 0<=rAfter<=qAfter.",
+          "example": "1"
+        },
+        {
+          "name": "hAfter",
+          "type": "Qty",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "hBefore + deltaH, không âm; không lấy snapshot sau từ thời điểm khác.",
+          "example": "1"
+        },
+        {
           "name": "documentId",
           "type": "NullableRef<stockDocuments>",
           "presence": "R",

@@ -250,4 +250,11 @@ Bản ghi review/README/trạng thái là nhóm riêng sau hai nhóm nghiệp v�
 - [x] A kiến trúc MongoDB đơn giản/Node.js/Next.js,4 view nguồn+SVG/PNG, nguồn chính thức/NFR/invariant: push4853aa5, main khớp.
 - [x] B DFD0 ba lớp nhìn/51 luồng và DFD1 đơn hàng/18 luồng/15 cổng cha cân bằng payload; source-view/6 guard/hình đã kiểm: push5539a65, main khớp.
 - [x] C README/SRS nguồn-view/review/ID allocation/tracking, preservation/link/diff; commit/push sau kiểm, mã cuối tra Git log/remote.
-- [ ] P06-02 khi được giao: document/quan hệ MongoDB, Class Diagram, từ điển từng field và CRUD; chưa thực hiện hoặc khởi tạo app/UI/chạy DB.
+- [x] P06-02 dữ liệu MongoDB/Class/field dictionary/CRUD core, xem bàn giao dưới.
+
+## P06-02 — Hoàn thành thiết kế dữ liệu MongoDB core
+
+- [x] A model/field dictionary/keys/index/transaction/snapshot và bridge toàn nguồn core-fullscope: push3dfa978, main khớp.
+- [x] B4 ERD/Class/register79 refs và CRUD13 nhóm, refinement shipment revision/receipt source key/privacy; source-view/8 negative guard/5 PNG đã kiểm: push72877b8, main khớp.
+- [x] C review/README/ID allocation/tracking và preservation/link/regression/diff, commit/push sau kiểm; mã cuối tra Git log/remote.
+- [ ] P06-03 khi được giao:5 sequence core (login/cart/checkout/payment/order-confirmation), Activity/State liên quan và đồng bộ UseCase, đúng mẫu; chưa tự thực hiện hoặc code/UI/chạy DB.
