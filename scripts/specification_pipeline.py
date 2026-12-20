@@ -119,7 +119,66 @@ TR-001 fullscope vẫn đủ60 sản phẩm/8 danh mục/200 SKU (kịch bản~2
     return text
 
 
-RENDERERS={'srs':('SRS.md',srs)}
+def load_functional(rows):
+    model=json.loads((OUT/'functional-details.json').read_text(encoding='utf-8'))
+    assert model['evidence_type']=='Simulated'
+    assert [x['id'] for x in model['functions']]==[r['Requirement_ID'] for r in rows if r['Classification']=='FR']
+    fields={'id','actors','processes','input','precondition','flow','output','exceptions','verification','data'}
+    for item in model['functions']:
+        assert set(item)==fields and all(item.values()),(item.get('id'),'incomplete FR detail')
+        assert set(item['actors'])<=set(ROLES+['System','Payment mock','Carrier mock'])
+        assert len(item['flow'])>=3 and len(item['exceptions'])>=2
+        assert set(item['verification'])=={'positive','negative','boundary'} and all(item['verification'].values())
+        assert set(item['data'])=={'C','R','U','D'} and any(item['data'].values())
+        for ids in item['data'].values():assert len(ids)==len(set(ids))
+        assert not set(item['data']['U']+item['data']['D'])&{'Audit','StockMovement','MoneyEvent'},'Append-only history modified'
+        for pid in item['processes']:assert (ROOT/'docs/03-business-process-analysis/processes'/f'{pid}.md').exists(),(item['id'],pid)
+    return model
+
+
+def frd(rows,system):
+    model=load_functional(rows);by_id={r['Requirement_ID']:r for r in rows}
+    text=header('Functional Requirements Document','DOC-SPEC-005')+'''## Phương pháp, nguồn và giới hạn
+
+**Mô phỏng phục vụ học tập**, chi tiết41 FR canonical từ [catalogue](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md), [BRD](BRD.md), [MVP](MVP_SCOPE.md), [SRS](SRS.md) và15 quy trình. Tên/nội dung/priority/status/release/parent/source/OQ lấy CSV, không nhân FR cho đủ số. functional-details.json là phân tích dẫn xuất, pipeline sinh view; không stakeholder mới hoặc nguồn nghiên cứu độc lập.
+
+Các actor dưới đây là người/tác nhân tham gia, **không là grant toàn bộ capability cho cả role**. Role & Permission Matrix của lượt này tách request/approve/execute/read/object-scope; Admin kỹ thuật không tự có quyền kinh doanh, System/payment/carrier mock không phải role thứ bảy. Policy/ủy quyền/ownership/version và phạm vi kênh phải được kiểm tại server. Guest xem/giỏ công khai không tự đọc đơn bằng ID; khi chưa có cơ chế chứng minh quyền/eligibility thì deny/chờ thiết kế.
+
+Mỗi FR có input/precondition, luồng phân tích, output, ngoại lệ và tiêu chí positive/negative/boundary để thiết kế test sau này; **chưa cấp UC/US/AC/TC hoặc chạy test**. Dữ liệu C/R/U/D là hiệu ứng nghiệp vụ qua handler có kiểm soát, không cấp quyền SQL/sửa field tự do. C có thể ghi một intent/event/snapshot khi ca cần lưu, không buộc mọi lần xem tạo DB row. U thay đổi hiện hành qua đúng action/version, không đè lịch sử; D chỉ loại bỏ phần chưa giao dịch theo policy, không xóa lịch sử tiền/kho/đơn.
+
+Data Dictionary/CRUD/permission chi tiết thuộc cùng P04-02, được bàn giao theo nhóm; đây là tên khái niệm logic, chưa physical table/API/schema enum. Toàn bộ41 FR gồm core31/after-core9/conditional1 vẫn giữ; source Status/24 OQ không tự thay bởi việc viết chi tiết. Mọi kiểm sản phẩm/UI/API/DB/UAT Not Run.
+
+## Danh mục chức năng
+
+| FR | Tên | Priority / release / Status |
+|---|---|---|
+'''
+    for item in model['functions']:
+        r=by_id[item['id']];text+=f'| [{item["id"]}](#{item["id"].lower()}) | {r["Name"]} | {r["Priority"]} / {r["Release_Scope"]} / {r["Status"]} |\n'
+    for item in model['functions']:
+        r=by_id[item['id']];text+=f'\n<a id="{item["id"].lower()}"></a>\n## {item["id"]} — {r["Name"]}\n\n'
+        text+=f'**Yêu cầu nguồn:** {r["Description"]}\n\n**Source:** {source_links(r["Source"])}. **Parent/BO:** {r["Parent_Requirements"]} / {r["Related_Business_Objective"]}.\n\n'
+        text+=f'**Priority / release / Status:** {r["Priority"]} / {r["Release_Scope"]} / {r["Status"]}. **OQ trực tiếp:** {r["Open_Questions"]}.\n\n'
+        text+='**Actor tham gia:** '+', '.join(item['actors'])+'. **Process:** '+', '.join(f'[{p}](../03-business-process-analysis/processes/{p}.md)' for p in item['processes'])+'.\n\n'
+        text+=f'**Input:** {item["input"]}\n\n**Preconditions:** {item["precondition"]}\n\n**Luồng xử lý phân tích:**\n\n'
+        text+='\n'.join(f'{n}. {step}' for n,step in enumerate(item['flow'],1))+'\n\n'
+        text+=f'**Output / postconditions:** {item["output"]}\n\n**Alternative / exception:**\n\n'+'\n'.join('- '+x for x in item['exceptions'])+'\n\n'
+        text+='| Chiều kiểm dự kiến, chưa AC/TC | Expected quan sát được khi có sản phẩm |\n|---|---|\n'
+        for key,label in [('positive','Positive'),('negative','Negative'),('boundary','Boundary / uncertain')]:text+=f'| {label} | {item["verification"][key]} |\n'
+        text+='\n**Dữ liệu logic chịu tác động (không quyền sửa trực tiếp):** '+ '; '.join(k+': '+(', '.join(v) or '—') for k,v in item['data'].items())+'.\n'
+    text+='''
+## Quy tắc áp dụng chung và phần còn lại
+
+Từng luồng chịu NFR-001…015 phù hợp trong SRS, nhất là quyền server/đối tượng, audit, nhất quán tại lúc chốt, không âm/vượt quota, nguồn/ý định/chống lặp, unknown có đường tra, validation và confidentiality. Những chiều kiểm trong từng FR không thay bộ negative/concurrency/recovery/UX/performance rộng hơn sau thiết kế; không coi3 expected/FR là đã đủ coverage sản phẩm.
+
+Giữ8 state đơn gốc và snapshot, tác vụ/money/stock/carrier riêng; không tự chốt TTL/fees/permission/eligibility/refund/window/rounding/cut-off/quota restoration. Hủy trước giao khác sau giao/bất định, nhả R khác nhận/kiểm H→Q, source thành công/ghi nội bộ chưa rõ phải reconcile gốc. Điều kiện chưa rõ không tự dùng default cho thao tác nhạy cảm.
+
+Full scope và conditional được đặc tả dù chưa MVP, workaround không thay chức năng yêu cầu. SRS/FRD hoàn thành đầu ra Draft/Proposed không là baseline/gate8 hoặc triển khai; BRL/UC/US/AC/TC/RTM/API/ERD chi tiết còn Planned đúng phần, chưa P04-03/code.
+'''
+    return text
+
+
+RENDERERS={'srs':('SRS.md',srs),'frd':('FRD.md',frd)}
 
 
 def main():

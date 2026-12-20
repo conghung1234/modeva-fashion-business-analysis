@@ -1,0 +1,2098 @@
+{
+  "evidence_type": "Simulated",
+  "version": "0.1",
+  "functions": [
+    {
+      "id": "FR-001",
+      "actors": [
+        "Admin",
+        "Store Manager",
+        "Warehouse Staff"
+      ],
+      "processes": [
+        "PROC-012"
+      ],
+      "input": "Thông tin danh mục/mẫu/SKU/màu/size/giá, ảnh/credit/size guide, action/bản/lý do.",
+      "precondition": "Có quyền đúng loại field; chuẩn mã/nguồn nội dung đủ cho action, không form sửa tồn.",
+      "flow": [
+        "Đối chiếu mã và tổ hợp thực bán, chỉ nhận SKU có nguồn; bản đọc cũ phải tái kiểm lúc ghi.",
+        "Kiểm dữ liệu/giá/nguồn ảnh/bảng đo theo mẫu và quyền; không tự sinh mọi tổ hợp.",
+        "Lưu thay đổi hiện hành/audit; ngừng bán giữ lịch sử/đơn/R/hậu mãi và không đè snapshot cũ."
+      ],
+      "output": "Catalogue hiện hành hoặc lỗi/chờ có lý do, nguồn/lịch sử truy được.",
+      "exceptions": [
+        "Mã trùng/normalization chưa rõ giữ kiểm, không tự gộp SKU đã có ledger.",
+        "Ảnh thiếu quyền chặn công bố; ẩn ảnh vi phạm không bị bắt có ảnh mới trước mới được ẩn."
+      ],
+      "verification": {
+        "positive": "Thêm3 tổ hợp thực bán đen M/L,trắng M chỉ tạo3 SKU.",
+        "negative": "API giả quyền sửa giá/stock hoặc xóa SKU lịch sử không có effect.",
+        "boundary": "Hai người thêm cùng mã chỉ một ghi hợp lệ; bản khác cần tra."
+      },
+      "data": {
+        "C": [
+          "Category",
+          "Product",
+          "SKU",
+          "MediaAsset",
+          "SizeGuide",
+          "Audit"
+        ],
+        "R": [
+          "Category",
+          "Product",
+          "SKU",
+          "MediaAsset",
+          "SizeGuide",
+          "OrderLine",
+          "StockReservation"
+        ],
+        "U": [
+          "Category",
+          "Product",
+          "SKU",
+          "MediaAsset",
+          "SizeGuide"
+        ],
+        "D": []
+      }
+    },
+    {
+      "id": "FR-002",
+      "actors": [
+        "Admin",
+        "Store Manager",
+        "Sales Staff",
+        "Warehouse Staff",
+        "Customer",
+        "Guest"
+      ],
+      "processes": [
+        "PROC-002"
+      ],
+      "input": "Từ khóa/bộ lọc giá-size-màu-danh mục/sắp xếp/trang và SKU chọn.",
+      "precondition": "Chỉ dữ liệu được công bố và giá/availability đúng mức quyền.",
+      "flow": [
+        "Kiểm bộ lọc và phạm vi hiển thị, truy nguồn phân trang.",
+        "Trả danh mục/trang chủ/kết quả/chi tiết có ảnh-size guide đúng mẫu; thứ tự/bộ lọc nhất quán.",
+        "Cho chọn đúng biến thể và nêu khả năng còn thay đổi, không cam kết tồn từ thao tác xem."
+      ],
+      "output": "Danh sách/chi tiết hoặc empty/loading/error rõ, chưa R/quota/đơn.",
+      "exceptions": [
+        "Query lỗi không giả kết quả rỗng/available0.",
+        "Mẫu ngừng bán/ảnh không đạt quyền không được lộ bản nội bộ qua URL đoán."
+      ],
+      "verification": {
+        "positive": "Lọc áo đen M trả đúng tổ hợp công bố.",
+        "negative": "Bộ lọc sai hoặc yêu cầu field nội bộ không làm lộ dữ liệu.",
+        "boundary": "Trang cuối/tập rỗng được xác minh khác lỗi truy vấn."
+      },
+      "data": {
+        "C": [],
+        "R": [
+          "Category",
+          "Product",
+          "SKU",
+          "MediaAsset",
+          "SizeGuide",
+          "Collection",
+          "Review"
+        ],
+        "U": [],
+        "D": []
+      }
+    },
+    {
+      "id": "FR-003",
+      "actors": [
+        "Admin",
+        "Store Manager",
+        "Sales Staff",
+        "Warehouse Staff",
+        "Customer",
+        "Guest"
+      ],
+      "processes": [
+        "PROC-002",
+        "PROC-007",
+        "PROC-015"
+      ],
+      "input": "SKU/lượng/kênh và actor, nguồn lượng hiện hành.",
+      "precondition": "Có định nghĩa Q/R/A/H/I; Customer/Guest chỉ mức availability công khai theo thiết kế.",
+      "flow": [
+        "Tra SKU/nguồn lượng và phần dành/cách ly/đang về đúng loại.",
+        "Chiếu dữ liệu phù hợp quyền, không đưa thông tin vận hành/đơn khác cho khách.",
+        "Nêu kết quả tra chưa là giữ; cam kết cần kiểm lại tại lúc ghi."
+      ],
+      "output": "Lượng/availability có nghĩa rõ hoặc chưa rõ có nguồn, không tạo R.",
+      "exceptions": [
+        "Nguồn thiếu/lệch giữ trạng thái cần xác minh, không gán0 như số chắc.",
+        "Không tính hàng I/H vào A hoặc tổng cấp mẫu thay SKU."
+      ],
+      "verification": {
+        "positive": "Q2/R1/H1/I3 cho A1 khi nguồn rõ.",
+        "negative": "Guest không đọc danh sách reservation/đơn nội bộ.",
+        "boundary": "Sau tra A1, ca khác đã chốt thì query cũ không bảo đảm mua được."
+      },
+      "data": {
+        "C": [],
+        "R": [
+          "SKU",
+          "StockBalance",
+          "StockReservation",
+          "Receipt",
+          "PurchaseOrder"
+        ],
+        "U": [],
+        "D": []
+      }
+    },
+    {
+      "id": "FR-004",
+      "actors": [
+        "Store Manager",
+        "Sales Staff"
+      ],
+      "processes": [
+        "PROC-004",
+        "PROC-006",
+        "PROC-015"
+      ],
+      "input": "Yêu cầu quầy/social, nội dung đủ/thiếu, nguồn/kênh và ý định gốc.",
+      "precondition": "Actor được nhận việc, định nghĩa valid request giữ OQ-002.",
+      "flow": [
+        "Ghi nguồn và thông tin đã nhận, kiểm liên kết cùng ý định/tham chiếu trước tạo mới.",
+        "Ghi nội dung thiếu/người phụ trách/việc tiếp và xác nhận cần thiết.",
+        "Liên kết khi tạo đơn hoặc ghi không thành/lý do; giữ dấu vết để bàn giao và đo coverage."
+      ],
+      "output": "Request có kết quả/việc/người, kể cả chưa thành đơn.",
+      "exceptions": [
+        "Số liên hệ chung không tự gộp hai người/ý định.",
+        "Retry cùng việc đọc gốc; key trùng khác nội dung giữ kiểm."
+      ],
+      "verification": {
+        "positive": "Request thiếu địa chỉ vẫn được tiếp nhận với việc cần bổ sung.",
+        "negative": "Không có quyền nhận việc không tự tạo/sửa request người khác.",
+        "boundary": "Nhiều tin nhắn cùng ý định không mặc định nhiều valid request."
+      },
+      "data": {
+        "C": [
+          "PurchaseRequest",
+          "WorkItem",
+          "Audit"
+        ],
+        "R": [
+          "PurchaseRequest",
+          "WorkItem",
+          "CustomerProfile",
+          "Order"
+        ],
+        "U": [
+          "PurchaseRequest",
+          "WorkItem"
+        ],
+        "D": []
+      }
+    },
+    {
+      "id": "FR-005",
+      "actors": [
+        "Admin",
+        "Store Manager",
+        "Sales Staff",
+        "Customer"
+      ],
+      "processes": [
+        "PROC-001",
+        "PROC-004",
+        "PROC-006"
+      ],
+      "input": "Hồ sơ/địa chỉ hiện tại, bằng chứng liên kết và đối tượng/bản.",
+      "precondition": "Có quyền field/object, không Guest xem hồ sơ chỉ bằng số liên hệ.",
+      "flow": [
+        "Tra hồ sơ đúng phạm vi và xác minh căn cứ liên kết.",
+        "Ghi/tái xác nhận dữ liệu lần mua hiện tại theo actor; lịch sử/snapshot cũ giữ nguyên.",
+        "Lưu liên kết có nguồn hoặc giữ ẩn danh/chưa chắc để người đủ quyền xử lý."
+      ],
+      "output": "Profile hiện hành và liên kết có căn cứ, không auto-merge.",
+      "exceptions": [
+        "Tên/số dùng chung giữ riêng khi chưa đủ căn cứ.",
+        "Yêu cầu xóa/retention dữ liệu chưa policy không hard-delete lịch sử giao dịch."
+      ],
+      "verification": {
+        "positive": "Khách sửa địa chỉ lần này không đổi địa chỉ đơn cũ.",
+        "negative": "Customer đổi ID không đọc/sửa profile người khác.",
+        "boundary": "Ca quầy ẩn danh vẫn có đơn kiểm soát, không bịa định danh."
+      },
+      "data": {
+        "C": [
+          "CustomerProfile",
+          "AddressSnapshot",
+          "Audit"
+        ],
+        "R": [
+          "CustomerProfile",
+          "AddressSnapshot",
+          "UserAccount",
+          "Order"
+        ],
+        "U": [
+          "CustomerProfile"
+        ],
+        "D": []
+      }
+    },
+    {
+      "id": "FR-006",
+      "actors": [
+        "Store Manager",
+        "Sales Staff",
+        "Customer",
+        "Guest",
+        "System"
+      ],
+      "processes": [
+        "PROC-004",
+        "PROC-006",
+        "PROC-015"
+      ],
+      "input": "SKU/lượng/nội dung mua/tổng/consent/bản/request và ý định gốc.",
+      "precondition": "Đủ dữ liệu cho hình thức nhận, Guest/ownership theo thiết kế; giá/SKU/quota phải hợp lệ lúc ghi.",
+      "flow": [
+        "Tra cùng ý định; dựng snapshot SKU/giá/giảm/phí/địa chỉ từ nguồn có quyền, không tin tổng client.",
+        "Tái kiểm bản/consent và cam kết chung với SKU/quota/nguồn đơn trong ranh giới nhất quán.",
+        "Trả tham chiếu và kết quả biết được; giữ nghĩa vụ tiền/giao riêng và audit."
+      ],
+      "output": "Một đơn/snapshot hợp lệ hoặc từ chối/chưa rõ; không thêm effect do retry.",
+      "exceptions": [
+        "Thiếu hàng/quota/bản đổi không báo đơn chắc thành công.",
+        "Timeout sau ghi giữ nguồn để tra, không tự tạo lại hoặc coi rollback."
+      ],
+      "verification": {
+        "positive": "Đơn chốt450k giữ450k dù catalogue sau đổi470k.",
+        "negative": "Client đổi giá/owner/quyền hoặc lượng âm bị chặn ở server.",
+        "boundary": "Hai kênh tranh SKU/quota cuối chỉ cam kết hợp lệ thắng."
+      },
+      "data": {
+        "C": [
+          "Order",
+          "OrderLine",
+          "AddressSnapshot",
+          "PriceDecision",
+          "StockReservation",
+          "VoucherUsage",
+          "Audit"
+        ],
+        "R": [
+          "PurchaseRequest",
+          "Cart",
+          "SKU",
+          "StockBalance",
+          "Promotion",
+          "CustomerProfile",
+          "Order"
+        ],
+        "U": [
+          "PurchaseRequest",
+          "StockBalance",
+          "VoucherUsage"
+        ],
+        "D": []
+      }
+    },
+    {
+      "id": "FR-007",
+      "actors": [
+        "Store Manager",
+        "Sales Staff",
+        "Warehouse Staff"
+      ],
+      "processes": [
+        "PROC-004",
+        "PROC-006",
+        "PROC-008",
+        "PROC-015"
+      ],
+      "input": "Người phụ trách hiện hành, loại việc chờ/lý do, nguồn/bản và người nhận.",
+      "precondition": "Được xem/giao/nhận loại việc trong phạm vi, không quyền duyệt tiền từ quyền queue.",
+      "flow": [
+        "Lọc việc theo actor/phân công và nguồn, phân biệt người tạo với người đang xử lý.",
+        "Giao/nhận theo bản và quyền, ghi thiếu gì/bước tiếp/lịch sử.",
+        "Cho tiếp tục cùng request/đơn khi đủ điều kiện, không đóng nghĩa vụ chỉ vì đổi ca."
+      ],
+      "output": "Queue/bàn giao truy được, chưa tự đổi state đơn.",
+      "exceptions": [
+        "Không có reviewer hợp lệ giữ chờ và giới hạn, không mượn account.",
+        "FR-007 Should/Core có thể giản lược queue bằng bàn giao kiểm soát, không giả đã có phần mềm."
+      ],
+      "verification": {
+        "positive": "Đổi ca khi chờ kho vẫn có người nhận và tham chiếu.",
+        "negative": "Sales chỉ thấy phần việc được giao, không tất cả hồ sơ nhạy cảm.",
+        "boundary": "Hai người nhận cùng bản phải có kết quả xung đột/tra, không ghi đè mù."
+      },
+      "data": {
+        "C": [
+          "WorkItem",
+          "Audit"
+        ],
+        "R": [
+          "WorkItem",
+          "PurchaseRequest",
+          "Order",
+          "Shipment"
+        ],
+        "U": [
+          "WorkItem"
+        ],
+        "D": []
+      }
+    },
+    {
+      "id": "FR-008",
+      "actors": [
+        "Customer",
+        "Guest"
+      ],
+      "processes": [
+        "PROC-003"
+      ],
+      "input": "SKU/lượng và ngữ cảnh giỏ riêng của khách/phiên.",
+      "precondition": "Object-scope giỏ hợp lệ; nguồn giá/điều kiện xác minh tại checkout.",
+      "flow": [
+        "Kiểm SKU/lượng và cho thêm/đổi/xóa dòng giỏ theo quyền phiên/tài khoản.",
+        "Tính tổng dự kiến từ nguồn hiện hành, chỉ rõ chưa cam kết hàng/giá.",
+        "Giữ nội dung nhập an toàn và chuyển nội dung cần xác nhận sang checkout, không tạo R/quota."
+      ],
+      "output": "Giỏ cập nhật hoặc lỗi/nguồn chưa rõ, chưa đơn/thu.",
+      "exceptions": [
+        "SKU ngừng bán/lượng sai không âm thầm đổi món.",
+        "Guest không truy giỏ của phiên khác; việc lưu/merge giỏ khi đăng nhập cần policy OQ-014/018."
+      ],
+      "verification": {
+        "positive": "Thêm M1 rồi đổi M2 chỉ đổi giỏ, không reservation.",
+        "negative": "Bỏ UI validation gửi lượng0/âm không tạo dòng sai.",
+        "boundary": "Query giá lỗi khác giỏ rỗng; xóa dòng chưa giao dịch không xóa đơn cũ."
+      },
+      "data": {
+        "C": [
+          "Cart"
+        ],
+        "R": [
+          "Cart",
+          "SKU",
+          "PriceDecision",
+          "Promotion"
+        ],
+        "U": [
+          "Cart"
+        ],
+        "D": [
+          "Cart"
+        ]
+      }
+    },
+    {
+      "id": "FR-009",
+      "actors": [
+        "Customer",
+        "Guest",
+        "Sales Staff",
+        "Store Manager",
+        "System"
+      ],
+      "processes": [
+        "PROC-003",
+        "PROC-004",
+        "PROC-005"
+      ],
+      "input": "Nội dung giỏ/request, nhận-giao, phương thức tiền, tổng/consent và tham chiếu.",
+      "precondition": "Có quyền/định danh theo hình thức; Guest checkout là conditional policy chưa tự mở truy đơn.",
+      "flow": [
+        "Đọc lại SKU/giá/giảm/phí/địa chỉ và nêu tổng cuối cùng trước xác nhận.",
+        "Kiểm dữ liệu/consent/bản và gửi chốt qua FR-006/010/018, không coi giỏ đã giữ.",
+        "Trả đơn/tham chiếu hoặc unknown có đường tra; tiền xử lý theo 005 riêng."
+      ],
+      "output": "Checkout có kết quả biết được và snapshot đúng bản, chưa tự chứng minh đã thu.",
+      "exceptions": [
+        "Bản giá/thông tin đổi phải hỏi consent mới, không áp im lặng.",
+        "Mất phản hồi sau gửi chốt tra cùng ý định, không nhấn lại tạo đơn mới."
+      ],
+      "verification": {
+        "positive": "Thông tin hợp lệ dẫn một đơn và nguồn tiền phù hợp.",
+        "negative": "Tổng client/số điện thoại đoán được không tạo quyền đối tượng.",
+        "boundary": "SKU/lượt vừa hết lúc chốt cần phương án, không success giả."
+      },
+      "data": {
+        "C": [
+          "Order",
+          "OrderLine",
+          "AddressSnapshot",
+          "PriceDecision",
+          "StockReservation",
+          "Payment",
+          "VoucherUsage",
+          "Audit"
+        ],
+        "R": [
+          "Cart",
+          "PurchaseRequest",
+          "SKU",
+          "StockBalance",
+          "Promotion",
+          "Order"
+        ],
+        "U": [
+          "PurchaseRequest",
+          "StockBalance",
+          "VoucherUsage"
+        ],
+        "D": []
+      }
+    },
+    {
+      "id": "FR-010",
+      "actors": [
+        "System",
+        "Store Manager",
+        "Sales Staff",
+        "Warehouse Staff",
+        "Customer",
+        "Guest"
+      ],
+      "processes": [
+        "PROC-004",
+        "PROC-007",
+        "PROC-009",
+        "PROC-010",
+        "PROC-015"
+      ],
+      "input": "Đơn/dòng/bản/ý định, SKU/lượng và căn cứ dành/nhả.",
+      "precondition": "Có quyền tác vụ; trạng thái bàn giao/money/TTL theo policy, không sửa stock trực tiếp.",
+      "flow": [
+        "Tra tác động gốc và đúng loại lượng/phần giữ còn hiệu lực.",
+        "Tại điểm chốt kiểm và dành chung hoặc nhả đúng R chưa xuất có căn cứ với journal một lần.",
+        "Trả kết quả rõ hoặc giữ đường tra; xuất/nhận lại là loại tác động khác."
+      ],
+      "output": "Reservation/biến động có nguồn; không A âm/tăng Q vì nhả.",
+      "exceptions": [
+        "Đã xuất hoặc bàn giao bất định không nhả mù.",
+        "TTL chưa chốt không tự chạy job nhả theo số phút tự đặt."
+      ],
+      "verification": {
+        "positive": "Q1/R0/A1 dành1 thành1/1/0; nhả trước xuất thành1/0/1.",
+        "negative": "Không dành I/H hoặc biến query thành reservation.",
+        "boundary": "Replay/late result không thêm R hoặc nhả đã kết thúc lần hai."
+      },
+      "data": {
+        "C": [
+          "StockReservation",
+          "StockMovement",
+          "Audit"
+        ],
+        "R": [
+          "Order",
+          "OrderLine",
+          "SKU",
+          "StockBalance",
+          "StockReservation",
+          "Shipment",
+          "Cancellation"
+        ],
+        "U": [
+          "StockReservation",
+          "StockBalance"
+        ],
+        "D": []
+      }
+    },
+    {
+      "id": "FR-011",
+      "actors": [
+        "Store Manager",
+        "Sales Staff",
+        "System"
+      ],
+      "processes": [
+        "PROC-015"
+      ],
+      "input": "SKU/lượng/tổng/consent, dữ liệu khách tối thiểu hoặc ẩn danh, phương thức thu mock.",
+      "precondition": "Cùng nguồn đơn/giá/quota/tồn với web; nhân viên có quyền ca/quầy, không sổ offline riêng.",
+      "flow": [
+        "Ghi request/chọn đúng SKU và tổng từ nguồn, xác nhận với khách; ca thường lệ không duyệt nhiều tầng.",
+        "Chốt đơn/SKU/quota/snapshot chung, ghi nguồn thu qua 005 và tái kiểm quyền/bản/hủy trước giao.",
+        "Đối chiếu giao quầy thực và ghi xuất/kết thúc giữ một lần; trả phiếu mô phỏng/việc còn cho report."
+      ],
+      "output": "Đơn quầy có nguồn hoặc pending rõ, không ép vận đơn/khách tạo account.",
+      "exceptions": [
+        "Cash nhận300k/trả50k cho đơn250k chỉ áp250k.",
+        "Giao/money/ghi bất định giữ việc tra, không thu/đưa hàng thêm hoặc nhả phần có thể đã xuất."
+      ],
+      "verification": {
+        "positive": "Ca áo đen M250k khép luồng cùng journal chung.",
+        "negative": "Quầy không được ưu tiên tranh chiếc cuối hoặc sửa giá ngoài quyền.",
+        "boundary": "Mất mạng trước chốt chưa hứa bán; sau gửi chốt tra gốc, không retry mù."
+      },
+      "data": {
+        "C": [
+          "PurchaseRequest",
+          "Order",
+          "OrderLine",
+          "PriceDecision",
+          "StockReservation",
+          "Payment",
+          "StockMovement",
+          "WorkItem",
+          "Audit"
+        ],
+        "R": [
+          "SKU",
+          "StockBalance",
+          "Promotion",
+          "Coupon",
+          "Order",
+          "Payment"
+        ],
+        "U": [
+          "PurchaseRequest",
+          "StockReservation",
+          "StockBalance",
+          "VoucherUsage",
+          "WorkItem"
+        ],
+        "D": []
+      }
+    },
+    {
+      "id": "FR-012",
+      "actors": [
+        "Store Manager",
+        "Sales Staff",
+        "System",
+        "Carrier mock"
+      ],
+      "processes": [
+        "PROC-005",
+        "PROC-015"
+      ],
+      "input": "Phương thức/nghĩa vụ COD hoặc cash, chứng từ xác nhận thu/đổi tiền/lần settlement.",
+      "precondition": "Nguồn xác nhận đủ tin theo policy, actor đủ quyền ghi; không tiền thật.",
+      "flow": [
+        "Ghi nghĩa vụ phải thu và tham chiếu đơn/khoản/mốc.",
+        "Phân biệt khách trả, carrier thu hộ, shop được đối soát/chuyển tiền; cash kiểm số nhận/trả/áp.",
+        "Ghi source event và khoản được xác nhận một lần, unknown giữ riêng để đối chiếu."
+      ],
+      "output": "Nguồn thu/nhận tiền mock tách giao và phí, không tự Completed.",
+      "exceptions": [
+        "Giao xong/ảnh khách gửi không tự shop nhận COD.",
+        "Hai khoản thật cùng tiền khác ID giữ để kiểm; settlement gửi lại không nhân thu."
+      ],
+      "verification": {
+        "positive": "Gross350k/phí25k/net325k hiện riêng, cash300-50 áp250k.",
+        "negative": "Actor chỉ có quyền bán không tự xác nhận settlement trái phạm vi.",
+        "boundary": "Nguồn đã xác nhận nhưng ghi nội bộ chưa rõ phải tra, không thu lần nữa."
+      },
+      "data": {
+        "C": [
+          "Payment",
+          "MoneyEvent",
+          "Reconciliation",
+          "Audit"
+        ],
+        "R": [
+          "Order",
+          "Payment",
+          "MoneyEvent",
+          "Shipment",
+          "Reconciliation"
+        ],
+        "U": [
+          "Payment",
+          "Reconciliation"
+        ],
+        "D": []
+      }
+    },
+    {
+      "id": "FR-013",
+      "actors": [
+        "Customer",
+        "Guest",
+        "Store Manager",
+        "Sales Staff",
+        "System",
+        "Payment mock"
+      ],
+      "processes": [
+        "PROC-005"
+      ],
+      "input": "Payment intent/đơn/số tiền/phương thức, event/nguồn đáng tin và mốc/ý định gốc.",
+      "precondition": "Mock/sandbox được chọn theo thiết kế, quyền đối tượng và điều kiện áp được kiểm.",
+      "flow": [
+        "Tra intent/kết quả đã có trước gửi hoặc xử lý nguồn đến.",
+        "Đối chiếu đơn/khoản/amount/source event và mốc, lưu nguồn thu mock/ghi nhận nội bộ theo kết quả.",
+        "Trả confirmed/failed/đang xác minh theo điều biết; nghĩa vụ tiếp tục gắn đúng nguồn."
+      ],
+      "output": "Payment/source/journal có tham chiếu, không báo success do return page.",
+      "exceptions": [
+        "Cùng source key khác nội dung/nguồn trái nhau giữ việc tra, không event đến cuối mặc định đúng.",
+        "Thu muộn sau hủy/hết giữ giữ nghĩa vụ, không phục hồi đơn/giành SKU hoặc auto-refund."
+      ],
+      "verification": {
+        "positive": "Nguồn mock hợp lệ có kết quả thu và ghi nội bộ rõ mới báo đã xác nhận.",
+        "negative": "Client tự gửi success/amount/owner khác không tạo thu.",
+        "boundary": "Timeout sau nguồn thành công đi reconcile gốc, không tạo charge intent mới mù."
+      },
+      "data": {
+        "C": [
+          "Payment",
+          "MoneyEvent",
+          "Audit"
+        ],
+        "R": [
+          "Order",
+          "Payment",
+          "MoneyEvent",
+          "Cancellation",
+          "StockReservation"
+        ],
+        "U": [
+          "Payment"
+        ],
+        "D": []
+      }
+    },
+    {
+      "id": "FR-014",
+      "actors": [
+        "Store Manager",
+        "Sales Staff",
+        "Warehouse Staff",
+        "Customer",
+        "Guest",
+        "System",
+        "Carrier mock"
+      ],
+      "processes": [
+        "PROC-006",
+        "PROC-008",
+        "PROC-009",
+        "PROC-015"
+      ],
+      "input": "Đơn/bản, action/mốc, kết quả giao/tiền và actor/nguồn hiện có.",
+      "precondition": "Có quyền đúng action/đối tượng/mốc; Guest tra đơn phải có căn cứ sở hữu thiết kế sau.",
+      "flow": [
+        "Tra state đơn/bản/nghĩa vụ và nguồn thực, không chỉ tin nhãn hiện tại.",
+        "Xét điều kiện chuyển trong8 state gốc; phối hợp giao/hủy/SKU/tiền và ghi lịch sử/mốc.",
+        "Chiếu trạng thái/kết quả/việc chờ theo quyền, không thêm state đơn cho payment/approval."
+      ],
+      "output": "Order history và thông tin đang biết, không đồng nhất Delivered/Completed/đã thu.",
+      "exceptions": [
+        "Nguồn báo giao trái khách mở tranh lệch thay sửa trạng thái để đóng nhanh.",
+        "Bàn giao đang bất định dù Shipping chưa ghi phải giữ khả năng hàng đã ra shop."
+      ],
+      "verification": {
+        "positive": "Chuyển hợp lệ có bản/mốc/nguồn và action đúng quyền.",
+        "negative": "Warehouse không tự chuyển Completed bằng quyền soạn hàng.",
+        "boundary": "Bản cũ/nguồn muộn không rollback hoặc bỏ lịch sử bên đã xảy ra."
+      },
+      "data": {
+        "C": [
+          "Audit",
+          "WorkItem"
+        ],
+        "R": [
+          "Order",
+          "Shipment",
+          "Payment",
+          "MoneyEvent",
+          "StockMovement",
+          "WorkItem"
+        ],
+        "U": [
+          "Order",
+          "Shipment",
+          "WorkItem"
+        ],
+        "D": []
+      }
+    },
+    {
+      "id": "FR-015",
+      "actors": [
+        "Customer",
+        "Guest",
+        "Store Manager",
+        "Sales Staff",
+        "System",
+        "Carrier mock"
+      ],
+      "processes": [
+        "PROC-009"
+      ],
+      "input": "Yêu cầu hủy/rút đề nghị, đơn/bản/lý do và nguồn mốc bàn giao/khả năng chặn.",
+      "precondition": "Được gửi/xét theo đối tượng; request khác quyền quyết định và policy chưa chốt.",
+      "flow": [
+        "Ghi mọi đề nghị có nguồn, tra việc cũ/mốc/bản/căn cứ.",
+        "Chắc trước giao và đủ điều kiện mới hủy/nhả R chưa xuất cùng quota theo policy; sau giao gửi/tra tác vụ chặn mock một lần.",
+        "Xét kết quả nguồn, phản hồi đúng mức; nhận/kiểm/tiền còn riêng, không chặn được đi hậu mãi hợp lệ."
+      ],
+      "output": "Cancellation/việc chờ/kết quả có lý do; hủy không tự nhập hàng/hoàn tiền.",
+      "exceptions": [
+        "ACK chặn không phải đã chặn; giao bất định không nhả mù.",
+        "Rút yêu cầu giữ lịch sử và rà tác động, không tự phục hồi đơn."
+      ],
+      "verification": {
+        "positive": "Q1/R1/A0 hủy trước xuất đủ căn cứ cho1/0/1, Q không2.",
+        "negative": "Customer/Guest không tự ghi Cancelled hoặc nhả kho qua request.",
+        "boundary": "Hủy và giao cùng bản chỉ một quyền/tác động hợp lệ, phần chưa rõ được tra."
+      },
+      "data": {
+        "C": [
+          "Cancellation",
+          "WorkItem",
+          "StockMovement",
+          "Audit"
+        ],
+        "R": [
+          "Order",
+          "Shipment",
+          "StockReservation",
+          "Payment",
+          "MoneyEvent",
+          "Cancellation"
+        ],
+        "U": [
+          "Cancellation",
+          "Order",
+          "StockReservation",
+          "StockBalance",
+          "VoucherUsage",
+          "WorkItem"
+        ],
+        "D": []
+      }
+    },
+    {
+      "id": "FR-016",
+      "actors": [
+        "Admin",
+        "Store Manager",
+        "Sales Staff",
+        "System"
+      ],
+      "processes": [
+        "PROC-006"
+      ],
+      "input": "Field muốn sửa/giá trị/lý do/bản/consent và tác động lên đơn/kho/quota/phiếu.",
+      "precondition": "Field×mốc×impact đúng quyền, có reviewer hợp lệ nếu policy yêu cầu.",
+      "flow": [
+        "Đọc bản/snapshot/việc bàn giao đang có và dự tính phần chịu tác động.",
+        "Xét quyền/consent, không sửa lịch sử ngầm hoặc giả hai account owner thành hai người.",
+        "Tại lúc ghi tái kiểm phiên bản/mốc, cập nhật phần đủ quyền nhất quán và audit; phần chưa rõ giữ tra."
+      ],
+      "output": "Bản thay đổi có trước-sau/lý do hoặc chờ/từ chối, không overwrite mới bằng bản cũ.",
+      "exceptions": [
+        "Đã giao/đang bàn giao có thể không sửa được như trước giao.",
+        "Giá catalogue đổi không tự đổi đơn, thiếu reviewer thì chờ thay mượn account."
+      ],
+      "verification": {
+        "positive": "Khách đổi địa chỉ ở mốc được phép có bản/nguồn/consent.",
+        "negative": "Sales không tự duyệt giảm giá/hoàn hoặc sửa ledger lịch sử.",
+        "boundary": "Hai người sửa cùng bản xử lý xung đột, không mất tác động bên trước."
+      },
+      "data": {
+        "C": [
+          "AddressSnapshot",
+          "PriceDecision",
+          "WorkItem",
+          "Audit"
+        ],
+        "R": [
+          "Order",
+          "OrderLine",
+          "AddressSnapshot",
+          "PriceDecision",
+          "StockReservation",
+          "VoucherUsage",
+          "Shipment"
+        ],
+        "U": [
+          "Order",
+          "OrderLine",
+          "StockReservation",
+          "StockBalance",
+          "VoucherUsage",
+          "WorkItem"
+        ],
+        "D": []
+      }
+    },
+    {
+      "id": "FR-017",
+      "actors": [
+        "Admin",
+        "Store Manager",
+        "Sales Staff",
+        "Customer",
+        "Guest",
+        "System"
+      ],
+      "processes": [
+        "PROC-003",
+        "PROC-004",
+        "PROC-013",
+        "PROC-015"
+      ],
+      "input": "Giỏ/dòng hàng/khách/thời điểm, coupon/giá nguồn và bản rule.",
+      "precondition": "Rule cơ sở giá/tương thích/fees/rounding đủ cho ca; một mã core không tự tương thích mọi giảm sản phẩm.",
+      "flow": [
+        "Kiểm hiệu lực/minimum/cap/tương thích/eligibility từ nguồn.",
+        "Tính và giải thích tiền hàng/giảm/phí/tổng, cho chọn/thay mã nếu không tương thích.",
+        "Lưu căn cứ khi chốt; quote chỉ dự kiến không chiếm quota, snapshot không đè đơn cũ."
+      ],
+      "output": "PriceDecision và lý do áp/từ chối, tổng rõ trước consent.",
+      "exceptions": [
+        "Thiếu policy tổ hợp/phí giữ chưa đủ căn cứ, không tự cộng tất cả.",
+        "Không giảm tiền tay để né cap/quota hoặc âm tiền hàng."
+      ],
+      "verification": {
+        "positive": "400k với15% cap50k giảm50k còn350k trước phí.",
+        "negative": "Mã chưa hợp lệ hoặc tổng client bị sửa không được chấp nhận.",
+        "boundary": "MãB30k thayA cho370k, core không tự320k; rule đổi trước chốt phải rà bản."
+      },
+      "data": {
+        "C": [
+          "PriceDecision",
+          "Audit"
+        ],
+        "R": [
+          "SKU",
+          "Cart",
+          "Order",
+          "Promotion",
+          "Coupon",
+          "PriceDecision"
+        ],
+        "U": [
+          "Order"
+        ],
+        "D": []
+      }
+    },
+    {
+      "id": "FR-018",
+      "actors": [
+        "Admin",
+        "Store Manager",
+        "Sales Staff",
+        "Customer",
+        "Guest",
+        "System"
+      ],
+      "processes": [
+        "PROC-004",
+        "PROC-007",
+        "PROC-009",
+        "PROC-010",
+        "PROC-013",
+        "PROC-015"
+      ],
+      "input": "Coupon/promotion, khách theo eligibility, đơn/ý định gốc và kết quả hủy/hoàn.",
+      "precondition": "Phạm vi quota/identity và policy restoration được đặc tả; không tính quote là use.",
+      "flow": [
+        "Tra usage gốc và điều kiện quota tổng/theo khách, không bịa định danh Guest.",
+        "Chốt lượt cùng đơn/SKU/snapshot nhất quán tại lúc ghi.",
+        "Khôi phục hay không theo kết quả có nguồn/policy một lần, chưa rõ giữ tra và lịch sử."
+      ],
+      "output": "Usage/counter có căn cứ hoặc chặn/chờ, không vượt hoặc khôi phục lặp.",
+      "exceptions": [
+        "Hủy request/hoàn phần không tự trả đủ lượt.",
+        "Cùng key khác intent/payload không tái dùng kết quả tùy ý."
+      ],
+      "verification": {
+        "positive": "Một lượt cuối chỉ một cam kết hợp lệ dùng.",
+        "negative": "Guest thiếu căn cứ quota theo khách không được tạo ID giả để vượt.",
+        "boundary": "Replay chốt/khôi phục không tăng effect, timeout không tự rollback."
+      },
+      "data": {
+        "C": [
+          "VoucherUsage",
+          "Audit"
+        ],
+        "R": [
+          "Promotion",
+          "Coupon",
+          "Order",
+          "Cancellation",
+          "Refund",
+          "VoucherUsage"
+        ],
+        "U": [
+          "VoucherUsage"
+        ],
+        "D": []
+      }
+    },
+    {
+      "id": "FR-019",
+      "actors": [
+        "Admin",
+        "Store Manager"
+      ],
+      "processes": [
+        "PROC-013"
+      ],
+      "input": "Chương trình/coupon/điều kiện/hiệu lực/phạm vi và bản/lý do.",
+      "precondition": "Capability kinh doanh được ủy quyền rõ; Admin kỹ thuật không mặc nhiên được chỉnh giá.",
+      "flow": [
+        "Rà loại ưu đãi/rule/tương thích/minimum/cap/quota/hiệu lực theo phạm vi.",
+        "Kiểm bản/quyền trước ghi và công bố, giữ lịch sử thay đổi/ngừng.",
+        "Đơn đã chốt giữ snapshot; thay rule ảnh hưởng lần áp mới theo policy."
+      ],
+      "output": "Promotion/coupon version và audit hoặc chờ bổ sung.",
+      "exceptions": [
+        "Thiếu bảng tương thích không bật như đã đủ.",
+        "Ngừng chương trình không xóa usage/giá lịch sử."
+      ],
+      "verification": {
+        "positive": "Tạo coupon có bộ điều kiện đủ và người đúng quyền.",
+        "negative": "Sales/Admin chỉ quyền kỹ thuật không tự vượt cap/duyệt campaign.",
+        "boundary": "Hai người sửa cùng bản hoặc quota đã có usage cần xử lý version, không overwrite mù."
+      },
+      "data": {
+        "C": [
+          "Promotion",
+          "Coupon",
+          "Audit"
+        ],
+        "R": [
+          "Promotion",
+          "Coupon",
+          "VoucherUsage",
+          "PriceDecision"
+        ],
+        "U": [
+          "Promotion",
+          "Coupon"
+        ],
+        "D": []
+      }
+    },
+    {
+      "id": "FR-020",
+      "actors": [
+        "Store Manager",
+        "Sales Staff",
+        "Warehouse Staff",
+        "Customer",
+        "Guest",
+        "System"
+      ],
+      "processes": [
+        "PROC-010",
+        "PROC-011"
+      ],
+      "input": "Đơn/dòng/SKU/lý do/nguồn yêu cầu, hàng nhận/kiểm và lựa chọn khách.",
+      "precondition": "Có quyền tiếp nhận/xem đúng case; eligibility/thời hạn/phí chưa chốt không tự hứa.",
+      "flow": [
+        "Ghi mọi yêu cầu kể cả bị từ chối, liên kết đơn gốc và phần đã trả/đổi.",
+        "Kho ghi nhận/kiểm/phân loại theo cùng nguồn011, H chưa A; ca chưa giao ghi không áp dụng có căn cứ.",
+        "Ghi quyết định/lựa chọn/việc còn và người phụ trách, kho/tiền xử lý theo action riêng."
+      ],
+      "output": "ReturnCase/line/kết quả kiểm và consent có nguồn, không tự refund/restock.",
+      "exceptions": [
+        "Carrier quay về/ảnh gửi chưa chứng minh đã nhận đủ.",
+        "Hàng lỗi có thể đủ điều kiện hoàn nhưng chưa bán lại; không buộc mọi món đạt mới xét case."
+      ],
+      "verification": {
+        "positive": "Nhận2 kiểm1 đạt1 lỗi chỉ phần đạt có thể H→Q qua011.",
+        "negative": "Không có quyền hoặc case người khác không được lộ/sửa.",
+        "boundary": "Hết size/khách chưa chọn giữ việc chờ, không tự đóng case hay xóa yêu cầu từ chối."
+      },
+      "data": {
+        "C": [
+          "ReturnCase",
+          "ReturnLine",
+          "WorkItem",
+          "Audit"
+        ],
+        "R": [
+          "Order",
+          "OrderLine",
+          "ReturnCase",
+          "ReturnLine",
+          "ReceiptLine",
+          "MoneyEvent"
+        ],
+        "U": [
+          "ReturnCase",
+          "ReturnLine",
+          "WorkItem"
+        ],
+        "D": []
+      }
+    },
+    {
+      "id": "FR-021",
+      "actors": [
+        "Admin",
+        "Store Manager",
+        "Sales Staff",
+        "Warehouse Staff",
+        "Customer",
+        "Guest",
+        "System"
+      ],
+      "processes": [
+        "PROC-010",
+        "PROC-011",
+        "PROC-013"
+      ],
+      "input": "Case/dòng cũ-mới, SKU/lượng thay, kết quả kiểm, consent và chênh lệch.",
+      "precondition": "Full scope after core; policy đổi/chênh/tiền/quyền và nguồn hàng đủ, không nút đổi giả trong core.",
+      "flow": [
+        "Rà eligibility/nhận-kiểm và đề xuất lựa chọn thực cho khách.",
+        "Khách chọn và xác nhận giá/chênh lệch; cam kết SKU thay qua điểm chung trước hứa.",
+        "Liên kết cũ-mới với đơn/tiền/giao và nghĩa vụ còn; chống lặp từng tác động, không nhập hàng về lần hai."
+      ],
+      "output": "Exchange link/đơn thay/consent và nghĩa vụ chênh lệch có nguồn, chưa tự coi giao/hoàn xong.",
+      "exceptions": [
+        "L A0: chờ có nguồn/món khác/đề nghị hoàn theo điều kiện, không tự chọn size gần nhất.",
+        "Chốt SKU thay hoặc tiền bất định giữ tra gốc, không hứa lại/hủy cam kết mù."
+      ],
+      "verification": {
+        "positive": "SKU thay có sẵn và đủ policy được dành trước xác nhận đổi.",
+        "negative": "Không có consent/quyền không đổi món/chênh tiền im lặng.",
+        "boundary": "Hai case chọn chiếc L cuối chỉ cam kết hợp lệ thắng; core vẫn giữ020/022 khi021 chưa làm."
+      },
+      "data": {
+        "C": [
+          "Exchange",
+          "Order",
+          "OrderLine",
+          "PriceDecision",
+          "StockReservation",
+          "Payment",
+          "Refund",
+          "VoucherUsage",
+          "Audit"
+        ],
+        "R": [
+          "ReturnCase",
+          "ReturnLine",
+          "SKU",
+          "StockBalance",
+          "Order",
+          "MoneyEvent"
+        ],
+        "U": [
+          "Exchange",
+          "ReturnCase",
+          "StockReservation",
+          "StockBalance",
+          "VoucherUsage"
+        ],
+        "D": []
+      }
+    },
+    {
+      "id": "FR-022",
+      "actors": [
+        "Admin",
+        "Store Manager",
+        "Sales Staff",
+        "Customer",
+        "Guest",
+        "System",
+        "Payment mock"
+      ],
+      "processes": [
+        "PROC-005",
+        "PROC-010"
+      ],
+      "input": "Đề nghị hoàn/khoản thu gốc/số đã hoàn/nghĩa vụ đang xử lý, quyền/quyết định/nguồn thực hiện.",
+      "precondition": "Request khác approve/execute; đủ căn cứ tiền/policy/maker-checker nếu yêu cầu; mock không tiền thật.",
+      "flow": [
+        "Ghi đề nghị và kiểm khoản gốc/trần còn có thể hoàn gồm pending, không suy từ hàng trả.",
+        "Người đủ quyền xét quyết định, nhận nghĩa vụ hoàn nhất quán tại lúc thực hiện/tra ý định gốc.",
+        "Gửi/tra mock theo nguồn, lưu kết quả nguồn và ghi nội bộ; chỉ báo chắc khi đủ căn cứ."
+      ],
+      "output": "Refund/nguồn tiền/việc chờ có trace, không tự cộng tồn.",
+      "exceptions": [
+        "COD đã xác minh chưa thu không có khoản để hoàn; tiền chưa rõ không gán0.",
+        "Nguồn thành công nhưng ghi nội bộ/ACK chưa rõ tra gốc, không hoàn lần hai; thất bại chắc mới xét giải phóng nghĩa vụ theo policy."
+      ],
+      "verification": {
+        "positive": "450k thu-100k đã hoàn-150k đang xử lý còn tối đa200k xét mới nếu đủ rule.",
+        "negative": "Sales/khách gửi đề nghị không tự duyệt/thực hiện hoàn hoặc vượt trần.",
+        "boundary": "Hai yêu cầu150k tranh200k không cùng được nhận vượt; refund muộn/lặp không nhân tiền."
+      },
+      "data": {
+        "C": [
+          "Refund",
+          "MoneyEvent",
+          "WorkItem",
+          "Audit"
+        ],
+        "R": [
+          "Payment",
+          "MoneyEvent",
+          "ReturnCase",
+          "Cancellation",
+          "Refund",
+          "Order"
+        ],
+        "U": [
+          "Refund",
+          "WorkItem"
+        ],
+        "D": []
+      }
+    },
+    {
+      "id": "FR-023",
+      "actors": [
+        "Store Manager",
+        "Warehouse Staff",
+        "System"
+      ],
+      "processes": [
+        "PROC-011"
+      ],
+      "input": "Chứng từ/lần nhận/dòng-SKU, dự kiến/thực nhận/đạt/cách ly/thiếu-thừa và nguồn.",
+      "precondition": "Hàng nhận vật lý có căn cứ cho phần áp, SKU xác định, quyền phần nhận/ngoại lệ phù hợp.",
+      "flow": [
+        "Tra nguồn/lần nhận/tác động cũ và định danh SKU, không copy lượng phiếu.",
+        "Đếm/kiểm/tách phần đạt/lỗi/chờ/thiếu/thừa, quản lý xét phần cần quyền; giữ chứng từ gốc.",
+        "Ghi nhận/phân loại/biến động một lần, chỉ phần đủ điều kiện vào Q; giữ đợt còn lại/việc lệch."
+      ],
+      "output": "Receipt/line/journal/coverage có nguồn, PO nhận đủ không tự hết tranh lệch hàng lỗi.",
+      "exceptions": [
+        "Mã mờ/sai/trùng cách ly chưa định danh, không gán SKU gần giống.",
+        "Hàng trả đã ghi H kiểm sau chuyển H→Q là loại tác động mới cùng nguồn, không nhận vật lý/Q hai lần."
+      ],
+      "verification": {
+        "positive": "Đầu kỳQ/R/H0,I10: nhận9=8 đạt1 lỗi choQ/A8,H1,I1 nếu đủ quyền.",
+        "negative": "Thừa/điều chỉnh chưa quyền không tự đưa vào bán hoặc sửa tổng che lệch.",
+        "boundary": "Retry giữ nguyên; đợt mới nhận1 đạt thànhQ/A9,H1,I0, lỗi1 còn riêng."
+      },
+      "data": {
+        "C": [
+          "Receipt",
+          "ReceiptLine",
+          "StockMovement",
+          "Audit"
+        ],
+        "R": [
+          "SKU",
+          "Receipt",
+          "ReceiptLine",
+          "PurchaseOrder",
+          "ReturnLine",
+          "StockBalance"
+        ],
+        "U": [
+          "Receipt",
+          "ReceiptLine",
+          "StockBalance"
+        ],
+        "D": []
+      }
+    },
+    {
+      "id": "FR-024",
+      "actors": [
+        "Admin",
+        "Store Manager",
+        "Warehouse Staff",
+        "System"
+      ],
+      "processes": [
+        "PROC-007",
+        "PROC-011"
+      ],
+      "input": "Kết quả kiểm đếm SKU/mốc/phạm vi, chênh lệch sổ và đề nghị/lý do/chứng cứ/quyết định.",
+      "precondition": "Người kiểm/đề nghị/duyệt/thực hiện theo quyền, đúng bản/scope không tự sửa total.",
+      "flow": [
+        "Ghi số kiểm với nguồn và mốc, so sổ cùng định nghĩa lượng.",
+        "Tạo đề nghị điều chỉnh phần lệch, xét quyền/lý do/bằng chứng và reviewer khi cần.",
+        "Chỉ áp quyết định đủ điều kiện tại lúc ghi, tạo journal và cập nhật projection qua handler, giữ trước-sau."
+      ],
+      "output": "StockCount/Adjustment/quyết định và biến động có nguồn hoặc chờ/từ chối.",
+      "exceptions": [
+        "Thiếu reviewer/bản lệch giữ chờ, không owner dùng hai account giả độc lập.",
+        "Kết quả ghi chưa rõ tra operation gốc, không điều chỉnh thêm cho khớp mong muốn."
+      ],
+      "verification": {
+        "positive": "Số kiểm khác sổ tạo đề nghị có nguồn, được xét trước áp.",
+        "negative": "Warehouse không tự duyệt lệch/tùy ý set balance bằng quyền đếm.",
+        "boundary": "Hai điều chỉnh cùng bản không mất tác động; thiếu mốc/căn cứ không giả0."
+      },
+      "data": {
+        "C": [
+          "StockCount",
+          "Adjustment",
+          "StockMovement",
+          "Audit"
+        ],
+        "R": [
+          "SKU",
+          "StockBalance",
+          "StockMovement",
+          "StockCount",
+          "Adjustment"
+        ],
+        "U": [
+          "StockCount",
+          "Adjustment",
+          "StockBalance"
+        ],
+        "D": []
+      }
+    },
+    {
+      "id": "FR-025",
+      "actors": [
+        "Store Manager",
+        "Sales Staff",
+        "Warehouse Staff",
+        "System"
+      ],
+      "processes": [
+        "PROC-007",
+        "PROC-008",
+        "PROC-009",
+        "PROC-010",
+        "PROC-011",
+        "PROC-015"
+      ],
+      "input": "Tác động dành/nhả/xuất/nhận/cách ly/điều chỉnh, SKU/lượng/nguồn/actor/ý định.",
+      "precondition": "Chỉ handler của action đủ quyền tạo biến động, không màn hình edit ledger/balance tự do.",
+      "flow": [
+        "Tra cùng source operation và loại tác động, biết phần đã áp.",
+        "Append biến động với trước-sau/loại/lượng/mốc và tham chiếu, cập nhật lượng liên quan nhất quán.",
+        "Cho vai trò phù hợp truy lịch sử theo nguồn; sai lịch sử xử lý bằng tác động đối ứng có căn cứ, không overwrite."
+      ],
+      "output": "StockMovement bất biến/StockBalance projection theo nguồn, không âm/nhân lần.",
+      "exceptions": [
+        "Nhả chưa xuất không tăngQ, đã xuất không nhảR lần nữa.",
+        "Source/mốc thiếu giữ việc tra, không ghi giả hàng nhận để cân sổ."
+      ],
+      "verification": {
+        "positive": "Dành1 từ1/0/1 thành1/1/0, xuất thật thành0/0/0 một lần.",
+        "negative": "Không ai có capability sửa/xóa StockMovement cũ.",
+        "boundary": "Same source/type replay giữ effect; inspectionH→Q có tham chiếu riêng không double-count."
+      },
+      "data": {
+        "C": [
+          "StockMovement",
+          "Audit"
+        ],
+        "R": [
+          "StockMovement",
+          "StockBalance",
+          "StockReservation",
+          "ReceiptLine",
+          "Adjustment",
+          "OrderLine"
+        ],
+        "U": [
+          "StockBalance",
+          "StockReservation"
+        ],
+        "D": []
+      }
+    },
+    {
+      "id": "FR-026",
+      "actors": [
+        "Admin",
+        "Store Manager",
+        "Sales Staff",
+        "System"
+      ],
+      "processes": [
+        "PROC-005",
+        "PROC-014"
+      ],
+      "input": "Nguồn settlement/COD/payment/refund, đơn/kiện/phí/gross/net, event và các mốc.",
+      "precondition": "Đúng quyền đối chiếu, nguồn/công thức đủ; không real bank/carrier API.",
+      "flow": [
+        "Liên kết nguồn với khoản/đơn/kiện, kiểm event trùng và khác kỳ.",
+        "So gross/phí/net/khoản xác nhận với nghĩa vụ, giữ phần pending/tranh lệch.",
+        "Ghi kết quả/nguồn/người tra và việc tiếp, không sửa giao/tiền gốc để khớp số."
+      ],
+      "output": "Reconciliation với line nguồn/phí/chênh lệch/coverage, không nhân thu do replay.",
+      "exceptions": [
+        "Cùng settlement gửi lại không thêm dòng tiền; hai paymentID thật cùngamount không tự gộp.",
+        "Nguồn chưa đủ không tự gán 0 hoặc hạ chênh lệch về0 để báo xong."
+      ],
+      "verification": {
+        "positive": "350k-25k=325k chuyển ròng, ngày giaoD1 khác nhận bảngD3.",
+        "negative": "Sales chỉ ghi nguồn/phần việc được giao, không tự duyệt xóa khoản lệch.",
+        "boundary": "Source confirmed/internal write unknown phải tra, không tiếp nhận cùng khoản như tiền mới."
+      },
+      "data": {
+        "C": [
+          "Reconciliation",
+          "WorkItem",
+          "Audit"
+        ],
+        "R": [
+          "Order",
+          "Shipment",
+          "Payment",
+          "MoneyEvent",
+          "Refund",
+          "Reconciliation"
+        ],
+        "U": [
+          "Reconciliation",
+          "WorkItem"
+        ],
+        "D": []
+      }
+    },
+    {
+      "id": "FR-027",
+      "actors": [
+        "Admin",
+        "Store Manager",
+        "Sales Staff",
+        "System"
+      ],
+      "processes": [
+        "PROC-014"
+      ],
+      "input": "Metric/định nghĩa/bản/filter/kỳ/timezone/cut-off/as-of và nguồn.",
+      "precondition": "Quyền report theo scope, công thức/grain đủ cho metric; thiếu thì bản nháp chưa số cuối.",
+      "flow": [
+        "Đọc nguồn bán/hủy/giảm/thu/hoàn và coverage, phân biệt missing/pending/queryfail với empty thật.",
+        "Aggregate đúng grain trước join, giữ source line/loại trừ/còn chờ và đối chiếu độc lập.",
+        "Trình bày tổng/filter/định nghĩa/as-of và mở dòng nguồn đúng quyền; bản cập nhật muộn giữ lịch sử."
+      ],
+      "output": "Report có nguồn/giới hạn rõ; không báo cáo pháp định/KPI actual từfixture.",
+      "exceptions": [
+        "OQ-005 chưa có công thức thì không tự chọn ngày giao là ngày ghi nhận doanh thu.",
+        "Chưa đủ nguồn chỉ công bố bản có giới hạn nếu được phép, không giả chốt cuối."
+      ],
+      "verification": {
+        "positive": "Gross/phí/net hiển thị riêng, refund khác kỳ theo định nghĩa.",
+        "negative": "Đổi filter/row grain không được cho tổng không khớp hoặc lộ data scope khác.",
+        "boundary": "Đơn2lines×2payments không nhân tổng; as-ofD3 không dùng kết quảD4/D5."
+      },
+      "data": {
+        "C": [
+          "Report"
+        ],
+        "R": [
+          "Order",
+          "OrderLine",
+          "PriceDecision",
+          "MoneyEvent",
+          "Refund",
+          "Reconciliation",
+          "StockMovement",
+          "WorkItem",
+          "Report"
+        ],
+        "U": [],
+        "D": []
+      }
+    },
+    {
+      "id": "FR-028",
+      "actors": [
+        "Admin",
+        "Store Manager",
+        "Sales Staff",
+        "Warehouse Staff",
+        "System",
+        "Carrier mock",
+        "Payment mock"
+      ],
+      "processes": [
+        "PROC-004",
+        "PROC-005",
+        "PROC-006",
+        "PROC-008",
+        "PROC-009",
+        "PROC-010",
+        "PROC-011",
+        "PROC-014",
+        "PROC-015"
+      ],
+      "input": "Mốc xảy ra nếu có nguồn, mốc hệ thống ghi, actor/reference và bản bổ sung.",
+      "precondition": "Nguồn đủ cho occurred, missing phân biệt rõ; actor chỉ sự kiện thuộc phạm vi.",
+      "flow": [
+        "Nhận sự kiện/ý định và giữ nguồn định danh/tác động.",
+        "Ghi occurred riêng recorded, thiếu occurred giữ missing thay giờ nhập.",
+        "Bổ sung/chỉnh có lý do/phiên bản và dấu vết, report/as-of không viết lại nguồn cũ im lặng."
+      ],
+      "output": "Lịch sử sự kiện/mốc truy được để đối chiếu/đo coverage.",
+      "exceptions": [
+        "Nguồn muộn/lặp/trái thứ tự không mặc định cuối cùng đúng hoặc đổi mốc giao để khớp settlement.",
+        "Không dump raw payload chứa secret vào audit."
+      ],
+      "verification": {
+        "positive": "Sự kiệnD1 nhậpD3 giữ cảD1/D3.",
+        "negative": "Client/nhân viên không tự sửa timestamp history không lý do/quyền.",
+        "boundary": "Không có occurred vẫn recorded và missing, chưa tính độ trễ như0."
+      },
+      "data": {
+        "C": [
+          "Audit"
+        ],
+        "R": [
+          "Order",
+          "Shipment",
+          "MoneyEvent",
+          "PurchaseRequest",
+          "WorkItem",
+          "Audit"
+        ],
+        "U": [
+          "Order",
+          "Shipment",
+          "PurchaseRequest",
+          "WorkItem"
+        ],
+        "D": []
+      }
+    },
+    {
+      "id": "FR-029",
+      "actors": [
+        "Admin",
+        "Store Manager",
+        "Sales Staff",
+        "Customer",
+        "Guest",
+        "System"
+      ],
+      "processes": [
+        "PROC-001",
+        "PROC-002",
+        "PROC-003",
+        "PROC-004"
+      ],
+      "input": "Đăng ký/đăng nhập/đăng xuất/profile/address và role/ownership context.",
+      "precondition": "Nguồn xác thực/credential library theo thiết kế; không trả/log verifier/token, policyGuest/merge còn mở.",
+      "flow": [
+        "Xác nhận danh tính theo flow thiết kế, thiết lập hoặc kết thúc phiên/phạm vi.",
+        "Cho khách quản lý dữ liệu mình đủ quyền và xem lịch sử/đơn đã chứng minh ownership.",
+        "Guest ở phạm vi public/giỏ; ranh giới checkout/tra đơn cần xác minh, nhân viên vẫn ghi khách quầy ẩn danh hợp lệ."
+      ],
+      "output": "Account/không gian khách/phiên và quyền phù hợp hoặc từ chối, khôngauto-merge hồ sơ.",
+      "exceptions": [
+        "Không chứng minh sở hữu thì không tra đơn bằng số đơn/số điện thoại.",
+        "Khóa/thu quyền giữa phiên phải tái kiểm server; retention/xóa profile khôngxóa lịch sử giao dịch ngầm."
+      ],
+      "verification": {
+        "positive": "Customer chỉ đọc đơn mình, logout làm mất quyền phiên theo thiết kế.",
+        "negative": "Khách đổiobjectID/role client không thành staff hoặc xem đơn người khác.",
+        "boundary": "Tên/số chung hoặc đăng nhập khi có giỏ Guest không tự gộp dữ liệu thiếu policy."
+      },
+      "data": {
+        "C": [
+          "UserAccount",
+          "CustomerProfile",
+          "AddressSnapshot",
+          "Audit"
+        ],
+        "R": [
+          "UserAccount",
+          "RoleGrant",
+          "CustomerProfile",
+          "AddressSnapshot",
+          "Order",
+          "Cart"
+        ],
+        "U": [
+          "UserAccount",
+          "CustomerProfile"
+        ],
+        "D": []
+      }
+    },
+    {
+      "id": "FR-030",
+      "actors": [
+        "Admin",
+        "Store Manager",
+        "System"
+      ],
+      "processes": [
+        "PROC-001",
+        "PROC-006"
+      ],
+      "input": "Hồ sơ/tài khoản staff/trạng thái/role grant/capability/bản và lý do.",
+      "precondition": "Đúng capability quản trị danh tính; sáu role gốc, quyền nghiệp vụ tiền/kho riêng và khôngself-elevation.",
+      "flow": [
+        "Đối chiếu nhân sự/identity với role/nhiệm vụ, ORD là subset Sales theo ASM-B17.",
+        "Xét phạm viquyền/ủyquyền/người đủ quyền, không mặc địnhAdmin kỹ thuật duyệt tài chính.",
+        "Ghi grant/revoke/trạng thái và audit, hiệu lực được kiểm ở server, không xóa lịch sử actor cũ."
+      ],
+      "output": "UserAccount/RoleGrant có nguồn/version và hạn chế rõ, không tăng headcount.",
+      "exceptions": [
+        "Customer/Guest/staff không tự gán role/capability.",
+        "Owner hai account vẫn một người, thiếu reviewer không giả độc lập."
+      ],
+      "verification": {
+        "positive": "Grant/revoke hợp lệ có audit, quyền bị thu không dùng thao tác nhạy cảm tiếp.",
+        "negative": "Admin không có business capability khôngtự approve refund/stock.",
+        "boundary": "Bản quyền cũ/cùng người đề nghị-duyệt cần xử lý theo policy chưa chốt."
+      },
+      "data": {
+        "C": [
+          "UserAccount",
+          "RoleGrant",
+          "Audit"
+        ],
+        "R": [
+          "UserAccount",
+          "RoleGrant",
+          "Audit"
+        ],
+        "U": [
+          "UserAccount",
+          "RoleGrant"
+        ],
+        "D": []
+      }
+    },
+    {
+      "id": "FR-031",
+      "actors": [
+        "Admin",
+        "Store Manager",
+        "Sales Staff",
+        "Warehouse Staff",
+        "Customer",
+        "Guest"
+      ],
+      "processes": [
+        "PROC-002",
+        "PROC-008",
+        "PROC-010",
+        "PROC-015"
+      ],
+      "input": "Nội dung giới thiệu/liên hệ/chính sách giao-đổi trả và nguồn/quyền công bố/bản.",
+      "precondition": "Chỉ người có quyền biên tập; điều kiện chưa chốt không hứa như policy thật.",
+      "flow": [
+        "So nguồn/policy/asset và ghi rõ dự án mô phỏng.",
+        "Người được ủy quyền duyệt/công bố phiên bản nội dung phù hợp.",
+        "Hiển thị công khai bản đang công bố, giữ lịch sử và liên kết hướng dẫn khi khách có việc chờ."
+      ],
+      "output": "Trang thông tin có nguồn/bản/giới hạn, không số điện thoại/địa chỉ thật hoặc lời hứa miễn phí/SLA giả.",
+      "exceptions": [
+        "Thiếu policy cửa sổ đổi/hoàn/phí giữ điểm chưa chốt, không tự7/30 ngày.",
+        "Không cho Guest/staff chỉ đọc sửa bản nội dung hoặc lộ bản nháp."
+      ],
+      "verification": {
+        "positive": "Khách đọc bản chính sách mô phỏng có điều kiện rõ.",
+        "negative": "Sửa URL/payload không có quyền không công bố policy mới.",
+        "boundary": "Policy đổi không âm thầm thay căn cứ đơn đã chốt; phiên bản trước vẫn truy được nội bộ."
+      },
+      "data": {
+        "C": [
+          "Policy",
+          "MediaAsset",
+          "Audit"
+        ],
+        "R": [
+          "Policy",
+          "MediaAsset"
+        ],
+        "U": [
+          "Policy"
+        ],
+        "D": []
+      }
+    },
+    {
+      "id": "FR-032",
+      "actors": [
+        "Store Manager",
+        "Sales Staff",
+        "Customer",
+        "Guest",
+        "System",
+        "Carrier mock"
+      ],
+      "processes": [
+        "PROC-008",
+        "PROC-009",
+        "PROC-014"
+      ],
+      "input": "Phản ánh chưa nhận/nguồn báo đã giao, đơn/kiện/bản/lý do và bằng chứng.",
+      "precondition": "Khách chứng minh quyền đối tượng; nhân viên có phạm vi tiếp nhận/kiểm.",
+      "flow": [
+        "Ghi cả phản ánh khách và sự kiện carrier gốc, không xóa một phía.",
+        "Giao người kiểm/việc chờ, đối chiếu bằng chứng và quyền kết luận.",
+        "Lưu kết luận/nguồn hoặc việc tiếp, tác động hoàn/hủy/stock nếu có phải qua đúng action riêng."
+      ],
+      "output": "DeliveryDispute và trách nhiệm/bằng chứng/kết quả, không đóng bằng đổi trạng thái tùy ý.",
+      "exceptions": [
+        "Carrier báo delivered không tự bác phản ánh khách.",
+        "Khách phản ánh chưa nhận không tự tạo refund hoặc hủy đơn thành công."
+      ],
+      "verification": {
+        "positive": "Một case liên kết nguồn giao và phản ánh, có người xử lý.",
+        "negative": "Guest không sở hữu đơn không được đọc kiện/địa chỉ qua case.",
+        "boundary": "Kết quả nguồn muộn/trái nhau giữ lịch sử/việc tra thay bản đến cuối luôn đúng."
+      },
+      "data": {
+        "C": [
+          "DeliveryDispute",
+          "WorkItem",
+          "Audit"
+        ],
+        "R": [
+          "Shipment",
+          "Order",
+          "DeliveryDispute",
+          "MoneyEvent"
+        ],
+        "U": [
+          "DeliveryDispute",
+          "WorkItem"
+        ],
+        "D": []
+      }
+    },
+    {
+      "id": "FR-033",
+      "actors": [
+        "Admin",
+        "Store Manager",
+        "Customer",
+        "Guest"
+      ],
+      "processes": [
+        "PROC-002",
+        "PROC-012"
+      ],
+      "input": "Bộ sưu tập/quan hệ mẫu-SKU/thứ tự media/hiển thị/credit và bản.",
+      "precondition": "Full scope after core, người biên tập có quyền và asset đủ nguồn.",
+      "flow": [
+        "Ghi tổ chức collection/membership và thứ tự hiển thị theo dữ liệu thực.",
+        "Rà nguồn/quyền media và ảnh hưởng lifecycle, không dùng ảnh không rõ quyền.",
+        "Công bố/ẩn phiên bản phù hợp, giữ dữ liệu lịch sử cho đơn/nội bộ."
+      ],
+      "output": "Collection/media hiện hành và audit, ảnh SKU core không giả đã đủ editor nâng cao.",
+      "exceptions": [
+        "Asset thiếu quyền chặn công bố, ẩn không cần ảnh thay trước.",
+        "Bỏ khỏi collection không xóa product/SKU/đơn hoặc lịch sử asset."
+      ],
+      "verification": {
+        "positive": "Sắp xếp3 mẫu/media hợp lệ hiển thị đúng thứ tự.",
+        "negative": "Guest/Customer chỉ đọc bản public, không sửa collection.",
+        "boundary": "Mẫu ngừng bán không còn hứa mua nhưng tham chiếu lịch sử vẫn còn."
+      },
+      "data": {
+        "C": [
+          "Collection",
+          "MediaAsset",
+          "Audit"
+        ],
+        "R": [
+          "Collection",
+          "MediaAsset",
+          "Product",
+          "SKU"
+        ],
+        "U": [
+          "Collection",
+          "MediaAsset"
+        ],
+        "D": []
+      }
+    },
+    {
+      "id": "FR-034",
+      "actors": [
+        "Customer",
+        "Guest"
+      ],
+      "processes": [
+        "PROC-002",
+        "PROC-012"
+      ],
+      "input": "Mục yêu thích theo sản phẩm/SKU và chủ thể theo mô hình sẽ chốt.",
+      "precondition": "Full scope after core; Customer own list, lưu bền Guest còn conditional theo ranh giới thiết kế.",
+      "flow": [
+        "Xác minh ownership/list-scope và đối tượng còn tham chiếu hợp lệ.",
+        "Lưu/bỏ mục một lần theo mô hình sản phẩm/SKU, giữ quyền riêng tư.",
+        "Cho xem lại tình trạng hiện hành; không giữ hàng hoặc hứa giá vì được lưu."
+      ],
+      "output": "Wishlist của đúng chủ thể, không reservation/quota.",
+      "exceptions": [
+        "Chưa policy Guest persistent list thì deny/chờ thiết kế, không tự ghép account.",
+        "SKU ngừng bán phải thông tin rõ theo policy, không xóa lịch sử đơn."
+      ],
+      "verification": {
+        "positive": "Customer lưu/bỏ và xem lại đúng mục của mình.",
+        "negative": "Khách đổi ID list không đọc/sửa của người khác.",
+        "boundary": "Nhấn lưu lặp không nhiều mục cùng quan hệ hợp lệ; lưu không làm A thay đổi."
+      },
+      "data": {
+        "C": [
+          "Wishlist"
+        ],
+        "R": [
+          "Wishlist",
+          "UserAccount",
+          "Product",
+          "SKU"
+        ],
+        "U": [
+          "Wishlist"
+        ],
+        "D": [
+          "Wishlist"
+        ]
+      }
+    },
+    {
+      "id": "FR-035",
+      "actors": [
+        "Admin",
+        "Store Manager",
+        "Warehouse Staff"
+      ],
+      "processes": [
+        "PROC-011"
+      ],
+      "input": "NCC/PO/dòng SKU/lượng đặt/dự kiến/lần nhận và chứng từ.",
+      "precondition": "Full scope after core, quyền quản trị mua/nhận tách nhau; chưa API NCC thật.",
+      "flow": [
+        "Quản lý nguồn NCC/PO/dòng hàng và lượng đang về có căn cứ.",
+        "Liên kết nhiều đợt thực nhận theo 023, giữ phần thiếu/thừa/lỗi và chứng từ gốc.",
+        "Cập nhật phần còn/việc chênh lệch theo nguồn, không tự đặt mua hay cộng tồn bán từ PO."
+      ],
+      "output": "Supplier/PurchaseOrder và liên kết nhận có lịch sử, I khác A.",
+      "exceptions": [
+        "Đợt nhận đã ghi gửi lại không nhập thêm.",
+        "PO nhận đủ số vật lý chưa tự đóng tranh lệch hàng lỗi hoặc tự tạo PO bù."
+      ],
+      "verification": {
+        "positive": "PO10 nhận9 rồi1 có hai nguồn đợt và phần còn đúng.",
+        "negative": "Warehouse quyền nhận không tự đổi giá mua/duyệt PO ngoài quyền.",
+        "boundary": "PO chưa giao20 chỉ I dự kiến, Q/A không tăng."
+      },
+      "data": {
+        "C": [
+          "Supplier",
+          "PurchaseOrder",
+          "Audit"
+        ],
+        "R": [
+          "Supplier",
+          "PurchaseOrder",
+          "Receipt",
+          "ReceiptLine",
+          "SKU"
+        ],
+        "U": [
+          "Supplier",
+          "PurchaseOrder"
+        ],
+        "D": []
+      }
+    },
+    {
+      "id": "FR-036",
+      "actors": [
+        "Admin",
+        "Store Manager",
+        "Warehouse Staff",
+        "System"
+      ],
+      "processes": [
+        "PROC-007",
+        "PROC-011",
+        "PROC-014"
+      ],
+      "input": "SKU/ngưỡng/định nghĩa lượng/người nhận và nguồn lượng hiện hành.",
+      "precondition": "Full scope after core, ngưỡng theo SKU được người đủ quyền thiết lập; OQ-008/017 chưa tự chọn số.",
+      "flow": [
+        "Rà quyền và ý nghĩa loại lượng dùng so ngưỡng.",
+        "So nguồn hiện hành, phân biệt R/H/I và độ mới/coverage.",
+        "Hiển thị/cập nhật cảnh báo có nguồn/việc tiếp phù hợp, không tự PO hoặc dự báo AI."
+      ],
+      "output": "StockAlert và căn cứ, không thay đổi A chỉ vì có cảnh báo.",
+      "exceptions": [
+        "Nguồn chưa rõ không giả tồn0 tạo cảnh báo chắc chắn.",
+        "Lặp cùng điều kiện không spam hoặc tạo đơn mua mới."
+      ],
+      "verification": {
+        "positive": "SKU có A dưới ngưỡng đã chốt xuất hiện cảnh báo đúng nghĩa lượng.",
+        "negative": "Sales/Guest không tự chỉnh ngưỡng hoặc đọc số kho nội bộ.",
+        "boundary": "I đang về không tự che thiếu A; ngưỡng chưa chốt giữ thiết lập chờ."
+      },
+      "data": {
+        "C": [
+          "StockAlert",
+          "WorkItem",
+          "Audit"
+        ],
+        "R": [
+          "SKU",
+          "StockBalance",
+          "StockReservation",
+          "PurchaseOrder",
+          "StockAlert"
+        ],
+        "U": [
+          "StockAlert",
+          "WorkItem"
+        ],
+        "D": []
+      }
+    },
+    {
+      "id": "FR-037",
+      "actors": [
+        "Admin",
+        "Store Manager",
+        "System"
+      ],
+      "processes": [
+        "PROC-014"
+      ],
+      "input": "Metric/chỉ số ngày-tháng-năm/top SKU/tồn, filter/kỳ/as-of và bản định nghĩa.",
+      "precondition": "Full scope after core, dùng cùng định nghĩa027/quyền và đủ nguồn metric.",
+      "flow": [
+        "Chọn metric/chế độ xem và đọc nguồn/coverage.",
+        "Aggregate/tái dùng số core theo grain/filter/cut-off, không tính cạnh tranh công thức.",
+        "Hiển thị chart/drill-down/phần thiếu theo quyền và giới hạn, không dữ liệu cố định giả."
+      ],
+      "output": "Report/dashboard truy được về số nguồn, chưa actual hiệu quả.",
+      "exceptions": [
+        "Chưa định nghĩa bán chạy theo lượng/tiền/hủy-trả thì chưa tự xếp hạng như đã thống nhất.",
+        "Query lỗi/missing không tô0 cho chart đẹp."
+      ],
+      "verification": {
+        "positive": "Tổng ngày/tháng/năm và report cùng filter khớp khi định nghĩa cho phép cộng.",
+        "negative": "Đổi filter hoặc quyền không lộ dòng ngoài phạm vi.",
+        "boundary": "Hoàn khác kỳ/source muộn cập nhật bản có trace, không viết lại snapshot as-of cũ."
+      },
+      "data": {
+        "C": [
+          "Report"
+        ],
+        "R": [
+          "Report",
+          "Order",
+          "OrderLine",
+          "PriceDecision",
+          "MoneyEvent",
+          "Refund",
+          "StockBalance",
+          "Reconciliation"
+        ],
+        "U": [],
+        "D": []
+      }
+    },
+    {
+      "id": "FR-038",
+      "actors": [
+        "Admin",
+        "Store Manager",
+        "Customer",
+        "Guest"
+      ],
+      "processes": [
+        "PROC-002",
+        "PROC-012"
+      ],
+      "input": "Đánh giá/nội dung/quan hệ đã mua và tác vụ kiểm duyệt có lý do/bản.",
+      "precondition": "Full scope after core, OQ-024 phải chốt eligibility mua/đơn/dòng/sửa-ẩn và dữ liệu hiển thị.",
+      "flow": [
+        "Xác minh điều kiện người gửi/đối tượng và phạm vi nội dung theo policy.",
+        "Ghi review của chủ thể đủ điều kiện, xử lý sửa/ẩn theo quyền/bản/lý do.",
+        "Công bố phần được phép và giữ lịch sử kiểm duyệt, không xóa đánh giá xấu để làm đẹp điểm."
+      ],
+      "output": "Review/moderation/audit hoặc từ chối/chờ eligibility, không fake verified purchase.",
+      "exceptions": [
+        "Guest chỉ đọc public, chưa được giả quyền viết bằng số đơn đoán được.",
+        "Ẩn nội dung không hard-delete lịch sử/tác giả/nguồn mua khi chưa policy retention."
+      ],
+      "verification": {
+        "positive": "Người mua đủ điều kiện theo rule được chốt có review liên kết đúng.",
+        "negative": "Không đủ điều kiện/khác customer không tạo đánh giá đã mua.",
+        "boundary": "Hủy/hoàn/đơn phần eligibility cần policy; chưa chốt thì giữ điều thiếu thay tự approved."
+      },
+      "data": {
+        "C": [
+          "Review",
+          "Audit"
+        ],
+        "R": [
+          "Review",
+          "Order",
+          "OrderLine",
+          "CustomerProfile",
+          "Product",
+          "SKU",
+          "UserAccount"
+        ],
+        "U": [
+          "Review"
+        ],
+        "D": []
+      }
+    },
+    {
+      "id": "FR-039",
+      "actors": [
+        "Admin",
+        "Store Manager",
+        "Sales Staff",
+        "Customer",
+        "System"
+      ],
+      "processes": [
+        "PROC-008",
+        "PROC-014"
+      ],
+      "input": "Sự kiện/kênh/người nhận/consent/bản nội dung và nguồn tác vụ gửi.",
+      "precondition": "Conditional design, OQ-023 còn phải quyết định chọn; không hứa email/SMS thật hoặc phí dịch vụ.",
+      "flow": [
+        "Nếu chọn, xét event hợp lệ/phạm vi người nhận/quyền/consent và dữ liệu tối thiểu.",
+        "Tạo/tra ý định notification cùng nguồn, gửi mock hoặc kênh đã được phép theo thiết kế.",
+        "Ghi gửi/chờ/lỗi và đường tra/chống gửi lặp, kết quả gửi không thay state đơn/money."
+      ],
+      "output": "Notification có nguồn hoặc không phát sinh khi chưa chọn/không đủ consent.",
+      "exceptions": [
+        "Nguồn event trùng/timeout gửi phải tra gốc, không spam để chắc hơn.",
+        "Không gửi PII/secret/đơn của người khác hoặc quảng cáo mặc định từ thông báo giao dịch."
+      ],
+      "verification": {
+        "positive": "Khi lựa chọn thiết kế/consent đủ, sự kiện hợp lệ tạo một tác vụ mock.",
+        "negative": "Chưa chọn hoặc không quyền không gửi thật/gắn success giả.",
+        "boundary": "Gửi thành công không chứng minh delivered/paid hoặc khách đã đọc."
+      },
+      "data": {
+        "C": [
+          "Notification",
+          "Audit"
+        ],
+        "R": [
+          "Order",
+          "Shipment",
+          "ReturnCase",
+          "UserAccount",
+          "Policy",
+          "Notification"
+        ],
+        "U": [
+          "Notification"
+        ],
+        "D": []
+      }
+    },
+    {
+      "id": "FR-040",
+      "actors": [
+        "Admin",
+        "Store Manager",
+        "Sales Staff",
+        "System"
+      ],
+      "processes": [
+        "PROC-014"
+      ],
+      "input": "Bộ lọc/kỳ/as-of/định nghĩa số, định dạng Excel/CSV và actor/phạm vi tải.",
+      "precondition": "Full scope after core, quyền report không tự là quyền export, dataset/field phù hợp mục đích.",
+      "flow": [
+        "Tái kiểm quyền/phạm vi/bản report tại tạo và lấy file.",
+        "Xuất đúng dòng/tổng/coverage/filter, xử lý field text không bị thực thi như công thức ngoài ý muốn.",
+        "Kiểm file đọc được/khớp số/giới hạn và ghi audit, lỗi/quyền thiếu không bàn giao file."
+      ],
+      "output": "Export với metadata/căn cứ/quyền hoặc lỗi/việc tra, không file rỗng giả thành công.",
+      "exceptions": [
+        "Quyền bị thu hoặc nguồn/bộ lọc lệch chặn tải/công bố.",
+        "Không xuất field nhạy cảm ngoài quyền hoặc link tải công khai không kiểm soát."
+      ],
+      "verification": {
+        "positive": "File mở thực sau triển khai có tổng/dòng giống027 cùng filter.",
+        "negative": "Sales/Admin kỹ thuật không có grant business export không lấy toàn bộ dữ liệu.",
+        "boundary": "Văn bản giống công thức vẫn là text an toàn; file lỗi không báo complete."
+      },
+      "data": {
+        "C": [
+          "Export",
+          "Audit"
+        ],
+        "R": [
+          "Report",
+          "Export",
+          "UserAccount",
+          "RoleGrant",
+          "Audit"
+        ],
+        "U": [
+          "Export"
+        ],
+        "D": []
+      }
+    },
+    {
+      "id": "FR-041",
+      "actors": [
+        "Admin",
+        "Store Manager",
+        "Sales Staff",
+        "Customer",
+        "Guest",
+        "System"
+      ],
+      "processes": [
+        "PROC-003",
+        "PROC-004",
+        "PROC-010",
+        "PROC-013",
+        "PROC-015"
+      ],
+      "input": "Tổ hợp ưu đãi/mã, nhóm/thứ tự/basis/cap/quota và phân bổ hoàn/bản rule.",
+      "precondition": "Full scope after core, bảng rule tổ hợp được đặc tả; không đổi core một mã ngầm.",
+      "flow": [
+        "Xét tương thích và thứ tự/cơ sở tính/quota từng thành phần theo policy.",
+        "Tính/giải thích tổng/phân bổ theo bản, từ chối tổ hợp không cho phép và lấy consent.",
+        "Cam kết usage/SKU/đơn/snapshot chung, lưu căn cứ phân bổ để sửa/hủy/hoàn theo nguồn."
+      ],
+      "output": "PriceDecision/usage/phân bổ giữ lịch sử, không mặc nhiên cộng mọi mã.",
+      "exceptions": [
+        "Thiếu thứ tự/basis/cap/refund allocation giữ chưa đủ rule, không hứa tổng.",
+        "Hủy/hoàn phần không tự phục hồi hết quota hoặc đổi công thức đơn cũ."
+      ],
+      "verification": {
+        "positive": "Tổ hợp được phép có expected tính độc lập và trace từng mức giảm.",
+        "negative": "Tổ hợp cấm/không đủ eligibility/quota không áp lách bằng sửa tiền tay.",
+        "boundary": "Rule đổi giữa quote/chốt phải kiểm bản, tổng không âm/vượt quyền; core400k không tự320k."
+      },
+      "data": {
+        "C": [
+          "PriceDecision",
+          "VoucherUsage",
+          "Audit"
+        ],
+        "R": [
+          "Promotion",
+          "Coupon",
+          "VoucherUsage",
+          "Order",
+          "OrderLine",
+          "Refund"
+        ],
+        "U": [
+          "VoucherUsage"
+        ],
+        "D": []
+      }
+    }
+  ]
+}

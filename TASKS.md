@@ -150,5 +150,5 @@ Bản ghi review/README/trạng thái là nhóm riêng sau hai nhóm nghiệp v�
 
 ## Phần sau P04-01
 
-- [ ] P04-02: A SRS41 FR/15 NFR/6 role đã kiểm trước commit/push; FRD/data/CRUD/permissions/review còn chờ.
+- [ ] P04-02: A SRS pushc17491c; B FRD41 FR/123 chiều kiểm/pipeline đã kiểm, push trước data/CRUD/permissions/review.
 - [ ] Các phần sau chỉ mở khi chủ dự án yêu cầu. Giữ full scope/mô phỏng; chưa code trước gate Phase8.
