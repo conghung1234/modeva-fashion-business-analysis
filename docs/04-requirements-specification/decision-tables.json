@@ -1,0 +1,369 @@
+{
+  "evidence_type": "Simulated",
+  "status": "Draft/Proposed",
+  "tables": [
+    {
+      "id": "DT-01",
+      "title": "Chốt đơn và retry",
+      "conditions": [
+        "Quyền/proof/phạm vi đủ?",
+        "Ý định cũ",
+        "Kiểm SKU/giá/quota/snapshot tại commit"
+      ],
+      "domains": [
+        [
+          "Y",
+          "N",
+          "U"
+        ],
+        [
+          "Found",
+          "Unknown",
+          "New"
+        ],
+        [
+          "Valid",
+          "Invalid",
+          "Unknown"
+        ]
+      ],
+      "rows": [
+        {
+          "when": [
+            "N",
+            "-",
+            "-"
+          ],
+          "then": "Từ chối truy cập/thao tác, không tiết lộ đơn cũ."
+        },
+        {
+          "when": [
+            "U",
+            "-",
+            "-"
+          ],
+          "then": "Chờ đủ proof/policy, chưa ghi cam kết."
+        },
+        {
+          "when": [
+            "Y",
+            "Found",
+            "-"
+          ],
+          "then": "Trả/tra kết quả gốc, không thêm đơn/R/quota/thu."
+        },
+        {
+          "when": [
+            "Y",
+            "Unknown",
+            "-"
+          ],
+          "then": "Giữ việc tra ý định gốc, chưa gửi lệnh mới."
+        },
+        {
+          "when": [
+            "Y",
+            "New",
+            "Invalid"
+          ],
+          "then": "Nêu thay đổi/thiếu SKU hoặc quota, lấy xác nhận mới khi cần."
+        },
+        {
+          "when": [
+            "Y",
+            "New",
+            "Unknown"
+          ],
+          "then": "Thông báo chưa xác định, tra trước retry; không hứa đã đặt/đã thất bại chắc."
+        },
+        {
+          "when": [
+            "Y",
+            "New",
+            "Valid"
+          ],
+          "then": "Ghi chung cam kết hợp lệ một lần, trả tham chiếu và snapshot được xác nhận."
+        }
+      ],
+      "brl": [
+        4,
+        15,
+        16,
+        17
+      ],
+      "note": "Valid bao gồm quyền, field/bản, SKU thực bán, giá đồng ý, quota và các kiểm nhất quán lúc ghi. Nhiều kênh dùng cùng kiểm, không chỉ query trước."
+    },
+    {
+      "id": "DT-02",
+      "title": "Xét hủy theo mốc giao",
+      "conditions": [
+        "Authority/phạm vi xét hủy đủ?",
+        "Bằng chứng hàng ra shop",
+        "Eligibility/policy hủy trước giao"
+      ],
+      "domains": [
+        [
+          "Y",
+          "N",
+          "U"
+        ],
+        [
+          "NotLeft",
+          "Left",
+          "Unknown"
+        ],
+        [
+          "Y",
+          "N",
+          "U"
+        ]
+      ],
+      "rows": [
+        {
+          "when": [
+            "N",
+            "-",
+            "-"
+          ],
+          "then": "Không quyết định hủy; giữ request hợp lệ nếu người gửi có quyền gửi."
+        },
+        {
+          "when": [
+            "U",
+            "-",
+            "-"
+          ],
+          "then": "Chờ authority/policy, không nhả tồn/quota."
+        },
+        {
+          "when": [
+            "Y",
+            "Left",
+            "-"
+          ],
+          "then": "Xử lý chặn/thu hồi/hậu mãi theo bằng chứng, chưa ép Cancelled/nhả R đã xuất."
+        },
+        {
+          "when": [
+            "Y",
+            "Unknown",
+            "-"
+          ],
+          "then": "Tra bàn giao gốc, giữ khả năng hàng đã ra shop dù Shipping chưa ghi."
+        },
+        {
+          "when": [
+            "Y",
+            "NotLeft",
+            "N"
+          ],
+          "then": "Ghi từ chối có lý do, giữ đơn và lịch sử request."
+        },
+        {
+          "when": [
+            "Y",
+            "NotLeft",
+            "U"
+          ],
+          "then": "Chờ eligibility, chưa Cancelled hoặc nhả."
+        },
+        {
+          "when": [
+            "Y",
+            "NotLeft",
+            "Y"
+          ],
+          "then": "Xác nhận hủy theo bản/mốc nhất quán với handoff; nhả đúng R chưa xuất một lần, Q không tăng."
+        }
+      ],
+      "brl": [
+        23,
+        24,
+        25,
+        29
+      ],
+      "note": "Y ở kết quả cuối chỉ được dùng sau tái kiểm cạnh tranh hủy–bàn giao. Tiền và khôi phục quota vẫn theo nguồn/policy riêng, không tự refund."
+    },
+    {
+      "id": "DT-03",
+      "title": "Xét nhận thực hiện hoàn mock",
+      "conditions": [
+        "Capability/authority/reviewer đủ?",
+        "Khoản thu gốc được xác nhận",
+        "Số đề nghị trong trần còn hoàn"
+      ],
+      "domains": [
+        [
+          "Y",
+          "N",
+          "U"
+        ],
+        [
+          "Y",
+          "N",
+          "U"
+        ],
+        [
+          "Y",
+          "N",
+          "U"
+        ]
+      ],
+      "rows": [
+        {
+          "when": [
+            "N",
+            "-",
+            "-"
+          ],
+          "then": "Từ chối approve/execute; request vẫn có thể được lưu theo quyền khác."
+        },
+        {
+          "when": [
+            "U",
+            "-",
+            "-"
+          ],
+          "then": "Chờ đủ policy/reviewer; hai account cùng người chưa đủ phân tách."
+        },
+        {
+          "when": [
+            "Y",
+            "N",
+            "-"
+          ],
+          "then": "Không nhận hoàn từ khoản chưa thu. COD xác minh chưa thu không tạo capture."
+        },
+        {
+          "when": [
+            "Y",
+            "U",
+            "-"
+          ],
+          "then": "Đối soát nguồn thu, không coi chưa rõ là0 hoặc được hoàn."
+        },
+        {
+          "when": [
+            "Y",
+            "Y",
+            "N"
+          ],
+          "then": "Từ chối vượt trần/giá trị không hợp lệ, giữ lý do."
+        },
+        {
+          "when": [
+            "Y",
+            "Y",
+            "U"
+          ],
+          "then": "Tra capture/hoàn xác nhận/nghĩa vụ pending trước nhận thực hiện."
+        },
+        {
+          "when": [
+            "Y",
+            "Y",
+            "Y"
+          ],
+          "then": "Nhận nghĩa vụ đúng trần nhất quán một lần; thực hiện/tra Payment mock bằng tham chiếu gốc."
+        }
+      ],
+      "brl": [
+        28,
+        29,
+        30
+      ],
+      "note": "Số đề nghị phải dương, đúng đơn/nguồn tiền; bằng trần được xét nếu đủ mọi điều kiện. Capture−confirmed refund−pending obligations là số tối đa. Bảng không xác nhận tiền hoàn đã thành công."
+    },
+    {
+      "id": "DT-04",
+      "title": "Nhận kho và phân loại",
+      "conditions": [
+        "Quyền/nguồn nhận/SKU/lượng hợp lệ?",
+        "Operation nhận",
+        "Kết quả kiểm nhận"
+      ],
+      "domains": [
+        [
+          "Y",
+          "N",
+          "U"
+        ],
+        [
+          "Old",
+          "New",
+          "Unknown"
+        ],
+        [
+          "Good",
+          "Bad",
+          "Unknown"
+        ]
+      ],
+      "rows": [
+        {
+          "when": [
+            "N",
+            "-",
+            "-"
+          ],
+          "then": "Không ghi nhập hợp lệ; hàng chưa rõ SKU giữ cách ly theo nguồn, không gán SKU gần giống."
+        },
+        {
+          "when": [
+            "U",
+            "-",
+            "-"
+          ],
+          "then": "Giữ phần chờ xác minh, không tăng A."
+        },
+        {
+          "when": [
+            "Y",
+            "Old",
+            "-"
+          ],
+          "then": "Tra/trả lần nhận gốc, không cộng Q/H hoặc giảm I lần nữa."
+        },
+        {
+          "when": [
+            "Y",
+            "Unknown",
+            "-"
+          ],
+          "then": "Tra nguồn nhận cũ trước ghi lại, chưa tăng A."
+        },
+        {
+          "when": [
+            "Y",
+            "New",
+            "Good"
+          ],
+          "then": "Ghi nhận đúng lượng đạt vào Q; đối ứng I đúng phần giao từ nguồn, A theo Q−R."
+        },
+        {
+          "when": [
+            "Y",
+            "New",
+            "Bad"
+          ],
+          "then": "Ghi lượng lỗi vào H, không tăng A; ghi claim/phần thiếu riêng."
+        },
+        {
+          "when": [
+            "Y",
+            "New",
+            "Unknown"
+          ],
+          "then": "Giữ lượng chờ kiểm ở H, không tăng A; kiểm sau dùng H→Q, không nhập mới."
+        }
+      ],
+      "brl": [
+        12,
+        17,
+        21,
+        31
+      ],
+      "note": "Bảng dùng cho từng phần phân loại của cùng receipt, không coi8 đạt+1 lỗi là hai lần nhận vật lý. Đối ứng I chỉ cho phần đúng nguồn hàng đang về, hàng trả có nguồn riêng."
+    }
+  ]
+}

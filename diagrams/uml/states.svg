@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1250" height="1240" viewBox="0 0 1250 1240"><title>MODEVA — Order lifecycle (Draft/Proposed, simulated)</title><rect width="1250" height="1240" fill="white"/>
+<text x="625" y="40.0" font-family="Segoe UI,sans-serif" font-size="30" font-weight="700" text-anchor="middle" dominant-baseline="central">MODEVA — Trạng thái đơn đề xuất</text>
+<text x="625" y="82.0" font-family="Segoe UI,sans-serif" font-size="20" font-weight="400" text-anchor="middle" dominant-baseline="central">Mô phỏng | Guard chi tiết xem states.md | Tiền, giao, việc chờ theo dõi riêng</text>
+<rect x="187.5" y="131.0" width="245" height="78" rx="15" fill="#EEF5FF" stroke="black" stroke-width="2"/>
+<text x="310" y="170.0" font-family="Segoe UI,sans-serif" font-size="25" font-weight="700" text-anchor="middle" dominant-baseline="central">Pending</text>
+<rect x="187.5" y="306.0" width="245" height="78" rx="15" fill="#EEF5FF" stroke="black" stroke-width="2"/>
+<text x="310" y="345.0" font-family="Segoe UI,sans-serif" font-size="25" font-weight="700" text-anchor="middle" dominant-baseline="central">Confirmed</text>
+<rect x="187.5" y="481.0" width="245" height="78" rx="15" fill="#EEF5FF" stroke="black" stroke-width="2"/>
+<text x="310" y="520.0" font-family="Segoe UI,sans-serif" font-size="25" font-weight="700" text-anchor="middle" dominant-baseline="central">Processing</text>
+<rect x="187.5" y="656.0" width="245" height="78" rx="15" fill="#EEF5FF" stroke="black" stroke-width="2"/>
+<text x="310" y="695.0" font-family="Segoe UI,sans-serif" font-size="25" font-weight="700" text-anchor="middle" dominant-baseline="central">Shipping</text>
+<rect x="187.5" y="831.0" width="245" height="78" rx="15" fill="#EEF5FF" stroke="black" stroke-width="2"/>
+<text x="310" y="870.0" font-family="Segoe UI,sans-serif" font-size="25" font-weight="700" text-anchor="middle" dominant-baseline="central">Delivered</text>
+<rect x="187.5" y="1006.0" width="245" height="78" rx="15" fill="#EEF5FF" stroke="black" stroke-width="2"/>
+<text x="310" y="1045.0" font-family="Segoe UI,sans-serif" font-size="25" font-weight="700" text-anchor="middle" dominant-baseline="central">Completed</text>
+<rect x="797.5" y="306.0" width="245" height="78" rx="15" fill="#EEF5FF" stroke="black" stroke-width="2"/>
+<text x="920" y="345.0" font-family="Segoe UI,sans-serif" font-size="25" font-weight="700" text-anchor="middle" dominant-baseline="central">Cancelled</text>
+<rect x="797.5" y="831.0" width="245" height="78" rx="15" fill="#EEF5FF" stroke="black" stroke-width="2"/>
+<text x="920" y="870.0" font-family="Segoe UI,sans-serif" font-size="25" font-weight="700" text-anchor="middle" dominant-baseline="central">Returned</text>
+<ellipse cx="310" cy="110" rx="6.0" ry="6.0" fill="black" stroke="black" stroke-width="2"/>
+<polyline points="310,116 310,131" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="303,117 310,131 317,117" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="310,209 310,306" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="303,292 310,306 317,292" fill="none" stroke="black" stroke-width="2"/>
+<rect x="338.0" y="245.0" width="40.0" height="25" fill="white"/>
+<text x="358" y="257.5" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">T01</text>
+<polyline points="310,384 310,481" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="303,467 310,481 317,467" fill="none" stroke="black" stroke-width="2"/>
+<rect x="338.0" y="420.0" width="40.0" height="25" fill="white"/>
+<text x="358" y="432.5" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">T02</text>
+<polyline points="310,559 310,656" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="303,642 310,656 317,642" fill="none" stroke="black" stroke-width="2"/>
+<rect x="338.0" y="595.0" width="40.0" height="25" fill="white"/>
+<text x="358" y="607.5" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">T03</text>
+<polyline points="310,734 310,831" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="303,817 310,831 317,817" fill="none" stroke="black" stroke-width="2"/>
+<rect x="338.0" y="770.0" width="40.0" height="25" fill="white"/>
+<text x="358" y="782.5" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">T04</text>
+<polyline points="310,909 310,1006" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="303,992 310,1006 317,992" fill="none" stroke="black" stroke-width="2"/>
+<rect x="338.0" y="945.0" width="40.0" height="25" fill="white"/>
+<text x="358" y="957.5" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">T05</text>
+<polyline points="433,170 570,170 570,325 797,325" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="783,332 797,325 783,318" fill="none" stroke="black" stroke-width="2"/>
+<rect x="490.0" y="181.5" width="40.0" height="25" fill="white"/>
+<text x="510" y="194.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">T06</text>
+<polyline points="433,345 655,345 655,345 797,345" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="783,352 797,345 783,338" fill="none" stroke="black" stroke-width="2"/>
+<rect x="490.0" y="356.5" width="40.0" height="25" fill="white"/>
+<text x="510" y="369.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">T07</text>
+<polyline points="433,520 740,520 740,365 797,365" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="783,372 797,365 783,358" fill="none" stroke="black" stroke-width="2"/>
+<rect x="490.0" y="531.5" width="40.0" height="25" fill="white"/>
+<text x="510" y="544.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">T08</text>
+<polyline points="433,870 565,870 565,870 797,870" fill="none" stroke="black" stroke-width="2" stroke-dasharray="8 7"/>
+<polyline points="783,877 797,870 783,863" fill="none" stroke="black" stroke-width="2"/>
+<rect x="545.0" y="833.5" width="40.0" height="25" fill="white"/>
+<text x="565" y="846.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">T09</text>
+<polyline points="433,1045 665,1045 665,890 797,890" fill="none" stroke="black" stroke-width="2" stroke-dasharray="8 7"/>
+<polyline points="783,897 797,890 783,883" fill="none" stroke="black" stroke-width="2"/>
+<rect x="645.0" y="1008.5" width="40.0" height="25" fill="white"/>
+<text x="665" y="1021.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">T10</text>
+<polyline points="433,695 755,695 755,850 797,850" fill="none" stroke="black" stroke-width="2" stroke-dasharray="8 7"/>
+<polyline points="783,857 797,850 783,843" fill="none" stroke="black" stroke-width="2"/>
+<rect x="735.0" y="658.5" width="40.0" height="25" fill="white"/>
+<text x="755" y="671.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">T11</text>
+<text x="920" y="403.0" font-family="Segoe UI,sans-serif" font-size="20" font-weight="400" text-anchor="middle" dominant-baseline="central">T06…T08: hủy trước ra shop</text>
+<text x="920" y="430.0" font-family="Segoe UI,sans-serif" font-size="20" font-weight="400" text-anchor="middle" dominant-baseline="central">Tái kiểm bản/handoff</text>
+<text x="920" y="457.0" font-family="Segoe UI,sans-serif" font-size="20" font-weight="400" text-anchor="middle" dominant-baseline="central">Nhả R đúng phần, Q không tăng</text>
+<text x="920" y="973.0" font-family="Segoe UI,sans-serif" font-size="20" font-weight="400" text-anchor="middle" dominant-baseline="central">T09…T11: conditional</text>
+<text x="920" y="1000.0" font-family="Segoe UI,sans-serif" font-size="20" font-weight="400" text-anchor="middle" dominant-baseline="central">Returned cấp toàn đơn cần chốt</text>
+<text x="920" y="1027.0" font-family="Segoe UI,sans-serif" font-size="20" font-weight="400" text-anchor="middle" dominant-baseline="central">Callback/refund chưa đủ nhận trả</text>
+<text x="625" y="1151.5" font-family="Segoe UI,sans-serif" font-size="20" font-weight="400" text-anchor="middle" dominant-baseline="central">T05: điều kiện Completed còn mở. Cạnh đứt: định nghĩa/policy Returned chưa chốt.</text>
+<text x="625" y="1178.5" font-family="Segoe UI,sans-serif" font-size="20" font-weight="400" text-anchor="middle" dominant-baseline="central">POS trực tiếp cần mapping riêng, không tạo carrier giả. Không có cạnh tự hồi đơn.</text>
+</svg>

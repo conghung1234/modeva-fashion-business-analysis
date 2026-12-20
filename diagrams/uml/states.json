@@ -1,0 +1,83 @@
+{
+  "evidence_type": "Simulated",
+  "status": "Draft/Proposed",
+  "states": [
+    "Pending",
+    "Confirmed",
+    "Processing",
+    "Shipping",
+    "Delivered",
+    "Completed",
+    "Cancelled",
+    "Returned"
+  ],
+  "initial": "Pending",
+  "transitions": [
+    {
+      "id": "T01",
+      "source": "Pending",
+      "target": "Confirmed",
+      "guard": "Nội dung khách đồng ý, cam kết/nguồn/quyền hợp lệ; không đồng nghĩa đã thu."
+    },
+    {
+      "id": "T02",
+      "source": "Confirmed",
+      "target": "Processing",
+      "guard": "Người xử lý đúng scope nhận xử lý; queue/owner riêng với trạng thái đơn."
+    },
+    {
+      "id": "T03",
+      "source": "Processing",
+      "target": "Shipping",
+      "guard": "Bàn giao thực có nguồn, kiểm bản/hủy/tồn; ghi xuất đúng phần một lần."
+    },
+    {
+      "id": "T04",
+      "source": "Shipping",
+      "target": "Delivered",
+      "guard": "Có bằng chứng giao hợp lệ; claim trái nguồn giữ việc xác minh, COD theo dõi riêng."
+    },
+    {
+      "id": "T05",
+      "source": "Delivered",
+      "target": "Completed",
+      "guard": "Điều kiện hoàn tất và authority được quyết định; thiếu policy giữ Delivered/việc chờ."
+    },
+    {
+      "id": "T06",
+      "source": "Pending",
+      "target": "Cancelled",
+      "guard": "Đủ điều kiện hủy trước ra shop, tái kiểm cạnh tranh handoff và bản; nhả R đúng phần."
+    },
+    {
+      "id": "T07",
+      "source": "Confirmed",
+      "target": "Cancelled",
+      "guard": "Như T06, giữ snapshot/lịch sử và nghĩa vụ tiền nếu có."
+    },
+    {
+      "id": "T08",
+      "source": "Processing",
+      "target": "Cancelled",
+      "guard": "Như T06; soạn xong chưa đồng nghĩa đã ra shop, bất định phải tra."
+    },
+    {
+      "id": "T09",
+      "source": "Delivered",
+      "target": "Returned",
+      "guard": "Chỉ khi định nghĩa trả ở cấp toàn đơn, policy và bằng chứng nhận/kiểm đủ; chưa chốt thì chưa chuyển."
+    },
+    {
+      "id": "T10",
+      "source": "Completed",
+      "target": "Returned",
+      "guard": "Chỉ nếu policy cho phép hậu mãi sau hoàn tất và đủ điều kiện cấp toàn đơn; chưa chốt thì chưa chuyển."
+    },
+    {
+      "id": "T11",
+      "source": "Shipping",
+      "target": "Returned",
+      "guard": "Candidate cho hàng giao thất bại thực quay về: cần chốt định nghĩa Returned và nguồn nhận/kiểm; callback đơn lẻ không đủ."
+    }
+  ]
+}

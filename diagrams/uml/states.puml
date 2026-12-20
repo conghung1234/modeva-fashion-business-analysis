@@ -1,0 +1,27 @@
+@startuml
+title MODEVA — Order states (simulated, Draft/Proposed)
+skinparam backgroundColor white
+state Pending
+state Confirmed
+state Processing
+state Shipping
+state Delivered
+state Completed
+state Cancelled
+state Returned
+[*] --> Pending
+Pending --> Confirmed : T01 [guard: states.md]
+Confirmed --> Processing : T02 [guard: states.md]
+Processing --> Shipping : T03 [guard: states.md]
+Shipping --> Delivered : T04 [guard: states.md]
+Delivered --> Completed : T05 [guard: states.md]
+Pending --> Cancelled : T06 [guard: states.md]
+Confirmed --> Cancelled : T07 [guard: states.md]
+Processing --> Cancelled : T08 [guard: states.md]
+Delivered --> Returned : T09 [guard: states.md]
+Completed --> Returned : T10 [guard: states.md]
+Shipping --> Returned : T11 [guard: states.md]
+note right of Returned
+Conditional policy; no automatic stock/refund effect
+end note
+@enduml
