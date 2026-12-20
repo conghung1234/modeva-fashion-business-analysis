@@ -44,10 +44,12 @@ end
 alt [Ý định mới đã lưu chắc chắn, chưa dispatch]
 C -> C: 14. dispatchMockAdapterAfterCommit()\nNguồn scenario server, không tiền thật
 C -> C: 15. validateTrustedMockSource()\nĐúng source/effect/intent/amount
+group [Transaction receipt/posting: fence + nguồn/economicKey + payment/audit]
 C -> E: 16. ingestReceiptAndPostOnce()\nUnique event + economicKey; fence/UoW
 activate E
 deactivate E
 E --> C: 17. sourceState / internalPosting / orderFacts
+end
 alt [Nguồn xác nhận + posting đủ rõ, đơn còn hiệu lực]
 C -> F: 18. showConfirmedMockCollection()
 activate F
@@ -71,13 +73,15 @@ F --> A: 25. Chưa rõ khác thất bại\nTra cùng ý định, không thu mớ
 end
 else [Ý định cũ / ghi ý định chưa rõ]
 C -> C: 26. queryTrustedMockBySameIntent()\nKhông tạo ý định thu mới
-opt [Chứng minh chưa dispatch; policy/quyền đủ và adapter dedup cùng intent]
+opt [Đã tra thấy intent lưu bền; chứng minh chưa dispatch, đủ policy/quyền/dedup]
 C -> C: 27. resumePersistedIntentAfterProof()\nDùng đúng intent cũ, không thu mới
 end
+group [Khôi phục posting nếu đủ nguồn trong transaction; không gọi mock ở đây]
 C -> E: 28. reconcileReceiptAndPostingSameIntent()
 activate E
 deactivate E
 E --> C: 29. knownSourceAndPosting / stillUnknown
+end
 C -> F: 30. showKnownStateOrPendingLookup()
 activate F
 deactivate F

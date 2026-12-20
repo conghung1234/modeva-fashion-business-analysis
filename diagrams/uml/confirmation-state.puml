@@ -1,0 +1,16 @@
+@startuml
+title MODEVA — Order confirmation slice / SIMULATED-Proposed
+skinparam monochrome true
+state Pending
+state Confirmed
+state Processing
+state Cancelled
+Pending --> Confirmed : T01 [guard: confirmation-state.md]
+Confirmed --> Processing : T02 [guard: confirmation-state.md]
+Pending --> Cancelled : T06 [guard: confirmation-state.md]
+Confirmed --> Cancelled : T07 [guard: confirmation-state.md]
+Processing --> Cancelled : T08 [guard: confirmation-state.md]
+note bottom
+Subset only. No initial/final Order assumed. Payment/source/posting remain separate.
+end note
+@enduml

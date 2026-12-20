@@ -66,3 +66,9 @@ Nguồn chỉnh sửa là [use-cases.json](../../docs/04-requirements-specificat
 - [Activity checkout](activity/README.md): hai swimlane, tất cả stop/final ở System theo yêu cầu mới nhất.
 - [Sequence lịch sử nhập](sequence/README.md): một Quản lý + hai Boundary + một Control + một Entity.
 - [Review thay đổi theo mẫu](../../docs/project-control/REVIEW_UML_STYLES.md). Đây là ví dụ được yêu cầu riêng, chưa toàn Phase6; nội dung nghiệp vụ vẫn mô phỏng/Proposed.
+
+## P06-03 — Tương tác web core
+
+[Interaction Design và trace](../../docs/06-system-design/INTERACTION_DESIGN.md) có5 Sequence login/cart/checkout/payment/order-confirmation, mỗi hình đúng1 actor+2 Boundary+1 Control+1 Entity, gồm thành công/deny/conflict/unknown. [Activity checkout core](activities/checkout-core.svg) giữ4 final ở System; [State xác nhận](confirmation-state.md) chỉ lát cắt5 cạnh từ source8 state/12 cạnh hiện hành; [Use Case focused](interaction-use-cases.svg) dùng6 UC có sẵn cho cùng5 luồng, không thêm UC hoặc quyền. Bản tổng quan/toàn bộ đặc tả và các mẫu cũ vẫn giữ nguyên.
+
+Nguồn JSON tại docs/06-system-design/interaction-model.json, interaction-support.json và activities/checkout-core.json; chạy scripts/interaction_pipeline.py và scripts/interaction_support.py với --write/--check. PNG/SVG vẽ trực tiếp từ nguồn, PlantUML/Draw.io là file chỉnh sửa/trao đổi, chưa tuyên bố engine hoặc ứng dụng thực thi. Payment mock không thêm lifeline thứ6; trust boundary/adapter được nêu trong Control và tài liệu. **Mô phỏng / Proposed, product tests Not Run**;5 Sequence vận hành còn lại và navigation thuộc P06-04 khi được giao.

@@ -1,50 +1,55 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="2500" height="3546" viewBox="0 0 2500 3546"><title>MODEVA / Đặt hàng và cam kết web core</title><rect width="2500" height="3546" fill="white"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="2500" height="3880" viewBox="0 0 2500 3880"><title>MODEVA / Đặt hàng và cam kết web core</title><rect width="2500" height="3880" fill="white"/>
 <text x="1250.0" y="44.0" font-family="Segoe UI,sans-serif" font-size="30" font-weight="700" text-anchor="middle" dominant-baseline="central">MODEVA — Đặt hàng và cam kết web core</text>
 <text x="1250.0" y="88.0" font-family="Segoe UI,sans-serif" font-size="22" font-weight="400" text-anchor="middle" dominant-baseline="central">MÔ PHỎNG / Proposed · đúng1 actor +2 Boundary +1 Control +1 Entity · chưa code</text>
-<rect x="60.0" y="1584.0" width="2380" height="294" rx="0" fill="white" stroke="black" stroke-width="2"/>
+<rect x="60.0" y="1220.0" width="2380" height="294" rx="0" fill="white" stroke="black" stroke-width="2"/>
 <rect x="60.0" y="1918.0" width="2380" height="294" rx="0" fill="white" stroke="black" stroke-width="2"/>
-<rect x="60.0" y="2252.0" width="2380" height="1064" rx="0" fill="white" stroke="black" stroke-width="2"/>
+<rect x="60.0" y="2252.0" width="2380" height="294" rx="0" fill="white" stroke="black" stroke-width="2"/>
+<rect x="60.0" y="2586.0" width="2380" height="1064" rx="0" fill="white" stroke="black" stroke-width="2"/>
 <ellipse cx="150" cy="140" rx="14.0" ry="14.0" fill="white" stroke="black" stroke-width="2"/>
 <polyline points="150,154 150,200" fill="none" stroke="black" stroke-width="2"/>
 <polyline points="123,174 177,174" fill="none" stroke="black" stroke-width="2"/>
 <polyline points="125,230 150,200 175,230" fill="none" stroke="black" stroke-width="2"/>
 <text x="150" y="258.0" font-family="Segoe UI,sans-serif" font-size="21" font-weight="700" text-anchor="middle" dominant-baseline="central">Khách hàng</text>
-<polyline points="150,280 150,3366" fill="none" stroke="black" stroke-width="2" stroke-dasharray="8 7"/>
+<polyline points="150,280 150,3700" fill="none" stroke="black" stroke-width="2" stroke-dasharray="8 7"/>
 <polyline points="492,160 492,200" fill="none" stroke="black" stroke-width="2"/>
 <polyline points="492,180 512,180" fill="none" stroke="black" stroke-width="2"/>
 <ellipse cx="530" cy="180" rx="19.0" ry="19.0" fill="white" stroke="black" stroke-width="2"/>
 <text x="530" y="224.5" font-family="Segoe UI,sans-serif" font-size="20" font-weight="400" text-anchor="middle" dominant-baseline="central">«boundary»</text>
 <text x="530" y="251.5" font-family="Segoe UI,sans-serif" font-size="20" font-weight="400" text-anchor="middle" dominant-baseline="central">GioHangView</text>
-<polyline points="530,280 530,3366" fill="none" stroke="black" stroke-width="2" stroke-dasharray="8 7"/>
+<polyline points="530,280 530,3700" fill="none" stroke="black" stroke-width="2" stroke-dasharray="8 7"/>
 <polyline points="1042,160 1042,200" fill="none" stroke="black" stroke-width="2"/>
 <polyline points="1042,180 1062,180" fill="none" stroke="black" stroke-width="2"/>
 <ellipse cx="1080" cy="180" rx="19.0" ry="19.0" fill="white" stroke="black" stroke-width="2"/>
 <text x="1080" y="224.5" font-family="Segoe UI,sans-serif" font-size="20" font-weight="400" text-anchor="middle" dominant-baseline="central">«boundary»</text>
 <text x="1080" y="251.5" font-family="Segoe UI,sans-serif" font-size="20" font-weight="400" text-anchor="middle" dominant-baseline="central">CheckoutView</text>
-<polyline points="1080,280 1080,3366" fill="none" stroke="black" stroke-width="2" stroke-dasharray="8 7"/>
+<polyline points="1080,280 1080,3700" fill="none" stroke="black" stroke-width="2" stroke-dasharray="8 7"/>
 <ellipse cx="1690" cy="180" rx="19.0" ry="19.0" fill="white" stroke="black" stroke-width="2"/>
 <polyline points="1692,160 1680,147 1680,161" fill="none" stroke="black" stroke-width="2"/>
 <polyline points="1673,147 1680,161 1687,147" fill="none" stroke="black" stroke-width="2"/>
 <text x="1690" y="224.5" font-family="Segoe UI,sans-serif" font-size="20" font-weight="400" text-anchor="middle" dominant-baseline="central">«control»</text>
 <text x="1690" y="251.5" font-family="Segoe UI,sans-serif" font-size="20" font-weight="400" text-anchor="middle" dominant-baseline="central">OrderController</text>
-<polyline points="1690,280 1690,3366" fill="none" stroke="black" stroke-width="2" stroke-dasharray="8 7"/>
+<polyline points="1690,280 1690,3700" fill="none" stroke="black" stroke-width="2" stroke-dasharray="8 7"/>
 <ellipse cx="2290" cy="180" rx="19.0" ry="19.0" fill="white" stroke="black" stroke-width="2"/>
 <polyline points="2265,207 2315,207" fill="none" stroke="black" stroke-width="2"/>
 <text x="2290" y="224.5" font-family="Segoe UI,sans-serif" font-size="20" font-weight="400" text-anchor="middle" dominant-baseline="central">«entity»</text>
 <text x="2290" y="251.5" font-family="Segoe UI,sans-serif" font-size="20" font-weight="400" text-anchor="middle" dominant-baseline="central">Order</text>
-<polyline points="2290,280 2290,3366" fill="none" stroke="black" stroke-width="2" stroke-dasharray="8 7"/>
-<rect x="60.0" y="1584.0" width="140" height="36" rx="0" fill="white" stroke="black" stroke-width="2"/>
-<text x="130" y="1602.0" font-family="Segoe UI,sans-serif" font-size="20" font-weight="700" text-anchor="middle" dominant-baseline="central">break</text>
-<rect x="1154.5" y="1598.5" width="381.0" height="25" fill="white"/>
-<text x="1345.0" y="1611.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">[Input/quyền/proof/policy/consent chưa đủ]</text>
+<polyline points="2290,280 2290,3700" fill="none" stroke="black" stroke-width="2" stroke-dasharray="8 7"/>
+<rect x="60.0" y="1220.0" width="140" height="36" rx="0" fill="white" stroke="black" stroke-width="2"/>
+<text x="130" y="1238.0" font-family="Segoe UI,sans-serif" font-size="20" font-weight="700" text-anchor="middle" dominant-baseline="central">break</text>
+<rect x="1095.9921875" y="1234.5" width="498.015625" height="25" fill="white"/>
+<text x="1345.0" y="1247.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">[Query giá lỗi / phí-rounding-policy chưa đủ để báo tổng]</text>
 <rect x="60.0" y="1918.0" width="140" height="36" rx="0" fill="white" stroke="black" stroke-width="2"/>
-<text x="130" y="1936.0" font-family="Segoe UI,sans-serif" font-size="20" font-weight="700" text-anchor="middle" dominant-baseline="central">group</text>
-<rect x="997.0" y="1932.5" width="696.0" height="25" fill="white"/>
-<text x="1345.0" y="1945.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">[MongoDB transaction + fence: tái kiểm giá/SKU/quota/quyền; tất cả hoặc không]</text>
+<text x="130" y="1936.0" font-family="Segoe UI,sans-serif" font-size="20" font-weight="700" text-anchor="middle" dominant-baseline="central">break</text>
+<rect x="1154.5" y="1932.5" width="381.0" height="25" fill="white"/>
+<text x="1345.0" y="1945.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">[Input/quyền/proof/policy/consent chưa đủ]</text>
 <rect x="60.0" y="2252.0" width="140" height="36" rx="0" fill="white" stroke="black" stroke-width="2"/>
-<text x="130" y="2270.0" font-family="Segoe UI,sans-serif" font-size="20" font-weight="700" text-anchor="middle" dominant-baseline="central">alt</text>
-<rect x="1182.5" y="2266.5" width="325.0" height="25" fill="white"/>
-<text x="1345.0" y="2279.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">[Đã chốt hoặc replay kết quả đã chốt]</text>
+<text x="130" y="2270.0" font-family="Segoe UI,sans-serif" font-size="20" font-weight="700" text-anchor="middle" dominant-baseline="central">group</text>
+<rect x="997.0" y="2266.5" width="696.0" height="25" fill="white"/>
+<text x="1345.0" y="2279.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">[MongoDB transaction + fence: tái kiểm giá/SKU/quota/quyền; tất cả hoặc không]</text>
+<rect x="60.0" y="2586.0" width="140" height="36" rx="0" fill="white" stroke="black" stroke-width="2"/>
+<text x="130" y="2604.0" font-family="Segoe UI,sans-serif" font-size="20" font-weight="700" text-anchor="middle" dominant-baseline="central">alt</text>
+<rect x="1182.5" y="2600.5" width="325.0" height="25" fill="white"/>
+<text x="1345.0" y="2613.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">[Đã chốt hoặc replay kết quả đã chốt]</text>
 <g data-message="1" data-source="A" data-target="H">
 <rect x="530.0" y="310.0" width="14" height="30" rx="0" fill="white" stroke="black" stroke-width="2"/>
 <polyline points="150,310 530,310" fill="none" stroke="black" stroke-width="2"/>
@@ -111,134 +116,149 @@
 <g data-message="10" data-source="E" data-target="C">
 <polyline points="2290,1129 1690,1129" fill="none" stroke="black" stroke-width="2" stroke-dasharray="8 7"/>
 <polyline points="1704,1122 1690,1129 1704,1136" fill="none" stroke="black" stroke-width="2"/>
-<rect x="1870.0078125" y="1093.5" width="239.984375" height="23" fill="white"/>
-<text x="1990.0" y="1105.0" font-family="Segoe UI,sans-serif" font-size="17" font-weight="400" text-anchor="middle" dominant-baseline="central">10. quoteVersion / breakdown</text>
+<rect x="1810.0078125" y="1093.5" width="359.984375" height="23" fill="white"/>
+<text x="1990.0" y="1105.0" font-family="Segoe UI,sans-serif" font-size="17" font-weight="400" text-anchor="middle" dominant-baseline="central">10. quoteVersion / breakdown hoặc lỗi nguồn</text>
 </g>
 <g data-message="11" data-source="C" data-target="F">
-<rect x="1080.0" y="1220.0" width="14" height="30" rx="0" fill="white" stroke="black" stroke-width="2"/>
-<polyline points="1690,1220 1080,1220" fill="none" stroke="black" stroke-width="2"/>
-<polyline points="1094,1213 1080,1220 1094,1227" fill="none" stroke="black" stroke-width="2"/>
-<rect x="1254.5" y="1184.5" width="261.0" height="23" fill="white"/>
-<text x="1385.0" y="1196.0" font-family="Segoe UI,sans-serif" font-size="17" font-weight="400" text-anchor="middle" dominant-baseline="central">11. showExactQuoteForConsent()</text>
+<rect x="1080.0" y="1332.0" width="14" height="30" rx="0" fill="white" stroke="black" stroke-width="2"/>
+<polyline points="1690,1332 1080,1332" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="1094,1325 1080,1332 1094,1339" fill="none" stroke="black" stroke-width="2"/>
+<rect x="1212.5" y="1296.5" width="345.0" height="23" fill="white"/>
+<text x="1385.0" y="1308.0" font-family="Segoe UI,sans-serif" font-size="17" font-weight="400" text-anchor="middle" dominant-baseline="central">11. showQuoteUnavailableWithoutCommit()</text>
 </g>
 <g data-message="12" data-source="F" data-target="A">
-<polyline points="1080,1311 150,1311" fill="none" stroke="black" stroke-width="2" stroke-dasharray="8 7"/>
-<polyline points="164,1304 150,1311 164,1318" fill="none" stroke="black" stroke-width="2"/>
-<rect x="459.5" y="1275.5" width="311.0" height="23" fill="white"/>
-<text x="615.0" y="1287.0" font-family="Segoe UI,sans-serif" font-size="17" font-weight="400" text-anchor="middle" dominant-baseline="central">12. Đọc tổng/điều kiện đúng phiên bản</text>
+<polyline points="1080,1423 150,1423" fill="none" stroke="black" stroke-width="2" stroke-dasharray="8 7"/>
+<polyline points="164,1416 150,1423 164,1430" fill="none" stroke="black" stroke-width="2"/>
+<rect x="481.5" y="1361.5" width="267.0" height="23" fill="white"/>
+<text x="615.0" y="1373.0" font-family="Segoe UI,sans-serif" font-size="17" font-weight="400" text-anchor="middle" dominant-baseline="central">12. Chưa có tổng cuối để consent</text>
+<rect x="469.0" y="1385.5" width="292.0" height="23" fill="white"/>
+<text x="615.0" y="1397.0" font-family="Segoe UI,sans-serif" font-size="17" font-weight="400" text-anchor="middle" dominant-baseline="central">Không giữ SKU/lượt hoặc điền số giả</text>
 </g>
-<g data-message="13" data-source="A" data-target="F">
-<rect x="1080.0" y="1402.0" width="14" height="30" rx="0" fill="white" stroke="black" stroke-width="2"/>
-<polyline points="150,1402 1080,1402" fill="none" stroke="black" stroke-width="2"/>
-<polyline points="1066,1409 1080,1402 1066,1395" fill="none" stroke="black" stroke-width="2"/>
-<rect x="476.5" y="1366.5" width="277.0" height="23" fill="white"/>
-<text x="615.0" y="1378.0" font-family="Segoe UI,sans-serif" font-size="17" font-weight="400" text-anchor="middle" dominant-baseline="central">13. Đồng ý và gửi cùng ý định mua</text>
+<g data-message="13" data-source="C" data-target="F">
+<rect x="1080.0" y="1554.0" width="14" height="30" rx="0" fill="white" stroke="black" stroke-width="2"/>
+<polyline points="1690,1554 1080,1554" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="1094,1547 1080,1554 1094,1561" fill="none" stroke="black" stroke-width="2"/>
+<rect x="1254.5" y="1518.5" width="261.0" height="23" fill="white"/>
+<text x="1385.0" y="1530.0" font-family="Segoe UI,sans-serif" font-size="17" font-weight="400" text-anchor="middle" dominant-baseline="central">13. showExactQuoteForConsent()</text>
 </g>
-<g data-message="14" data-source="F" data-target="C">
-<rect x="1690.0" y="1493.0" width="14" height="30" rx="0" fill="white" stroke="black" stroke-width="2"/>
-<polyline points="1080,1493 1690,1493" fill="none" stroke="black" stroke-width="2"/>
-<polyline points="1676,1500 1690,1493 1676,1486" fill="none" stroke="black" stroke-width="2"/>
-<rect x="1222.0" y="1457.5" width="326.0" height="23" fill="white"/>
-<text x="1385.0" y="1469.0" font-family="Segoe UI,sans-serif" font-size="17" font-weight="400" text-anchor="middle" dominant-baseline="central">14. commitOrder(intent, consent, version)</text>
+<g data-message="14" data-source="F" data-target="A">
+<polyline points="1080,1645 150,1645" fill="none" stroke="black" stroke-width="2" stroke-dasharray="8 7"/>
+<polyline points="164,1638 150,1645 164,1652" fill="none" stroke="black" stroke-width="2"/>
+<rect x="459.5" y="1609.5" width="311.0" height="23" fill="white"/>
+<text x="615.0" y="1621.0" font-family="Segoe UI,sans-serif" font-size="17" font-weight="400" text-anchor="middle" dominant-baseline="central">14. Đọc tổng/điều kiện đúng phiên bản</text>
 </g>
-<g data-message="15" data-source="C" data-target="F">
-<rect x="1080.0" y="1696.0" width="14" height="30" rx="0" fill="white" stroke="black" stroke-width="2"/>
-<polyline points="1690,1696 1080,1696" fill="none" stroke="black" stroke-width="2"/>
-<polyline points="1094,1689 1080,1696 1094,1703" fill="none" stroke="black" stroke-width="2"/>
-<rect x="1236.5" y="1660.5" width="297.0" height="23" fill="white"/>
-<text x="1385.0" y="1672.0" font-family="Segoe UI,sans-serif" font-size="17" font-weight="400" text-anchor="middle" dominant-baseline="central">15. showDeniedOrNeedsClarification()</text>
+<g data-message="15" data-source="A" data-target="F">
+<rect x="1080.0" y="1736.0" width="14" height="30" rx="0" fill="white" stroke="black" stroke-width="2"/>
+<polyline points="150,1736 1080,1736" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="1066,1743 1080,1736 1066,1729" fill="none" stroke="black" stroke-width="2"/>
+<rect x="476.5" y="1700.5" width="277.0" height="23" fill="white"/>
+<text x="615.0" y="1712.0" font-family="Segoe UI,sans-serif" font-size="17" font-weight="400" text-anchor="middle" dominant-baseline="central">15. Đồng ý và gửi cùng ý định mua</text>
 </g>
-<g data-message="16" data-source="F" data-target="A">
-<polyline points="1080,1787 150,1787" fill="none" stroke="black" stroke-width="2" stroke-dasharray="8 7"/>
-<polyline points="164,1780 150,1787 164,1794" fill="none" stroke="black" stroke-width="2"/>
-<rect x="481.0" y="1725.5" width="268.0" height="23" fill="white"/>
-<text x="615.0" y="1737.0" font-family="Segoe UI,sans-serif" font-size="17" font-weight="400" text-anchor="middle" dominant-baseline="central">16. Chưa tạo đơn; bổ sung căn cứ</text>
-<rect x="500.5" y="1749.5" width="229.0" height="23" fill="white"/>
-<text x="615.0" y="1761.0" font-family="Segoe UI,sans-serif" font-size="17" font-weight="400" text-anchor="middle" dominant-baseline="central">Không tạo Guest identity giả</text>
+<g data-message="16" data-source="F" data-target="C">
+<rect x="1690.0" y="1827.0" width="14" height="30" rx="0" fill="white" stroke="black" stroke-width="2"/>
+<polyline points="1080,1827 1690,1827" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="1676,1834 1690,1827 1676,1820" fill="none" stroke="black" stroke-width="2"/>
+<rect x="1222.0" y="1791.5" width="326.0" height="23" fill="white"/>
+<text x="1385.0" y="1803.0" font-family="Segoe UI,sans-serif" font-size="17" font-weight="400" text-anchor="middle" dominant-baseline="central">16. commitOrder(intent, consent, version)</text>
 </g>
-<g data-message="17" data-source="C" data-target="E">
-<rect x="2290.0" y="2030.0" width="14" height="30" rx="0" fill="white" stroke="black" stroke-width="2"/>
-<polyline points="1690,2030 2290,2030" fill="none" stroke="black" stroke-width="2"/>
-<polyline points="2276,2037 2290,2030 2276,2023" fill="none" stroke="black" stroke-width="2"/>
-<rect x="1846.0" y="1968.5" width="288.0" height="23" fill="white"/>
-<text x="1990.0" y="1980.0" font-family="Segoe UI,sans-serif" font-size="17" font-weight="400" text-anchor="middle" dominant-baseline="central">17. commitOrderAndAllEffectsOnce()</text>
-<rect x="1833.5" y="1992.5" width="313.0" height="23" fill="white"/>
-<text x="1990.0" y="2004.0" font-family="Segoe UI,sans-serif" font-size="17" font-weight="400" text-anchor="middle" dominant-baseline="central">Snapshot + giữ SKU/lượt + intent/audit</text>
+<g data-message="17" data-source="C" data-target="F">
+<rect x="1080.0" y="2030.0" width="14" height="30" rx="0" fill="white" stroke="black" stroke-width="2"/>
+<polyline points="1690,2030 1080,2030" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="1094,2023 1080,2030 1094,2037" fill="none" stroke="black" stroke-width="2"/>
+<rect x="1236.5" y="1994.5" width="297.0" height="23" fill="white"/>
+<text x="1385.0" y="2006.0" font-family="Segoe UI,sans-serif" font-size="17" font-weight="400" text-anchor="middle" dominant-baseline="central">17. showDeniedOrNeedsClarification()</text>
 </g>
-<g data-message="18" data-source="E" data-target="C">
-<polyline points="2290,2121 1690,2121" fill="none" stroke="black" stroke-width="2" stroke-dasharray="8 7"/>
-<polyline points="1704,2114 1690,2121 1704,2128" fill="none" stroke="black" stroke-width="2"/>
-<rect x="1815.0" y="2059.5" width="350.0" height="23" fill="white"/>
-<text x="1990.0" y="2071.0" font-family="Segoe UI,sans-serif" font-size="17" font-weight="400" text-anchor="middle" dominant-baseline="central">18. committed / rejected / commit_unknown</text>
-<rect x="1866.0" y="2083.5" width="248.0" height="23" fill="white"/>
-<text x="1990.0" y="2095.0" font-family="Segoe UI,sans-serif" font-size="17" font-weight="400" text-anchor="middle" dominant-baseline="central">Replay đúng intent trả bản gốc</text>
+<g data-message="18" data-source="F" data-target="A">
+<polyline points="1080,2121 150,2121" fill="none" stroke="black" stroke-width="2" stroke-dasharray="8 7"/>
+<polyline points="164,2114 150,2121 164,2128" fill="none" stroke="black" stroke-width="2"/>
+<rect x="481.0" y="2059.5" width="268.0" height="23" fill="white"/>
+<text x="615.0" y="2071.0" font-family="Segoe UI,sans-serif" font-size="17" font-weight="400" text-anchor="middle" dominant-baseline="central">18. Chưa tạo đơn; bổ sung căn cứ</text>
+<rect x="500.5" y="2083.5" width="229.0" height="23" fill="white"/>
+<text x="615.0" y="2095.0" font-family="Segoe UI,sans-serif" font-size="17" font-weight="400" text-anchor="middle" dominant-baseline="central">Không tạo Guest identity giả</text>
 </g>
-<g data-message="19" data-source="C" data-target="F">
-<rect x="1080.0" y="2364.0" width="14" height="30" rx="0" fill="white" stroke="black" stroke-width="2"/>
-<polyline points="1690,2364 1080,2364" fill="none" stroke="black" stroke-width="2"/>
-<polyline points="1094,2357 1080,2364 1094,2371" fill="none" stroke="black" stroke-width="2"/>
-<rect x="1234.0" y="2302.5" width="302.0" height="23" fill="white"/>
-<text x="1385.0" y="2314.0" font-family="Segoe UI,sans-serif" font-size="17" font-weight="400" text-anchor="middle" dominant-baseline="central">19. showOrderSnapshotAndNextStep()</text>
-<rect x="1202.0" y="2326.5" width="366.0" height="23" fill="white"/>
-<text x="1385.0" y="2338.0" font-family="Segoe UI,sans-serif" font-size="17" font-weight="400" text-anchor="middle" dominant-baseline="central">State theo policy tạo đơn, không tự Confirmed</text>
+<g data-message="19" data-source="C" data-target="E">
+<rect x="2290.0" y="2364.0" width="14" height="30" rx="0" fill="white" stroke="black" stroke-width="2"/>
+<polyline points="1690,2364 2290,2364" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="2276,2371 2290,2364 2276,2357" fill="none" stroke="black" stroke-width="2"/>
+<rect x="1846.0" y="2302.5" width="288.0" height="23" fill="white"/>
+<text x="1990.0" y="2314.0" font-family="Segoe UI,sans-serif" font-size="17" font-weight="400" text-anchor="middle" dominant-baseline="central">19. commitOrderAndAllEffectsOnce()</text>
+<rect x="1833.5" y="2326.5" width="313.0" height="23" fill="white"/>
+<text x="1990.0" y="2338.0" font-family="Segoe UI,sans-serif" font-size="17" font-weight="400" text-anchor="middle" dominant-baseline="central">Snapshot + giữ SKU/lượt + intent/audit</text>
 </g>
-<g data-message="20" data-source="F" data-target="A">
-<polyline points="1080,2455 150,2455" fill="none" stroke="black" stroke-width="2" stroke-dasharray="8 7"/>
-<polyline points="164,2448 150,2455 164,2462" fill="none" stroke="black" stroke-width="2"/>
-<rect x="495.0" y="2393.5" width="240.0" height="23" fill="white"/>
-<text x="615.0" y="2405.0" font-family="Segoe UI,sans-serif" font-size="17" font-weight="400" text-anchor="middle" dominant-baseline="central">20. Có mã đơn; COD chưa thu</text>
-<rect x="485.5" y="2417.5" width="259.0" height="23" fill="white"/>
-<text x="615.0" y="2429.0" font-family="Segoe UI,sans-serif" font-size="17" font-weight="400" text-anchor="middle" dominant-baseline="central">Online tiếp tục thanh toán mock</text>
+<g data-message="20" data-source="E" data-target="C">
+<polyline points="2290,2455 1690,2455" fill="none" stroke="black" stroke-width="2" stroke-dasharray="8 7"/>
+<polyline points="1704,2448 1690,2455 1704,2462" fill="none" stroke="black" stroke-width="2"/>
+<rect x="1815.0" y="2393.5" width="350.0" height="23" fill="white"/>
+<text x="1990.0" y="2405.0" font-family="Segoe UI,sans-serif" font-size="17" font-weight="400" text-anchor="middle" dominant-baseline="central">20. committed / rejected / commit_unknown</text>
+<rect x="1866.0" y="2417.5" width="248.0" height="23" fill="white"/>
+<text x="1990.0" y="2429.0" font-family="Segoe UI,sans-serif" font-size="17" font-weight="400" text-anchor="middle" dominant-baseline="central">Replay đúng intent trả bản gốc</text>
 </g>
-<polyline points="60,2546 2440,2546" fill="none" stroke="black" stroke-width="2" stroke-dasharray="8 7"/>
-<rect x="1011.5" y="2560.5" width="477.0" height="25" fill="white"/>
-<text x="1250.0" y="2573.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">[Chắc chắn chưa chốt: hết SKU/quota hoặc giá/bản đổi]</text>
 <g data-message="21" data-source="C" data-target="F">
-<rect x="1080.0" y="2658.0" width="14" height="30" rx="0" fill="white" stroke="black" stroke-width="2"/>
-<polyline points="1690,2658 1080,2658" fill="none" stroke="black" stroke-width="2"/>
-<polyline points="1094,2651 1080,2658 1094,2665" fill="none" stroke="black" stroke-width="2"/>
-<rect x="1256.5" y="2596.5" width="257.0" height="23" fill="white"/>
-<text x="1385.0" y="2608.0" font-family="Segoe UI,sans-serif" font-size="17" font-weight="400" text-anchor="middle" dominant-baseline="central">21. showRejectionOrNewQuote()</text>
-<rect x="1223.0" y="2620.5" width="324.0" height="23" fill="white"/>
-<text x="1385.0" y="2632.0" font-family="Segoe UI,sans-serif" font-size="17" font-weight="400" text-anchor="middle" dominant-baseline="central">Không giữ dở; tổng mới cần consent mới</text>
+<rect x="1080.0" y="2698.0" width="14" height="30" rx="0" fill="white" stroke="black" stroke-width="2"/>
+<polyline points="1690,2698 1080,2698" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="1094,2691 1080,2698 1094,2705" fill="none" stroke="black" stroke-width="2"/>
+<rect x="1234.0" y="2636.5" width="302.0" height="23" fill="white"/>
+<text x="1385.0" y="2648.0" font-family="Segoe UI,sans-serif" font-size="17" font-weight="400" text-anchor="middle" dominant-baseline="central">21. showOrderSnapshotAndNextStep()</text>
+<rect x="1202.0" y="2660.5" width="366.0" height="23" fill="white"/>
+<text x="1385.0" y="2672.0" font-family="Segoe UI,sans-serif" font-size="17" font-weight="400" text-anchor="middle" dominant-baseline="central">State theo policy tạo đơn, không tự Confirmed</text>
 </g>
 <g data-message="22" data-source="F" data-target="A">
-<polyline points="1080,2749 150,2749" fill="none" stroke="black" stroke-width="2" stroke-dasharray="8 7"/>
-<polyline points="164,2742 150,2749 164,2756" fill="none" stroke="black" stroke-width="2"/>
-<rect x="471.5" y="2713.5" width="287.0" height="23" fill="white"/>
-<text x="615.0" y="2725.0" font-family="Segoe UI,sans-serif" font-size="17" font-weight="400" text-anchor="middle" dominant-baseline="central">22. Chọn lại sau khi biết kết quả gốc</text>
+<polyline points="1080,2789 150,2789" fill="none" stroke="black" stroke-width="2" stroke-dasharray="8 7"/>
+<polyline points="164,2782 150,2789 164,2796" fill="none" stroke="black" stroke-width="2"/>
+<rect x="495.0" y="2727.5" width="240.0" height="23" fill="white"/>
+<text x="615.0" y="2739.0" font-family="Segoe UI,sans-serif" font-size="17" font-weight="400" text-anchor="middle" dominant-baseline="central">22. Có mã đơn; COD chưa thu</text>
+<rect x="485.5" y="2751.5" width="259.0" height="23" fill="white"/>
+<text x="615.0" y="2763.0" font-family="Segoe UI,sans-serif" font-size="17" font-weight="400" text-anchor="middle" dominant-baseline="central">Online tiếp tục thanh toán mock</text>
 </g>
-<polyline points="60,2840 2440,2840" fill="none" stroke="black" stroke-width="2" stroke-dasharray="8 7"/>
-<rect x="1128.0" y="2854.5" width="244.0" height="25" fill="white"/>
-<text x="1250.0" y="2867.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">[Mất ACK / commit chưa rõ]</text>
-<g data-message="23" data-source="C" data-target="E">
-<rect x="2290.0" y="2952.0" width="14" height="30" rx="0" fill="white" stroke="black" stroke-width="2"/>
-<polyline points="1690,2952 2290,2952" fill="none" stroke="black" stroke-width="2"/>
-<polyline points="2276,2959 2290,2952 2276,2945" fill="none" stroke="black" stroke-width="2"/>
-<rect x="1839.0" y="2916.5" width="302.0" height="23" fill="white"/>
-<text x="1990.0" y="2928.0" font-family="Segoe UI,sans-serif" font-size="17" font-weight="400" text-anchor="middle" dominant-baseline="central">23. readOrderOutcomeBySameIntent()</text>
+<polyline points="60,2880 2440,2880" fill="none" stroke="black" stroke-width="2" stroke-dasharray="8 7"/>
+<rect x="1011.5" y="2894.5" width="477.0" height="25" fill="white"/>
+<text x="1250.0" y="2907.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">[Chắc chắn chưa chốt: hết SKU/quota hoặc giá/bản đổi]</text>
+<g data-message="23" data-source="C" data-target="F">
+<rect x="1080.0" y="2992.0" width="14" height="30" rx="0" fill="white" stroke="black" stroke-width="2"/>
+<polyline points="1690,2992 1080,2992" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="1094,2985 1080,2992 1094,2999" fill="none" stroke="black" stroke-width="2"/>
+<rect x="1256.5" y="2930.5" width="257.0" height="23" fill="white"/>
+<text x="1385.0" y="2942.0" font-family="Segoe UI,sans-serif" font-size="17" font-weight="400" text-anchor="middle" dominant-baseline="central">23. showRejectionOrNewQuote()</text>
+<rect x="1223.0" y="2954.5" width="324.0" height="23" fill="white"/>
+<text x="1385.0" y="2966.0" font-family="Segoe UI,sans-serif" font-size="17" font-weight="400" text-anchor="middle" dominant-baseline="central">Không giữ dở; tổng mới cần consent mới</text>
 </g>
-<g data-message="24" data-source="E" data-target="C">
-<polyline points="2290,3043 1690,3043" fill="none" stroke="black" stroke-width="2" stroke-dasharray="8 7"/>
-<polyline points="1704,3036 1690,3043 1704,3050" fill="none" stroke="black" stroke-width="2"/>
-<rect x="1854.0" y="3007.5" width="272.0" height="23" fill="white"/>
-<text x="1990.0" y="3019.0" font-family="Segoe UI,sans-serif" font-size="17" font-weight="400" text-anchor="middle" dominant-baseline="central">24. knownOutcome / stillUnknown</text>
+<g data-message="24" data-source="F" data-target="A">
+<polyline points="1080,3083 150,3083" fill="none" stroke="black" stroke-width="2" stroke-dasharray="8 7"/>
+<polyline points="164,3076 150,3083 164,3090" fill="none" stroke="black" stroke-width="2"/>
+<rect x="471.5" y="3047.5" width="287.0" height="23" fill="white"/>
+<text x="615.0" y="3059.0" font-family="Segoe UI,sans-serif" font-size="17" font-weight="400" text-anchor="middle" dominant-baseline="central">24. Chọn lại sau khi biết kết quả gốc</text>
 </g>
-<g data-message="25" data-source="C" data-target="F">
-<rect x="1080.0" y="3134.0" width="14" height="30" rx="0" fill="white" stroke="black" stroke-width="2"/>
-<polyline points="1690,3134 1080,3134" fill="none" stroke="black" stroke-width="2"/>
-<polyline points="1094,3127 1080,3134 1094,3141" fill="none" stroke="black" stroke-width="2"/>
-<rect x="1239.5" y="3098.5" width="291.0" height="23" fill="white"/>
-<text x="1385.0" y="3110.0" font-family="Segoe UI,sans-serif" font-size="17" font-weight="400" text-anchor="middle" dominant-baseline="central">25. showKnownOutcomeOrPending()</text>
+<polyline points="60,3174 2440,3174" fill="none" stroke="black" stroke-width="2" stroke-dasharray="8 7"/>
+<rect x="1128.0" y="3188.5" width="244.0" height="25" fill="white"/>
+<text x="1250.0" y="3201.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">[Mất ACK / commit chưa rõ]</text>
+<g data-message="25" data-source="C" data-target="E">
+<rect x="2290.0" y="3286.0" width="14" height="30" rx="0" fill="white" stroke="black" stroke-width="2"/>
+<polyline points="1690,3286 2290,3286" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="2276,3293 2290,3286 2276,3279" fill="none" stroke="black" stroke-width="2"/>
+<rect x="1839.0" y="3250.5" width="302.0" height="23" fill="white"/>
+<text x="1990.0" y="3262.0" font-family="Segoe UI,sans-serif" font-size="17" font-weight="400" text-anchor="middle" dominant-baseline="central">25. readOrderOutcomeBySameIntent()</text>
 </g>
-<g data-message="26" data-source="F" data-target="A">
-<polyline points="1080,3225 150,3225" fill="none" stroke="black" stroke-width="2" stroke-dasharray="8 7"/>
-<polyline points="164,3218 150,3225 164,3232" fill="none" stroke="black" stroke-width="2"/>
-<rect x="506.0" y="3163.5" width="218.0" height="23" fill="white"/>
-<text x="615.0" y="3175.0" font-family="Segoe UI,sans-serif" font-size="17" font-weight="400" text-anchor="middle" dominant-baseline="central">26. Giữ tham chiếu, tra tiếp</text>
-<rect x="450.5" y="3187.5" width="329.0" height="23" fill="white"/>
-<text x="615.0" y="3199.0" font-family="Segoe UI,sans-serif" font-size="17" font-weight="400" text-anchor="middle" dominant-baseline="central">Không báo rollback hoặc tạo đơn mới mù</text>
+<g data-message="26" data-source="E" data-target="C">
+<polyline points="2290,3377 1690,3377" fill="none" stroke="black" stroke-width="2" stroke-dasharray="8 7"/>
+<polyline points="1704,3370 1690,3377 1704,3384" fill="none" stroke="black" stroke-width="2"/>
+<rect x="1854.0" y="3341.5" width="272.0" height="23" fill="white"/>
+<text x="1990.0" y="3353.0" font-family="Segoe UI,sans-serif" font-size="17" font-weight="400" text-anchor="middle" dominant-baseline="central">26. knownOutcome / stillUnknown</text>
 </g>
-<text x="1250.0" y="3421.0" font-family="Segoe UI,sans-serif" font-size="20" font-weight="400" text-anchor="middle" dominant-baseline="central">UC-009 / UC-010 · Customer · Entity là facade aggregate/UoW của mô hình phân tích.</text>
-<text x="1250.0" y="3466.0" font-family="Segoe UI,sans-serif" font-size="20" font-weight="400" text-anchor="middle" dominant-baseline="central">Phạm vi diagram lược gọn; MongoDB/mock adapter không thêm lifeline. Nguồn/quyền/transaction xem Interaction Design.</text>
+<g data-message="27" data-source="C" data-target="F">
+<rect x="1080.0" y="3468.0" width="14" height="30" rx="0" fill="white" stroke="black" stroke-width="2"/>
+<polyline points="1690,3468 1080,3468" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="1094,3461 1080,3468 1094,3475" fill="none" stroke="black" stroke-width="2"/>
+<rect x="1239.5" y="3432.5" width="291.0" height="23" fill="white"/>
+<text x="1385.0" y="3444.0" font-family="Segoe UI,sans-serif" font-size="17" font-weight="400" text-anchor="middle" dominant-baseline="central">27. showKnownOutcomeOrPending()</text>
+</g>
+<g data-message="28" data-source="F" data-target="A">
+<polyline points="1080,3559 150,3559" fill="none" stroke="black" stroke-width="2" stroke-dasharray="8 7"/>
+<polyline points="164,3552 150,3559 164,3566" fill="none" stroke="black" stroke-width="2"/>
+<rect x="506.0" y="3497.5" width="218.0" height="23" fill="white"/>
+<text x="615.0" y="3509.0" font-family="Segoe UI,sans-serif" font-size="17" font-weight="400" text-anchor="middle" dominant-baseline="central">28. Giữ tham chiếu, tra tiếp</text>
+<rect x="450.5" y="3521.5" width="329.0" height="23" fill="white"/>
+<text x="615.0" y="3533.0" font-family="Segoe UI,sans-serif" font-size="17" font-weight="400" text-anchor="middle" dominant-baseline="central">Không báo rollback hoặc tạo đơn mới mù</text>
+</g>
+<text x="1250.0" y="3755.0" font-family="Segoe UI,sans-serif" font-size="20" font-weight="400" text-anchor="middle" dominant-baseline="central">UC-009 / UC-010 · Customer · Entity là facade aggregate/UoW của mô hình phân tích.</text>
+<text x="1250.0" y="3800.0" font-family="Segoe UI,sans-serif" font-size="20" font-weight="400" text-anchor="middle" dominant-baseline="central">Phạm vi diagram lược gọn; MongoDB/mock adapter không thêm lifeline. Nguồn/quyền/transaction xem Interaction Design.</text>
 </svg>

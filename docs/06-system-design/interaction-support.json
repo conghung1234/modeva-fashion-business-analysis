@@ -1,0 +1,116 @@
+{
+  "evidence_type": "Simulated",
+  "status": "Draft/Proposed",
+  "use_cases": [
+    {
+      "id": "UC-002",
+      "at": [
+        650,
+        350
+      ],
+      "label": [
+        "Đăng nhập đúng phạm vi"
+      ],
+      "actors": [
+        "Guest"
+      ]
+    },
+    {
+      "id": "UC-008",
+      "at": [
+        650,
+        575
+      ],
+      "label": [
+        "Quản lý giỏ theo SKU"
+      ],
+      "actors": [
+        "Customer"
+      ]
+    },
+    {
+      "id": "UC-009",
+      "at": [
+        650,
+        800
+      ],
+      "label": [
+        "Báo giá / một mã core"
+      ],
+      "actors": [
+        "Customer"
+      ]
+    },
+    {
+      "id": "UC-010",
+      "at": [
+        650,
+        1025
+      ],
+      "label": [
+        "Checkout / tạo đơn"
+      ],
+      "actors": [
+        "Customer"
+      ]
+    },
+    {
+      "id": "UC-011",
+      "at": [
+        650,
+        1250
+      ],
+      "label": [
+        "Thanh toán online MOCK"
+      ],
+      "actors": [
+        "Customer",
+        "Payment mock"
+      ]
+    },
+    {
+      "id": "UC-015",
+      "at": [
+        1300,
+        700
+      ],
+      "label": [
+        "Xác nhận đơn được phân công",
+        "Lát cắt T01 / US-025"
+      ],
+      "actors": [
+        "Sales Staff"
+      ]
+    }
+  ],
+  "actors": [
+    {
+      "id": "Guest",
+      "at": [
+        130,
+        300
+      ]
+    },
+    {
+      "id": "Customer",
+      "at": [
+        130,
+        1010
+      ]
+    },
+    {
+      "id": "Sales Staff",
+      "at": [
+        1770,
+        700
+      ]
+    },
+    {
+      "id": "Payment mock",
+      "at": [
+        1770,
+        1250
+      ]
+    }
+  ]
+}

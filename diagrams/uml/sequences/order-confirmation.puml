@@ -2,7 +2,7 @@
 hide footbox
 skinparam monochrome true
 skinparam shadowing false
-title MODEVA — Nhân viên xác nhận đơn được giao / SIMULATED-Proposed
+title MODEVA — Nhân viên xác nhận đơn được phân công / SIMULATED-Proposed
 actor "Nhân viên bán hàng" as A
 boundary "DonHangView" as H
 boundary "ChiTietDonView" as F

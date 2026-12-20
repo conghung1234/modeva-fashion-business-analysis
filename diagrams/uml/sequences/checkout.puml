@@ -31,47 +31,53 @@ deactivate C
 C -> E: 9. quoteWithoutReservationOrQuota()
 activate E
 deactivate E
-E --> C: 10. quoteVersion / breakdown
-C -> F: 11. showExactQuoteForConsent()
+E --> C: 10. quoteVersion / breakdown hoặc lỗi nguồn
+break [Query giá lỗi / phí-rounding-policy chưa đủ để báo tổng]
+C -> F: 11. showQuoteUnavailableWithoutCommit()
 activate F
 deactivate F
-F --> A: 12. Đọc tổng/điều kiện đúng phiên bản
-A -> F: 13. Đồng ý và gửi cùng ý định mua
+F --> A: 12. Chưa có tổng cuối để consent\nKhông giữ SKU/lượt hoặc điền số giả
+end
+C -> F: 13. showExactQuoteForConsent()
 activate F
 deactivate F
-F -> C: 14. commitOrder(intent, consent, version)
+F --> A: 14. Đọc tổng/điều kiện đúng phiên bản
+A -> F: 15. Đồng ý và gửi cùng ý định mua
+activate F
+deactivate F
+F -> C: 16. commitOrder(intent, consent, version)
 activate C
 deactivate C
 break [Input/quyền/proof/policy/consent chưa đủ]
-C -> F: 15. showDeniedOrNeedsClarification()
+C -> F: 17. showDeniedOrNeedsClarification()
 activate F
 deactivate F
-F --> A: 16. Chưa tạo đơn; bổ sung căn cứ\nKhông tạo Guest identity giả
+F --> A: 18. Chưa tạo đơn; bổ sung căn cứ\nKhông tạo Guest identity giả
 end
 group [MongoDB transaction + fence: tái kiểm giá/SKU/quota/quyền; tất cả hoặc không]
-C -> E: 17. commitOrderAndAllEffectsOnce()\nSnapshot + giữ SKU/lượt + intent/audit
+C -> E: 19. commitOrderAndAllEffectsOnce()\nSnapshot + giữ SKU/lượt + intent/audit
 activate E
 deactivate E
-E --> C: 18. committed / rejected / commit_unknown\nReplay đúng intent trả bản gốc
+E --> C: 20. committed / rejected / commit_unknown\nReplay đúng intent trả bản gốc
 end
 alt [Đã chốt hoặc replay kết quả đã chốt]
-C -> F: 19. showOrderSnapshotAndNextStep()\nState theo policy tạo đơn, không tự Confirmed
+C -> F: 21. showOrderSnapshotAndNextStep()\nState theo policy tạo đơn, không tự Confirmed
 activate F
 deactivate F
-F --> A: 20. Có mã đơn; COD chưa thu\nOnline tiếp tục thanh toán mock
+F --> A: 22. Có mã đơn; COD chưa thu\nOnline tiếp tục thanh toán mock
 else [Chắc chắn chưa chốt: hết SKU/quota hoặc giá/bản đổi]
-C -> F: 21. showRejectionOrNewQuote()\nKhông giữ dở; tổng mới cần consent mới
+C -> F: 23. showRejectionOrNewQuote()\nKhông giữ dở; tổng mới cần consent mới
 activate F
 deactivate F
-F --> A: 22. Chọn lại sau khi biết kết quả gốc
+F --> A: 24. Chọn lại sau khi biết kết quả gốc
 else [Mất ACK / commit chưa rõ]
-C -> E: 23. readOrderOutcomeBySameIntent()
+C -> E: 25. readOrderOutcomeBySameIntent()
 activate E
 deactivate E
-E --> C: 24. knownOutcome / stillUnknown
-C -> F: 25. showKnownOutcomeOrPending()
+E --> C: 26. knownOutcome / stillUnknown
+C -> F: 27. showKnownOutcomeOrPending()
 activate F
 deactivate F
-F --> A: 26. Giữ tham chiếu, tra tiếp\nKhông báo rollback hoặc tạo đơn mới mù
+F --> A: 28. Giữ tham chiếu, tra tiếp\nKhông báo rollback hoặc tạo đơn mới mù
 end
 @enduml

@@ -764,9 +764,36 @@
           "source": "E",
           "target": "C",
           "label": [
-            "quoteVersion / breakdown"
+            "quoteVersion / breakdown hoặc lỗi nguồn"
           ],
           "returning": true
+        },
+        {
+          "kind": "fragment",
+          "type": "break",
+          "guard": "Query giá lỗi / phí-rounding-policy chưa đủ để báo tổng"
+        },
+        {
+          "kind": "message",
+          "source": "C",
+          "target": "F",
+          "label": [
+            "showQuoteUnavailableWithoutCommit()"
+          ],
+          "returning": false
+        },
+        {
+          "kind": "message",
+          "source": "F",
+          "target": "A",
+          "label": [
+            "Chưa có tổng cuối để consent",
+            "Không giữ SKU/lượt hoặc điền số giả"
+          ],
+          "returning": true
+        },
+        {
+          "kind": "end"
         },
         {
           "kind": "message",
@@ -1175,6 +1202,11 @@
           "tag": "trusted_source"
         },
         {
+          "kind": "fragment",
+          "type": "group",
+          "guard": "Transaction receipt/posting: fence + nguồn/economicKey + payment/audit"
+        },
+        {
           "kind": "message",
           "source": "C",
           "target": "E",
@@ -1193,6 +1225,9 @@
             "sourceState / internalPosting / orderFacts"
           ],
           "returning": true
+        },
+        {
+          "kind": "end"
         },
         {
           "kind": "fragment",
@@ -1309,7 +1344,7 @@
         {
           "kind": "fragment",
           "type": "opt",
-          "guard": "Chứng minh chưa dispatch; policy/quyền đủ và adapter dedup cùng intent"
+          "guard": "Đã tra thấy intent lưu bền; chứng minh chưa dispatch, đủ policy/quyền/dedup"
         },
         {
           "kind": "message",
@@ -1324,6 +1359,11 @@
         },
         {
           "kind": "end"
+        },
+        {
+          "kind": "fragment",
+          "type": "group",
+          "guard": "Khôi phục posting nếu đủ nguồn trong transaction; không gọi mock ở đây"
         },
         {
           "kind": "message",
@@ -1343,6 +1383,9 @@
             "knownSourceAndPosting / stillUnknown"
           ],
           "returning": true
+        },
+        {
+          "kind": "end"
         },
         {
           "kind": "message",
@@ -1378,7 +1421,7 @@
     },
     {
       "id": "order-confirmation",
-      "title": "Nhân viên xác nhận đơn được giao",
+      "title": "Nhân viên xác nhận đơn được phân công",
       "evidence_type": "Simulated",
       "role": "Sales Staff",
       "participants": [

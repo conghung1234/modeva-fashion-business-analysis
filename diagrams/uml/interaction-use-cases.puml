@@ -1,0 +1,25 @@
+@startuml
+left to right direction
+skinparam monochrome true
+skinparam shadowing false
+title MODEVA — Core interaction use cases / SIMULATED-Proposed
+actor "Guest" as A0
+actor "Customer" as A1
+actor "Sales Staff" as A2
+actor "Payment mock" as A3
+rectangle "Hệ thống MODEVA" {
+usecase "Đăng nhập đúng phạm vi\nUC-002" as UC_002
+usecase "Quản lý giỏ theo SKU\nUC-008" as UC_008
+usecase "Báo giá / một mã core\nUC-009" as UC_009
+usecase "Checkout / tạo đơn\nUC-010" as UC_010
+usecase "Thanh toán online MOCK\nUC-011" as UC_011
+usecase "Xác nhận đơn được phân công\nLát cắt T01 / US-025\nUC-015" as UC_015
+}
+A0 -- UC_002
+A1 -- UC_008
+A1 -- UC_009
+A1 -- UC_010
+A1 -- UC_011
+A3 -- UC_011
+A2 -- UC_015
+@enduml

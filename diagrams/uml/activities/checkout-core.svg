@@ -1,0 +1,198 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1900" height="2240" viewBox="0 0 1900 2240"><title>Activity MODEVA checkout - mô phỏng Draft/Proposed</title><rect width="1900" height="2240" fill="white"/>
+<text x="950" y="40.0" font-family="Segoe UI,sans-serif" font-size="29" font-weight="700" text-anchor="middle" dominant-baseline="central">MODEVA — Activity: Checkout và xác nhận đặt hàng</text>
+<text x="950" y="87.0" font-family="Segoe UI,sans-serif" font-size="22" font-weight="400" text-anchor="middle" dominant-baseline="central">UC-010 · Mô phỏng / Draft-Proposed · sơ đồ theo mẫu swimlane người dùng gửi</text>
+<rect x="50.0" y="130.0" width="1800" height="2090" rx="0" fill="white" stroke="black" stroke-width="2"/>
+<polyline points="950,130 950,2220" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="50,180 1850,180" fill="none" stroke="black" stroke-width="2"/>
+<text x="500" y="155.0" font-family="Segoe UI,sans-serif" font-size="23" font-weight="700" text-anchor="middle" dominant-baseline="central">Khách mua (Customer/Guest hợp lệ)</text>
+<text x="1400" y="155.0" font-family="Segoe UI,sans-serif" font-size="23" font-weight="700" text-anchor="middle" dominant-baseline="central">Hệ thống MODEVA</text>
+<g data-flow="start:open">
+<polyline points="500,233 500,253" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="493,239 500,253 507,239" fill="none" stroke="black" stroke-width="2"/>
+</g>
+<g data-flow="open:display">
+<polyline points="800,300 1100,300" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="1086,307 1100,300 1086,293" fill="none" stroke="black" stroke-width="2"/>
+</g>
+<g data-flow="display:merge">
+<polyline points="1400,347 1400,400 518,400" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="532,393 518,400 532,407" fill="none" stroke="black" stroke-width="2"/>
+</g>
+<g data-flow="merge:input">
+<polyline points="500,418 500,433" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="493,419 500,433 507,419" fill="none" stroke="black" stroke-width="2"/>
+</g>
+<g data-flow="input:validate">
+<polyline points="800,480 1100,480" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="1086,487 1100,480 1086,473" fill="none" stroke="black" stroke-width="2"/>
+</g>
+<g data-flow="validate:valid">
+<polyline points="1400,527 1400,606" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="1393,592 1400,606 1407,592" fill="none" stroke="black" stroke-width="2"/>
+</g>
+<g data-flow="valid:error">
+<polyline points="1356,650 800,650" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="814,643 800,650 814,657" fill="none" stroke="black" stroke-width="2"/>
+</g>
+<g data-flow="error:retry">
+<polyline points="500,697 500,776" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="493,762 500,776 507,762" fill="none" stroke="black" stroke-width="2"/>
+</g>
+<g data-flow="retry:merge">
+<polyline points="456,820 100,820 100,400 482,400" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="468,407 482,400 468,393" fill="none" stroke="black" stroke-width="2"/>
+</g>
+<g data-flow="retry:abort">
+<polyline points="544,820 1014,820" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="1000,827 1014,820 1000,813" fill="none" stroke="black" stroke-width="2"/>
+</g>
+<g data-flow="valid:quote">
+<polyline points="1400,694 1400,953" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="1393,939 1400,953 1407,939" fill="none" stroke="black" stroke-width="2"/>
+</g>
+<g data-flow="quote:consent">
+<polyline points="1100,1000 800,1000" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="814,993 800,1000 814,1007" fill="none" stroke="black" stroke-width="2"/>
+</g>
+<g data-flow="consent:commit">
+<polyline points="500,1047 500,1120 1400,1120 1400,1153" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="1393,1139 1400,1153 1407,1139" fill="none" stroke="black" stroke-width="2"/>
+</g>
+<g data-flow="commit:result">
+<polyline points="1400,1247 1400,1336" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="1393,1322 1400,1336 1407,1322" fill="none" stroke="black" stroke-width="2"/>
+</g>
+<g data-flow="result:rejected">
+<polyline points="1356,1380 800,1380" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="814,1373 800,1380 814,1387" fill="none" stroke="black" stroke-width="2"/>
+</g>
+<g data-flow="rejected:rejected_end">
+<polyline points="500,1427 500,1440 1014,1440" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="1000,1447 1014,1440 1000,1433" fill="none" stroke="black" stroke-width="2"/>
+</g>
+<g data-flow="result:confirmed">
+<polyline points="1400,1424 1400,1493" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="1393,1479 1400,1493 1407,1479" fill="none" stroke="black" stroke-width="2"/>
+</g>
+<g data-flow="confirmed:read">
+<polyline points="1100,1540 800,1540" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="814,1533 800,1540 814,1547" fill="none" stroke="black" stroke-width="2"/>
+</g>
+<g data-flow="read:done">
+<polyline points="500,1587 500,1700 1384,1700" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="1370,1707 1384,1700 1370,1693" fill="none" stroke="black" stroke-width="2"/>
+</g>
+<g data-flow="result:unknown">
+<polyline points="1444,1380 1790,1380 1790,1920 1700,1920" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="1714,1913 1700,1920 1714,1927" fill="none" stroke="black" stroke-width="2"/>
+</g>
+<g data-flow="unknown:pending">
+<polyline points="1100,1920 800,1920" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="814,1913 800,1920 814,1927" fill="none" stroke="black" stroke-width="2"/>
+</g>
+<g data-flow="pending:pending_end">
+<polyline points="500,1967 500,2080 1384,2080" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="1370,2087 1384,2080 1370,2073" fill="none" stroke="black" stroke-width="2"/>
+</g>
+<g id="activity-start" data-kind="start">
+<ellipse cx="500" cy="220" rx="13.0" ry="13.0" fill="black" stroke="black" stroke-width="2"/>
+</g>
+<g id="activity-open" data-kind="action">
+<rect x="200.0" y="253.0" width="600" height="94" rx="25" fill="#7dd3ee" stroke="black" stroke-width="2"/>
+<text x="500" y="300.0" font-family="Segoe UI,sans-serif" font-size="22" font-weight="400" text-anchor="middle" dominant-baseline="central">Mở checkout từ giỏ của mình</text>
+</g>
+<g id="activity-display" data-kind="action">
+<rect x="1100.0" y="253.0" width="600" height="94" rx="25" fill="#7dd3ee" stroke="black" stroke-width="2"/>
+<text x="1400" y="300.0" font-family="Segoe UI,sans-serif" font-size="22" font-weight="400" text-anchor="middle" dominant-baseline="central">Hiển thị nội dung và dữ liệu cần xác nhận</text>
+</g>
+<g id="activity-merge" data-kind="merge">
+<polygon points="500,382 518,400 500,418 482,400" fill="#7dd3ee" stroke="black" stroke-width="2"/>
+</g>
+<g id="activity-input" data-kind="action">
+<rect x="200.0" y="433.0" width="600" height="94" rx="25" fill="#7dd3ee" stroke="black" stroke-width="2"/>
+<text x="500" y="480.0" font-family="Segoe UI,sans-serif" font-size="22" font-weight="400" text-anchor="middle" dominant-baseline="central">Nhập / xác nhận giao nhận, phương thức tiền</text>
+</g>
+<g id="activity-validate" data-kind="action">
+<rect x="1100.0" y="433.0" width="600" height="94" rx="25" fill="#7dd3ee" stroke="black" stroke-width="2"/>
+<text x="1400" y="465.5" font-family="Segoe UI,sans-serif" font-size="22" font-weight="400" text-anchor="middle" dominant-baseline="central">Kiểm scope/proof/input và policy</text>
+<text x="1400" y="494.5" font-family="Segoe UI,sans-serif" font-size="22" font-weight="400" text-anchor="middle" dominant-baseline="central">Thiếu điều kiện thì deny/chờ</text>
+</g>
+<g id="activity-valid" data-kind="decision">
+<polygon points="1400,606 1444,650 1400,694 1356,650" fill="#7dd3ee" stroke="black" stroke-width="2"/>
+<text x="1590" y="574.0" font-family="Segoe UI,sans-serif" font-size="21" font-weight="400" text-anchor="middle" dominant-baseline="central">Đủ điều kiện?</text>
+</g>
+<g id="activity-error" data-kind="action">
+<rect x="200.0" y="603.0" width="600" height="94" rx="25" fill="#7dd3ee" stroke="black" stroke-width="2"/>
+<text x="500" y="650.0" font-family="Segoe UI,sans-serif" font-size="22" font-weight="400" text-anchor="middle" dominant-baseline="central">Đọc lỗi / phần cần bổ sung</text>
+</g>
+<g id="activity-retry" data-kind="decision">
+<polygon points="500,776 544,820 500,864 456,820" fill="#7dd3ee" stroke="black" stroke-width="2"/>
+<text x="690" y="744.0" font-family="Segoe UI,sans-serif" font-size="21" font-weight="400" text-anchor="middle" dominant-baseline="central">Sửa lại?</text>
+</g>
+<g id="activity-abort" data-kind="final">
+<ellipse cx="1030" cy="820" rx="16.0" ry="16.0" fill="white" stroke="black" stroke-width="2"/>
+<ellipse cx="1030" cy="820" rx="10.0" ry="10.0" fill="black" stroke="black" stroke-width="2"/>
+</g>
+<g id="activity-quote" data-kind="action">
+<rect x="1100.0" y="953.0" width="600" height="94" rx="25" fill="#7dd3ee" stroke="black" stroke-width="2"/>
+<text x="1400" y="1000.0" font-family="Segoe UI,sans-serif" font-size="22" font-weight="400" text-anchor="middle" dominant-baseline="central">Báo giá theo bản; chưa giữ SKU/lượt</text>
+</g>
+<g id="activity-consent" data-kind="action">
+<rect x="200.0" y="953.0" width="600" height="94" rx="25" fill="#7dd3ee" stroke="black" stroke-width="2"/>
+<text x="500" y="1000.0" font-family="Segoe UI,sans-serif" font-size="22" font-weight="400" text-anchor="middle" dominant-baseline="central">Xem tổng và xác nhận đúng nội dung mua</text>
+</g>
+<g id="activity-commit" data-kind="action">
+<rect x="1100.0" y="1153.0" width="600" height="94" rx="25" fill="#7dd3ee" stroke="black" stroke-width="2"/>
+<text x="1400" y="1185.5" font-family="Segoe UI,sans-serif" font-size="22" font-weight="400" text-anchor="middle" dominant-baseline="central">Transaction + fence: đơn/SKU/quota</text>
+<text x="1400" y="1214.5" font-family="Segoe UI,sans-serif" font-size="22" font-weight="400" text-anchor="middle" dominant-baseline="central">Snapshot/consent/intent/audit cùng kết quả</text>
+</g>
+<g id="activity-result" data-kind="decision">
+<polygon points="1400,1336 1444,1380 1400,1424 1356,1380" fill="#7dd3ee" stroke="black" stroke-width="2"/>
+<text x="1590" y="1304.0" font-family="Segoe UI,sans-serif" font-size="21" font-weight="400" text-anchor="middle" dominant-baseline="central">Kết quả chốt?</text>
+</g>
+<g id="activity-rejected" data-kind="action">
+<rect x="200.0" y="1333.0" width="600" height="94" rx="25" fill="#7dd3ee" stroke="black" stroke-width="2"/>
+<text x="500" y="1365.5" font-family="Segoe UI,sans-serif" font-size="22" font-weight="400" text-anchor="middle" dominant-baseline="central">Đọc lý do từ chối trước cam kết</text>
+<text x="500" y="1394.5" font-family="Segoe UI,sans-serif" font-size="22" font-weight="400" text-anchor="middle" dominant-baseline="central">Có thể sửa và bắt đầu lại bằng lựa chọn mới</text>
+</g>
+<g id="activity-rejected_end" data-kind="final">
+<ellipse cx="1030" cy="1440" rx="16.0" ry="16.0" fill="white" stroke="black" stroke-width="2"/>
+<ellipse cx="1030" cy="1440" rx="10.0" ry="10.0" fill="black" stroke="black" stroke-width="2"/>
+</g>
+<g id="activity-confirmed" data-kind="action">
+<rect x="1100.0" y="1493.0" width="600" height="94" rx="25" fill="#7dd3ee" stroke="black" stroke-width="2"/>
+<text x="1400" y="1525.5" font-family="Segoe UI,sans-serif" font-size="22" font-weight="400" text-anchor="middle" dominant-baseline="central">Trả snapshot/state theo policy tạo đơn</text>
+<text x="1400" y="1554.5" font-family="Segoe UI,sans-serif" font-size="22" font-weight="400" text-anchor="middle" dominant-baseline="central">COD chưa thu; online sang MOCK</text>
+</g>
+<g id="activity-read" data-kind="action">
+<rect x="200.0" y="1493.0" width="600" height="94" rx="25" fill="#7dd3ee" stroke="black" stroke-width="2"/>
+<text x="500" y="1540.0" font-family="Segoe UI,sans-serif" font-size="22" font-weight="400" text-anchor="middle" dominant-baseline="central">Xem kết quả đặt hàng và bước tiếp</text>
+</g>
+<g id="activity-done" data-kind="final">
+<ellipse cx="1400" cy="1700" rx="16.0" ry="16.0" fill="white" stroke="black" stroke-width="2"/>
+<ellipse cx="1400" cy="1700" rx="10.0" ry="10.0" fill="black" stroke="black" stroke-width="2"/>
+</g>
+<g id="activity-unknown" data-kind="action">
+<rect x="1100.0" y="1873.0" width="600" height="94" rx="25" fill="#7dd3ee" stroke="black" stroke-width="2"/>
+<text x="1400" y="1905.5" font-family="Segoe UI,sans-serif" font-size="22" font-weight="400" text-anchor="middle" dominant-baseline="central">Tra intent: kết quả gốc hoặc còn chờ</text>
+<text x="1400" y="1934.5" font-family="Segoe UI,sans-serif" font-size="22" font-weight="400" text-anchor="middle" dominant-baseline="central">Không rollback / tạo thêm đơn do timeout</text>
+</g>
+<g id="activity-pending" data-kind="action">
+<rect x="200.0" y="1873.0" width="600" height="94" rx="25" fill="#7dd3ee" stroke="black" stroke-width="2"/>
+<text x="500" y="1905.5" font-family="Segoe UI,sans-serif" font-size="22" font-weight="400" text-anchor="middle" dominant-baseline="central">Đọc kết quả đã biết hoặc còn chờ</text>
+<text x="500" y="1934.5" font-family="Segoe UI,sans-serif" font-size="22" font-weight="400" text-anchor="middle" dominant-baseline="central">Giữ tham chiếu nếu cần tra tiếp</text>
+</g>
+<g id="activity-pending_end" data-kind="final">
+<ellipse cx="1400" cy="2080" rx="16.0" ry="16.0" fill="white" stroke="black" stroke-width="2"/>
+<ellipse cx="1400" cy="2080" rx="10.0" ry="10.0" fill="black" stroke="black" stroke-width="2"/>
+</g>
+<text x="1070" y="620.0" font-family="Segoe UI,sans-serif" font-size="20" font-weight="400" text-anchor="middle" dominant-baseline="central">[Không]</text>
+<text x="230" y="790.0" font-family="Segoe UI,sans-serif" font-size="20" font-weight="400" text-anchor="middle" dominant-baseline="central">[Có]</text>
+<text x="675" y="790.0" font-family="Segoe UI,sans-serif" font-size="20" font-weight="400" text-anchor="middle" dominant-baseline="central">[Dừng]</text>
+<text x="1450" y="820.0" font-family="Segoe UI,sans-serif" font-size="20" font-weight="400" text-anchor="middle" dominant-baseline="central">[Có]</text>
+<text x="1060" y="1350.0" font-family="Segoe UI,sans-serif" font-size="20" font-weight="400" text-anchor="middle" dominant-baseline="central">[Từ chối]</text>
+<text x="1480" y="1460.0" font-family="Segoe UI,sans-serif" font-size="20" font-weight="400" text-anchor="middle" dominant-baseline="central">[Đã chốt]</text>
+<text x="1690" y="1350.0" font-family="Segoe UI,sans-serif" font-size="20" font-weight="400" text-anchor="middle" dominant-baseline="central">[Chưa rõ]</text>
+<text x="950" y="2160.0" font-family="Segoe UI,sans-serif" font-size="21" font-weight="400" text-anchor="middle" dominant-baseline="central">Chưa rõ ≠ thất bại/rollback; tra cùng ý định, không tạo đơn/giữ/lượt lần hai.</text>
+<text x="950" y="2193.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">Guest chỉ checkout khi proof/policy đã đủ; COD không là đã thu. Chưa code hoặc chạy giao dịch.</text>
+</svg>

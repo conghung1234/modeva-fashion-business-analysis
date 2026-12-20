@@ -22,6 +22,7 @@ Theo mẫu cố định bốn cột, MongoDB và adapter mock không thêm lifel
 | Điểm quyết định | Hợp đồng dự kiến |
 |---|---|
 | Danh tính/phạm vi | Login không lấy role client; kiểm account/grant/authVersion và phiên có hiệu lực server. Own cart/order khác biết ID; Guest thiếu proof/eligibility policy thì deny/chờ, không tạo identity giả hoặc tự merge giỏ |
+| Đọc trước khi hiển thị | Mỗi method read…Scope/Own/Authorized phải kiểm quyền và chỉ trả DTO khi nguồn đọc thành công. Lỗi đọc ban đầu trả error/unknown an toàn và không tiếp tục action phụ thuộc, không biến thành snapshot rỗng/giá0 hoặc cho xác nhận nội dung chưa biết |
 | Giỏ | Ghi lượng đích/SKU/bản/intent, không cộng lượng vì retry. Cart đã lưu nhưng query giá lỗi thì báo saved + estimate unknown; không giỏ rỗng hoặc thất bại ghi giả |
 | Checkout | Quote không giữ SKU/quota/thu tiền. Trong transaction ngắn cùng fence, kiểm lại scope/bản/giá/tất cả SKU/quota/consent và commit order/snapshot/allocation/usage/intent/audit cùng nhau; thiếu một phần thì không giữ dở. Giá đổi cần consent mới |
 | Kết quả chưa rõ | Timeout/lost ACK không chứng minh rollback. Tra đúng intent/context và kết quả nguồn trước retry; cùng key khác input là conflict. Tái kiểm quyền khi tra, không trả dữ liệu cũ sau thu quyền |
@@ -43,7 +44,7 @@ Mốc tạo Pending/Confirmed còn Proposed; hình checkout chỉ trả state th
 | [Thêm / sửa giỏ theo SKU](../../diagrams/uml/sequences/cart.svg) | [UC-008](../04-requirements-specification/use-cases/UC-008.md); US-008; AC-022, AC-023, AC-024 | Customer: cart.edit_own; Cart → carts, skus, products, promotions, policies, operations | Thành công có nguồn, deny/conflict và unknown/recovery. Lệnh đặt lượng đích; retry không biến thành increment thêm lần nữa. Giỏ rỗng hợp lệ khác query lỗi; xóa dòng nháp không xóa đơn/snapshot cũ. |
 | [Đặt hàng và cam kết web core](../../diagrams/uml/sequences/checkout.svg) | [UC-009](../04-requirements-specification/use-cases/UC-009.md), [UC-010](../04-requirements-specification/use-cases/UC-010.md); US-009, US-010, US-011, US-012; AC-025, AC-026, AC-027, AC-028, AC-029, AC-030, AC-031, AC-032, AC-033, AC-034, AC-035, AC-036 | Customer: price.preview, checkout.submit, order.create; Order → orders, purchaseRequests, inventory, stockReservations, stockMovements, promotions, couponUsages, policies, operations, auditLogs, storeConfig, carts, skus, products, users, sessions | Thành công có nguồn, deny/conflict và unknown/recovery. Order lifeline là aggregate qua coordinator/UoW, không chỉ một document MongoDB. Giá/quota/stock phải kiểm tại ghi; Pending/Confirmed lúc tạo vẫn là policy Proposed. |
 | [Thanh toán online MOCK và tra kết quả](../../diagrams/uml/sequences/payment.svg) | [UC-011](../04-requirements-specification/use-cases/UC-011.md); US-013; AC-037, AC-038, AC-039 | Customer: payment.start_online_mock; Payment → payments, moneyEvents, operations, orders, auditLogs, storeConfig | Thành công có nguồn, deny/conflict và unknown/recovery. Payment mock không vẽ thành actor/lifeline thứ6; adapter/source trusted được ghi rõ trong self-call của Control. Nguồn callback thuộc payment.ingest_mock/external_mock, không quyền của Customer. |
-| [Nhân viên xác nhận đơn được giao](../../diagrams/uml/sequences/order-confirmation.svg) | [UC-015](../04-requirements-specification/use-cases/UC-015.md); US-025; AC-073, AC-074, AC-075 | Sales Staff: order.confirm_process; Order → orders, stockReservations, payments, shipments, operations, policies, auditLogs, storeConfig | Thành công có nguồn, deny/conflict và unknown/recovery. Chỉ minh họa T01 Pending→Confirmed của UC-015/US-025; tiếp nhận request và sửa đơn không bị coi đã vẽ đủ. Actor Sales Staff/ORD là subset được giao, Admin không tự có action nghiệp vụ. |
+| [Nhân viên xác nhận đơn được phân công](../../diagrams/uml/sequences/order-confirmation.svg) | [UC-015](../04-requirements-specification/use-cases/UC-015.md); US-025; AC-073, AC-074, AC-075 | Sales Staff: order.confirm_process; Order → orders, stockReservations, payments, shipments, operations, policies, auditLogs, storeConfig | Thành công có nguồn, deny/conflict và unknown/recovery. Chỉ minh họa T01 Pending→Confirmed của UC-015/US-025; tiếp nhận request và sửa đơn không bị coi đã vẽ đủ. Actor Sales Staff/ORD là subset được giao, Admin không tự có action nghiệp vụ. |
 
 ## Bảng bước Sequence (cùng nguồn với hình)
 
@@ -143,30 +144,34 @@ Mốc tạo Pending/Confirmed còn Proposed; hình checkout chỉ trả state th
 | 7 | A → F | Xác nhận nội dung, nhận hàng / Chọn COD hoặc online mock |
 | 8 | F → C | previewFinalQuote(ownContext) |
 | 9 | C → E | quoteWithoutReservationOrQuota() |
-| 10 | E → C | quoteVersion / breakdown |
-| 11 | C → F | showExactQuoteForConsent() |
-| 12 | F → A | Đọc tổng/điều kiện đúng phiên bản |
-| 13 | A → F | Đồng ý và gửi cùng ý định mua |
-| 14 | F → C | commitOrder(intent, consent, version) |
+| 10 | E → C | quoteVersion / breakdown hoặc lỗi nguồn |
+| break | — | Query giá lỗi / phí-rounding-policy chưa đủ để báo tổng |
+| 11 | C → F | showQuoteUnavailableWithoutCommit() |
+| 12 | F → A | Chưa có tổng cuối để consent / Không giữ SKU/lượt hoặc điền số giả |
+| end | — | Kết thúc fragment |
+| 13 | C → F | showExactQuoteForConsent() |
+| 14 | F → A | Đọc tổng/điều kiện đúng phiên bản |
+| 15 | A → F | Đồng ý và gửi cùng ý định mua |
+| 16 | F → C | commitOrder(intent, consent, version) |
 | break | — | Input/quyền/proof/policy/consent chưa đủ |
-| 15 | C → F | showDeniedOrNeedsClarification() |
-| 16 | F → A | Chưa tạo đơn; bổ sung căn cứ / Không tạo Guest identity giả |
+| 17 | C → F | showDeniedOrNeedsClarification() |
+| 18 | F → A | Chưa tạo đơn; bổ sung căn cứ / Không tạo Guest identity giả |
 | end | — | Kết thúc fragment |
 | group | — | MongoDB transaction + fence: tái kiểm giá/SKU/quota/quyền; tất cả hoặc không |
-| 17 | C → E | commitOrderAndAllEffectsOnce() / Snapshot + giữ SKU/lượt + intent/audit |
-| 18 | E → C | committed / rejected / commit_unknown / Replay đúng intent trả bản gốc |
+| 19 | C → E | commitOrderAndAllEffectsOnce() / Snapshot + giữ SKU/lượt + intent/audit |
+| 20 | E → C | committed / rejected / commit_unknown / Replay đúng intent trả bản gốc |
 | end | — | Kết thúc fragment |
 | alt | — | Đã chốt hoặc replay kết quả đã chốt |
-| 19 | C → F | showOrderSnapshotAndNextStep() / State theo policy tạo đơn, không tự Confirmed |
-| 20 | F → A | Có mã đơn; COD chưa thu / Online tiếp tục thanh toán mock |
+| 21 | C → F | showOrderSnapshotAndNextStep() / State theo policy tạo đơn, không tự Confirmed |
+| 22 | F → A | Có mã đơn; COD chưa thu / Online tiếp tục thanh toán mock |
 | else | — | Chắc chắn chưa chốt: hết SKU/quota hoặc giá/bản đổi |
-| 21 | C → F | showRejectionOrNewQuote() / Không giữ dở; tổng mới cần consent mới |
-| 22 | F → A | Chọn lại sau khi biết kết quả gốc |
+| 23 | C → F | showRejectionOrNewQuote() / Không giữ dở; tổng mới cần consent mới |
+| 24 | F → A | Chọn lại sau khi biết kết quả gốc |
 | else | — | Mất ACK / commit chưa rõ |
-| 23 | C → E | readOrderOutcomeBySameIntent() |
-| 24 | E → C | knownOutcome / stillUnknown |
-| 25 | C → F | showKnownOutcomeOrPending() |
-| 26 | F → A | Giữ tham chiếu, tra tiếp / Không báo rollback hoặc tạo đơn mới mù |
+| 25 | C → E | readOrderOutcomeBySameIntent() |
+| 26 | E → C | knownOutcome / stillUnknown |
+| 27 | C → F | showKnownOutcomeOrPending() |
+| 28 | F → A | Giữ tham chiếu, tra tiếp / Không báo rollback hoặc tạo đơn mới mù |
 | end | — | Kết thúc fragment |
 
 <a id="flow-payment"></a>
@@ -196,8 +201,10 @@ Mốc tạo Pending/Confirmed còn Proposed; hình checkout chỉ trả state th
 | alt | — | Ý định mới đã lưu chắc chắn, chưa dispatch |
 | 14 | C → C | dispatchMockAdapterAfterCommit() / Nguồn scenario server, không tiền thật |
 | 15 | C → C | validateTrustedMockSource() / Đúng source/effect/intent/amount |
+| group | — | Transaction receipt/posting: fence + nguồn/economicKey + payment/audit |
 | 16 | C → E | ingestReceiptAndPostOnce() / Unique event + economicKey; fence/UoW |
 | 17 | E → C | sourceState / internalPosting / orderFacts |
+| end | — | Kết thúc fragment |
 | alt | — | Nguồn xác nhận + posting đủ rõ, đơn còn hiệu lực |
 | 18 | C → F | showConfirmedMockCollection() |
 | 19 | F → A | Đã thu MOCK; không tự Confirmed / Không tự Shipping/Completed |
@@ -213,17 +220,19 @@ Mốc tạo Pending/Confirmed còn Proposed; hình checkout chỉ trả state th
 | end | — | Kết thúc fragment |
 | else | — | Ý định cũ / ghi ý định chưa rõ |
 | 26 | C → C | queryTrustedMockBySameIntent() / Không tạo ý định thu mới |
-| opt | — | Chứng minh chưa dispatch; policy/quyền đủ và adapter dedup cùng intent |
+| opt | — | Đã tra thấy intent lưu bền; chứng minh chưa dispatch, đủ policy/quyền/dedup |
 | 27 | C → C | resumePersistedIntentAfterProof() / Dùng đúng intent cũ, không thu mới |
 | end | — | Kết thúc fragment |
+| group | — | Khôi phục posting nếu đủ nguồn trong transaction; không gọi mock ở đây |
 | 28 | C → E | reconcileReceiptAndPostingSameIntent() |
 | 29 | E → C | knownSourceAndPosting / stillUnknown |
+| end | — | Kết thúc fragment |
 | 30 | C → F | showKnownStateOrPendingLookup() |
 | 31 | F → A | Giữ tham chiếu/việc chờ / Không gửi ý định thu mới vì timeout |
 | end | — | Kết thúc fragment |
 
 <a id="flow-order-confirmation"></a>
-### Nhân viên xác nhận đơn được giao
+### Nhân viên xác nhận đơn được phân công
 
 [SVG](../../diagrams/uml/sequences/order-confirmation.svg) · [PNG](../../diagrams/uml/sequences/order-confirmation.png) · [PlantUML](../../diagrams/uml/sequences/order-confirmation.puml)
 
@@ -263,7 +272,19 @@ Mốc tạo Pending/Confirmed còn Proposed; hình checkout chỉ trả state th
 
 <!-- interaction-trace:end -->
 
-## Nguồn và kiểm
+## Activity, State và Use Case đồng bộ
+
+| View bổ sung | Hình / nguồn |
+|---|---|
+| Activity checkout core | [SVG](../../diagrams/uml/activities/checkout-core.svg) · [PNG](../../diagrams/uml/activities/checkout-core.png) · [Draw.io](../../diagrams/uml/activities/checkout-core.drawio) · [JSON](../../diagrams/uml/activities/checkout-core.json) |
+| State trước bàn giao | [SVG](../../diagrams/uml/confirmation-state.svg) · [PNG](../../diagrams/uml/confirmation-state.png) · [guard/table](../../diagrams/uml/confirmation-state.md) · [PlantUML](../../diagrams/uml/confirmation-state.puml) |
+| Use Case focused | [SVG](../../diagrams/uml/interaction-use-cases.svg) · [PNG](../../diagrams/uml/interaction-use-cases.png) · [PlantUML](../../diagrams/uml/interaction-use-cases.puml) · [JSON](interaction-support.json) |
+
+Activity22 node/22 edge có4 final/stop đều ở System; hình là refinement checkout theo MongoDB/fence, không ghi đè mẫu cũ. State4 node/5 cạnh T01/T02/T06/T07/T08 lấy guard nguyên từ source P05-02, chỉ lát cắt trước bàn giao; không đổi8 state/12 cạnh hoặc tự gán initial/final Order. Use Case focused6 UC/7 association theo actor chính của5 Sequence, gồm UC-009 trong checkout; không thêm UC canonical hoặc thay tổng quan27 UC. Guest checkout còn điều kiện trong matrix/tổng quan, sơ đồ focused không cấp hoặc thu quyền mới.
+
+Sinh/kiểm các view này: `python -X utf8 scripts/interaction_support.py --write` / `--check`. Renderer dùng lại Canvas/Activity của repo và nguồn riêng của lượt này; Draw.io/PlantUML engines chưa chạy. Sitemap/navigation và5 luồng vận hành còn lại thuộc P06-04, chưa thực hiện ở đây.
+
+## Cách chỉnh nguồn
 
 Nguồn sửa [interaction-model.json](interaction-model.json). Sinh/kiểm bằng `python -X utf8 scripts/interaction_pipeline.py --write` / `--check`. Bảng bước trong marker và5 bộ PNG/SVG/PlantUML cùng sinh từ JSON, field/role/UC/US/AC/collection đối chiếu nguồn hiện hành. SVG/PNG vẽ trực tiếp từ nguồn qua Canvas của repo, **không tuyên bố PlantUML engine đã chạy**. Các tag safety kiểm sự có mặt/thứ tự ranh giới trong tài liệu, không chứng minh code/DB thực thi bất biến.
 

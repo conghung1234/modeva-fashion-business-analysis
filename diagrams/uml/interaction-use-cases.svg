@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1900" height="1600" viewBox="0 0 1900 1600"><title>MODEVA — Use Case /5 luồng tương tác core</title><rect width="1900" height="1600" fill="white"/>
+<text x="950" y="42.0" font-family="Segoe UI,sans-serif" font-size="29" font-weight="700" text-anchor="middle" dominant-baseline="central">MODEVA — Use Case cho5 luồng tương tác core</text>
+<text x="950" y="85.0" font-family="Segoe UI,sans-serif" font-size="21" font-weight="400" text-anchor="middle" dominant-baseline="central">MÔ PHỎNG / Proposed · mục tiêu/ID có sẵn · không thêm UC canonical</text>
+<rect x="270.0" y="120.0" width="1360" height="1360" rx="0" fill="white" stroke="black" stroke-width="2"/>
+<text x="950" y="160.0" font-family="Segoe UI,sans-serif" font-size="25" font-weight="700" text-anchor="middle" dominant-baseline="central">HỆ THỐNG MODEVA</text>
+<polyline points="160,300 400,350" fill="none" stroke="black" stroke-width="2"/>
+<ellipse cx="650" cy="350" rx="250.0" ry="56.0" fill="white" stroke="black" stroke-width="2"/>
+<text x="650" y="338.0" font-family="Segoe UI,sans-serif" font-size="21" font-weight="400" text-anchor="middle" dominant-baseline="central">Đăng nhập đúng phạm vi</text>
+<text x="650" y="386.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="700" text-anchor="middle" dominant-baseline="central">UC-002</text>
+<polyline points="160,1010 400,575" fill="none" stroke="black" stroke-width="2"/>
+<ellipse cx="650" cy="575" rx="250.0" ry="56.0" fill="white" stroke="black" stroke-width="2"/>
+<text x="650" y="563.0" font-family="Segoe UI,sans-serif" font-size="21" font-weight="400" text-anchor="middle" dominant-baseline="central">Quản lý giỏ theo SKU</text>
+<text x="650" y="611.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="700" text-anchor="middle" dominant-baseline="central">UC-008</text>
+<polyline points="160,1010 400,800" fill="none" stroke="black" stroke-width="2"/>
+<ellipse cx="650" cy="800" rx="250.0" ry="56.0" fill="white" stroke="black" stroke-width="2"/>
+<text x="650" y="788.0" font-family="Segoe UI,sans-serif" font-size="21" font-weight="400" text-anchor="middle" dominant-baseline="central">Báo giá / một mã core</text>
+<text x="650" y="836.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="700" text-anchor="middle" dominant-baseline="central">UC-009</text>
+<polyline points="160,1010 400,1025" fill="none" stroke="black" stroke-width="2"/>
+<ellipse cx="650" cy="1025" rx="250.0" ry="56.0" fill="white" stroke="black" stroke-width="2"/>
+<text x="650" y="1013.0" font-family="Segoe UI,sans-serif" font-size="21" font-weight="400" text-anchor="middle" dominant-baseline="central">Checkout / tạo đơn</text>
+<text x="650" y="1061.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="700" text-anchor="middle" dominant-baseline="central">UC-010</text>
+<polyline points="160,1010 400,1250" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="1740,1250 900,1250" fill="none" stroke="black" stroke-width="2"/>
+<ellipse cx="650" cy="1250" rx="250.0" ry="56.0" fill="white" stroke="black" stroke-width="2"/>
+<text x="650" y="1238.0" font-family="Segoe UI,sans-serif" font-size="21" font-weight="400" text-anchor="middle" dominant-baseline="central">Thanh toán online MOCK</text>
+<text x="650" y="1286.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="700" text-anchor="middle" dominant-baseline="central">UC-011</text>
+<polyline points="1740,700 1550,700" fill="none" stroke="black" stroke-width="2"/>
+<ellipse cx="1300" cy="700" rx="250.0" ry="56.0" fill="white" stroke="black" stroke-width="2"/>
+<text x="1300" y="674.0" font-family="Segoe UI,sans-serif" font-size="21" font-weight="400" text-anchor="middle" dominant-baseline="central">Xác nhận đơn được phân công</text>
+<text x="1300" y="702.0" font-family="Segoe UI,sans-serif" font-size="21" font-weight="400" text-anchor="middle" dominant-baseline="central">Lát cắt T01 / US-025</text>
+<text x="1300" y="736.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="700" text-anchor="middle" dominant-baseline="central">UC-015</text>
+<ellipse cx="130" cy="260" rx="14.0" ry="14.0" fill="white" stroke="black" stroke-width="2"/>
+<polyline points="130,274 130,320" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="103,294 157,294" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="105,350 130,320 155,350" fill="none" stroke="black" stroke-width="2"/>
+<text x="130" y="378.0" font-family="Segoe UI,sans-serif" font-size="21" font-weight="700" text-anchor="middle" dominant-baseline="central">Guest</text>
+<ellipse cx="130" cy="970" rx="14.0" ry="14.0" fill="white" stroke="black" stroke-width="2"/>
+<polyline points="130,984 130,1030" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="103,1004 157,1004" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="105,1060 130,1030 155,1060" fill="none" stroke="black" stroke-width="2"/>
+<text x="130" y="1088.0" font-family="Segoe UI,sans-serif" font-size="21" font-weight="700" text-anchor="middle" dominant-baseline="central">Customer</text>
+<ellipse cx="1770" cy="660" rx="14.0" ry="14.0" fill="white" stroke="black" stroke-width="2"/>
+<polyline points="1770,674 1770,720" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="1743,694 1797,694" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="1745,750 1770,720 1795,750" fill="none" stroke="black" stroke-width="2"/>
+<text x="1770" y="778.0" font-family="Segoe UI,sans-serif" font-size="21" font-weight="700" text-anchor="middle" dominant-baseline="central">Sales Staff</text>
+<ellipse cx="1770" cy="1210" rx="14.0" ry="14.0" fill="white" stroke="black" stroke-width="2"/>
+<polyline points="1770,1224 1770,1270" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="1743,1244 1797,1244" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="1745,1300 1770,1270 1795,1300" fill="none" stroke="black" stroke-width="2"/>
+<text x="1770" y="1328.0" font-family="Segoe UI,sans-serif" font-size="21" font-weight="700" text-anchor="middle" dominant-baseline="central">Payment mock</text>
+<text x="950" y="1407.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">Chỉ actor chính của bộ Sequence; Guest checkout có điều kiện xem overview/matrix.</text>
+<text x="950" y="1433.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">UC-015 ở đây chỉ xác nhận T01; Admin kỹ thuật không tự có quyền xác nhận.</text>
+<text x="950" y="1540.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">Không suy include/extend từ các bước UI; tổng quan27 UC/6 role vẫn giữ riêng.</text>
+</svg>

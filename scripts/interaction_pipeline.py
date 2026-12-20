@@ -58,8 +58,8 @@ def validate(m):
                 require(s not in {'H','F'} or t not in {'E'},'Boundary cannot query Entity')
                 if e.get('tag'):
                     tags.add(e['tag']);tagpos.setdefault(e['tag'],i)
-                    if e['tag']=='dispatch_after_commit':require('group' not in stack,'Mock dispatch inside transaction')
-                    if e['tag'] in {'atomic_commit','session_commit','persist_intent','confirm_t01','draft_only'}:require('group' in stack,'Missing transaction scope')
+                    if e['tag'] in {'dispatch_after_commit','resume_after_proof'}:require('group' not in stack,'Mock dispatch inside transaction')
+                    if e['tag'] in {'atomic_commit','session_commit','persist_intent','post_once','confirm_t01','draft_only'}:require('group' in stack,'Missing transaction scope')
                 messages.append(e)
         require(not stack and messages,'Unbalanced fragments')
         require(required[f['id']]|{'own_scope','recover_same'}<=tags,'Missing safety/recovery design step')
