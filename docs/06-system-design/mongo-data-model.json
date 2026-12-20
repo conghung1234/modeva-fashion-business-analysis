@@ -1,0 +1,4357 @@
+{
+  "version": "0.1",
+  "evidence_type": "Simulated",
+  "status": "Draft/Proposed",
+  "database": "MongoDB",
+  "common_fields": [
+    {
+      "name": "_id",
+      "type": "ObjectId",
+      "presence": "R",
+      "privacy": "internal",
+      "rule": "PK bất biến trong collection; biết ID không có nghĩa có quyền.",
+      "example": "000000000000000000000001"
+    },
+    {
+      "name": "schemaVersion",
+      "type": "Int32",
+      "presence": "R",
+      "privacy": "internal",
+      "rule": "Phiên bản cấu trúc, ban đầu1; migration có kế hoạch, không sửa rule cũ ngầm.",
+      "example": "1"
+    },
+    {
+      "name": "evidenceType",
+      "type": "Enum<simulated>",
+      "presence": "R",
+      "privacy": "internal",
+      "rule": "Tất cả dữ liệu demo gắn simulated, không giả khách/giao dịch thật.",
+      "example": "simulated"
+    },
+    {
+      "name": "version",
+      "type": "Int64",
+      "presence": "R",
+      "privacy": "internal",
+      "rule": "Bản optimistic concurrency tăng qua action hợp lệ; document append-only cố định bản tạo.",
+      "example": "1"
+    },
+    {
+      "name": "recordedAt",
+      "type": "Date",
+      "presence": "R",
+      "privacy": "internal",
+      "rule": "Giờ hệ thống ghi lần đầu, UTC; không thay occurredAt khi mốc thực thiếu.",
+      "example": "2026-12-20T08:00:00Z"
+    },
+    {
+      "name": "occurredAt",
+      "type": "NullableDate",
+      "presence": "R",
+      "privacy": "internal",
+      "rule": "Mốc thực theo nguồn nếu có; null = chưa biết/không áp dụng, không tự giờ nhập.",
+      "example": "null"
+    },
+    {
+      "name": "sourceRef",
+      "type": "String",
+      "presence": "R",
+      "privacy": "internal",
+      "rule": "Nguồn/ý định/căn cứ tạo có thể tra; không chỉ ghi chú tùy ý.",
+      "example": "SIM-SOURCEREF"
+    },
+    {
+      "name": "actorId",
+      "type": "NullableRef<users>",
+      "presence": "R",
+      "privacy": "internal",
+      "rule": "Có account hợp lệ thì ghi; mock/System giữ sourceRef riêng, không user giả.",
+      "example": "null"
+    }
+  ],
+  "shapes": [
+    {
+      "name": "RoleGrant",
+      "meaning": "Grant hiện hành theo role; lịch sử ở audit, tối đa một entry mỗi role.",
+      "fields": [
+        {
+          "name": "role",
+          "type": "Enum<Admin,Store Manager,Sales Staff,Warehouse Staff,Customer>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Chỉ5 role authenticated; Guest là context không có account/grant."
+        },
+        {
+          "name": "capabilityCodes",
+          "type": "List<String>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Tập con action từ access-policy.json, ORD dùng subset Sales, không role mới."
+        },
+        {
+          "name": "scopeKeys",
+          "type": "List<String>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Scope cửa hàng/phân công có căn cứ; empty không mặc nhiên all."
+        },
+        {
+          "name": "state",
+          "type": "Enum<active,revoked,pending>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Hiệu lực phải kiểm tại server; pending thì deny/chờ."
+        },
+        {
+          "name": "authorityRef",
+          "type": "String",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Căn cứ cấp/thu quyền đúng người/action/scope.",
+          "example": "SIM-AUTHORITYREF"
+        },
+        {
+          "name": "effectiveAt",
+          "type": "NullableDate",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Có nguồn hiệu lực mới active; không tự hồi tố."
+        },
+        {
+          "name": "revokedAt",
+          "type": "NullableDate",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Null chưa bị thu; thời điểm có nguồn khi revoke."
+        }
+      ]
+    },
+    {
+      "name": "Contact",
+      "meaning": "Thông tin liên hệ có nguồn, không dùng để tự merge identity.",
+      "fields": [
+        {
+          "name": "name",
+          "type": "String",
+          "presence": "R",
+          "privacy": "personal",
+          "rule": "Tên theo nguồn/Unicode; không unique.",
+          "example": "SIM-NAME"
+        },
+        {
+          "name": "phone",
+          "type": "NullableString",
+          "presence": "R",
+          "privacy": "personal",
+          "rule": "Không unique theo số điện thoại; thiếu giữ null.",
+          "example": "null"
+        },
+        {
+          "name": "email",
+          "type": "NullableString",
+          "presence": "R",
+          "privacy": "personal",
+          "rule": "Không coi email tự khai là đã verified.",
+          "example": "null"
+        },
+        {
+          "name": "evidenceRef",
+          "type": "String",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Nguồn/xác minh liên hệ; policy chưa đủ thì chưa verified.",
+          "example": "SIM-EVIDENCEREF"
+        },
+        {
+          "name": "verificationState",
+          "type": "Enum<unverified,verified,unknown>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "verified cần policy và proof có thật trong thế giới mô phỏng."
+        }
+      ]
+    },
+    {
+      "name": "Address",
+      "meaning": "Địa chỉ hiện hành của hồ sơ; không ghi đè OrderAddress đã chốt.",
+      "fields": [
+        {
+          "name": "addressKey",
+          "type": "String",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "ID entry ổn định trong customer, server kiểm không trùng.",
+          "example": "SIM-ADDRESSKEY"
+        },
+        {
+          "name": "recipient",
+          "type": "Shape<Contact>",
+          "presence": "R",
+          "privacy": "personal",
+          "rule": "Thông tin người nhận theo nguồn."
+        },
+        {
+          "name": "addressText",
+          "type": "String",
+          "presence": "R",
+          "privacy": "personal",
+          "rule": "Địa chỉ nhận Unicode, cần đủ cho hình thức giao; không rỗng.",
+          "example": "SIM-ADDRESSTEXT"
+        },
+        {
+          "name": "isDefault",
+          "type": "Bool",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Tối đa một entry default nếu có; không coi default là consent đơn."
+        }
+      ]
+    },
+    {
+      "name": "OrderAddress",
+      "meaning": "Snapshot nhận hàng theo revision đơn.",
+      "fields": [
+        {
+          "name": "recipient",
+          "type": "Shape<Contact>",
+          "presence": "R",
+          "privacy": "personal",
+          "rule": "Copy tại mốc consent; profile sửa không cập nhật lại."
+        },
+        {
+          "name": "addressText",
+          "type": "String",
+          "presence": "R",
+          "privacy": "personal",
+          "rule": "Địa chỉ lúc chốt; giao quầy có thể không có OrderAddress.",
+          "example": "SIM-ADDRESSTEXT"
+        },
+        {
+          "name": "consentRef",
+          "type": "String",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Căn cứ khách xác nhận đúng nội dung/bản.",
+          "example": "SIM-CONSENTREF"
+        },
+        {
+          "name": "capturedAt",
+          "type": "Date",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Mốc ghi snapshot; khác thời điểm giao thực.",
+          "example": "2026-12-20T08:00:00Z"
+        }
+      ]
+    },
+    {
+      "name": "Media",
+      "meaning": "Ảnh đơn giản của product, không media workflow đầy đủ.",
+      "fields": [
+        {
+          "name": "assetKey",
+          "type": "String",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "ID asset ổn định trong mẫu.",
+          "example": "SIM-ASSETKEY"
+        },
+        {
+          "name": "path",
+          "type": "String",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "File tĩnh demo đã kiểm; không public ảnh bằng chứng/PII.",
+          "example": "SIM-PATH"
+        },
+        {
+          "name": "alt",
+          "type": "String",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Nhãn mô tả đúng mẫu.",
+          "example": "SIM-ALT"
+        },
+        {
+          "name": "credit",
+          "type": "String",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Nguồn/credit chính xác, không mạo nhận ảnh hãng.",
+          "example": "SIM-CREDIT"
+        },
+        {
+          "name": "rightsRef",
+          "type": "String",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Căn cứ quyền sử dụng trước publish.",
+          "example": "SIM-RIGHTSREF"
+        },
+        {
+          "name": "state",
+          "type": "Enum<draft,published,retired>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Public chỉ published và đủ nguồn/quyền."
+        }
+      ]
+    },
+    {
+      "name": "Measurement",
+      "meaning": "Một số đo theo size và mẫu.",
+      "fields": [
+        {
+          "name": "sizeCode",
+          "type": "String",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Size thực bán theo normalization policy, không mặc định M mọi mẫu.",
+          "example": "SIM-SIZECODE"
+        },
+        {
+          "name": "label",
+          "type": "String",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Tên thông số đo.",
+          "example": "SIM-LABEL"
+        },
+        {
+          "name": "valueText",
+          "type": "String",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Số thập phân chính xác dạng chuỗi; không MoneyVND; kiểm format/dải có nguồn.",
+          "example": "SIM-VALUETEXT"
+        },
+        {
+          "name": "unit",
+          "type": "String",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Ví dụ cm, phải nhất quán bảng đo.",
+          "example": "cm"
+        }
+      ]
+    },
+    {
+      "name": "SizeGuide",
+      "meaning": "Bảng đo giới hạn theo mẫu, không suy cross-product.",
+      "fields": [
+        {
+          "name": "rows",
+          "type": "List<Shape<Measurement>>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Các thông số phải có nguồn; không tự tạo tất cả size."
+        },
+        {
+          "name": "method",
+          "type": "String",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Phương pháp/ghi chú đo có nguồn.",
+          "example": "SIM-METHOD"
+        },
+        {
+          "name": "creditRef",
+          "type": "String",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Nguồn và phiên bản số đo, giữ trace.",
+          "example": "SIM-CREDITREF"
+        }
+      ]
+    },
+    {
+      "name": "DraftLine",
+      "meaning": "Dòng giỏ/request chưa giữ tồn hoặc quota.",
+      "fields": [
+        {
+          "name": "lineId",
+          "type": "String",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "ID dòng duy nhất trong parent, không multikey unique thay validation.",
+          "example": "SIM-LINEID"
+        },
+        {
+          "name": "skuId",
+          "type": "Ref<skus>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "SKU thực bán; không phối màu/size từ hai SKU."
+        },
+        {
+          "name": "qty",
+          "type": "Qty",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Số nguyên dương, kiểm lại tại commit.",
+          "example": "1"
+        }
+      ]
+    },
+    {
+      "name": "PriceSnapshot",
+      "meaning": "Căn cứ giá chốt; chỉ thay bằng revision mới có consent.",
+      "fields": [
+        {
+          "name": "currency",
+          "type": "Enum<VND>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Core chỉ VND.",
+          "example": "VND"
+        },
+        {
+          "name": "grossVnd",
+          "type": "MoneyVND",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Tổng tiền hàng trước giảm.",
+          "example": "250000"
+        },
+        {
+          "name": "productDiscountVnd",
+          "type": "MoneyVND",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Giảm theo sản phẩm, không gộp với mã đơn.",
+          "example": "250000"
+        },
+        {
+          "name": "couponDiscountVnd",
+          "type": "MoneyVND",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Phần giảm mã đơn thực tế, không vượt basis/cap.",
+          "example": "250000"
+        },
+        {
+          "name": "shippingFeeVnd",
+          "type": "MoneyVND",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Phí giao đã được xác nhận.",
+          "example": "250000"
+        },
+        {
+          "name": "otherFeeVnd",
+          "type": "MoneyVND",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Phí khác đã có policy/consent; chưa biết không giả0.",
+          "example": "250000"
+        },
+        {
+          "name": "payableVnd",
+          "type": "MoneyVND",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "gross − productDiscount − couponDiscount + shippingFee + otherFee; không âm.",
+          "example": "250000"
+        },
+        {
+          "name": "policyIds",
+          "type": "List<Ref<policies>>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Các bản policy bất biến áp dụng, gồm rounding/basis/compatibility."
+        },
+        {
+          "name": "promotionIds",
+          "type": "List<Ref<promotions>>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Chương trình thực tế áp dụng; core tối đa một order_coupon; không bật full stacking."
+        },
+        {
+          "name": "consentRef",
+          "type": "String",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Bằng chứng đồng ý đúng tổng/bản.",
+          "example": "SIM-CONSENTREF"
+        },
+        {
+          "name": "decidedAt",
+          "type": "Date",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Mốc quyết định có nguồn; quote khác confirmed snapshot.",
+          "example": "2026-12-20T08:00:00Z"
+        }
+      ]
+    },
+    {
+      "name": "OrderLine",
+      "meaning": "Snapshot dòng hàng, dòng cũ không purge khi SKU ngừng.",
+      "fields": [
+        {
+          "name": "lineId",
+          "type": "String",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "ID dòng ổn định trong order, dùng cùng orderId trong tham chiếu dòng.",
+          "example": "SIM-LINEID"
+        },
+        {
+          "name": "skuId",
+          "type": "Ref<skus>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Tham chiếu SKU còn giữ lifecycle."
+        },
+        {
+          "name": "skuCode",
+          "type": "String",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Copy mã tại chốt, không đổi theo catalogue.",
+          "example": "SIM-SKUCODE"
+        },
+        {
+          "name": "productName",
+          "type": "String",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Tên mẫu tại chốt.",
+          "example": "SIM-PRODUCTNAME"
+        },
+        {
+          "name": "sizeCode",
+          "type": "String",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Snapshot size thực đã chọn.",
+          "example": "SIM-SIZECODE"
+        },
+        {
+          "name": "colorCode",
+          "type": "String",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Snapshot màu thực đã chọn.",
+          "example": "SIM-COLORCODE"
+        },
+        {
+          "name": "qty",
+          "type": "Qty",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Dương; trả/xuất/điều chỉnh không overwrite số gốc để giấu lịch sử.",
+          "example": "1"
+        },
+        {
+          "name": "unitPriceVnd",
+          "type": "MoneyVND",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Đơn giá gốc mỗi đơn vị lúc chốt.",
+          "example": "250000"
+        },
+        {
+          "name": "productDiscountVnd",
+          "type": "MoneyVND",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Tổng giảm sản phẩm phân bổ của cả dòng.",
+          "example": "250000"
+        },
+        {
+          "name": "couponDiscountVnd",
+          "type": "MoneyVND",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Tổng giảm mã đơn phân bổ của cả dòng.",
+          "example": "250000"
+        },
+        {
+          "name": "lineNetVnd",
+          "type": "MoneyVND",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "qty×unitPrice − hai giảm; không âm; tổng phân bổ khớp PriceSnapshot.",
+          "example": "250000"
+        }
+      ]
+    },
+    {
+      "name": "OrderRevision",
+      "meaning": "Snapshot gọn bất biến của từng bản thương mại đã consent.",
+      "fields": [
+        {
+          "name": "revision",
+          "type": "Int64",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Tăng và không trùng trong order."
+        },
+        {
+          "name": "lines",
+          "type": "List<Shape<OrderLine>>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Không rỗng, lineId duy nhất trong revision."
+        },
+        {
+          "name": "address",
+          "type": "NullableShape<OrderAddress>",
+          "presence": "R",
+          "privacy": "personal",
+          "rule": "Bắt buộc cho delivery; pickup/quầy có thể null theo hình thức nhận.",
+          "example": "null"
+        },
+        {
+          "name": "pricing",
+          "type": "Shape<PriceSnapshot>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Đủ nguồn/rounding/consent trước commit."
+        },
+        {
+          "name": "reason",
+          "type": "String",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Bản đầu hoặc lý do sửa được phép.",
+          "example": "SIM-REASON"
+        },
+        {
+          "name": "operationId",
+          "type": "Ref<operations>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Intent tạo revision; không nhét lịch sử vô hạn."
+        }
+      ]
+    },
+    {
+      "name": "Approval",
+      "meaning": "Request/approve/execute tách bạch, deny/chờ nếu thiếu authority.",
+      "fields": [
+        {
+          "name": "requestedBy",
+          "type": "NullableRef<users>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Account đề nghị khi có; Guest/System không user giả.",
+          "example": "null"
+        },
+        {
+          "name": "requesterContextRef",
+          "type": "String",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Context đã xác minh của người đề nghị/nguồn; không tự grant bằng ID client.",
+          "example": "SIM-REQUESTERCONTEXTREF"
+        },
+        {
+          "name": "approvedBy",
+          "type": "NullableRef<users>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Có khi đã duyệt; không mặc nhiên Admin.",
+          "example": "null"
+        },
+        {
+          "name": "authorityRef",
+          "type": "NullableString",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Policy/hạn mức/ủy quyền có nguồn; chưa đủ giữ null.",
+          "example": "null"
+        },
+        {
+          "name": "decision",
+          "type": "Enum<pending,approved,rejected>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Không có proof/independent reviewer theo rule thì không approved."
+        },
+        {
+          "name": "reason",
+          "type": "String",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Lý do đề nghị/quyết định.",
+          "example": "SIM-REASON"
+        },
+        {
+          "name": "decidedAt",
+          "type": "NullableDate",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Null khi chưa có kết luận.",
+          "example": "null"
+        }
+      ]
+    },
+    {
+      "name": "PolicyRules",
+      "meaning": "Điều kiện có kiểu cho khuyến mãi/trả hàng/quyền/mốc; trường áp dụng theo kind.",
+      "fields": [
+        {
+          "name": "eligibilityMode",
+          "type": "Enum<all_skus,selected_skus,not_applicable,unknown>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Chỉ all_skus rõ nghĩa mới cho tập eligibleSkuIds rỗng; unknown thì chờ."
+        },
+        {
+          "name": "discountMode",
+          "type": "Enum<fixed,rate,not_applicable,unknown>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Fixed/rate xác định field tiền/tỷ lệ nào cần có; không suy từ null."
+        },
+        {
+          "name": "quotaMode",
+          "type": "Enum<none,total,per_customer,both,not_applicable,unknown>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "None là không giới hạn được quyết định, khác unknown; loại nào cần limit thì limit phải có."
+        },
+        {
+          "name": "eligibleSkuIds",
+          "type": "List<Ref<skus>>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Áp dụng promotion thì tập SKU có giới hạn; empty cần semantics explicit trong policy, không tự all."
+        },
+        {
+          "name": "minimumVnd",
+          "type": "NullableMoneyVND",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Ngưỡng basis nếu có policy, null không bằng0.",
+          "example": "null"
+        },
+        {
+          "name": "fixedDiscountVnd",
+          "type": "NullableMoneyVND",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Dùng khi giảm cố định; exclusive với rateBps.",
+          "example": "null"
+        },
+        {
+          "name": "rateBps",
+          "type": "NullableInt32",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "0..10000, số nguyên;1000 =10%; exclusive với fixedDiscountVnd.",
+          "example": "1500"
+        },
+        {
+          "name": "capVnd",
+          "type": "NullableMoneyVND",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Trần giảm theo rule; không tự cap vô hạn khi thiếu.",
+          "example": "50000"
+        },
+        {
+          "name": "basisCode",
+          "type": "NullableString",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Mã basis đã định nghĩa; không dùng tổng gồm phí khi rule không cho.",
+          "example": "null"
+        },
+        {
+          "name": "compatibility",
+          "type": "Enum<allowed,forbidden,unknown>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "unknown không áp tổ hợp."
+        },
+        {
+          "name": "totalUsageLimit",
+          "type": "NullableInt64",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Giới hạn tổng nếu được chốt;null là chưa áp dụng/chưa rõ theo policy, không tự unlimited.",
+          "example": "null"
+        },
+        {
+          "name": "perCustomerLimit",
+          "type": "NullableInt64",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Giới hạn theo danh tính đủ căn cứ; thiếu identity không giả GuestID.",
+          "example": "null"
+        },
+        {
+          "name": "identityPolicyRef",
+          "type": "NullableString",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Quy tắc eligibility/normalization có nguồn.",
+          "example": "null"
+        },
+        {
+          "name": "roundingPolicyRef",
+          "type": "NullableString",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Quy tắc làm tròn/phân bổ được duyệt cho ca áp dụng; thiếu thì chờ.",
+          "example": "null"
+        },
+        {
+          "name": "restorationPolicyRef",
+          "type": "NullableString",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Điều kiện trả lượt theo kết quả, không theo request hủy.",
+          "example": "null"
+        },
+        {
+          "name": "returnWindowDays",
+          "type": "NullableInt32",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Chỉ có khi policy trả đã chốt; null không tự0 ngày hoặc miễn hạn.",
+          "example": "null"
+        },
+        {
+          "name": "parametersText",
+          "type": "NullableString",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Điều kiện còn lại viết rõ bằng văn bản phiên bản; không tự executable/freeform grant.",
+          "example": "null"
+        }
+      ]
+    },
+    {
+      "name": "SourceIdentity",
+      "meaning": "Tham chiếu đúng nguồn/lần phát sinh, không dedup chỉ theo tiền.",
+      "fields": [
+        {
+          "name": "sourceSystem",
+          "type": "String",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Nguồn mock/nhập có authority, không lấy từ nhãn client để tự trusted.",
+          "example": "SIM-SOURCESYSTEM"
+        },
+        {
+          "name": "eventType",
+          "type": "String",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Loại sự kiện nguồn theo hợp đồng adapter.",
+          "example": "SIM-EVENTTYPE"
+        },
+        {
+          "name": "eventRef",
+          "type": "String",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "ID lần phát sinh trong nguồn/loại.",
+          "example": "SIM-EVENTREF"
+        },
+        {
+          "name": "effectRef",
+          "type": "String",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Ref tác động gốc của nguồn (charge/refund/settlement/handoff); khác transport event ID, unknown thì chưa post.",
+          "example": "SIM-EFFECTREF"
+        },
+        {
+          "name": "sourcePayload",
+          "type": "String",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Canonical allowlist dữ liệu mô phỏng đã che; so khác payload cùng ID thì conflict, không log secrets.",
+          "example": "SIM-SOURCEPAYLOAD"
+        }
+      ]
+    },
+    {
+      "name": "StockDocLine",
+      "meaning": "Một dòng chứng từ nhận/kiểm/đếm/đề nghị điều chỉnh.",
+      "fields": [
+        {
+          "name": "lineId",
+          "type": "String",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "ID duy nhất trong stockDocument.",
+          "example": "SIM-LINEID"
+        },
+        {
+          "name": "skuId",
+          "type": "Ref<skus>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "SKU của đúng hàng nhận/đếm."
+        },
+        {
+          "name": "expectedQty",
+          "type": "NullableQty",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Có nguồn dự kiến; null khi không áp dụng.",
+          "example": "null"
+        },
+        {
+          "name": "receivedQty",
+          "type": "NullableQty",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Thực nhận có nguồn; không tự bằng expected.",
+          "example": "9"
+        },
+        {
+          "name": "goodQty",
+          "type": "NullableQty",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Đạt kiểm; không tự nhập Q trước kiểm.",
+          "example": "8"
+        },
+        {
+          "name": "quarantineQty",
+          "type": "NullableQty",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Lỗi/chờ/cách ly ngoài Q.",
+          "example": "1"
+        },
+        {
+          "name": "countedQty",
+          "type": "NullableQty",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Chỉ kiểm kê cùng mốc/định nghĩa; null nếu không đếm.",
+          "example": "null"
+        },
+        {
+          "name": "qAtCount",
+          "type": "NullableQty",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Snapshot Q đối chiếu, không thời điểm khác.",
+          "example": "null"
+        },
+        {
+          "name": "comparisonVersion",
+          "type": "NullableInt64",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Bản tồn khi đếm; áp adjustment cần xử lý drift.",
+          "example": "null"
+        },
+        {
+          "name": "deltaQ",
+          "type": "NullableSignedQty",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Chênh đề nghị/apply có duyệt, không direct-set.",
+          "example": "null"
+        },
+        {
+          "name": "inspectionRef",
+          "type": "NullableString",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Nguồn kiểm/định đoạt hàng; không ảnh minh họa thay nhận thực.",
+          "example": "SIM-INSPECT-01"
+        },
+        {
+          "name": "returnLineId",
+          "type": "NullableString",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Nếu receipt trả thì kiểm returnCaseId+lineId cùng order gốc.",
+          "example": "null"
+        }
+      ]
+    },
+    {
+      "name": "ReturnLine",
+      "meaning": "Dòng trả gắn đúng dòng/revision đã bán.",
+      "fields": [
+        {
+          "name": "lineId",
+          "type": "String",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "ID dòng trong case.",
+          "example": "SIM-LINEID"
+        },
+        {
+          "name": "orderLineId",
+          "type": "String",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Tra trong orderId+orderRevision, không lineId trần.",
+          "example": "SIM-ORDERLINEID"
+        },
+        {
+          "name": "skuId",
+          "type": "Ref<skus>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Khớp SKU snapshot dòng gốc."
+        },
+        {
+          "name": "requestedQty",
+          "type": "Qty",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Dương, cộng các case/effect không vượt phần bán còn eligible.",
+          "example": "1"
+        },
+        {
+          "name": "receivedQty",
+          "type": "NullableQty",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Null chưa biết; không mặc nhiên đã nhận.",
+          "example": "null"
+        },
+        {
+          "name": "disposition",
+          "type": "Enum<pending,saleable,quarantine,rejected>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "saleable phải có receipt/inspection nguồn."
+        },
+        {
+          "name": "receiptId",
+          "type": "NullableRef<stockDocuments>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Chứng từ loại return_receipt, có dòng đúng case.",
+          "example": "null"
+        },
+        {
+          "name": "receiptLineId",
+          "type": "NullableString",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Bắt buộc cặp cùng receiptId khi có.",
+          "example": "null"
+        }
+      ]
+    },
+    {
+      "name": "ReconcileLine",
+      "meaning": "Đối chiếu cụ thể không tự ghi tiền thành công.",
+      "fields": [
+        {
+          "name": "sourceEventId",
+          "type": "NullableRef<moneyEvents>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Nguồn tiền nếu đã có, không ép event chưa có.",
+          "example": "null"
+        },
+        {
+          "name": "relatedPaymentId",
+          "type": "NullableRef<payments>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Khoản gốc xác định được thì ghi.",
+          "example": "null"
+        },
+        {
+          "name": "grossVnd",
+          "type": "NullableMoneyVND",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Tách gross; chưa biết không0.",
+          "example": "350000"
+        },
+        {
+          "name": "feeVnd",
+          "type": "NullableMoneyVND",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Phí có nguồn, tách phần thu/hoàn.",
+          "example": "25000"
+        },
+        {
+          "name": "netVnd",
+          "type": "NullableMoneyVND",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Đối chiếu350000−25000=325000, không gross+net.",
+          "example": "325000"
+        },
+        {
+          "name": "result",
+          "type": "Enum<matched,mismatch,unknown>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Khác query lỗi; nguồn thiếu giữ unknown."
+        },
+        {
+          "name": "evidenceRef",
+          "type": "String",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Chứng từ/bảng đối soát có nguồn/mốc.",
+          "example": "SIM-EVIDENCEREF"
+        }
+      ]
+    },
+    {
+      "name": "Change",
+      "meaning": "Bản khác biệt audit đã lọc field, không lưu secret.",
+      "fields": [
+        {
+          "name": "fieldPath",
+          "type": "String",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Đường dẫn trong allowlist của action.",
+          "example": "SIM-FIELDPATH"
+        },
+        {
+          "name": "beforeText",
+          "type": "NullableString",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Giá trị trước đã che theo field/purpose; không token/password.",
+          "example": "null"
+        },
+        {
+          "name": "afterText",
+          "type": "NullableString",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Giá trị sau đã che theo field/purpose; cho phép null khi không có.",
+          "example": "null"
+        }
+      ]
+    },
+    {
+      "name": "StageEvent",
+      "meaning": "Mốc đơn đã được chấp nhận, append-only trong order; nguồn chờ/mâu thuẫn giữ ở operations.",
+      "fields": [
+        {
+          "name": "state",
+          "type": "Enum<Pending,Confirmed,Processing,Shipping,Delivered,Completed,Cancelled,Returned>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Transition đủ guard nguồn, không chỉ newest timestamp."
+        },
+        {
+          "name": "operationId",
+          "type": "Ref<operations>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Intent áp mốc."
+        },
+        {
+          "name": "policyId",
+          "type": "Ref<policies>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Quy tắc mốc của ca."
+        },
+        {
+          "name": "occurredAt",
+          "type": "NullableDate",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Giờ thực có nguồn, thiếu không dùng giờ nhập.",
+          "example": "null"
+        },
+        {
+          "name": "recordedAt",
+          "type": "Date",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Giờ hệ thống biết/ghi mốc, dùng as-of.",
+          "example": "2026-12-20T08:00:00Z"
+        },
+        {
+          "name": "sourceRef",
+          "type": "String",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Nguồn có quyền, khác thời điểm hệ thống ghi.",
+          "example": "SIM-SOURCEREF"
+        }
+      ]
+    },
+    {
+      "name": "CommercialAdjustment",
+      "meaning": "Điều chỉnh giá trị bán khác refund cash; append-only và kiểm ngân sách dòng gốc.",
+      "fields": [
+        {
+          "name": "adjustmentId",
+          "type": "String",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "ID trong order, duy nhất và semantic dedup theo operation+dòng+loại.",
+          "example": "SIM-ADJUSTMENTID"
+        },
+        {
+          "name": "orderRevision",
+          "type": "Int64",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Revision đã ghi nhận bán, không bản live tùy ý."
+        },
+        {
+          "name": "orderLineId",
+          "type": "String",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Dòng của revision gốc.",
+          "example": "SIM-ORDERLINEID"
+        },
+        {
+          "name": "sourceEffectKey",
+          "type": "String",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Key semantic nguồn/dòng/phần điều chỉnh do server xác minh; cùng nguồn không append lần hai dù operation ID khác.",
+          "example": "SIM-SOURCEEFFECTKEY"
+        },
+        {
+          "name": "qty",
+          "type": "NullableQty",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Lượng đủ nguồn khi áp dụng; tổng phần đã điều chỉnh không vượt lượng gốc.",
+          "example": "null"
+        },
+        {
+          "name": "amountVnd",
+          "type": "MoneyVND",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Giá trị giảm/hoàn lại điều chỉnh đã có nguồn, dương và không vượt net phân bổ còn lại.",
+          "example": "250000"
+        },
+        {
+          "name": "direction",
+          "type": "Enum<reduce,reverse>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Reduce giảm giá trị bán; reverse phải trỏ adjustment bị đảo và không đảo trùng."
+        },
+        {
+          "name": "reversesId",
+          "type": "NullableString",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "ID adjustment trong cùng order khi reverse.",
+          "example": "null"
+        },
+        {
+          "name": "operationId",
+          "type": "Ref<operations>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Cùng intent không thêm adjustment mới."
+        },
+        {
+          "name": "policyId",
+          "type": "Ref<policies>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Definition/recognition/rounding có nguồn."
+        },
+        {
+          "name": "sourceRef",
+          "type": "String",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Nguồn hàng/điều chỉnh thương mại, không tự từ cash refund.",
+          "example": "SIM-SOURCEREF"
+        },
+        {
+          "name": "occurredAt",
+          "type": "NullableDate",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Mốc điều chỉnh thực, thiếu giữ null.",
+          "example": "null"
+        },
+        {
+          "name": "recordedAt",
+          "type": "Date",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Mốc biết để báo cáo as-of không hồi viết.",
+          "example": "2026-12-20T08:00:00Z"
+        }
+      ]
+    },
+    {
+      "name": "PolicyBinding",
+      "meaning": "Con trỏ rule hiện hành của shop, một key→một immutable version.",
+      "fields": [
+        {
+          "name": "policyKey",
+          "type": "String",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Không trùng trong storeConfig; phải khớp policy.policyKey.",
+          "example": "SIM-POLICYKEY"
+        },
+        {
+          "name": "policyId",
+          "type": "Ref<policies>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Bản đã đủ guard áp dụng, không tự fallback policy đã ngừng."
+        }
+      ]
+    }
+  ],
+  "collections": [
+    {
+      "name": "users",
+      "meaning": "Tài khoản và grants hiện hành, không đại diện headcount.",
+      "fields": [
+        {
+          "name": "loginKey",
+          "type": "String",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Định danh chuẩn hóa theo policy xác thực; không tự merge bằng contact.",
+          "example": "SIM-LOGINKEY"
+        },
+        {
+          "name": "authHandle",
+          "type": "NullableString",
+          "presence": "R",
+          "privacy": "secret",
+          "rule": "Handle/verifier opaque do thư viện auth được duy trì quản lý; không plaintext/trả/log.",
+          "example": "KHÔNG XUẤT"
+        },
+        {
+          "name": "state",
+          "type": "Enum<active,locked,retired>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Kiểm cả request đang thực hiện theo policy."
+        },
+        {
+          "name": "personKey",
+          "type": "NullableString",
+          "presence": "R",
+          "privacy": "personal",
+          "rule": "Định danh người thực đã có proof khi cần reviewer độc lập; unknown thì chờ, không PII tự suy.",
+          "example": "null"
+        },
+        {
+          "name": "identityEvidenceRef",
+          "type": "NullableString",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Căn cứ personKey/identity, thiếu không gán reviewer độc lập.",
+          "example": "null"
+        },
+        {
+          "name": "grants",
+          "type": "List<Shape<RoleGrant>>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Tối đa một grant hiện hành mỗi role; lịch sử append audit."
+        },
+        {
+          "name": "authVersion",
+          "type": "Int64",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Tăng khi thay quyền/thu phiên để server kiểm lại, không chỉ ẩn UI."
+        }
+      ],
+      "indexes": [
+        {
+          "name": "login_key_uq",
+          "keys": {
+            "loginKey": 1
+          },
+          "purpose": "Đăng nhập, uniqueness theo normalization policy.",
+          "unique": true,
+          "partial": null
+        }
+      ],
+      "immutable": false
+    },
+    {
+      "name": "sessions",
+      "meaning": "Phiên theo thư viện auth; raw session token không được lưu công khai.",
+      "fields": [
+        {
+          "name": "userId",
+          "type": "Ref<users>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Account sở hữu phiên."
+        },
+        {
+          "name": "lookupVerifier",
+          "type": "String",
+          "presence": "R",
+          "privacy": "secret",
+          "rule": "Verifier/handle server-only do auth library; không raw bearer token.",
+          "example": "KHÔNG XUẤT"
+        },
+        {
+          "name": "authVersion",
+          "type": "Int64",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Bản quyền lúc tạo, server đối chiếu users.authVersion."
+        },
+        {
+          "name": "expiresAt",
+          "type": "NullableDate",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Expiry theo auth policy chốt sau; null không tự phiên vĩnh viễn.",
+          "example": "null"
+        },
+        {
+          "name": "revokedAt",
+          "type": "NullableDate",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Logout own session phải có hiệu lực server.",
+          "example": "null"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "session_lookup_uq",
+          "keys": {
+            "lookupVerifier": 1
+          },
+          "purpose": "Tra phiên.",
+          "unique": true,
+          "partial": null
+        },
+        {
+          "name": "session_owner",
+          "keys": {
+            "userId": 1,
+            "revokedAt": 1
+          },
+          "purpose": "Tra/thu phiên theo scope; không TTL index xóa lịch sử tự động.",
+          "unique": false,
+          "partial": null
+        }
+      ],
+      "immutable": false
+    },
+    {
+      "name": "customers",
+      "meaning": "Hồ sơ có căn cứ, không tạo profile cho khách ẩn danh để đẹp KPI.",
+      "fields": [
+        {
+          "name": "userId",
+          "type": "NullableRef<users>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Một profile tối đa một account liên kết có proof; nhiều profile không tự nhập một.",
+          "example": "null"
+        },
+        {
+          "name": "contact",
+          "type": "Shape<Contact>",
+          "presence": "R",
+          "privacy": "personal",
+          "rule": "Thông tin theo nguồn và privacy scope."
+        },
+        {
+          "name": "identityState",
+          "type": "Enum<unverified,linked,unknown>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "linked cần proof/policy."
+        },
+        {
+          "name": "addresses",
+          "type": "List<Shape<Address>>",
+          "presence": "R",
+          "privacy": "personal",
+          "rule": "Entry có giới hạn kỹ thuật; thiếu địa chỉ không bịa."
+        }
+      ],
+      "indexes": [
+        {
+          "name": "customer_user_uq",
+          "keys": {
+            "userId": 1
+          },
+          "purpose": "1:0..1 khi đã liên kết.",
+          "unique": true,
+          "partial": {
+            "userId": {
+              "$type": "objectId"
+            }
+          }
+        }
+      ],
+      "immutable": false
+    },
+    {
+      "name": "categories",
+      "meaning": "Danh mục đơn giản, taxonomy vẫn Proposed.",
+      "fields": [
+        {
+          "name": "name",
+          "type": "String",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Unicode, public chỉ published.",
+          "example": "SIM-NAME"
+        },
+        {
+          "name": "slug",
+          "type": "String",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Key điều hướng duy nhất theo normalization sẽ chốt.",
+          "example": "SIM-SLUG"
+        },
+        {
+          "name": "parentId",
+          "type": "NullableRef<categories>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Không tự parent, không cycle; null là gốc.",
+          "example": "null"
+        },
+        {
+          "name": "state",
+          "type": "Enum<draft,published,retired>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Không xóa cascade sang sản phẩm/đơn."
+        }
+      ],
+      "indexes": [
+        {
+          "name": "category_slug_uq",
+          "keys": {
+            "slug": 1
+          },
+          "purpose": "Đường đọc danh mục.",
+          "unique": true,
+          "partial": null
+        }
+      ],
+      "immutable": false
+    },
+    {
+      "name": "products",
+      "meaning": "Mẫu sản phẩm, nhúng ảnh và bảng đo nhỏ theo mẫu.",
+      "fields": [
+        {
+          "name": "name",
+          "type": "String",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Tên tại catalogue; snapshot đơn độc lập.",
+          "example": "SIM-NAME"
+        },
+        {
+          "name": "slug",
+          "type": "String",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Key điều hướng theo normalization policy.",
+          "example": "SIM-SLUG"
+        },
+        {
+          "name": "categoryIds",
+          "type": "List<Ref<categories>>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Mỗi ref tồn tại, không duplicate; không tự taxonomy approved."
+        },
+        {
+          "name": "description",
+          "type": "String",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Nội dung có nguồn theo bản công bố.",
+          "example": "SIM-DESCRIPTION"
+        },
+        {
+          "name": "state",
+          "type": "Enum<draft,published,retired>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Retire giữ mọi reference lịch sử."
+        },
+        {
+          "name": "media",
+          "type": "List<Shape<Media>>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Chỉ ảnh core đơn giản có nguồn/quyền; không full FR-033."
+        },
+        {
+          "name": "sizeGuide",
+          "type": "NullableShape<SizeGuide>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Bảng đo đúng mẫu khi có nguồn.",
+          "example": "null"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "product_slug_uq",
+          "keys": {
+            "slug": 1
+          },
+          "purpose": "Trang mẫu.",
+          "unique": true,
+          "partial": null
+        },
+        {
+          "name": "product_browse",
+          "keys": {
+            "state": 1,
+            "categoryIds": 1,
+            "_id": 1
+          },
+          "purpose": "Lọc/pagination core, một array trong index.",
+          "unique": false,
+          "partial": null
+        }
+      ],
+      "immutable": false
+    },
+    {
+      "name": "skus",
+      "meaning": "Biến thể thực bán tách product để giữ nguồn tồn chung.",
+      "fields": [
+        {
+          "name": "productId",
+          "type": "Ref<products>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Mẫu gốc."
+        },
+        {
+          "name": "code",
+          "type": "String",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Mã bất biến theo chuẩn đã chốt; không đổi code để né history.",
+          "example": "SIM-CODE"
+        },
+        {
+          "name": "sizeCode",
+          "type": "String",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Mã size có nguồn.",
+          "example": "SIM-SIZECODE"
+        },
+        {
+          "name": "colorCode",
+          "type": "String",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Mã màu có nguồn.",
+          "example": "SIM-COLORCODE"
+        },
+        {
+          "name": "currentPriceVnd",
+          "type": "MoneyVND",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Giá hiện hành, thay giá không sửa đơn.",
+          "example": "250000"
+        },
+        {
+          "name": "state",
+          "type": "Enum<active,not_for_sale,retired>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Không nhận bán mới khi thiếu điều kiện; nghĩa vụ cũ giữ."
+        }
+      ],
+      "indexes": [
+        {
+          "name": "sku_code_uq",
+          "keys": {
+            "code": 1
+          },
+          "purpose": "Mã SKU không trùng.",
+          "unique": true,
+          "partial": null
+        },
+        {
+          "name": "sku_combination_uq",
+          "keys": {
+            "productId": 1,
+            "sizeCode": 1,
+            "colorCode": 1
+          },
+          "purpose": "Tổ hợp thực bán không trùng theo normalization policy.",
+          "unique": true,
+          "partial": null
+        }
+      ],
+      "immutable": false
+    },
+    {
+      "name": "carts",
+      "meaning": "Giỏ nháp theo đúng chủ, không giữ tồn/quota.",
+      "fields": [
+        {
+          "name": "ownerKind",
+          "type": "Enum<account,guest>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Không ép Guest có UserAccount."
+        },
+        {
+          "name": "userId",
+          "type": "NullableRef<users>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Required khi account, phải null khi guest.",
+          "example": "null"
+        },
+        {
+          "name": "guestContextKey",
+          "type": "NullableString",
+          "presence": "R",
+          "privacy": "secret",
+          "rule": "Context server xác minh, không client đặt tùy ý; không phải customer identity.",
+          "example": "KHÔNG XUẤT"
+        },
+        {
+          "name": "lines",
+          "type": "List<Shape<DraftLine>>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "lineId/SKU không trùng theo policy giỏ; qty>0; xóa chỉ nháp."
+        },
+        {
+          "name": "requestedCouponCode",
+          "type": "NullableString",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Mã khách nhập, chưa coupon usage.",
+          "example": "null"
+        },
+        {
+          "name": "state",
+          "type": "Enum<active,closed>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Đổi login không tự merge giỏ."
+        }
+      ],
+      "indexes": [
+        {
+          "name": "cart_account",
+          "keys": {
+            "userId": 1,
+            "state": 1
+          },
+          "purpose": "Tra giỏ theo owner, nhiều giỏ xử lý policy không tự merge.",
+          "unique": false,
+          "partial": null
+        },
+        {
+          "name": "cart_guest",
+          "keys": {
+            "guestContextKey": 1,
+            "state": 1
+          },
+          "purpose": "Tra context server; không TTL cho stock hold.",
+          "unique": false,
+          "partial": null
+        }
+      ],
+      "immutable": false
+    },
+    {
+      "name": "purchaseRequests",
+      "meaning": "Request web/quầy/social trước khi thành đơn.",
+      "fields": [
+        {
+          "name": "channel",
+          "type": "Enum<web,pos,social_manual>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Social nhập tay, không giả API mạng xã hội."
+        },
+        {
+          "name": "customerId",
+          "type": "NullableRef<customers>",
+          "presence": "R",
+          "privacy": "personal",
+          "rule": "Null cho ẩn danh/chưa đủ identity.",
+          "example": "null"
+        },
+        {
+          "name": "contact",
+          "type": "NullableShape<Contact>",
+          "presence": "R",
+          "privacy": "personal",
+          "rule": "Thông tin đã nhận để xử lý request; có scope.",
+          "example": "null"
+        },
+        {
+          "name": "lines",
+          "type": "List<Shape<DraftLine>>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Có thể thiếu dữ liệu để chốt, không giữ kho."
+        },
+        {
+          "name": "outcome",
+          "type": "Enum<pending,converted,not_converted,unknown>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Giữ cả không thành với lý do, không xóa."
+        },
+        {
+          "name": "outcomeReason",
+          "type": "String",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Lý do/còn thiếu.",
+          "example": "SIM-OUTCOMEREASON"
+        },
+        {
+          "name": "orderId",
+          "type": "NullableRef<orders>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "0..1 đơn core, không bản đơn ảo.",
+          "example": "null"
+        },
+        {
+          "name": "assignedTo",
+          "type": "NullableRef<users>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Phân công đúng capability subset ORD.",
+          "example": "null"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "request_queue",
+          "keys": {
+            "outcome": 1,
+            "assignedTo": 1,
+            "recordedAt": 1
+          },
+          "purpose": "Hàng đợi vận hành.",
+          "unique": false,
+          "partial": null
+        }
+      ],
+      "immutable": false
+    },
+    {
+      "name": "orders",
+      "meaning": "Aggregate thương mại: chọn revision bất biến, trạng thái riêng với tiền/giao.",
+      "fields": [
+        {
+          "name": "orderCode",
+          "type": "String",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Business key công khai không là proof sở hữu.",
+          "example": "SIM-ORDERCODE"
+        },
+        {
+          "name": "requestId",
+          "type": "Ref<purchaseRequests>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Request nguồn, không mỗi chat là một request."
+        },
+        {
+          "name": "customerId",
+          "type": "NullableRef<customers>",
+          "presence": "R",
+          "privacy": "personal",
+          "rule": "Chỉ liên kết có căn cứ, giữ lịch sử ẩn danh.",
+          "example": "null"
+        },
+        {
+          "name": "ownerUserId",
+          "type": "NullableRef<users>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Account sở hữu đã xác minh nếu có; không suy từ số điện thoại.",
+          "example": "null"
+        },
+        {
+          "name": "guestProofRef",
+          "type": "NullableString",
+          "presence": "R",
+          "privacy": "secret",
+          "rule": "Nguồn proof policy được phép, không raw token; thiếu proof thì deny tra own.",
+          "example": "null"
+        },
+        {
+          "name": "channel",
+          "type": "Enum<web,pos,social_manual>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Không ưu tiên quầy khi tranh tồn."
+        },
+        {
+          "name": "fulfillmentMode",
+          "type": "Enum<delivery,pickup>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Pickup/POS transition vẫn conditional theo rules nguồn."
+        },
+        {
+          "name": "state",
+          "type": "Enum<Pending,Confirmed,Processing,Shipping,Delivered,Completed,Cancelled,Returned>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Chỉ8 state nguồn, không PaymentStatus trong cột này."
+        },
+        {
+          "name": "currentRevision",
+          "type": "Int64",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Trỏ đúng một revision đã commit."
+        },
+        {
+          "name": "revisions",
+          "type": "List<Shape<OrderRevision>>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Chỉ append bản có consent; có giới hạn kích thước kỹ thuật, lịch sử không vô hạn."
+        },
+        {
+          "name": "stageEvents",
+          "type": "List<Shape<StageEvent>>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Mốc chấp nhận có occurred/recorded, không rewrite để báo cáo đẹp."
+        },
+        {
+          "name": "commercialAdjustments",
+          "type": "List<Shape<CommercialAdjustment>>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Giá trị bán tách tiền; claim ngân sách dòng dưới cùng guard order version."
+        },
+        {
+          "name": "assignedTo",
+          "type": "NullableRef<users>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Owner công việc khác owner khách, không cấp quyền duyệt hoàn.",
+          "example": "null"
+        },
+        {
+          "name": "stagePolicyId",
+          "type": "Ref<policies>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Bản quy tắc mốc đã chọn cho kịch bản, thiếu baseline thì conditional."
+        },
+        {
+          "name": "stageEvidenceRefs",
+          "type": "List<String>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Nguồn mốc hiện hành/đối chứng; chi tiết lịch sử chuyển mốc ở audit."
+        },
+        {
+          "name": "recognitionAt",
+          "type": "NullableDate",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Chỉ khi mốc bán theo definition/policy đủ nguồn, không tự Delivered.",
+          "example": "null"
+        },
+        {
+          "name": "recognitionPolicyId",
+          "type": "NullableRef<policies>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Định nghĩa ghi nhận bán khi áp dụng.",
+          "example": "null"
+        },
+        {
+          "name": "recognitionRevision",
+          "type": "NullableInt64",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Revision đã ghi nhận bán, giữ bất biến; không dùng currentRevision sau sửa để hồi tính.",
+          "example": "null"
+        },
+        {
+          "name": "recognitionSourceRef",
+          "type": "NullableString",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Căn cứ mốc bán khi recognitionAt có, không tự suy Delivered.",
+          "example": "null"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "order_code_uq",
+          "keys": {
+            "orderCode": 1
+          },
+          "purpose": "Tra đơn theo scope.",
+          "unique": true,
+          "partial": null
+        },
+        {
+          "name": "order_request_uq",
+          "keys": {
+            "requestId": 1
+          },
+          "purpose": "Core một request→0..1 đơn; retry không tạo đơn mới.",
+          "unique": true,
+          "partial": null
+        },
+        {
+          "name": "order_owner",
+          "keys": {
+            "ownerUserId": 1,
+            "recordedAt": -1,
+            "_id": -1
+          },
+          "purpose": "Lịch sử own.",
+          "unique": false,
+          "partial": null
+        },
+        {
+          "name": "order_queue",
+          "keys": {
+            "state": 1,
+            "assignedTo": 1,
+            "recordedAt": 1
+          },
+          "purpose": "Vận hành theo trạng thái/phân công.",
+          "unique": false,
+          "partial": null
+        }
+      ],
+      "immutable": false
+    },
+    {
+      "name": "inventory",
+      "meaning": "Một balance mỗi SKU tại shop duy nhất; projection có version.",
+      "fields": [
+        {
+          "name": "skuId",
+          "type": "Ref<skus>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Một document cho SKU, dùng chung web/POS."
+        },
+        {
+          "name": "q",
+          "type": "Qty",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Hàng đủ bán còn tại shop, gồm r; q>=r>=0.",
+          "example": "1"
+        },
+        {
+          "name": "r",
+          "type": "Qty",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Đang dành; không cộng thêm r vào q.",
+          "example": "1"
+        },
+        {
+          "name": "h",
+          "type": "Qty",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Cách ly/chờ kiểm ngoài q.",
+          "example": "1"
+        },
+        {
+          "name": "incoming",
+          "type": "NullableQty",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Đang về ngoài q; null khi thiếu nguồn, không tự0.",
+          "example": "null"
+        },
+        {
+          "name": "coverage",
+          "type": "Enum<known,incomplete,unknown>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Chỉ cho commit khi phần Q/R đáng tin đủ nguồn."
+        },
+        {
+          "name": "lastOperationId",
+          "type": "Ref<operations>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Nguồn tác động projection; không cho UI set tồn."
+        }
+      ],
+      "indexes": [
+        {
+          "name": "inventory_sku_uq",
+          "keys": {
+            "skuId": 1
+          },
+          "purpose": "Điểm tranh ghi serialize SKU.",
+          "unique": true,
+          "partial": null
+        }
+      ],
+      "immutable": false
+    },
+    {
+      "name": "stockReservations",
+      "meaning": "Phân bổ theo dòng/revision/ý định, không từ giỏ.",
+      "fields": [
+        {
+          "name": "orderId",
+          "type": "Ref<orders>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Đơn được cam kết."
+        },
+        {
+          "name": "orderRevision",
+          "type": "Int64",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Revision chứa lineId."
+        },
+        {
+          "name": "lineId",
+          "type": "String",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Tra trong orderId+revision, không ID trần.",
+          "example": "SIM-LINEID"
+        },
+        {
+          "name": "skuId",
+          "type": "Ref<skus>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Khớp snapshot dòng."
+        },
+        {
+          "name": "operationId",
+          "type": "Ref<operations>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Intent cam kết gốc."
+        },
+        {
+          "name": "committed",
+          "type": "Qty",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Tổng lượng đã cam kết cho allocation.",
+          "example": "1"
+        },
+        {
+          "name": "held",
+          "type": "Qty",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Phần r còn sống.",
+          "example": "1"
+        },
+        {
+          "name": "released",
+          "type": "Qty",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Đã nhả trước xuất, không tăng q.",
+          "example": "1"
+        },
+        {
+          "name": "issued",
+          "type": "Qty",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Đã xuất có nguồn; held+released+issued=committed.",
+          "example": "1"
+        },
+        {
+          "name": "expiryPolicyId",
+          "type": "NullableRef<policies>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Không tự TTL hoặc xóa reservation để nhả hàng.",
+          "example": "null"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "reservation_allocation_uq",
+          "keys": {
+            "operationId": 1,
+            "lineId": 1,
+            "skuId": 1
+          },
+          "purpose": "Dedup đúng allocation, distinct allocation vẫn riêng.",
+          "unique": true,
+          "partial": null
+        },
+        {
+          "name": "reservation_order",
+          "keys": {
+            "orderId": 1,
+            "orderRevision": 1,
+            "lineId": 1
+          },
+          "purpose": "Tra tác động dòng/order khi sửa-hủy/xuất.",
+          "unique": false,
+          "partial": null
+        }
+      ],
+      "immutable": false
+    },
+    {
+      "name": "stockMovements",
+      "meaning": "Sổ tác động kho append-only, không set tổng cho khớp.",
+      "fields": [
+        {
+          "name": "skuId",
+          "type": "Ref<skus>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Đúng SKU."
+        },
+        {
+          "name": "operationId",
+          "type": "Ref<operations>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Ý định apply, không mỗi lần retry là ID mới."
+        },
+        {
+          "name": "effectKey",
+          "type": "String",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Key semantic phần tác động trong operation; không gộp hai đợt nhận thật.",
+          "example": "SIM-EFFECTKEY"
+        },
+        {
+          "name": "kind",
+          "type": "Enum<reserve,release,issue,receipt,return_inspection,adjustment,correction>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Loại tác động có nguồn."
+        },
+        {
+          "name": "deltaQ",
+          "type": "SignedQty",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Tăng/giảm q đúng loại, release=0."
+        },
+        {
+          "name": "deltaR",
+          "type": "SignedQty",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Giữ/nhả/xuất đúng phần còn held."
+        },
+        {
+          "name": "deltaH",
+          "type": "SignedQty",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Nhận/kiểm/cách ly theo nguồn."
+        },
+        {
+          "name": "balanceVersionBefore",
+          "type": "Int64",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Bản balance trước apply."
+        },
+        {
+          "name": "balanceVersionAfter",
+          "type": "Int64",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Bản sau apply cùng transaction."
+        },
+        {
+          "name": "reservationId",
+          "type": "NullableRef<stockReservations>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Có khi reserve/release/issue liên quan allocation.",
+          "example": "null"
+        },
+        {
+          "name": "documentId",
+          "type": "NullableRef<stockDocuments>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Receipt/count/adjustment khi áp dụng.",
+          "example": "null"
+        },
+        {
+          "name": "documentLineId",
+          "type": "NullableString",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Cặp ID dòng trong documentId.",
+          "example": "null"
+        },
+        {
+          "name": "correctsId",
+          "type": "NullableRef<stockMovements>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Correction mới tham chiếu tác động gốc.",
+          "example": "null"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "stock_effect_uq",
+          "keys": {
+            "operationId": 1,
+            "skuId": 1,
+            "effectKey": 1
+          },
+          "purpose": "Một tác động ngữ nghĩa một lần.",
+          "unique": true,
+          "partial": null
+        },
+        {
+          "name": "stock_history",
+          "keys": {
+            "skuId": 1,
+            "recordedAt": 1,
+            "_id": 1
+          },
+          "purpose": "Đối chiếu stock ledger.",
+          "unique": false,
+          "partial": null
+        }
+      ],
+      "immutable": true
+    },
+    {
+      "name": "policies",
+      "meaning": "Document phiên bản bất biến: nội dung và rule/definition được tham chiếu.",
+      "fields": [
+        {
+          "name": "policyKey",
+          "type": "String",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Key gia đình policy/definition.",
+          "example": "SIM-POLICYKEY"
+        },
+        {
+          "name": "revision",
+          "type": "Int64",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Bản tăng, immutable; thiếu Approved thật vẫn Proposed."
+        },
+        {
+          "name": "coverage",
+          "type": "Enum<complete,incomplete>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Đủ rule/nguồn cho kind trong kịch bản; không là khách thật phê duyệt."
+        },
+        {
+          "name": "kind",
+          "type": "Enum<storefront,identity,order_stage,promotion,return_refund,report,retention,normalization>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Loại để validation kiểm field nào áp dụng."
+        },
+        {
+          "name": "state",
+          "type": "Enum<proposed,published,retired>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Là trạng thái bản lúc tạo; thay vòng đời bằng revision mới, không rewrite source cũ."
+        },
+        {
+          "name": "contentText",
+          "type": "String",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Nội dung/quy tắc/định nghĩa đầy đủ theo bản; chưa engine rule.",
+          "example": "SIM-CONTENTTEXT"
+        },
+        {
+          "name": "rules",
+          "type": "NullableShape<PolicyRules>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Có cấu trúc cho phần promo/return nếu áp dụng; null cho nội dung chỉ đọc.",
+          "example": "null"
+        },
+        {
+          "name": "effectiveFrom",
+          "type": "NullableDate",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Có nguồn mốc hiệu lực; null không tự active.",
+          "example": "null"
+        },
+        {
+          "name": "effectiveTo",
+          "type": "NullableDate",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Biên kỳ theo policy; null không tự chứng minh không hạn.",
+          "example": "null"
+        },
+        {
+          "name": "authorityRef",
+          "type": "String",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Nguồn ban hành/đề xuất, không chữ ký doanh nghiệp thật.",
+          "example": "SIM-AUTHORITYREF"
+        },
+        {
+          "name": "assetKey",
+          "type": "NullableString",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Asset có nguồn nếu policy dùng ảnh; không link private public.",
+          "example": "null"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "policy_revision_uq",
+          "keys": {
+            "policyKey": 1,
+            "revision": 1
+          },
+          "purpose": "Giữ mọi phiên bản được đơn tham chiếu.",
+          "unique": true,
+          "partial": null
+        }
+      ],
+      "immutable": true
+    },
+    {
+      "name": "promotions",
+      "meaning": "Một chương trình core, tối đa một mã; rule bất biến tách policies.",
+      "fields": [
+        {
+          "name": "name",
+          "type": "String",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Tên chương trình mô phỏng.",
+          "example": "SIM-NAME"
+        },
+        {
+          "name": "kind",
+          "type": "Enum<product_discount,order_coupon>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Core một order_coupon, không full stacking."
+        },
+        {
+          "name": "couponCode",
+          "type": "NullableString",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Required với order_coupon, null với product_discount; chuẩn hóa theo policy.",
+          "example": "SIM-A"
+        },
+        {
+          "name": "policyId",
+          "type": "Ref<policies>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Bản kind promotion; đổi policy không reset usage counter."
+        },
+        {
+          "name": "state",
+          "type": "Enum<draft,active,stopped>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Không active khi rule/authority/hiệu lực thiếu."
+        },
+        {
+          "name": "committedUses",
+          "type": "Int64",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Số usage đang chiếm lượt có nguồn; mọi claim/restore ghi doc này trong transaction để serialize."
+        },
+        {
+          "name": "quotaRevision",
+          "type": "Int64",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Guard concurrency kể cả chỉ giới hạn theo khách; không query count rồi insert không tranh ghi."
+        }
+      ],
+      "indexes": [
+        {
+          "name": "coupon_code_uq",
+          "keys": {
+            "couponCode": 1
+          },
+          "purpose": "Null không đụng nhau cho product discount.",
+          "unique": true,
+          "partial": {
+            "couponCode": {
+              "$type": "string"
+            }
+          }
+        },
+        {
+          "name": "promotion_active",
+          "keys": {
+            "kind": 1,
+            "state": 1
+          },
+          "purpose": "Tra chương trình core.",
+          "unique": false,
+          "partial": null
+        }
+      ],
+      "immutable": false
+    },
+    {
+      "name": "couponUsages",
+      "meaning": "Usage và khôi phục có nguồn; không quote.",
+      "fields": [
+        {
+          "name": "promotionId",
+          "type": "Ref<promotions>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Chương trình gốc ổn định qua các policy version."
+        },
+        {
+          "name": "policyId",
+          "type": "Ref<policies>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Rule snapshot lúc claim."
+        },
+        {
+          "name": "orderId",
+          "type": "Ref<orders>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Đơn cam kết chung SKU/quota."
+        },
+        {
+          "name": "customerId",
+          "type": "NullableRef<customers>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Chỉ identity đủ proof nếu quota per customer; null không né quota.",
+          "example": "null"
+        },
+        {
+          "name": "eligibilityRef",
+          "type": "String",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Căn cứ định danh/điều kiện; không giả GuestID.",
+          "example": "SIM-ELIGIBILITYREF"
+        },
+        {
+          "name": "state",
+          "type": "Enum<committed,consumed,restored,pending_review>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Chuyển theo policy có nguồn, không request hủy."
+        },
+        {
+          "name": "claimOperationId",
+          "type": "Ref<operations>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Intent claim một lần."
+        },
+        {
+          "name": "restoreOperationId",
+          "type": "NullableRef<operations>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Intent restore nếu đủ kết quả và policy.",
+          "example": "null"
+        },
+        {
+          "name": "holdsQuota",
+          "type": "Bool",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "True khi đang chiếm lượt, kể cả restoration unknown; committedUses bằng số usage holdsQuota. Per-customer count theo holdsQuota, không suy state text."
+        }
+      ],
+      "indexes": [
+        {
+          "name": "usage_order_uq",
+          "keys": {
+            "promotionId": 1,
+            "orderId": 1
+          },
+          "purpose": "Không cấp hai usage cùng mã/đơn.",
+          "unique": true,
+          "partial": null
+        },
+        {
+          "name": "usage_customer",
+          "keys": {
+            "promotionId": 1,
+            "customerId": 1,
+            "state": 1
+          },
+          "purpose": "Kiểm quota khách trong transaction đã serialize doc promotion.",
+          "unique": false,
+          "partial": null
+        }
+      ],
+      "immutable": false
+    },
+    {
+      "name": "payments",
+      "meaning": "Một nghĩa vụ thu cụ thể có nguồn; nhiều payment được phép trên một đơn.",
+      "fields": [
+        {
+          "name": "orderId",
+          "type": "Ref<orders>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Đơn liên quan."
+        },
+        {
+          "name": "method",
+          "type": "Enum<online_mock,cash,cod>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Không gateway/tiền thật."
+        },
+        {
+          "name": "requestedVnd",
+          "type": "MoneyVND",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Số tiền nghĩa vụ/intent đã consent.",
+          "example": "250000"
+        },
+        {
+          "name": "sourceState",
+          "type": "Enum<pending,confirmed,failed,unknown>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Kết quả nguồn tách internalState."
+        },
+        {
+          "name": "internalState",
+          "type": "Enum<pending,posted,posting_unknown,reconciliation_required>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Không sửa source để giả thất bại."
+        },
+        {
+          "name": "captureConfirmedVnd",
+          "type": "MoneyVND",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "C capture hợp lệ nguồn đã xác minh; coverage unknown chặn cấp hoàn mới.",
+          "example": "250000"
+        },
+        {
+          "name": "refundConfirmedVnd",
+          "type": "MoneyVND",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Rf hoàn xác nhận đã chuyển khỏi pending đúng một lần.",
+          "example": "250000"
+        },
+        {
+          "name": "refundPendingVnd",
+          "type": "MoneyVND",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "P nghĩa vụ đã giữ trần, gồm source-confirmed/posting-unknown; không cộng trùng Rf.",
+          "example": "250000"
+        },
+        {
+          "name": "cashTenderedVnd",
+          "type": "NullableMoneyVND",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Tiền khách đưa, chỉ cash và có nguồn.",
+          "example": "300000"
+        },
+        {
+          "name": "cashChangeVnd",
+          "type": "NullableMoneyVND",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Tiền thối, chỉ cash; tendered−change là thu đúng, không cộng.",
+          "example": "50000"
+        },
+        {
+          "name": "operationId",
+          "type": "Ref<operations>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Intent gốc; retry đọc kết quả gốc."
+        },
+        {
+          "name": "coverage",
+          "type": "Enum<known,incomplete,unknown>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "C/Rf/P phải đủ nguồn và bất biến ngân sách mới cho hoàn."
+        }
+      ],
+      "indexes": [
+        {
+          "name": "payment_intent_uq",
+          "keys": {
+            "operationId": 1
+          },
+          "purpose": "Không tạo payment mới từ retry.",
+          "unique": true,
+          "partial": null
+        },
+        {
+          "name": "payment_order",
+          "keys": {
+            "orderId": 1,
+            "recordedAt": 1
+          },
+          "purpose": "Không unique orderId vì nhiều khoản thật có thể cùng tiền.",
+          "unique": false,
+          "partial": null
+        }
+      ],
+      "immutable": false
+    },
+    {
+      "name": "refunds",
+      "meaning": "Một yêu cầu/nghĩa vụ hoàn; separate request, approve, execute.",
+      "fields": [
+        {
+          "name": "paymentId",
+          "type": "Ref<payments>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Khoản capture gốc có nguồn; không hoàn theo order total mơ hồ."
+        },
+        {
+          "name": "returnCaseId",
+          "type": "NullableRef<returnCases>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Có khi hậu mãi; hủy/thu muộn có operation nguồn khác.",
+          "example": "null"
+        },
+        {
+          "name": "amountVnd",
+          "type": "MoneyVND",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Dương, không vượt C−Rf−P lúc nhận thực hiện.",
+          "example": "250000"
+        },
+        {
+          "name": "approval",
+          "type": "Shape<Approval>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Phân tách authority/reviewer đúng người."
+        },
+        {
+          "name": "sourceState",
+          "type": "Enum<not_sent,pending,confirmed,failed,unknown>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Nguồn xác nhận khác posting."
+        },
+        {
+          "name": "internalState",
+          "type": "Enum<requested,reserved,posted,posting_unknown,released,rejected>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Reserved/unknown vẫn giữ ngân sách; release chỉ có proof không effect."
+        },
+        {
+          "name": "budgetBucket",
+          "type": "Enum<none,pending,confirmed>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Mỗi refund nằm tối đa một bucket; nguồn confirmed/posting unknown vẫn pending."
+        },
+        {
+          "name": "operationId",
+          "type": "Ref<operations>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Ý định chạy hoàn ổn định."
+        },
+        {
+          "name": "confirmedSourceEventId",
+          "type": "NullableRef<moneyEvents>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Receipt nguồn confirmed khi có, chưa tự posted.",
+          "example": "null"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "refund_intent_uq",
+          "keys": {
+            "operationId": 1
+          },
+          "purpose": "Dedup thực hiện hoàn.",
+          "unique": true,
+          "partial": null
+        },
+        {
+          "name": "refund_payment",
+          "keys": {
+            "paymentId": 1,
+            "budgetBucket": 1
+          },
+          "purpose": "Đối chiếu budget, cùng transaction ghi payments.",
+          "unique": false,
+          "partial": null
+        }
+      ],
+      "immutable": false
+    },
+    {
+      "name": "moneyEvents",
+      "meaning": "Sổ receipt/posting/correction append-only; không cộng hai loại thành tiền gấp đôi.",
+      "fields": [
+        {
+          "name": "paymentId",
+          "type": "Ref<payments>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Khoản thu gốc."
+        },
+        {
+          "name": "refundId",
+          "type": "NullableRef<refunds>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Có cho nguồn/tác động hoàn.",
+          "example": "null"
+        },
+        {
+          "name": "operationId",
+          "type": "Ref<operations>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Intent/economic action liên quan."
+        },
+        {
+          "name": "recordType",
+          "type": "Enum<source_receipt,posting,correction>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Report chọn đúng grain; source receipt không tự là posting."
+        },
+        {
+          "name": "economicKey",
+          "type": "String",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Key server xác minh theo nguồn/tác động/khoản gốc, không transport event ID; cùng effect khác event ID không post lại.",
+          "example": "SIM-ECONOMICKEY"
+        },
+        {
+          "name": "effectType",
+          "type": "Enum<capture,refund,cod_collected,cod_settled,fee>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Mốc tiền khác doanh thu/đơn; commercial adjustment nằm trong order, không ép paymentId giả."
+        },
+        {
+          "name": "source",
+          "type": "Shape<SourceIdentity>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "ID nguồn/loại/lần phát sinh; conflict payload dừng."
+        },
+        {
+          "name": "amountVnd",
+          "type": "MoneyVND",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Giá trị tuyệt đối theo direction, không signed field mơ hồ.",
+          "example": "250000"
+        },
+        {
+          "name": "direction",
+          "type": "Enum<in,out,memo>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "memo ghi source/đối chứng không cộng vào cash posting."
+        },
+        {
+          "name": "sourceResult",
+          "type": "Enum<confirmed,failed,unknown>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Failed/unknown không giả tiền chắc."
+        },
+        {
+          "name": "basedOnEventId",
+          "type": "NullableRef<moneyEvents>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Posting cần receipt/căn cứ gốc; correction cần event bị sửa.",
+          "example": "null"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "money_source_uq",
+          "keys": {
+            "source.sourceSystem": 1,
+            "source.eventType": 1,
+            "source.eventRef": 1
+          },
+          "purpose": "Receipt nguồn lặp không ghi lại; posting dùng sourceSystem nội bộ và eventRef semantic riêng.",
+          "unique": true,
+          "partial": null
+        },
+        {
+          "name": "money_posting_uq",
+          "keys": {
+            "economicKey": 1,
+            "effectType": 1
+          },
+          "purpose": "Một tác động nguồn không post hai lần dù transport ID/operation khác; partial chỉ posting.",
+          "unique": true,
+          "partial": {
+            "recordType": "posting"
+          }
+        },
+        {
+          "name": "money_history",
+          "keys": {
+            "paymentId": 1,
+            "recordedAt": 1,
+            "_id": 1
+          },
+          "purpose": "Grain/coverage theo nguồn; không DISTINCT amount.",
+          "unique": false,
+          "partial": null
+        }
+      ],
+      "immutable": true
+    },
+    {
+      "name": "shipments",
+      "meaning": "Một hồ sơ giao/pickup core mỗi đơn, nhiều event giữ ở audit/operations.",
+      "fields": [
+        {
+          "name": "orderId",
+          "type": "Ref<orders>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Core một fulfillment record; split shipment ngoài thiết kế core."
+        },
+        {
+          "name": "reference",
+          "type": "String",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Mã mock/core có nguồn, không tạo chuyến thật.",
+          "example": "SIM-REFERENCE"
+        },
+        {
+          "name": "state",
+          "type": "Enum<pending,prepared,handoff_unknown,handed_over,delivered,returning,returned,stopped>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Prepared/label không đã ra shop."
+        },
+        {
+          "name": "handoffAt",
+          "type": "NullableDate",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Mốc bàn giao thực có nguồn, không label ACK.",
+          "example": "null"
+        },
+        {
+          "name": "handoffEvidenceRef",
+          "type": "NullableString",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Chứng từ/bằng chứng khi handoff đủ rõ.",
+          "example": "null"
+        },
+        {
+          "name": "codPaymentId",
+          "type": "NullableRef<payments>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Khoản COD đúng order khi áp dụng.",
+          "example": "null"
+        },
+        {
+          "name": "lastSource",
+          "type": "NullableShape<SourceIdentity>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Bản nguồn hiện hành; giữ cả nguồn mâu thuẫn trong audit/operation.",
+          "example": "null"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "shipment_order_uq",
+          "keys": {
+            "orderId": 1
+          },
+          "purpose": "Giới hạn core một hồ sơ giao, không ngầm hứa split.",
+          "unique": true,
+          "partial": null
+        },
+        {
+          "name": "shipment_ref_uq",
+          "keys": {
+            "reference": 1
+          },
+          "purpose": "Tra tham chiếu mock.",
+          "unique": true,
+          "partial": null
+        }
+      ],
+      "immutable": false
+    },
+    {
+      "name": "returnCases",
+      "meaning": "Hồ sơ trả core, giữ từ chối/lý do; đổi đầy đủ ngoài core.",
+      "fields": [
+        {
+          "name": "orderId",
+          "type": "Ref<orders>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Đơn đã bán/giao theo rule."
+        },
+        {
+          "name": "orderRevision",
+          "type": "Int64",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Revision snapshot dòng gốc."
+        },
+        {
+          "name": "reason",
+          "type": "String",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Ghi nguồn phản ánh, chưa tự là kết luận.",
+          "example": "SIM-REASON"
+        },
+        {
+          "name": "eligibility",
+          "type": "Enum<pending,eligible,ineligible,unknown>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Policy/bằng chứng chưa đủ không ép true."
+        },
+        {
+          "name": "policyId",
+          "type": "Ref<policies>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Rule cửa sổ/ngoại lệ/phí được chọn cho case."
+        },
+        {
+          "name": "approval",
+          "type": "Shape<Approval>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Quyết định thẩm quyền, khác nhận vật lý/hoàn."
+        },
+        {
+          "name": "lines",
+          "type": "List<Shape<ReturnLine>>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Dòng/qty/kiểm theo nguồn, không trùng lineId."
+        },
+        {
+          "name": "requestedResolution",
+          "type": "Enum<return_refund,replacement_proposed,undecided>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "replacement_proposed chỉ ghi mong muốn và việc chờ; không triển khai full exchange."
+        },
+        {
+          "name": "customerConsentRef",
+          "type": "NullableString",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Phương án/giá/phí nếu có, không ép size thay thế.",
+          "example": "null"
+        },
+        {
+          "name": "state",
+          "type": "Enum<requested,under_review,accepted,rejected,received,closed>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Closed theo điều kiện việc/hàng/tiền, không tự Completed/Returned toàn đơn."
+        }
+      ],
+      "indexes": [
+        {
+          "name": "return_order",
+          "keys": {
+            "orderId": 1,
+            "recordedAt": 1
+          },
+          "purpose": "Tra case cùng dòng, kiểm cumulative qty dưới lock order.",
+          "unique": false,
+          "partial": null
+        }
+      ],
+      "immutable": false
+    },
+    {
+      "name": "stockDocuments",
+      "meaning": "Chứng từ nhận/kiểm kê/điều chỉnh theo loại; không sửa sổ đã apply.",
+      "fields": [
+        {
+          "name": "kind",
+          "type": "Enum<receipt,return_receipt,count,adjustment>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Discriminator quyết định field cần có."
+        },
+        {
+          "name": "reference",
+          "type": "String",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Số chứng từ theo nguồn; không PO tự tạo ngoài core.",
+          "example": "SIM-REFERENCE"
+        },
+        {
+          "name": "returnCaseId",
+          "type": "NullableRef<returnCases>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Required nếu return_receipt; phải đúng order/dòng.",
+          "example": "null"
+        },
+        {
+          "name": "countDocumentId",
+          "type": "NullableRef<stockDocuments>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Adjustment trỏ count hoặc reason nguồn hợp lệ.",
+          "example": "null"
+        },
+        {
+          "name": "supplierEvidenceRef",
+          "type": "NullableString",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Receipt nhập core ghi nguồn NCC/chứng từ tay; PO management ngoài core.",
+          "example": "null"
+        },
+        {
+          "name": "physicalReceiptRef",
+          "type": "NullableString",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Có chứng từ thực nhận trước apply receipt.",
+          "example": "null"
+        },
+        {
+          "name": "lines",
+          "type": "List<Shape<StockDocLine>>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Dòng có giới hạn kích thước; lineId duy nhất."
+        },
+        {
+          "name": "approval",
+          "type": "NullableShape<Approval>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Required adjustment/ngoại lệ theo policy; nhận thường không tự fake reviewer.",
+          "example": "null"
+        },
+        {
+          "name": "state",
+          "type": "Enum<draft,received,inspected,approved,applied,rejected,pending_review>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Đã apply immutable nội dung nghiệp vụ; correction tạo doc/action mới."
+        },
+        {
+          "name": "appliedOperationId",
+          "type": "NullableRef<operations>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Có khi apply; không direct-set inventory.",
+          "example": "null"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "stock_doc_ref_uq",
+          "keys": {
+            "kind": 1,
+            "reference": 1
+          },
+          "purpose": "Chứng từ cùng nguồn loại không nhập hai lần.",
+          "unique": true,
+          "partial": null
+        },
+        {
+          "name": "stock_doc_queue",
+          "keys": {
+            "state": 1,
+            "recordedAt": 1
+          },
+          "purpose": "Queue kho.",
+          "unique": false,
+          "partial": null
+        }
+      ],
+      "immutable": false
+    },
+    {
+      "name": "operations",
+      "meaning": "Registry ý định/recovery/việc chờ, thay queue riêng cho core.",
+      "fields": [
+        {
+          "name": "scopeKey",
+          "type": "String",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Scope server xác định: account/verified guest/order/source authority; không tin client tự cấp.",
+          "example": "SIM-SCOPEKEY"
+        },
+        {
+          "name": "kind",
+          "type": "Enum<checkout,edit_order,cancel_order,handoff,capture,refund,stock_apply,return_request,reconcile,delivery_dispute,grant,catalogue,cart>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Mỗi kind có validator/use-case, không lệnh tùy ý."
+        },
+        {
+          "name": "intentKey",
+          "type": "String",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "ID ý định ổn định qua retry, không đổi sau timeout.",
+          "example": "SIM-INTENTKEY"
+        },
+        {
+          "name": "inputSnapshot",
+          "type": "String",
+          "presence": "R",
+          "privacy": "personal",
+          "rule": "Canonical allowlist input cần đối chiếu/recovery, che secret và giới hạn PII; same key khác input=conflict.",
+          "example": "SIM-INPUTSNAPSHOT"
+        },
+        {
+          "name": "orderId",
+          "type": "NullableRef<orders>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Đơn khi đã biết; checkout ban đầu có thể null.",
+          "example": "null"
+        },
+        {
+          "name": "returnCaseId",
+          "type": "NullableRef<returnCases>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Case khi áp dụng.",
+          "example": "null"
+        },
+        {
+          "name": "state",
+          "type": "Enum<requested,approved,executing,succeeded,rejected,unknown,needs_review>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Unknown không tự reject/retry effect mới."
+        },
+        {
+          "name": "assignedTo",
+          "type": "NullableRef<users>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Phân công việc chờ có scope; không authority tự cấp.",
+          "example": "null"
+        },
+        {
+          "name": "nextAction",
+          "type": "String",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Việc cần kiểm chứng tiếp, không giả worker đã chạy.",
+          "example": "SIM-NEXTACTION"
+        },
+        {
+          "name": "approval",
+          "type": "NullableShape<Approval>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Theo action/policy yêu cầu, tách execute.",
+          "example": "null"
+        },
+        {
+          "name": "evidenceRefs",
+          "type": "List<String>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Giữ cả claim và nguồn mâu thuẫn/ACK, không overwrite bằng kết luận."
+        },
+        {
+          "name": "handoffAssessment",
+          "type": "Enum<not_applicable,before_handoff,may_have_left,after_handoff,unknown>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Hủy/race xuất: may_have_left không tự nhả hàng."
+        },
+        {
+          "name": "stopResult",
+          "type": "Enum<not_applicable,requested,ack_only,confirmed_stopped,failed,unknown>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "ACK carrier không là Cancelled."
+        },
+        {
+          "name": "reconcileLines",
+          "type": "List<Shape<ReconcileLine>>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Có cho reconcile; nhiều dòng chia batch/chứng từ, không array vô hạn."
+        },
+        {
+          "name": "resultRef",
+          "type": "NullableString",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Typed result reference/correlation cho recover; resolve phải qua allowlist kind + scope, không eval.",
+          "example": "null"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "operation_intent_uq",
+          "keys": {
+            "scopeKey": 1,
+            "kind": 1,
+            "intentKey": 1
+          },
+          "purpose": "Chống retry trùng trong đúng scope.",
+          "unique": true,
+          "partial": null
+        },
+        {
+          "name": "operation_work",
+          "keys": {
+            "state": 1,
+            "assignedTo": 1,
+            "recordedAt": 1
+          },
+          "purpose": "Queue và phục hồi unknown.",
+          "unique": false,
+          "partial": null
+        }
+      ],
+      "immutable": false
+    },
+    {
+      "name": "auditLogs",
+      "meaning": "Dấu vết actor/action/subject/before-after/result append-only.",
+      "fields": [
+        {
+          "name": "operationId",
+          "type": "NullableRef<operations>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Có khi action có registry; auth/query denial có correlation nguồn riêng.",
+          "example": "null"
+        },
+        {
+          "name": "action",
+          "type": "String",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Action canonical theo permission, không secret.",
+          "example": "SIM-ACTION"
+        },
+        {
+          "name": "subjectType",
+          "type": "String",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Allowlist model/action, không tùy ý collection client đưa.",
+          "example": "SIM-SUBJECTTYPE"
+        },
+        {
+          "name": "subjectKey",
+          "type": "String",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Định danh subject để tra theo scope.",
+          "example": "SIM-SUBJECTKEY"
+        },
+        {
+          "name": "result",
+          "type": "Enum<allowed,denied,applied,failed,unknown>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Không báo success khi thiếu result source."
+        },
+        {
+          "name": "reason",
+          "type": "String",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Lý do/authority/filter/source khi cần.",
+          "example": "SIM-REASON"
+        },
+        {
+          "name": "changes",
+          "type": "List<Shape<Change>>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Chỉ field cho phép; projection/ledger theo event nguồn."
+        },
+        {
+          "name": "correlationRef",
+          "type": "String",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Liên kết lần xử lý/trace, không token phiên.",
+          "example": "SIM-CORRELATIONREF"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "audit_subject",
+          "keys": {
+            "subjectType": 1,
+            "subjectKey": 1,
+            "recordedAt": -1
+          },
+          "purpose": "Tra audit có scope.",
+          "unique": false,
+          "partial": null
+        },
+        {
+          "name": "audit_operation",
+          "keys": {
+            "operationId": 1,
+            "recordedAt": 1
+          },
+          "purpose": "Đối chiếu action/effect.",
+          "unique": false,
+          "partial": null
+        }
+      ],
+      "immutable": true
+    },
+    {
+      "name": "storeConfig",
+      "meaning": "Một document cấu hình shop + điểm tranh ghi đơn giản cho critical use cases.",
+      "fields": [
+        {
+          "name": "storeCode",
+          "type": "Enum<MODEVA_MAIN>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Core một cửa hàng/kho; không tạo multi-tenant/shard."
+        },
+        {
+          "name": "currency",
+          "type": "Enum<VND>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Core VND."
+        },
+        {
+          "name": "policyBindings",
+          "type": "List<Shape<PolicyBinding>>",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Con trỏ hiện hành; activate/retire tạo policy version mới rồi đổi binding có quyền."
+        }
+      ],
+      "indexes": [
+        {
+          "name": "store_code_uq",
+          "keys": {
+            "storeCode": 1
+          },
+          "purpose": "Đúng một cấu hình shop core.",
+          "unique": true,
+          "partial": null
+        }
+      ],
+      "immutable": false
+    }
+  ],
+  "logical_mapping": [
+    {
+      "concept": "Category",
+      "status": "core",
+      "storage": "categories",
+      "reason": "Danh mục có lifecycle, parent Proposed."
+    },
+    {
+      "concept": "Product",
+      "status": "core",
+      "storage": "products",
+      "reason": "Mẫu; ảnh/bảng đo đơn giản nhúng."
+    },
+    {
+      "concept": "SKU",
+      "status": "core",
+      "storage": "skus",
+      "reason": "ProductVariants tách vì tồn/giá theo biến thể."
+    },
+    {
+      "concept": "MediaAsset",
+      "status": "core-limited",
+      "storage": "products.media[]",
+      "reason": "Ảnh core; full media lifecycle FR-033 deferred."
+    },
+    {
+      "concept": "SizeGuide",
+      "status": "core",
+      "storage": "products.sizeGuide",
+      "reason": "Nhúng đúng mẫu, đo có nguồn."
+    },
+    {
+      "concept": "Collection",
+      "status": "deferred",
+      "storage": "—",
+      "reason": "Full media/collection; không giả đã có collection quản trị."
+    },
+    {
+      "concept": "UserAccount",
+      "status": "core",
+      "storage": "users + sessions",
+      "reason": "Tách session để thu hiệu lực server."
+    },
+    {
+      "concept": "RoleGrant",
+      "status": "core",
+      "storage": "users.grants[] + auditLogs",
+      "reason": "Bản hiện hành bounded; lịch sử audit."
+    },
+    {
+      "concept": "CustomerProfile",
+      "status": "core",
+      "storage": "customers",
+      "reason": "Không unique contact/khách ẩn danh không profile giả."
+    },
+    {
+      "concept": "AddressSnapshot",
+      "status": "core",
+      "storage": "orders.revisions[].address; customers.addresses[] (hiện hành)",
+      "reason": "Copy có consent, không reference địa chỉ live."
+    },
+    {
+      "concept": "PurchaseRequest",
+      "status": "core",
+      "storage": "purchaseRequests",
+      "reason": "Nguồn trước đơn và outcome."
+    },
+    {
+      "concept": "WorkItem",
+      "status": "core",
+      "storage": "operations",
+      "reason": "State/assignee/nextAction là việc chờ, không authority."
+    },
+    {
+      "concept": "Cart",
+      "status": "core",
+      "storage": "carts.lines[]",
+      "reason": "Giỏ riêng context, không giữ kho."
+    },
+    {
+      "concept": "Order",
+      "status": "core",
+      "storage": "orders",
+      "reason": "State và revision snapshot."
+    },
+    {
+      "concept": "OrderLine",
+      "status": "core",
+      "storage": "orders.revisions[].lines[]",
+      "reason": "Giữ lineId trong order+revision."
+    },
+    {
+      "concept": "PriceDecision",
+      "status": "core",
+      "storage": "orders.revisions[].pricing; quote tính từ dữ liệu hiện hành",
+      "reason": "Quote không cam kết, confirmed snapshot giữ căn cứ."
+    },
+    {
+      "concept": "Promotion",
+      "status": "core",
+      "storage": "promotions + policies",
+      "reason": "Stable campaign/counter; immutable rule version."
+    },
+    {
+      "concept": "Coupon",
+      "status": "core",
+      "storage": "promotions.couponCode",
+      "reason": "Core tối đa một code mỗi campaign; code khác tạo campaign khác, không đổi quota cùng chiến dịch bằng clone."
+    },
+    {
+      "concept": "VoucherUsage",
+      "status": "core",
+      "storage": "couponUsages",
+      "reason": "Claim/restore theo nguồn, serialize promotion."
+    },
+    {
+      "concept": "StockReservation",
+      "status": "core",
+      "storage": "stockReservations",
+      "reason": "Đúng allocation/order revision, không TTL delete."
+    },
+    {
+      "concept": "StockBalance",
+      "status": "core",
+      "storage": "inventory",
+      "reason": "A=q−r tính khi đọc, không lưu A drift."
+    },
+    {
+      "concept": "StockMovement",
+      "status": "core",
+      "storage": "stockMovements",
+      "reason": "Append-only; correction mới."
+    },
+    {
+      "concept": "Receipt",
+      "status": "core",
+      "storage": "stockDocuments (receipt/return_receipt)",
+      "reason": "Nguồn nhận vật lý tách kiểm và apply."
+    },
+    {
+      "concept": "ReceiptLine",
+      "status": "core",
+      "storage": "stockDocuments.lines[]",
+      "reason": "Dòng tách expected/received/good/quarantine."
+    },
+    {
+      "concept": "StockCount",
+      "status": "core",
+      "storage": "stockDocuments (count)",
+      "reason": "Cùng mốc/định nghĩa, bản đối chiếu."
+    },
+    {
+      "concept": "Adjustment",
+      "status": "core",
+      "storage": "stockDocuments (adjustment) + operations",
+      "reason": "Proposal/approve/apply tách bạch."
+    },
+    {
+      "concept": "Payment",
+      "status": "core",
+      "storage": "payments",
+      "reason": "Một nghĩa vụ/khoản thật, không unique orderId."
+    },
+    {
+      "concept": "MoneyEvent",
+      "status": "core",
+      "storage": "moneyEvents",
+      "reason": "Source receipt khác posting."
+    },
+    {
+      "concept": "Refund",
+      "status": "core",
+      "storage": "refunds",
+      "reason": "Budget bucket/approval/source/internal tách."
+    },
+    {
+      "concept": "Reconciliation",
+      "status": "core",
+      "storage": "operations.reconcileLines[]",
+      "reason": "Chứng từ/source/unknown và việc chờ."
+    },
+    {
+      "concept": "Shipment",
+      "status": "core",
+      "storage": "shipments + operations.evidenceRefs[]",
+      "reason": "Snapshot hiện hành; nguồn mâu thuẫn/handoff có trace."
+    },
+    {
+      "concept": "Cancellation",
+      "status": "core",
+      "storage": "operations (cancel_order)",
+      "reason": "Handoff assessment/stop result riêng order state."
+    },
+    {
+      "concept": "ReturnCase",
+      "status": "core",
+      "storage": "returnCases",
+      "reason": "Giữ cả rejected."
+    },
+    {
+      "concept": "ReturnLine",
+      "status": "core",
+      "storage": "returnCases.lines[]",
+      "reason": "Order revision + line có kiểm qty cộng dồn."
+    },
+    {
+      "concept": "Exchange",
+      "status": "deferred",
+      "storage": "—",
+      "reason": "FR-021 full exchange deferred; core chỉ ghi requestedResolution và consent, không giả giữ SKU thay."
+    },
+    {
+      "concept": "DeliveryDispute",
+      "status": "core",
+      "storage": "operations (delivery_dispute)",
+      "reason": "Giữ claim + nguồn carrier, kết luận đủ authority."
+    },
+    {
+      "concept": "Supplier",
+      "status": "deferred",
+      "storage": "—",
+      "reason": "FR-035 master NCC/PO ngoài core; receipt giữ supplierEvidenceRef tay."
+    },
+    {
+      "concept": "PurchaseOrder",
+      "status": "deferred",
+      "storage": "—",
+      "reason": "FR-035; không tạo PO giả cho core receipt."
+    },
+    {
+      "concept": "StockAlert",
+      "status": "deferred",
+      "storage": "—",
+      "reason": "FR-036 alert ngoài core; đọc tồn không coi đã có alert engine."
+    },
+    {
+      "concept": "Wishlist",
+      "status": "deferred",
+      "storage": "—",
+      "reason": "FR-034, giữ nguồn yêu cầu."
+    },
+    {
+      "concept": "Review",
+      "status": "deferred",
+      "storage": "—",
+      "reason": "FR-038, giữ nguồn yêu cầu."
+    },
+    {
+      "concept": "Notification",
+      "status": "conditional",
+      "storage": "—",
+      "reason": "FR-039 conditional, chưa chọn channel/provider."
+    },
+    {
+      "concept": "Report",
+      "status": "core-derived",
+      "storage": "policies (report) + truy vấn nguồn có scope",
+      "reason": "Không collection report totals; kết quả phải có grain/filter/kỳ/as-of/coverage."
+    },
+    {
+      "concept": "Export",
+      "status": "deferred",
+      "storage": "—",
+      "reason": "FR-040; quyền tải khác đọc, không file public tự có."
+    },
+    {
+      "concept": "Audit",
+      "status": "core",
+      "storage": "auditLogs",
+      "reason": "Append-only, lọc field."
+    },
+    {
+      "concept": "Policy",
+      "status": "core",
+      "storage": "policies + storeConfig.policyBindings[]",
+      "reason": "Immutable version để giữ snapshot/history."
+    }
+  ],
+  "technical_limits": {
+    "defaultArrayItems": 100,
+    "defaultStringChars": 2000,
+    "documentBytes": 1048576,
+    "arrayOverrides": {
+      "customers.addresses": 10,
+      "users.grants": 5,
+      "products.media": 12,
+      "products.sizeGuide.rows": 200,
+      "orders.revisions": 20,
+      "orders.stageEvents": 100,
+      "orders.commercialAdjustments": 100,
+      "policies.rules.eligibleSkuIds": 500
+    },
+    "textOverrides": {
+      "policies.contentText": 32000,
+      "policies.rules.parametersText": 16000,
+      "operations.inputSnapshot": 32000,
+      "moneyEvents.source.sourcePayload": 16000
+    },
+    "status": "Proposed technical demo limits; not stakeholder business policy; never silently trim history"
+  },
+  "prompt_mapping": [
+    {
+      "entity": "Users",
+      "decision": "users"
+    },
+    {
+      "entity": "Roles",
+      "decision": "config6 role + users.grants[]"
+    },
+    {
+      "entity": "Permissions",
+      "decision": "access-policy.json canonical action + scope trong grant, không collection quyền tùy ý"
+    },
+    {
+      "entity": "Customers",
+      "decision": "customers"
+    },
+    {
+      "entity": "Addresses",
+      "decision": "customers.addresses[] / orders.revisions[].address"
+    },
+    {
+      "entity": "Categories",
+      "decision": "categories"
+    },
+    {
+      "entity": "Products",
+      "decision": "products"
+    },
+    {
+      "entity": "ProductVariants",
+      "decision": "skus"
+    },
+    {
+      "entity": "ProductImages",
+      "decision": "products.media[] (core-limited)"
+    },
+    {
+      "entity": "Sizes",
+      "decision": "skus.sizeCode + products.sizeGuide"
+    },
+    {
+      "entity": "Colors",
+      "decision": "skus.colorCode; không collection taxonomy chưa cần"
+    },
+    {
+      "entity": "Inventory",
+      "decision": "inventory"
+    },
+    {
+      "entity": "InventoryTransactions",
+      "decision": "stockMovements"
+    },
+    {
+      "entity": "Suppliers",
+      "decision": "Deferred FR-035; receipt giữ supplierEvidenceRef"
+    },
+    {
+      "entity": "PurchaseOrders",
+      "decision": "Deferred FR-035"
+    },
+    {
+      "entity": "PurchaseOrderItems",
+      "decision": "Deferred cùng PurchaseOrder; không tạo field giả"
+    },
+    {
+      "entity": "Carts",
+      "decision": "carts"
+    },
+    {
+      "entity": "CartItems",
+      "decision": "carts.lines[]"
+    },
+    {
+      "entity": "Orders",
+      "decision": "orders"
+    },
+    {
+      "entity": "OrderItems",
+      "decision": "orders.revisions[].lines[]"
+    },
+    {
+      "entity": "Payments",
+      "decision": "payments + moneyEvents"
+    },
+    {
+      "entity": "Shipments",
+      "decision": "shipments"
+    },
+    {
+      "entity": "Promotions",
+      "decision": "promotions + policies"
+    },
+    {
+      "entity": "Coupons",
+      "decision": "promotions.couponCode, core một code/campaign"
+    },
+    {
+      "entity": "CouponUsages",
+      "decision": "couponUsages"
+    },
+    {
+      "entity": "ReturnRequests",
+      "decision": "returnCases"
+    },
+    {
+      "entity": "ReturnItems",
+      "decision": "returnCases.lines[]"
+    },
+    {
+      "entity": "Refunds",
+      "decision": "refunds"
+    },
+    {
+      "entity": "Reviews",
+      "decision": "Deferred FR-038"
+    },
+    {
+      "entity": "Wishlists",
+      "decision": "Deferred FR-034"
+    },
+    {
+      "entity": "Notifications",
+      "decision": "Conditional FR-039"
+    },
+    {
+      "entity": "AuditLogs",
+      "decision": "auditLogs"
+    }
+  ],
+  "rule_coverage": [
+    {
+      "ids": [
+        "BRL-001",
+        "BRL-002",
+        "BRL-003",
+        "BRL-004",
+        "BRL-005",
+        "BRL-006",
+        "BRL-022",
+        "BRL-029"
+      ],
+      "design": "users/sessions/customers/carts + Approval + operations/auditLogs",
+      "guard": "Registration chỉ Customer; không merge contact/giỏ tự động; server scope/authVersion/personKey proof, thiếu authority thì deny/chờ."
+    },
+    {
+      "ids": [
+        "BRL-007",
+        "BRL-008",
+        "BRL-009",
+        "BRL-010",
+        "BRL-011",
+        "BRL-013",
+        "BRL-038"
+      ],
+      "design": "products/skus/policies/carts + OrderRevision/Media/SizeGuide",
+      "guard": "Publish có nguồn, snapshot immutable, quote không giữ; SKU code/tổ hợp unique + server kiểm array; full media/collection còn deferred."
+    },
+    {
+      "ids": [
+        "BRL-012",
+        "BRL-016",
+        "BRL-017",
+        "BRL-023",
+        "BRL-024",
+        "BRL-025",
+        "BRL-031",
+        "BRL-032"
+      ],
+      "design": "inventory/stockReservations/stockMovements/stockDocuments + orders/operations",
+      "guard": "q>=r, A=q−r; commit multi-SKU/quota/order atomic; common guard order version cho hủy/xuất; ledger dedup/effect key."
+    },
+    {
+      "ids": [
+        "BRL-014",
+        "BRL-015",
+        "BRL-033"
+      ],
+      "design": "promotions/policies/couponUsages + OrderRevision.pricing",
+      "guard": "Một mã core; compatibility unknown chờ; mọi quota claim/restore ghi cùng doc promotion; full stacking deferred không bật bằng field."
+    },
+    {
+      "ids": [
+        "BRL-018",
+        "BRL-019",
+        "BRL-020",
+        "BRL-021",
+        "BRL-028",
+        "BRL-030",
+        "BRL-034"
+      ],
+      "design": "payments/refunds/moneyEvents/shipments/operations",
+      "guard": "ID nguồn + semantic budget/effect guard; source/internal khác, C−Rf−P, source-confirmed/posting unknown vẫn giữ P; late capture không revive."
+    },
+    {
+      "ids": [
+        "BRL-026",
+        "BRL-027",
+        "BRL-037"
+      ],
+      "design": "returnCases/stockDocuments/operations + refunds",
+      "guard": "Nguồn qty/nhận/kiểm/decision tách; reject giữ lý do; full exchange deferred; claim không tự refund/restock."
+    },
+    {
+      "ids": [
+        "BRL-035",
+        "BRL-036"
+      ],
+      "design": "policies(report) + nguồn có scope; không stored total/export core",
+      "guard": "Grain/kỳ/as-of/coverage; posted/source không cộng hai lần; export outside core giữ điều kiện quyền và an toàn file."
+    }
+  ],
+  "crud_actions": [
+    {
+      "action": "Tài khoản/phiên",
+      "create": [
+        "users",
+        "sessions",
+        "customers"
+      ],
+      "read": [
+        "users",
+        "sessions",
+        "customers",
+        "policies",
+        "storeConfig"
+      ],
+      "update": [
+        "users",
+        "sessions",
+        "customers",
+        "storeConfig"
+      ],
+      "delete": [],
+      "guard": "Own/proof, registration chỉ Customer; revoke server, không purge lịch sử."
+    },
+    {
+      "action": "Danh mục/giá/policy",
+      "create": [
+        "categories",
+        "products",
+        "skus",
+        "policies",
+        "promotions"
+      ],
+      "read": [
+        "categories",
+        "products",
+        "skus",
+        "policies",
+        "storeConfig"
+      ],
+      "update": [
+        "categories",
+        "products",
+        "skus",
+        "promotions",
+        "storeConfig"
+      ],
+      "delete": [],
+      "guard": "Chỉ capability phù hợp; policy immutable tạo bản mới, không set kho từ SKU form."
+    },
+    {
+      "action": "Giỏ/request",
+      "create": [
+        "carts",
+        "purchaseRequests"
+      ],
+      "read": [
+        "carts",
+        "skus",
+        "products",
+        "policies",
+        "promotions"
+      ],
+      "update": [
+        "carts",
+        "purchaseRequests"
+      ],
+      "delete": [
+        "carts.lines[]"
+      ],
+      "guard": "Chỉ nháp đúng owner; D entry giỏ, không xóa parent giao dịch."
+    },
+    {
+      "action": "Cam kết đơn",
+      "create": [
+        "orders",
+        "stockReservations",
+        "stockMovements",
+        "couponUsages",
+        "operations",
+        "auditLogs"
+      ],
+      "read": [
+        "purchaseRequests",
+        "carts",
+        "skus",
+        "inventory",
+        "promotions",
+        "policies",
+        "users",
+        "storeConfig"
+      ],
+      "update": [
+        "inventory",
+        "promotions",
+        "purchaseRequests",
+        "operations",
+        "storeConfig"
+      ],
+      "delete": [],
+      "guard": "Cùng session transaction tất cả SKU/quota/đơn/snapshot; query lỗi/thiếu rule thì rollback/chờ."
+    },
+    {
+      "action": "Sửa/hủy/bàn giao",
+      "create": [
+        "operations",
+        "stockMovements",
+        "auditLogs"
+      ],
+      "read": [
+        "orders",
+        "stockReservations",
+        "inventory",
+        "shipments",
+        "policies",
+        "users",
+        "storeConfig"
+      ],
+      "update": [
+        "orders",
+        "inventory",
+        "stockReservations",
+        "couponUsages",
+        "promotions",
+        "operations",
+        "shipments",
+        "storeConfig"
+      ],
+      "delete": [],
+      "guard": "Lock/version parent order; sửa append revision; nhả trước xuất chỉ R; đã/may-have-left không nhả mù."
+    },
+    {
+      "action": "Nguồn thu/giao/COD",
+      "create": [
+        "payments",
+        "moneyEvents",
+        "shipments",
+        "operations",
+        "auditLogs"
+      ],
+      "read": [
+        "orders",
+        "payments",
+        "shipments",
+        "policies",
+        "storeConfig"
+      ],
+      "update": [
+        "payments",
+        "shipments",
+        "orders",
+        "operations",
+        "storeConfig"
+      ],
+      "delete": [],
+      "guard": "Source receipt không là posting; order/handoff update đi qua cùng coordinator, no HTTP trong DB transaction."
+    },
+    {
+      "action": "Nhận/kiểm/kiểm kê",
+      "create": [
+        "stockDocuments",
+        "stockMovements",
+        "operations",
+        "auditLogs"
+      ],
+      "read": [
+        "stockDocuments",
+        "inventory",
+        "returnCases",
+        "orders",
+        "policies",
+        "storeConfig"
+      ],
+      "update": [
+        "stockDocuments",
+        "inventory",
+        "returnCases",
+        "operations",
+        "storeConfig"
+      ],
+      "delete": [],
+      "guard": "Receive/inspect/apply riêng; adjustment quyền/nguồn/bản; ledger append-only."
+    },
+    {
+      "action": "Trả hàng core",
+      "create": [
+        "returnCases",
+        "operations",
+        "auditLogs"
+      ],
+      "read": [
+        "orders",
+        "returnCases",
+        "stockDocuments",
+        "policies",
+        "storeConfig"
+      ],
+      "update": [
+        "returnCases",
+        "operations",
+        "storeConfig"
+      ],
+      "delete": [],
+      "guard": "Ghi cả rejected; aggregate qty trên order lock, không tự refund hoặc cộng Q."
+    },
+    {
+      "action": "Nhận thực hiện/ghi hoàn",
+      "create": [
+        "refunds",
+        "moneyEvents",
+        "operations",
+        "auditLogs"
+      ],
+      "read": [
+        "payments",
+        "refunds",
+        "returnCases",
+        "policies",
+        "users",
+        "storeConfig"
+      ],
+      "update": [
+        "payments",
+        "refunds",
+        "operations",
+        "storeConfig"
+      ],
+      "delete": [],
+      "guard": "Serialize payment budget C−Rf−P; confirmed/posting unknown giữ P, không chạy lại intent mới."
+    },
+    {
+      "action": "Đối soát/tranh lệch",
+      "create": [
+        "operations",
+        "moneyEvents",
+        "auditLogs"
+      ],
+      "read": [
+        "payments",
+        "refunds",
+        "moneyEvents",
+        "shipments",
+        "stockMovements",
+        "policies",
+        "storeConfig"
+      ],
+      "update": [
+        "operations",
+        "payments",
+        "refunds",
+        "shipments",
+        "storeConfig"
+      ],
+      "delete": [],
+      "guard": "Correction là event mới; nguồn chưa rõ giữ work/unknown, không ép totals."
+    },
+    {
+      "action": "Grant/công việc",
+      "create": [
+        "operations",
+        "auditLogs"
+      ],
+      "read": [
+        "users",
+        "sessions",
+        "operations",
+        "policies",
+        "storeConfig"
+      ],
+      "update": [
+        "users",
+        "sessions",
+        "operations",
+        "orders",
+        "purchaseRequests",
+        "storeConfig"
+      ],
+      "delete": [],
+      "guard": "Đúng authority/personKey/reviewer, subset ORD; assignee không cấp business approval."
+    },
+    {
+      "action": "Báo cáo core",
+      "create": [],
+      "read": [
+        "orders",
+        "payments",
+        "refunds",
+        "moneyEvents",
+        "inventory",
+        "stockMovements",
+        "returnCases",
+        "stockDocuments",
+        "policies",
+        "auditLogs"
+      ],
+      "update": [],
+      "delete": [],
+      "guard": "Read-only scope/definition/kỳ/as-of/coverage; không DB query đã chạy ở P06-02."
+    },
+    {
+      "action": "Khởi tạo cấu hình sau gate8",
+      "create": [
+        "storeConfig"
+      ],
+      "read": [
+        "policies"
+      ],
+      "update": [],
+      "delete": [],
+      "guard": "Chỉ môi trường mới/seed có quyền, chưa chạy ở P06-02; một doc MODEVA_MAIN."
+    }
+  ]
+}
