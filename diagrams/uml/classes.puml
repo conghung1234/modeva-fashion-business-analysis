@@ -1,0 +1,104 @@
+@startuml
+title MODEVA core classes — SIMULATED / Proposed
+skinparam classAttributeIconSize 0
+class OrderCoordinator <<application service>> {
+  --
+  + commitOrder(intent): Result
+  + amendOrCancel(intent): Result
+}
+class Order <<aggregate>> {
+  state: enum
+  currentRevision: Int64
+  version: Int64
+  --
+  + appendRevision(consent)
+  + transition(evidence, expectedVersion)
+}
+class OrderRevision <<immutable value object>> {
+  revision: Int64
+  pricing: PriceSnapshot
+  address: OrderAddress?
+  --
+  + validateSnapshot()
+  + freezeOnCommit()
+}
+class OrderLine <<value object>> {
+  lineId: String
+  skuId: ObjectId
+  qty: Qty
+  --
+  + validateSkuAndAmounts()
+}
+class Operation <<entity>> {
+  scopeKey: String
+  intentKey: String
+  state: enum
+  --
+  + matchInputOrConflict()
+  + recoverKnownResult()
+}
+class ReturnCase <<aggregate>> {
+  orderId: ObjectId
+  eligibility: enum
+  lines: ReturnLine[]
+  --
+  + assessEligibility(policy)
+  + recordInspection(evidence)
+}
+class Payment <<aggregate>> {
+  captureConfirmedVnd: MoneyVND
+  refundConfirmedVnd: MoneyVND
+  refundPendingVnd: MoneyVND
+  --
+  + reserveRefundBudget(amount)
+  + confirmPosting(source)
+}
+class Refund <<entity>> {
+  amountVnd: MoneyVND
+  sourceState: enum
+  budgetBucket: enum
+  --
+  + approve(authority)
+  + reconcileSourceAndPosting()
+}
+class Policy <<immutable entity>> {
+  policyKey: String
+  revision: Int64
+  rules: PolicyRules?
+  --
+  + validateForKind()
+}
+class Promotion <<aggregate>> {
+  policyId: ObjectId
+  committedUses: Int64
+  quotaRevision: Int64
+  --
+  + claimQuota(identity)
+  + restoreUsage(evidence)
+}
+class InventoryBalance <<aggregate>> {
+  skuId: ObjectId
+  q: Qty
+  r: Qty
+  --
+  + available(): Qty
+  + applyAuthorizedEffect(effect)
+}
+class StockReservation <<entity>> {
+  held: Qty
+  released: Qty
+  issued: Qty
+  --
+  + releaseBeforeIssue(qty)
+  + issueWithEvidence(qty)
+}
+OrderCoordinator ..> Order : điều phối use case
+Order "1" *-- "1..*" OrderRevision : revisions
+OrderRevision "1" *-- "1..*" OrderLine : lines
+OrderCoordinator ..> Operation : intent / recovery
+Order "1" -- "0..*" ReturnCase : đơn gốc
+Order "1" -- "0..*" Payment : nghĩa vụ thu
+Payment "1" -- "0..*" Refund : hoàn từ khoản gốc
+Promotion "0..*" -- "1" Policy : policyId
+StockReservation "0..*" -- "1" InventoryBalance : qua skuId
+@enduml

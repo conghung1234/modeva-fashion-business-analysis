@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="1470" viewBox="0 0 2400 1470"><title>ERD MongoDB · Danh tính, danh mục và policy</title><rect width="2400" height="1470" fill="white"/>
+<text x="1200.0" y="42.0" font-family="Segoe UI,sans-serif" font-size="30" font-weight="700" text-anchor="middle" dominant-baseline="central">ERD MongoDB · Danh tính, danh mục và policy</text>
+<text x="1200.0" y="86.0" font-family="Segoe UI,sans-serif" font-size="21" font-weight="400" text-anchor="middle" dominant-baseline="central">MÔ PHỎNG · Proposed · Thiết kế, chưa code hoặc chạy database</text>
+<polyline points="930,300 600,300" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="2070,195 2070,145 330,145 330,195" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="930,740 600,740" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="1800,740 1470,740" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="600,1180 930,1180" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="1800,1180 1470,1180" fill="none" stroke="black" stroke-width="2"/>
+<rect x="60.0" y="195.0" width="540" height="210" rx="0" fill="#eff6ff" stroke="black" stroke-width="2"/>
+<text x="330" y="223.0" font-family="Segoe UI,sans-serif" font-size="25" font-weight="700" text-anchor="middle" dominant-baseline="central">users</text>
+<polyline points="60.0,247.0 600.0,247.0" fill="none" stroke="black" stroke-width="2"/>
+<text x="330" y="274.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">_id: ObjectId [PK]</text>
+<text x="330" y="304.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">loginKey: String</text>
+<text x="330" y="334.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">grants: RoleGrant[]</text>
+<text x="330" y="364.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">authVersion: Int64</text>
+<rect x="930.0" y="195.0" width="540" height="210" rx="0" fill="#eff6ff" stroke="black" stroke-width="2"/>
+<text x="1200" y="223.0" font-family="Segoe UI,sans-serif" font-size="25" font-weight="700" text-anchor="middle" dominant-baseline="central">sessions</text>
+<polyline points="930.0,247.0 1470.0,247.0" fill="none" stroke="black" stroke-width="2"/>
+<text x="1200" y="274.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">_id: ObjectId [PK]</text>
+<text x="1200" y="304.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">userId: ObjectId</text>
+<text x="1200" y="334.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">revokedAt: Date?</text>
+<text x="1200" y="364.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">authVersion: Int64</text>
+<rect x="1800.0" y="195.0" width="540" height="210" rx="0" fill="#eff6ff" stroke="black" stroke-width="2"/>
+<text x="2070" y="223.0" font-family="Segoe UI,sans-serif" font-size="25" font-weight="700" text-anchor="middle" dominant-baseline="central">customers</text>
+<polyline points="1800.0,247.0 2340.0,247.0" fill="none" stroke="black" stroke-width="2"/>
+<text x="2070" y="274.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">_id: ObjectId [PK]</text>
+<text x="2070" y="304.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">userId: ObjectId?</text>
+<text x="2070" y="334.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">contact: Contact</text>
+<text x="2070" y="364.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">addresses: Address[]</text>
+<rect x="60.0" y="635.0" width="540" height="210" rx="0" fill="#eff6ff" stroke="black" stroke-width="2"/>
+<text x="330" y="663.0" font-family="Segoe UI,sans-serif" font-size="25" font-weight="700" text-anchor="middle" dominant-baseline="central">categories</text>
+<polyline points="60.0,687.0 600.0,687.0" fill="none" stroke="black" stroke-width="2"/>
+<text x="330" y="714.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">_id: ObjectId [PK]</text>
+<text x="330" y="744.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">parentId: ObjectId?</text>
+<text x="330" y="774.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">slug: String</text>
+<text x="330" y="804.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">state: enum</text>
+<rect x="930.0" y="635.0" width="540" height="210" rx="0" fill="#eff6ff" stroke="black" stroke-width="2"/>
+<text x="1200" y="663.0" font-family="Segoe UI,sans-serif" font-size="25" font-weight="700" text-anchor="middle" dominant-baseline="central">products</text>
+<polyline points="930.0,687.0 1470.0,687.0" fill="none" stroke="black" stroke-width="2"/>
+<text x="1200" y="714.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">_id: ObjectId [PK]</text>
+<text x="1200" y="744.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">categoryIds: ObjectId[]</text>
+<text x="1200" y="774.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">media: Media[]</text>
+<text x="1200" y="804.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">sizeGuide: SizeGuide?</text>
+<rect x="1800.0" y="635.0" width="540" height="210" rx="0" fill="#eff6ff" stroke="black" stroke-width="2"/>
+<text x="2070" y="663.0" font-family="Segoe UI,sans-serif" font-size="25" font-weight="700" text-anchor="middle" dominant-baseline="central">skus</text>
+<polyline points="1800.0,687.0 2340.0,687.0" fill="none" stroke="black" stroke-width="2"/>
+<text x="2070" y="714.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">_id: ObjectId [PK]</text>
+<text x="2070" y="744.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">productId: ObjectId</text>
+<text x="2070" y="774.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">code: String</text>
+<text x="2070" y="804.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">sizeCode: String</text>
+<rect x="60.0" y="1075.0" width="540" height="210" rx="0" fill="#eff6ff" stroke="black" stroke-width="2"/>
+<text x="330" y="1103.0" font-family="Segoe UI,sans-serif" font-size="25" font-weight="700" text-anchor="middle" dominant-baseline="central">storeConfig</text>
+<polyline points="60.0,1127.0 600.0,1127.0" fill="none" stroke="black" stroke-width="2"/>
+<text x="330" y="1154.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">_id: ObjectId [PK]</text>
+<text x="330" y="1184.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">storeCode: enum</text>
+<text x="330" y="1214.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">policyBindings: PolicyBinding[]</text>
+<text x="330" y="1244.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">version: Int64</text>
+<rect x="930.0" y="1075.0" width="540" height="210" rx="0" fill="#eff6ff" stroke="black" stroke-width="2"/>
+<text x="1200" y="1103.0" font-family="Segoe UI,sans-serif" font-size="25" font-weight="700" text-anchor="middle" dominant-baseline="central">policies</text>
+<polyline points="930.0,1127.0 1470.0,1127.0" fill="none" stroke="black" stroke-width="2"/>
+<text x="1200" y="1154.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">_id: ObjectId [PK]</text>
+<text x="1200" y="1184.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">policyKey: String</text>
+<text x="1200" y="1214.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">revision: Int64</text>
+<text x="1200" y="1244.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">kind: enum</text>
+<rect x="1800.0" y="1075.0" width="540" height="210" rx="0" fill="#eff6ff" stroke="black" stroke-width="2"/>
+<text x="2070" y="1103.0" font-family="Segoe UI,sans-serif" font-size="25" font-weight="700" text-anchor="middle" dominant-baseline="central">promotions</text>
+<polyline points="1800.0,1127.0 2340.0,1127.0" fill="none" stroke="black" stroke-width="2"/>
+<text x="2070" y="1154.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">_id: ObjectId [PK]</text>
+<text x="2070" y="1184.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">policyId: ObjectId</text>
+<text x="2070" y="1214.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">couponCode: String?</text>
+<text x="2070" y="1244.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">committedUses: Int64</text>
+<rect x="735.5" y="250.0" width="59.0" height="24" fill="white"/>
+<text x="765" y="262.0" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">userId</text>
+<rect x="860.0" y="273.0" width="36.0" height="24" fill="white"/>
+<text x="878" y="285.0" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">0..*</text>
+<rect x="642.0" y="273.0" width="20.0" height="24" fill="white"/>
+<text x="652" y="285.0" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">1</text>
+<rect x="1098.5" y="118.0" width="203.0" height="24" fill="white"/>
+<text x="1200" y="130.0" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">userId · liên kết có proof</text>
+<rect x="2075.0" y="143.0" width="38.0" height="24" fill="white"/>
+<text x="2094" y="155.0" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">0..1</text>
+<rect x="335.0" y="143.0" width="38.0" height="24" fill="white"/>
+<text x="354" y="155.0" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">0..1</text>
+<rect x="708.4921875" y="690.0" width="113.015625" height="24" fill="white"/>
+<text x="765" y="702.0" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">categoryIds[]</text>
+<rect x="860.0" y="713.0" width="36.0" height="24" fill="white"/>
+<text x="878" y="725.0" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">0..*</text>
+<rect x="634.0" y="713.0" width="36.0" height="24" fill="white"/>
+<text x="652" y="725.0" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">0..*</text>
+<rect x="1590.5" y="690.0" width="89.0" height="24" fill="white"/>
+<text x="1635" y="702.0" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">productId</text>
+<rect x="1730.0" y="713.0" width="36.0" height="24" fill="white"/>
+<text x="1748" y="725.0" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">0..*</text>
+<rect x="1512.0" y="713.0" width="20.0" height="24" fill="white"/>
+<text x="1522" y="725.0" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">1</text>
+<rect x="664.0" y="1130.0" width="202.0" height="24" fill="white"/>
+<text x="765" y="1142.0" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">policyBindings[].policyId</text>
+<rect x="633.0" y="1153.0" width="38.0" height="24" fill="white"/>
+<text x="652" y="1165.0" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">0..1</text>
+<rect x="860.0" y="1153.0" width="36.0" height="24" fill="white"/>
+<text x="878" y="1165.0" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">0..*</text>
+<rect x="1501.0" y="1130.0" width="268.0" height="24" fill="white"/>
+<text x="1635" y="1142.0" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">policyId · immutable rule version</text>
+<rect x="1730.0" y="1153.0" width="36.0" height="24" fill="white"/>
+<text x="1748" y="1165.0" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">0..*</text>
+<rect x="1512.0" y="1153.0" width="20.0" height="24" fill="white"/>
+<text x="1522" y="1165.0" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">1</text>
+<text x="1200.0" y="1391.5" font-family="Segoe UI,sans-serif" font-size="20" font-weight="400" text-anchor="middle" dominant-baseline="central">ObjectId là PK; Ref là tham chiếu do ứng dụng kiểm, không FK/cascade tự động MongoDB.</text>
+<text x="1200.0" y="1418.5" font-family="Segoe UI,sans-serif" font-size="20" font-weight="400" text-anchor="middle" dominant-baseline="central">Hình chọn quan hệ chính; register kèm nguồn liệt kê mọi Ref path, gồm path nhúng và self-reference.</text>
+</svg>

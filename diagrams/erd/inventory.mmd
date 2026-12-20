@@ -1,0 +1,51 @@
+%% Generated selected ERD from JSON; PNG/SVG drawn by repository renderer.
+erDiagram
+  skus {
+    ObjectId _id PK
+    ObjectId productId
+    String code
+    enum state
+  }
+  inventory {
+    ObjectId _id PK
+    ObjectId skuId
+    Qty q
+    Qty r
+  }
+  stockMovements {
+    ObjectId _id PK
+    ObjectId skuId
+    ObjectId operationId
+    String effectKey
+  }
+  orders {
+    ObjectId _id PK
+    Int64 currentRevision
+    OrderRevision__ revisions
+    Int64 version
+  }
+  stockReservations {
+    ObjectId _id PK
+    ObjectId orderId
+    String lineId
+    ObjectId skuId
+  }
+  stockDocuments {
+    ObjectId _id PK
+    enum kind
+    StockDocLine__ lines
+    ObjectId_ appliedOperationId
+  }
+  operations {
+    ObjectId _id PK
+    String intentKey
+    enum state
+    enum handoffAssessment
+  }
+  skus ||--o| inventory : "inventory.skuId UNIQUE"
+  stockMovements }o--|| skus : "skuId · append-only ledger"
+  stockReservations }o--|| orders : "orderId + revision + lineId"
+  stockReservations }o--|| inventory : "qua skuId · cùng balance"
+  stockMovements }o--o| stockDocuments : "documentId · nếu có chứng từ"
+  stockReservations }o--|| operations : "operationId"
+  stockDocuments }o--o| operations : "appliedOperationId"

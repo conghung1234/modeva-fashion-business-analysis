@@ -1,0 +1,1674 @@
+{
+  "evidence_type": "Simulated",
+  "status": "Draft/Proposed",
+  "erd_views": {
+    "identity-catalogue": {
+      "title": "ERD MongoDB · Danh tính, danh mục và policy",
+      "size": [
+        2400,
+        1470
+      ],
+      "nodes": [
+        {
+          "name": "users",
+          "box": [
+            330,
+            300,
+            540,
+            210
+          ],
+          "fields": [
+            "loginKey",
+            "grants",
+            "authVersion"
+          ]
+        },
+        {
+          "name": "sessions",
+          "box": [
+            1200,
+            300,
+            540,
+            210
+          ],
+          "fields": [
+            "userId",
+            "revokedAt",
+            "authVersion"
+          ]
+        },
+        {
+          "name": "customers",
+          "box": [
+            2070,
+            300,
+            540,
+            210
+          ],
+          "fields": [
+            "userId",
+            "contact",
+            "addresses"
+          ]
+        },
+        {
+          "name": "categories",
+          "box": [
+            330,
+            740,
+            540,
+            210
+          ],
+          "fields": [
+            "parentId",
+            "slug",
+            "state"
+          ]
+        },
+        {
+          "name": "products",
+          "box": [
+            1200,
+            740,
+            540,
+            210
+          ],
+          "fields": [
+            "categoryIds",
+            "media",
+            "sizeGuide"
+          ]
+        },
+        {
+          "name": "skus",
+          "box": [
+            2070,
+            740,
+            540,
+            210
+          ],
+          "fields": [
+            "productId",
+            "code",
+            "sizeCode"
+          ]
+        },
+        {
+          "name": "storeConfig",
+          "box": [
+            330,
+            1180,
+            540,
+            210
+          ],
+          "fields": [
+            "storeCode",
+            "policyBindings",
+            "version"
+          ]
+        },
+        {
+          "name": "policies",
+          "box": [
+            1200,
+            1180,
+            540,
+            210
+          ],
+          "fields": [
+            "policyKey",
+            "revision",
+            "kind"
+          ]
+        },
+        {
+          "name": "promotions",
+          "box": [
+            2070,
+            1180,
+            540,
+            210
+          ],
+          "fields": [
+            "policyId",
+            "couponCode",
+            "committedUses"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "source": "sessions",
+          "target": "users",
+          "label": "userId",
+          "source_cardinality": "0..*",
+          "target_cardinality": "1",
+          "points": [
+            [
+              930,
+              300
+            ],
+            [
+              600,
+              300
+            ]
+          ],
+          "at": [
+            765,
+            262
+          ]
+        },
+        {
+          "source": "customers",
+          "target": "users",
+          "label": "userId · liên kết có proof",
+          "source_cardinality": "0..1",
+          "target_cardinality": "0..1",
+          "points": [
+            [
+              2070,
+              195
+            ],
+            [
+              2070,
+              145
+            ],
+            [
+              330,
+              145
+            ],
+            [
+              330,
+              195
+            ]
+          ],
+          "at": [
+            1200,
+            130
+          ]
+        },
+        {
+          "source": "products",
+          "target": "categories",
+          "label": "categoryIds[]",
+          "source_cardinality": "0..*",
+          "target_cardinality": "0..*",
+          "points": [
+            [
+              930,
+              740
+            ],
+            [
+              600,
+              740
+            ]
+          ],
+          "at": [
+            765,
+            702
+          ]
+        },
+        {
+          "source": "skus",
+          "target": "products",
+          "label": "productId",
+          "source_cardinality": "0..*",
+          "target_cardinality": "1",
+          "points": [
+            [
+              1800,
+              740
+            ],
+            [
+              1470,
+              740
+            ]
+          ],
+          "at": [
+            1635,
+            702
+          ]
+        },
+        {
+          "source": "storeConfig",
+          "target": "policies",
+          "label": "policyBindings[].policyId",
+          "source_cardinality": "0..1",
+          "target_cardinality": "0..*",
+          "points": [
+            [
+              600,
+              1180
+            ],
+            [
+              930,
+              1180
+            ]
+          ],
+          "at": [
+            765,
+            1142
+          ]
+        },
+        {
+          "source": "promotions",
+          "target": "policies",
+          "label": "policyId · immutable rule version",
+          "source_cardinality": "0..*",
+          "target_cardinality": "1",
+          "points": [
+            [
+              1800,
+              1180
+            ],
+            [
+              1470,
+              1180
+            ]
+          ],
+          "at": [
+            1635,
+            1142
+          ]
+        }
+      ]
+    },
+    "orders": {
+      "title": "ERD MongoDB · Giỏ, cam kết đơn và quota",
+      "size": [
+        2400,
+        1470
+      ],
+      "nodes": [
+        {
+          "name": "purchaseRequests",
+          "box": [
+            330,
+            300,
+            540,
+            210
+          ],
+          "fields": [
+            "channel",
+            "orderId",
+            "assignedTo"
+          ]
+        },
+        {
+          "name": "operations",
+          "box": [
+            1200,
+            300,
+            540,
+            210
+          ],
+          "fields": [
+            "scopeKey",
+            "intentKey",
+            "state"
+          ]
+        },
+        {
+          "name": "customers",
+          "box": [
+            2070,
+            300,
+            540,
+            210
+          ],
+          "fields": [
+            "userId",
+            "identityState",
+            "contact"
+          ]
+        },
+        {
+          "name": "carts",
+          "box": [
+            330,
+            740,
+            540,
+            210
+          ],
+          "fields": [
+            "userId",
+            "guestContextKey",
+            "lines"
+          ]
+        },
+        {
+          "name": "orders",
+          "box": [
+            1200,
+            740,
+            540,
+            360
+          ],
+          "fields": [
+            "requestId",
+            "customerId",
+            "revisions",
+            "stageEvents",
+            "commercialAdjustments",
+            "recognitionRevision"
+          ]
+        },
+        {
+          "name": "skus",
+          "box": [
+            2070,
+            740,
+            540,
+            210
+          ],
+          "fields": [
+            "productId",
+            "code",
+            "currentPriceVnd"
+          ]
+        },
+        {
+          "name": "policies",
+          "box": [
+            330,
+            1220,
+            540,
+            210
+          ],
+          "fields": [
+            "policyKey",
+            "revision",
+            "rules"
+          ]
+        },
+        {
+          "name": "couponUsages",
+          "box": [
+            1200,
+            1220,
+            540,
+            210
+          ],
+          "fields": [
+            "orderId",
+            "promotionId",
+            "holdsQuota"
+          ]
+        },
+        {
+          "name": "promotions",
+          "box": [
+            2070,
+            1220,
+            540,
+            210
+          ],
+          "fields": [
+            "policyId",
+            "committedUses",
+            "quotaRevision"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "source": "purchaseRequests",
+          "target": "orders",
+          "label": "orders.requestId",
+          "source_cardinality": "1",
+          "target_cardinality": "0..1",
+          "points": [
+            [
+              600,
+              300
+            ],
+            [
+              740,
+              300
+            ],
+            [
+              740,
+              620
+            ],
+            [
+              930,
+              620
+            ]
+          ],
+          "at": [
+            710,
+            470
+          ]
+        },
+        {
+          "source": "operations",
+          "target": "orders",
+          "label": "operations.orderId",
+          "source_cardinality": "0..*",
+          "target_cardinality": "0..1",
+          "points": [
+            [
+              1200,
+              405
+            ],
+            [
+              1200,
+              560
+            ]
+          ],
+          "at": [
+            1380,
+            488
+          ]
+        },
+        {
+          "source": "customers",
+          "target": "orders",
+          "label": "orders.customerId · có proof",
+          "source_cardinality": "0..1",
+          "target_cardinality": "0..*",
+          "points": [
+            [
+              1800,
+              300
+            ],
+            [
+              1640,
+              300
+            ],
+            [
+              1640,
+              620
+            ],
+            [
+              1470,
+              620
+            ]
+          ],
+          "at": [
+            1830,
+            470
+          ]
+        },
+        {
+          "source": "orders",
+          "target": "skus",
+          "label": "revisions[].lines[].skuId",
+          "source_cardinality": "0..*",
+          "target_cardinality": "1..*",
+          "points": [
+            [
+              1470,
+              740
+            ],
+            [
+              1800,
+              740
+            ]
+          ],
+          "at": [
+            1635,
+            702
+          ]
+        },
+        {
+          "source": "carts",
+          "target": "skus",
+          "label": "lines[].skuId · chưa giữ kho",
+          "source_cardinality": "0..*",
+          "target_cardinality": "0..*",
+          "points": [
+            [
+              330,
+              845
+            ],
+            [
+              330,
+              990
+            ],
+            [
+              2070,
+              990
+            ],
+            [
+              2070,
+              845
+            ]
+          ],
+          "at": [
+            700,
+            952
+          ]
+        },
+        {
+          "source": "orders",
+          "target": "couponUsages",
+          "label": "orderId · lịch sử usage",
+          "source_cardinality": "1",
+          "target_cardinality": "0..*",
+          "points": [
+            [
+              1200,
+              920
+            ],
+            [
+              1200,
+              1115
+            ]
+          ],
+          "at": [
+            1420,
+            1050
+          ]
+        },
+        {
+          "source": "couponUsages",
+          "target": "policies",
+          "label": "policyId",
+          "source_cardinality": "0..*",
+          "target_cardinality": "1",
+          "points": [
+            [
+              930,
+              1220
+            ],
+            [
+              600,
+              1220
+            ]
+          ],
+          "at": [
+            765,
+            1182
+          ]
+        },
+        {
+          "source": "couponUsages",
+          "target": "promotions",
+          "label": "promotionId",
+          "source_cardinality": "0..*",
+          "target_cardinality": "1",
+          "points": [
+            [
+              1470,
+              1220
+            ],
+            [
+              1800,
+              1220
+            ]
+          ],
+          "at": [
+            1635,
+            1182
+          ]
+        }
+      ]
+    },
+    "inventory": {
+      "title": "ERD MongoDB · Kho chung, allocation và chứng từ",
+      "size": [
+        2400,
+        1470
+      ],
+      "nodes": [
+        {
+          "name": "skus",
+          "box": [
+            330,
+            300,
+            540,
+            210
+          ],
+          "fields": [
+            "productId",
+            "code",
+            "state"
+          ]
+        },
+        {
+          "name": "inventory",
+          "box": [
+            1200,
+            300,
+            540,
+            210
+          ],
+          "fields": [
+            "skuId",
+            "q",
+            "r"
+          ]
+        },
+        {
+          "name": "stockMovements",
+          "box": [
+            2070,
+            300,
+            540,
+            210
+          ],
+          "fields": [
+            "skuId",
+            "operationId",
+            "effectKey"
+          ]
+        },
+        {
+          "name": "orders",
+          "box": [
+            330,
+            740,
+            540,
+            210
+          ],
+          "fields": [
+            "currentRevision",
+            "revisions",
+            "version"
+          ]
+        },
+        {
+          "name": "stockReservations",
+          "box": [
+            1200,
+            740,
+            540,
+            210
+          ],
+          "fields": [
+            "orderId",
+            "lineId",
+            "skuId"
+          ]
+        },
+        {
+          "name": "stockDocuments",
+          "box": [
+            2070,
+            740,
+            540,
+            210
+          ],
+          "fields": [
+            "kind",
+            "lines",
+            "appliedOperationId"
+          ]
+        },
+        {
+          "name": "operations",
+          "box": [
+            1200,
+            1220,
+            540,
+            210
+          ],
+          "fields": [
+            "intentKey",
+            "state",
+            "handoffAssessment"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "source": "skus",
+          "target": "inventory",
+          "label": "inventory.skuId UNIQUE",
+          "source_cardinality": "1",
+          "target_cardinality": "0..1",
+          "points": [
+            [
+              600,
+              300
+            ],
+            [
+              930,
+              300
+            ]
+          ],
+          "at": [
+            765,
+            262
+          ]
+        },
+        {
+          "source": "stockMovements",
+          "target": "skus",
+          "label": "skuId · append-only ledger",
+          "source_cardinality": "0..*",
+          "target_cardinality": "1",
+          "points": [
+            [
+              2070,
+              195
+            ],
+            [
+              2070,
+              145
+            ],
+            [
+              330,
+              145
+            ],
+            [
+              330,
+              195
+            ]
+          ],
+          "at": [
+            1200,
+            130
+          ]
+        },
+        {
+          "source": "stockReservations",
+          "target": "orders",
+          "label": "orderId + revision + lineId",
+          "source_cardinality": "0..*",
+          "target_cardinality": "1",
+          "points": [
+            [
+              930,
+              740
+            ],
+            [
+              600,
+              740
+            ]
+          ],
+          "at": [
+            765,
+            702
+          ]
+        },
+        {
+          "source": "stockReservations",
+          "target": "inventory",
+          "label": "qua skuId · cùng balance",
+          "source_cardinality": "0..*",
+          "target_cardinality": "1",
+          "points": [
+            [
+              1200,
+              635
+            ],
+            [
+              1200,
+              405
+            ]
+          ],
+          "at": [
+            1400,
+            520
+          ]
+        },
+        {
+          "source": "stockMovements",
+          "target": "stockDocuments",
+          "label": "documentId · nếu có chứng từ",
+          "source_cardinality": "0..*",
+          "target_cardinality": "0..1",
+          "points": [
+            [
+              2070,
+              405
+            ],
+            [
+              2070,
+              635
+            ]
+          ],
+          "at": [
+            1880,
+            520
+          ]
+        },
+        {
+          "source": "stockReservations",
+          "target": "operations",
+          "label": "operationId",
+          "source_cardinality": "0..*",
+          "target_cardinality": "1",
+          "points": [
+            [
+              1200,
+              845
+            ],
+            [
+              1200,
+              1115
+            ]
+          ],
+          "at": [
+            1400,
+            980
+          ]
+        },
+        {
+          "source": "stockDocuments",
+          "target": "operations",
+          "label": "appliedOperationId",
+          "source_cardinality": "0..*",
+          "target_cardinality": "0..1",
+          "points": [
+            [
+              2070,
+              845
+            ],
+            [
+              2070,
+              1220
+            ],
+            [
+              1470,
+              1220
+            ]
+          ],
+          "at": [
+            1920,
+            1120
+          ]
+        }
+      ]
+    },
+    "money-returns": {
+      "title": "ERD MongoDB · Tiền mock, giao, trả và audit",
+      "size": [
+        2400,
+        1470
+      ],
+      "nodes": [
+        {
+          "name": "orders",
+          "box": [
+            330,
+            300,
+            540,
+            210
+          ],
+          "fields": [
+            "state",
+            "recognitionRevision",
+            "commercialAdjustments"
+          ]
+        },
+        {
+          "name": "payments",
+          "box": [
+            1200,
+            300,
+            540,
+            210
+          ],
+          "fields": [
+            "orderId",
+            "captureConfirmedVnd",
+            "refundPendingVnd"
+          ]
+        },
+        {
+          "name": "shipments",
+          "box": [
+            2070,
+            300,
+            540,
+            210
+          ],
+          "fields": [
+            "orderId",
+            "handoffAt",
+            "codPaymentId"
+          ]
+        },
+        {
+          "name": "returnCases",
+          "box": [
+            330,
+            740,
+            540,
+            210
+          ],
+          "fields": [
+            "orderId",
+            "orderRevision",
+            "lines"
+          ]
+        },
+        {
+          "name": "refunds",
+          "box": [
+            1200,
+            740,
+            540,
+            210
+          ],
+          "fields": [
+            "paymentId",
+            "returnCaseId",
+            "budgetBucket"
+          ]
+        },
+        {
+          "name": "moneyEvents",
+          "box": [
+            2070,
+            740,
+            540,
+            210
+          ],
+          "fields": [
+            "paymentId",
+            "recordType",
+            "economicKey"
+          ]
+        },
+        {
+          "name": "stockDocuments",
+          "box": [
+            330,
+            1220,
+            540,
+            210
+          ],
+          "fields": [
+            "kind",
+            "returnCaseId",
+            "lines"
+          ]
+        },
+        {
+          "name": "operations",
+          "box": [
+            1200,
+            1220,
+            540,
+            210
+          ],
+          "fields": [
+            "intentKey",
+            "reconcileLines",
+            "state"
+          ]
+        },
+        {
+          "name": "auditLogs",
+          "box": [
+            2070,
+            1220,
+            540,
+            210
+          ],
+          "fields": [
+            "operationId",
+            "action",
+            "changes"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "source": "payments",
+          "target": "orders",
+          "label": "orderId · không unique",
+          "source_cardinality": "0..*",
+          "target_cardinality": "1",
+          "points": [
+            [
+              930,
+              300
+            ],
+            [
+              600,
+              300
+            ]
+          ],
+          "at": [
+            765,
+            262
+          ]
+        },
+        {
+          "source": "shipments",
+          "target": "orders",
+          "label": "orderId UNIQUE · core không split",
+          "source_cardinality": "0..1",
+          "target_cardinality": "1",
+          "points": [
+            [
+              2070,
+              195
+            ],
+            [
+              2070,
+              145
+            ],
+            [
+              330,
+              145
+            ],
+            [
+              330,
+              195
+            ]
+          ],
+          "at": [
+            1200,
+            130
+          ]
+        },
+        {
+          "source": "refunds",
+          "target": "payments",
+          "label": "paymentId · trần C−Rf−P",
+          "source_cardinality": "0..*",
+          "target_cardinality": "1",
+          "points": [
+            [
+              1200,
+              635
+            ],
+            [
+              1200,
+              405
+            ]
+          ],
+          "at": [
+            1400,
+            520
+          ]
+        },
+        {
+          "source": "refunds",
+          "target": "returnCases",
+          "label": "returnCaseId · nếu hậu mãi",
+          "source_cardinality": "0..*",
+          "target_cardinality": "0..1",
+          "points": [
+            [
+              930,
+              740
+            ],
+            [
+              600,
+              740
+            ]
+          ],
+          "at": [
+            765,
+            702
+          ]
+        },
+        {
+          "source": "moneyEvents",
+          "target": "payments",
+          "label": "paymentId",
+          "source_cardinality": "0..*",
+          "target_cardinality": "1",
+          "points": [
+            [
+              2070,
+              635
+            ],
+            [
+              1650,
+              635
+            ],
+            [
+              1650,
+              405
+            ],
+            [
+              1470,
+              405
+            ]
+          ],
+          "at": [
+            1870,
+            520
+          ]
+        },
+        {
+          "source": "moneyEvents",
+          "target": "refunds",
+          "label": "refundId · nếu hoàn",
+          "source_cardinality": "0..*",
+          "target_cardinality": "0..1",
+          "points": [
+            [
+              1800,
+              740
+            ],
+            [
+              1470,
+              740
+            ]
+          ],
+          "at": [
+            1635,
+            702
+          ]
+        },
+        {
+          "source": "stockDocuments",
+          "target": "returnCases",
+          "label": "returnCaseId · return_receipt",
+          "source_cardinality": "0..*",
+          "target_cardinality": "0..1",
+          "points": [
+            [
+              330,
+              1115
+            ],
+            [
+              330,
+              845
+            ]
+          ],
+          "at": [
+            550,
+            980
+          ]
+        },
+        {
+          "source": "operations",
+          "target": "refunds",
+          "label": "refunds.operationId UNIQUE",
+          "source_cardinality": "1",
+          "target_cardinality": "0..1",
+          "points": [
+            [
+              1200,
+              1115
+            ],
+            [
+              1200,
+              845
+            ]
+          ],
+          "at": [
+            1410,
+            980
+          ]
+        },
+        {
+          "source": "auditLogs",
+          "target": "operations",
+          "label": "operationId · có thể null",
+          "source_cardinality": "0..*",
+          "target_cardinality": "0..1",
+          "points": [
+            [
+              1800,
+              1220
+            ],
+            [
+              1470,
+              1220
+            ]
+          ],
+          "at": [
+            1635,
+            1182
+          ]
+        }
+      ]
+    }
+  },
+  "classes": {
+    "title": "Class Diagram · Domain core MODEVA",
+    "size": [
+      3000,
+      1900
+    ],
+    "nodes": [
+      {
+        "name": "OrderCoordinator",
+        "source": null,
+        "box": [
+          390,
+          320,
+          550,
+          300
+        ],
+        "fields": [],
+        "methods": [
+          "+ commitOrder(intent): Result",
+          "+ amendOrCancel(intent): Result"
+        ],
+        "stereotype": "application service"
+      },
+      {
+        "name": "Order",
+        "source": "orders",
+        "box": [
+          1130,
+          320,
+          550,
+          300
+        ],
+        "fields": [
+          "state",
+          "currentRevision",
+          "version"
+        ],
+        "methods": [
+          "+ appendRevision(consent)",
+          "+ transition(evidence, expectedVersion)"
+        ],
+        "stereotype": "aggregate"
+      },
+      {
+        "name": "OrderRevision",
+        "source": "@OrderRevision",
+        "box": [
+          1870,
+          320,
+          550,
+          300
+        ],
+        "fields": [
+          "revision",
+          "pricing",
+          "address"
+        ],
+        "methods": [
+          "+ validateSnapshot()",
+          "+ freezeOnCommit()"
+        ],
+        "stereotype": "immutable value object"
+      },
+      {
+        "name": "OrderLine",
+        "source": "@OrderLine",
+        "box": [
+          2610,
+          320,
+          550,
+          300
+        ],
+        "fields": [
+          "lineId",
+          "skuId",
+          "qty"
+        ],
+        "methods": [
+          "+ validateSkuAndAmounts()"
+        ],
+        "stereotype": "value object"
+      },
+      {
+        "name": "Operation",
+        "source": "operations",
+        "box": [
+          390,
+          930,
+          550,
+          300
+        ],
+        "fields": [
+          "scopeKey",
+          "intentKey",
+          "state"
+        ],
+        "methods": [
+          "+ matchInputOrConflict()",
+          "+ recoverKnownResult()"
+        ],
+        "stereotype": "entity"
+      },
+      {
+        "name": "ReturnCase",
+        "source": "returnCases",
+        "box": [
+          1130,
+          930,
+          550,
+          300
+        ],
+        "fields": [
+          "orderId",
+          "eligibility",
+          "lines"
+        ],
+        "methods": [
+          "+ assessEligibility(policy)",
+          "+ recordInspection(evidence)"
+        ],
+        "stereotype": "aggregate"
+      },
+      {
+        "name": "Payment",
+        "source": "payments",
+        "box": [
+          1870,
+          930,
+          550,
+          300
+        ],
+        "fields": [
+          "captureConfirmedVnd",
+          "refundConfirmedVnd",
+          "refundPendingVnd"
+        ],
+        "methods": [
+          "+ reserveRefundBudget(amount)",
+          "+ confirmPosting(source)"
+        ],
+        "stereotype": "aggregate"
+      },
+      {
+        "name": "Refund",
+        "source": "refunds",
+        "box": [
+          2610,
+          930,
+          550,
+          300
+        ],
+        "fields": [
+          "amountVnd",
+          "sourceState",
+          "budgetBucket"
+        ],
+        "methods": [
+          "+ approve(authority)",
+          "+ reconcileSourceAndPosting()"
+        ],
+        "stereotype": "entity"
+      },
+      {
+        "name": "Policy",
+        "source": "policies",
+        "box": [
+          390,
+          1540,
+          550,
+          300
+        ],
+        "fields": [
+          "policyKey",
+          "revision",
+          "rules"
+        ],
+        "methods": [
+          "+ validateForKind()"
+        ],
+        "stereotype": "immutable entity"
+      },
+      {
+        "name": "Promotion",
+        "source": "promotions",
+        "box": [
+          1130,
+          1540,
+          550,
+          300
+        ],
+        "fields": [
+          "policyId",
+          "committedUses",
+          "quotaRevision"
+        ],
+        "methods": [
+          "+ claimQuota(identity)",
+          "+ restoreUsage(evidence)"
+        ],
+        "stereotype": "aggregate"
+      },
+      {
+        "name": "InventoryBalance",
+        "source": "inventory",
+        "box": [
+          1870,
+          1540,
+          550,
+          300
+        ],
+        "fields": [
+          "skuId",
+          "q",
+          "r"
+        ],
+        "methods": [
+          "+ available(): Qty",
+          "+ applyAuthorizedEffect(effect)"
+        ],
+        "stereotype": "aggregate"
+      },
+      {
+        "name": "StockReservation",
+        "source": "stockReservations",
+        "box": [
+          2610,
+          1540,
+          550,
+          300
+        ],
+        "fields": [
+          "held",
+          "released",
+          "issued"
+        ],
+        "methods": [
+          "+ releaseBeforeIssue(qty)",
+          "+ issueWithEvidence(qty)"
+        ],
+        "stereotype": "entity"
+      }
+    ],
+    "relations": [
+      {
+        "kind": "dependency",
+        "source": "OrderCoordinator",
+        "target": "Order",
+        "label": "điều phối use case",
+        "source_cardinality": "",
+        "target_cardinality": "",
+        "points": [
+          [
+            665,
+            320
+          ],
+          [
+            855,
+            320
+          ]
+        ],
+        "at": [
+          760,
+          275
+        ]
+      },
+      {
+        "kind": "composition",
+        "source": "Order",
+        "target": "OrderRevision",
+        "label": "revisions",
+        "source_cardinality": "1",
+        "target_cardinality": "1..*",
+        "points": [
+          [
+            1405,
+            320
+          ],
+          [
+            1595,
+            320
+          ]
+        ],
+        "at": [
+          1500,
+          275
+        ]
+      },
+      {
+        "kind": "composition",
+        "source": "OrderRevision",
+        "target": "OrderLine",
+        "label": "lines",
+        "source_cardinality": "1",
+        "target_cardinality": "1..*",
+        "points": [
+          [
+            2145,
+            320
+          ],
+          [
+            2335,
+            320
+          ]
+        ],
+        "at": [
+          2240,
+          275
+        ]
+      },
+      {
+        "kind": "dependency",
+        "source": "OrderCoordinator",
+        "target": "Operation",
+        "label": "intent / recovery",
+        "source_cardinality": "",
+        "target_cardinality": "",
+        "points": [
+          [
+            390,
+            470
+          ],
+          [
+            390,
+            780
+          ]
+        ],
+        "at": [
+          590,
+          625
+        ]
+      },
+      {
+        "kind": "association",
+        "source": "Order",
+        "target": "ReturnCase",
+        "label": "đơn gốc",
+        "source_cardinality": "1",
+        "target_cardinality": "0..*",
+        "points": [
+          [
+            1130,
+            470
+          ],
+          [
+            1130,
+            780
+          ]
+        ],
+        "at": [
+          1310,
+          625
+        ]
+      },
+      {
+        "kind": "association",
+        "source": "Order",
+        "target": "Payment",
+        "label": "nghĩa vụ thu",
+        "source_cardinality": "1",
+        "target_cardinality": "0..*",
+        "points": [
+          [
+            1405,
+            410
+          ],
+          [
+            1480,
+            410
+          ],
+          [
+            1480,
+            625
+          ],
+          [
+            1870,
+            625
+          ],
+          [
+            1870,
+            780
+          ]
+        ],
+        "at": [
+          1675,
+          585
+        ]
+      },
+      {
+        "kind": "association",
+        "source": "Payment",
+        "target": "Refund",
+        "label": "hoàn từ khoản gốc",
+        "source_cardinality": "1",
+        "target_cardinality": "0..*",
+        "points": [
+          [
+            2145,
+            930
+          ],
+          [
+            2335,
+            930
+          ]
+        ],
+        "at": [
+          2240,
+          885
+        ]
+      },
+      {
+        "kind": "association",
+        "source": "Promotion",
+        "target": "Policy",
+        "label": "policyId",
+        "source_cardinality": "0..*",
+        "target_cardinality": "1",
+        "points": [
+          [
+            855,
+            1540
+          ],
+          [
+            665,
+            1540
+          ]
+        ],
+        "at": [
+          760,
+          1495
+        ]
+      },
+      {
+        "kind": "association",
+        "source": "StockReservation",
+        "target": "InventoryBalance",
+        "label": "qua skuId",
+        "source_cardinality": "0..*",
+        "target_cardinality": "1",
+        "points": [
+          [
+            2335,
+            1540
+          ],
+          [
+            2145,
+            1540
+          ]
+        ],
+        "at": [
+          2240,
+          1495
+        ]
+      }
+    ]
+  }
+}

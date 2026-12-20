@@ -1,0 +1,62 @@
+%% Generated selected ERD from JSON; PNG/SVG drawn by repository renderer.
+erDiagram
+  users {
+    ObjectId _id PK
+    String loginKey
+    RoleGrant__ grants
+    Int64 authVersion
+  }
+  sessions {
+    ObjectId _id PK
+    ObjectId userId
+    Date_ revokedAt
+    Int64 authVersion
+  }
+  customers {
+    ObjectId _id PK
+    ObjectId_ userId
+    Contact contact
+    Address__ addresses
+  }
+  categories {
+    ObjectId _id PK
+    ObjectId_ parentId
+    String slug
+    enum state
+  }
+  products {
+    ObjectId _id PK
+    ObjectId__ categoryIds
+    Media__ media
+    SizeGuide_ sizeGuide
+  }
+  skus {
+    ObjectId _id PK
+    ObjectId productId
+    String code
+    String sizeCode
+  }
+  storeConfig {
+    ObjectId _id PK
+    enum storeCode
+    PolicyBinding__ policyBindings
+    Int64 version
+  }
+  policies {
+    ObjectId _id PK
+    String policyKey
+    Int64 revision
+    enum kind
+  }
+  promotions {
+    ObjectId _id PK
+    ObjectId policyId
+    String_ couponCode
+    Int64 committedUses
+  }
+  sessions }o--|| users : "userId"
+  customers |o--o| users : "userId · liên kết có proof"
+  products }o--o{ categories : "categoryIds[]"
+  skus }o--|| products : "productId"
+  storeConfig |o--o{ policies : "policyBindings[].policyId"
+  promotions }o--|| policies : "policyId · immutable rule version"

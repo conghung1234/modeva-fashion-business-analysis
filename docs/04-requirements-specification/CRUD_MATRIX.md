@@ -70,3 +70,25 @@ C/R/U/D của handler có thể là tác động hệ thống dưới yêu cầu
 | Report/Export | Chỉ snapshot/artifact được phép, cùng grain/filter/definition/as-of/coverage và field scope, không sửa nguồn để khớp tổng |
 
 Ma trận có đủ41 FR/46 khái niệm, phần fullscope/conditional vẫn được ghi chứ không đang triển khai. Ma trận không tự chứng minh có thao tác nào cho mọi người hoặc đủ recovery; phải đối chiếu FRD/các OQ và Role & Permission Matrix trước baseline. Implementation/test/UAT/gate8 Not Run.
+
+## Refinement P06-02 — tác động lên MongoDB core
+
+**MÔ PHỎNG / Proposed.** Bảng41 FR/46 khái niệm phía trên giữ nguyên nguồn phân tích. [Thiết kế MongoDB](../06-system-design/DATABASE_DESIGN.md) và [field dictionary](../06-system-design/DATA_DICTIONARY.md) phân biệt collection/entry nhúng/query dẫn xuất; không là collection permission hoặc DDL đã chạy. Mapping đầy đủ46 khái niệm được ghi tại thiết kế, không ép một khái niệm thành một collection.
+
+| Nhóm use case core | C | R | U | D (path cụ thể) | Guard / transaction |
+|---|---|---|---|---|---|
+| Tài khoản/phiên | users, sessions, customers | users, sessions, customers, policies, storeConfig | users, sessions, customers, storeConfig | — | Own/proof, registration chỉ Customer; revoke server, không purge lịch sử. |
+| Danh mục/giá/policy | categories, products, skus, policies, promotions | categories, products, skus, policies, storeConfig | categories, products, skus, promotions, storeConfig | — | Chỉ capability phù hợp; policy immutable tạo bản mới, không set kho từ SKU form. |
+| Giỏ/request | carts, purchaseRequests | carts, skus, products, policies, promotions | carts, purchaseRequests | carts.lines[] | Chỉ nháp đúng owner; D entry giỏ, không xóa parent giao dịch. |
+| Cam kết đơn | orders, stockReservations, stockMovements, couponUsages, operations, auditLogs | purchaseRequests, carts, skus, inventory, promotions, policies, users, storeConfig | inventory, promotions, purchaseRequests, operations, storeConfig | — | Cùng session transaction tất cả SKU/quota/đơn/snapshot; query lỗi/thiếu rule thì rollback/chờ. |
+| Sửa/hủy/bàn giao | operations, stockMovements, auditLogs | orders, stockReservations, inventory, shipments, policies, users, storeConfig | orders, inventory, stockReservations, couponUsages, promotions, operations, shipments, storeConfig | — | Lock/version parent order; sửa append revision; nhả trước xuất chỉ R; đã/may-have-left không nhả mù. |
+| Nguồn thu/giao/COD | payments, moneyEvents, shipments, operations, auditLogs | orders, payments, shipments, policies, storeConfig | payments, shipments, orders, operations, storeConfig | — | Source receipt không là posting; order/handoff update đi qua cùng coordinator, no HTTP trong DB transaction. |
+| Nhận/kiểm/kiểm kê | stockDocuments, stockMovements, operations, auditLogs | stockDocuments, inventory, returnCases, orders, policies, storeConfig | stockDocuments, inventory, returnCases, operations, storeConfig | — | Receive/inspect/apply riêng; adjustment quyền/nguồn/bản; ledger append-only. |
+| Trả hàng core | returnCases, operations, auditLogs | orders, returnCases, stockDocuments, policies, storeConfig | returnCases, operations, storeConfig | — | Ghi cả rejected; aggregate qty trên order lock, không tự refund hoặc cộng Q. |
+| Nhận thực hiện/ghi hoàn | refunds, moneyEvents, operations, auditLogs | payments, refunds, returnCases, policies, users, storeConfig | payments, refunds, operations, storeConfig | — | Serialize payment budget C−Rf−P; confirmed/posting unknown giữ P, không chạy lại intent mới. |
+| Đối soát/tranh lệch | operations, moneyEvents, auditLogs | payments, refunds, moneyEvents, shipments, stockMovements, policies, storeConfig | operations, payments, refunds, shipments, storeConfig | — | Correction là event mới; nguồn chưa rõ giữ work/unknown, không ép totals. |
+| Grant/công việc | operations, auditLogs | users, sessions, operations, policies, storeConfig | users, sessions, operations, orders, purchaseRequests, storeConfig | — | Đúng authority/personKey/reviewer, subset ORD; assignee không cấp business approval. |
+| Báo cáo core | — | orders, payments, refunds, moneyEvents, inventory, stockMovements, returnCases, stockDocuments, policies, auditLogs | — | — | Read-only scope/definition/kỳ/as-of/coverage; không DB query đã chạy ở P06-02. |
+| Khởi tạo cấu hình sau gate8 | storeConfig | policies | — | — | Chỉ môi trường mới/seed có quyền, chưa chạy ở P06-02; một doc MODEVA_MAIN. |
+
+C/U còn bao gồm audit/operation phù hợp, không bắt mọi truy vấn tạo event. Policies/stockMovements/moneyEvents/auditLogs append-only, không U/D lịch sử. U orders gồm append revision/stageEvents/commercialAdjustments có nguồn; không sửa snapshot đã consent. D carts.lines[] chỉ xóa entry nháp của own context; không delete transaction parent. Full exchange/stacking/NCC/PO/wishlist/review/alert/export và conditional notification giữ backlog gốc, không thêm storage giả để gọi đủ core.

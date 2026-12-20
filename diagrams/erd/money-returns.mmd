@@ -1,0 +1,65 @@
+%% Generated selected ERD from JSON; PNG/SVG drawn by repository renderer.
+erDiagram
+  orders {
+    ObjectId _id PK
+    enum state
+    Int64_ recognitionRevision
+    CommercialAdjustment__ commercialAdjustments
+  }
+  payments {
+    ObjectId _id PK
+    ObjectId orderId
+    MoneyVND captureConfirmedVnd
+    MoneyVND refundPendingVnd
+  }
+  shipments {
+    ObjectId _id PK
+    ObjectId orderId
+    Date_ handoffAt
+    ObjectId_ codPaymentId
+  }
+  returnCases {
+    ObjectId _id PK
+    ObjectId orderId
+    Int64 orderRevision
+    ReturnLine__ lines
+  }
+  refunds {
+    ObjectId _id PK
+    ObjectId paymentId
+    ObjectId_ returnCaseId
+    enum budgetBucket
+  }
+  moneyEvents {
+    ObjectId _id PK
+    ObjectId paymentId
+    enum recordType
+    String economicKey
+  }
+  stockDocuments {
+    ObjectId _id PK
+    enum kind
+    ObjectId_ returnCaseId
+    StockDocLine__ lines
+  }
+  operations {
+    ObjectId _id PK
+    String intentKey
+    ReconcileLine__ reconcileLines
+    enum state
+  }
+  auditLogs {
+    ObjectId _id PK
+    ObjectId_ operationId
+    String action
+    Change__ changes
+  }
+  payments }o--|| orders : "orderId · không unique"
+  shipments |o--|| orders : "orderId UNIQUE · core không split"
+  refunds }o--|| payments : "paymentId · trần C−Rf−P"
+  refunds }o--o| returnCases : "returnCaseId · nếu hậu mãi"
+  moneyEvents }o--|| payments : "paymentId"
+  moneyEvents }o--o| refunds : "refundId · nếu hoàn"
+  stockDocuments }o--o| returnCases : "returnCaseId · return_receipt"
+  operations ||--o| refunds : "refunds.operationId UNIQUE"
+  auditLogs }o--o| operations : "operationId · có thể null"

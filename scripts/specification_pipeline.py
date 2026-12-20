@@ -289,6 +289,9 @@ C/R/U/D của handler có thể là tác động hệ thống dưới yêu cầu
 
 Ma trận có đủ41 FR/46 khái niệm, phần fullscope/conditional vẫn được ghi chứ không đang triển khai. Ma trận không tự chứng minh có thao tác nào cho mọi người hoặc đủ recovery; phải đối chiếu FRD/các OQ và Role & Permission Matrix trước baseline. Implementation/test/UAT/gate8 Not Run.
 '''
+    if (ROOT/'docs/06-system-design/mongo-data-model.json').is_file():
+        from data_design_pipeline import crud_appendix
+        text+=crud_appendix()
     return text
 
 

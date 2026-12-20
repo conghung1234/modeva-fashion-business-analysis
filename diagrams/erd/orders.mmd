@@ -1,0 +1,67 @@
+%% Generated selected ERD from JSON; PNG/SVG drawn by repository renderer.
+erDiagram
+  purchaseRequests {
+    ObjectId _id PK
+    enum channel
+    ObjectId_ orderId
+    ObjectId_ assignedTo
+  }
+  operations {
+    ObjectId _id PK
+    String scopeKey
+    String intentKey
+    enum state
+  }
+  customers {
+    ObjectId _id PK
+    ObjectId_ userId
+    enum identityState
+    Contact contact
+  }
+  carts {
+    ObjectId _id PK
+    ObjectId_ userId
+    String_ guestContextKey
+    DraftLine__ lines
+  }
+  orders {
+    ObjectId _id PK
+    ObjectId requestId
+    ObjectId_ customerId
+    OrderRevision__ revisions
+    StageEvent__ stageEvents
+    CommercialAdjustment__ commercialAdjustments
+    Int64_ recognitionRevision
+  }
+  skus {
+    ObjectId _id PK
+    ObjectId productId
+    String code
+    MoneyVND currentPriceVnd
+  }
+  policies {
+    ObjectId _id PK
+    String policyKey
+    Int64 revision
+    PolicyRules_ rules
+  }
+  couponUsages {
+    ObjectId _id PK
+    ObjectId orderId
+    ObjectId promotionId
+    Bool holdsQuota
+  }
+  promotions {
+    ObjectId _id PK
+    ObjectId policyId
+    Int64 committedUses
+    Int64 quotaRevision
+  }
+  purchaseRequests ||--o| orders : "orders.requestId"
+  operations }o--o| orders : "operations.orderId"
+  customers |o--o{ orders : "orders.customerId · có proof"
+  orders }o--|{ skus : "revisions[].lines[].skuId"
+  carts }o--o{ skus : "lines[].skuId · chưa giữ kho"
+  orders ||--o{ couponUsages : "orderId · lịch sử usage"
+  couponUsages }o--|| policies : "policyId"
+  couponUsages }o--|| promotions : "promotionId"

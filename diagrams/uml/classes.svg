@@ -1,0 +1,180 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3000" height="1900" viewBox="0 0 3000 1900"><title>Class Diagram · Domain core MODEVA</title><rect width="3000" height="1900" fill="white"/>
+<text x="1500.0" y="42.0" font-family="Segoe UI,sans-serif" font-size="30" font-weight="700" text-anchor="middle" dominant-baseline="central">Class Diagram · Domain core MODEVA</text>
+<text x="1500.0" y="86.0" font-family="Segoe UI,sans-serif" font-size="21" font-weight="400" text-anchor="middle" dominant-baseline="central">MÔ PHỎNG · Proposed · Thiết kế, chưa code hoặc chạy database</text>
+<polyline points="665,320 855,320" fill="none" stroke="black" stroke-width="2" stroke-dasharray="8 7"/>
+<polyline points="841,327 855,320 841,313" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="1405,320 1595,320" fill="none" stroke="black" stroke-width="2"/>
+<polygon points="1405,320 1418,327 1431,320 1418,313" fill="black" stroke="black" stroke-width="2"/>
+<polyline points="2145,320 2335,320" fill="none" stroke="black" stroke-width="2"/>
+<polygon points="2145,320 2158,327 2171,320 2158,313" fill="black" stroke="black" stroke-width="2"/>
+<polyline points="390,470 390,780" fill="none" stroke="black" stroke-width="2" stroke-dasharray="8 7"/>
+<polyline points="383,766 390,780 397,766" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="1130,470 1130,780" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="1405,410 1480,410 1480,625 1870,625 1870,780" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="2145,930 2335,930" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="855,1540 665,1540" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="2335,1540 2145,1540" fill="none" stroke="black" stroke-width="2"/>
+<rect x="115.0" y="170.0" width="550" height="300" rx="0" fill="#f8fafc" stroke="black" stroke-width="2"/>
+<text x="390" y="198.0" font-family="Segoe UI,sans-serif" font-size="25" font-weight="700" text-anchor="middle" dominant-baseline="central">OrderCoordinator</text>
+<text x="390" y="229.0" font-family="Segoe UI,sans-serif" font-size="17" font-weight="400" text-anchor="middle" dominant-baseline="central">«application service»</text>
+<polyline points="115.0,250.0 665.0,250.0" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="115.0,372.0 665.0,372.0" fill="none" stroke="black" stroke-width="2"/>
+<text x="390" y="400.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">+ commitOrder(intent): Result</text>
+<text x="390" y="429.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">+ amendOrCancel(intent): Result</text>
+<rect x="855.0" y="170.0" width="550" height="300" rx="0" fill="#f8fafc" stroke="black" stroke-width="2"/>
+<text x="1130" y="198.0" font-family="Segoe UI,sans-serif" font-size="25" font-weight="700" text-anchor="middle" dominant-baseline="central">Order</text>
+<text x="1130" y="229.0" font-family="Segoe UI,sans-serif" font-size="17" font-weight="400" text-anchor="middle" dominant-baseline="central">«aggregate»</text>
+<polyline points="855.0,250.0 1405.0,250.0" fill="none" stroke="black" stroke-width="2"/>
+<text x="1130" y="276.0" font-family="Segoe UI,sans-serif" font-size="20" font-weight="400" text-anchor="middle" dominant-baseline="central">state: enum</text>
+<text x="1130" y="304.0" font-family="Segoe UI,sans-serif" font-size="20" font-weight="400" text-anchor="middle" dominant-baseline="central">currentRevision: Int64</text>
+<text x="1130" y="332.0" font-family="Segoe UI,sans-serif" font-size="20" font-weight="400" text-anchor="middle" dominant-baseline="central">version: Int64</text>
+<polyline points="855.0,372.0 1405.0,372.0" fill="none" stroke="black" stroke-width="2"/>
+<text x="1130" y="400.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">+ appendRevision(consent)</text>
+<text x="1130" y="429.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">+ transition(evidence, expectedVersion)</text>
+<rect x="1595.0" y="170.0" width="550" height="300" rx="0" fill="#f8fafc" stroke="black" stroke-width="2"/>
+<text x="1870" y="198.0" font-family="Segoe UI,sans-serif" font-size="25" font-weight="700" text-anchor="middle" dominant-baseline="central">OrderRevision</text>
+<text x="1870" y="229.0" font-family="Segoe UI,sans-serif" font-size="17" font-weight="400" text-anchor="middle" dominant-baseline="central">«immutable value object»</text>
+<polyline points="1595.0,250.0 2145.0,250.0" fill="none" stroke="black" stroke-width="2"/>
+<text x="1870" y="276.0" font-family="Segoe UI,sans-serif" font-size="20" font-weight="400" text-anchor="middle" dominant-baseline="central">revision: Int64</text>
+<text x="1870" y="304.0" font-family="Segoe UI,sans-serif" font-size="20" font-weight="400" text-anchor="middle" dominant-baseline="central">pricing: PriceSnapshot</text>
+<text x="1870" y="332.0" font-family="Segoe UI,sans-serif" font-size="20" font-weight="400" text-anchor="middle" dominant-baseline="central">address: OrderAddress?</text>
+<polyline points="1595.0,372.0 2145.0,372.0" fill="none" stroke="black" stroke-width="2"/>
+<text x="1870" y="400.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">+ validateSnapshot()</text>
+<text x="1870" y="429.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">+ freezeOnCommit()</text>
+<rect x="2335.0" y="170.0" width="550" height="300" rx="0" fill="#f8fafc" stroke="black" stroke-width="2"/>
+<text x="2610" y="198.0" font-family="Segoe UI,sans-serif" font-size="25" font-weight="700" text-anchor="middle" dominant-baseline="central">OrderLine</text>
+<text x="2610" y="229.0" font-family="Segoe UI,sans-serif" font-size="17" font-weight="400" text-anchor="middle" dominant-baseline="central">«value object»</text>
+<polyline points="2335.0,250.0 2885.0,250.0" fill="none" stroke="black" stroke-width="2"/>
+<text x="2610" y="276.0" font-family="Segoe UI,sans-serif" font-size="20" font-weight="400" text-anchor="middle" dominant-baseline="central">lineId: String</text>
+<text x="2610" y="304.0" font-family="Segoe UI,sans-serif" font-size="20" font-weight="400" text-anchor="middle" dominant-baseline="central">skuId: ObjectId</text>
+<text x="2610" y="332.0" font-family="Segoe UI,sans-serif" font-size="20" font-weight="400" text-anchor="middle" dominant-baseline="central">qty: Qty</text>
+<polyline points="2335.0,372.0 2885.0,372.0" fill="none" stroke="black" stroke-width="2"/>
+<text x="2610" y="400.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">+ validateSkuAndAmounts()</text>
+<rect x="115.0" y="780.0" width="550" height="300" rx="0" fill="#f8fafc" stroke="black" stroke-width="2"/>
+<text x="390" y="808.0" font-family="Segoe UI,sans-serif" font-size="25" font-weight="700" text-anchor="middle" dominant-baseline="central">Operation</text>
+<text x="390" y="839.0" font-family="Segoe UI,sans-serif" font-size="17" font-weight="400" text-anchor="middle" dominant-baseline="central">«entity»</text>
+<polyline points="115.0,860.0 665.0,860.0" fill="none" stroke="black" stroke-width="2"/>
+<text x="390" y="886.0" font-family="Segoe UI,sans-serif" font-size="20" font-weight="400" text-anchor="middle" dominant-baseline="central">scopeKey: String</text>
+<text x="390" y="914.0" font-family="Segoe UI,sans-serif" font-size="20" font-weight="400" text-anchor="middle" dominant-baseline="central">intentKey: String</text>
+<text x="390" y="942.0" font-family="Segoe UI,sans-serif" font-size="20" font-weight="400" text-anchor="middle" dominant-baseline="central">state: enum</text>
+<polyline points="115.0,982.0 665.0,982.0" fill="none" stroke="black" stroke-width="2"/>
+<text x="390" y="1010.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">+ matchInputOrConflict()</text>
+<text x="390" y="1039.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">+ recoverKnownResult()</text>
+<rect x="855.0" y="780.0" width="550" height="300" rx="0" fill="#f8fafc" stroke="black" stroke-width="2"/>
+<text x="1130" y="808.0" font-family="Segoe UI,sans-serif" font-size="25" font-weight="700" text-anchor="middle" dominant-baseline="central">ReturnCase</text>
+<text x="1130" y="839.0" font-family="Segoe UI,sans-serif" font-size="17" font-weight="400" text-anchor="middle" dominant-baseline="central">«aggregate»</text>
+<polyline points="855.0,860.0 1405.0,860.0" fill="none" stroke="black" stroke-width="2"/>
+<text x="1130" y="886.0" font-family="Segoe UI,sans-serif" font-size="20" font-weight="400" text-anchor="middle" dominant-baseline="central">orderId: ObjectId</text>
+<text x="1130" y="914.0" font-family="Segoe UI,sans-serif" font-size="20" font-weight="400" text-anchor="middle" dominant-baseline="central">eligibility: enum</text>
+<text x="1130" y="942.0" font-family="Segoe UI,sans-serif" font-size="20" font-weight="400" text-anchor="middle" dominant-baseline="central">lines: ReturnLine[]</text>
+<polyline points="855.0,982.0 1405.0,982.0" fill="none" stroke="black" stroke-width="2"/>
+<text x="1130" y="1010.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">+ assessEligibility(policy)</text>
+<text x="1130" y="1039.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">+ recordInspection(evidence)</text>
+<rect x="1595.0" y="780.0" width="550" height="300" rx="0" fill="#f8fafc" stroke="black" stroke-width="2"/>
+<text x="1870" y="808.0" font-family="Segoe UI,sans-serif" font-size="25" font-weight="700" text-anchor="middle" dominant-baseline="central">Payment</text>
+<text x="1870" y="839.0" font-family="Segoe UI,sans-serif" font-size="17" font-weight="400" text-anchor="middle" dominant-baseline="central">«aggregate»</text>
+<polyline points="1595.0,860.0 2145.0,860.0" fill="none" stroke="black" stroke-width="2"/>
+<text x="1870" y="886.0" font-family="Segoe UI,sans-serif" font-size="20" font-weight="400" text-anchor="middle" dominant-baseline="central">captureConfirmedVnd: MoneyVND</text>
+<text x="1870" y="914.0" font-family="Segoe UI,sans-serif" font-size="20" font-weight="400" text-anchor="middle" dominant-baseline="central">refundConfirmedVnd: MoneyVND</text>
+<text x="1870" y="942.0" font-family="Segoe UI,sans-serif" font-size="20" font-weight="400" text-anchor="middle" dominant-baseline="central">refundPendingVnd: MoneyVND</text>
+<polyline points="1595.0,982.0 2145.0,982.0" fill="none" stroke="black" stroke-width="2"/>
+<text x="1870" y="1010.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">+ reserveRefundBudget(amount)</text>
+<text x="1870" y="1039.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">+ confirmPosting(source)</text>
+<rect x="2335.0" y="780.0" width="550" height="300" rx="0" fill="#f8fafc" stroke="black" stroke-width="2"/>
+<text x="2610" y="808.0" font-family="Segoe UI,sans-serif" font-size="25" font-weight="700" text-anchor="middle" dominant-baseline="central">Refund</text>
+<text x="2610" y="839.0" font-family="Segoe UI,sans-serif" font-size="17" font-weight="400" text-anchor="middle" dominant-baseline="central">«entity»</text>
+<polyline points="2335.0,860.0 2885.0,860.0" fill="none" stroke="black" stroke-width="2"/>
+<text x="2610" y="886.0" font-family="Segoe UI,sans-serif" font-size="20" font-weight="400" text-anchor="middle" dominant-baseline="central">amountVnd: MoneyVND</text>
+<text x="2610" y="914.0" font-family="Segoe UI,sans-serif" font-size="20" font-weight="400" text-anchor="middle" dominant-baseline="central">sourceState: enum</text>
+<text x="2610" y="942.0" font-family="Segoe UI,sans-serif" font-size="20" font-weight="400" text-anchor="middle" dominant-baseline="central">budgetBucket: enum</text>
+<polyline points="2335.0,982.0 2885.0,982.0" fill="none" stroke="black" stroke-width="2"/>
+<text x="2610" y="1010.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">+ approve(authority)</text>
+<text x="2610" y="1039.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">+ reconcileSourceAndPosting()</text>
+<rect x="115.0" y="1390.0" width="550" height="300" rx="0" fill="#f8fafc" stroke="black" stroke-width="2"/>
+<text x="390" y="1418.0" font-family="Segoe UI,sans-serif" font-size="25" font-weight="700" text-anchor="middle" dominant-baseline="central">Policy</text>
+<text x="390" y="1449.0" font-family="Segoe UI,sans-serif" font-size="17" font-weight="400" text-anchor="middle" dominant-baseline="central">«immutable entity»</text>
+<polyline points="115.0,1470.0 665.0,1470.0" fill="none" stroke="black" stroke-width="2"/>
+<text x="390" y="1496.0" font-family="Segoe UI,sans-serif" font-size="20" font-weight="400" text-anchor="middle" dominant-baseline="central">policyKey: String</text>
+<text x="390" y="1524.0" font-family="Segoe UI,sans-serif" font-size="20" font-weight="400" text-anchor="middle" dominant-baseline="central">revision: Int64</text>
+<text x="390" y="1552.0" font-family="Segoe UI,sans-serif" font-size="20" font-weight="400" text-anchor="middle" dominant-baseline="central">rules: PolicyRules?</text>
+<polyline points="115.0,1592.0 665.0,1592.0" fill="none" stroke="black" stroke-width="2"/>
+<text x="390" y="1620.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">+ validateForKind()</text>
+<rect x="855.0" y="1390.0" width="550" height="300" rx="0" fill="#f8fafc" stroke="black" stroke-width="2"/>
+<text x="1130" y="1418.0" font-family="Segoe UI,sans-serif" font-size="25" font-weight="700" text-anchor="middle" dominant-baseline="central">Promotion</text>
+<text x="1130" y="1449.0" font-family="Segoe UI,sans-serif" font-size="17" font-weight="400" text-anchor="middle" dominant-baseline="central">«aggregate»</text>
+<polyline points="855.0,1470.0 1405.0,1470.0" fill="none" stroke="black" stroke-width="2"/>
+<text x="1130" y="1496.0" font-family="Segoe UI,sans-serif" font-size="20" font-weight="400" text-anchor="middle" dominant-baseline="central">policyId: ObjectId</text>
+<text x="1130" y="1524.0" font-family="Segoe UI,sans-serif" font-size="20" font-weight="400" text-anchor="middle" dominant-baseline="central">committedUses: Int64</text>
+<text x="1130" y="1552.0" font-family="Segoe UI,sans-serif" font-size="20" font-weight="400" text-anchor="middle" dominant-baseline="central">quotaRevision: Int64</text>
+<polyline points="855.0,1592.0 1405.0,1592.0" fill="none" stroke="black" stroke-width="2"/>
+<text x="1130" y="1620.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">+ claimQuota(identity)</text>
+<text x="1130" y="1649.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">+ restoreUsage(evidence)</text>
+<rect x="1595.0" y="1390.0" width="550" height="300" rx="0" fill="#f8fafc" stroke="black" stroke-width="2"/>
+<text x="1870" y="1418.0" font-family="Segoe UI,sans-serif" font-size="25" font-weight="700" text-anchor="middle" dominant-baseline="central">InventoryBalance</text>
+<text x="1870" y="1449.0" font-family="Segoe UI,sans-serif" font-size="17" font-weight="400" text-anchor="middle" dominant-baseline="central">«aggregate»</text>
+<polyline points="1595.0,1470.0 2145.0,1470.0" fill="none" stroke="black" stroke-width="2"/>
+<text x="1870" y="1496.0" font-family="Segoe UI,sans-serif" font-size="20" font-weight="400" text-anchor="middle" dominant-baseline="central">skuId: ObjectId</text>
+<text x="1870" y="1524.0" font-family="Segoe UI,sans-serif" font-size="20" font-weight="400" text-anchor="middle" dominant-baseline="central">q: Qty</text>
+<text x="1870" y="1552.0" font-family="Segoe UI,sans-serif" font-size="20" font-weight="400" text-anchor="middle" dominant-baseline="central">r: Qty</text>
+<polyline points="1595.0,1592.0 2145.0,1592.0" fill="none" stroke="black" stroke-width="2"/>
+<text x="1870" y="1620.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">+ available(): Qty</text>
+<text x="1870" y="1649.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">+ applyAuthorizedEffect(effect)</text>
+<rect x="2335.0" y="1390.0" width="550" height="300" rx="0" fill="#f8fafc" stroke="black" stroke-width="2"/>
+<text x="2610" y="1418.0" font-family="Segoe UI,sans-serif" font-size="25" font-weight="700" text-anchor="middle" dominant-baseline="central">StockReservation</text>
+<text x="2610" y="1449.0" font-family="Segoe UI,sans-serif" font-size="17" font-weight="400" text-anchor="middle" dominant-baseline="central">«entity»</text>
+<polyline points="2335.0,1470.0 2885.0,1470.0" fill="none" stroke="black" stroke-width="2"/>
+<text x="2610" y="1496.0" font-family="Segoe UI,sans-serif" font-size="20" font-weight="400" text-anchor="middle" dominant-baseline="central">held: Qty</text>
+<text x="2610" y="1524.0" font-family="Segoe UI,sans-serif" font-size="20" font-weight="400" text-anchor="middle" dominant-baseline="central">released: Qty</text>
+<text x="2610" y="1552.0" font-family="Segoe UI,sans-serif" font-size="20" font-weight="400" text-anchor="middle" dominant-baseline="central">issued: Qty</text>
+<polyline points="2335.0,1592.0 2885.0,1592.0" fill="none" stroke="black" stroke-width="2"/>
+<text x="2610" y="1620.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">+ releaseBeforeIssue(qty)</text>
+<text x="2610" y="1649.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">+ issueWithEvidence(qty)</text>
+<rect x="682.0" y="263.0" width="156.0" height="24" fill="white"/>
+<text x="760" y="275.0" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">điều phối use case</text>
+<rect x="1460.5" y="263.0" width="79.0" height="24" fill="white"/>
+<text x="1500" y="275.0" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">revisions</text>
+<rect x="1447.0" y="293.0" width="20.0" height="24" fill="white"/>
+<text x="1457" y="305.0" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">1</text>
+<rect x="1525.0" y="293.0" width="36.0" height="24" fill="white"/>
+<text x="1543" y="305.0" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">1..*</text>
+<rect x="2217.5" y="263.0" width="45.0" height="24" fill="white"/>
+<text x="2240" y="275.0" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">lines</text>
+<rect x="2187.0" y="293.0" width="20.0" height="24" fill="white"/>
+<text x="2197" y="305.0" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">1</text>
+<rect x="2265.0" y="293.0" width="36.0" height="24" fill="white"/>
+<text x="2283" y="305.0" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">1..*</text>
+<rect x="520.4921875" y="613.0" width="139.015625" height="24" fill="white"/>
+<text x="590" y="625.0" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">intent / recovery</text>
+<rect x="1271.5" y="613.0" width="77.0" height="24" fill="white"/>
+<text x="1310" y="625.0" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">đơn gốc</text>
+<rect x="1144.0" y="498.0" width="20.0" height="24" fill="white"/>
+<text x="1154" y="510.0" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">1</text>
+<rect x="1136.0" y="728.0" width="36.0" height="24" fill="white"/>
+<text x="1154" y="740.0" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">0..*</text>
+<rect x="1620.5" y="573.0" width="109.0" height="24" fill="white"/>
+<text x="1675" y="585.0" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">nghĩa vụ thu</text>
+<rect x="1447.0" y="383.0" width="20.0" height="24" fill="white"/>
+<text x="1457" y="395.0" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">1</text>
+<rect x="1876.0" y="728.0" width="36.0" height="24" fill="white"/>
+<text x="1894" y="740.0" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">0..*</text>
+<rect x="2159.5" y="873.0" width="161.0" height="24" fill="white"/>
+<text x="2240" y="885.0" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">hoàn từ khoản gốc</text>
+<rect x="2187.0" y="903.0" width="20.0" height="24" fill="white"/>
+<text x="2197" y="915.0" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">1</text>
+<rect x="2265.0" y="903.0" width="36.0" height="24" fill="white"/>
+<text x="2283" y="915.0" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">0..*</text>
+<rect x="723.5" y="1483.0" width="73.0" height="24" fill="white"/>
+<text x="760" y="1495.0" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">policyId</text>
+<rect x="785.0" y="1513.0" width="36.0" height="24" fill="white"/>
+<text x="803" y="1525.0" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">0..*</text>
+<rect x="707.0" y="1513.0" width="20.0" height="24" fill="white"/>
+<text x="717" y="1525.0" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">1</text>
+<rect x="2196.0" y="1483.0" width="88.0" height="24" fill="white"/>
+<text x="2240" y="1495.0" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">qua skuId</text>
+<rect x="2265.0" y="1513.0" width="36.0" height="24" fill="white"/>
+<text x="2283" y="1525.0" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">0..*</text>
+<rect x="2187.0" y="1513.0" width="20.0" height="24" fill="white"/>
+<text x="2197" y="1525.0" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">1</text>
+<text x="1500.0" y="1821.5" font-family="Segoe UI,sans-serif" font-size="20" font-weight="400" text-anchor="middle" dominant-baseline="central">Các thuộc tính/phương thức là hợp đồng thiết kế, chưa implementation; xem từ điển cho đầy đủ field.</text>
+<text x="1500.0" y="1848.5" font-family="Segoe UI,sans-serif" font-size="20" font-weight="400" text-anchor="middle" dominant-baseline="central">Hình thoi tô: composition · nét đứt: dependency · association ghi multiplicity tại hai đầu.</text>
+</svg>

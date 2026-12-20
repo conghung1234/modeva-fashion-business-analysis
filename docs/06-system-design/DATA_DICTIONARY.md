@@ -49,7 +49,7 @@ Tài khoản và grants hiện hành, không đại diện headcount. Ghi qua us
 
 | Field | Kiểu / tham chiếu | Có mặt | Phân loại | Validation / ý nghĩa |
 |---|---|---|---|---|
-| loginKey | String | R | internal | Định danh chuẩn hóa theo policy xác thực; không tự merge bằng contact. |
+| loginKey | String | R | personal | Định danh chuẩn hóa theo policy xác thực; không tự merge bằng contact. |
 | authHandle | Nullable String | R | secret | Handle/verifier opaque do thư viện auth được duy trì quản lý; không plaintext/trả/log. |
 | state | Enum&lt;active,locked,retired&gt; | R | internal | Kiểm cả request đang thực hiện theo policy. |
 | personKey | Nullable String | R | personal | Định danh người thực đã có proof khi cần reviewer độc lập; unknown thì chờ, không PII tự suy. |
@@ -89,8 +89,8 @@ Danh mục đơn giản, taxonomy vẫn Proposed. Ghi qua use case có quyền/b
 
 | Field | Kiểu / tham chiếu | Có mặt | Phân loại | Validation / ý nghĩa |
 |---|---|---|---|---|
-| name | String | R | internal | Unicode, public chỉ published. |
-| slug | String | R | internal | Key điều hướng duy nhất theo normalization sẽ chốt. |
+| name | String | R | public | Unicode, public chỉ published. |
+| slug | String | R | public | Key điều hướng duy nhất theo normalization sẽ chốt. |
 | parentId | Nullable Ref → [categories](#collection-categories) | R | internal | Không tự parent, không cycle; null là gốc. |
 | state | Enum&lt;draft,published,retired&gt; | R | internal | Không xóa cascade sang sản phẩm/đơn. |
 
@@ -101,13 +101,13 @@ Mẫu sản phẩm, nhúng ảnh và bảng đo nhỏ theo mẫu. Ghi qua use ca
 
 | Field | Kiểu / tham chiếu | Có mặt | Phân loại | Validation / ý nghĩa |
 |---|---|---|---|---|
-| name | String | R | internal | Tên tại catalogue; snapshot đơn độc lập. |
-| slug | String | R | internal | Key điều hướng theo normalization policy. |
-| categoryIds | List&lt;Ref → [categories](#collection-categories)&gt; | R | internal | Mỗi ref tồn tại, không duplicate; không tự taxonomy approved. |
-| description | String | R | internal | Nội dung có nguồn theo bản công bố. |
+| name | String | R | public | Tên tại catalogue; snapshot đơn độc lập. |
+| slug | String | R | public | Key điều hướng theo normalization policy. |
+| categoryIds | List&lt;Ref → [categories](#collection-categories)&gt; | R | public | Mỗi ref tồn tại, không duplicate; không tự taxonomy approved. |
+| description | String | R | public | Nội dung có nguồn theo bản công bố. |
 | state | Enum&lt;draft,published,retired&gt; | R | internal | Retire giữ mọi reference lịch sử. |
-| media | List&lt;Shape → [Media](#shape-media)&gt; | R | internal | Chỉ ảnh core đơn giản có nguồn/quyền; không full FR-033. |
-| sizeGuide | Nullable Shape → [SizeGuide](#shape-sizeguide) | R | internal | Bảng đo đúng mẫu khi có nguồn. |
+| media | List&lt;Shape → [Media](#shape-media)&gt; | R | public | Chỉ ảnh core đơn giản có nguồn/quyền; không full FR-033. |
+| sizeGuide | Nullable Shape → [SizeGuide](#shape-sizeguide) | R | public | Bảng đo đúng mẫu khi có nguồn. |
 
 <a id="collection-skus"></a>
 ### skus
@@ -118,9 +118,9 @@ Biến thể thực bán tách product để giữ nguồn tồn chung. Ghi qua 
 |---|---|---|---|---|
 | productId | Ref → [products](#collection-products) | R | internal | Mẫu gốc. |
 | code | String | R | internal | Mã bất biến theo chuẩn đã chốt; không đổi code để né history. |
-| sizeCode | String | R | internal | Mã size có nguồn. |
-| colorCode | String | R | internal | Mã màu có nguồn. |
-| currentPriceVnd | MoneyVND | R | internal | Giá hiện hành, thay giá không sửa đơn. |
+| sizeCode | String | R | public | Mã size có nguồn. |
+| colorCode | String | R | public | Mã màu có nguồn. |
+| currentPriceVnd | MoneyVND | R | public | Giá hiện hành, thay giá không sửa đơn. |
 | state | Enum&lt;active,not_for_sale,retired&gt; | R | internal | Không nhận bán mới khi thiếu điều kiện; nghĩa vụ cũ giữ. |
 
 <a id="collection-carts"></a>
@@ -349,6 +349,7 @@ Một hồ sơ giao/pickup core mỗi đơn, nhiều event giữ ở audit/opera
 | Field | Kiểu / tham chiếu | Có mặt | Phân loại | Validation / ý nghĩa |
 |---|---|---|---|---|
 | orderId | Ref → [orders](#collection-orders) | R | internal | Core một fulfillment record; split shipment ngoài thiết kế core. |
+| orderRevision | Int64 | R | internal | Revision chứa snapshot nhận/dòng hàng cho lần giao, không dùng address/profile live. |
 | reference | String | R | internal | Mã mock/core có nguồn, không tạo chuyến thật. |
 | state | Enum&lt;pending,prepared,handoff_unknown,handed_over,delivered,returning,returned,stopped&gt; | R | internal | Prepared/label không đã ra shop. |
 | handoffAt | Nullable Date | R | internal | Mốc bàn giao thực có nguồn, không label ACK. |
@@ -382,7 +383,8 @@ Chứng từ nhận/kiểm kê/điều chỉnh theo loại; không sửa sổ đ
 | Field | Kiểu / tham chiếu | Có mặt | Phân loại | Validation / ý nghĩa |
 |---|---|---|---|---|
 | kind | Enum&lt;receipt,return_receipt,count,adjustment&gt; | R | internal | Discriminator quyết định field cần có. |
-| reference | String | R | internal | Số chứng từ theo nguồn; không PO tự tạo ngoài core. |
+| reference | String | R | internal | Mã chứng từ nội bộ duy nhất theo loại; không dùng riêng số hóa đơn NCC làm key toàn cục. |
+| sourceReceiptKey | Nullable String | R | internal | Required khi receipt/return_receipt: key nguồn + lần nhận thực; hai đợt nhận thật khác nhau, không gộp vì cùng số hóa đơn/SKU. |
 | returnCaseId | Nullable Ref → [returnCases](#collection-returncases) | R | internal | Required nếu return_receipt; phải đúng order/dòng. |
 | countDocumentId | Nullable Ref → [stockDocuments](#collection-stockdocuments) | R | internal | Adjustment trỏ count hoặc reason nguồn hợp lệ. |
 | supplierEvidenceRef | Nullable String | R | internal | Receipt nhập core ghi nguồn NCC/chứng từ tay; PO management ngoài core. |
@@ -503,10 +505,10 @@ Snapshot nhận hàng theo revision đơn.
 
 | Field | Kiểu / tham chiếu | Có mặt | Phân loại | Validation / ý nghĩa |
 |---|---|---|---|---|
-| assetKey | String | R | internal | ID asset ổn định trong mẫu. |
-| path | String | R | internal | File tĩnh demo đã kiểm; không public ảnh bằng chứng/PII. |
-| alt | String | R | internal | Nhãn mô tả đúng mẫu. |
-| credit | String | R | internal | Nguồn/credit chính xác, không mạo nhận ảnh hãng. |
+| assetKey | String | R | public | ID asset ổn định trong mẫu. |
+| path | String | R | public | File tĩnh demo đã kiểm; không public ảnh bằng chứng/PII. |
+| alt | String | R | public | Nhãn mô tả đúng mẫu. |
+| credit | String | R | public | Nguồn/credit chính xác, không mạo nhận ảnh hãng. |
 | rightsRef | String | R | internal | Căn cứ quyền sử dụng trước publish. |
 | state | Enum&lt;draft,published,retired&gt; | R | internal | Public chỉ published và đủ nguồn/quyền. |
 
@@ -517,10 +519,10 @@ Một số đo theo size và mẫu.
 
 | Field | Kiểu / tham chiếu | Có mặt | Phân loại | Validation / ý nghĩa |
 |---|---|---|---|---|
-| sizeCode | String | R | internal | Size thực bán theo normalization policy, không mặc định M mọi mẫu. |
-| label | String | R | internal | Tên thông số đo. |
-| valueText | String | R | internal | Số thập phân chính xác dạng chuỗi; không MoneyVND; kiểm format/dải có nguồn. |
-| unit | String | R | internal | Ví dụ cm, phải nhất quán bảng đo. |
+| sizeCode | String | R | public | Size thực bán theo normalization policy, không mặc định M mọi mẫu. |
+| label | String | R | public | Tên thông số đo. |
+| valueText | String | R | public | Số thập phân chính xác dạng chuỗi; không MoneyVND; kiểm format/dải có nguồn. |
+| unit | String | R | public | Ví dụ cm, phải nhất quán bảng đo. |
 
 <a id="shape-sizeguide"></a>
 ### SizeGuide
@@ -529,9 +531,9 @@ Bảng đo giới hạn theo mẫu, không suy cross-product.
 
 | Field | Kiểu / tham chiếu | Có mặt | Phân loại | Validation / ý nghĩa |
 |---|---|---|---|---|
-| rows | List&lt;Shape → [Measurement](#shape-measurement)&gt; | R | internal | Các thông số phải có nguồn; không tự tạo tất cả size. |
-| method | String | R | internal | Phương pháp/ghi chú đo có nguồn. |
-| creditRef | String | R | internal | Nguồn và phiên bản số đo, giữ trace. |
+| rows | List&lt;Shape → [Measurement](#shape-measurement)&gt; | R | public | Các thông số phải có nguồn; không tự tạo tất cả size. |
+| method | String | R | public | Phương pháp/ghi chú đo có nguồn. |
+| creditRef | String | R | public | Nguồn và phiên bản số đo, giữ trace. |
 
 <a id="shape-draftline"></a>
 ### DraftLine
@@ -758,4 +760,4 @@ Con trỏ rule hiện hành của shop, một key→một immutable version.
 
 ## Độ bao phủ và giới hạn
 
-24 collection đề xuất +21 shape nhúng, 360 định nghĩa field (field chung chỉ đếm một lần; không tính thành chức năng/test). Mọi `Shape` và `Ref` được checker resolve; từng collection còn kế thừa8 field chung. Giới hạn array/text và ràng buộc liên field theo [Database Design](DATABASE_DESIGN.md); ví dụ/code nguồn không chứng minh schema validator hoặc MongoDB thực thi Passed.
+24 collection đề xuất +21 shape nhúng, 362 định nghĩa field (field chung chỉ đếm một lần; không tính thành chức năng/test). Mọi `Shape` và `Ref` được checker resolve; từng collection còn kế thừa8 field chung. Giới hạn array/text và ràng buộc liên field theo [Database Design](DATABASE_DESIGN.md); ví dụ/code nguồn không chứng minh schema validator hoặc MongoDB thực thi Passed.

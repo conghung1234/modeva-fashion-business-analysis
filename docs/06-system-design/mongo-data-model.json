@@ -252,7 +252,7 @@
           "name": "assetKey",
           "type": "String",
           "presence": "R",
-          "privacy": "internal",
+          "privacy": "public",
           "rule": "ID asset ổn định trong mẫu.",
           "example": "SIM-ASSETKEY"
         },
@@ -260,7 +260,7 @@
           "name": "path",
           "type": "String",
           "presence": "R",
-          "privacy": "internal",
+          "privacy": "public",
           "rule": "File tĩnh demo đã kiểm; không public ảnh bằng chứng/PII.",
           "example": "SIM-PATH"
         },
@@ -268,7 +268,7 @@
           "name": "alt",
           "type": "String",
           "presence": "R",
-          "privacy": "internal",
+          "privacy": "public",
           "rule": "Nhãn mô tả đúng mẫu.",
           "example": "SIM-ALT"
         },
@@ -276,7 +276,7 @@
           "name": "credit",
           "type": "String",
           "presence": "R",
-          "privacy": "internal",
+          "privacy": "public",
           "rule": "Nguồn/credit chính xác, không mạo nhận ảnh hãng.",
           "example": "SIM-CREDIT"
         },
@@ -305,7 +305,7 @@
           "name": "sizeCode",
           "type": "String",
           "presence": "R",
-          "privacy": "internal",
+          "privacy": "public",
           "rule": "Size thực bán theo normalization policy, không mặc định M mọi mẫu.",
           "example": "SIM-SIZECODE"
         },
@@ -313,7 +313,7 @@
           "name": "label",
           "type": "String",
           "presence": "R",
-          "privacy": "internal",
+          "privacy": "public",
           "rule": "Tên thông số đo.",
           "example": "SIM-LABEL"
         },
@@ -321,7 +321,7 @@
           "name": "valueText",
           "type": "String",
           "presence": "R",
-          "privacy": "internal",
+          "privacy": "public",
           "rule": "Số thập phân chính xác dạng chuỗi; không MoneyVND; kiểm format/dải có nguồn.",
           "example": "SIM-VALUETEXT"
         },
@@ -329,7 +329,7 @@
           "name": "unit",
           "type": "String",
           "presence": "R",
-          "privacy": "internal",
+          "privacy": "public",
           "rule": "Ví dụ cm, phải nhất quán bảng đo.",
           "example": "cm"
         }
@@ -343,14 +343,14 @@
           "name": "rows",
           "type": "List<Shape<Measurement>>",
           "presence": "R",
-          "privacy": "internal",
+          "privacy": "public",
           "rule": "Các thông số phải có nguồn; không tự tạo tất cả size."
         },
         {
           "name": "method",
           "type": "String",
           "presence": "R",
-          "privacy": "internal",
+          "privacy": "public",
           "rule": "Phương pháp/ghi chú đo có nguồn.",
           "example": "SIM-METHOD"
         },
@@ -358,7 +358,7 @@
           "name": "creditRef",
           "type": "String",
           "presence": "R",
-          "privacy": "internal",
+          "privacy": "public",
           "rule": "Nguồn và phiên bản số đo, giữ trace.",
           "example": "SIM-CREDITREF"
         }
@@ -1320,7 +1320,7 @@
           "name": "loginKey",
           "type": "String",
           "presence": "R",
-          "privacy": "internal",
+          "privacy": "personal",
           "rule": "Định danh chuẩn hóa theo policy xác thực; không tự merge bằng contact.",
           "example": "SIM-LOGINKEY"
         },
@@ -1508,7 +1508,7 @@
           "name": "name",
           "type": "String",
           "presence": "R",
-          "privacy": "internal",
+          "privacy": "public",
           "rule": "Unicode, public chỉ published.",
           "example": "SIM-NAME"
         },
@@ -1516,7 +1516,7 @@
           "name": "slug",
           "type": "String",
           "presence": "R",
-          "privacy": "internal",
+          "privacy": "public",
           "rule": "Key điều hướng duy nhất theo normalization sẽ chốt.",
           "example": "SIM-SLUG"
         },
@@ -1557,7 +1557,7 @@
           "name": "name",
           "type": "String",
           "presence": "R",
-          "privacy": "internal",
+          "privacy": "public",
           "rule": "Tên tại catalogue; snapshot đơn độc lập.",
           "example": "SIM-NAME"
         },
@@ -1565,7 +1565,7 @@
           "name": "slug",
           "type": "String",
           "presence": "R",
-          "privacy": "internal",
+          "privacy": "public",
           "rule": "Key điều hướng theo normalization policy.",
           "example": "SIM-SLUG"
         },
@@ -1573,14 +1573,14 @@
           "name": "categoryIds",
           "type": "List<Ref<categories>>",
           "presence": "R",
-          "privacy": "internal",
+          "privacy": "public",
           "rule": "Mỗi ref tồn tại, không duplicate; không tự taxonomy approved."
         },
         {
           "name": "description",
           "type": "String",
           "presence": "R",
-          "privacy": "internal",
+          "privacy": "public",
           "rule": "Nội dung có nguồn theo bản công bố.",
           "example": "SIM-DESCRIPTION"
         },
@@ -1595,14 +1595,14 @@
           "name": "media",
           "type": "List<Shape<Media>>",
           "presence": "R",
-          "privacy": "internal",
+          "privacy": "public",
           "rule": "Chỉ ảnh core đơn giản có nguồn/quyền; không full FR-033."
         },
         {
           "name": "sizeGuide",
           "type": "NullableShape<SizeGuide>",
           "presence": "R",
-          "privacy": "internal",
+          "privacy": "public",
           "rule": "Bảng đo đúng mẫu khi có nguồn.",
           "example": "null"
         }
@@ -1654,7 +1654,7 @@
           "name": "sizeCode",
           "type": "String",
           "presence": "R",
-          "privacy": "internal",
+          "privacy": "public",
           "rule": "Mã size có nguồn.",
           "example": "SIM-SIZECODE"
         },
@@ -1662,7 +1662,7 @@
           "name": "colorCode",
           "type": "String",
           "presence": "R",
-          "privacy": "internal",
+          "privacy": "public",
           "rule": "Mã màu có nguồn.",
           "example": "SIM-COLORCODE"
         },
@@ -1670,7 +1670,7 @@
           "name": "currentPriceVnd",
           "type": "MoneyVND",
           "presence": "R",
-          "privacy": "internal",
+          "privacy": "public",
           "rule": "Giá hiện hành, thay giá không sửa đơn.",
           "example": "250000"
         },
@@ -2987,6 +2987,13 @@
           "rule": "Core một fulfillment record; split shipment ngoài thiết kế core."
         },
         {
+          "name": "orderRevision",
+          "type": "Int64",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Revision chứa snapshot nhận/dòng hàng cho lần giao, không dùng address/profile live."
+        },
+        {
           "name": "reference",
           "type": "String",
           "presence": "R",
@@ -3163,8 +3170,16 @@
           "type": "String",
           "presence": "R",
           "privacy": "internal",
-          "rule": "Số chứng từ theo nguồn; không PO tự tạo ngoài core.",
+          "rule": "Mã chứng từ nội bộ duy nhất theo loại; không dùng riêng số hóa đơn NCC làm key toàn cục.",
           "example": "SIM-REFERENCE"
+        },
+        {
+          "name": "sourceReceiptKey",
+          "type": "NullableString",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Required khi receipt/return_receipt: key nguồn + lần nhận thực; hai đợt nhận thật khác nhau, không gộp vì cùng số hóa đơn/SKU.",
+          "example": "null"
         },
         {
           "name": "returnCaseId",
@@ -3236,9 +3251,23 @@
             "kind": 1,
             "reference": 1
           },
-          "purpose": "Chứng từ cùng nguồn loại không nhập hai lần.",
+          "purpose": "Mã chứng từ nội bộ duy nhất theo loại.",
           "unique": true,
           "partial": null
+        },
+        {
+          "name": "receipt_source_uq",
+          "keys": {
+            "kind": 1,
+            "sourceReceiptKey": 1
+          },
+          "purpose": "Một lần nhận thực không tạo hai chứng từ; partial loại key có mặt.",
+          "unique": true,
+          "partial": {
+            "sourceReceiptKey": {
+              "$type": "string"
+            }
+          }
         },
         {
           "name": "stock_doc_queue",
