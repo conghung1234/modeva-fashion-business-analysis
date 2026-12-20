@@ -257,4 +257,12 @@ Bản ghi review/README/trạng thái là nhóm riêng sau hai nhóm nghiệp v�
 - [x] A model/field dictionary/keys/index/transaction/snapshot và bridge toàn nguồn core-fullscope: push3dfa978, main khớp.
 - [x] B4 ERD/Class/register79 refs và CRUD13 nhóm, refinement shipment revision/receipt source key/privacy; source-view/8 negative guard/5 PNG đã kiểm: push72877b8, main khớp.
 - [x] C review/README/ID allocation/tracking và preservation/link/regression/diff, commit/push sau kiểm; mã cuối tra Git log/remote.
-- [ ] P06-03 khi được giao:5 sequence core (login/cart/checkout/payment/order-confirmation), Activity/State liên quan và đồng bộ UseCase, đúng mẫu; chưa tự thực hiện hoặc code/UI/chạy DB.
+- [x] P06-03 tương tác core hoàn thành, xem bàn giao bên dưới.
+
+## P06-03 — Hoàn thành tương tác cho5 luồng web core
+
+- [x] A: DOC-SPEC-101, nguồn và5 Sequence đúng1 actor+2 Boundary+1 Control+1 Entity, luồng chính/lỗi/tra lại; commit/push0772c41 và xác minh remote.
+- [x] B: Activity22 node/22 cạnh/4 final ở System; State4 node/5 cạnh canonical; Use Case focused6 UC/7 liên kết. Cải thiện quote-error và ranh giới payment; commit/push4687f0c và xác minh remote.
+- [x] Kiểm127 message, source-view/trace/quyền/collection/fragment,8 negative guards,8 PNG, regression các mô hình cũ và bảo toàn nguồn; xem [review](docs/project-control/REVIEW_P06_03.md).
+- [x] C: README/review/ID/Plan/tiến độ/bàn giao đồng bộ; mã push cuối tra Git log/remote, không tự ghi hash vào chính commit.
+- [ ] P06-04 khi được giao:5 Sequence giữ tồn/hủy/trả/hoàn/nhập, Activity/State và navigation/screen flow core. Chưa tự thực hiện/code/UI/chạy database.

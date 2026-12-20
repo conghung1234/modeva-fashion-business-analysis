@@ -1,6 +1,22 @@
 # Điểm tiếp tục
 
-**Bàn giao hiện hành: P06-02 đủ dữ liệu MongoDB/Class/CRUD core và review nội bộ.** [Database Design](docs/06-system-design/DATABASE_DESIGN.md), [field dictionary](docs/06-system-design/DATA_DICTIONARY.md), [ERD/Class/register](diagrams/erd/README.md), [review lượt](docs/project-control/REVIEW_P06_02.md). A3dfa978/B72877b8 đã push riêng, local/remote main khớp sau mỗi nhóm; C README/review/ID/tracking sau kiểm, mã cuối tra Git log/remote. Các mục lịch sử bên dưới không phải trạng thái hiện hành.
+**Bàn giao hiện hành: P06-03 đủ tương tác cho5 luồng web core và review nội bộ.** [Interaction Design](docs/06-system-design/INTERACTION_DESIGN.md), [register sơ đồ](diagrams/uml/README.md#p06-03--tương-tác-web-core), [review](docs/project-control/REVIEW_P06_03.md). A0772c41/B4687f0c đã push riêng, HEAD/remote main khớp sau mỗi nhóm; C README/review/tracking sau kiểm, mã cuối tra Git log/remote. Các phần dưới là snapshot lịch sử.
+
+Nguồn chính `docs/06-system-design/interaction-model.json`, chạy `python -X utf8 scripts/interaction_pipeline.py --write/--check` (chọn một cờ);5 Sequence/127 message và bảng trace/bước trong DOC-SPEC-101. Nguồn bổ trợ `interaction-support.json` cùng `diagrams/uml/activities/checkout-core.json`, chạy `python -X utf8 scripts/interaction_support.py --write/--check`; Activity22 node/22 cạnh/4 final System, State4 node/5 cạnh T01/T02/T06/T07/T08, focused6 UC/7 liên kết. SVG/PNG vẽ trực tiếp từ nguồn; chưa chạy PlantUML/Draw.io engine. Không sửa riêng view sinh.
+
+**Phần tiếp P06-04, chỉ khi được giao (prompt29):**5 Sequence `reservation`, `cancellation`, `returns`, `refunds`, `receiving`; hoàn thiện Activity/State liên quan, `docs/06-system-design/STATE_DESIGN.md`, `NAVIGATION_DESIGN.md` và sitemap/screen flow/navigation hệ thống để chuyển UI/UX. Khi đủ sẽ có10 Sequence core, không gọi5 hình hiện tại là đủ mọi nghiệp vụ. Chưa dựng UI/API hoặc chạy database; viết gọn theo core, không tự mở phần kế tiếp.
+
+Giữ1 actor+2 Boundary+1 Control+1 Entity mỗi Sequence, Activity kết thúc ở System, Use Case một boundary/actors hai bên. Dùng8 state/12 cạnh nguồn P05-02,38 BRL/27 UC/40 US/120 AC/quyền6 role có thật. Admin kỹ thuật không tự quyền nghiệp vụ. Entity là facade aggregate/UoW, không tăng collection hoặc lifeline DB; nguồn mock trusted server tách quyền khách. Stock Q gồm R/A=Q−R, nhả trước xuất không tăngQ; nhận hàng trả kiểm H→Q là hiệu ứng riêng, không double restock. Cancel/issue dùng cùng version/fence và bằng chứng handoff. Money nguồn/posting/unknown khác nhau; C−Rf−P giữ pending unknown, thu muộn không revive đơn/tự refund. Tái dùng guard/snapshot/intents MongoDB P06-02, không gọi mock trong transaction retry.
+
+Một ứng dụng Next.js/TypeScript+Node.js+MongoDB driver, Vercel/Atlas chỉ dự kiến.24 OQ8 partial/16 Open/0 Closed; NFR010/011 quantitative Blocked,15 nhánh RTM thiếu BRL trực tiếp/11 FR và FR-004 cần refinement đúng nguồn trước code. Identity/Guest proof/TTL/window/fees/rounding/authority/reviewer/timezone/cut-off/mốc còn điều kiện; thiếu thì deny/chờ, không tự chọn để chạy demo. App/UI/API/MongoDB/transaction/race/permission/recovery/report query/UX/UAT/gate8/deploy Not Run.
+
+Lần cấp tiếp DOC-SPEC-102/BRL-039/US-041/AC-121; chưa cấp Screen/API/TC/CR chính thức. Commit/push từng nhóm đã kiểm theo quyền người dùng, không hỏi lại. Lệnh tiếp tục đề xuất:
+
+> Tiếp tục P06-04, làm gọn5 Sequence còn lại và navigation/screen flow core để sớm tới UI/UX; giữ mẫu sơ đồ, ghi rõ mô phỏng và commit, push từng phần hoàn thành.
+
+## Lịch sử bàn giao P06-02
+
+**Bàn giao tại P06-02 đủ dữ liệu MongoDB/Class/CRUD core và review nội bộ.** [Database Design](docs/06-system-design/DATABASE_DESIGN.md), [field dictionary](docs/06-system-design/DATA_DICTIONARY.md), [ERD/Class/register](diagrams/erd/README.md), [review lượt](docs/project-control/REVIEW_P06_02.md). A3dfa978/B72877b8 đã push riêng, local/remote main khớp sau mỗi nhóm; C README/review/ID/tracking sau kiểm, mã cuối tra Git log/remote. Các mục lịch sử bên dưới không phải trạng thái hiện hành.
 
 Hướng hiện hành vẫn một ứng dụng Next.js/TypeScript + Node.js + MongoDB driver, Vercel/Atlas dự kiến, không thêm NestJS/microservices/queue. Dữ liệu thiết kế24 collection/21 shape/368 field definitions (common8 đếm một lần)/44 index bổ sung dự kiến/79 Ref path, bridge46 logical concept/32 entity gợi ý/38 BRL. Không coi số collection/field/shape là số feature/test. Fullscope/deferred/conditional ghi rõ; chưa cài/chọn phiên bản hoặc tạo MongoDB/service.
 

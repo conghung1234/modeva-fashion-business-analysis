@@ -1,8 +1,18 @@
 # Tiến độ MODEVA
 
+Ngày cập nhật: 2026-12-20. **P06-03 đủ đầu ra core và review nội bộ**, xem [5 Sequence và trace](docs/06-system-design/INTERACTION_DESIGN.md), [sơ đồ liên quan](diagrams/uml/README.md#p06-03--tương-tác-web-core), [review](docs/project-control/REVIEW_P06_03.md). A0772c41/B4687f0c đã kiểm/push và main khớp; C README/review/tracking commit sau kiểm, mã cuối tra Git log/remote. Bước tiếp P06-04 khi được giao; chưa app/UI/API/database/deploy.
+
+## P06-03 — Điểm bàn giao mới nhất
+
+DOC-SPEC-101 mô tả5 luồng đăng nhập/giỏ/đặt hàng/thanh toán online mock/nhân viên xác nhận đơn được phân công, tổng127 message và các fragment thành công/lỗi/unknown. Mỗi hình đúng1 actor+2 Boundary+1 Control+1 Entity, Entity là facade phân tích aggregate/UoW, không collection ôm mọi dữ liệu. Payment mock trusted server trong self-call Control để giữ mẫu, không tin return browser; dispatch ngoài transaction sau intent commit chắc chắn. Quote lỗi dừng trước consent; unknown tra cùng intent, không giả rollback/thu mới.
+
+Bổ sung Activity checkout22 node/22 cạnh/4 final ở System; State lát cắt xác nhận4 node/5 cạnh đúng nguồn8 state/12 cạnh; Use Case focused6 UC/7 liên kết, không thay full27 UC. Tổng8 sơ đồ/16 SVG-PNG/7 PlantUML/1 Draw.io; nguồn JSON và2 công cụ source-view, đã rà hình/8 negative guards/regression các view cũ. Kiểm tài liệu không là test app hoặc UML engine Passed.
+
+Nguồn nghiệp vụ80 yêu cầu/31 core FR/27 UC/40 US/120 AC/38 BRL/quyền/RTM/Excel/ASM/Phase1–3 và các mô hình kiến trúc/dữ liệu/BPMN/UML cũ được giữ nguyên.24 OQ và15 nhánh RTM thiếu BRL trực tiếp/11 FR vẫn mở; không tự baseline policy hoặc đổi authority. P06-04 sẽ làm5 luồng còn lại và navigation hệ thống để gần UI/UX; chưa tự thực hiện. Các phần dưới là snapshot lịch sử.
+
 Ngày cập nhật: 2026-12-20. **P06-02 đủ đầu ra core và review nội bộ**, xem [dữ liệu MongoDB](docs/06-system-design/DATABASE_DESIGN.md), [ERD/Class](diagrams/erd/README.md), [review](docs/project-control/REVIEW_P06_02.md). A3dfa978/B72877b8 đã kiểm/push/main khớp; C README/review/tracking commit sau kiểm, mã cuối tra Git log/remote. Bước tiếp P06-03 tương tác core, chưa tự thực hiện/app/UI/DB/report query/deploy.
 
-## P06-02 — Điểm bàn giao mới nhất
+## P06-02 — Bàn giao lịch sử
 
 DOC-SPEC-099/100 thiết kế MongoDB cho một ứng dụng/một shop,24 collection/21 shape/368 định nghĩa field (8 field chung đếm một lần), PK/ObjectId/business key, refs/cardinality, embed/reference có lý do,44 index bổ sung dự kiến và validation/transaction. Bridge đủ46 khái niệm/32 thực thể gợi ý/38 BRL, nêu rõ core-limited/derived/deferred/conditional; không biến phần hoãn thành storage/chức năng đã chạy.
 
