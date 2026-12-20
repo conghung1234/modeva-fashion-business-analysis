@@ -34,6 +34,7 @@ def load_validate():
 
 
 def render(rows,model):
+    from phase5_handoff import append_handoff
     by_id={r['Requirement_ID']:r for r in rows}
     text='''# MODEVA — Phạm vi MVP đề xuất và kế hoạch đầy đủ
 
@@ -128,7 +129,7 @@ Core400h×100k/h+20%=48 triệu là ASM-B11, không ngân sách toàn dự án h
 
 [BRD](BRD.md), [quy ước ID](ID_CONVENTIONS.md), [catalogue](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md), [GAP/cải tiến](../03-business-process-analysis/PROCESS_IMPROVEMENTS.md) và15 quy trình vẫn cùng nguồn/mô phỏng. Chuỗi trace chi tiết BRL/UC/US/AC/Screen/API/TC/Implementation/Test Result còn Planned, không cấp ID hoặc tạo workbook RTM giả để tuyên bố hoàn thành cả phase. P04-01 chỉ chốt đầu ra nội bộ theo phạm vi, chưa P04-02 hoặc code.
 '''
-    return text
+    return append_handoff(text)
 
 
 def main():

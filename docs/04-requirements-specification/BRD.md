@@ -413,3 +413,9 @@ Priority/Status của từng BR lấy từ catalogue. Mười BR đều Must Hav
 P04-01 chỉ BRD/ID/MVP/catalogue, chưa SRS/FRD/rules/UC/stories/AC/RTM Excel/thiết kế/API/DB. [ID_CONVENTIONS](ID_CONVENTIONS.md) giữ chuỗi BO→BR→FR→BRL→UC→US→AC→Screen→API→TC→Implementation/Test; phần sau Planned, chưa cấp ID giả. Ít nhất10 BR ở đây là10 ID hiện hữu, không thêm bản sao.
 
 Điều kiện review BRD: đúng nguồn/BO/giá trị/priority, scope đầy đủ và điểm thiếu rõ, không dùng test pass tài liệu làm business approval.24 OQ giữ8 partial/16 Open/0 Closed. Product implementation chưa bắt đầu; app/workflow/permission/race/idempotency/UAT/pilot/gate Phase8 **Not Run**. Khi được giao phần sau mới refine SRS/FRD/tiêu chí, không tự mở P04-02 trong tài liệu này.
+
+## Refinement P05-04 — nguồn hiện có và điểm bàn giao
+
+Các đoạn Planned/chưa thực hiện trong phạm vi P04-01/02 phía trên là **snapshot khi lập tài liệu**, không phủ nhận những phần được bổ sung sau đó. Đã có [catalogue BRL](BUSINESS_RULES_CATALOGUE.md), [27 UC](use-cases/README.md), [stories/AC](user-stories/README.md), [RTM/Excel](RTM.md) và [refinement/reporting Phase5](../05-business-rules/REPORTING_METRICS.md).
+
+[Business Rules Review P05-04](../05-business-rules/BUSINESS_RULES_REVIEW.md) đối chiếu các tầng và ghi cách xử lý gap/policy còn mở. Định nghĩa số là Proposed có grain/kỳ/as-of/coverage, không tự chọn Delivered thành doanh thu hoặc đổi requirement/release. Đây là đầu vào thiết kế có điều kiện; Screen/API/TC/implementation, baseline và gate8 vẫn chưa hoàn thành. Không coi tài liệu hay fixture là sản phẩm đã chạy.

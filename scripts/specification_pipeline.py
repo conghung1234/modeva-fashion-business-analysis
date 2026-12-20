@@ -36,6 +36,7 @@ def header(title,did):
 
 
 def srs(rows,model):
+    from phase5_handoff import append_handoff
     by_id={r['Requirement_ID']:r for r in rows}
     text=header('Software Requirements Specification','DOC-SPEC-004')+'''## Mục đích, nguồn và ranh giới
 
@@ -116,7 +117,7 @@ Giữ24 OQ (8 partial/16 Open/0 Closed), ưu tiên/release/status và ASM gốc.
 
 TR-001 fullscope vẫn đủ60 sản phẩm/8 danh mục/200 SKU (kịch bản~240)/50 khách/5 nhân viên/300 đơn6 tháng/10 promotion/case biên/asset có quyền; core cần bootstrap đủ NFR-013, chưa seed ở P04-02. Chỉ kiểm tài liệu/script, chưa lập trình ứng dụng trước gate Phase8. SRS/FRD Proposed không khách hàng sign-off, không code/UI/API/DB/test/UAT hoặc production approval. Các phần rules/UC/stories/AC/RTM Excel/ERD/API chi tiết vẫn Planned đúng phần.
 '''
-    return text
+    return append_handoff(text)
 
 
 def load_functional(rows):
@@ -137,6 +138,7 @@ def load_functional(rows):
 
 
 def frd(rows,system):
+    from phase5_handoff import append_handoff
     model=load_functional(rows);by_id={r['Requirement_ID']:r for r in rows}
     text=header('Functional Requirements Document','DOC-SPEC-005')+'''## Phương pháp, nguồn và giới hạn
 
@@ -175,7 +177,7 @@ Giữ8 state đơn gốc và snapshot, tác vụ/money/stock/carrier riêng; kh�
 
 Full scope và conditional được đặc tả dù chưa MVP, workaround không thay chức năng yêu cầu. SRS/FRD hoàn thành đầu ra Draft/Proposed không là baseline/gate8 hoặc triển khai; BRL/UC/US/AC/TC/RTM/API/ERD chi tiết còn Planned đúng phần, chưa P04-03/code.
 '''
-    return text
+    return append_handoff(text)
 
 
 def load_data(rows):

@@ -3,7 +3,7 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-SPEC-081 |
-| Phần / phiên bản | P04-07; refinement Phase5 / 0.4 |
+| Phần / phiên bản | P04-07; refinement Phase5 / 0.5 |
 | Trạng thái | Draft/Proposed; mô phỏng phục vụ học tập |
 
 Quy tắc canonical cô đọng từ81 mệnh đề UC/Rn đã có. Mỗi nhóm có một trách nhiệm nghiệp vụ; cùng rule dùng lại giữa nhiều UC. Nguồn chi tiết vẫn giữ nguyên tại UC, không coi việc cấp ID là xác nhận policy hoặc đóng OQ. Các quyết định về proof/TTL/thời hạn/authority/phí còn mở phải chờ hoặc từ chối an toàn theo phạm vi liên quan.
@@ -175,7 +175,7 @@ Giữ nguồn và thời điểm sự kiện khác thời điểm ghi nhận; m�
 
 **FR:** [FR-006](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-006), [FR-011](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-011), [FR-023](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-023), [FR-026](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-026), [FR-028](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-028). **Nguồn:** [UC-013/R3](use-cases/UC-013.md), [UC-016/R3](use-cases/UC-016.md), [UC-020/R3](use-cases/UC-020.md), [UC-023/R3](use-cases/UC-023.md), [UC-027/R3](use-cases/UC-027.md).
 
-**Refinement Phase5:** [Chi tiết 1](../05-business-rules/PAYMENT_RULES.md#source-and-posting). Giữ nguyên ID và quan hệ UC/Rn; không tự đóng OQ.
+**Refinement Phase5:** [Chi tiết 1](../05-business-rules/PAYMENT_RULES.md#source-and-posting), [Chi tiết 2](../05-business-rules/REPORTING_METRICS.md#reporting-contract). Giữ nguyên ID và quan hệ UC/Rn; không tự đóng OQ.
 
 <a id="brl-022"></a>
 ## BRL-022 — Vai trò và phạm vi việc
@@ -290,7 +290,7 @@ Tách gross/phí/net và tiền nhận/trả. COD gross350k−phí25k=net325k, k
 
 **FR:** [FR-012](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-012), [FR-026](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-026). **Nguồn:** [UC-023/R1](use-cases/UC-023.md), [UC-026/R2](use-cases/UC-026.md).
 
-**Refinement Phase5:** [Chi tiết 1](../05-business-rules/PAYMENT_RULES.md#collection-and-cod). Giữ nguyên ID và quan hệ UC/Rn; không tự đóng OQ.
+**Refinement Phase5:** [Chi tiết 1](../05-business-rules/PAYMENT_RULES.md#collection-and-cod), [Chi tiết 2](../05-business-rules/REPORTING_METRICS.md#cash-and-permissions). Giữ nguyên ID và quan hệ UC/Rn; không tự đóng OQ.
 
 <a id="brl-035"></a>
 ## BRL-035 — Grain báo cáo
@@ -299,12 +299,16 @@ Tổng theo grain/filter/kỳ/as-of/coverage, không nhân tiền do join. Dashb
 
 **FR:** [FR-027](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-027), [FR-037](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-037). **Nguồn:** [UC-024/R1](use-cases/UC-024.md), [UC-024/R2](use-cases/UC-024.md).
 
+**Refinement Phase5:** [Chi tiết 1](../05-business-rules/REPORTING_METRICS.md#reporting-contract). Giữ nguyên ID và quan hệ UC/Rn; không tự đóng OQ.
+
 <a id="brl-036"></a>
 ## BRL-036 — Xuất dữ liệu
 
 Ngoài core: quyền đọc khác tạo/tải file. Export phải đối chiếu được cùng định nghĩa và văn bản không tự thực thi công thức.
 
 **FR:** [FR-040](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-040). **Nguồn:** [UC-024/R3](use-cases/UC-024.md).
+
+**Refinement Phase5:** [Chi tiết 1](../05-business-rules/REPORTING_METRICS.md#cash-and-permissions). Giữ nguyên ID và quan hệ UC/Rn; không tự đóng OQ.
 
 <a id="brl-037"></a>
 ## BRL-037 — Tranh lệch giao nhận

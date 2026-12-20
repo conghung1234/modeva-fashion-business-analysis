@@ -51,6 +51,7 @@ def contributes(rid,target,by_id):
 
 
 def render_brd(rows,items):
+    from phase5_handoff import append_handoff
     by_id={r['Requirement_ID']:r for r in rows}
     text='''# MODEVA — Business Requirements Document
 
@@ -125,7 +126,7 @@ P04-01 chỉ BRD/ID/MVP/catalogue, chưa SRS/FRD/rules/UC/stories/AC/RTM Excel/t
 
 Điều kiện review BRD: đúng nguồn/BO/giá trị/priority, scope đầy đủ và điểm thiếu rõ, không dùng test pass tài liệu làm business approval.24 OQ giữ8 partial/16 Open/0 Closed. Product implementation chưa bắt đầu; app/workflow/permission/race/idempotency/UAT/pilot/gate Phase8 **Not Run**. Khi được giao phần sau mới refine SRS/FRD/tiêu chí, không tự mở P04-02 trong tài liệu này.
 '''
-    return text
+    return append_handoff(text)
 
 
 def main():

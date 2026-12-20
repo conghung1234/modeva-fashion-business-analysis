@@ -1,7 +1,7 @@
 {
   "evidence_type": "Simulated",
   "status": "Draft/Proposed",
-  "version": "0.4",
+  "version": "0.5",
   "rules": [
     {
       "id": "BRL-001",
@@ -235,7 +235,8 @@
         "UC-027/R3"
       ],
       "refinements": [
-        "../05-business-rules/PAYMENT_RULES.md#source-and-posting"
+        "../05-business-rules/PAYMENT_RULES.md#source-and-posting",
+        "../05-business-rules/REPORTING_METRICS.md#reporting-contract"
       ]
     },
     {
@@ -392,7 +393,8 @@
         "UC-026/R2"
       ],
       "refinements": [
-        "../05-business-rules/PAYMENT_RULES.md#collection-and-cod"
+        "../05-business-rules/PAYMENT_RULES.md#collection-and-cod",
+        "../05-business-rules/REPORTING_METRICS.md#cash-and-permissions"
       ]
     },
     {
@@ -402,6 +404,9 @@
       "refs": [
         "UC-024/R1",
         "UC-024/R2"
+      ],
+      "refinements": [
+        "../05-business-rules/REPORTING_METRICS.md#reporting-contract"
       ]
     },
     {
@@ -410,6 +415,9 @@
       "text": "Ngoài core: quyền đọc khác tạo/tải file. Export phải đối chiếu được cùng định nghĩa và văn bản không tự thực thi công thức.",
       "refs": [
         "UC-024/R3"
+      ],
+      "refinements": [
+        "../05-business-rules/REPORTING_METRICS.md#cash-and-permissions"
       ]
     },
     {

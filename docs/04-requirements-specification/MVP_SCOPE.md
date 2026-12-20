@@ -345,3 +345,9 @@ Core400h×100k/h+20%=48 triệu là ASM-B11, không ngân sách toàn dự án h
 ## Liên kết và trạng thái bàn giao
 
 [BRD](BRD.md), [quy ước ID](ID_CONVENTIONS.md), [catalogue](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md), [GAP/cải tiến](../03-business-process-analysis/PROCESS_IMPROVEMENTS.md) và15 quy trình vẫn cùng nguồn/mô phỏng. Chuỗi trace chi tiết BRL/UC/US/AC/Screen/API/TC/Implementation/Test Result còn Planned, không cấp ID hoặc tạo workbook RTM giả để tuyên bố hoàn thành cả phase. P04-01 chỉ chốt đầu ra nội bộ theo phạm vi, chưa P04-02 hoặc code.
+
+## Refinement P05-04 — nguồn hiện có và điểm bàn giao
+
+Các đoạn Planned/chưa thực hiện trong phạm vi P04-01/02 phía trên là **snapshot khi lập tài liệu**, không phủ nhận những phần được bổ sung sau đó. Đã có [catalogue BRL](BUSINESS_RULES_CATALOGUE.md), [27 UC](use-cases/README.md), [stories/AC](user-stories/README.md), [RTM/Excel](RTM.md) và [refinement/reporting Phase5](../05-business-rules/REPORTING_METRICS.md).
+
+[Business Rules Review P05-04](../05-business-rules/BUSINESS_RULES_REVIEW.md) đối chiếu các tầng và ghi cách xử lý gap/policy còn mở. Định nghĩa số là Proposed có grain/kỳ/as-of/coverage, không tự chọn Delivered thành doanh thu hoặc đổi requirement/release. Đây là đầu vào thiết kế có điều kiện; Screen/API/TC/implementation, baseline và gate8 vẫn chưa hoàn thành. Không coi tài liệu hay fixture là sản phẩm đã chạy.

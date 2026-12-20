@@ -433,3 +433,9 @@ Mỗi mục nêu đại lượng/đối chứng/kết quả mong đợi và đi�
 Giữ24 OQ (8 partial/16 Open/0 Closed), ưu tiên/release/status và ASM gốc. Có tiêu chí kiểm định tính/toàn vẹn không tự đóng OQ về quyền/policy/threshold. Cần người có trách nhiệm cùng nguồn chốt workload/threshold/permission/state/retention trước baseline/gate; không lấy400 giờ/48 triệu hoặc WBS làm bằng chứng fit.
 
 TR-001 fullscope vẫn đủ60 sản phẩm/8 danh mục/200 SKU (kịch bản~240)/50 khách/5 nhân viên/300 đơn6 tháng/10 promotion/case biên/asset có quyền; core cần bootstrap đủ NFR-013, chưa seed ở P04-02. Chỉ kiểm tài liệu/script, chưa lập trình ứng dụng trước gate Phase8. SRS/FRD Proposed không khách hàng sign-off, không code/UI/API/DB/test/UAT hoặc production approval. Các phần rules/UC/stories/AC/RTM Excel/ERD/API chi tiết vẫn Planned đúng phần.
+
+## Refinement P05-04 — nguồn hiện có và điểm bàn giao
+
+Các đoạn Planned/chưa thực hiện trong phạm vi P04-01/02 phía trên là **snapshot khi lập tài liệu**, không phủ nhận những phần được bổ sung sau đó. Đã có [catalogue BRL](BUSINESS_RULES_CATALOGUE.md), [27 UC](use-cases/README.md), [stories/AC](user-stories/README.md), [RTM/Excel](RTM.md) và [refinement/reporting Phase5](../05-business-rules/REPORTING_METRICS.md).
+
+[Business Rules Review P05-04](../05-business-rules/BUSINESS_RULES_REVIEW.md) đối chiếu các tầng và ghi cách xử lý gap/policy còn mở. Định nghĩa số là Proposed có grain/kỳ/as-of/coverage, không tự chọn Delivered thành doanh thu hoặc đổi requirement/release. Đây là đầu vào thiết kế có điều kiện; Screen/API/TC/implementation, baseline và gate8 vẫn chưa hoàn thành. Không coi tài liệu hay fixture là sản phẩm đã chạy.
