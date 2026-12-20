@@ -1822,6 +1822,496 @@
           "then": "giữ lệch/người xử lý và chưa báo giao/xuất xong"
         }
       ]
+    },
+    {
+      "id": "US-028",
+      "title": "Bàn giao và ghi xuất một lần",
+      "roles": [
+        "Warehouse Staff",
+        "Sales Staff",
+        "Store Manager"
+      ],
+      "story": {
+        "as_a": "a fulfillment employee",
+        "want": "record a verified handoff and its inventory effects",
+        "so_that": "avoid duplicate issues or promises about goods already handed over"
+      },
+      "vi": "Người đúng quyền bàn giao thực, ghi mốc/nguồn và tác động xuất-kết thúc giữ đúng một lần.",
+      "fr": [
+        "FR-014",
+        "FR-025",
+        "FR-028"
+      ],
+      "uc": [
+        "UC-016"
+      ],
+      "local_rules": [
+        {
+          "uc": "UC-016",
+          "number": 1
+        },
+        {
+          "uc": "UC-016",
+          "number": 2
+        },
+        {
+          "uc": "UC-016",
+          "number": 3
+        }
+      ],
+      "actions": [
+        "fulfillment.handoff",
+        "event.record_fact"
+      ],
+      "entry": "Quyền/bản/tiền/hủy kiểm tại lúc giao; quầy và carrier mock dùng đúng nguồn. Không direct-set balance hoặc lấy ACK thay nguồn bàn giao.",
+      "ui_scope": "Bàn giao hàng / kết quả giao",
+      "questions": [
+        "OQ-003",
+        "OQ-006",
+        "OQ-010",
+        "OQ-011",
+        "OQ-013",
+        "OQ-020"
+      ],
+      "criteria": [
+        {
+          "id": "AC-082",
+          "kind": "positive",
+          "given": "SIM-HANDOFF có Q1/R1, hàng thực bàn giao và đủ điều kiện",
+          "when": "xác nhận rồi nhận lại cùng kết quả",
+          "then": "chỉ một lần xuất/kết thúc giữ, Q0/R0 có nguồn và mốc; không coi giao là COD về"
+        },
+        {
+          "id": "AC-083",
+          "kind": "negative",
+          "given": "người không được giao việc hoặc yêu cầu sửa ledger trực tiếp",
+          "when": "gửi bàn giao/cập nhật tồn",
+          "then": "chặn phần sai, không sửa StockMovement lịch sử"
+        },
+        {
+          "id": "AC-084",
+          "kind": "boundary",
+          "given": "hủy đồng thời hoặc response bàn giao mất trong khi hàng có thể đã ra shop",
+          "when": "tra ý định gốc",
+          "then": "không áp tác động trái nhau/giao lại/nhả phần có thể đã xuất, giữ việc xác minh"
+        }
+      ]
+    },
+    {
+      "id": "US-029",
+      "title": "Xét hủy và theo dõi chặn giao",
+      "roles": [
+        "Sales Staff",
+        "Store Manager"
+      ],
+      "story": {
+        "as_a": "a cancellation reviewer",
+        "want": "assess cancellation against current handoff facts",
+        "so_that": "apply a supported result without releasing issued goods"
+      },
+      "vi": "Người có authority xét yêu cầu hủy, gửi/tra tác vụ chặn mock khi cần và trả kết quả đúng mức.",
+      "fr": [
+        "FR-015",
+        "FR-010",
+        "FR-018"
+      ],
+      "uc": [
+        "UC-017"
+      ],
+      "local_rules": [
+        {
+          "uc": "UC-017",
+          "number": 1
+        },
+        {
+          "uc": "UC-017",
+          "number": 2
+        },
+        {
+          "uc": "UC-017",
+          "number": 3
+        }
+      ],
+      "actions": [
+        "cancel.assess_decide",
+        "cancel.request"
+      ],
+      "entry": "Cần authority theo object/mốc/policy; Sales/Manager ô C chưa đủ thì chờ. Hủy, nhận kho và hoàn tiền là các việc riêng.",
+      "ui_scope": "Vận hành / xét hủy",
+      "questions": [
+        "OQ-001",
+        "OQ-004",
+        "OQ-006",
+        "OQ-007",
+        "OQ-010",
+        "OQ-013",
+        "OQ-014",
+        "OQ-019"
+      ],
+      "criteria": [
+        {
+          "id": "AC-085",
+          "kind": "positive",
+          "given": "SIM-CANCEL chắc trước giao, Q1/R1 và đủ policy/authority",
+          "when": "xác nhận hủy hợp lệ một lần",
+          "then": "kết quả có nguồn, nhả R thành0 mà Q vẫn1; quota xét đúng policy, không tự hoàn"
+        },
+        {
+          "id": "AC-086",
+          "kind": "negative",
+          "given": "người có quyền request nhưng chưa có quyền quyết định",
+          "when": "gửi lệnh hủy/nhả",
+          "then": "không nâng request thành approve hoặc áp tác động nhạy cảm"
+        },
+        {
+          "id": "AC-087",
+          "kind": "boundary",
+          "given": "nguồn carrier chỉ ACK chặn hoặc không chặn được",
+          "when": "xét kết quả",
+          "then": "giữ chờ hoặc thất bại theo nguồn, không ép Cancelled/nhả hàng đã xuất; hậu mãi hợp lệ xử lý riêng"
+        }
+      ]
+    },
+    {
+      "id": "US-030",
+      "title": "Kiểm nhận và xét điều kiện trả",
+      "roles": [
+        "Warehouse Staff",
+        "Store Manager"
+      ],
+      "story": {
+        "as_a": "a service employee",
+        "want": "inspect returned goods within my scope",
+        "so_that": "separate received condition from the business decision"
+      },
+      "vi": "Kho kiểm nhận vật lý; Manager đủ authority xét eligibility/lựa chọn, không coi hàng lỗi là đã đủ bán lại.",
+      "fr": [
+        "FR-020",
+        "FR-023"
+      ],
+      "uc": [
+        "UC-018",
+        "UC-020"
+      ],
+      "local_rules": [
+        {
+          "uc": "UC-018",
+          "number": 1
+        },
+        {
+          "uc": "UC-018",
+          "number": 3
+        },
+        {
+          "uc": "UC-020",
+          "number": 1
+        }
+      ],
+      "actions": [
+        "return.inspect_goods",
+        "return.assess_eligibility"
+      ],
+      "entry": "Warehouse ghi kiểm vật lý, Manager xét phần được cấp; không workflow đổi size đầy đủ hoặc tự duyệt hoàn từ quyền nhận/kiểm.",
+      "ui_scope": "Hậu mãi / kiểm nhận và xét trả",
+      "questions": [
+        "OQ-006",
+        "OQ-007",
+        "OQ-010",
+        "OQ-017"
+      ],
+      "criteria": [
+        {
+          "id": "AC-088",
+          "kind": "positive",
+          "given": "SIM-RETURN thực nhận2 món, một đạt một lỗi và có nguồn",
+          "when": "kho kiểm từng phần, Manager xét theo policy đủ",
+          "then": "giữ tình trạng/quyết định từng phần; hàng lỗi có thể đủ xét hoàn nhưng chưa sẵn bán"
+        },
+        {
+          "id": "AC-089",
+          "kind": "negative",
+          "given": "Warehouse tự kết luận hoàn tiền hoặc Manager thiếu policy thời hạn/phí",
+          "when": "gửi quyết định",
+          "then": "không tạo authority/hoàn thành công, giữ chờ phần cần nguồn"
+        },
+        {
+          "id": "AC-090",
+          "kind": "boundary",
+          "given": "carrier báo quay về nhưng chưa nhận thực hoặc hàng đã ở H đang kiểm lại",
+          "when": "xét kiểm nhận",
+          "then": "không nhận khống/tăng Q hai lần; nhận vật lý và H→Q phải theo loại tác động có nguồn"
+        }
+      ]
+    },
+    {
+      "id": "US-031",
+      "title": "Duyệt đề nghị hoàn mô phỏng",
+      "roles": [
+        "Store Manager"
+      ],
+      "story": {
+        "as_a": "a refund approver",
+        "want": "assess a refund against verified funds and pending obligations",
+        "so_that": "authorize only the amount and scope supported by policy"
+      },
+      "vi": "Manager đủ authority xét đề nghị/trần tiền và maker-checker nếu policy yêu cầu; chưa thực hiện hoàn ở story này.",
+      "fr": [
+        "FR-022"
+      ],
+      "uc": [
+        "UC-019"
+      ],
+      "local_rules": [
+        {
+          "uc": "UC-019",
+          "number": 1
+        },
+        {
+          "uc": "UC-019",
+          "number": 2
+        }
+      ],
+      "actions": [
+        "refund.approve"
+      ],
+      "entry": "Người đề nghị khác người có authority; owner hai account không là reviewer độc lập. Thiếu policy/nguồn/reviewer thì chờ.",
+      "ui_scope": "Hậu mãi / xét duyệt hoàn",
+      "questions": [
+        "OQ-006",
+        "OQ-007",
+        "OQ-019"
+      ],
+      "criteria": [
+        {
+          "id": "AC-091",
+          "kind": "positive",
+          "given": "SIM-PAY capture450k, đã hoàn100k, pending150k và authority/policy đủ",
+          "when": "xét đề nghị mới",
+          "then": "chỉ còn tối đa200k để xét; lưu quyết định/lý do, chưa báo tiền đã hoàn"
+        },
+        {
+          "id": "AC-092",
+          "kind": "negative",
+          "given": "Sales/Customer hoặc Admin chỉ technical gửi approve",
+          "when": "kiểm capability và người thật",
+          "then": "từ chối quyền sai, không dùng account khác cùng người để giả reviewer"
+        },
+        {
+          "id": "AC-093",
+          "kind": "boundary",
+          "given": "hai đề nghị tranh cùng phần200k hoặc tiền gốc chưa rõ",
+          "when": "xét",
+          "then": "kiểm nghĩa vụ hiện hành theo policy; nhận thực hiện còn phải kiểm trần nhất quán, unknown không gán0"
+        }
+      ]
+    },
+    {
+      "id": "US-032",
+      "title": "Thực hiện và tra hoàn mô phỏng",
+      "roles": [
+        "Store Manager"
+      ],
+      "story": {
+        "as_a": "a refund operator",
+        "want": "execute or trace an authorized mock refund",
+        "so_that": "record its sourced outcome without paying twice"
+      },
+      "vi": "Người có capability thực hiện theo quyết định và tra ý định gốc khi kết quả nguồn/posting chưa rõ.",
+      "fr": [
+        "FR-022"
+      ],
+      "uc": [
+        "UC-019"
+      ],
+      "local_rules": [
+        {
+          "uc": "UC-019",
+          "number": 1
+        },
+        {
+          "uc": "UC-019",
+          "number": 2
+        },
+        {
+          "uc": "UC-019",
+          "number": 3
+        }
+      ],
+      "actions": [
+        "refund.execute_mock"
+      ],
+      "entry": "Mock không tiền thật. Quyết định/quyền/nghĩa vụ/trần kiểm lại khi nhận thực hiện; nếu cần reviewer mà thiếu thì giữ chờ.",
+      "ui_scope": "Hoàn mock / kết quả xử lý",
+      "questions": [
+        "OQ-006",
+        "OQ-007",
+        "OQ-019"
+      ],
+      "criteria": [
+        {
+          "id": "AC-094",
+          "kind": "positive",
+          "given": "SIM-REFUND có quyết định hợp lệ và trần đủ tại nhận thực hiện",
+          "when": "mock xác nhận đúng intent/amount/event rồi gửi lại event",
+          "then": "ghi một kết quả hoàn có nguồn, không cộng hàng hoặc hoàn hai lần"
+        },
+        {
+          "id": "AC-095",
+          "kind": "negative",
+          "given": "quyết định/quyền không còn hợp lệ hoặc yêu cầu vượt phần còn được hoàn",
+          "when": "khởi tạo thực hiện",
+          "then": "chặn trước tác động trái điều kiện và giữ lý do/việc cần xét lại"
+        },
+        {
+          "id": "AC-096",
+          "kind": "boundary",
+          "given": "nguồn mock thành công nhưng ACK/ghi nội bộ bất định",
+          "when": "người xử lý tra lại",
+          "then": "tra cùng ý định, giữ nghĩa vụ pending và phục hồi đối chiếu theo thiết kế, không gửi hoàn mới"
+        }
+      ]
+    },
+    {
+      "id": "US-033",
+      "title": "Nhận kho và phân loại hàng",
+      "roles": [
+        "Warehouse Staff",
+        "Store Manager"
+      ],
+      "story": {
+        "as_a": "a receiving employee",
+        "want": "record physically received and inspected quantities",
+        "so_that": "make only qualified goods available for sale"
+      },
+      "vi": "Kho ghi thực nhận/đạt/lỗi/chờ/thiếu theo chứng từ và lần giao; chỉ phần đủ điều kiện vào Q.",
+      "fr": [
+        "FR-023",
+        "FR-025",
+        "FR-028"
+      ],
+      "uc": [
+        "UC-020"
+      ],
+      "local_rules": [
+        {
+          "uc": "UC-020",
+          "number": 1
+        },
+        {
+          "uc": "UC-020",
+          "number": 2
+        },
+        {
+          "uc": "UC-020",
+          "number": 3
+        }
+      ],
+      "actions": [
+        "receipt.record_count",
+        "receipt.accept_qualified",
+        "event.record_fact"
+      ],
+      "entry": "Chứng từ có thể qua người, chưa module NCC/PO đầy đủ. Warehouse đếm W; accept C chỉ khi đủ quyền và căn cứ, không copy lượng dự kiến làm thực.",
+      "ui_scope": "Nhập kho / kiểm nhận",
+      "questions": [
+        "OQ-006",
+        "OQ-010",
+        "OQ-011",
+        "OQ-017"
+      ],
+      "criteria": [
+        {
+          "id": "AC-097",
+          "kind": "positive",
+          "given": "SIM-RECEIPT đầu Q/R/H0,I10, nhận9 gồm8 đạt1 lỗi",
+          "when": "xác nhận đúng phần/quyền",
+          "then": "Q/A8,H1,I1; thiếu/lỗi có nguồn và việc còn, journal đúng một lần"
+        },
+        {
+          "id": "AC-098",
+          "kind": "negative",
+          "given": "mã chưa định danh hoặc kho gửi dự kiến10 dù thực9",
+          "when": "xác nhận",
+          "then": "không gán SKU gần giống/nhận khống, phần chưa rõ cách ly hoặc chờ xét"
+        },
+        {
+          "id": "AC-099",
+          "kind": "boundary",
+          "given": "gửi lại lần nhận9 rồi có đợt mới1 đạt",
+          "when": "đối chiếu tham chiếu/lần giao",
+          "then": "retry không cộng lại; đợt mới thành Q/A9,H1,I0, claim lỗi còn riêng"
+        }
+      ]
+    },
+    {
+      "id": "US-034",
+      "title": "Kiểm kê và đề nghị điều chỉnh",
+      "roles": [
+        "Warehouse Staff",
+        "Store Manager"
+      ],
+      "story": {
+        "as_a": "a stock counter",
+        "want": "record a SKU count and explain a discrepancy",
+        "so_that": "submit evidence without directly changing balances"
+      },
+      "vi": "Người kiểm ghi số đếm/mốc và đề nghị lệch, không tự sửa tổng tồn hoặc duyệt từ quyền đếm.",
+      "fr": [
+        "FR-024",
+        "FR-025"
+      ],
+      "uc": [
+        "UC-021"
+      ],
+      "local_rules": [
+        {
+          "uc": "UC-021",
+          "number": 1
+        },
+        {
+          "uc": "UC-021",
+          "number": 2
+        },
+        {
+          "uc": "UC-021",
+          "number": 3
+        }
+      ],
+      "actions": [
+        "inventory.record_count",
+        "inventory.adjust_request",
+        "stock.read_operational"
+      ],
+      "entry": "Đối chiếu Q/R/H/I và chuyển động cùng mốc/định nghĩa, không tự đóng băng shop hoặc ép số sổ theo đếm cũ.",
+      "ui_scope": "Kiểm kê / đề nghị lệch",
+      "questions": [
+        "OQ-006",
+        "OQ-010",
+        "OQ-011"
+      ],
+      "criteria": [
+        {
+          "id": "AC-100",
+          "kind": "positive",
+          "given": "SIM-COUNT có số đếm theo SKU/mốc và bằng chứng khác sổ",
+          "when": "lưu kết quả/đề nghị",
+          "then": "giữ số kiểm gốc, nguồn/lý do/phần chênh và chờ xét; chưa sửa StockBalance"
+        },
+        {
+          "id": "AC-101",
+          "kind": "negative",
+          "given": "Warehouse chỉ có quyền đếm/request",
+          "when": "gửi approve hoặc sửa/xóa StockMovement",
+          "then": "server chặn, không biến đề nghị thành adjustment đã áp"
+        },
+        {
+          "id": "AC-102",
+          "kind": "boundary",
+          "given": "có một lần xuất sau mốc đếm trước lúc xét",
+          "when": "đối chiếu",
+          "then": "giữ mốc/chuyển động để xét lại, không điều chỉnh ép khớp số đếm cũ hoặc giải phóng R sai"
+        }
+      ]
     }
   ]
 }

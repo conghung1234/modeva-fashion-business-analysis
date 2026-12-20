@@ -5,7 +5,7 @@
 | Document ID | DOC-SPEC-038 |
 | Phần / ngày | P04-05/06 / 2026-12-20 |
 | Trạng thái | Draft/Proposed; mô phỏng phục vụ học tập |
-| Hiện có | 27/40 stories, 81 AC canonical dự thảo |
+| Hiện có | 34/40 stories, 102 AC canonical dự thảo |
 
 [AC Gherkin chung](../ACCEPTANCE_CRITERIA.md) · [UC](../use-cases/README.md) · [Nguồn JSON](../web-core-stories.json).
 
@@ -42,3 +42,10 @@ BRL canonical chưa có: từng story dẫn đúng rule UC/Rn và ghi Planned, k
 | [US-025 — Xác nhận và xử lý đơn được giao](US-025.md) | Sales Staff, Store Manager | FR-006, FR-014 | UC-015 | Danh sách đơn / xử lý đơn |
 | [US-026 — Sửa đơn theo field và mốc](US-026.md) | Sales Staff, Store Manager | FR-016 | UC-015 | Chi tiết đơn / sửa có kiểm soát |
 | [US-027 — Soạn hàng theo đúng SKU](US-027.md) | Warehouse Staff, Sales Staff, Store Manager | FR-014, FR-028 | UC-016 | Việc soạn hàng |
+| [US-028 — Bàn giao và ghi xuất một lần](US-028.md) | Warehouse Staff, Sales Staff, Store Manager | FR-014, FR-025, FR-028 | UC-016 | Bàn giao hàng / kết quả giao |
+| [US-029 — Xét hủy và theo dõi chặn giao](US-029.md) | Sales Staff, Store Manager | FR-015, FR-010, FR-018 | UC-017 | Vận hành / xét hủy |
+| [US-030 — Kiểm nhận và xét điều kiện trả](US-030.md) | Warehouse Staff, Store Manager | FR-020, FR-023 | UC-018, UC-020 | Hậu mãi / kiểm nhận và xét trả |
+| [US-031 — Duyệt đề nghị hoàn mô phỏng](US-031.md) | Store Manager | FR-022 | UC-019 | Hậu mãi / xét duyệt hoàn |
+| [US-032 — Thực hiện và tra hoàn mô phỏng](US-032.md) | Store Manager | FR-022 | UC-019 | Hoàn mock / kết quả xử lý |
+| [US-033 — Nhận kho và phân loại hàng](US-033.md) | Warehouse Staff, Store Manager | FR-023, FR-025, FR-028 | UC-020 | Nhập kho / kiểm nhận |
+| [US-034 — Kiểm kê và đề nghị điều chỉnh](US-034.md) | Warehouse Staff, Store Manager | FR-024, FR-025 | UC-021 | Kiểm kê / đề nghị lệch |

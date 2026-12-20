@@ -5,7 +5,7 @@
 | Document ID | DOC-SPEC-037 |
 | Phần / ngày | P04-05/06 / 2026-12-20 |
 | Trạng thái | Draft/Proposed; mô phỏng phục vụ học tập |
-| AC đã cấp | AC-001…AC-081; 81 tiêu chí cho 27/40 stories |
+| AC đã cấp | AC-001…AC-102; 102 tiêu chí cho 34/40 stories |
 | Implementation / Product Test Result | Not Started / Not Run |
 
 Nguồn chỉnh sửa: [web-core-stories.json](web-core-stories.json), sinh/kiểm bằng [story_pipeline.py](../../scripts/story_pipeline.py). Mỗi AC một ID duy nhất toàn dự án. Scenario trong UC là minh họa cục bộ, không tự trở thành AC khác hoặc được cộng vào số AC ở đây. Khi P04-06 thêm AC phải tiếp tục sau ID cuối hiện có, không đánh lại từ001.
@@ -99,6 +99,27 @@ Given có điều kiện policy/authority/proof đã chốt là điều kiện c
 | [AC-079](#ac-079) | [US-027](user-stories/US-027.md) | positive | UC-016 |
 | [AC-080](#ac-080) | [US-027](user-stories/US-027.md) | negative | UC-016 |
 | [AC-081](#ac-081) | [US-027](user-stories/US-027.md) | boundary | UC-016 |
+| [AC-082](#ac-082) | [US-028](user-stories/US-028.md) | positive | UC-016 |
+| [AC-083](#ac-083) | [US-028](user-stories/US-028.md) | negative | UC-016 |
+| [AC-084](#ac-084) | [US-028](user-stories/US-028.md) | boundary | UC-016 |
+| [AC-085](#ac-085) | [US-029](user-stories/US-029.md) | positive | UC-017 |
+| [AC-086](#ac-086) | [US-029](user-stories/US-029.md) | negative | UC-017 |
+| [AC-087](#ac-087) | [US-029](user-stories/US-029.md) | boundary | UC-017 |
+| [AC-088](#ac-088) | [US-030](user-stories/US-030.md) | positive | UC-018, UC-020 |
+| [AC-089](#ac-089) | [US-030](user-stories/US-030.md) | negative | UC-018, UC-020 |
+| [AC-090](#ac-090) | [US-030](user-stories/US-030.md) | boundary | UC-018, UC-020 |
+| [AC-091](#ac-091) | [US-031](user-stories/US-031.md) | positive | UC-019 |
+| [AC-092](#ac-092) | [US-031](user-stories/US-031.md) | negative | UC-019 |
+| [AC-093](#ac-093) | [US-031](user-stories/US-031.md) | boundary | UC-019 |
+| [AC-094](#ac-094) | [US-032](user-stories/US-032.md) | positive | UC-019 |
+| [AC-095](#ac-095) | [US-032](user-stories/US-032.md) | negative | UC-019 |
+| [AC-096](#ac-096) | [US-032](user-stories/US-032.md) | boundary | UC-019 |
+| [AC-097](#ac-097) | [US-033](user-stories/US-033.md) | positive | UC-020 |
+| [AC-098](#ac-098) | [US-033](user-stories/US-033.md) | negative | UC-020 |
+| [AC-099](#ac-099) | [US-033](user-stories/US-033.md) | boundary | UC-020 |
+| [AC-100](#ac-100) | [US-034](user-stories/US-034.md) | positive | UC-021 |
+| [AC-101](#ac-101) | [US-034](user-stories/US-034.md) | negative | UC-021 |
+| [AC-102](#ac-102) | [US-034](user-stories/US-034.md) | boundary | UC-021 |
 
 <a id="ac-001"></a>
 ### AC-001 — Đăng ký tài khoản khách / positive
@@ -1072,6 +1093,258 @@ Scenario: AC-081 — mô phỏng
   Then giữ lệch/người xử lý và chưa báo giao/xuất xong
 ```
 
+<a id="ac-082"></a>
+### AC-082 — Bàn giao và ghi xuất một lần / positive
+
+**Story:** [US-028](user-stories/US-028.md). **FR:** [FR-014](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-014), [FR-025](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-025), [FR-028](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-028). **UC:** [UC-016](use-cases/UC-016.md). **Trạng thái:** Draft/Proposed, Not Run.
+
+```gherkin
+Scenario: AC-082 — mô phỏng
+  Given SIM-HANDOFF có Q1/R1, hàng thực bàn giao và đủ điều kiện
+  When xác nhận rồi nhận lại cùng kết quả
+  Then chỉ một lần xuất/kết thúc giữ, Q0/R0 có nguồn và mốc; không coi giao là COD về
+```
+
+<a id="ac-083"></a>
+### AC-083 — Bàn giao và ghi xuất một lần / negative
+
+**Story:** [US-028](user-stories/US-028.md). **FR:** [FR-014](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-014), [FR-025](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-025), [FR-028](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-028). **UC:** [UC-016](use-cases/UC-016.md). **Trạng thái:** Draft/Proposed, Not Run.
+
+```gherkin
+Scenario: AC-083 — mô phỏng
+  Given người không được giao việc hoặc yêu cầu sửa ledger trực tiếp
+  When gửi bàn giao/cập nhật tồn
+  Then chặn phần sai, không sửa StockMovement lịch sử
+```
+
+<a id="ac-084"></a>
+### AC-084 — Bàn giao và ghi xuất một lần / boundary
+
+**Story:** [US-028](user-stories/US-028.md). **FR:** [FR-014](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-014), [FR-025](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-025), [FR-028](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-028). **UC:** [UC-016](use-cases/UC-016.md). **Trạng thái:** Draft/Proposed, Not Run.
+
+```gherkin
+Scenario: AC-084 — mô phỏng
+  Given hủy đồng thời hoặc response bàn giao mất trong khi hàng có thể đã ra shop
+  When tra ý định gốc
+  Then không áp tác động trái nhau/giao lại/nhả phần có thể đã xuất, giữ việc xác minh
+```
+
+<a id="ac-085"></a>
+### AC-085 — Xét hủy và theo dõi chặn giao / positive
+
+**Story:** [US-029](user-stories/US-029.md). **FR:** [FR-015](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-015), [FR-010](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-010), [FR-018](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-018). **UC:** [UC-017](use-cases/UC-017.md). **Trạng thái:** Draft/Proposed, Not Run.
+
+```gherkin
+Scenario: AC-085 — mô phỏng
+  Given SIM-CANCEL chắc trước giao, Q1/R1 và đủ policy/authority
+  When xác nhận hủy hợp lệ một lần
+  Then kết quả có nguồn, nhả R thành0 mà Q vẫn1; quota xét đúng policy, không tự hoàn
+```
+
+<a id="ac-086"></a>
+### AC-086 — Xét hủy và theo dõi chặn giao / negative
+
+**Story:** [US-029](user-stories/US-029.md). **FR:** [FR-015](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-015), [FR-010](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-010), [FR-018](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-018). **UC:** [UC-017](use-cases/UC-017.md). **Trạng thái:** Draft/Proposed, Not Run.
+
+```gherkin
+Scenario: AC-086 — mô phỏng
+  Given người có quyền request nhưng chưa có quyền quyết định
+  When gửi lệnh hủy/nhả
+  Then không nâng request thành approve hoặc áp tác động nhạy cảm
+```
+
+<a id="ac-087"></a>
+### AC-087 — Xét hủy và theo dõi chặn giao / boundary
+
+**Story:** [US-029](user-stories/US-029.md). **FR:** [FR-015](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-015), [FR-010](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-010), [FR-018](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-018). **UC:** [UC-017](use-cases/UC-017.md). **Trạng thái:** Draft/Proposed, Not Run.
+
+```gherkin
+Scenario: AC-087 — mô phỏng
+  Given nguồn carrier chỉ ACK chặn hoặc không chặn được
+  When xét kết quả
+  Then giữ chờ hoặc thất bại theo nguồn, không ép Cancelled/nhả hàng đã xuất; hậu mãi hợp lệ xử lý riêng
+```
+
+<a id="ac-088"></a>
+### AC-088 — Kiểm nhận và xét điều kiện trả / positive
+
+**Story:** [US-030](user-stories/US-030.md). **FR:** [FR-020](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-020), [FR-023](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-023). **UC:** [UC-018](use-cases/UC-018.md), [UC-020](use-cases/UC-020.md). **Trạng thái:** Draft/Proposed, Not Run.
+
+```gherkin
+Scenario: AC-088 — mô phỏng
+  Given SIM-RETURN thực nhận2 món, một đạt một lỗi và có nguồn
+  When kho kiểm từng phần, Manager xét theo policy đủ
+  Then giữ tình trạng/quyết định từng phần; hàng lỗi có thể đủ xét hoàn nhưng chưa sẵn bán
+```
+
+<a id="ac-089"></a>
+### AC-089 — Kiểm nhận và xét điều kiện trả / negative
+
+**Story:** [US-030](user-stories/US-030.md). **FR:** [FR-020](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-020), [FR-023](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-023). **UC:** [UC-018](use-cases/UC-018.md), [UC-020](use-cases/UC-020.md). **Trạng thái:** Draft/Proposed, Not Run.
+
+```gherkin
+Scenario: AC-089 — mô phỏng
+  Given Warehouse tự kết luận hoàn tiền hoặc Manager thiếu policy thời hạn/phí
+  When gửi quyết định
+  Then không tạo authority/hoàn thành công, giữ chờ phần cần nguồn
+```
+
+<a id="ac-090"></a>
+### AC-090 — Kiểm nhận và xét điều kiện trả / boundary
+
+**Story:** [US-030](user-stories/US-030.md). **FR:** [FR-020](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-020), [FR-023](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-023). **UC:** [UC-018](use-cases/UC-018.md), [UC-020](use-cases/UC-020.md). **Trạng thái:** Draft/Proposed, Not Run.
+
+```gherkin
+Scenario: AC-090 — mô phỏng
+  Given carrier báo quay về nhưng chưa nhận thực hoặc hàng đã ở H đang kiểm lại
+  When xét kiểm nhận
+  Then không nhận khống/tăng Q hai lần; nhận vật lý và H→Q phải theo loại tác động có nguồn
+```
+
+<a id="ac-091"></a>
+### AC-091 — Duyệt đề nghị hoàn mô phỏng / positive
+
+**Story:** [US-031](user-stories/US-031.md). **FR:** [FR-022](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-022). **UC:** [UC-019](use-cases/UC-019.md). **Trạng thái:** Draft/Proposed, Not Run.
+
+```gherkin
+Scenario: AC-091 — mô phỏng
+  Given SIM-PAY capture450k, đã hoàn100k, pending150k và authority/policy đủ
+  When xét đề nghị mới
+  Then chỉ còn tối đa200k để xét; lưu quyết định/lý do, chưa báo tiền đã hoàn
+```
+
+<a id="ac-092"></a>
+### AC-092 — Duyệt đề nghị hoàn mô phỏng / negative
+
+**Story:** [US-031](user-stories/US-031.md). **FR:** [FR-022](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-022). **UC:** [UC-019](use-cases/UC-019.md). **Trạng thái:** Draft/Proposed, Not Run.
+
+```gherkin
+Scenario: AC-092 — mô phỏng
+  Given Sales/Customer hoặc Admin chỉ technical gửi approve
+  When kiểm capability và người thật
+  Then từ chối quyền sai, không dùng account khác cùng người để giả reviewer
+```
+
+<a id="ac-093"></a>
+### AC-093 — Duyệt đề nghị hoàn mô phỏng / boundary
+
+**Story:** [US-031](user-stories/US-031.md). **FR:** [FR-022](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-022). **UC:** [UC-019](use-cases/UC-019.md). **Trạng thái:** Draft/Proposed, Not Run.
+
+```gherkin
+Scenario: AC-093 — mô phỏng
+  Given hai đề nghị tranh cùng phần200k hoặc tiền gốc chưa rõ
+  When xét
+  Then kiểm nghĩa vụ hiện hành theo policy; nhận thực hiện còn phải kiểm trần nhất quán, unknown không gán0
+```
+
+<a id="ac-094"></a>
+### AC-094 — Thực hiện và tra hoàn mô phỏng / positive
+
+**Story:** [US-032](user-stories/US-032.md). **FR:** [FR-022](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-022). **UC:** [UC-019](use-cases/UC-019.md). **Trạng thái:** Draft/Proposed, Not Run.
+
+```gherkin
+Scenario: AC-094 — mô phỏng
+  Given SIM-REFUND có quyết định hợp lệ và trần đủ tại nhận thực hiện
+  When mock xác nhận đúng intent/amount/event rồi gửi lại event
+  Then ghi một kết quả hoàn có nguồn, không cộng hàng hoặc hoàn hai lần
+```
+
+<a id="ac-095"></a>
+### AC-095 — Thực hiện và tra hoàn mô phỏng / negative
+
+**Story:** [US-032](user-stories/US-032.md). **FR:** [FR-022](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-022). **UC:** [UC-019](use-cases/UC-019.md). **Trạng thái:** Draft/Proposed, Not Run.
+
+```gherkin
+Scenario: AC-095 — mô phỏng
+  Given quyết định/quyền không còn hợp lệ hoặc yêu cầu vượt phần còn được hoàn
+  When khởi tạo thực hiện
+  Then chặn trước tác động trái điều kiện và giữ lý do/việc cần xét lại
+```
+
+<a id="ac-096"></a>
+### AC-096 — Thực hiện và tra hoàn mô phỏng / boundary
+
+**Story:** [US-032](user-stories/US-032.md). **FR:** [FR-022](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-022). **UC:** [UC-019](use-cases/UC-019.md). **Trạng thái:** Draft/Proposed, Not Run.
+
+```gherkin
+Scenario: AC-096 — mô phỏng
+  Given nguồn mock thành công nhưng ACK/ghi nội bộ bất định
+  When người xử lý tra lại
+  Then tra cùng ý định, giữ nghĩa vụ pending và phục hồi đối chiếu theo thiết kế, không gửi hoàn mới
+```
+
+<a id="ac-097"></a>
+### AC-097 — Nhận kho và phân loại hàng / positive
+
+**Story:** [US-033](user-stories/US-033.md). **FR:** [FR-023](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-023), [FR-025](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-025), [FR-028](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-028). **UC:** [UC-020](use-cases/UC-020.md). **Trạng thái:** Draft/Proposed, Not Run.
+
+```gherkin
+Scenario: AC-097 — mô phỏng
+  Given SIM-RECEIPT đầu Q/R/H0,I10, nhận9 gồm8 đạt1 lỗi
+  When xác nhận đúng phần/quyền
+  Then Q/A8,H1,I1; thiếu/lỗi có nguồn và việc còn, journal đúng một lần
+```
+
+<a id="ac-098"></a>
+### AC-098 — Nhận kho và phân loại hàng / negative
+
+**Story:** [US-033](user-stories/US-033.md). **FR:** [FR-023](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-023), [FR-025](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-025), [FR-028](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-028). **UC:** [UC-020](use-cases/UC-020.md). **Trạng thái:** Draft/Proposed, Not Run.
+
+```gherkin
+Scenario: AC-098 — mô phỏng
+  Given mã chưa định danh hoặc kho gửi dự kiến10 dù thực9
+  When xác nhận
+  Then không gán SKU gần giống/nhận khống, phần chưa rõ cách ly hoặc chờ xét
+```
+
+<a id="ac-099"></a>
+### AC-099 — Nhận kho và phân loại hàng / boundary
+
+**Story:** [US-033](user-stories/US-033.md). **FR:** [FR-023](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-023), [FR-025](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-025), [FR-028](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-028). **UC:** [UC-020](use-cases/UC-020.md). **Trạng thái:** Draft/Proposed, Not Run.
+
+```gherkin
+Scenario: AC-099 — mô phỏng
+  Given gửi lại lần nhận9 rồi có đợt mới1 đạt
+  When đối chiếu tham chiếu/lần giao
+  Then retry không cộng lại; đợt mới thành Q/A9,H1,I0, claim lỗi còn riêng
+```
+
+<a id="ac-100"></a>
+### AC-100 — Kiểm kê và đề nghị điều chỉnh / positive
+
+**Story:** [US-034](user-stories/US-034.md). **FR:** [FR-024](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-024), [FR-025](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-025). **UC:** [UC-021](use-cases/UC-021.md). **Trạng thái:** Draft/Proposed, Not Run.
+
+```gherkin
+Scenario: AC-100 — mô phỏng
+  Given SIM-COUNT có số đếm theo SKU/mốc và bằng chứng khác sổ
+  When lưu kết quả/đề nghị
+  Then giữ số kiểm gốc, nguồn/lý do/phần chênh và chờ xét; chưa sửa StockBalance
+```
+
+<a id="ac-101"></a>
+### AC-101 — Kiểm kê và đề nghị điều chỉnh / negative
+
+**Story:** [US-034](user-stories/US-034.md). **FR:** [FR-024](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-024), [FR-025](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-025). **UC:** [UC-021](use-cases/UC-021.md). **Trạng thái:** Draft/Proposed, Not Run.
+
+```gherkin
+Scenario: AC-101 — mô phỏng
+  Given Warehouse chỉ có quyền đếm/request
+  When gửi approve hoặc sửa/xóa StockMovement
+  Then server chặn, không biến đề nghị thành adjustment đã áp
+```
+
+<a id="ac-102"></a>
+### AC-102 — Kiểm kê và đề nghị điều chỉnh / boundary
+
+**Story:** [US-034](user-stories/US-034.md). **FR:** [FR-024](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-024), [FR-025](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-025). **UC:** [UC-021](use-cases/UC-021.md). **Trạng thái:** Draft/Proposed, Not Run.
+
+```gherkin
+Scenario: AC-102 — mô phỏng
+  Given có một lần xuất sau mốc đếm trước lúc xét
+  When đối chiếu
+  Then giữ mốc/chuyển động để xét lại, không điều chỉnh ép khớp số đếm cũ hoặc giải phóng R sai
+```
+
 <a id="uc-trace"></a>
 ## UC → US → AC đã cấp
 
@@ -1094,8 +1367,10 @@ Chỉ liệt kê liên kết có thật; chưa là RTM Excel hoặc claim bao ph
 | [UC-013](use-cases/UC-013.md) | [US-016](user-stories/US-016.md) | [AC-046](#ac-046), [AC-047](#ac-047), [AC-048](#ac-048) |
 | [UC-014](use-cases/UC-014.md) | [US-021](user-stories/US-021.md) | [AC-061](#ac-061), [AC-062](#ac-062), [AC-063](#ac-063) |
 | [UC-015](use-cases/UC-015.md) | [US-023](user-stories/US-023.md), [US-024](user-stories/US-024.md), [US-025](user-stories/US-025.md), [US-026](user-stories/US-026.md) | [AC-067](#ac-067), [AC-068](#ac-068), [AC-069](#ac-069), [AC-070](#ac-070), [AC-071](#ac-071), [AC-072](#ac-072), [AC-073](#ac-073), [AC-074](#ac-074), [AC-075](#ac-075), [AC-076](#ac-076), [AC-077](#ac-077), [AC-078](#ac-078) |
-| [UC-016](use-cases/UC-016.md) | [US-027](user-stories/US-027.md) | [AC-079](#ac-079), [AC-080](#ac-080), [AC-081](#ac-081) |
-| [UC-017](use-cases/UC-017.md) | [US-017](user-stories/US-017.md) | [AC-049](#ac-049), [AC-050](#ac-050), [AC-051](#ac-051) |
-| [UC-018](use-cases/UC-018.md) | [US-018](user-stories/US-018.md), [US-019](user-stories/US-019.md) | [AC-052](#ac-052), [AC-053](#ac-053), [AC-054](#ac-054), [AC-055](#ac-055), [AC-056](#ac-056), [AC-057](#ac-057) |
-| [UC-019](use-cases/UC-019.md) | [US-019](user-stories/US-019.md) | [AC-055](#ac-055), [AC-056](#ac-056), [AC-057](#ac-057) |
+| [UC-016](use-cases/UC-016.md) | [US-027](user-stories/US-027.md), [US-028](user-stories/US-028.md) | [AC-079](#ac-079), [AC-080](#ac-080), [AC-081](#ac-081), [AC-082](#ac-082), [AC-083](#ac-083), [AC-084](#ac-084) |
+| [UC-017](use-cases/UC-017.md) | [US-017](user-stories/US-017.md), [US-029](user-stories/US-029.md) | [AC-049](#ac-049), [AC-050](#ac-050), [AC-051](#ac-051), [AC-085](#ac-085), [AC-086](#ac-086), [AC-087](#ac-087) |
+| [UC-018](use-cases/UC-018.md) | [US-018](user-stories/US-018.md), [US-019](user-stories/US-019.md), [US-030](user-stories/US-030.md) | [AC-052](#ac-052), [AC-053](#ac-053), [AC-054](#ac-054), [AC-055](#ac-055), [AC-056](#ac-056), [AC-057](#ac-057), [AC-088](#ac-088), [AC-089](#ac-089), [AC-090](#ac-090) |
+| [UC-019](use-cases/UC-019.md) | [US-019](user-stories/US-019.md), [US-031](user-stories/US-031.md), [US-032](user-stories/US-032.md) | [AC-055](#ac-055), [AC-056](#ac-056), [AC-057](#ac-057), [AC-091](#ac-091), [AC-092](#ac-092), [AC-093](#ac-093), [AC-094](#ac-094), [AC-095](#ac-095), [AC-096](#ac-096) |
+| [UC-020](use-cases/UC-020.md) | [US-030](user-stories/US-030.md), [US-033](user-stories/US-033.md) | [AC-088](#ac-088), [AC-089](#ac-089), [AC-090](#ac-090), [AC-097](#ac-097), [AC-098](#ac-098), [AC-099](#ac-099) |
+| [UC-021](use-cases/UC-021.md) | [US-034](user-stories/US-034.md) | [AC-100](#ac-100), [AC-101](#ac-101), [AC-102](#ac-102) |
 | [UC-027](use-cases/UC-027.md) | [US-020](user-stories/US-020.md), [US-022](user-stories/US-022.md) | [AC-058](#ac-058), [AC-059](#ac-059), [AC-060](#ac-060), [AC-064](#ac-064), [AC-065](#ac-065), [AC-066](#ac-066) |

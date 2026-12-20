@@ -1,6 +1,6 @@
 # Tiến độ MODEVA
 
-Ngày cập nhật: 2026-12-20. **P04-06 đang thực hiện**: nhóm A US-021…027/AC-061…081 catalogue/phản ánh/request/owner/xử lý/sửa/soạn đã kiểm trước push. Còn028…040 và backlog/bàn giao;20 stories/60 AC khách giữ nguyên, chưa P04-07/code.
+Ngày cập nhật: 2026-12-20. **P04-06 đang thực hiện**: A021…027 đã push933f240/main khớp; B028…034/AC082…102 giao/hủy/trả/hoàn/nhận/kiểm kê đã kiểm trước push. Còn035…040 và backlog/bàn giao.20 stories/60 AC đầu giữ nguyên, chưa P04-07/code.
 
 ## P04-05 — Điểm bàn giao mới nhất
 
