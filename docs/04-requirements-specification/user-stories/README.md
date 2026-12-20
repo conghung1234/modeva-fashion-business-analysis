@@ -5,7 +5,7 @@
 | Document ID | DOC-SPEC-038 |
 | Phần / ngày | P04-05 / 2026-12-20 |
 | Trạng thái | Draft/Proposed; mô phỏng phục vụ học tập |
-| Hiện có | 7/20 stories, 21 AC canonical dự thảo |
+| Hiện có | 14/20 stories, 42 AC canonical dự thảo |
 
 [AC Gherkin chung](../ACCEPTANCE_CRITERIA.md) · [UC](../use-cases/README.md) · [Nguồn JSON](../web-core-stories.json).
 
@@ -22,3 +22,10 @@ BRL canonical chưa có: từng story dẫn đúng rule cục bộ trong UC và 
 | [US-005 — Khám phá danh mục công khai](US-005.md) | Guest, Customer | FR-002 | UC-005 | Trang chủ / danh mục |
 | [US-006 — Tìm kiếm và lọc sản phẩm](US-006.md) | Guest, Customer | FR-002 | UC-006 | Tìm kiếm / bộ lọc / danh sách |
 | [US-007 — Xem chi tiết và chọn đúng biến thể](US-007.md) | Guest, Customer | FR-002, FR-003 | UC-007 | Chi tiết sản phẩm / chọn size-màu |
+| [US-008 — Quản lý giỏ theo SKU](US-008.md) | Customer, Guest | FR-008 | UC-008 | Giỏ hàng |
+| [US-009 — Xem giá và xét một mã ưu đãi](US-009.md) | Customer, Guest | FR-017, FR-018 | UC-009 | Giỏ / tổng tiền checkout / mã ưu đãi |
+| [US-010 — Xác nhận thông tin cho lần mua](US-010.md) | Customer, Guest | FR-009, FR-006 | UC-010 | Checkout / thông tin giao nhận |
+| [US-011 — Đặt hàng với kết quả có thể tra](US-011.md) | Customer, Guest | FR-006, FR-009, FR-010, FR-018 | UC-010 | Checkout / kết quả đặt hàng |
+| [US-012 — Chọn COD và hiểu nghĩa vụ tiền](US-012.md) | Customer, Guest | FR-009, FR-012 | UC-010 | Checkout / lựa chọn COD / kết quả đơn |
+| [US-013 — Thanh toán online mô phỏng](US-013.md) | Customer, Guest | FR-013 | UC-011 | Thanh toán mock / kết quả thanh toán |
+| [US-014 — Đọc chính sách và liên hệ](US-014.md) | Customer, Guest | FR-031 | UC-005 | Chính sách / liên hệ / giới thiệu |

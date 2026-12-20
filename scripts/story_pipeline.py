@@ -74,7 +74,7 @@ def render_story(s,uc):
 | Vai trò / release | {role} / Core theo FR; Guest conditional theo policy |
 | Implementation / Product Test Result | Not Started / Not Run |
 
-**As a** {statement['as_a']}, **I want** {statement['want']}, **so that** {statement['so_that']}.
+**As a** {statement['as_a'].removeprefix('a ')}, **I want** {statement['want']}, **so that** {statement['so_that']}.
 
 **Diễn giải:** {s['vi']}
 

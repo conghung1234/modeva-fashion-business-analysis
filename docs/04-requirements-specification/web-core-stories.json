@@ -461,6 +461,478 @@
           "then": "query cũ không là reservation; lần chốt sau phải kiểm lại nguồn chung"
         }
       ]
+    },
+    {
+      "id": "US-008",
+      "title": "Quản lý giỏ theo SKU",
+      "roles": [
+        "Customer",
+        "Guest"
+      ],
+      "story": {
+        "as_a": "a shopper",
+        "want": "add, change or remove SKU quantities in my cart",
+        "so_that": "prepare the items I intend to buy"
+      },
+      "vi": "Khách quản lý các dòng SKU trong giỏ riêng và xem tổng dự kiến trước checkout.",
+      "fr": [
+        "FR-008"
+      ],
+      "uc": [
+        "UC-008"
+      ],
+      "local_rules": [
+        {
+          "uc": "UC-008",
+          "number": 1
+        },
+        {
+          "uc": "UC-008",
+          "number": 2
+        },
+        {
+          "uc": "UC-008",
+          "number": 3
+        }
+      ],
+      "actions": [
+        "cart.edit_own"
+      ],
+      "entry": "Own account/session cart đã xác minh; add/change/remove là cùng mục tiêu giỏ, không hứa persistence/merge chưa có policy.",
+      "ui_scope": "Giỏ hàng",
+      "questions": [
+        "OQ-001",
+        "OQ-004",
+        "OQ-018"
+      ],
+      "criteria": [
+        {
+          "id": "AC-022",
+          "kind": "positive",
+          "given": "SIM-CART-A có SKU M số lượng1",
+          "when": "chủ giỏ đổi thành2 hợp lệ",
+          "then": "giỏ thành2 và tổng dự kiến có nguồn, không tạo đơn/R/usage hoặc thu tiền"
+        },
+        {
+          "id": "AC-023",
+          "kind": "negative",
+          "given": "client đổi cart ID sang phiên B hoặc gửi số lượng âm",
+          "when": "gửi cập nhật",
+          "then": "server không lộ/sửa giỏ B hoặc ghi dòng âm"
+        },
+        {
+          "id": "AC-024",
+          "kind": "boundary",
+          "given": "giỏ còn dòng nháp cuối và đã từng tạo một đơn cũ",
+          "when": "chủ giỏ bỏ dòng cuối",
+          "then": "giỏ rỗng được xác minh, đơn/snapshot/lịch sử giao dịch cũ giữ nguyên"
+        }
+      ]
+    },
+    {
+      "id": "US-009",
+      "title": "Xem giá và xét một mã ưu đãi",
+      "roles": [
+        "Customer",
+        "Guest"
+      ],
+      "story": {
+        "as_a": "a shopper",
+        "want": "see a price breakdown and the result of one order coupon",
+        "so_that": "decide whether to accept the purchase total"
+      },
+      "vi": "Khách xem tiền hàng/giảm/phí/tổng và lý do chấp nhận hoặc từ chối một mã core.",
+      "fr": [
+        "FR-017",
+        "FR-018"
+      ],
+      "uc": [
+        "UC-009"
+      ],
+      "local_rules": [
+        {
+          "uc": "UC-009",
+          "number": 1
+        },
+        {
+          "uc": "UC-009",
+          "number": 2
+        },
+        {
+          "uc": "UC-009",
+          "number": 3
+        }
+      ],
+      "actions": [
+        "price.preview"
+      ],
+      "entry": "Giỏ own và rule có nguồn; Guest cần policy eligibility/quota đủ căn cứ, C thiếu thì chờ. Chưa làm full stacking FR-041.",
+      "ui_scope": "Giỏ / tổng tiền checkout / mã ưu đãi",
+      "questions": [
+        "OQ-004",
+        "OQ-018",
+        "OQ-019"
+      ],
+      "criteria": [
+        {
+          "id": "AC-025",
+          "kind": "positive",
+          "given": "giỏ mô phỏng400k và mã hợp lệ giảm15% cap50k, chưa có phí khác",
+          "when": "xét mã ở server",
+          "then": "hiện giảm50k/tổng350k cùng căn cứ cap, chưa chiếm quota hoặc SKU"
+        },
+        {
+          "id": "AC-026",
+          "kind": "negative",
+          "given": "client gửi hai mã hoặc tự sửa tổng thành320k",
+          "when": "xét ưu đãi core",
+          "then": "không tự cộng mọi mã/nhận tổng client, giải thích và xin lựa chọn đúng"
+        },
+        {
+          "id": "AC-027",
+          "kind": "boundary",
+          "given": "khi báo giá còn một lượt nhưng đơn khác dùng trước lúc chốt",
+          "when": "tiếp tục đặt hàng",
+          "then": "kiểm lại quota và trình phương án để đồng ý lại, báo giá cũ không giữ lượt"
+        }
+      ]
+    },
+    {
+      "id": "US-010",
+      "title": "Xác nhận thông tin cho lần mua",
+      "roles": [
+        "Customer",
+        "Guest"
+      ],
+      "story": {
+        "as_a": "a shopper",
+        "want": "review the delivery or pickup details for this purchase",
+        "so_that": "confirm the order will use the details I intend"
+      },
+      "vi": "Khách xác nhận dữ liệu giao/nhận cho lần mua này trước khi gửi đặt hàng; khác sửa profile dùng cho lần sau.",
+      "fr": [
+        "FR-009",
+        "FR-006"
+      ],
+      "uc": [
+        "UC-010"
+      ],
+      "local_rules": [
+        {
+          "uc": "UC-010",
+          "number": 2
+        },
+        {
+          "uc": "UC-010",
+          "number": 3
+        }
+      ],
+      "actions": [
+        "checkout.submit"
+      ],
+      "entry": "Customer dùng own context; Guest checkout chỉ khi proof/policy đã chốt. Thông tin cần thiết phụ thuộc hình thức nhận, không tự mở profile khác theo số liên hệ.",
+      "ui_scope": "Checkout / thông tin giao nhận",
+      "questions": [
+        "OQ-001",
+        "OQ-002",
+        "OQ-003",
+        "OQ-004",
+        "OQ-014",
+        "OQ-018"
+      ],
+      "criteria": [
+        {
+          "id": "AC-028",
+          "kind": "positive",
+          "given": "SIM-CHECKOUT-A own và dữ liệu nhận hàng A2 đầy đủ theo hình thức",
+          "when": "xem lại thông tin trước gửi",
+          "then": "hiện A2 và nội dung/tổng đúng bản để khách xác nhận; chưa sửa địa chỉ đơn cũ"
+        },
+        {
+          "id": "AC-029",
+          "kind": "negative",
+          "given": "Guest biết số điện thoại/đơn khác nhưng chưa có proof",
+          "when": "yêu cầu tự điền từ hồ sơ người khác",
+          "then": "không lộ profile/địa chỉ đích hoặc coi số liên hệ là ownership"
+        },
+        {
+          "id": "AC-030",
+          "kind": "boundary",
+          "given": "thông tin hoặc tổng thay đổi sau lúc khách mở trang xác nhận",
+          "when": "khách tiếp tục",
+          "then": "trình bản mới và yêu cầu đồng ý lại, không áp địa chỉ/tổng mới im lặng"
+        }
+      ]
+    },
+    {
+      "id": "US-011",
+      "title": "Đặt hàng với kết quả có thể tra",
+      "roles": [
+        "Customer",
+        "Guest"
+      ],
+      "story": {
+        "as_a": "a shopper",
+        "want": "submit my confirmed purchase and receive a traceable result",
+        "so_that": "know whether an order was committed without submitting duplicates"
+      },
+      "vi": "Khách chốt một đơn theo nội dung đã đồng ý và nhận mã đơn hoặc tham chiếu để tra khi chưa rõ kết quả.",
+      "fr": [
+        "FR-006",
+        "FR-009",
+        "FR-010",
+        "FR-018"
+      ],
+      "uc": [
+        "UC-010"
+      ],
+      "local_rules": [
+        {
+          "uc": "UC-010",
+          "number": 1
+        },
+        {
+          "uc": "UC-010",
+          "number": 2
+        },
+        {
+          "uc": "UC-010",
+          "number": 3
+        }
+      ],
+      "actions": [
+        "checkout.submit",
+        "order.create"
+      ],
+      "entry": "Có consent bản hiện hành, đúng own/proof và điều kiện giao dịch; handler chốt chung SKU/quota/snapshot. Không ưu tiên quầy ngầm.",
+      "ui_scope": "Checkout / kết quả đặt hàng",
+      "questions": [
+        "OQ-001",
+        "OQ-002",
+        "OQ-003",
+        "OQ-004",
+        "OQ-014",
+        "OQ-018",
+        "OQ-019"
+      ],
+      "criteria": [
+        {
+          "id": "AC-031",
+          "kind": "positive",
+          "given": "SIM-CHECKOUT-A có đủ SKU/quota và khách đồng ý tổng450k",
+          "when": "gửi xác nhận hợp lệ",
+          "then": "một đơn snapshot450k/cam kết hợp lệ và tham chiếu có nguồn; catalogue sau470k không đổi đơn"
+        },
+        {
+          "id": "AC-032",
+          "kind": "negative",
+          "given": "client sửa giá/owner hoặc Guest chưa đủ policy/proof",
+          "when": "gửi đặt hàng",
+          "then": "server từ chối điều kiện sai, không tạo quyền/cam kết trái policy hoặc success giả"
+        },
+        {
+          "id": "AC-033",
+          "kind": "boundary",
+          "given": "hai kênh tranh SKU/quota cuối hoặc response bị mất sau ghi",
+          "when": "khách tra/gửi lại cùng ý định",
+          "then": "không hai cam kết thắng hoặc thêm đơn/R/lượt; trả kết quả gốc hoặc chờ có đường tra"
+        }
+      ]
+    },
+    {
+      "id": "US-012",
+      "title": "Chọn COD và hiểu nghĩa vụ tiền",
+      "roles": [
+        "Customer",
+        "Guest"
+      ],
+      "story": {
+        "as_a": "a shopper",
+        "want": "choose cash on delivery with a clear amount due",
+        "so_that": "prepare for payment without mistaking the order for an online payment"
+      },
+      "vi": "Khách chọn COD được hỗ trợ và biết số còn phải trả, chưa coi đặt/giao đơn là shop đã nhận tiền.",
+      "fr": [
+        "FR-009",
+        "FR-012"
+      ],
+      "uc": [
+        "UC-010"
+      ],
+      "local_rules": [
+        {
+          "uc": "UC-010",
+          "number": 2
+        },
+        {
+          "uc": "UC-010",
+          "number": 3
+        }
+      ],
+      "actions": [
+        "checkout.submit"
+      ],
+      "entry": "Phương thức COD có trong thiết kế được chọn; còn phải có xác nhận đặt hàng hợp lệ, không tự tạo khoản thu từ lựa chọn phương thức.",
+      "ui_scope": "Checkout / lựa chọn COD / kết quả đơn",
+      "questions": [
+        "OQ-001",
+        "OQ-004",
+        "OQ-005",
+        "OQ-014",
+        "OQ-019"
+      ],
+      "criteria": [
+        {
+          "id": "AC-034",
+          "kind": "positive",
+          "given": "SIM-ORDER-COD chốt350k theo lựa chọn COD hợp lệ",
+          "when": "khách xem kết quả đặt hàng",
+          "then": "hiện phương thức/nghĩa vụ350k và trạng thái chưa xác nhận thu phù hợp, không paid từ việc tạo đơn"
+        },
+        {
+          "id": "AC-035",
+          "kind": "negative",
+          "given": "client tự gửi paid=true hoặc yêu cầu ghi chứng từ thu nội bộ",
+          "when": "gửi checkout COD",
+          "then": "không tạo capture/nguồn thu hợp lệ hoặc cấp quyền staff cho khách"
+        },
+        {
+          "id": "AC-036",
+          "kind": "boundary",
+          "given": "nguồn báo Delivered nhưng chưa có xác nhận COD về",
+          "when": "khách đọc chi tiết đơn",
+          "then": "trạng thái giao và nghĩa vụ/thu tiền vẫn tách biệt, không tự coi shop đã nhận350k"
+        }
+      ]
+    },
+    {
+      "id": "US-013",
+      "title": "Thanh toán online mô phỏng",
+      "roles": [
+        "Customer",
+        "Guest"
+      ],
+      "story": {
+        "as_a": "a shopper",
+        "want": "use the explicitly mocked online payment flow",
+        "so_that": "see an accurate payment result for my order"
+      },
+      "vi": "Khách khởi tạo/tra thanh toán online mock của đơn được phép; return page chưa chứng minh thu thành công.",
+      "fr": [
+        "FR-013"
+      ],
+      "uc": [
+        "UC-011"
+      ],
+      "local_rules": [
+        {
+          "uc": "UC-011",
+          "number": 1
+        },
+        {
+          "uc": "UC-011",
+          "number": 2
+        },
+        {
+          "uc": "UC-011",
+          "number": 3
+        }
+      ],
+      "actions": [
+        "payment.start_online_mock"
+      ],
+      "entry": "Own/proven order/intent; Payment mock/handler xác minh nguồn, user không được tự ghi payment.ingest_mock/MoneyEvent. Không tiền thật.",
+      "ui_scope": "Thanh toán mock / kết quả thanh toán",
+      "questions": [
+        "OQ-014",
+        "OQ-018",
+        "OQ-019"
+      ],
+      "criteria": [
+        {
+          "id": "AC-037",
+          "kind": "positive",
+          "given": "SIM-PAY-A450k có nguồn mock xác nhận đúng intent/amount/event",
+          "when": "hệ thống đối chiếu rồi nhận lại cùng event",
+          "then": "hiện kết quả có nguồn và chỉ một effect thu450k, không thu900k"
+        },
+        {
+          "id": "AC-038",
+          "kind": "negative",
+          "given": "return page tự báo success trong khi nguồn chưa được xác minh",
+          "when": "khách quay lại xem kết quả",
+          "then": "hiện chờ xác minh, không paid hoặc quyền tự ghi event tiền"
+        },
+        {
+          "id": "AC-039",
+          "kind": "boundary",
+          "given": "nguồn xác nhận đến sau lúc đơn hủy/hết giữ hoặc ACK/posting bị mất",
+          "when": "khách tra lại intent gốc",
+          "then": "giữ kết quả/việc tra của tiền, không thu lại/auto-refund/hồi đơn hoặc giành SKU đã bán"
+        }
+      ]
+    },
+    {
+      "id": "US-014",
+      "title": "Đọc chính sách và liên hệ",
+      "roles": [
+        "Customer",
+        "Guest"
+      ],
+      "story": {
+        "as_a": "a shopper",
+        "want": "read the published delivery and after-sales information",
+        "so_that": "understand the conditions and how to contact the store"
+      },
+      "vi": "Khách đọc thông tin giao/đổi trả, liên hệ và giới thiệu MODEVA đã công bố trước khi mua.",
+      "fr": [
+        "FR-031"
+      ],
+      "uc": [
+        "UC-005"
+      ],
+      "local_rules": [
+        {
+          "uc": "UC-005",
+          "number": 1
+        },
+        {
+          "uc": "UC-005",
+          "number": 2
+        }
+      ],
+      "actions": [
+        "catalogue.read_public"
+      ],
+      "entry": "Chỉ bản chính sách có nguồn công bố, dữ liệu liên hệ demo ghi mô phỏng; chưa chốt thì không hứa thời hạn/miễn phí/carrier SLA.",
+      "ui_scope": "Chính sách / liên hệ / giới thiệu",
+      "questions": [
+        "OQ-010",
+        "OQ-013"
+      ],
+      "criteria": [
+        {
+          "id": "AC-040",
+          "kind": "positive",
+          "given": "SIM-POLICY-A là bản được công bố cho tình huống học tập",
+          "when": "khách mở trang chính sách/liên hệ",
+          "then": "đọc đúng bản và nhãn mô phỏng, thấy các điều kiện có căn cứ và kênh liên hệ theo nguồn"
+        },
+        {
+          "id": "AC-041",
+          "kind": "negative",
+          "given": "URL trỏ bản nháp hoặc nội dung nội bộ",
+          "when": "Guest mở trang",
+          "then": "không lộ bản chưa công bố hoặc dữ liệu quản trị"
+        },
+        {
+          "id": "AC-042",
+          "kind": "boundary",
+          "given": "thời hạn/phí đổi trả hoặc SLA giao chưa có nguồn quyết định",
+          "when": "khách xem chính sách",
+          "then": "nêu đúng phần chưa xác định hoặc giới hạn công bố, không tự hứa số ngày/miễn phí"
+        }
+      ]
     }
   ]
 }
