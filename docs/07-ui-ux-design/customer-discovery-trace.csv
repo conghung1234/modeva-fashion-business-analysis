@@ -1,0 +1,22 @@
+Screen,AC,US,FR_intersection,Design_coverage,Rationale_and_server_dependency,API,TC,Implementation,Product_test
+SCR-001,AC-013,US-005,FR-002,Partial-UI,"Bố cục public/card/đường tới chi tiết. Fixture riêng có 2 mẫu, không tái hiện bộ SIM-CAT 3 public +1 draft; lọc draft và không reserve cần server.",Planned,Planned,Not Started,Not Run
+SCR-001,AC-014,US-005,FR-002,Partial-UI,Có thông điệp không công bố/không đủ quyền; chưa có route/media guard server.,Planned,Planned,Not Started,Not Run
+SCR-001,AC-015,US-005,FR-002,Partial-UI,Có view rỗng đã xác minh; quyền xác nhận tập rỗng cần query server thành công.,Planned,Planned,Not Started,Not Run
+SCR-002,AC-013,US-005,FR-002,Partial-UI,Card public và link chi tiết; chưa server lọc draft/đảm bảo không reserve.,Planned,Planned,Not Started,Not Run
+SCR-002,AC-014,US-005,FR-002,Partial-UI,Có permission/error copy; chưa bảo vệ đoán URL nội dung chưa công bố.,Planned,Planned,Not Started,Not Run
+SCR-002,AC-015,US-005,FR-002,Partial-UI,View rỗng có nhãn đọc thành công; backend xác minh tập dữ liệu còn Planned.,Planned,Planned,Not Started,Not Run
+SCR-002,AC-016,US-006,FR-002,Partial-UI,"Fixture đen-M, filter giữ qua sort/trang; chưa query thật/normalization policy cuối cùng.",Planned,Planned,Not Started,Not Run
+SCR-002,AC-017,US-006,FR-002,Partial-UI,"Có validation 500k→300k, không áp dụng criteria sai; server chống payload sửa sai Not Run.",Planned,Planned,Not Started,Not Run
+SCR-002,AC-018,US-006,FR-002,Partial-UI,"Phân biệt empty, error, loading; nguồn có thật và recovery server chưa chạy.",Planned,Planned,Not Started,Not Run
+SCR-003,AC-019,US-007,FR-002;FR-003,Partial-UI,Đúng SKU/bảng đo và public availability; không mang raw Q/R/H/I vào fixture. Chưa kiểm phép A=Q−R từ DB.,Planned,Planned,Not Started,Not Run
+SCR-003,AC-020,US-007,FR-002;FR-003,Partial-UI,"Tổ hợp không kinh doanh bị vô hiệu hóa, không thay SKU; guard và DTO không lộ reservation cần server.",Planned,Planned,Not Started,Not Run
+SCR-003,AC-021,US-007,FR-002;FR-003,Partial-UI,Nhắc xem chưa giữ và handoff phải recheck. Race SKU cuối/commit chung Not Run.,Planned,Planned,Not Started,Not Run
+SCR-008,AC-001,US-001,FR-029,Deferred-server,"Form concept và định dạng có thật trong prototype; tạo Customer/session sau proof chưa có, không tuyên bố AC đạt.",Planned,Planned,Not Started,Not Run
+SCR-008,AC-002,US-001,FR-029,Partial-UI,Không role/verified selector; server không tin payload client chưa được kiểm.,Planned,Planned,Not Started,Not Run
+SCR-008,AC-003,US-001,FR-029,Partial-UI,Pending không báo success hoặc tự retry; tra intent gốc/dedup/không merge cần server và policy.,Planned,Planned,Not Started,Not Run
+SCR-009,AC-004,US-002,FR-029,Deferred-server,Có form concept; phiên/danh tính/grant và không tự link đơn chưa thực hiện.,Planned,Planned,Not Started,Not Run
+SCR-009,AC-005,US-002,FR-029,Partial-UI,"Không role switch trong UX, denied có thông báo; chống forged role và data guard cần server.",Planned,Planned,Not Started,Not Run
+SCR-009,AC-006,US-002,FR-029,Partial-UI,"Có trạng thái không đủ quyền; recheck quyền hiện hành sau login và không auto-merge giỏ Guest chưa policy cần server, Not Run.",Planned,Planned,Not Started,Not Run
+SCR-010,AC-010,US-004,FR-005;FR-029,Partial-UI,Form địa chỉ hiện hành và nhắc snapshot cũ giữ nguyên; persistence A2/A0 cần server.,Planned,Planned,Not Started,Not Run
+SCR-010,AC-011,US-004,FR-005;FR-029,Partial-UI,Denied không render PII fixture; object ownership guard/tamper profile ID cần server.,Planned,Planned,Not Started,Not Run
+SCR-010,AC-012,US-004,FR-005;FR-029,Partial-UI,Có conflict view và đường đọc lại bản mẫu; hai tab/v1→v2/version CAS thật Not Run.,Planned,Planned,Not Started,Not Run

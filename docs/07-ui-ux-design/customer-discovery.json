@@ -1,0 +1,168 @@
+{
+  "part": "P07-02",
+  "status": "Designed-Draft-Proposed",
+  "simulation": true,
+  "implementation": "Not Started",
+  "product_test": "Not Run",
+  "screens": [
+    {
+      "id": "SCR-001",
+      "document_id": "DOC-SPEC-109",
+      "purpose": "Giới thiệu phong cách MODEVA và đưa người xem tới danh mục công khai, không bắt đăng nhập.",
+      "layout": "Hero chữ/ảnh 2 cột ở desktop và tablet; mobile xếp chữ rồi ảnh. Nhóm sản phẩm 2 cột; thông tin mua sắm 3 cột desktop, 1 cột mobile.",
+      "components": "Header/logo, navigation, hero, CTA khám phá, 2 product card, thông tin mua sắm và footer. Không banner khan hiếm, review hoặc số người mua giả.",
+      "fields": [
+        ["Nội dung hero", "Chuỗi công bố", "Chỉ đọc", "Nội dung mô phỏng biên tập; không tự biến thành collection entity"],
+        ["Product card", "Tên, ảnh AI, màu, giá VNĐ", "Chỉ đọc", "Chỉ 2 mẫu fixture public; giá nguyên theo chuỗi, không lấy giá từ ảnh"],
+        ["Thông tin mua sắm", "Chọn size / xem public / chưa giữ hàng", "Chỉ đọc", "Không bịa phí giao, hạn đổi trả hoặc cam kết dịch vụ"]
+      ],
+      "validation": "Nội dung/ảnh công khai có nguồn; không lộ draft hoặc field vận hành. Validation nhập liệu N/A vì đây là màn chỉ đọc.",
+      "actions": [
+        ["Khám phá sản phẩm / Xem sản phẩm", "Mở SCR-002, chưa ghi dữ liệu"],
+        ["Product card", "Mở SCR-003 đúng product fixture"],
+        ["Tài khoản", "Mở SCR-009; không ép login để duyệt"]
+      ],
+      "states": {"empty": "Đọc đủ nguồn public và xác minh không có mẫu: chỉ hiện thông điệp rỗng, không card giả.", "validation": "N/A — không có input nghiệp vụ. Chế độ validation giữ bố cục chỉ đọc."},
+      "ac": [
+        ["AC-013", "Partial-UI", "Bố cục public/card/đường tới chi tiết. Fixture riêng có 2 mẫu, không tái hiện bộ SIM-CAT 3 public +1 draft; lọc draft và không reserve cần server."],
+        ["AC-014", "Partial-UI", "Có thông điệp không công bố/không đủ quyền; chưa có route/media guard server."],
+        ["AC-015", "Partial-UI", "Có view rỗng đã xác minh; quyền xác nhận tập rỗng cần query server thành công."]
+      ],
+      "gaps": "FR-031 chỉ được hỗ trợ bằng điểm chạm thông tin; Screen chính sách SCR-043 và AC chính sách chưa được hoàn thành ở phần này. Full collection/wishlist/media manager vẫn Planned."
+    },
+    {
+      "id": "SCR-002",
+      "document_id": "DOC-SPEC-110",
+      "purpose": "Tìm mẫu theo từ khóa, danh mục, giá và tổ hợp size–màu thực bán; đổi thứ tự/trang mà không mất bộ lọc đã áp dụng.",
+      "layout": "Desktop/tablet có sidebar lọc + vùng kết quả. Mobile nút mở/đóng bộ lọc inline bằng aria-expanded, không drawer mới. Grid 2 cột; search/sort giữ nhãn.",
+      "components": "Breadcrumb, tiêu đề, form filter, search, sort, result count, product grid, pagination, page size, error/empty panel.",
+      "fields": [
+        ["Từ khóa", "search / maxlength 80", "Không", "Trim + NFC + so khớp chữ thường tiếng Việt cho fixture; giới hạn 80 là đề xuất UI, không benchmark"],
+        ["Danh mục / màu / size", "select enum", "Không", "Tập cho phép theo 2 mẫu; size–màu phải cùng một mẫu và là tổ hợp thực bán; không suy còn hàng từ kết quả"],
+        ["Giá từ / đến", "Chuỗi số nguyên VNĐ", "Không", "0…999999999999 trong prototype; đề xuất UI, server cần chốt limit. Từ ≤ đến, lỗi giữ applied filter cũ"],
+        ["Sắp xếp / trang", "Tên A–Z, giá tăng/giảm; trang nguyên", "Mặc định", "Tên A–Z, 2 mẫu/trang; có 1 mẫu/trang để xem phân trang. Đổi tiêu chí reset về trang 1, chuyển trang giữ applied filters"]
+      ],
+      "validation": "Khoảng giá sai báo dưới nhóm giá + aria-describedby/aria-invalid, focus về giá từ; không bỏ filter sai im lặng. Query error khác empty. Chưa dùng URL query làm dữ liệu tin cậy; backend phải allowlist và giới hạn lại.",
+      "actions": [
+        ["Áp dụng bộ lọc", "Validate bản nháp rồi cập nhật applied filter cục bộ; reset trang 1"],
+        ["Xóa bộ lọc", "Reset filter, giữ từ khóa hiện hành; nút xóa tất cả ở empty xóa cả từ khóa"],
+        ["Search / Sort / Pagination", "Lọc/sort/phân trang fixture cục bộ, không query server hoặc reserve"],
+        ["Card / Trang chủ", "SCR-003 đúng mẫu / SCR-001"]
+      ],
+      "states": {"empty": "View rỗng toàn danh mục hoặc không có kết quả với filter. Chỉ sau read thành công; thông báo khác lỗi nguồn.", "validation": "Giá 500000 →300000 hiển thị lỗi; bộ applied filters trước đó vẫn còn."},
+      "ac": [
+        ["AC-013", "Partial-UI", "Card public và link chi tiết; chưa server lọc draft/đảm bảo không reserve."],
+        ["AC-014", "Partial-UI", "Có permission/error copy; chưa bảo vệ đoán URL nội dung chưa công bố."],
+        ["AC-015", "Partial-UI", "View rỗng có nhãn đọc thành công; backend xác minh tập dữ liệu còn Planned."],
+        ["AC-016", "Partial-UI", "Fixture đen-M, filter giữ qua sort/trang; chưa query thật/normalization policy cuối cùng."],
+        ["AC-017", "Partial-UI", "Có validation 500k→300k, không áp dụng criteria sai; server chống payload sửa sai Not Run."],
+        ["AC-018", "Partial-UI", "Phân biệt empty, error, loading; nguồn có thật và recovery server chưa chạy."]
+      ],
+      "gaps": "Không benchmark tốc độ/tổng SKU thật; OQ-021 chưa ngưỡng. Dữ liệu có 2 mẫu, không ghi số kết quả giả lớn hơn fixture."
+    },
+    {
+      "id": "SCR-003",
+      "document_id": "DOC-SPEC-111",
+      "purpose": "Xem đúng mẫu, chọn màu/size thực bán, xem bảng đo theo mẫu và availability công khai trước khi chuyển sang giỏ ở phần sau.",
+      "layout": "Desktop/tablet ảnh trái, thông tin phải; mobile ảnh rồi nội dung. Selector wrap, hướng dẫn size là component dialog của cùng screen, không Screen ID mới.",
+      "components": "Ảnh AI, tên/giá, mô tả, màu, size, trạng thái hàng, quantity, size guide table/dialog, handoff preview. Không wishlist hoặc số lượng Q/R/H/I công khai.",
+      "fields": [
+        ["Product public", "Tên / ảnh AI / material / giá chuỗi VNĐ", "Chỉ đọc", "Đúng product fixture trong query allowlist; product lạ về fixture mặc định cho design review, không là guard của app"],
+        ["Màu / size", "Tổ hợp enum theo SKU", "Có trước preview", "Sơ mi ngà M còn, L hết, S không kinh doanh; thun đen S/M còn, L unknown. Không tự thay tổ hợp"],
+        ["Số lượng", "Số nguyên ≥1 / JS safe integer", "Có", "Giới hạn mua chưa chốt; không tự đặt stock cap hoặc cam kết đủ số lượng. Bước chốt sau phải recheck"],
+        ["Bảng đo", "Ngực áo / dài áo / cm / theo mẫu", "Chỉ đọc", "Số đo thành phẩm mô phỏng, không phải số đo cơ thể hay cam kết hàng thật"]
+      ],
+      "validation": "Không chọn SKU khi size không bán/hết; unknown khác soldout. Quantity 0/lẻ/sai báo lỗi, không bật preview. Xem và preview chưa reserve; A còn không đảm bảo chốt được.",
+      "actions": [
+        ["Chọn màu/size", "Đổi trạng thái chọn và public availability; không ghi cart/tồn"],
+        ["Hướng dẫn chọn size", "Mở dialog theo mẫu, keyboard trap/Escape/focus return"],
+        ["Xem bước tiếp theo mô phỏng", "Hiện lựa chọn hiện tại và handoff SCR-004/P07-03; không giả thêm giỏ thành công"],
+        ["Breadcrumb", "Về SCR-002 hoặc SCR-001"]
+      ],
+      "states": {"empty": "Mẫu đã gỡ/chưa công bố: không hiển thị ảnh/giá chưa được phép.", "validation": "Quantity 0 có lỗi; normal còn thể hiện SKU hết, không bán và unknown khác nhau."},
+      "ac": [
+        ["AC-019", "Partial-UI", "Đúng SKU/bảng đo và public availability; không mang raw Q/R/H/I vào fixture. Chưa kiểm phép A=Q−R từ DB."],
+        ["AC-020", "Partial-UI", "Tổ hợp không kinh doanh bị vô hiệu hóa, không thay SKU; guard và DTO không lộ reservation cần server."],
+        ["AC-021", "Partial-UI", "Nhắc xem chưa giữ và handoff phải recheck. Race SKU cuối/commit chung Not Run."]
+      ],
+      "gaps": "Giỏ/checkout và atomic stock checks ở phần sau. Không giả ấn nút là cart/order thành công; không thêm SKU/size công khai chỉ để đủ option."
+    },
+    {
+      "id": "SCR-008",
+      "document_id": "DOC-SPEC-112",
+      "purpose": "Thiết kế điểm vào đăng ký Customer, phản hồi nhập liệu và dependency xác minh; không tự cấp quyền staff.",
+      "layout": "Desktop/tablet 2 cột editorial/form; mobile bỏ panel editorial để ưu tiên form. Error summary đứng trước form, không sticky che field.",
+      "components": "Form đề xuất tên/email/mật khẩu, hiện/ẩn mật khẩu, error summary+inline errors, kết quả preview, đường đăng nhập/khám phá không ép đăng ký.",
+      "fields": [
+        ["Tên hiển thị", "text / name autocomplete", "Có theo concept", "Không trắng, maxlength 100 đề xuất UI, không phải định danh độc nhất"],
+        ["Email", "email / username autocomplete", "Có theo concept", "Định dạng email, maxlength 254; không kết luận tồn tại tài khoản hoặc verified"],
+        ["Mật khẩu", "password / new-password autocomplete", "Có theo concept", "Không rỗng; chưa chốt strength/min/max theo auth library. Cho paste/password manager; không URL/log/storage"]
+      ],
+      "validation": "Input đề xuất, chưa chọn provider/email-proof/OTP/TTL. Không role selector, hidden verified hoặc tự gộp khách theo contact. Submit chỉ kiểm định dạng và nêu chưa gửi, không account success.",
+      "actions": [
+        ["Hiện/Ẩn mật khẩu", "Đổi visibility, aria-pressed; không đổi dữ liệu"],
+        ["Xem bước đăng ký mô phỏng", "Kiểm input, focus summary khi lỗi; hợp lệ chỉ hiện dependency, xóa password khỏi field sau preview"],
+        ["Đăng nhập / Khám phá", "SCR-009 / SCR-002. SCR-010 chỉ được mở bằng công cụ review, không kết quả auth"]
+      ],
+      "states": {"empty": "Form mới là draft chưa nhập, không suy tập tài khoản rỗng.", "validation": "Tên thiếu/email sai/password thiếu có summary, link tới field và lỗi cụ thể.", "pending": "Minh họa ý định SIM-INTENT-01, cần proof tra gốc; không auto-resubmit hoặc tạo tài khoản thứ hai."},
+      "ac": [
+        ["AC-001", "Deferred-server", "Form concept và định dạng có thật trong prototype; tạo Customer/session sau proof chưa có, không tuyên bố AC đạt."],
+        ["AC-002", "Partial-UI", "Không role/verified selector; server không tin payload client chưa được kiểm."],
+        ["AC-003", "Partial-UI", "Pending không báo success hoặc tự retry; tra intent gốc/dedup/không merge cần server và policy."]
+      ],
+      "gaps": "OQ-018/provider/proof/password policy chưa chốt. Không flow quên mật khẩu/OTP bịa, không account được xác minh hoặc consent pháp lý mặc định."
+    },
+    {
+      "id": "SCR-009",
+      "document_id": "DOC-SPEC-113",
+      "purpose": "Thiết kế đăng nhập theo cơ chế đề xuất và điều hướng an toàn theo quyền sau này, không tạo role ở client.",
+      "layout": "Tương tự đăng ký; form ngắn, label luôn hiển thị, password manager và keyboard hoạt động ở mọi breakpoint.",
+      "components": "Email/mật khẩu đề xuất, hiện/ẩn, error summary/inline, preview, đăng ký và tiếp tục duyệt không login.",
+      "fields": [
+        ["Email", "email / username autocomplete", "Có theo concept", "Định dạng email, maxlength 254; thông điệp nguồn không tiết lộ tài khoản có tồn tại"],
+        ["Mật khẩu", "password / current-password autocomplete", "Có theo concept", "Không rỗng, cho paste/autofill; kiểm credential thật do auth library sau này"],
+        ["Đích trở lại", "Route nội bộ theo ngữ cảnh", "Chưa nối", "Prototype chỉ link nội bộ allowlist; backend phải validate return target + session/grant mới"]
+      ],
+      "validation": "Email/mật khẩu chỉ là concept đề xuất, chưa được chọn làm cơ chế thật. Không login bằng chọn role, không chặn paste, không token trong URL. Provider error chung tránh enumeration.",
+      "actions": [
+        ["Hiện/Ẩn", "Đổi visibility có aria-pressed"],
+        ["Xem bước đăng nhập mô phỏng", "Validate rồi thông báo chưa gửi/chưa có phiên; không redirect giả vào trang quản trị"],
+        ["Đăng ký / Khám phá", "SCR-008 / SCR-002; quyền điều hướng vận hành giữ server dependency"]
+      ],
+      "states": {"empty": "Form trống ban đầu là draft, không query hoặc kết luận danh tính.", "validation": "Email sai/password thiếu có summary liên kết field.", "permission": "Không đủ phiên/quyền, không dữ liệu quản trị và không tự nâng role.", "pending": "Chờ kết quả của ý định gốc; chưa phiên/token, không auto-login."},
+      "ac": [
+        ["AC-004", "Deferred-server", "Có form concept; phiên/danh tính/grant và không tự link đơn chưa thực hiện."],
+        ["AC-005", "Partial-UI", "Không role switch trong UX, denied có thông báo; chống forged role và data guard cần server."],
+        ["AC-006", "Partial-UI", "Có trạng thái không đủ quyền; recheck quyền hiện hành sau login và không auto-merge giỏ Guest chưa policy cần server, Not Run."]
+      ],
+      "gaps": "Mở SCR-010 bằng thanh review không phải đăng nhập. Chưa auth/session/cookie hoặc tài khoản demo có password thật."
+    },
+    {
+      "id": "SCR-010",
+      "document_id": "DOC-SPEC-114",
+      "purpose": "Xem/chỉnh bản nháp own profile và địa chỉ hiện hành; giữ riêng snapshot đơn cũ, không sửa hồ sơ người khác.",
+      "layout": "Desktop/tablet account nav trái, form/panel phải; mobile nav hàng trên, field 1 cột. Không tạo dashboard hay màn đơn trong phạm vi này.",
+      "components": "Account nav, profile panel, identity readonly/hint, địa chỉ hiện hành/empty, form địa chỉ, preview/reset, conflict/permission panels.",
+      "fields": [
+        ["Tên hiển thị / người nhận", "text / autocomplete name", "Có theo concept", "Không trắng, maxlength 100 đề xuất UI; không dùng tên làm proof"],
+        ["Email danh tính", "Readonly / example.invalid", "Chỉ đọc", "Đổi danh tính cần flow/proof riêng, không cho đổi trực tiếp hoặc auto-link đơn"],
+        ["Số liên hệ", "tel / shipping tel / maxlength 32", "Có theo concept", "Không rỗng; chưa chốt chuẩn vùng/normalization. Prototype dùng SIM-PHONE-A để tránh số thật, không coi đó là validation số điện thoại production"],
+        ["Địa chỉ đầy đủ", "textarea / shipping street-address / maxlength 500", "Có theo concept", "Không trắng; đơn vị hành chính và nguồn địa chỉ chưa chọn. Không tự hardcode danh mục cũ hoặc address ID người khác"],
+        ["Profile/version/snapshot", "Context server tương lai", "Không tự nhập", "SIM-CUST-A chỉ fixture; version guard và order snapshot bất biến chưa có server"]
+      ],
+      "validation": "Định dạng/field ownership cần server kiểm lại. Chưa lưu profile/address, không gọi kết quả preview là save success; không ghi đè snapshot đơn. Field PII chỉ xuất hiện ở normal/empty/validation fixture, không denied.",
+      "actions": [
+        ["Xem thay đổi mô phỏng", "Validate, chỉ hiện chưa lưu; bản nháp giữ ở DOM trong trang"],
+        ["Hoàn tác bản nháp", "Reset form về fixture lúc mở, xóa lỗi và preview; không xóa địa chỉ trên server"],
+        ["Hồ sơ & địa chỉ", "SCR-010; đơn mua chỉ là ghi chú Planned, không nút giả"]
+      ],
+      "states": {"empty": "Đã đọc own addresses, chưa có địa chỉ: form thêm địa chỉ đầu tiên, không kết luận profile không tồn tại.", "validation": "Số liên hệ thiếu có summary + inline, giữ input an toàn.", "conflict": "Bản profile đã đổi: không hiển thị save success, yêu cầu đọc và đối chiếu lại, không silent overwrite.", "permission": "Không phiên/không own scope: không trả hoặc render email, địa chỉ của bất kỳ hồ sơ khác.", "pending": "Chưa biết kết quả lưu: giữ ý định gốc có proof, không gửi lại thành thay đổi mới."},
+      "ac": [
+        ["AC-010", "Partial-UI", "Form địa chỉ hiện hành và nhắc snapshot cũ giữ nguyên; persistence A2/A0 cần server."],
+        ["AC-011", "Partial-UI", "Denied không render PII fixture; object ownership guard/tamper profile ID cần server."],
+        ["AC-012", "Partial-UI", "Có conflict view và đường đọc lại bản mẫu; hai tab/v1→v2/version CAS thật Not Run."]
+      ],
+      "gaps": "Chưa thêm nhiều địa chỉ/default/delete/đổi định danh thành nghiệp vụ mới. Không tự gộp hồ sơ theo contact hoặc expose order snapshot của người khác."
+    }
+  ]
+}

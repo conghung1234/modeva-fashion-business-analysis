@@ -20,3 +20,7 @@ designs/design-system/assets/fonts/*.ttf binary
 *.pdf binary
 *.png binary
 *.jpg binary
+designs/mockups/customer-discovery/*.html text eol=lf
+designs/mockups/customer-discovery/*.css text eol=lf
+designs/mockups/customer-discovery/*.js text eol=lf
+designs/wireframes/customer-discovery/*.html text eol=lf

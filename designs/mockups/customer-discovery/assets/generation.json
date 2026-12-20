@@ -1,0 +1,13 @@
+{
+  "type": "AI-generated fictional fashion imagery",
+  "tool": "OpenAI built-in image_gen",
+  "model": "Not reported by tool",
+  "request_mode": "New image; no reference images",
+  "file": "fashion-triptych.png",
+  "original_output": "exec-0bea9251-e281-44f2-a750-1c9979ea1cb7.png",
+  "source_run": "01a28ce8-71dd-7ae1-89e6-3691a8c2ee63",
+  "prompt": "Create a polished fashion editorial triptych as one wide image, three equal vertical photographic panels edge-to-edge with no borders. Left panel: a fully clothed adult East Asian woman in an ivory linen button shirt and stone trousers standing in a warm minimalist beige studio, natural light, fashion magazine art direction. Center panel: an ivory linen button shirt by itself, clean front-facing studio product flat lay on warm ivory background, visible fabric weave. Right panel: a black cotton crewneck T-shirt by itself, clean front-facing studio product flat lay on warm ivory background. All three panels equally wide and at same height, no text, no logos, no watermarks, no jewelry branding, restrained contemporary premium aesthetic, realistic textile, clean negative space, high resolution. These are fictional fashion assets for MODEVA educational prototype, no real brand.",
+  "display": "Original PNG retained without pixel edits. CSS/ResizeObserver clips one of the three square panels to fit each image frame, preserving aspect ratio. No external stock image retrieval.",
+  "review": "Visually inspected generated triptych and actual browser screenshots; adult fictional model, no visible third-party logo or text. Not a real product or customer photo.",
+  "usage": "Generated specifically for MODEVA educational prototype. AI-origin disclosure is visible in the prototype and credits. No claim of exclusive copyright or actual commercial product ownership."
+}

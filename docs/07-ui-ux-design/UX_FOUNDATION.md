@@ -5,7 +5,7 @@
 | Document ID | DOC-SPEC-104 |
 | Phần / trạng thái | P07-01 / Draft-Proposed / MÔ PHỎNG phục vụ học tập |
 
-Mục tiêu: storefront thời trang thoáng/dễ mua và khu vận hành rõ việc, dùng cho portfolio Developer Intern +BA Intern. Kế thừa [27 chức năng](../../diagrams/uml/functions/README.md), [navigation P06-04](../06-system-design/NAVIGATION_DESIGN.md), [44 Screen ID Proposed](SCREEN_REGISTER.md) và [Design System](../../designs/design-system/DESIGN_SYSTEM.md). Đây là nền tảng thiết kế, chưa low/high-fidelity screen mockups hoặc ứng dụng.
+Mục tiêu: storefront thời trang thoáng/dễ mua và khu vận hành rõ việc, dùng cho portfolio Developer Intern +BA Intern. Kế thừa [27 chức năng](../../diagrams/uml/functions/README.md), [navigation P06-04](../06-system-design/NAVIGATION_DESIGN.md), [44 Screen ID Proposed](SCREEN_REGISTER.md) và [Design System](../../designs/design-system/DESIGN_SYSTEM.md). Đây là nền tảng P07-01. [P07-02](CUSTOMER_DISCOVERY.md) đã thêm6 low/high-fidelity screens Draft, chưa ứng dụng.
 
 Theo yêu cầu ưu tiên sớm tới UI/UX, thực hiện concept/Draft trước khi API contracts P06-05/06 hoàn thành; các API vẫn Planned và là dependency cần bổ sung trước gate8/code. Không gọi prerequisite gốc hoặc toàn Phase6 đã đạt. Không tự lấp policy bằng nội dung UI.
 
@@ -73,6 +73,6 @@ Không dùng dark pattern ép đăng ký, tick consent sẵn, đếm ngược TT
 
 ## Kiểm thiết kế và bàn giao
 
-Gallery là mẫu thành phần có Chrome/contrast/glyph/keyboard evidence riêng, không usability test trên44 màn chưa dựng. Bước tiếp P07-02 chỉ màn khám phá/tài khoản theo core: wireframe +mockup xem được, Screen Specification và exact Screen↔AC khi có căn cứ. Full wishlist/collections/media theo phạm vi đã hoãn phải giữ Planned, không bật bằng cách vẽ nút giả. API contracts quay lại hoàn thành trước requirement/code gate.
+Gallery là mẫu thành phần có Chrome/contrast/glyph/keyboard evidence riêng, không usability test trên44 màn chưa dựng. P07-02 đã có6 màn khám phá/tài khoản core: wireframe/mockup, Screen Specification và21 liên kết trình bày với18 AC; xem [CUSTOMER_DISCOVERY](CUSTOMER_DISCOVERY.md) để đọc coverage Partial-UI/Deferred-server và evidence. Full wishlist/collections/media theo phạm vi đã hoãn phải giữ Planned, không bật bằng cách vẽ nút giả. API contracts quay lại hoàn thành trước requirement/code gate.
 
 24 OQ và15 nhánh RTM thiếu BRL trực tiếp/11 FR vẫn mở, quantitative NFR010/011 Blocked. Chưa chọn provider/OTP/TTL/fees/window/reviewer/timezone/cut-off hoặc ký baseline. Product/UI–API–MongoDB/UX với người dùng thật/UAT/gate8/deploy Not Run. [Nguồn ux-model.json](ux-model.json), [pipeline](../../scripts/ux_foundation_pipeline.py); sửa nguồn rồi `--write`/`--check`, không sửa riêng view sinh.

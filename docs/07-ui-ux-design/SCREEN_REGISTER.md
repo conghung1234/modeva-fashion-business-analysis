@@ -10,7 +10,7 @@
 
 ## Phạm vi trace và trạng thái
 
-Screen↔FR/UC là **phân bổ thiết kế Proposed**, không bằng chứng thực thi hoặc mỗi FR đã được kiểm. US/AC dưới mỗi screen chỉ candidate qua giao UC+FR nguồn, không khẳng định từng AC kiểm mọi screen hoặc ngược lại. BRL chỉ dẫn qua UC/Rn có FR giao đúng; không kéo mọi rule của UC vào để che15 nhánh RTM thiếu rule trực tiếp. RTM/Excel hiện hành giữ Planned ở lớp Screen detailed-validation; register này cấp ID/phân bổ sơ bộ, phần Screen Specification/AC chính xác sẽ làm ở các phần thiết kế màn. Chưa API ID/TC hoặc implementation/result mới.
+Screen↔FR/UC là **phân bổ thiết kế Proposed**, không bằng chứng thực thi hoặc mỗi FR đã được kiểm. US/AC dưới mỗi screen chỉ candidate qua giao UC+FR nguồn, không khẳng định từng AC kiểm mọi screen hoặc ngược lại. BRL chỉ dẫn qua UC/Rn có FR giao đúng; không kéo mọi rule của UC vào để che15 nhánh RTM thiếu rule trực tiếp. RTM/Excel hiện hành giữ Planned ở lớp Screen detailed-validation; register này giữ ID/phân bổ sơ bộ; P07-02 đã thêm6 Screen Specification với partial AC trace chính xác, các màn khác vẫn Planned. Chưa API ID/TC hoặc implementation/result mới.
 
 ## Hợp đồng dùng chung
 
@@ -22,52 +22,55 @@ Screen↔FR/UC là **phân bổ thiết kế Proposed**, không bằng chứng t
 
 ## Danh mục44 Screen
 
+
+P07-02 đã có6 wireframe/mockup và [Screen Specifications/partial AC trace](CUSTOMER_DISCOVERY.md);38 màn còn Planned. Designed-Draft là artifact thiết kế, không implementation hoặc product test Passed. Các US/AC candidates P07-01 dưới đây vẫn là phân bổ sơ bộ, xem spec cụ thể để đọc coverage/giới hạn.
+
 | Screen / tên | Vùng / loại | UC / FR | Trạng thái |
 |---|---|---|---|
-| [SCR-001](SCREEN_REGISTER.md#scr-001) — Trang chủ | Cửa hàng công khai / page | UC-005; FR-002, FR-031 | Registered; wireframe/mockup Planned; implementation Not Started; product test Not Run |
-| [SCR-002](SCREEN_REGISTER.md#scr-002) — Danh sách và tìm sản phẩm | Cửa hàng công khai / page | UC-005, UC-006; FR-002 | Registered; wireframe/mockup Planned; implementation Not Started; product test Not Run |
-| [SCR-003](SCREEN_REGISTER.md#scr-003) — Chi tiết sản phẩm và SKU | Cửa hàng công khai / page | UC-007; FR-002, FR-003 | Registered; wireframe/mockup Planned; implementation Not Started; product test Not Run |
-| [SCR-004](SCREEN_REGISTER.md#scr-004) — Giỏ và báo giá core | Không gian khách / page | UC-008, UC-009; FR-008, FR-017, FR-018 | Registered; wireframe/mockup Planned; implementation Not Started; product test Not Run |
-| [SCR-005](SCREEN_REGISTER.md#scr-005) — Checkout và consent | Không gian khách / page | UC-010; FR-006, FR-009, FR-010, FR-012, FR-013, FR-017, FR-018 | Registered; wireframe/mockup Planned; implementation Not Started; product test Not Run |
-| [SCR-006](SCREEN_REGISTER.md#scr-006) — Thanh toán online MOCK | Không gian khách / page | UC-011; FR-013, FR-028 | Registered; wireframe/mockup Planned; implementation Not Started; product test Not Run |
-| [SCR-007](SCREEN_REGISTER.md#scr-007) — Kết quả mua và tra ý định gốc | Không gian khách / page | UC-010, UC-011, UC-013; FR-006, FR-009, FR-013, FR-028, FR-029 | Registered; wireframe/mockup Planned; implementation Not Started; product test Not Run |
-| [SCR-008](SCREEN_REGISTER.md#scr-008) — Đăng ký Customer | Cửa hàng công khai / page | UC-001; FR-029 | Registered; wireframe/mockup Planned; implementation Not Started; product test Not Run |
-| [SCR-009](SCREEN_REGISTER.md#scr-009) — Đăng nhập đúng phạm vi | Cửa hàng công khai / page | UC-002; FR-029 | Registered; wireframe/mockup Planned; implementation Not Started; product test Not Run |
-| [SCR-010](SCREEN_REGISTER.md#scr-010) — Hồ sơ và địa chỉ hiện hành | Không gian khách / page | UC-004; FR-005, FR-029 | Registered; wireframe/mockup Planned; implementation Not Started; product test Not Run |
-| [SCR-011](SCREEN_REGISTER.md#scr-011) — Lịch sử đơn own | Không gian khách / page | UC-012; FR-014, FR-029 | Registered; wireframe/mockup Planned; implementation Not Started; product test Not Run |
-| [SCR-012](SCREEN_REGISTER.md#scr-012) — Chi tiết và timeline đơn | Không gian khách / page | UC-013; FR-006, FR-014, FR-028, FR-029 | Registered; wireframe/mockup Planned; implementation Not Started; product test Not Run |
-| [SCR-013](SCREEN_REGISTER.md#scr-013) — Gửi yêu cầu hủy | Không gian khách / dialog | UC-017; FR-010, FR-015, FR-018 | Registered; wireframe/mockup Planned; implementation Not Started; product test Not Run |
-| [SCR-014](SCREEN_REGISTER.md#scr-014) — Gửi yêu cầu trả core | Không gian khách / page | UC-018; FR-020 | Registered; wireframe/mockup Planned; implementation Not Started; product test Not Run |
-| [SCR-015](SCREEN_REGISTER.md#scr-015) — Hồ sơ trả và việc còn | Không gian khách / page | UC-018; FR-020 | Registered; wireframe/mockup Planned; implementation Not Started; product test Not Run |
-| [SCR-016](SCREEN_REGISTER.md#scr-016) — Gửi đề nghị hoàn | Không gian khách / dialog | UC-018, UC-019; FR-020, FR-022 | Registered; wireframe/mockup Planned; implementation Not Started; product test Not Run |
-| [SCR-017](SCREEN_REGISTER.md#scr-017) — Phản ánh giao nhận | Không gian khách / page | UC-027; FR-028, FR-032 | Registered; wireframe/mockup Planned; implementation Not Started; product test Not Run |
-| [SCR-018](SCREEN_REGISTER.md#scr-018) — Hàng đợi theo nhiệm vụ | Vận hành theo nhiệm vụ / page | UC-015, UC-016, UC-020; FR-004, FR-007, FR-014, FR-023, FR-028 | Registered; wireframe/mockup Planned; implementation Not Started; product test Not Run |
-| [SCR-019](SCREEN_REGISTER.md#scr-019) — Tiếp nhận yêu cầu mua | Vận hành theo nhiệm vụ / page | UC-015; FR-004, FR-005, FR-006, FR-007, FR-028 | Registered; wireframe/mockup Planned; implementation Not Started; product test Not Run |
-| [SCR-020](SCREEN_REGISTER.md#scr-020) — Chi tiết đơn vận hành | Vận hành theo nhiệm vụ / page | UC-015, UC-016, UC-017, UC-018; FR-004, FR-006, FR-007, FR-014, FR-015, FR-016, FR-020, FR-028 | Registered; wireframe/mockup Planned; implementation Not Started; product test Not Run |
-| [SCR-021](SCREEN_REGISTER.md#scr-021) — Sửa đơn theo field và mốc | Vận hành theo nhiệm vụ / drawer | UC-015; FR-006, FR-016, FR-028 | Registered; wireframe/mockup Planned; implementation Not Started; product test Not Run |
-| [SCR-022](SCREEN_REGISTER.md#scr-022) — Soạn và bàn giao | Vận hành theo nhiệm vụ / page | UC-016; FR-011, FR-014, FR-025, FR-028 | Registered; wireframe/mockup Planned; implementation Not Started; product test Not Run |
-| [SCR-023](SCREEN_REGISTER.md#scr-023) — Bán tại quầy | Vận hành theo nhiệm vụ / page | UC-026; FR-003, FR-006, FR-010, FR-011, FR-012, FR-017, FR-018, FR-028 | Registered; wireframe/mockup Planned; implementation Not Started; product test Not Run |
-| [SCR-024](SCREEN_REGISTER.md#scr-024) — Xét hủy và handoff | Vận hành theo nhiệm vụ / page | UC-017; FR-010, FR-015, FR-018 | Registered; wireframe/mockup Planned; implementation Not Started; product test Not Run |
-| [SCR-025](SCREEN_REGISTER.md#scr-025) — Tra tồn và lịch sử SKU | Vận hành theo nhiệm vụ / page | UC-007, UC-021, UC-026; FR-003, FR-024, FR-025 | Registered; wireframe/mockup Planned; implementation Not Started; product test Not Run |
-| [SCR-026](SCREEN_REGISTER.md#scr-026) — Danh sách phiếu nhận | Vận hành theo nhiệm vụ / page | UC-020; FR-023, FR-025, FR-028 | Registered; wireframe/mockup Planned; implementation Not Started; product test Not Run |
-| [SCR-027](SCREEN_REGISTER.md#scr-027) — Kiểm nhận và nhập hàng | Vận hành theo nhiệm vụ / page | UC-020; FR-023, FR-025, FR-028 | Registered; wireframe/mockup Planned; implementation Not Started; product test Not Run |
-| [SCR-028](SCREEN_REGISTER.md#scr-028) — Nhận kiểm hàng trả | Vận hành theo nhiệm vụ / page | UC-018, UC-020; FR-020, FR-023, FR-025, FR-028 | Registered; wireframe/mockup Planned; implementation Not Started; product test Not Run |
-| [SCR-029](SCREEN_REGISTER.md#scr-029) — Kiểm kê theo mốc | Vận hành theo nhiệm vụ / page | UC-021; FR-024, FR-025, FR-028 | Registered; wireframe/mockup Planned; implementation Not Started; product test Not Run |
-| [SCR-030](SCREEN_REGISTER.md#scr-030) — Hồ sơ điều chỉnh tồn | Vận hành theo nhiệm vụ / page | UC-021; FR-024, FR-025, FR-028 | Registered; wireframe/mockup Planned; implementation Not Started; product test Not Run |
-| [SCR-031](SCREEN_REGISTER.md#scr-031) — Xét điều kiện trả | Vận hành theo nhiệm vụ / page | UC-018; FR-020 | Registered; wireframe/mockup Planned; implementation Not Started; product test Not Run |
-| [SCR-032](SCREEN_REGISTER.md#scr-032) — Xét duyệt đề nghị hoàn | Vận hành theo nhiệm vụ / page | UC-019; FR-022 | Registered; wireframe/mockup Planned; implementation Not Started; product test Not Run |
-| [SCR-033](SCREEN_REGISTER.md#scr-033) — Thực hiện và tra hoàn MOCK | Vận hành theo nhiệm vụ / page | UC-019; FR-022 | Registered; wireframe/mockup Planned; implementation Not Started; product test Not Run |
-| [SCR-034](SCREEN_REGISTER.md#scr-034) — Đối soát tiền và COD | Vận hành theo nhiệm vụ / page | UC-023; FR-012, FR-013, FR-022, FR-026, FR-028 | Registered; wireframe/mockup Planned; implementation Not Started; product test Not Run |
-| [SCR-035](SCREEN_REGISTER.md#scr-035) — Thống kê và báo cáo core | Vận hành theo nhiệm vụ / page | UC-024; FR-027 | Registered; wireframe/mockup Planned; implementation Not Started; product test Not Run |
-| [SCR-036](SCREEN_REGISTER.md#scr-036) — Dòng nguồn của chỉ số | Vận hành theo nhiệm vụ / page | UC-024, UC-023; FR-012, FR-013, FR-022, FR-026, FR-027, FR-028 | Registered; wireframe/mockup Planned; implementation Not Started; product test Not Run |
-| [SCR-037](SCREEN_REGISTER.md#scr-037) — Chương trình và mã core | Vận hành theo nhiệm vụ / page | UC-022; FR-017, FR-018, FR-019 | Registered; wireframe/mockup Planned; implementation Not Started; product test Not Run |
-| [SCR-038](SCREEN_REGISTER.md#scr-038) — Catalogue và SKU | Vận hành theo nhiệm vụ / page | UC-014; FR-001, FR-031 | Registered; wireframe/mockup Planned; implementation Not Started; product test Not Run |
-| [SCR-039](SCREEN_REGISTER.md#scr-039) — Nhân viên và tài khoản | Quản trị kỹ thuật / page | UC-025; FR-030 | Registered; wireframe/mockup Planned; implementation Not Started; product test Not Run |
-| [SCR-040](SCREEN_REGISTER.md#scr-040) — Tập quyền và phiên bản grant | Quản trị kỹ thuật / page | UC-025; FR-030 | Registered; wireframe/mockup Planned; implementation Not Started; product test Not Run |
-| [SCR-041](SCREEN_REGISTER.md#scr-041) — Audit theo phạm vi | Quản trị kỹ thuật / page | UC-025; FR-030 | Registered; wireframe/mockup Planned; implementation Not Started; product test Not Run |
-| [SCR-042](SCREEN_REGISTER.md#scr-042) — Không đủ quyền hoặc phiên hết hiệu lực | Màn dùng chung / state_page | UC-002, UC-005; FR-002, FR-029 | Registered; wireframe/mockup Planned; implementation Not Started; product test Not Run |
-| [SCR-043](SCREEN_REGISTER.md#scr-043) — Chính sách, giới thiệu và liên hệ | Cửa hàng công khai / page | UC-005; FR-002, FR-031 | Registered; wireframe/mockup Planned; implementation Not Started; product test Not Run |
-| [SCR-044](SCREEN_REGISTER.md#scr-044) — Thoát phiên hiện tại | Màn dùng chung / dialog | UC-003; FR-029 | Registered; wireframe/mockup Planned; implementation Not Started; product test Not Run |
+| [SCR-001](SCREEN_REGISTER.md#scr-001) — Trang chủ | Cửa hàng công khai / page | UC-005; FR-002, FR-031 | Registered; wireframe Designed-Draft; mockup Designed-Draft; implementation Not Started; product test Not Run |
+| [SCR-002](SCREEN_REGISTER.md#scr-002) — Danh sách và tìm sản phẩm | Cửa hàng công khai / page | UC-005, UC-006; FR-002 | Registered; wireframe Designed-Draft; mockup Designed-Draft; implementation Not Started; product test Not Run |
+| [SCR-003](SCREEN_REGISTER.md#scr-003) — Chi tiết sản phẩm và SKU | Cửa hàng công khai / page | UC-007; FR-002, FR-003 | Registered; wireframe Designed-Draft; mockup Designed-Draft; implementation Not Started; product test Not Run |
+| [SCR-004](SCREEN_REGISTER.md#scr-004) — Giỏ và báo giá core | Không gian khách / page | UC-008, UC-009; FR-008, FR-017, FR-018 | Registered; wireframe Planned; mockup Planned; implementation Not Started; product test Not Run |
+| [SCR-005](SCREEN_REGISTER.md#scr-005) — Checkout và consent | Không gian khách / page | UC-010; FR-006, FR-009, FR-010, FR-012, FR-013, FR-017, FR-018 | Registered; wireframe Planned; mockup Planned; implementation Not Started; product test Not Run |
+| [SCR-006](SCREEN_REGISTER.md#scr-006) — Thanh toán online MOCK | Không gian khách / page | UC-011; FR-013, FR-028 | Registered; wireframe Planned; mockup Planned; implementation Not Started; product test Not Run |
+| [SCR-007](SCREEN_REGISTER.md#scr-007) — Kết quả mua và tra ý định gốc | Không gian khách / page | UC-010, UC-011, UC-013; FR-006, FR-009, FR-013, FR-028, FR-029 | Registered; wireframe Planned; mockup Planned; implementation Not Started; product test Not Run |
+| [SCR-008](SCREEN_REGISTER.md#scr-008) — Đăng ký Customer | Cửa hàng công khai / page | UC-001; FR-029 | Registered; wireframe Designed-Draft; mockup Designed-Draft; implementation Not Started; product test Not Run |
+| [SCR-009](SCREEN_REGISTER.md#scr-009) — Đăng nhập đúng phạm vi | Cửa hàng công khai / page | UC-002; FR-029 | Registered; wireframe Designed-Draft; mockup Designed-Draft; implementation Not Started; product test Not Run |
+| [SCR-010](SCREEN_REGISTER.md#scr-010) — Hồ sơ và địa chỉ hiện hành | Không gian khách / page | UC-004; FR-005, FR-029 | Registered; wireframe Designed-Draft; mockup Designed-Draft; implementation Not Started; product test Not Run |
+| [SCR-011](SCREEN_REGISTER.md#scr-011) — Lịch sử đơn own | Không gian khách / page | UC-012; FR-014, FR-029 | Registered; wireframe Planned; mockup Planned; implementation Not Started; product test Not Run |
+| [SCR-012](SCREEN_REGISTER.md#scr-012) — Chi tiết và timeline đơn | Không gian khách / page | UC-013; FR-006, FR-014, FR-028, FR-029 | Registered; wireframe Planned; mockup Planned; implementation Not Started; product test Not Run |
+| [SCR-013](SCREEN_REGISTER.md#scr-013) — Gửi yêu cầu hủy | Không gian khách / dialog | UC-017; FR-010, FR-015, FR-018 | Registered; wireframe Planned; mockup Planned; implementation Not Started; product test Not Run |
+| [SCR-014](SCREEN_REGISTER.md#scr-014) — Gửi yêu cầu trả core | Không gian khách / page | UC-018; FR-020 | Registered; wireframe Planned; mockup Planned; implementation Not Started; product test Not Run |
+| [SCR-015](SCREEN_REGISTER.md#scr-015) — Hồ sơ trả và việc còn | Không gian khách / page | UC-018; FR-020 | Registered; wireframe Planned; mockup Planned; implementation Not Started; product test Not Run |
+| [SCR-016](SCREEN_REGISTER.md#scr-016) — Gửi đề nghị hoàn | Không gian khách / dialog | UC-018, UC-019; FR-020, FR-022 | Registered; wireframe Planned; mockup Planned; implementation Not Started; product test Not Run |
+| [SCR-017](SCREEN_REGISTER.md#scr-017) — Phản ánh giao nhận | Không gian khách / page | UC-027; FR-028, FR-032 | Registered; wireframe Planned; mockup Planned; implementation Not Started; product test Not Run |
+| [SCR-018](SCREEN_REGISTER.md#scr-018) — Hàng đợi theo nhiệm vụ | Vận hành theo nhiệm vụ / page | UC-015, UC-016, UC-020; FR-004, FR-007, FR-014, FR-023, FR-028 | Registered; wireframe Planned; mockup Planned; implementation Not Started; product test Not Run |
+| [SCR-019](SCREEN_REGISTER.md#scr-019) — Tiếp nhận yêu cầu mua | Vận hành theo nhiệm vụ / page | UC-015; FR-004, FR-005, FR-006, FR-007, FR-028 | Registered; wireframe Planned; mockup Planned; implementation Not Started; product test Not Run |
+| [SCR-020](SCREEN_REGISTER.md#scr-020) — Chi tiết đơn vận hành | Vận hành theo nhiệm vụ / page | UC-015, UC-016, UC-017, UC-018; FR-004, FR-006, FR-007, FR-014, FR-015, FR-016, FR-020, FR-028 | Registered; wireframe Planned; mockup Planned; implementation Not Started; product test Not Run |
+| [SCR-021](SCREEN_REGISTER.md#scr-021) — Sửa đơn theo field và mốc | Vận hành theo nhiệm vụ / drawer | UC-015; FR-006, FR-016, FR-028 | Registered; wireframe Planned; mockup Planned; implementation Not Started; product test Not Run |
+| [SCR-022](SCREEN_REGISTER.md#scr-022) — Soạn và bàn giao | Vận hành theo nhiệm vụ / page | UC-016; FR-011, FR-014, FR-025, FR-028 | Registered; wireframe Planned; mockup Planned; implementation Not Started; product test Not Run |
+| [SCR-023](SCREEN_REGISTER.md#scr-023) — Bán tại quầy | Vận hành theo nhiệm vụ / page | UC-026; FR-003, FR-006, FR-010, FR-011, FR-012, FR-017, FR-018, FR-028 | Registered; wireframe Planned; mockup Planned; implementation Not Started; product test Not Run |
+| [SCR-024](SCREEN_REGISTER.md#scr-024) — Xét hủy và handoff | Vận hành theo nhiệm vụ / page | UC-017; FR-010, FR-015, FR-018 | Registered; wireframe Planned; mockup Planned; implementation Not Started; product test Not Run |
+| [SCR-025](SCREEN_REGISTER.md#scr-025) — Tra tồn và lịch sử SKU | Vận hành theo nhiệm vụ / page | UC-007, UC-021, UC-026; FR-003, FR-024, FR-025 | Registered; wireframe Planned; mockup Planned; implementation Not Started; product test Not Run |
+| [SCR-026](SCREEN_REGISTER.md#scr-026) — Danh sách phiếu nhận | Vận hành theo nhiệm vụ / page | UC-020; FR-023, FR-025, FR-028 | Registered; wireframe Planned; mockup Planned; implementation Not Started; product test Not Run |
+| [SCR-027](SCREEN_REGISTER.md#scr-027) — Kiểm nhận và nhập hàng | Vận hành theo nhiệm vụ / page | UC-020; FR-023, FR-025, FR-028 | Registered; wireframe Planned; mockup Planned; implementation Not Started; product test Not Run |
+| [SCR-028](SCREEN_REGISTER.md#scr-028) — Nhận kiểm hàng trả | Vận hành theo nhiệm vụ / page | UC-018, UC-020; FR-020, FR-023, FR-025, FR-028 | Registered; wireframe Planned; mockup Planned; implementation Not Started; product test Not Run |
+| [SCR-029](SCREEN_REGISTER.md#scr-029) — Kiểm kê theo mốc | Vận hành theo nhiệm vụ / page | UC-021; FR-024, FR-025, FR-028 | Registered; wireframe Planned; mockup Planned; implementation Not Started; product test Not Run |
+| [SCR-030](SCREEN_REGISTER.md#scr-030) — Hồ sơ điều chỉnh tồn | Vận hành theo nhiệm vụ / page | UC-021; FR-024, FR-025, FR-028 | Registered; wireframe Planned; mockup Planned; implementation Not Started; product test Not Run |
+| [SCR-031](SCREEN_REGISTER.md#scr-031) — Xét điều kiện trả | Vận hành theo nhiệm vụ / page | UC-018; FR-020 | Registered; wireframe Planned; mockup Planned; implementation Not Started; product test Not Run |
+| [SCR-032](SCREEN_REGISTER.md#scr-032) — Xét duyệt đề nghị hoàn | Vận hành theo nhiệm vụ / page | UC-019; FR-022 | Registered; wireframe Planned; mockup Planned; implementation Not Started; product test Not Run |
+| [SCR-033](SCREEN_REGISTER.md#scr-033) — Thực hiện và tra hoàn MOCK | Vận hành theo nhiệm vụ / page | UC-019; FR-022 | Registered; wireframe Planned; mockup Planned; implementation Not Started; product test Not Run |
+| [SCR-034](SCREEN_REGISTER.md#scr-034) — Đối soát tiền và COD | Vận hành theo nhiệm vụ / page | UC-023; FR-012, FR-013, FR-022, FR-026, FR-028 | Registered; wireframe Planned; mockup Planned; implementation Not Started; product test Not Run |
+| [SCR-035](SCREEN_REGISTER.md#scr-035) — Thống kê và báo cáo core | Vận hành theo nhiệm vụ / page | UC-024; FR-027 | Registered; wireframe Planned; mockup Planned; implementation Not Started; product test Not Run |
+| [SCR-036](SCREEN_REGISTER.md#scr-036) — Dòng nguồn của chỉ số | Vận hành theo nhiệm vụ / page | UC-024, UC-023; FR-012, FR-013, FR-022, FR-026, FR-027, FR-028 | Registered; wireframe Planned; mockup Planned; implementation Not Started; product test Not Run |
+| [SCR-037](SCREEN_REGISTER.md#scr-037) — Chương trình và mã core | Vận hành theo nhiệm vụ / page | UC-022; FR-017, FR-018, FR-019 | Registered; wireframe Planned; mockup Planned; implementation Not Started; product test Not Run |
+| [SCR-038](SCREEN_REGISTER.md#scr-038) — Catalogue và SKU | Vận hành theo nhiệm vụ / page | UC-014; FR-001, FR-031 | Registered; wireframe Planned; mockup Planned; implementation Not Started; product test Not Run |
+| [SCR-039](SCREEN_REGISTER.md#scr-039) — Nhân viên và tài khoản | Quản trị kỹ thuật / page | UC-025; FR-030 | Registered; wireframe Planned; mockup Planned; implementation Not Started; product test Not Run |
+| [SCR-040](SCREEN_REGISTER.md#scr-040) — Tập quyền và phiên bản grant | Quản trị kỹ thuật / page | UC-025; FR-030 | Registered; wireframe Planned; mockup Planned; implementation Not Started; product test Not Run |
+| [SCR-041](SCREEN_REGISTER.md#scr-041) — Audit theo phạm vi | Quản trị kỹ thuật / page | UC-025; FR-030 | Registered; wireframe Planned; mockup Planned; implementation Not Started; product test Not Run |
+| [SCR-042](SCREEN_REGISTER.md#scr-042) — Không đủ quyền hoặc phiên hết hiệu lực | Màn dùng chung / state_page | UC-002, UC-005; FR-002, FR-029 | Registered; wireframe Planned; mockup Planned; implementation Not Started; product test Not Run |
+| [SCR-043](SCREEN_REGISTER.md#scr-043) — Chính sách, giới thiệu và liên hệ | Cửa hàng công khai / page | UC-005; FR-002, FR-031 | Registered; wireframe Planned; mockup Planned; implementation Not Started; product test Not Run |
+| [SCR-044](SCREEN_REGISTER.md#scr-044) — Thoát phiên hiện tại | Màn dùng chung / dialog | UC-003; FR-029 | Registered; wireframe Planned; mockup Planned; implementation Not Started; product test Not Run |
 
 ## Chi tiết phân bổ và nội dung cần thiết kế
 
@@ -85,7 +88,7 @@ Screen↔FR/UC là **phân bổ thiết kế Proposed**, không bằng chứng t
 | Loading / Empty | Đang đọc dữ liệu/căn cứ, chưa báo đã thực hiện. Empty: Chỉ dùng Empty sau khi đọc thành công xác minh tập rỗng; form chưa nhập là draft, không kết luận dữ liệu nghiệp vụ bằng0. |
 | Error / Permission | Chưa đọc/ghi được kết quả đủ căn cứ; giữ input an toàn và tham chiếu gốc. Permission: Không đủ quyền/điều kiện cho action này; chỉ trả DTO có scope. |
 | Conflict / Pending | Bản hoặc nội dung đã đổi. Xem lại trước khi xác nhận. Pending: Kết quả chưa rõ. Giữ tham chiếu để tra; không tạo tác động mới. |
-| Chưa thực hiện | Wireframe/Mockup/Screen Specification chi tiết: Planned. API/TC: Planned. App/UI–API–DB/UAT: Not Run |
+| Chi tiết thiết kế | [Screen Specification](screens/SCR-001.md); low/high Designed-Draft, xem phạm vi AC và evidence tại spec. API/TC Planned; App/UI–API–DB/UAT Not Run |
 
 <a id="scr-002"></a>
 ### SCR-002 — Danh sách và tìm sản phẩm
@@ -101,7 +104,7 @@ Screen↔FR/UC là **phân bổ thiết kế Proposed**, không bằng chứng t
 | Loading / Empty | Đang đọc dữ liệu/căn cứ, chưa báo đã thực hiện. Empty: Chỉ dùng Empty sau khi đọc thành công xác minh tập rỗng; form chưa nhập là draft, không kết luận dữ liệu nghiệp vụ bằng0. |
 | Error / Permission | Chưa đọc/ghi được kết quả đủ căn cứ; giữ input an toàn và tham chiếu gốc. Permission: Không đủ quyền/điều kiện cho action này; chỉ trả DTO có scope. |
 | Conflict / Pending | Bản hoặc nội dung đã đổi. Xem lại trước khi xác nhận. Pending: Kết quả chưa rõ. Giữ tham chiếu để tra; không tạo tác động mới. |
-| Chưa thực hiện | Wireframe/Mockup/Screen Specification chi tiết: Planned. API/TC: Planned. App/UI–API–DB/UAT: Not Run |
+| Chi tiết thiết kế | [Screen Specification](screens/SCR-002.md); low/high Designed-Draft, xem phạm vi AC và evidence tại spec. API/TC Planned; App/UI–API–DB/UAT Not Run |
 
 <a id="scr-003"></a>
 ### SCR-003 — Chi tiết sản phẩm và SKU
@@ -117,7 +120,7 @@ Screen↔FR/UC là **phân bổ thiết kế Proposed**, không bằng chứng t
 | Loading / Empty | Đang đọc dữ liệu/căn cứ, chưa báo đã thực hiện. Empty: Chỉ dùng Empty sau khi đọc thành công xác minh tập rỗng; form chưa nhập là draft, không kết luận dữ liệu nghiệp vụ bằng0. |
 | Error / Permission | Chưa đọc/ghi được kết quả đủ căn cứ; giữ input an toàn và tham chiếu gốc. Permission: Không đủ quyền/điều kiện cho action này; chỉ trả DTO có scope. |
 | Conflict / Pending | Bản hoặc nội dung đã đổi. Xem lại trước khi xác nhận. Pending: Kết quả chưa rõ. Giữ tham chiếu để tra; không tạo tác động mới. |
-| Chưa thực hiện | Wireframe/Mockup/Screen Specification chi tiết: Planned. API/TC: Planned. App/UI–API–DB/UAT: Not Run |
+| Chi tiết thiết kế | [Screen Specification](screens/SCR-003.md); low/high Designed-Draft, xem phạm vi AC và evidence tại spec. API/TC Planned; App/UI–API–DB/UAT Not Run |
 
 <a id="scr-004"></a>
 ### SCR-004 — Giỏ và báo giá core
@@ -197,7 +200,7 @@ Screen↔FR/UC là **phân bổ thiết kế Proposed**, không bằng chứng t
 | Loading / Empty | Đang đọc dữ liệu/căn cứ, chưa báo đã thực hiện. Empty: Chỉ dùng Empty sau khi đọc thành công xác minh tập rỗng; form chưa nhập là draft, không kết luận dữ liệu nghiệp vụ bằng0. |
 | Error / Permission | Chưa đọc/ghi được kết quả đủ căn cứ; giữ input an toàn và tham chiếu gốc. Permission: Không đủ quyền/điều kiện cho action này; chỉ trả DTO có scope. |
 | Conflict / Pending | Bản hoặc nội dung đã đổi. Xem lại trước khi xác nhận. Pending: Kết quả chưa rõ. Giữ tham chiếu để tra; không tạo tác động mới. |
-| Chưa thực hiện | Wireframe/Mockup/Screen Specification chi tiết: Planned. API/TC: Planned. App/UI–API–DB/UAT: Not Run |
+| Chi tiết thiết kế | [Screen Specification](screens/SCR-008.md); low/high Designed-Draft, xem phạm vi AC và evidence tại spec. API/TC Planned; App/UI–API–DB/UAT Not Run |
 
 <a id="scr-009"></a>
 ### SCR-009 — Đăng nhập đúng phạm vi
@@ -213,7 +216,7 @@ Screen↔FR/UC là **phân bổ thiết kế Proposed**, không bằng chứng t
 | Loading / Empty | Đang đọc dữ liệu/căn cứ, chưa báo đã thực hiện. Empty: Chỉ dùng Empty sau khi đọc thành công xác minh tập rỗng; form chưa nhập là draft, không kết luận dữ liệu nghiệp vụ bằng0. |
 | Error / Permission | Chưa đọc/ghi được kết quả đủ căn cứ; giữ input an toàn và tham chiếu gốc. Permission: Không đủ quyền/điều kiện cho action này; chỉ trả DTO có scope. |
 | Conflict / Pending | Bản hoặc nội dung đã đổi. Xem lại trước khi xác nhận. Pending: Kết quả chưa rõ. Giữ tham chiếu để tra; không tạo tác động mới. |
-| Chưa thực hiện | Wireframe/Mockup/Screen Specification chi tiết: Planned. API/TC: Planned. App/UI–API–DB/UAT: Not Run |
+| Chi tiết thiết kế | [Screen Specification](screens/SCR-009.md); low/high Designed-Draft, xem phạm vi AC và evidence tại spec. API/TC Planned; App/UI–API–DB/UAT Not Run |
 
 <a id="scr-010"></a>
 ### SCR-010 — Hồ sơ và địa chỉ hiện hành
@@ -229,7 +232,7 @@ Screen↔FR/UC là **phân bổ thiết kế Proposed**, không bằng chứng t
 | Loading / Empty | Đang đọc dữ liệu/căn cứ, chưa báo đã thực hiện. Empty: Chỉ dùng Empty sau khi đọc thành công xác minh tập rỗng; form chưa nhập là draft, không kết luận dữ liệu nghiệp vụ bằng0. |
 | Error / Permission | Chưa đọc/ghi được kết quả đủ căn cứ; giữ input an toàn và tham chiếu gốc. Permission: Không đủ quyền/điều kiện cho action này; chỉ trả DTO có scope. |
 | Conflict / Pending | Bản hoặc nội dung đã đổi. Xem lại trước khi xác nhận. Pending: Kết quả chưa rõ. Giữ tham chiếu để tra; không tạo tác động mới. |
-| Chưa thực hiện | Wireframe/Mockup/Screen Specification chi tiết: Planned. API/TC: Planned. App/UI–API–DB/UAT: Not Run |
+| Chi tiết thiết kế | [Screen Specification](screens/SCR-010.md); low/high Designed-Draft, xem phạm vi AC và evidence tại spec. API/TC Planned; App/UI–API–DB/UAT Not Run |
 
 <a id="scr-011"></a>
 ### SCR-011 — Lịch sử đơn own
