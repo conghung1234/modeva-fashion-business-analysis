@@ -77,7 +77,7 @@ BRD cụ thể hóa10 BR hiện có, nối9 BO/nguồn/SHR/FR/NFR/TR và15 quy t
 
 ## Phạm vi và ranh giới
 
-[Project Scope](../01-project-initiation/PROJECT_SCOPE.md) là nguồn ranh giới, [MoSCoW](../02-requirement-elicitation/MOSCOW_PRIORITIZATION.md) giữ core/full/conditional. Website tiếng Việt/VNĐ responsive và quản trị/POS phục vụ cửa hàng giả định; social là nguồn tư vấn do nhân viên ghi, chưa API social tự động. Carrier/payment chỉ mock, không tiền/giao thật, không phí dịch vụ hoặc chi nhánh/kho riêng được thêm.
+[Project Scope](../01-project-initiation/PROJECT_SCOPE.md) là nguồn ranh giới, [MoSCoW](../02-requirement-elicitation/MOSCOW_PRIORITIZATION.md) giữ core/full/conditional. Website tiếng Việt/VNĐ responsive và quản trị/POS phục vụ cửa hàng giả định; social là nguồn tư vấn do nhân viên ghi, chưa API social tự động. Carrier/payment chỉ mock, không tiền/giao thật, không tự đăng ký/trả phí dịch vụ hoặc thêm chi nhánh/kho riêng.
 
 Core đề xuất cần khép tiếp nhận→tổng/consent→cam kết SKU/quota→nguồn thu/giao→hủy/hậu mãi→nhận/điều chỉnh kho→đối chiếu quản trị với quyền/audit/retry. FR-021 workflow đổi,033 media/collection,034 wishlist,035 NCC/PO,036 cảnh báo,037 dashboard,038 review,040 export,041 stacking vẫn thuộc full scope sau core; FR-039 conditional design. [MVP_SCOPE](MVP_SCOPE.md) giữ lý do/31 FR core/11 mục ngoài core-conditional và workaround/điều kiện quay lại; chưa scope Approved/fit400h. Hoãn không là bỏ yêu cầu gốc.
 

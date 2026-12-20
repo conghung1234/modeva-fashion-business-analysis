@@ -327,7 +327,7 @@
       "id": "BR-010",
       "owner": "SH-004",
       "goal": "Giữ nguồn hình thành và nhu cầu bổ sung tồn theo SKU để quyết định nhập có căn cứ.",
-      "boundary": "Dự kiến/thực nhận/đạt/cách ly/thiếu khác nhau; nhập phần đủ quyền, điều chỉnh có chứng cứ. NCC/PO/cảnh báo đầy đủ sau core, core không sửa tổng để khớp phiếu hoặc tự dự báo/mua.",
+      "boundary": "Dự kiến/thực nhận/đạt/cách ly/thiếu khác nhau; nhập phần đủ quyền, điều chỉnh có chứng cứ. NCC/PO/cảnh báo đầy đủ sau core, core không sửa tổng để khớp phiếu hoặc tự dự báo/mua. Fixture nhận kho giả sử trước nhận Q/R/H0,I10; case H2 kiểm sau là ca riêng.",
       "scenarios": [
         {
           "situation": "Dự kiến10, nhận9 gồm8 đạt1 lỗi, thiếu1",
@@ -338,7 +338,7 @@
           "expected": "Retry không nhân nhập; đợt mới hợp lệ Q/A9,H1,I0, không tự đóng hồ sơ lỗi1."
         },
         {
-          "situation": "H2 đã nhận, kiểm sau1 đạt1 chờ hoặc PO chưa nhận",
+          "situation": "Ca riêng Q0/H2 đã nhận, kiểm sau1 đạt1 chờ hoặc PO chưa nhận",
           "expected": "Chuyển đúng H→Q1 cho Q1/H1; PO/cảnh báo chưa có hàng không tạo A, không nhận vật lý thêm lần nữa."
         }
       ],

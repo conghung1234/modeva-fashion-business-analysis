@@ -23,7 +23,7 @@ BRD cụ thể hóa10 BR hiện có, nối9 BO/nguồn/SHR/FR/NFR/TR và15 quy t
 
 ## Phạm vi và ranh giới
 
-[Project Scope](../01-project-initiation/PROJECT_SCOPE.md) là nguồn ranh giới, [MoSCoW](../02-requirement-elicitation/MOSCOW_PRIORITIZATION.md) giữ core/full/conditional. Website tiếng Việt/VNĐ responsive và quản trị/POS phục vụ cửa hàng giả định; social là nguồn tư vấn do nhân viên ghi, chưa API social tự động. Carrier/payment chỉ mock, không tiền/giao thật, không phí dịch vụ hoặc chi nhánh/kho riêng được thêm.
+[Project Scope](../01-project-initiation/PROJECT_SCOPE.md) là nguồn ranh giới, [MoSCoW](../02-requirement-elicitation/MOSCOW_PRIORITIZATION.md) giữ core/full/conditional. Website tiếng Việt/VNĐ responsive và quản trị/POS phục vụ cửa hàng giả định; social là nguồn tư vấn do nhân viên ghi, chưa API social tự động. Carrier/payment chỉ mock, không tiền/giao thật, không tự đăng ký/trả phí dịch vụ hoặc thêm chi nhánh/kho riêng.
 
 Core đề xuất cần khép tiếp nhận→tổng/consent→cam kết SKU/quota→nguồn thu/giao→hủy/hậu mãi→nhận/điều chỉnh kho→đối chiếu quản trị với quyền/audit/retry. FR-021 workflow đổi,033 media/collection,034 wishlist,035 NCC/PO,036 cảnh báo,037 dashboard,038 review,040 export,041 stacking vẫn thuộc full scope sau core; FR-039 conditional design. [MVP_SCOPE](MVP_SCOPE.md) giữ lý do/31 FR core/11 mục ngoài core-conditional và workaround/điều kiện quay lại; chưa scope Approved/fit400h. Hoãn không là bỏ yêu cầu gốc.
 
@@ -378,13 +378,13 @@ Priority/Status của từng BR lấy từ catalogue. Mười BR đều Must Hav
 
 **Stakeholder / owner:** SH-001;SH-002;SH-004; owner đề xuất SH-004. **Priority / Status:** Must Have / Proposed. **Lý do:** Không có nguồn nhận/điều chỉnh thì tồn không giải thích được; core giữ chứng từ/ledger, nhà cung cấp/đặt mua/cảnh báo đầy đủ có trình tự sau core.
 
-**Ranh giới / điều kiện:** Dự kiến/thực nhận/đạt/cách ly/thiếu khác nhau; nhập phần đủ quyền, điều chỉnh có chứng cứ. NCC/PO/cảnh báo đầy đủ sau core, core không sửa tổng để khớp phiếu hoặc tự dự báo/mua.
+**Ranh giới / điều kiện:** Dự kiến/thực nhận/đạt/cách ly/thiếu khác nhau; nhập phần đủ quyền, điều chỉnh có chứng cứ. NCC/PO/cảnh báo đầy đủ sau core, core không sửa tổng để khớp phiếu hoặc tự dự báo/mua. Fixture nhận kho giả sử trước nhận Q/R/H0,I10; case H2 kiểm sau là ca riêng.
 
 | Tình huống mô phỏng cục bộ, chưa AC/TC | Kết quả kinh doanh cần giữ |
 |---|---|
 | Dự kiến10, nhận9 gồm8 đạt1 lỗi, thiếu1 | Ghi Q/A8,H1,I1 nếu đủ căn cứ; nguồn chênh lệch còn riêng, không ghi A10 hoặc A9. |
 | Cùng phiếu gửi lại so với đợt mới nhận nốt1 đạt | Retry không nhân nhập; đợt mới hợp lệ Q/A9,H1,I0, không tự đóng hồ sơ lỗi1. |
-| H2 đã nhận, kiểm sau1 đạt1 chờ hoặc PO chưa nhận | Chuyển đúng H→Q1 cho Q1/H1; PO/cảnh báo chưa có hàng không tạo A, không nhận vật lý thêm lần nữa. |
+| Ca riêng Q0/H2 đã nhận, kiểm sau1 đạt1 chờ hoặc PO chưa nhận | Chuyển đúng H→Q1 cho Q1/H1; PO/cảnh báo chưa có hàng không tạo A, không nhận vật lý thêm lần nữa. |
 
 **Cách đo / xác minh dự kiến:** Đối chiếu phiếu/lần nhận/loại tác động với ledger và việc lệch theo BO-001/005/009; đây là phép rà nguồn/độ đúng, không thêm KPI/target mới hoặc tuyên bố tối ưu mua. Rà PROC-011/007:10 dự kiến/9 nhận/8 đạt1 lỗi1 thiếu, đợt nhận mới khác retry; PO/cảnh báo full scope không tự tạo available. Đây là rà yêu cầu dự kiến, chưa AC/TC hoặc kết quả kiểm sản phẩm.
 

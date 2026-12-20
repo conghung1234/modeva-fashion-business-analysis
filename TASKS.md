@@ -140,7 +140,15 @@ Bản ghi review/README/trạng thái là nhóm riêng sau hai nhóm nghiệp v�
 - [x] D GAP đủ15 mapping/12 BPI action plans và checker, push a68c5a1/local-remote khớp;3 negative guard tài liệu.
 - [x] E review Phase3/14 trường toàn15 mô tả/42 scenario mới/fixture/6 negative BPMN guard, Modeler/checker toàn30 XML, JSON0.6/trace/README/tiến độ/handoff. Commit/push E riêng sau kiểm, mã cuối tra Git log/remote.
 
-## Phần sau P03-06
+## P04-01 — Hoàn thành đầu ra/review nội bộ
 
-- [ ] P04-01: A push2de11f9; B BRD push5128d47; C MVP31 FR/11 ngoài core-conditional và links/pipeline đã kiểm, push trước D review/handoff.
-- [ ] Các phần sau chỉ mở khi chủ dự án yêu cầu. Chưa code trước gate Phase8; DEC-027 giữ công bố đầy đủ mô phỏng.
+- [x] Đọc prompt15/nguồn/trạng thái/Git, kiểm đầu vào Phase3 và giữ phạm vi/mô phỏng/DEC-027/062.
+- [x] A ID13 namespace/catalogue0.2 (chỉ10 Validation_Approach), kiểm/push2de11f9, local-remote khớp.
+- [x] B BRD10 BR/9 BO/30 case/trace/nguồn refinement/pipeline, kiểm/push5128d47, local-remote khớp.
+- [x] C MVP31 FR/10 nhóm và11 hồ sơ ngoài core/conditional, workaround/dependency/điều kiện/owner và links/pipeline, kiểm/pushaccce61, local-remote khớp.
+- [x] D review nội dung/nguồn/6 source guards/CSV-preservation/regression Phase3/links, đồng bộ README/Plan/PROGRESS/NEXT_STEPS, làm rõ giả sử đầu kỳ fixture BR-010. Commit/push D riêng sau kiểm, mã cuối tra Git log/remote.
+
+## Phần sau P04-01
+
+- [ ] P04-02: SRS/FRD với41 FR/15 NFR, DATA_DICTIONARY/CRUD_MATRIX/ROLE_PERMISSION_MATRIX theo prompt16. Sáu role Admin/Store Manager/Sales Staff/Warehouse Staff/Customer/Guest từ master prompt, không thêm Owner/ORD application role mặc định. Chưa bắt đầu.
+- [ ] Các phần sau chỉ mở khi chủ dự án yêu cầu. Giữ full scope/mô phỏng; chưa code trước gate Phase8.
