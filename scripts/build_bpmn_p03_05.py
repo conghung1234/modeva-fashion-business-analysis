@@ -12,9 +12,9 @@ def model(number, variant, title, height, requester, note, width=3000):
     return m
 
 
-def stage(m, key, task, question, fallback, y, x=500, manual=False):
+def stage(m, key, task, question, fallback, y, x=500, manual=False, kind=None):
     """Binary decision with a right-side unresolved/alternative terminal, not success."""
-    kind = 'manualTask' if manual else 'userTask'
+    kind = kind or ('manualTask' if manual else 'userTask')
     m.node(key, kind, task, x, y)
     m.node(key+'OK', 'exclusiveGateway', question, x+300, y)
     m.node(key+'Hold', kind, fallback, x+650, y)
@@ -75,7 +75,28 @@ def returns(variant):
     return m
 
 
-BUILDERS={'PROC-010': [lambda: returns('as-is'), lambda: returns('to-be')]}
+def receiving(variant):
+    manual=variant=='as-is'
+    m=model(11,variant,'PROC-011 '+variant.upper()+' — Nhập kho / kiểm nhận theo nguồn',2100,
+            'NCC / bên bàn giao chứng từ, không API production',
+            'MÔ PHỎNG. Đơn mua/đang về không là hàng bán. Đếm thực nhận, tách đạt/cách ly/thiếu; chỉ phần đủ căn cứ vào Q/A. Gửi lại không nhập thêm, nhận đợt mới khác retry. Kiểm sau nhận là chuyển loại có nguồn, không cộng Q hai lần. End chờ không đóng phiếu/PO. Quyền/over-delivery còn mở.',width=1850)
+    m.node('Start','startEvent','Lô về / kết quả kiểm tiếp theo',250,430)
+    stage(m,'Source','Kho: tra phiếu / lần nhận / SKU / tác động cũ','Nguồn rõ, chưa áp cùng tác động?','Kho: trả kết quả cũ / cách ly chưa rõ mã / tra',430,manual=manual)
+    m.flow('Start','Source')
+    stage(m,'Count','Kho: đếm thật, ghi đạt / lỗi / thiếu / thừa','Số đếm / phân loại có căn cứ?','Kho: ghi thực tế, giữ phần chưa rõ ngoài bán',730,manual=manual)
+    advance(m,'SourceOK','Count')
+    stage(m,'Review','QL / kho: xét phần đủ nhận và chênh lệch','Đủ quyền cho phần tiếp nhận?','QL: chờ duyệt / xử lý lệch, không sửa phiếu gốc',1030,manual=manual)
+    advance(m,'CountOK','Review')
+    stage(m,'Post','Kho: ghi sổ tăng / cách ly theo phiếu' if manual else 'Ứng dụng: ghi biến động theo nguồn một lần','Tác động ghi nhận đã rõ?','Kho / QL: tra biến động gốc, không nhập lại mù',1330,manual=manual,kind='manualTask' if manual else 'serviceTask')
+    advance(m,'ReviewOK','Post')
+    m.node('Balance','manualTask' if manual else 'userTask','Kho: báo đạt / cách ly / thiếu, giữ đợt và việc còn',500,1630)
+    m.node('End','endEvent','Lần nhận rõ; PO / chênh lệch còn riêng',800,1630)
+    advance(m,'PostOK','Balance');m.flow('Balance','End')
+    return m
+
+
+BUILDERS={'PROC-010': [lambda: returns('as-is'), lambda: returns('to-be')],
+          'PROC-011': [lambda: receiving('as-is'), lambda: receiving('to-be')]}
 
 
 def main():
