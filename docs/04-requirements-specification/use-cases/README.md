@@ -5,7 +5,7 @@
 | Document ID | DOC-SPEC-009 |
 | Version / ngày | 0.2 / 2026-12-20 |
 | Phần / trạng thái | P04-03/04 / Draft/Proposed, mô phỏng phục vụ học tập |
-| Đã đặc tả | 17/27 UC theo phạm vi ưu tiên thiết kế core; không phải toàn Phase4 |
+| Đã đặc tả | 21/27 UC theo phạm vi ưu tiên thiết kế core; không phải toàn Phase4 |
 
 **Mô phỏng phục vụ học tập.** Đọc [ID conventions](../ID_CONVENTIONS.md), [SRS](../SRS.md), [FRD](../FRD.md), [quyền](../ROLE_PERMISSION_MATRIX.md), [data](../DATA_DICTIONARY.md) và process theo từng UC. Catalogue80 ID/priority/status/release/OQ không bị sửa để khớp UC. Nguồn chuẩn đặc tả là [use-cases.json](../use-cases.json); [pipeline](../../../scripts/use_case_pipeline.py) sinh/kiểm index và UC, không ứng dụng.
 
@@ -39,6 +39,10 @@
 | [UC-015 — Tiếp nhận, bàn giao việc và xử lý đơn](UC-015.md) | Sales Staff, Store Manager | FR-004, FR-005, FR-006, FR-007, FR-014, FR-016, FR-028 | Draft/Proposed; implementation Not Started; tests Not Run |
 | [UC-016 — Chuẩn bị và bàn giao hàng](UC-016.md) | Warehouse Staff, Sales Staff, Store Manager | FR-014, FR-025, FR-028, FR-011 | Draft/Proposed; implementation Not Started; tests Not Run |
 | [UC-017 — Yêu cầu hủy và xác minh kết quả](UC-017.md) | Customer, Guest, Sales Staff, Store Manager | FR-015, FR-010, FR-018 | Draft/Proposed; implementation Not Started; tests Not Run |
+| [UC-018 — Tiếp nhận và xử lý đổi trả](UC-018.md) | Customer, Guest, Sales Staff, Warehouse Staff, Store Manager | FR-020, FR-021 | Draft/Proposed; implementation Not Started; tests Not Run |
+| [UC-019 — Xét duyệt và hoàn tiền mô phỏng](UC-019.md) | Store Manager | FR-022 | Draft/Proposed; implementation Not Started; tests Not Run |
+| [UC-020 — Nhận kho và kiểm nhận hàng](UC-020.md) | Warehouse Staff, Store Manager | FR-023, FR-025, FR-028 | Draft/Proposed; implementation Not Started; tests Not Run |
+| [UC-021 — Kiểm kê và điều chỉnh tồn có kiểm soát](UC-021.md) | Warehouse Staff, Store Manager | FR-024, FR-025, FR-028 | Draft/Proposed; implementation Not Started; tests Not Run |
 
 ## Phần để sau theo yêu cầu đẩy nhanh tới thiết kế web
 

@@ -2762,6 +2762,695 @@
           "then": "hiển thị chờ xác minh, không tự Cancelled/nhả/hoàn"
         }
       ]
+    },
+    {
+      "id": "UC-018",
+      "name": "Tiếp nhận và xử lý đổi trả",
+      "description": "Khách/Sales mở case; kho kiểm nhận và Manager xét điều kiện, lựa chọn đổi theo nguồn. Hàng lỗi có thể đủ hoàn nhưng chưa đủ bán lại; đổi đầy đủ FR-021 vẫn sau core.",
+      "primary": [
+        "Customer",
+        "Guest",
+        "Sales Staff",
+        "Warehouse Staff",
+        "Store Manager"
+      ],
+      "secondary": [],
+      "trigger": "Khách hoặc Sales gửi case gắn đơn/dòng cần hỗ trợ.",
+      "preconditions": [
+        "Có quyền tiếp nhận/xem đúng case; eligibility/thời hạn/phí chưa chốt không tự hứa.",
+        "Tham chiếu đối tượng, bản và nguồn có thể đối chiếu; điều kiện/ủy quyền chưa đủ thì deny/chờ, không tự chốt policy bằng ví dụ."
+      ],
+      "postconditions": {
+        "success": "Case lưu yêu cầu, kiểm nhận, quyết định/lựa chọn và nghĩa vụ còn; không nhập hàng/hoàn tiền tự động từ quyết định đổi trả.",
+        "minimal": "Không báo thành công khi thiếu nguồn/quyền; giữ tác động thực, tham chiếu và việc cần tra. Gửi lại cùng ý định không tạo tác động lần hai hoặc xóa lịch sử."
+      },
+      "main": [
+        {
+          "actor": "Khách hoặc Sales gửi case gắn đơn/dòng cần hỗ trợ.",
+          "system": "Kiểm scope/proof, case cũ/phần đã xử lý và ghi cả yêu cầu có thể bị từ chối."
+        },
+        {
+          "actor": "Kho kiểm thực nhận theo SKU/tình trạng khi có hàng về.",
+          "system": "Gắn cùng nguồn nhận kho; tách đạt/lỗi/chờ, chưa cho H thành sẵn bán hoặc nhận hai lần."
+        },
+        {
+          "actor": "Manager xét và khách chọn phương án có căn cứ.",
+          "system": "Kiểm eligibility/policy; nếu đổi phải có SKU thay và consent giá/chênh, không hứa chỉ từ query."
+        },
+        {
+          "actor": "Các bên đọc kết quả và việc còn.",
+          "system": "Liên kết hàng cũ/mới/quyết định/nguồn; giữ phần nhập, tiền, giao theo action riêng, chưa tự hoàn tất case."
+        }
+      ],
+      "alternatives": [
+        {
+          "at": 3,
+          "condition": "SKU thay hết",
+          "steps": [
+            "Đưa lựa chọn chờ có nguồn/món khác/đề nghị hoàn theo policy.",
+            "Khách đồng ý rõ, không tự đổi sang size gần nhất."
+          ],
+          "ends": "Kết thúc chờ hoặc chuyển mục tiêu hoàn UC-019."
+        },
+        {
+          "at": 3,
+          "condition": "Case không đủ điều kiện",
+          "steps": [
+            "Ghi lý do/bằng chứng và phương án giải thích cho khách.",
+            "Giữ yêu cầu bị từ chối và việc còn, không xóa để đẹp tỷ lệ."
+          ],
+          "ends": "Kết thúc quyết định có nguồn."
+        }
+      ],
+      "exceptions": [
+        {
+          "at": 2,
+          "condition": "Carrier/ảnh báo quay về nhưng chưa nhận thực tế",
+          "steps": [
+            "Ghi nguồn đã biết và việc kho xác minh.",
+            "Không tăng Q hoặc kết luận đã nhận đủ."
+          ],
+          "ends": "Kết thúc chờ kiểm nhận."
+        },
+        {
+          "at": 3,
+          "condition": "Policy/phí/consent chưa đủ hoặc cam kết SKU thay bất định",
+          "steps": [
+            "Giữ case và ý định gốc để tra.",
+            "Không tự refund, nhập lần nữa hoặc hứa đổi khi chưa đủ hàng/quyền."
+          ],
+          "ends": "Kết thúc chờ; trở lại bước3 sau có nguồn."
+        }
+      ],
+      "rules": [
+        {
+          "text": "Ghi mọi yêu cầu kể cả từ chối; eligibility hoàn khác saleability hàng về.",
+          "fr": [
+            "FR-020"
+          ]
+        },
+        {
+          "text": "Đổi cần đúng SKU thay được cam kết trước hứa, lựa chọn khác phải có consent.",
+          "fr": [
+            "FR-021"
+          ]
+        },
+        {
+          "text": "Nhận vật lý/kiểm/hàng đủ bán/tiền là tác động riêng, không cộng hai lần.",
+          "fr": [
+            "FR-020",
+            "FR-021"
+          ]
+        }
+      ],
+      "requirements": [
+        "FR-020",
+        "FR-021",
+        "NFR-001",
+        "NFR-002",
+        "NFR-003",
+        "NFR-004",
+        "NFR-007",
+        "NFR-009"
+      ],
+      "processes": [
+        "PROC-010",
+        "PROC-011"
+      ],
+      "actions": [
+        "return.request",
+        "return.read_scope",
+        "return.inspect_goods",
+        "return.assess_eligibility",
+        "exchange.record_choice"
+      ],
+      "questions": [
+        "OQ-006",
+        "OQ-007",
+        "OQ-010",
+        "OQ-014"
+      ],
+      "data": {
+        "read": [
+          "MoneyEvent",
+          "Order",
+          "OrderLine",
+          "ReceiptLine",
+          "ReturnCase",
+          "ReturnLine",
+          "SKU",
+          "StockBalance"
+        ],
+        "write": [
+          "Audit",
+          "Exchange",
+          "Order",
+          "OrderLine",
+          "Payment",
+          "PriceDecision",
+          "Refund",
+          "ReturnCase",
+          "ReturnLine",
+          "StockBalance",
+          "StockReservation",
+          "VoucherUsage",
+          "WorkItem"
+        ]
+      },
+      "boundary": "Tác động dữ liệu là phạm vi handler theo các FR liên quan, không quyền mọi actor sửa mọi entity. Giữ đầy đủ ngoại lệ và trace; chưa API/DB implementation, policy được duyệt hoặc test sản phẩm.",
+      "acceptance": [
+        {
+          "kind": "positive",
+          "given": "SIM-RETURN nhận2 món, một đạt một lỗi",
+          "when": "kho kiểm và Manager xét theo policy",
+          "then": "phân loại đúng từng phần, không đòi mọi món đạt mới xét case"
+        },
+        {
+          "kind": "negative",
+          "given": "Guest thiếu proof hoặc Sales tự quyết miễn phí/hoàn",
+          "when": "gửi case/quyết định",
+          "then": "chỉ nhận phần được phép, không mở quyền/duyệt trái scope"
+        },
+        {
+          "kind": "boundary",
+          "given": "khách muốn đổi M sang L nhưng A của L bằng0",
+          "when": "xét phương án",
+          "then": "chờ có nguồn/món khác/đề nghị hoàn với consent, không hứa size L từ hàng đang về"
+        }
+      ]
+    },
+    {
+      "id": "UC-019",
+      "name": "Xét duyệt và hoàn tiền mô phỏng",
+      "description": "Manager có authority xét và theo dõi hoàn mock từ khoản thu được xác minh. Quyền gửi đề nghị không là quyền duyệt/chạy; Admin kỹ thuật không mặc nhiên là người duyệt.",
+      "primary": [
+        "Store Manager"
+      ],
+      "secondary": [
+        "Payment mock"
+      ],
+      "trigger": "Mở đề nghị hoàn có nguồn và phạm vi được cấp.",
+      "preconditions": [
+        "Request khác approve/execute; đủ căn cứ tiền/policy/maker-checker nếu yêu cầu; mock không tiền thật.",
+        "Tham chiếu đối tượng, bản và nguồn có thể đối chiếu; điều kiện/ủy quyền chưa đủ thì deny/chờ, không tự chốt policy bằng ví dụ."
+      ],
+      "postconditions": {
+        "success": "Hoàn mock có quyết định, nghĩa vụ và kết quả đúng nguồn, không vượt khoản còn có thể hoàn hoặc lặp effect.",
+        "minimal": "Không báo thành công khi thiếu nguồn/quyền; giữ tác động thực, tham chiếu và việc cần tra. Gửi lại cùng ý định không tạo tác động lần hai hoặc xóa lịch sử."
+      },
+      "main": [
+        {
+          "actor": "Mở đề nghị hoàn có nguồn và phạm vi được cấp.",
+          "system": "Đối chiếu khoản thu gốc, kết quả đã hoàn và nghĩa vụ đang xử lý; không suy refundable từ hàng đã trả."
+        },
+        {
+          "actor": "Người có authority xét số tiền/lý do.",
+          "system": "Kiểm policy, trần và maker-checker nếu yêu cầu; thiếu reviewer giữ chờ."
+        },
+        {
+          "actor": "Xác nhận thực hiện hoặc tra ý định hoàn gốc.",
+          "system": "Tái kiểm/nhận nghĩa vụ nhất quán, gửi hoặc tra mock; không hoàn mới vì ACK/posting chưa rõ."
+        },
+        {
+          "actor": "Đọc kết quả nguồn và ghi nhận nội bộ.",
+          "system": "Chỉ báo chắc khi đủ nguồn, giữ audit/việc tra; không tự nhập kho hoặc đổi state đơn."
+        }
+      ],
+      "alternatives": [
+        {
+          "at": 2,
+          "condition": "Từ chối hoặc chỉ chấp nhận một phần",
+          "steps": [
+            "Ghi căn cứ/số được xét và giải thích cho người đề nghị.",
+            "Phần chưa chấp nhận không tự biến thành refund đã thực hiện."
+          ],
+          "ends": "Kết thúc quyết định hoặc chờ consent phù hợp."
+        },
+        {
+          "at": 1,
+          "condition": "COD đã xác minh chưa thu",
+          "steps": [
+            "Ghi không có capture để hoàn trong bối cảnh đã biết.",
+            "Nghĩa vụ tiền chưa rõ giữ riêng, không tự gán0 như chắc chắn."
+          ],
+          "ends": "Kết thúc không thực hiện hoàn mới."
+        }
+      ],
+      "exceptions": [
+        {
+          "at": 2,
+          "condition": "Thiếu authority/reviewer hoặc hai account cùng owner",
+          "steps": [
+            "Giữ chờ và lý do, không nâng role để thông luồng.",
+            "Không dùng account Admin làm người thứ hai giả."
+          ],
+          "ends": "Kết thúc chờ quyền."
+        },
+        {
+          "at": 3,
+          "condition": "Nguồn mock thành công nhưng ghi nội bộ bất định",
+          "steps": [
+            "Tra cùng ý định/nguồn và đối chiếu effect gốc.",
+            "Không gửi hoàn lần hai; giữ nghĩa vụ pending cho tới kết quả đủ căn cứ."
+          ],
+          "ends": "Kết thúc đang xác minh, chưa báo hoàn xong."
+        }
+      ],
+      "rules": [
+        {
+          "text": "Trần còn có thể hoàn = capture hợp lệ − hoàn xác nhận − nghĩa vụ pending, kiểm tại nhận thực hiện.",
+          "fr": [
+            "FR-022"
+          ]
+        },
+        {
+          "text": "Request, approve và execute tách capability; maker-checker theo người, không số account.",
+          "fr": [
+            "FR-022"
+          ]
+        },
+        {
+          "text": "Money source khác internal posting, refund không tự cộng hàng.",
+          "fr": [
+            "FR-022"
+          ]
+        }
+      ],
+      "requirements": [
+        "FR-022",
+        "NFR-001",
+        "NFR-002",
+        "NFR-003",
+        "NFR-004",
+        "NFR-007",
+        "NFR-009"
+      ],
+      "processes": [
+        "PROC-010",
+        "PROC-005"
+      ],
+      "actions": [
+        "refund.request",
+        "refund.approve",
+        "refund.execute_mock"
+      ],
+      "questions": [
+        "OQ-006",
+        "OQ-007",
+        "OQ-014",
+        "OQ-019"
+      ],
+      "data": {
+        "read": [
+          "Cancellation",
+          "MoneyEvent",
+          "Order",
+          "Payment",
+          "Refund",
+          "ReturnCase"
+        ],
+        "write": [
+          "Audit",
+          "MoneyEvent",
+          "Refund",
+          "WorkItem"
+        ]
+      },
+      "boundary": "Tác động dữ liệu là phạm vi handler theo các FR liên quan, không quyền mọi actor sửa mọi entity. Giữ đầy đủ ngoại lệ và trace; chưa API/DB implementation, policy được duyệt hoặc test sản phẩm.",
+      "acceptance": [
+        {
+          "kind": "positive",
+          "given": "SIM-PAY thu450k, đã hoàn100k, pending150k",
+          "when": "xét đề nghị mới đủ quyền",
+          "then": "chỉ còn tối đa200k để xét, tác động mock một lần"
+        },
+        {
+          "kind": "negative",
+          "given": "Sales/khách hoặc Admin chỉ technical gửi lệnh approve",
+          "when": "kiểm capability",
+          "then": "từ chối quyền duyệt/chạy, không dùng quyền request làm approve"
+        },
+        {
+          "kind": "boundary",
+          "given": "hai đề nghị200k tranh cùng trần200k hoặc ACK bị mất",
+          "when": "nhận thực hiện/tra lại",
+          "then": "không tổng vượt trần và không gửi hoàn hai lần"
+        }
+      ]
+    },
+    {
+      "id": "UC-020",
+      "name": "Nhận kho và kiểm nhận hàng",
+      "description": "Kho ghi nhận hàng thực tế theo chứng từ/lần giao; Manager xử lý ngoại lệ đúng quyền. Core có thể dùng chứng từ mô phỏng qua người, chưa phải module NCC/PO đầy đủ.",
+      "primary": [
+        "Warehouse Staff",
+        "Store Manager"
+      ],
+      "secondary": [],
+      "trigger": "Mở chứng từ/lần nhận từ nguồn hợp lệ.",
+      "preconditions": [
+        "Hàng nhận vật lý có căn cứ cho phần áp, SKU xác định, quyền phần nhận/ngoại lệ phù hợp.",
+        "Tham chiếu đối tượng, bản và nguồn có thể đối chiếu; điều kiện/ủy quyền chưa đủ thì deny/chờ, không tự chốt policy bằng ví dụ."
+      ],
+      "postconditions": {
+        "success": "Thực nhập và phân loại theo nguồn đúng một lần, phần lỗi/chờ/thiếu được theo dõi riêng và chưa thành A.",
+        "minimal": "Không báo thành công khi thiếu nguồn/quyền; giữ tác động thực, tham chiếu và việc cần tra. Gửi lại cùng ý định không tạo tác động lần hai hoặc xóa lịch sử."
+      },
+      "main": [
+        {
+          "actor": "Mở chứng từ/lần nhận từ nguồn hợp lệ.",
+          "system": "Tra lần nhận/tác động cũ, SKU và lượng dự kiến; không copy lượng phiếu làm thực nhập."
+        },
+        {
+          "actor": "Kho đếm và kiểm từng SKU/phần.",
+          "system": "Ghi thực nhận/đạt/lỗi/chờ/thiếu/thừa, mốc và căn cứ; phần chưa định danh cách ly."
+        },
+        {
+          "actor": "Người đủ quyền xác nhận phần được nhận/phân loại.",
+          "system": "Tái kiểm quyền/bản, ghi nhận/journal một lần và cập nhật projection; chỉ phần đủ bán vào Q."
+        },
+        {
+          "actor": "Xem biên nhận và việc lệch.",
+          "system": "Giữ nguồn gốc/đợt còn lại/lỗi/claim; lần nhận sau khác retry, không sửa phiếu cũ để che lệch."
+        }
+      ],
+      "alternatives": [
+        {
+          "at": 2,
+          "condition": "Một đơn/chứng từ giao nhiều đợt",
+          "steps": [
+            "Mỗi đợt thực có tham chiếu riêng gắn nguồn ban đầu.",
+            "Giữ thiếu/chưa giao của đợt trước, không nhận khống để khép phiếu."
+          ],
+          "ends": "Tiếp tục bước3 cho đợt đủ căn cứ."
+        },
+        {
+          "at": 3,
+          "condition": "Hàng đã nhận H nay kiểm đủ điều kiện",
+          "steps": [
+            "Ghi tác động H→Q đúng phần có nguồn.",
+            "Không nhận vật lý hoặc tăng Q lần nữa từ cùng lượng."
+          ],
+          "ends": "Kết thúc phân loại mới, claim còn theo nguồn."
+        }
+      ],
+      "exceptions": [
+        {
+          "at": 2,
+          "condition": "Mã mờ/sai/trùng hoặc hàng thừa chưa rõ",
+          "steps": [
+            "Cách ly/ghi ngoại lệ và người kiểm.",
+            "Không gán SKU gần giống hoặc tự nhận vượt thẩm quyền."
+          ],
+          "ends": "Kết thúc chờ xác minh."
+        },
+        {
+          "at": 3,
+          "condition": "Retry hoặc ghi/ACK bất định",
+          "steps": [
+            "Tra cùng operation và phần đã áp.",
+            "Không cộng Q/H/I lần hai hoặc giả chưa nhận vì thiếu response."
+          ],
+          "ends": "Kết thúc kết quả gốc hoặc chờ tra."
+        }
+      ],
+      "rules": [
+        {
+          "text": "Hàng đủ bán Q khác H cách ly và I đang về; PO chưa nhận không tăng A.",
+          "fr": [
+            "FR-023"
+          ]
+        },
+        {
+          "text": "Sổ biến động append-only theo nguồn, projection không sửa tùy ý.",
+          "fr": [
+            "FR-025"
+          ]
+        },
+        {
+          "text": "Mốc xảy ra nếu biết khác mốc nhập; nhiều đợt khác retry cùng lần nhận.",
+          "fr": [
+            "FR-028",
+            "FR-023"
+          ]
+        }
+      ],
+      "requirements": [
+        "FR-023",
+        "FR-025",
+        "FR-028",
+        "NFR-001",
+        "NFR-002",
+        "NFR-003",
+        "NFR-004",
+        "NFR-007",
+        "NFR-009"
+      ],
+      "processes": [
+        "PROC-011"
+      ],
+      "actions": [
+        "receipt.record_count",
+        "receipt.accept_qualified",
+        "event.record_fact"
+      ],
+      "questions": [
+        "OQ-006",
+        "OQ-010",
+        "OQ-011",
+        "OQ-014",
+        "OQ-017"
+      ],
+      "data": {
+        "read": [
+          "Adjustment",
+          "Audit",
+          "MoneyEvent",
+          "Order",
+          "OrderLine",
+          "PurchaseOrder",
+          "PurchaseRequest",
+          "Receipt",
+          "ReceiptLine",
+          "ReturnLine",
+          "SKU",
+          "Shipment",
+          "StockBalance",
+          "StockMovement",
+          "StockReservation",
+          "WorkItem"
+        ],
+        "write": [
+          "Audit",
+          "Order",
+          "PurchaseRequest",
+          "Receipt",
+          "ReceiptLine",
+          "Shipment",
+          "StockBalance",
+          "StockMovement",
+          "StockReservation",
+          "WorkItem"
+        ]
+      },
+      "boundary": "Tác động dữ liệu là phạm vi handler theo các FR liên quan, không quyền mọi actor sửa mọi entity. Giữ đầy đủ ngoại lệ và trace; chưa API/DB implementation, policy được duyệt hoặc test sản phẩm.",
+      "acceptance": [
+        {
+          "kind": "positive",
+          "given": "SIM-RECEIPT đầu Q/R/H0,I10, thực nhận9=8 đạt1 lỗi",
+          "when": "xác nhận đủ quyền",
+          "then": "Q/A8,H1,I1 và nguồn phần thiếu/lỗi giữ riêng"
+        },
+        {
+          "kind": "negative",
+          "given": "kho gửi lượng dự kiến10 dù thực chỉ9 hoặc mã chưa rõ",
+          "when": "xác nhận",
+          "then": "không nhận khống10, phần chưa định danh cách ly"
+        },
+        {
+          "kind": "boundary",
+          "given": "gửi lại lần nhận9 rồi có đợt mới1 đạt",
+          "when": "xử lý",
+          "then": "retry giữ8/1/1; đợt mới thành Q/A9,H1,I0, không nhận hai lần"
+        }
+      ]
+    },
+    {
+      "id": "UC-021",
+      "name": "Kiểm kê và điều chỉnh tồn có kiểm soát",
+      "description": "Kho ghi số kiểm, đề nghị lệch; Manager xét và người có capability thực hiện theo nguồn. Không sửa total để ép khớp hoặc coi số đếm cũ là hiện trạng sau các giao dịch.",
+      "primary": [
+        "Warehouse Staff",
+        "Store Manager"
+      ],
+      "secondary": [],
+      "trigger": "Mở phạm vi kiểm theo SKU và ghi mốc đếm.",
+      "preconditions": [
+        "Người kiểm/đề nghị/duyệt/thực hiện theo quyền, đúng bản/scope không tự sửa total.",
+        "Tham chiếu đối tượng, bản và nguồn có thể đối chiếu; điều kiện/ủy quyền chưa đủ thì deny/chờ, không tự chốt policy bằng ví dụ."
+      ],
+      "postconditions": {
+        "success": "Lệch được giải thích hoặc điều chỉnh có quyết định hợp lệ, không tác động lặp và không phá cam kết đơn đang có.",
+        "minimal": "Không báo thành công khi thiếu nguồn/quyền; giữ tác động thực, tham chiếu và việc cần tra. Gửi lại cùng ý định không tạo tác động lần hai hoặc xóa lịch sử."
+      },
+      "main": [
+        {
+          "actor": "Mở phạm vi kiểm theo SKU và ghi mốc đếm.",
+          "system": "Đọc lượng cùng định nghĩa/nguồn, phân biệt Q/R/H/I và các chuyển động liên quan."
+        },
+        {
+          "actor": "Kho gửi kết quả kiểm và bằng chứng lệch.",
+          "system": "Ghi số kiểm/đề nghị, không trực tiếp sửa StockBalance hoặc xóa journal."
+        },
+        {
+          "actor": "Manager đủ authority xét đề nghị.",
+          "system": "Kiểm nguyên nhân, phạm vi, bản/mốc và reviewer khi cần; phân biệt đếm sai với lệch thật."
+        },
+        {
+          "actor": "Người đủ capability áp quyết định và xem lại.",
+          "system": "Tái kiểm tại ghi, tạo adjustment/journal một lần, cập nhật projection và giữ trước/sau/người/nguồn."
+        }
+      ],
+      "alternatives": [
+        {
+          "at": 3,
+          "condition": "Không có lệch thật hoặc đề nghị bị bác",
+          "steps": [
+            "Ghi kết luận và căn cứ.",
+            "Giữ số kiểm gốc/lịch sử, không tạo biến động chỉ để đủ quy trình."
+          ],
+          "ends": "Kết thúc đối chiếu."
+        },
+        {
+          "at": 2,
+          "condition": "Có giao dịch giữa mốc đếm và xét",
+          "steps": [
+            "Đối chiếu nguồn/mốc chuyển động liên quan.",
+            "Tính lại phạm vi cần xét theo thiết kế, không tự đóng băng toàn shop hoặc ép số cũ."
+          ],
+          "ends": "Quay bước1/3 sau đối chiếu."
+        }
+      ],
+      "exceptions": [
+        {
+          "at": 3,
+          "condition": "Người đếm tự duyệt hoặc thiếu reviewer hợp lệ",
+          "steps": [
+            "Giữ đề nghị chờ đúng điều kiện.",
+            "Không dùng owner hai account giả độc lập hoặc nâng Warehouse thành approver."
+          ],
+          "ends": "Kết thúc chờ."
+        },
+        {
+          "at": 4,
+          "condition": "Bản cũ/nguồn lệch hoặc ghi bất định",
+          "steps": [
+            "Tra operation gốc và lượng hiện hành.",
+            "Không điều chỉnh thêm lần nữa cho số hiển thị khớp mong muốn."
+          ],
+          "ends": "Quay bước3 sau xác minh hoặc giữ chờ."
+        }
+      ],
+      "rules": [
+        {
+          "text": "Record count/request khác approve/apply; người và scope quyết định capability.",
+          "fr": [
+            "FR-024"
+          ]
+        },
+        {
+          "text": "Không direct-set balance hoặc sửa/xóa StockMovement, correction có nguồn mới.",
+          "fr": [
+            "FR-025"
+          ]
+        },
+        {
+          "text": "Đối chiếu cùng mốc/định nghĩa lượng; retry một operation không thêm adjustment.",
+          "fr": [
+            "FR-024",
+            "FR-028"
+          ]
+        }
+      ],
+      "requirements": [
+        "FR-024",
+        "FR-025",
+        "FR-028",
+        "NFR-001",
+        "NFR-002",
+        "NFR-003",
+        "NFR-004",
+        "NFR-007",
+        "NFR-009"
+      ],
+      "processes": [
+        "PROC-011",
+        "PROC-007"
+      ],
+      "actions": [
+        "inventory.record_count",
+        "inventory.adjust_request",
+        "inventory.adjust_approve",
+        "inventory.adjust_apply",
+        "stock.read_operational"
+      ],
+      "questions": [
+        "OQ-006",
+        "OQ-010",
+        "OQ-011",
+        "OQ-014"
+      ],
+      "data": {
+        "read": [
+          "Adjustment",
+          "Audit",
+          "MoneyEvent",
+          "Order",
+          "OrderLine",
+          "PurchaseRequest",
+          "ReceiptLine",
+          "SKU",
+          "Shipment",
+          "StockBalance",
+          "StockCount",
+          "StockMovement",
+          "StockReservation",
+          "WorkItem"
+        ],
+        "write": [
+          "Adjustment",
+          "Audit",
+          "Order",
+          "PurchaseRequest",
+          "Shipment",
+          "StockBalance",
+          "StockCount",
+          "StockMovement",
+          "StockReservation",
+          "WorkItem"
+        ]
+      },
+      "boundary": "Tác động dữ liệu là phạm vi handler theo các FR liên quan, không quyền mọi actor sửa mọi entity. Giữ đầy đủ ngoại lệ và trace; chưa API/DB implementation, policy được duyệt hoặc test sản phẩm.",
+      "acceptance": [
+        {
+          "kind": "positive",
+          "given": "SIM-COUNT có chênh lệch đủ chứng cứ và quyết định đúng quyền",
+          "when": "áp adjustment rồi gửi lại",
+          "then": "chỉ một journal/effect và giữ số kiểm trước/sau"
+        },
+        {
+          "kind": "negative",
+          "given": "Warehouse chưa có approve capability",
+          "when": "tự gửi duyệt điều chỉnh",
+          "then": "từ chối, đề nghị vẫn chờ đúng người"
+        },
+        {
+          "kind": "boundary",
+          "given": "sau đếm có một lần xuất hàng trước lúc xét",
+          "when": "áp bản cũ",
+          "then": "đối chiếu mốc/chuyển động, không ép sổ thành số đếm cũ hoặc giải phóng R sai"
+        }
+      ]
     }
   ],
   "deferred_uc_details": [

@@ -1,6 +1,6 @@
 # Tiến độ MODEVA
 
-Ngày cập nhật: 2026-12-20. **P04-04 đang thực hiện theo hướng ưu tiên thiết kế core** (DEC-072). Nhóm A có UC-014…017/catalogue-media, vận hành đơn, bàn giao, hủy; đang kiểm trước push. Còn018…027/diagram/review.5 UC chi tiết ngoài core hoãn rõ, không xóa FR hoặc đổi release; mô phỏng, chưa code.
+Ngày cập nhật: 2026-12-20. **P04-04 đang làm**: A UC-014…017 đã push66a1689/local-remote khớp; B018…021 đổi trả/hoàn/nhận/kiểm kê đã kiểm trước push. Còn022…027 và diagram/review.5 UC ngoài core hoãn rõ theo yêu cầu tốc độ, không xóa FR; mô phỏng, chưa code.
 
 Đã soạn Overview, Problem Statement và Business Objectives: 9 vấn đề PB liên kết 9 BO; các baseline được ghi rõ là giả định chưa đo. Đã tham khảo tài liệu chính thức Shopify về biến thể/trạng thái tồn và GHN về giao hàng–thu hộ–đối soát; không dùng các nguồn đó để chứng minh tỷ lệ lỗi hoặc hiệu quả của MODEVA.
 
