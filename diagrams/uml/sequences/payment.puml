@@ -1,0 +1,86 @@
+@startuml
+hide footbox
+skinparam monochrome true
+skinparam shadowing false
+title MODEVA — Thanh toán online MOCK và tra kết quả / SIMULATED-Proposed
+actor "Khách hàng" as A
+boundary "ChiTietDonView" as H
+boundary "ThanhToanView" as F
+control "PaymentController" as C
+entity "Payment" as E
+A -> H: 1. Chọn thanh toán / tra kết quả own
+activate H
+deactivate H
+H -> C: 2. openPayment(orderRef, ownContext)
+activate C
+deactivate C
+C -> E: 3. readOwnObligationAndExistingIntent()
+activate E
+deactivate E
+E --> C: 4. amount / currentIntent / sourceState
+C -> F: 5. showMockAmountAndCurrentStatus()
+activate F
+deactivate F
+F --> A: 6. Nhãn MOCK; phần tiền/đơn tách riêng
+A -> F: 7. Xác nhận thu mock hoặc tra lại
+activate F
+deactivate F
+F -> C: 8. payOrQuerySameIntent(context)
+activate C
+deactivate C
+C -> C: 9. ignoreBrowserSuccessFlag()\nReturn page không là nguồn thu
+break [Sai owner/amount/policy hoặc nghĩa vụ không đủ điều kiện]
+C -> F: 10. denyOrRequireReconciliation()
+activate F
+deactivate F
+F --> A: 11. Không khởi tạo khoản thu mới
+end
+group [Transaction ngắn + fence: persist/reuse ý định, không gọi mock trong transaction]
+C -> E: 12. ensureCollectionIntentOnce()
+activate E
+deactivate E
+E --> C: 13. newPersisted / existing / commit_unknown
+end
+alt [Ý định mới đã lưu chắc chắn, chưa dispatch]
+C -> C: 14. dispatchMockAdapterAfterCommit()\nNguồn scenario server, không tiền thật
+C -> C: 15. validateTrustedMockSource()\nĐúng source/effect/intent/amount
+C -> E: 16. ingestReceiptAndPostOnce()\nUnique event + economicKey; fence/UoW
+activate E
+deactivate E
+E --> C: 17. sourceState / internalPosting / orderFacts
+alt [Nguồn xác nhận + posting đủ rõ, đơn còn hiệu lực]
+C -> F: 18. showConfirmedMockCollection()
+activate F
+deactivate F
+F --> A: 19. Đã thu MOCK; không tự Confirmed\nKhông tự Shipping/Completed
+else [Thu muộn, đơn đã hủy/hết giữ]
+C -> F: 20. showLateCaptureLiabilityAndWork()\nGiữ lịch sử; không revive/giành SKU
+activate F
+deactivate F
+F --> A: 21. Tiền có nguồn, nghĩa vụ cần xử lý\nKhông tự refund hoặc đặt lại
+else [Nguồn tin cậy xác nhận thất bại và không có effect]
+C -> F: 22. showKnownMockFailure()
+activate F
+deactivate F
+F --> A: 23. Chỉ thử mới theo policy sau xác minh
+else [Nguồn/commit/posting chưa rõ hoặc payload xung đột]
+C -> F: 24. showPendingOrConflict()
+activate F
+deactivate F
+F --> A: 25. Chưa rõ khác thất bại\nTra cùng ý định, không thu mới
+end
+else [Ý định cũ / ghi ý định chưa rõ]
+C -> C: 26. queryTrustedMockBySameIntent()\nKhông tạo ý định thu mới
+opt [Chứng minh chưa dispatch; policy/quyền đủ và adapter dedup cùng intent]
+C -> C: 27. resumePersistedIntentAfterProof()\nDùng đúng intent cũ, không thu mới
+end
+C -> E: 28. reconcileReceiptAndPostingSameIntent()
+activate E
+deactivate E
+E --> C: 29. knownSourceAndPosting / stillUnknown
+C -> F: 30. showKnownStateOrPendingLookup()
+activate F
+deactivate F
+F --> A: 31. Giữ tham chiếu/việc chờ\nKhông gửi ý định thu mới vì timeout
+end
+@enduml

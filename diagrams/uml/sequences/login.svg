@@ -1,0 +1,200 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2500" height="3110" viewBox="0 0 2500 3110"><title>MODEVA / Đăng nhập đúng phạm vi</title><rect width="2500" height="3110" fill="white"/>
+<text x="1250.0" y="44.0" font-family="Segoe UI,sans-serif" font-size="30" font-weight="700" text-anchor="middle" dominant-baseline="central">MODEVA — Đăng nhập đúng phạm vi</text>
+<text x="1250.0" y="88.0" font-family="Segoe UI,sans-serif" font-size="22" font-weight="400" text-anchor="middle" dominant-baseline="central">MÔ PHỎNG / Proposed · đúng1 actor +2 Boundary +1 Control +1 Entity · chưa code</text>
+<rect x="60.0" y="1148.0" width="2380" height="294" rx="0" fill="white" stroke="black" stroke-width="2"/>
+<rect x="60.0" y="1482.0" width="2380" height="294" rx="0" fill="white" stroke="black" stroke-width="2"/>
+<rect x="60.0" y="1816.0" width="2380" height="1064" rx="0" fill="white" stroke="black" stroke-width="2"/>
+<ellipse cx="150" cy="140" rx="14.0" ry="14.0" fill="white" stroke="black" stroke-width="2"/>
+<polyline points="150,154 150,200" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="123,174 177,174" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="125,230 150,200 175,230" fill="none" stroke="black" stroke-width="2"/>
+<text x="150" y="258.0" font-family="Segoe UI,sans-serif" font-size="21" font-weight="700" text-anchor="middle" dominant-baseline="central">Người dùng</text>
+<polyline points="150,280 150,2930" fill="none" stroke="black" stroke-width="2" stroke-dasharray="8 7"/>
+<polyline points="492,160 492,200" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="492,180 512,180" fill="none" stroke="black" stroke-width="2"/>
+<ellipse cx="530" cy="180" rx="19.0" ry="19.0" fill="white" stroke="black" stroke-width="2"/>
+<text x="530" y="224.5" font-family="Segoe UI,sans-serif" font-size="20" font-weight="400" text-anchor="middle" dominant-baseline="central">«boundary»</text>
+<text x="530" y="251.5" font-family="Segoe UI,sans-serif" font-size="20" font-weight="400" text-anchor="middle" dominant-baseline="central">TrangChuView</text>
+<polyline points="530,280 530,2930" fill="none" stroke="black" stroke-width="2" stroke-dasharray="8 7"/>
+<polyline points="1042,160 1042,200" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="1042,180 1062,180" fill="none" stroke="black" stroke-width="2"/>
+<ellipse cx="1080" cy="180" rx="19.0" ry="19.0" fill="white" stroke="black" stroke-width="2"/>
+<text x="1080" y="224.5" font-family="Segoe UI,sans-serif" font-size="20" font-weight="400" text-anchor="middle" dominant-baseline="central">«boundary»</text>
+<text x="1080" y="251.5" font-family="Segoe UI,sans-serif" font-size="20" font-weight="400" text-anchor="middle" dominant-baseline="central">DangNhapView</text>
+<polyline points="1080,280 1080,2930" fill="none" stroke="black" stroke-width="2" stroke-dasharray="8 7"/>
+<ellipse cx="1690" cy="180" rx="19.0" ry="19.0" fill="white" stroke="black" stroke-width="2"/>
+<polyline points="1692,160 1680,147 1680,161" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="1673,147 1680,161 1687,147" fill="none" stroke="black" stroke-width="2"/>
+<text x="1690" y="224.5" font-family="Segoe UI,sans-serif" font-size="20" font-weight="400" text-anchor="middle" dominant-baseline="central">«control»</text>
+<text x="1690" y="251.5" font-family="Segoe UI,sans-serif" font-size="20" font-weight="400" text-anchor="middle" dominant-baseline="central">AuthController</text>
+<polyline points="1690,280 1690,2930" fill="none" stroke="black" stroke-width="2" stroke-dasharray="8 7"/>
+<ellipse cx="2290" cy="180" rx="19.0" ry="19.0" fill="white" stroke="black" stroke-width="2"/>
+<polyline points="2265,207 2315,207" fill="none" stroke="black" stroke-width="2"/>
+<text x="2290" y="224.5" font-family="Segoe UI,sans-serif" font-size="20" font-weight="400" text-anchor="middle" dominant-baseline="central">«entity»</text>
+<text x="2290" y="251.5" font-family="Segoe UI,sans-serif" font-size="20" font-weight="400" text-anchor="middle" dominant-baseline="central">AccountSession</text>
+<polyline points="2290,280 2290,2930" fill="none" stroke="black" stroke-width="2" stroke-dasharray="8 7"/>
+<rect x="60.0" y="1148.0" width="140" height="36" rx="0" fill="white" stroke="black" stroke-width="2"/>
+<text x="130" y="1166.0" font-family="Segoe UI,sans-serif" font-size="20" font-weight="700" text-anchor="middle" dominant-baseline="central">break</text>
+<rect x="1085.5" y="1162.5" width="519.0" height="25" fill="white"/>
+<text x="1345.0" y="1175.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">[Sai thông tin / account không hợp lệ / thiếu policy xác thực]</text>
+<rect x="60.0" y="1482.0" width="140" height="36" rx="0" fill="white" stroke="black" stroke-width="2"/>
+<text x="130" y="1500.0" font-family="Segoe UI,sans-serif" font-size="20" font-weight="700" text-anchor="middle" dominant-baseline="central">group</text>
+<rect x="1010.0" y="1496.5" width="670.0" height="25" fill="white"/>
+<text x="1345.0" y="1509.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">[Transaction ngắn: kiểm lại account/quyền, fence; tạo phiên có hiệu lực server]</text>
+<rect x="60.0" y="1816.0" width="140" height="36" rx="0" fill="white" stroke="black" stroke-width="2"/>
+<text x="130" y="1834.0" font-family="Segoe UI,sans-serif" font-size="20" font-weight="700" text-anchor="middle" dominant-baseline="central">alt</text>
+<rect x="1133.5" y="1830.5" width="423.0" height="25" fill="white"/>
+<text x="1345.0" y="1843.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">[Đã biết phiên hợp lệ và quyền đích còn hiệu lực]</text>
+<g data-message="1" data-source="A" data-target="H">
+<rect x="530.0" y="310.0" width="14" height="30" rx="0" fill="white" stroke="black" stroke-width="2"/>
+<polyline points="150,310 530,310" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="516,317 530,310 516,303" fill="none" stroke="black" stroke-width="2"/>
+<rect x="261.5" y="274.5" width="157.0" height="23" fill="white"/>
+<text x="340.0" y="286.0" font-family="Segoe UI,sans-serif" font-size="17" font-weight="400" text-anchor="middle" dominant-baseline="central">1. Chọn đăng nhập</text>
+</g>
+<g data-message="2" data-source="H" data-target="C">
+<rect x="1690.0" y="401.0" width="14" height="30" rx="0" fill="white" stroke="black" stroke-width="2"/>
+<polyline points="530,401 1690,401" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="1676,408 1690,401 1676,394" fill="none" stroke="black" stroke-width="2"/>
+<rect x="985.5078125" y="365.5" width="248.984375" height="23" fill="white"/>
+<text x="1110.0" y="377.0" font-family="Segoe UI,sans-serif" font-size="17" font-weight="400" text-anchor="middle" dominant-baseline="central">2. openLogin(safeReturnTarget)</text>
+</g>
+<g data-message="3" data-source="C" data-target="F">
+<rect x="1080.0" y="492.0" width="14" height="30" rx="0" fill="white" stroke="black" stroke-width="2"/>
+<polyline points="1690,492 1080,492" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="1094,485 1080,492 1094,499" fill="none" stroke="black" stroke-width="2"/>
+<rect x="1306.0" y="456.5" width="158.0" height="23" fill="white"/>
+<text x="1385.0" y="468.0" font-family="Segoe UI,sans-serif" font-size="17" font-weight="400" text-anchor="middle" dominant-baseline="central">3. showLoginForm()</text>
+</g>
+<g data-message="4" data-source="F" data-target="A">
+<polyline points="1080,583 150,583" fill="none" stroke="black" stroke-width="2" stroke-dasharray="8 7"/>
+<polyline points="164,576 150,583 164,590" fill="none" stroke="black" stroke-width="2"/>
+<rect x="491.5" y="547.5" width="247.0" height="23" fill="white"/>
+<text x="615.0" y="559.0" font-family="Segoe UI,sans-serif" font-size="17" font-weight="400" text-anchor="middle" dominant-baseline="central">4. Hiển thị form xác thực demo</text>
+</g>
+<g data-message="5" data-source="A" data-target="F">
+<rect x="1080.0" y="674.0" width="14" height="30" rx="0" fill="white" stroke="black" stroke-width="2"/>
+<polyline points="150,674 1080,674" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="1066,681 1080,674 1066,667" fill="none" stroke="black" stroke-width="2"/>
+<rect x="472.5" y="638.5" width="285.0" height="23" fill="white"/>
+<text x="615.0" y="650.0" font-family="Segoe UI,sans-serif" font-size="17" font-weight="400" text-anchor="middle" dominant-baseline="central">5. Nhập thông tin và gửi đăng nhập</text>
+</g>
+<g data-message="6" data-source="F" data-target="C">
+<rect x="1690.0" y="765.0" width="14" height="30" rx="0" fill="white" stroke="black" stroke-width="2"/>
+<polyline points="1080,765 1690,765" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="1676,772 1690,765 1676,758" fill="none" stroke="black" stroke-width="2"/>
+<rect x="1275.5" y="729.5" width="219.0" height="23" fill="white"/>
+<text x="1385.0" y="741.0" font-family="Segoe UI,sans-serif" font-size="17" font-weight="400" text-anchor="middle" dominant-baseline="central">6. authenticate(demoInput)</text>
+</g>
+<g data-message="7" data-source="C" data-target="E">
+<rect x="2290.0" y="856.0" width="14" height="30" rx="0" fill="white" stroke="black" stroke-width="2"/>
+<polyline points="1690,856 2290,856" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="2276,863 2290,856 2276,849" fill="none" stroke="black" stroke-width="2"/>
+<rect x="1874.0" y="820.5" width="232.0" height="23" fill="white"/>
+<text x="1990.0" y="832.0" font-family="Segoe UI,sans-serif" font-size="17" font-weight="400" text-anchor="middle" dominant-baseline="central">7. readAccountAuthContext()</text>
+</g>
+<g data-message="8" data-source="E" data-target="C">
+<polyline points="2290,947 1690,947" fill="none" stroke="black" stroke-width="2" stroke-dasharray="8 7"/>
+<polyline points="1704,940 1690,947 1704,954" fill="none" stroke="black" stroke-width="2"/>
+<rect x="1871.5078125" y="911.5" width="236.984375" height="23" fill="white"/>
+<text x="1990.0" y="923.0" font-family="Segoe UI,sans-serif" font-size="17" font-weight="400" text-anchor="middle" dominant-baseline="central">8. accountState / authVersion</text>
+</g>
+<g data-message="9" data-source="C" data-target="C">
+<polyline points="1690,1038 1765,1038 1765,1074 1690,1074" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="1704,1067 1690,1074 1704,1081" fill="none" stroke="black" stroke-width="2"/>
+<rect x="1841.0" y="1027.5" width="288.0" height="23" fill="white"/>
+<text x="1985" y="1039.0" font-family="Segoe UI,sans-serif" font-size="17" font-weight="400" text-anchor="middle" dominant-baseline="central">9. verifyWithMaintainedAuthLibrary()</text>
+<rect x="1847.0" y="1051.5" width="276.0" height="23" fill="white"/>
+<text x="1985" y="1063.0" font-family="Segoe UI,sans-serif" font-size="17" font-weight="400" text-anchor="middle" dominant-baseline="central">Bỏ role client; không log credential</text>
+</g>
+<g data-message="10" data-source="C" data-target="F">
+<rect x="1080.0" y="1260.0" width="14" height="30" rx="0" fill="white" stroke="black" stroke-width="2"/>
+<polyline points="1690,1260 1080,1260" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="1094,1253 1080,1260 1094,1267" fill="none" stroke="black" stroke-width="2"/>
+<rect x="1289.0" y="1224.5" width="192.0" height="23" fill="white"/>
+<text x="1385.0" y="1236.0" font-family="Segoe UI,sans-serif" font-size="17" font-weight="400" text-anchor="middle" dominant-baseline="central">10. showSafeAuthError()</text>
+</g>
+<g data-message="11" data-source="F" data-target="A">
+<polyline points="1080,1351 150,1351" fill="none" stroke="black" stroke-width="2" stroke-dasharray="8 7"/>
+<polyline points="164,1344 150,1351 164,1358" fill="none" stroke="black" stroke-width="2"/>
+<rect x="476.5" y="1315.5" width="277.0" height="23" fill="white"/>
+<text x="615.0" y="1327.0" font-family="Segoe UI,sans-serif" font-size="17" font-weight="400" text-anchor="middle" dominant-baseline="central">11. Không mở phiên được xác thực</text>
+</g>
+<g data-message="12" data-source="C" data-target="E">
+<rect x="2290.0" y="1594.0" width="14" height="30" rx="0" fill="white" stroke="black" stroke-width="2"/>
+<polyline points="1690,1594 2290,1594" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="2276,1601 2290,1594 2276,1587" fill="none" stroke="black" stroke-width="2"/>
+<rect x="1834.0078125" y="1558.5" width="311.984375" height="23" fill="white"/>
+<text x="1990.0" y="1570.0" font-family="Segoe UI,sans-serif" font-size="17" font-weight="400" text-anchor="middle" dominant-baseline="central">12. createSessionIfAuthVersionCurrent()</text>
+</g>
+<g data-message="13" data-source="E" data-target="C">
+<polyline points="2290,1685 1690,1685" fill="none" stroke="black" stroke-width="2" stroke-dasharray="8 7"/>
+<polyline points="1704,1678 1690,1685 1704,1692" fill="none" stroke="black" stroke-width="2"/>
+<rect x="1839.5" y="1649.5" width="301.0" height="23" fill="white"/>
+<text x="1990.0" y="1661.0" font-family="Segoe UI,sans-serif" font-size="17" font-weight="400" text-anchor="middle" dominant-baseline="central">13. sessionSaved / rejected / unknown</text>
+</g>
+<g data-message="14" data-source="C" data-target="F">
+<rect x="1080.0" y="1928.0" width="14" height="30" rx="0" fill="white" stroke="black" stroke-width="2"/>
+<polyline points="1690,1928 1080,1928" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="1094,1921 1080,1928 1094,1935" fill="none" stroke="black" stroke-width="2"/>
+<rect x="1238.0" y="1866.5" width="294.0" height="23" fill="white"/>
+<text x="1385.0" y="1878.0" font-family="Segoe UI,sans-serif" font-size="17" font-weight="400" text-anchor="middle" dominant-baseline="central">14. openSafeDestination(minimalDto)</text>
+<rect x="1278.5" y="1890.5" width="213.0" height="23" fill="white"/>
+<text x="1385.0" y="1902.0" font-family="Segoe UI,sans-serif" font-size="17" font-weight="400" text-anchor="middle" dominant-baseline="central">Không tự merge giỏ Guest</text>
+</g>
+<g data-message="15" data-source="F" data-target="A">
+<polyline points="1080,2019 150,2019" fill="none" stroke="black" stroke-width="2" stroke-dasharray="8 7"/>
+<polyline points="164,2012 150,2019 164,2026" fill="none" stroke="black" stroke-width="2"/>
+<rect x="488.5078125" y="1983.5" width="252.984375" height="23" fill="white"/>
+<text x="615.0" y="1995.0" font-family="Segoe UI,sans-serif" font-size="17" font-weight="400" text-anchor="middle" dominant-baseline="central">15. Vào đúng phạm vi được cấp</text>
+</g>
+<polyline points="60,2110 2440,2110" fill="none" stroke="black" stroke-width="2" stroke-dasharray="8 7"/>
+<rect x="1046.0" y="2124.5" width="408.0" height="25" fill="white"/>
+<text x="1250.0" y="2137.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">[Quyền vừa bị thu / đích không còn được phép]</text>
+<g data-message="16" data-source="C" data-target="F">
+<rect x="1080.0" y="2222.0" width="14" height="30" rx="0" fill="white" stroke="black" stroke-width="2"/>
+<polyline points="1690,2222 1080,2222" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="1094,2215 1080,2222 1094,2229" fill="none" stroke="black" stroke-width="2"/>
+<rect x="1249.5078125" y="2186.5" width="270.984375" height="23" fill="white"/>
+<text x="1385.0" y="2198.0" font-family="Segoe UI,sans-serif" font-size="17" font-weight="400" text-anchor="middle" dominant-baseline="central">16. denyTargetOrShowSafeHome()</text>
+</g>
+<g data-message="17" data-source="F" data-target="A">
+<polyline points="1080,2313 150,2313" fill="none" stroke="black" stroke-width="2" stroke-dasharray="8 7"/>
+<polyline points="164,2306 150,2313 164,2320" fill="none" stroke="black" stroke-width="2"/>
+<rect x="471.5" y="2277.5" width="287.0" height="23" fill="white"/>
+<text x="615.0" y="2289.0" font-family="Segoe UI,sans-serif" font-size="17" font-weight="400" text-anchor="middle" dominant-baseline="central">17. Không tải dữ liệu đích trái quyền</text>
+</g>
+<polyline points="60,2404 2440,2404" fill="none" stroke="black" stroke-width="2" stroke-dasharray="8 7"/>
+<rect x="1108.5" y="2418.5" width="283.0" height="25" fill="white"/>
+<text x="1250.0" y="2431.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">[Chưa rõ kết quả thiết lập phiên]</text>
+<g data-message="18" data-source="C" data-target="E">
+<rect x="2290.0" y="2516.0" width="14" height="30" rx="0" fill="white" stroke="black" stroke-width="2"/>
+<polyline points="1690,2516 2290,2516" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="2276,2523 2290,2516 2276,2509" fill="none" stroke="black" stroke-width="2"/>
+<rect x="1830.5" y="2480.5" width="319.0" height="23" fill="white"/>
+<text x="1990.0" y="2492.0" font-family="Segoe UI,sans-serif" font-size="17" font-weight="400" text-anchor="middle" dominant-baseline="central">18. readEffectiveSessionIfCookiePresent()</text>
+</g>
+<g data-message="19" data-source="E" data-target="C">
+<polyline points="2290,2607 1690,2607" fill="none" stroke="black" stroke-width="2" stroke-dasharray="8 7"/>
+<polyline points="1704,2600 1690,2607 1704,2614" fill="none" stroke="black" stroke-width="2"/>
+<rect x="1870.0" y="2571.5" width="240.0" height="23" fill="white"/>
+<text x="1990.0" y="2583.0" font-family="Segoe UI,sans-serif" font-size="17" font-weight="400" text-anchor="middle" dominant-baseline="central">19. currentSession / unverified</text>
+</g>
+<g data-message="20" data-source="C" data-target="F">
+<rect x="1080.0" y="2698.0" width="14" height="30" rx="0" fill="white" stroke="black" stroke-width="2"/>
+<polyline points="1690,2698 1080,2698" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="1094,2691 1080,2698 1094,2705" fill="none" stroke="black" stroke-width="2"/>
+<rect x="1221.0" y="2662.5" width="328.0" height="23" fill="white"/>
+<text x="1385.0" y="2674.0" font-family="Segoe UI,sans-serif" font-size="17" font-weight="400" text-anchor="middle" dominant-baseline="central">20. showKnownSessionOrReauthenticate()</text>
+</g>
+<g data-message="21" data-source="F" data-target="A">
+<polyline points="1080,2789 150,2789" fill="none" stroke="black" stroke-width="2" stroke-dasharray="8 7"/>
+<polyline points="164,2782 150,2789 164,2796" fill="none" stroke="black" stroke-width="2"/>
+<rect x="475.0" y="2727.5" width="280.0" height="23" fill="white"/>
+<text x="615.0" y="2739.0" font-family="Segoe UI,sans-serif" font-size="17" font-weight="400" text-anchor="middle" dominant-baseline="central">21. Xác thực lại theo policy nếu cần</text>
+<rect x="503.0" y="2751.5" width="224.0" height="23" fill="white"/>
+<text x="615.0" y="2763.0" font-family="Segoe UI,sans-serif" font-size="17" font-weight="400" text-anchor="middle" dominant-baseline="central">Không tự nhận đã có quyền</text>
+</g>
+<text x="1250.0" y="2985.0" font-family="Segoe UI,sans-serif" font-size="20" font-weight="400" text-anchor="middle" dominant-baseline="central">UC-002 · Guest · Entity là facade aggregate/UoW của mô hình phân tích.</text>
+<text x="1250.0" y="3030.0" font-family="Segoe UI,sans-serif" font-size="20" font-weight="400" text-anchor="middle" dominant-baseline="central">Phạm vi diagram lược gọn; MongoDB/mock adapter không thêm lifeline. Nguồn/quyền/transaction xem Interaction Design.</text>
+</svg>

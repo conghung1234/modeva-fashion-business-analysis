@@ -1,0 +1,64 @@
+@startuml
+hide footbox
+skinparam monochrome true
+skinparam shadowing false
+title MODEVA — Đăng nhập đúng phạm vi / SIMULATED-Proposed
+actor "Người dùng" as A
+boundary "TrangChuView" as H
+boundary "DangNhapView" as F
+control "AuthController" as C
+entity "AccountSession" as E
+A -> H: 1. Chọn đăng nhập
+activate H
+deactivate H
+H -> C: 2. openLogin(safeReturnTarget)
+activate C
+deactivate C
+C -> F: 3. showLoginForm()
+activate F
+deactivate F
+F --> A: 4. Hiển thị form xác thực demo
+A -> F: 5. Nhập thông tin và gửi đăng nhập
+activate F
+deactivate F
+F -> C: 6. authenticate(demoInput)
+activate C
+deactivate C
+C -> E: 7. readAccountAuthContext()
+activate E
+deactivate E
+E --> C: 8. accountState / authVersion
+C -> C: 9. verifyWithMaintainedAuthLibrary()\nBỏ role client; không log credential
+break [Sai thông tin / account không hợp lệ / thiếu policy xác thực]
+C -> F: 10. showSafeAuthError()
+activate F
+deactivate F
+F --> A: 11. Không mở phiên được xác thực
+end
+group [Transaction ngắn: kiểm lại account/quyền, fence; tạo phiên có hiệu lực server]
+C -> E: 12. createSessionIfAuthVersionCurrent()
+activate E
+deactivate E
+E --> C: 13. sessionSaved / rejected / unknown
+end
+alt [Đã biết phiên hợp lệ và quyền đích còn hiệu lực]
+C -> F: 14. openSafeDestination(minimalDto)\nKhông tự merge giỏ Guest
+activate F
+deactivate F
+F --> A: 15. Vào đúng phạm vi được cấp
+else [Quyền vừa bị thu / đích không còn được phép]
+C -> F: 16. denyTargetOrShowSafeHome()
+activate F
+deactivate F
+F --> A: 17. Không tải dữ liệu đích trái quyền
+else [Chưa rõ kết quả thiết lập phiên]
+C -> E: 18. readEffectiveSessionIfCookiePresent()
+activate E
+deactivate E
+E --> C: 19. currentSession / unverified
+C -> F: 20. showKnownSessionOrReauthenticate()
+activate F
+deactivate F
+F --> A: 21. Xác thực lại theo policy nếu cần\nKhông tự nhận đã có quyền
+end
+@enduml

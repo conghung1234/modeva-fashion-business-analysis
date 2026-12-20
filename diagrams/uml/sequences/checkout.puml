@@ -1,0 +1,77 @@
+@startuml
+hide footbox
+skinparam monochrome true
+skinparam shadowing false
+title MODEVA — Đặt hàng và cam kết web core / SIMULATED-Proposed
+actor "Khách hàng" as A
+boundary "GioHangView" as H
+boundary "CheckoutView" as F
+control "OrderController" as C
+entity "Order" as E
+A -> H: 1. Chọn đặt hàng từ giỏ của mình
+activate H
+deactivate H
+H -> C: 2. openCheckout(ownCartContext)
+activate C
+deactivate C
+C -> E: 3. readOwnDraftAndPricingRules()
+activate E
+deactivate E
+E --> C: 4. draft / quote / policyVersion
+C -> F: 5. showCheckoutWithEstimate()
+activate F
+deactivate F
+F --> A: 6. Thông tin nhận / tổng / phương thức
+A -> F: 7. Xác nhận nội dung, nhận hàng\nChọn COD hoặc online mock
+activate F
+deactivate F
+F -> C: 8. previewFinalQuote(ownContext)
+activate C
+deactivate C
+C -> E: 9. quoteWithoutReservationOrQuota()
+activate E
+deactivate E
+E --> C: 10. quoteVersion / breakdown
+C -> F: 11. showExactQuoteForConsent()
+activate F
+deactivate F
+F --> A: 12. Đọc tổng/điều kiện đúng phiên bản
+A -> F: 13. Đồng ý và gửi cùng ý định mua
+activate F
+deactivate F
+F -> C: 14. commitOrder(intent, consent, version)
+activate C
+deactivate C
+break [Input/quyền/proof/policy/consent chưa đủ]
+C -> F: 15. showDeniedOrNeedsClarification()
+activate F
+deactivate F
+F --> A: 16. Chưa tạo đơn; bổ sung căn cứ\nKhông tạo Guest identity giả
+end
+group [MongoDB transaction + fence: tái kiểm giá/SKU/quota/quyền; tất cả hoặc không]
+C -> E: 17. commitOrderAndAllEffectsOnce()\nSnapshot + giữ SKU/lượt + intent/audit
+activate E
+deactivate E
+E --> C: 18. committed / rejected / commit_unknown\nReplay đúng intent trả bản gốc
+end
+alt [Đã chốt hoặc replay kết quả đã chốt]
+C -> F: 19. showOrderSnapshotAndNextStep()\nState theo policy tạo đơn, không tự Confirmed
+activate F
+deactivate F
+F --> A: 20. Có mã đơn; COD chưa thu\nOnline tiếp tục thanh toán mock
+else [Chắc chắn chưa chốt: hết SKU/quota hoặc giá/bản đổi]
+C -> F: 21. showRejectionOrNewQuote()\nKhông giữ dở; tổng mới cần consent mới
+activate F
+deactivate F
+F --> A: 22. Chọn lại sau khi biết kết quả gốc
+else [Mất ACK / commit chưa rõ]
+C -> E: 23. readOrderOutcomeBySameIntent()
+activate E
+deactivate E
+E --> C: 24. knownOutcome / stillUnknown
+C -> F: 25. showKnownOutcomeOrPending()
+activate F
+deactivate F
+F --> A: 26. Giữ tham chiếu, tra tiếp\nKhông báo rollback hoặc tạo đơn mới mù
+end
+@enduml

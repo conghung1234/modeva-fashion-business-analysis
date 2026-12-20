@@ -1,0 +1,68 @@
+@startuml
+hide footbox
+skinparam monochrome true
+skinparam shadowing false
+title MODEVA — Nhân viên xác nhận đơn được giao / SIMULATED-Proposed
+actor "Nhân viên bán hàng" as A
+boundary "DonHangView" as H
+boundary "ChiTietDonView" as F
+control "OrderController" as C
+entity "Order" as E
+A -> H: 1. Mở đơn được phân công
+activate H
+deactivate H
+H -> C: 2. openAssignedOrder(orderId)
+activate C
+deactivate C
+C -> E: 3. readAuthorizedOrderFacts()
+activate E
+deactivate E
+E --> C: 4. currentVersion / stage / sourceFacts
+C -> F: 5. showOrderAndAllowedActions()
+activate F
+deactivate F
+F --> A: 6. Nội dung/giữ hàng/tiền/giao/việc chờ
+A -> F: 7. Chọn xác nhận đơn đang Pending
+activate F
+deactivate F
+F -> C: 8. confirmT01(intent, expectedVersion)
+activate C
+deactivate C
+C -> C: 9. authorizeAssignmentAndStage()\nConsent/nguồn/authority; không đòi paid cho COD
+break [Sai quyền/phân công, policy/nguồn thiếu hoặc handoff bất định]
+C -> F: 10. denyOrKeepPendingWork()
+activate F
+deactivate F
+F --> A: 11. Giữ mốc trước; cần tra nguồn\nKhông tự nhả/giao lại để né conflict
+end
+group [Transaction + fence: kiểm lại order.version/T01; state event + intent + audit]
+C -> E: 12. applyT01OnceIfCurrent()\nKhông giữ SKU/quota hoặc thu lần hai
+activate E
+deactivate E
+E --> C: 13. confirmed / rejected / commit_unknown
+end
+alt [T01 đã áp hoặc replay đúng ý định]
+C -> F: 14. showConfirmedVersionAndRemainingWork()\nKhông tự T02, không paid/xuất kho
+activate F
+deactivate F
+F --> A: 15. Đơn Confirmed, các nghĩa vụ riêng
+else [Bản/mốc đổi, hủy trước hoặc intent khác nội dung]
+C -> E: 16. readLatestAuthorizedFacts()
+activate E
+deactivate E
+E --> C: 17. latestStage / reason / work
+C -> F: 18. showConflictWithoutReapplying()
+activate F
+deactivate F
+F --> A: 19. Đọc lại bản trước quyết định mới
+else [Mất phản hồi, chưa biết transaction kết thúc]
+C -> E: 20. readT01ResultBySameIntent()
+activate E
+deactivate E
+E --> C: 21. knownVersion / stillUnknown
+C -> F: 22. showKnownStateOrPendingLookup()
+activate F
+deactivate F
+F --> A: 23. Tra cùng ý định, không đẩy tiếp mốc
+end
+@enduml

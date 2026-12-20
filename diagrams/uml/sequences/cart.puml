@@ -1,0 +1,74 @@
+@startuml
+hide footbox
+skinparam monochrome true
+skinparam shadowing false
+title MODEVA — Thêm / sửa giỏ theo SKU / SIMULATED-Proposed
+actor "Khách hàng" as A
+boundary "SanPhamView" as H
+boundary "GioHangView" as F
+control "CartController" as C
+entity "Cart" as E
+A -> H: 1. Chọn SKU thực bán và lượng
+activate H
+deactivate H
+H -> C: 2. openOwnCart(ownerContext)
+activate C
+deactivate C
+C -> E: 3. readCartInVerifiedScope()
+activate E
+deactivate E
+E --> C: 4. cart / version
+C -> F: 5. showCart(cartDto)
+activate F
+deactivate F
+F --> A: 6. Giỏ hiện hành, tổng dự kiến
+A -> F: 7. Thêm SKU / đổi lượng đích\nHoặc chọn bỏ dòng nháp
+activate F
+deactivate F
+F -> C: 8. setDraftLine(intent, expectedVersion)\nSKU + targetQty hoặc remove
+activate C
+deactivate C
+break [Sai chủ giỏ / SKU ngừng / lượng không hợp lệ / policy thiếu]
+C -> F: 9. rejectDraftChangeSafely()
+activate F
+deactivate F
+F --> A: 10. Giữ input an toàn, không đổi SKU hộ
+end
+group [Transaction draft: kiểm bản/intent, chỉ carts + operation; không tồn/quota/tiền]
+C -> E: 11. saveTargetQuantityOnce(intent, version)
+activate E
+deactivate E
+E --> C: 12. saved / stale / commit_unknown
+end
+alt [Đã lưu nháp hoặc replay cùng nội dung]
+C -> E: 13. readCurrentPriceForSavedCart()
+activate E
+deactivate E
+E --> C: 14. quoteKnown / priceUnavailable
+alt [Nguồn giá có đủ căn cứ]
+C -> F: 15. showSavedCartAndEstimate()
+activate F
+deactivate F
+F --> A: 16. Giỏ mới; chưa giữ SKU/lượt
+else [Lỗi nguồn giá sau khi giỏ đã lưu]
+C -> F: 17. showSavedCartWithUnknownEstimate()
+activate F
+deactivate F
+F --> A: 18. Giỏ đã lưu, tổng đang cần tra\nKhông trình bày như giỏ rỗng
+end
+else [Bản cũ / intent trùng nhưng nội dung khác]
+C -> F: 19. showConflictAndReloadOwnVersion()
+activate F
+deactivate F
+F --> A: 20. Xem lại bản; không cộng lượng mù
+else [Mất phản hồi ghi, chưa biết kết quả]
+C -> E: 21. readDraftResultBySameIntent()
+activate E
+deactivate E
+E --> C: 22. knownDraftResult / stillUnknown
+C -> F: 23. showKnownDraftOrPendingLookup()
+activate F
+deactivate F
+F --> A: 24. Tra cùng ý định trước gửi lại\nKhông tự tăng thêm lượng
+end
+@enduml
