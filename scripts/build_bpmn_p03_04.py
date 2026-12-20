@@ -45,7 +45,61 @@ def inventory():
     return m
 
 
-BUILDERS={'PROC-007':[manual_inventory,inventory]}
+def carrier_pool(m,bottom):
+    sub(m.collab,'bpmn:participant',{'id':m.id('Pool_Carrier'),'name':'Đơn vị vận chuyển — SH-007, chỉ mô phỏng black-box'})
+    m.shape(m.id('Pool_Carrier'),[40,bottom+140,m.width-80,80],horizontal=True)
+    for suffix,source,target,x,name in [('Request','Pool_Shop','Pool_Carrier',m.width-700,'Yêu cầu / dữ liệu kiện / tra cứu mô phỏng'),('Result','Pool_Carrier','Pool_Shop',m.width-350,'Nguồn / kết quả carrier mô phỏng')]:
+        fid=m.id('MessageFlow_Carrier_'+suffix)
+        sub(m.collab,'bpmn:messageFlow',{'id':fid,'name':name,'sourceRef':m.id(source),'targetRef':m.id(target)})
+        points=[(x,bottom),(x,bottom+140)] if suffix=='Request' else [(x,bottom+140),(x,bottom)]
+        m.edge(fid,points,[x+12,bottom+45,195,50])
+
+
+def manual_delivery():
+    m=model(8,'as-is','PROC-008 AS-IS — Soạn / bàn giao / tra giao thủ công',3000,
+            [('Warehouse','Kho soạn theo phiếu — SH-004',250,510),('Ops','ORD / quản lý theo dõi nguồn — SH-005 / SH-002',760,1050)],
+            'MÔ PHỎNG giấy, không carrier thật. Soạn nội bộ chưa xuất giao. Phiếu thay đổi cần kiểm lại; nguồn giao thiếu/trái khách cần người đối chiếu. Giao thất bại chưa có nghĩa hàng đã về/đạt để bán, đã giao chưa là tiền COD về.')
+    carrier_pool(m,1810)
+    for a in [('Start','startEvent','Có phiếu soạn / nguồn giao mới',160,430,'Warehouse'),('Read','manualTask','Đọc phiếu / bản / người phụ trách',400,430,'Warehouse'),('Type','exclusiveGateway','Việc soạn hay theo dõi?',650,430,'Warehouse'),('Check','manualTask','Kiểm bản / SKU / lượng / phần dành',900,430,'Warehouse'),('Ready','exclusiveGateway','Đúng và đủ căn cứ soạn?',1150,430,'Warehouse'),('Pick','manualTask','Soạn đúng SKU theo phiếu',1400,430,'Warehouse'),('Pack','manualTask','Đóng gói, đối chiếu phiếu hiện hành',1650,430,'Warehouse'),('Missing','manualTask','Dừng, hỏi lại bản / hàng / điều kiện',1150,650,'Warehouse'),('MissingEnd','endEvent','Chưa bàn giao',1400,650,'Warehouse'),('Handoff','manualTask','Đối chiếu và bàn giao trong kịch bản',1900,1000,'Ops'),('Record','manualTask','Ghi kiện / bản / nguồn / mốc bàn giao',2150,1000,'Ops'),('End','endEvent','Đã ghi bàn giao thủ công',2400,1000,'Ops'),('Source','manualTask','Tra nguồn giao / phản ánh khách',900,1000,'Ops'),('Result','exclusiveGateway','Kết quả đủ căn cứ?',1150,1000,'Ops'),('Delivered','manualTask','Ghi nguồn giao, giữ riêng tiền COD',1400,1000,'Ops'),('DeliveredEnd','endEvent','Kết quả giao đã ghi',1650,1000,'Ops'),('Failure','manualTask','Ghi lỗi / phương án / việc nhận kiểm',1150,1250,'Ops'),('FailureEnd','endEvent','Chưa tự hủy / tăng tồn / hoàn',1400,1250,'Ops'),('Wait','manualTask','Giữ các nguồn, giao người kiểm lệch',900,1500,'Ops'),('WaitEnd','endEvent','Chờ có căn cứ',1150,1500,'Ops')]:m.node(*a)
+    for s,t in [('Start','Read'),('Read','Type'),('Check','Ready'),('Pick','Pack'),('Handoff','Record'),('Record','End'),('Missing','MissingEnd'),('Source','Result'),('Delivered','DeliveredEnd'),('Failure','FailureEnd'),('Wait','WaitEnd')]:m.flow(s,t)
+    m.flow('Type','Check','Soạn');m.flow('Type','Source','Nguồn / cần kiểm',side1='b',via=[(650,1000)],default=True,label=[665,850,165,35])
+    m.flow('Ready','Pick','Đủ');m.flow('Ready','Missing','Thiếu / bản khác',side1='b',side2='t',default=True,label=[1170,540,145,35])
+    m.flow('Pack','Handoff',side1='b',side2='t',via=[(1650,780),(1900,780)])
+    m.flow('Result','Delivered','Giao đã rõ');m.flow('Result','Failure','Thất bại / hàng về',side1='b',side2='t',label=[1170,1120,160,35])
+    m.flow('Result','Wait','Chưa rõ / trái nguồn',start_override=(1138,1013),side2='t',via=[(1020,1013),(1020,1400),(900,1400)],default=True,label=[835,1360,175,35])
+    external_label(m,'Start',[105,455,190,45])
+    return m
+
+
+def delivery():
+    m=model(8,'to-be','PROC-008 TO-BE — Đúng bản / bàn giao / nguồn giao có căn cứ',3600,
+            [('Main','Ứng dụng MODEVA — Proposed, nguồn carrier chỉ mock',250,1290),('Warehouse','Kho soạn / đóng gói — SH-004',1540,460),('Ops','ORD / quản lý xử lý bàn giao / giao lỗi / tranh lệch — SH-005 / SH-002',2000,700)],
+            'MÔ PHỎNG: quyền bàn giao và hủy phải loại trừ tác động mâu thuẫn; đang bàn giao/chưa rõ là việc cần xác minh, không trạng thái đơn thứ chín. Xuất và kết thúc phần giữ một lần theo bằng chứng; không nhả rồi cộng hàng. Nguồn giao khác thu COD; giao lỗi/hàng về phải nhận kiểm riêng, không tự sẵn bán/hoàn.')
+    carrier_pool(m,2700)
+    for a in [('Start','startEvent','Việc soạn / gửi lại / sự kiện giao',160,430,'Main'),('Load','serviceTask','Tra quyền / đơn / bản / kiện / tham chiếu',400,430,'Main'),('Dedup','exclusiveGateway','Tra kết quả cùng việc?',650,430,'Main'),('Type','exclusiveGateway','Nhánh nghiệp vụ hợp lệ?',900,430,'Main'),('Old','sendTask','Trả kết quả / việc chờ đã có',650,650,'Main'),('OldEnd','endEvent','Không gửi / xuất / ghi lặp',900,650,'Main'),('Wait','serviceTask','Ghi việc tra nguồn / thao tác gốc',650,850,'Main'),('WaitEnd','endEvent','Chưa áp lại tác động',900,850,'Main'),('Check','serviceTask','Rà bản / cam kết / tiền / yêu cầu hủy',1150,430,'Main'),('Ready','exclusiveGateway','Đủ điều kiện soạn?',1400,430,'Main'),('Missing','serviceTask','Ghi thiếu / bản đổi / việc cần kiểm',1650,430,'Main'),('MissingEnd','endEvent','Chưa bàn giao mới',1900,430,'Main'),('POS','serviceTask','Chuyển giao quầy theo PROC-015',1150,650,'Main'),('POSEnd','endEvent','Không ép tạo chuyến carrier',1400,650,'Main'),('Pick','userTask','Soạn đúng SKU / lượng / bản',1150,1700,'Warehouse'),('Pack','userTask','Đóng gói và đối chiếu bản hiệu lực',1400,1700,'Warehouse'),('Claim','serviceTask','Rà lại / chốt quyền bàn giao theo bản',1400,1350,'Main'),('Allowed','exclusiveGateway','Đủ và không xung đột hủy?',1650,1350,'Main'),('Handoff','userTask','Xác nhận bàn giao trong kịch bản',1650,2200,'Ops'),('Record','serviceTask','Ghi nguồn bàn giao / xuất / Shipping',1900,1350,'Main'),('Saved','exclusiveGateway','Ghi tác động bàn giao đã rõ?',2150,1350,'Main'),('Reply','sendTask','Trả kiện / bản / trạng thái có căn cứ',2400,1350,'Main'),('End','endEvent','Bàn giao đã xác nhận, tiền riêng',2650,1350,'Main'),('Hold','serviceTask','Chặn bàn giao mới, ghi lý do / kiểm',1900,1480,'Main'),('HoldEnd','endEvent','Chưa giao thêm',2400,1480,'Main'),('Pending','userTask','Tra bàn giao / xuất gốc còn chưa rõ',2150,2200,'Ops'),('PendingEnd','endEvent','Có thể đã ra shop, không nhả mù',2400,2200,'Ops'),('Event','serviceTask','Đối chiếu nguồn / kiện / bản / thứ tự',1150,1050,'Main'),('Result','exclusiveGateway','Kết quả giao đủ căn cứ?',1400,1050,'Main'),('Write','serviceTask','Ghi nguồn giao / mốc, không thu COD',1650,1050,'Main'),('Written','exclusiveGateway','Ghi kết quả đã rõ?',1900,1050,'Main'),('Info','sendTask','Trả kết quả giao / nghĩa vụ còn lại',2150,1050,'Main'),('InfoEnd','endEvent','Giao có căn cứ, chưa Completed tự động',2400,1050,'Main'),('Unclear','serviceTask','Tra ghi kết quả / giữ việc chờ',1900,1200,'Main'),('UnclearEnd','endEvent','Chưa kết luận ghi nội bộ',2150,1200,'Main'),('Failure','userTask','Ghi lý do, chọn giao lại / chờ / nhận về',1400,2200,'Ops'),('FailureEnd','endEvent','Có việc tiếp, không tự hủy / nhập / hoàn',1400,2400,'Ops'),('Return','userTask','Chuyển nhận / kiểm về PROC-010 / 011',1150,2200,'Ops'),('ReturnEnd','endEvent','Chưa đưa hàng về sẵn bán',1150,2400,'Ops'),('Dispute','userTask','Giữ nguồn / ý khách, kiểm tranh lệch',900,2220,'Ops'),('DisputeEnd','endEvent','Có người kiểm, không xóa một phía',900,2420,'Ops')]:m.node(*a)
+    for s,t in [('Start','Load'),('Load','Dedup'),('Old','OldEnd'),('Wait','WaitEnd'),('Check','Ready'),('Missing','MissingEnd'),('POS','POSEnd'),('Pick','Pack'),('Claim','Allowed'),('Record','Saved'),('Reply','End'),('Hold','HoldEnd'),('Pending','PendingEnd'),('Event','Result'),('Write','Written'),('Info','InfoEnd'),('Unclear','UnclearEnd')]:m.flow(s,t)
+    for s,t in [('Pack','Claim'),('Failure','FailureEnd'),('Return','ReturnEnd'),('Dispute','DisputeEnd')]:m.flow(s,t,**({'side1':'t','side2':'b'} if s=='Pack' else {'side1':'b','side2':'t'}))
+    m.flow('Dedup','Type','Chắc chắn chưa áp');m.flow('Dedup','Old','Đã có cùng kết quả',side1='b',side2='t',label=[665,540,165,35])
+    m.flow('Dedup','Wait','Chưa rõ / sai / xung đột',start_override=(638,443),side2='l',via=[(550,443),(550,850)],default=True,label=[350,740,185,35])
+    m.flow('Type','Check','Soạn giao carrier');m.flow('Type','Event','Nguồn giao / phản ánh',side1='b',via=[(900,520),(990,520),(990,1050)],label=[805,950,175,35])
+    m.flow('Type','POS','Giao quầy',side1='t',via=[(900,320),(1030,320),(1030,650)],label=[1045,550,130,35])
+    m.flow('Type','Wait','Khác / thiếu',start_override=(888,443),side2='b',via=[(800,443),(800,950),(650,950)],default=True,label=[815,780,140,35])
+    m.flow('Ready','Pick','Đủ',side1='b',side2='l',via=[(1400,520),(1010,520),(1010,1700)],label=[1045,1560,100,35])
+    m.flow('Ready','Missing','Chưa đủ',default=True)
+    m.flow('Allowed','Handoff','Đủ quyền bàn giao',side1='b',side2='t',label=[1665,1830,100,45])
+    m.flow('Allowed','Hold','Bị chặn / bản đổi / chưa rõ',start_override=(1662,1363),via=[(1770,1363),(1770,1480)],default=True,label=[1790,1420,190,35])
+    m.flow('Handoff','Record',side1='r',side2='l',via=[(1780,2200),(1780,1350)])
+    m.flow('Saved','Reply','Đã ghi nhận');m.flow('Saved','Pending','Chưa rõ / lỗi',side1='b',side2='t',default=True,label=[2170,2050,140,35])
+    m.flow('Result','Write','Giao đã xác nhận')
+    m.flow('Result','Failure','Giao thất bại',start_override=(1412,1063),side2='t',via=[(1530,1063),(1530,2110),(1400,2110)],label=[1340,1910,175,35])
+    m.flow('Result','Return','Nguồn hàng quay về',start_override=(1388,1063),side2='t',via=[(1290,1063),(1290,2030),(1150,2030)],label=[1310,1880,175,35])
+    m.flow('Result','Dispute','Chưa rõ / trái nguồn / muộn',start_override=(1388,1037),side2='t',via=[(1250,1037),(1250,2080),(900,2080)],default=True,label=[1060,1800,180,40])
+    m.flow('Written','Info','Đã rõ');m.flow('Written','Unclear','Chưa rõ',side1='b',side2='t',default=True,label=[1920,1110,130,35])
+    external_label(m,'Type',[760,280,180,35])
+    return m
+
+
+BUILDERS={'PROC-007':[manual_inventory,inventory],'PROC-008':[manual_delivery,delivery]}
 
 
 def main():
