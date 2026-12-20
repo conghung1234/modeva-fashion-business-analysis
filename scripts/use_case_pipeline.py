@@ -155,9 +155,10 @@ Nguồn nghiệp vụ và toàn bộ tình huống dưới đây **mô phỏng**
             text += f"\n### {prefix}{i} — tại bước {branch['at']}: {branch['condition']}\n\n"
             text += ''.join(f'{n}. {s}\n' for n, s in enumerate(branch['steps'], 1))
             text += f"\n**Điểm kết thúc/tiếp tục:** {branch['ends']}\n"
-    text += '\n## Business Rules và liên kết BRL\n\n**BRL canonical: Planned**, catalogue thuộc phần sau; các mệnh đề cục bộ dưới đây đã có nội dung/nguồn nhưng chưa được cấp BRL-NNN. Nhãn R1… chỉ dùng trong UC này, không Business Rule ID toàn dự án.\n'
+    from rules_pipeline import links_for_refs
+    text += '\n## Business Rules và liên kết BRL\n\nBRL canonical đã cấp tại P04-07, dẫn theo từng mệnh đề dưới đây; nhãn R1… vẫn cục bộ. Nội dung nguồn giữ nguyên, rule Draft/Proposed không đóng OQ.\n'
     for i, rule in enumerate(u['rules'], 1):
-        text += f"\n- R{i}: {rule['text']} Nguồn: {', '.join(req_link(r) for r in rule['fr'])}.\n"
+        text += f"\n- R{i}: {rule['text']} Nguồn: {', '.join(req_link(r) for r in rule['fr'])}. Canonical: {links_for_refs([u['id']+'/R'+str(i)], '../')}.\n"
     text += '\n## Related Requirements, nguồn và dữ liệu\n\n'
     text += '**FR/NFR trực tiếp:** ' + ', '.join(req_link(r) for r in u['requirements']) + '.\n\n'
     text += '**SHR/BR suy theo Parent_Requirements:** ' + ', '.join(req_link(r) for r in ancestors(u['requirements'], by_id)) + '.\n\n'
@@ -230,6 +231,9 @@ def render_index(model):
         text=text.replace('BRL/AC canonical và các phần tiếp theo vẫn Planned đúng phần.','BRL canonical vẫn Planned; AC khách đã cấp ở P04-05, AC khác giữ đúng phần.')
     if len(items) >= 13:
         text += '\n[Sơ đồ tổng quan MODEVA](../../../diagrams/uml/use-cases.svg), [bản chi tiết13 UC](../../../diagrams/uml/use-cases-details.svg), [nguồn UML chỉnh sửa](../../../diagrams/uml/use-cases.puml) và [hướng dẫn/phạm vi kiểm](../../../diagrams/uml/README.md). Bản tổng quan có mục tiêu Planned, không tăng số UC đã đặc tả. Bản chi tiết có hai view cùng hệ thống; lặp hình một UC không tạo thêm định nghĩa.\n'
+    text=text.replace('BRL canonical còn **Planned**; AC đã cấp ở [P04-05/06](../ACCEPTANCE_CRITERIA.md), không tự thành test Passed', 'BRL canonical đã cấp ở [P04-07](../BUSINESS_RULES_CATALOGUE.md); AC đã cấp ở [P04-05/06](../ACCEPTANCE_CRITERIA.md), không tự thành test Passed')
+    text=text.replace('Khi lập catalogue chính thức phải deduplicate/cấp ID và nối lại UC, không mất mệnh đề đang có.', 'P04-07 nhóm81 mệnh đề nguồn thành38 BRL và nối lại từng UC, giữ nguyên nội dung nguồn.')
+    text=text.replace('BRL canonical vẫn Planned; AC khách đã cấp ở P04-05, AC khác giữ đúng phần.', 'BRL-001…038 và AC-001…120 đã cấp, xem liên kết từng UC; các phần thiết kế/TC còn Planned.')
     return text
 
 

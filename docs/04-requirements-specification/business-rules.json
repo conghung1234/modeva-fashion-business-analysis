@@ -1,0 +1,357 @@
+{
+  "evidence_type": "Simulated",
+  "status": "Draft/Proposed",
+  "version": "0.1",
+  "rules": [
+    {
+      "id": "BRL-001",
+      "title": "Đăng ký công khai",
+      "text": "Đăng ký công khai chỉ tạo Customer theo policy, không tự cấp quyền nhân viên/Admin.",
+      "refs": [
+        "UC-001/R1"
+      ]
+    },
+    {
+      "id": "BRL-002",
+      "title": "Liên kết danh tính",
+      "text": "Tên hoặc số điện thoại trùng không chứng minh cùng người hay quyền với đơn cũ. Chỉ liên kết khi có căn cứ hợp lệ.",
+      "refs": [
+        "UC-001/R2",
+        "UC-004/R1",
+        "UC-012/R1"
+      ]
+    },
+    {
+      "id": "BRL-003",
+      "title": "Xác minh còn mở",
+      "text": "Chưa có policy nhận diện/xác minh thì không tự chọn OTP/email, TTL hoặc gắn nhãn đã xác minh.",
+      "refs": [
+        "UC-001/R3"
+      ]
+    },
+    {
+      "id": "BRL-004",
+      "title": "Quyền phía server",
+      "text": "Mọi action kiểm role/capability và object/field/mốc phía server. Login hoặc biết ID không cấp quyền mọi đơn, không cho client tự nâng quyền.",
+      "refs": [
+        "UC-002/R1",
+        "UC-002/R2",
+        "UC-012/R2",
+        "UC-013/R1",
+        "UC-025/R3"
+      ]
+    },
+    {
+      "id": "BRL-005",
+      "title": "Giỏ và hồ sơ sau login",
+      "text": "Không tự gộp giỏ Guest/hồ sơ khi login nếu chưa có policy merge và căn cứ sở hữu.",
+      "refs": [
+        "UC-002/R3"
+      ]
+    },
+    {
+      "id": "BRL-006",
+      "title": "Hiệu lực đăng xuất",
+      "text": "Đăng xuất kết thúc own session theo nguồn hiệu lực, không chỉ ẩn UI; thu hồi mọi thiết bị là policy riêng.",
+      "refs": [
+        "UC-003/R1",
+        "UC-003/R3"
+      ]
+    },
+    {
+      "id": "BRL-007",
+      "title": "Bảo toàn snapshot và lịch sử",
+      "text": "Địa chỉ/giá hiện hành, logout và form profile không ghi đè snapshot hoặc xóa lịch sử đơn/tiền/kho. Sửa đơn phải theo field/mốc/bản, impact và consent.",
+      "refs": [
+        "UC-003/R2",
+        "UC-004/R2",
+        "UC-004/R3",
+        "UC-009/R3",
+        "UC-010/R2",
+        "UC-015/R2"
+      ]
+    },
+    {
+      "id": "BRL-008",
+      "title": "Giới hạn dữ liệu công khai",
+      "text": "Danh mục/search/availability chỉ trả field và bản được công bố, không draft, reservation hoặc raw hồ sơ nội bộ.",
+      "refs": [
+        "UC-005/R1",
+        "UC-006/R2",
+        "UC-007/R2"
+      ]
+    },
+    {
+      "id": "BRL-009",
+      "title": "Công bố có căn cứ",
+      "text": "Chính sách chưa được quyết định không được hứa thời hạn/miễn phí/SLA. Giá mới chỉ áp theo bản hợp lệ.",
+      "refs": [
+        "UC-005/R2",
+        "UC-014/R3"
+      ]
+    },
+    {
+      "id": "BRL-010",
+      "title": "Xem và giỏ chưa cam kết",
+      "text": "Khám phá/search/giỏ không giữ SKU, chiếm quota hay thu tiền. Giá/availability phải kiểm lại tại checkout; query lỗi khác không có kết quả.",
+      "refs": [
+        "UC-005/R3",
+        "UC-006/R3",
+        "UC-008/R1",
+        "UC-008/R3"
+      ]
+    },
+    {
+      "id": "BRL-011",
+      "title": "Tổ hợp SKU thực bán",
+      "text": "Tìm/chọn/tạo sản phẩm phải dùng đúng tổ hợp thực bán, mã SKU không trùng. Không ghép size của SKU này với màu của SKU khác hoặc sửa tồn từ form sản phẩm.",
+      "refs": [
+        "UC-006/R1",
+        "UC-007/R1",
+        "UC-014/R1"
+      ]
+    },
+    {
+      "id": "BRL-012",
+      "title": "Lượng sẵn bán",
+      "text": "Q là hàng đủ bán còn tại shop, bao gồm R đã dành; A=Q−R. H cách ly và I đang về ngoài Q, không hứa như A; xem còn hàng chưa bảo đảm chốt.",
+      "refs": [
+        "UC-007/R3",
+        "UC-020/R1"
+      ]
+    },
+    {
+      "id": "BRL-013",
+      "title": "Giỏ đúng chủ",
+      "text": "Giỏ thuộc own account/session. Xóa dòng giỏ chỉ sửa nháp, không purge đơn đã có.",
+      "refs": [
+        "UC-008/R2"
+      ]
+    },
+    {
+      "id": "BRL-014",
+      "title": "Khuyến mãi core",
+      "text": "Core một mã cấp đơn; tương thích với giảm sản phẩm phải có rule rõ. Full stacking giữ ngoài core.",
+      "refs": [
+        "UC-009/R1",
+        "UC-022/R1"
+      ]
+    },
+    {
+      "id": "BRL-015",
+      "title": "Cam kết và khôi phục quota",
+      "text": "Báo giá chưa chiếm lượt. Quota tổng/theo khách kiểm nhất quán cùng đơn; khôi phục theo kết quả/policy một lần, không vì hủy request hoặc retry. Ẩn danh không giả account để né quota.",
+      "refs": [
+        "UC-009/R2",
+        "UC-017/R3",
+        "UC-022/R2",
+        "UC-026/R3"
+      ]
+    },
+    {
+      "id": "BRL-016",
+      "title": "Nguồn chung khi chốt",
+      "text": "Web và POS chốt SKU/giá/quota/snapshot nhất quán trên cùng nguồn tại lúc ghi. Không mặc định quầy thắng, không hứa offline hoặc sổ tồn riêng.",
+      "refs": [
+        "UC-010/R1",
+        "UC-026/R1"
+      ]
+    },
+    {
+      "id": "BRL-017",
+      "title": "Retry và định danh tác động",
+      "text": "Cùng ý định/event/lần nhận tra kết quả gốc, không tạo tác động lặp. Hai khoản thật hoặc hai đợt nhận khác nhau không gộp vì trùng tiền/SKU. COD chưa thu hoặc online chưa có nguồn không paid.",
+      "refs": [
+        "UC-010/R3",
+        "UC-011/R2",
+        "UC-020/R3"
+      ]
+    },
+    {
+      "id": "BRL-018",
+      "title": "Bằng chứng thu online",
+      "text": "Payment mock đúng intent/amount/event và nguồn hợp lệ mới là căn cứ thu; ảnh/return page không chứng minh paid.",
+      "refs": [
+        "UC-011/R1"
+      ]
+    },
+    {
+      "id": "BRL-019",
+      "title": "Thu muộn",
+      "text": "Thu muộn sau hủy/hết giữ vẫn có lịch sử và nghĩa vụ xử lý; không tự phục hồi đơn, hoàn tiền hoặc giành lại SKU.",
+      "refs": [
+        "UC-011/R3"
+      ]
+    },
+    {
+      "id": "BRL-020",
+      "title": "Tách các chiều trạng thái",
+      "text": "Đơn dùng8 trạng thái nguồn; tiền, giao, owner công việc và việc chờ theo dõi riêng. Delivered không chứng minh COD đã về; hủy request chưa là Cancelled.",
+      "refs": [
+        "UC-012/R3",
+        "UC-013/R2",
+        "UC-015/R3"
+      ]
+    },
+    {
+      "id": "BRL-021",
+      "title": "Mốc có nguồn",
+      "text": "Giữ nguồn và thời điểm sự kiện khác thời điểm ghi nhận; mốc thiếu đánh dấu chưa rõ, bổ sung giữ dấu vết. Không lấy thời điểm nhập thay mốc thực.",
+      "refs": [
+        "UC-013/R3",
+        "UC-016/R3",
+        "UC-020/R3",
+        "UC-023/R3",
+        "UC-027/R3"
+      ]
+    },
+    {
+      "id": "BRL-022",
+      "title": "Vai trò và phạm vi việc",
+      "text": "Chỉ6 app role; ORD là subset Sales, role không là headcount hay toàn bộ capability. Quyền queue không tự cấp duyệt tiền/kho.",
+      "refs": [
+        "UC-015/R1",
+        "UC-025/R1"
+      ]
+    },
+    {
+      "id": "BRL-023",
+      "title": "Bàn giao thực tế",
+      "text": "Soạn hàng hoặc shipping label chưa là bàn giao. Cần nguồn xác nhận hàng ra shop; bất định phải tra trước khi nhả hoặc giao lại.",
+      "refs": [
+        "UC-016/R1"
+      ]
+    },
+    {
+      "id": "BRL-024",
+      "title": "Nhả và xuất tồn",
+      "text": "Nhả trước xuất chỉ giảm R, không tăng Q. Xuất có nguồn giảm Q/R đúng phần một lần; hàng đã xuất về phải nhận/kiểm, không nhả R đã kết thúc rồi nhập trùng.",
+      "refs": [
+        "UC-016/R2",
+        "UC-017/R2"
+      ]
+    },
+    {
+      "id": "BRL-025",
+      "title": "Yêu cầu hủy và kết quả",
+      "text": "Quyền gửi đề nghị khác quyền quyết định/thực hiện hủy; ACK chặn giao chưa là hủy xong. Kết quả phải theo bằng chứng mốc giao.",
+      "refs": [
+        "UC-017/R1"
+      ]
+    },
+    {
+      "id": "BRL-026",
+      "title": "Nhận trả và điều kiện",
+      "text": "Giữ cả đề nghị bị từ chối và lý do. Nhận vật lý, kiểm, đủ bán và tiền là tác động riêng; đủ điều kiện hoàn không tự nghĩa hàng bán lại được.",
+      "refs": [
+        "UC-018/R1",
+        "UC-018/R3"
+      ]
+    },
+    {
+      "id": "BRL-027",
+      "title": "Đổi SKU có nguồn",
+      "text": "Đổi cần đúng SKU thay được cam kết trước khi hứa. Hết size phải ghi phương án và consent, không ép size gần hoặc tự refund. Workflow đổi đầy đủ giữ ngoài web core.",
+      "refs": [
+        "UC-018/R2"
+      ]
+    },
+    {
+      "id": "BRL-028",
+      "title": "Trần hoàn tiền",
+      "text": "Trần còn hoàn = capture hợp lệ − hoàn xác nhận − nghĩa vụ pending, kiểm nhất quán tại lúc nhận thực hiện. Chưa rõ nguồn thu không tự coi0 hoặc cho hoàn.",
+      "refs": [
+        "UC-019/R1"
+      ]
+    },
+    {
+      "id": "BRL-029",
+      "title": "Tách request, approve, execute",
+      "text": "Capability và authority theo người/action/scope. Admin technical không tự duyệt hoàn/điều chỉnh; hai account cùng owner không thành reviewer độc lập. Thiếu điều kiện thì deny/chờ.",
+      "refs": [
+        "UC-019/R2",
+        "UC-021/R1",
+        "UC-025/R2"
+      ]
+    },
+    {
+      "id": "BRL-030",
+      "title": "Nguồn tiền và ghi nội bộ",
+      "text": "Nguồn xác nhận thu/hoàn khác internal posting. Pending không là hoàn chắc; bất định tra tác động cũ trước retry. Hoàn tiền không tự cộng hàng.",
+      "refs": [
+        "UC-019/R3",
+        "UC-023/R2"
+      ]
+    },
+    {
+      "id": "BRL-031",
+      "title": "Sổ append-only",
+      "text": "StockMovement/MoneyEvent/audit giữ lịch sử; correction có nguồn mới, không sửa/xóa sổ hoặc direct-set projection để ép khớp.",
+      "refs": [
+        "UC-020/R2",
+        "UC-021/R2",
+        "UC-023/R3"
+      ]
+    },
+    {
+      "id": "BRL-032",
+      "title": "Đối chiếu kiểm kê",
+      "text": "So sánh cùng mốc và định nghĩa lượng, request khác apply; retry cùng operation không thêm adjustment.",
+      "refs": [
+        "UC-021/R3"
+      ]
+    },
+    {
+      "id": "BRL-033",
+      "title": "Stacking đầy đủ",
+      "text": "Ngoài core: cần basis/thứ tự/cap/phân bổ đã quyết định trước áp nhiều ưu đãi. Field cấu hình không tự phê duyệt tổ hợp.",
+      "refs": [
+        "UC-022/R3"
+      ]
+    },
+    {
+      "id": "BRL-034",
+      "title": "Tiền gross, phí, net",
+      "text": "Tách gross/phí/net và tiền nhận/trả. COD gross350k−phí25k=net325k, không675k; quầy nhận300k−trả50k=250k, không350k. Không suy thành doanh thu pháp định.",
+      "refs": [
+        "UC-023/R1",
+        "UC-026/R2"
+      ]
+    },
+    {
+      "id": "BRL-035",
+      "title": "Grain báo cáo",
+      "text": "Tổng theo grain/filter/kỳ/as-of/coverage, không nhân tiền do join. Dashboard ngoài core tái dùng định nghĩa số gốc. Thiếu dữ liệu/query lỗi không thành0.",
+      "refs": [
+        "UC-024/R1",
+        "UC-024/R2"
+      ]
+    },
+    {
+      "id": "BRL-036",
+      "title": "Xuất dữ liệu",
+      "text": "Ngoài core: quyền đọc khác tạo/tải file. Export phải đối chiếu được cùng định nghĩa và văn bản không tự thực thi công thức.",
+      "refs": [
+        "UC-024/R3"
+      ]
+    },
+    {
+      "id": "BRL-037",
+      "title": "Tranh lệch giao nhận",
+      "text": "Giữ cả phản ánh khách và sự kiện carrier. Kết luận cần authority/bằng chứng, claim không tự tạo refund/hủy/nhập tồn.",
+      "refs": [
+        "UC-027/R1",
+        "UC-027/R2"
+      ]
+    },
+    {
+      "id": "BRL-038",
+      "title": "Ảnh và bảng đo",
+      "text": "Ảnh/bảng đo/media phải đúng mẫu và có nguồn/quyền sử dụng. Collection không xóa lịch sử. Phần media/collection đầy đủ ngoài core giữ nguyên nguồn.",
+      "refs": [
+        "UC-007/R1",
+        "UC-014/R2"
+      ]
+    }
+  ]
+}

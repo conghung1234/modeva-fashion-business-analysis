@@ -21,10 +21,10 @@
 | FR-NNN | Functional Requirement: hành vi/năng lực hệ thống | FR-001…041 | Cùng CSV, đặc tả chi tiết các phần sau |
 | NFR-NNN | Non-functional Requirement: chất lượng/kiểm soát/ràng buộc kiểm | NFR-001…015 | Cùng CSV; số tham số chưa chốt giữ câu hỏi |
 | TR-NNN | Transition Requirement: chuẩn bị/chuyển tiếp/đào tạo/đo, không tính năng vĩnh viễn | TR-001…005 | Cùng CSV |
-| BRL-NNN | Business Rule: điều kiện/quyết định nghiệp vụ được đặc tả riêng | Planned, chưa cấp bản ghi canonical | Bộ rules ở phần được giao sau; note PROC-Rxx chưa phải BRL |
+| BRL-NNN | Business Rule: điều kiện/quyết định nghiệp vụ được đặc tả riêng | BRL-001…038 Draft/Proposed tại P04-07 | [Catalogue](BUSINESS_RULES_CATALOGUE.md); 81 UC/Rn nguồn giữ nguyên, không là81 BRL |
 | UC-NNN | Use Case Specification: mục tiêu actor và các luồng | UC-001…027 Draft/Proposed tại P04-03/04 | [Register/27 đặc tả](use-cases/README.md); UC ngoài phạm vi ưu tiên còn Planned, không suy từ15 process rằng đủ UC |
 | US-NNN | User Story: nhu cầu vai trò/giá trị | US-001…040 Draft/Proposed ở P04-05/06, phần tiếp còn Planned | [Register stories](user-stories/README.md), một ID cho cả bản English/Vietnamese |
-| AC-NNN | Acceptance Criteria, một tiêu chí có trace; viết Gherkin theo prompt khi đặc tả | AC-001…120 Draft/Proposed ở P04-05/06 | [AC nguồn chung](ACCEPTANCE_CRITERIA.md), ID toàn dự án không tái dùng mỗi story; BRL canonical còn Planned |
+| AC-NNN | Acceptance Criteria, một tiêu chí có trace; viết Gherkin theo prompt khi đặc tả | AC-001…120 Draft/Proposed ở P04-05/06 | [AC nguồn chung](ACCEPTANCE_CRITERIA.md), ID toàn dự án không tái dùng mỗi story; BRL liên kết qua story tại P04-07 |
 | TC-NNN | Test Case: thiết kế kiểm với input/expected và liên kết tiêu chí | Planned | Danh mục TC khi được giao; kết quả từng lần chạy là bản ghi riêng |
 | BUG-NNN | Defect có actual/expected, cách tái hiện và evidence | Planned | Bug log khi có bằng chứng; GAP/PP không tự là defect đã tái hiện |
 | CR-NNN | Change Request có lý do/impact/quyết định theo baseline liên quan | Planned | Change log khi được giao; sửa nháp có revision không tự mạo nhận CR Approved |

@@ -11,7 +11,7 @@
 
 Tập trung web core:20 stories khách và20 stories vận hành/quản trị, FR được nối theo nhu cầu thật. Public/Guest chỉ own/public; staff theo scope, Admin technical tách quyền kinh doanh. Gợi ý điểm chạm là đầu vào thiết kế, chưa UI/code/Screen ID hoặc scope đã duyệt. Backlog và phụ thuộc được lập riêng tại P04-06; số story không là số feature/effort.
 
-BRL canonical chưa có: từng story dẫn đúng rule UC/Rn và ghi Planned, không cấp BRL giả. AC là ID toàn cục, giữ60 AC đầu; scenario cũ UC không được đánh số lại thành AC. Chỉ cấp40 stories/120 AC khi đã đủ file; ID mới sau đó tiếp US-041/AC-121. Các FR ngoài core giữ ở nguồn, chưa triển khai trong lượt này.
+Từng story dẫn BRL canonical theo đúng rule UC/Rn trong [catalogue P04-07](../BUSINESS_RULES_CATALOGUE.md). AC là ID toàn cục, giữ60 AC đầu; scenario cũ UC không được đánh số lại thành AC. Chỉ cấp40 stories/120 AC khi đã đủ file; ID mới sau đó tiếp US-041/AC-121. Các FR ngoài core giữ ở nguồn, chưa triển khai trong lượt này.
 
 | Story | Vai trò | FR | UC | Điểm chạm đề xuất |
 |---|---|---|---|---|

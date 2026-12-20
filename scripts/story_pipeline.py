@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 from requirements_pipeline import load_validate as requirements
 from specification_pipeline import load_access
+from rules_pipeline import links_for_refs
 
 ROOT=Path(__file__).resolve().parents[1]
 SPEC=ROOT/'docs/04-requirements-specification'
@@ -98,7 +99,7 @@ def render_story(s,uc):
 
 **UC:** {', '.join(f'[{uid}](../use-cases/{uid}.md)' for uid in s['uc'])}.
 
-**BRL:** Planned — chưa có catalogue BRL canonical; căn cứ hiện có: {rule_refs(s,uc,'../')}
+**BRL canonical:** {links_for_refs([f'{r["uc"]}/R{r["number"]}' for r in s['local_rules']], '../')}. Căn cứ chi tiết: {rule_refs(s,uc,'../')}
 
 **Permission actions:** {', '.join(f'[{a}](../ROLE_PERMISSION_MATRIX.md#action-{a.replace(".","-")})' for a in s['actions'])}. {permission_note}
 
@@ -123,7 +124,7 @@ Nguồn chỉnh sửa: [web-core-stories.json](web-core-stories.json), sinh/ki�
 
 Đầu vào: [27 UC](use-cases/README.md), [SRS](SRS.md), [FRD](FRD.md), [quyền](ROLE_PERMISSION_MATRIX.md), [catalogue](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md). US-001…020 Customer/Guest, US-021…040 vận hành với role đúng matrix; chỉ FR core, không mở wishlist/review/NCC/cảnh báo/notification tự động hoặc workflow đổi size đầy đủ. Tiền/carrier mock, không giao dịch thật. AC-001…060 giữ nguyên từ P04-05; các ID tiếp theo nối liên tục.
 
-Given có điều kiện policy/authority/proof đã chốt là điều kiện cho ca tương lai, chưa xác nhận OQ đã đóng. Thiếu điều kiện thì chờ/từ chối, không tự chọn OTP/provider/TTL/hạn mức/phí/rounding/thời hạn hoặc SLA. Các ca dưới đây là acceptance dự thảo, không kết quả test, sign-off hoặc baseline. BRL canonical vẫn Planned; căn cứ quy tắc chỉ rõ tại từng story. Screen/API/TC/RTM chi tiết còn Planned.
+Given có điều kiện policy/authority/proof đã chốt là điều kiện cho ca tương lai, chưa xác nhận OQ đã đóng. Thiếu điều kiện thì chờ/từ chối, không tự chọn OTP/provider/TTL/hạn mức/phí/rounding/thời hạn hoặc SLA. Các ca dưới đây là acceptance dự thảo, không kết quả test, sign-off hoặc baseline. BRL canonical và nguồn UC/Rn liên kết tại từng story, không đổi nội dung AC. Screen/API/TC còn Planned.
 
 ## Danh mục AC
 
@@ -159,7 +160,7 @@ def render_index(model):
 
 Tập trung web core:20 stories khách và20 stories vận hành/quản trị, FR được nối theo nhu cầu thật. Public/Guest chỉ own/public; staff theo scope, Admin technical tách quyền kinh doanh. Gợi ý điểm chạm là đầu vào thiết kế, chưa UI/code/Screen ID hoặc scope đã duyệt. Backlog và phụ thuộc được lập riêng tại P04-06; số story không là số feature/effort.
 
-BRL canonical chưa có: từng story dẫn đúng rule UC/Rn và ghi Planned, không cấp BRL giả. AC là ID toàn cục, giữ60 AC đầu; scenario cũ UC không được đánh số lại thành AC. Chỉ cấp40 stories/120 AC khi đã đủ file; ID mới sau đó tiếp US-041/AC-121. Các FR ngoài core giữ ở nguồn, chưa triển khai trong lượt này.
+Từng story dẫn BRL canonical theo đúng rule UC/Rn trong [catalogue P04-07](../BUSINESS_RULES_CATALOGUE.md). AC là ID toàn cục, giữ60 AC đầu; scenario cũ UC không được đánh số lại thành AC. Chỉ cấp40 stories/120 AC khi đã đủ file; ID mới sau đó tiếp US-041/AC-121. Các FR ngoài core giữ ở nguồn, chưa triển khai trong lượt này.
 
 | Story | Vai trò | FR | UC | Điểm chạm đề xuất |
 |---|---|---|---|---|
