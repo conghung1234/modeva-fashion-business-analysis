@@ -52,7 +52,7 @@ def render(model, uc):
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-SPEC-081 |
-| Phần / phiên bản | P04-07; refinement P05-01 / {model['version']} |
+| Phần / phiên bản | P04-07; refinement Phase5 / {model['version']} |
 | Trạng thái | Draft/Proposed; mô phỏng phục vụ học tập |
 
 Quy tắc canonical cô đọng từ81 mệnh đề UC/Rn đã có. Mỗi nhóm có một trách nhiệm nghiệp vụ; cùng rule dùng lại giữa nhiều UC. Nguồn chi tiết vẫn giữ nguyên tại UC, không coi việc cấp ID là xác nhận policy hoặc đóng OQ. Các quyết định về proof/TTL/thời hạn/authority/phí còn mở phải chờ hoặc từ chối an toàn theo phạm vi liên quan.
@@ -66,7 +66,7 @@ Nguồn sửa: [business-rules.json](business-rules.json), [27 UC](use-cases/REA
         text += '**FR:** '+', '.join(f'[{fr}](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#{fr.lower()})' for fr in frs)+'. **Nguồn:** '
         text += ', '.join(f'[{ref}](use-cases/{ref.split("/")[0]}.md)' for ref in r['refs'])+'.\n\n'
         if r.get('refinements'):
-            text+='**Refinement P05-01:** '+', '.join(f'[Chi tiết {i}]({detail})' for i,detail in enumerate(r['refinements'],1))+'. Giữ nguyên ID và quan hệ UC/Rn; không tự đóng OQ.\n\n'
+            text+='**Refinement Phase5:** '+', '.join(f'[Chi tiết {i}]({detail})' for i,detail in enumerate(r['refinements'],1))+'. Giữ nguyên ID và quan hệ UC/Rn; không tự đóng OQ.\n\n'
     return text.rstrip()+'\n'
 
 

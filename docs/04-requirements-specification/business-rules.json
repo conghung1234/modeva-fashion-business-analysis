@@ -1,7 +1,7 @@
 {
   "evidence_type": "Simulated",
   "status": "Draft/Proposed",
-  "version": "0.2",
+  "version": "0.3",
   "rules": [
     {
       "id": "BRL-001",
@@ -163,7 +163,8 @@
         "UC-026/R1"
       ],
       "refinements": [
-        "../05-business-rules/INVENTORY_RULES.md#commit-concurrency"
+        "../05-business-rules/INVENTORY_RULES.md#commit-concurrency",
+        "../05-business-rules/ORDER_STATE_RULES.md#order-state-contract"
       ]
     },
     {
@@ -193,6 +194,9 @@
       "text": "Thu muộn sau hủy/hết giữ vẫn có lịch sử và nghĩa vụ xử lý; không tự phục hồi đơn, hoàn tiền hoặc giành lại SKU.",
       "refs": [
         "UC-011/R3"
+      ],
+      "refinements": [
+        "../05-business-rules/ORDER_STATE_RULES.md#pos-and-evidence"
       ]
     },
     {
@@ -203,6 +207,9 @@
         "UC-012/R3",
         "UC-013/R2",
         "UC-015/R3"
+      ],
+      "refinements": [
+        "../05-business-rules/ORDER_STATE_RULES.md#order-state-contract"
       ]
     },
     {
@@ -234,7 +241,8 @@
         "UC-016/R1"
       ],
       "refinements": [
-        "../05-business-rules/INVENTORY_RULES.md#commit-concurrency"
+        "../05-business-rules/INVENTORY_RULES.md#commit-concurrency",
+        "../05-business-rules/ORDER_STATE_RULES.md#pos-and-evidence"
       ]
     },
     {
@@ -246,7 +254,8 @@
         "UC-017/R2"
       ],
       "refinements": [
-        "../05-business-rules/INVENTORY_RULES.md#release-issue"
+        "../05-business-rules/INVENTORY_RULES.md#release-issue",
+        "../05-business-rules/ORDER_STATE_RULES.md#transition-matrix"
       ]
     },
     {
@@ -255,6 +264,9 @@
       "text": "Quyền gửi đề nghị khác quyền quyết định/thực hiện hủy; ACK chặn giao chưa là hủy xong. Kết quả phải theo bằng chứng mốc giao.",
       "refs": [
         "UC-017/R1"
+      ],
+      "refinements": [
+        "../05-business-rules/ORDER_STATE_RULES.md#pos-and-evidence"
       ]
     },
     {
@@ -266,7 +278,8 @@
         "UC-018/R3"
       ],
       "refinements": [
-        "../05-business-rules/INVENTORY_RULES.md#receipts"
+        "../05-business-rules/INVENTORY_RULES.md#receipts",
+        "../05-business-rules/ORDER_STATE_RULES.md#order-state-contract"
       ]
     },
     {
@@ -295,7 +308,8 @@
         "UC-025/R2"
       ],
       "refinements": [
-        "../05-business-rules/INVENTORY_RULES.md#stock-count"
+        "../05-business-rules/INVENTORY_RULES.md#stock-count",
+        "../05-business-rules/ORDER_STATE_RULES.md#transition-matrix"
       ]
     },
     {
