@@ -68,8 +68,11 @@ def generate(model):
         if kind in {'decision','merge'}:style='rhombus;fillColor=#7dd3ee;fontSize=20;'
         if kind=='start':style='ellipse;fillColor=#000000;'
         if kind=='final':style='shape=doubleEllipse;fillColor=#000000;'
-        cell=ET.SubElement(root,'mxCell',id=n['id'],value='\n'.join(n['label']),style=style,vertex='1',parent='lane'+str(n['lane']))
+        cell=ET.SubElement(root,'mxCell',id=n['id'],value='' if kind=='decision' else '\n'.join(n['label']),style=style,vertex='1',parent='lane'+str(n['lane']))
         ET.SubElement(cell,'mxGeometry',x=str(x-bw/2-(50+900*n['lane'])),y=str(y-bh/2-140),width=str(bw),height=str(bh),**{'as':'geometry'})
+        if kind=='decision':
+            label=ET.SubElement(root,'mxCell',id=n['id']+'-label',value='\n'.join(n['label']),style='text;html=0;fontSize=20;align=center;verticalAlign=middle;',vertex='1',parent='1')
+            ET.SubElement(label,'mxGeometry',x=str(x+40),y=str(y-105),width='320',height='60',**{'as':'geometry'})
     for i,e in enumerate(model['edges']):
         cell=ET.SubElement(root,'mxCell',id='e'+str(i),value=e['guard'],style='edgeStyle=none;endArrow=open;html=0;',edge='1',parent='1',source=e['source'],target=e['target'])
         geo=ET.SubElement(cell,'mxGeometry',relative='1',**{'as':'geometry'});points=ET.SubElement(geo,'Array',**{'as':'points'})

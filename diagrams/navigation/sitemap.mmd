@@ -1,0 +1,46 @@
+%% Navigation design only
+flowchart TB
+  ROOT["MODEVA"]
+  subgraph public["Cửa hàng công khai"]
+    public_UC_001["UC-001 / Đăng ký tài khoản khách hàng"]
+    public_UC_002["UC-002 / Đăng nhập vào phạm vi được cấp"]
+    public_UC_005["UC-005 / Khám phá danh mục và thông tin công bố"]
+    public_UC_006["UC-006 / Tìm kiếm và thu hẹp sản phẩm"]
+    public_UC_007["UC-007 / Xem chi tiết và chọn biến thể"]
+  end
+  ROOT --> public
+  subgraph account["Không gian khách hàng"]
+    account_UC_003["UC-003 / Đăng xuất phiên hiện tại"]
+    account_UC_004["UC-004 / Quản lý hồ sơ và địa chỉ hiện hành"]
+    account_UC_008["UC-008 / Quản lý giỏ theo SKU"]
+    account_UC_009["UC-009 / Xem báo giá và xét mã ưu đãi core"]
+    account_UC_010["UC-010 / Checkout và xác nhận tạo đơn"]
+    account_UC_011["UC-011 / Thanh toán online mô phỏng"]
+    account_UC_012["UC-012 / Xem lịch sử đơn của tài khoản"]
+    account_UC_013["UC-013 / Theo dõi chi tiết và tiến độ đơn"]
+    account_UC_017["UC-017 / Yêu cầu hủy và xác minh kết quả"]
+    account_UC_018["UC-018 / Xét trả hàng và ghi lựa chọn đổi core"]
+    account_UC_027["UC-027 / Xử lý phản ánh tranh lệch giao nhận"]
+  end
+  ROOT --> account
+  subgraph operations["Vận hành theo nhiệm vụ"]
+    operations_UC_014["UC-014 / Quản lý sản phẩm và nội dung công bố"]
+    operations_UC_015["UC-015 / Tiếp nhận, bàn giao việc và xử lý đơn"]
+    operations_UC_016["UC-016 / Chuẩn bị và bàn giao hàng"]
+    operations_UC_017["UC-017 / Yêu cầu hủy và xác minh kết quả"]
+    operations_UC_018["UC-018 / Xét trả hàng và ghi lựa chọn đổi core"]
+    operations_UC_019["UC-019 / Xét duyệt và hoàn tiền mô phỏng"]
+    operations_UC_020["UC-020 / Nhận kho và kiểm nhận hàng"]
+    operations_UC_021["UC-021 / Kiểm kê và điều chỉnh tồn có kiểm soát"]
+    operations_UC_022["UC-022 / Khuyến mãi và mã ưu đãi core"]
+    operations_UC_023["UC-023 / Đối soát giao dịch tiền và COD"]
+    operations_UC_024["UC-024 / Thống kê và báo cáo core"]
+    operations_UC_026["UC-026 / Bán hàng tại quầy dùng chung nguồn"]
+    operations_UC_027["UC-027 / Xử lý phản ánh tranh lệch giao nhận"]
+  end
+  ROOT --> operations
+  subgraph technical["Quản trị kỹ thuật"]
+    technical_UC_025["UC-025 / Quản trị nhân viên và tập quyền"]
+    technical_UC_003["UC-003 / Đăng xuất phiên hiện tại"]
+  end
+  ROOT --> technical

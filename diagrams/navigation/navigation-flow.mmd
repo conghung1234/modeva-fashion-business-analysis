@@ -1,0 +1,20 @@
+%% Design only: generated from system-navigation.json
+flowchart TB
+  entry --> classify
+  classify -->|"Cần proof"| identity
+  classify -->|"Public"| public
+  identity -->|"Proof hợp lệ"| guard
+  identity -->|"Thiếu/hết hiệu lực"| denied
+  guard -->|"Đủ điều kiện"| workspace
+  guard -->|"Không đủ / policy thiếu"| denied
+  workspace -->|"Read / mutation có guard"| known
+  known -->|"Chưa rõ: giữ tham chiếu"| pending
+  entry["URL / menu / deep link"]
+  classify["Xác định public / cần proof"]
+  identity["Phiên hiệu lực / proof Guest"]
+  public["DTO công khai"]
+  guard["Server kiểm action/object/field/mốc"]
+  denied["Deny / xác thực lại an toàn"]
+  workspace["Đúng workspace / chức năng"]
+  known["Known / rejected / unknown"]
+  pending["Tra cùng nguồn/intent, kiểm lại quyền"]

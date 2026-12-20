@@ -1,0 +1,32 @@
+%% Design only: generated from system-navigation.json
+flowchart TB
+  catalogue --> product
+  product --> cart
+  cart --> quote
+  quote -->|"Đọc lại tổng"| checkout
+  checkout -->|"Online mock"| payment
+  payment -->|"Kết quả có nguồn"| timeline
+  timeline -->|"Own / proof"| aftersales
+  checkout -->|"COD / intent chưa rõ"| timeline
+  orderwork --> fulfillment
+  fulfillment -->|"Nếu cần hủy"| cancel
+  cancel -->|"Đã ra shop: xét hậu mãi"| returncase
+  receiving -->|"Hàng/mốc liên quan"| count
+  returncase -->|"Đề nghị riêng"| refund
+  refund -->|"Nguồn/posting riêng"| report
+  catalogue["Danh mục / tìm kiếm / UC-005"]
+  product["Chi tiết / size-màu / UC-007"]
+  cart["Giỏ nháp / UC-008"]
+  quote["Báo giá / mã core / UC-009"]
+  checkout["Checkout / consent / UC-010"]
+  payment["Thanh toán MOCK / UC-011"]
+  timeline["Chi tiết đơn / tra ý định mua / UC-013"]
+  aftersales["Yêu cầu hủy / trả / phản ánh / UC-018"]
+  orderwork["Tiếp nhận / phân công / đơn / UC-015"]
+  fulfillment["Soạn / bàn giao / UC-016"]
+  cancel["Xét hủy / UC-017"]
+  returncase["Nhận kiểm / xét trả / UC-018"]
+  receiving["Nhập hàng / UC-020"]
+  count["Kiểm kê / điều chỉnh / UC-021"]
+  refund["Duyệt / hoàn MOCK / UC-019"]
+  report["Đối soát / thống kê / UC-024"]

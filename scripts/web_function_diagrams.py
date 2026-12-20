@@ -47,21 +47,26 @@ def activity(f,uc):
     for node in nodes:
         if node['kind']=='action':node['box']=[600,max(112,32*len(node['label'])+20)]
     def e(s,t,points,guard='',at=None):return dict(source=s,target=t,points=points,guard=guard,label_at=at or [0,0])
-    edges=[e('start','open',[[500,263],[500,294]]),e('open','check',[[800,350],[1100,350]]),e('check','allowed',[[1400,420],[1400,486]]),
-       e('allowed','input',[[1400,574],[1400,600],[500,600],[500,694]],'Có',[1110,570]),
-       e('allowed','reject_merge',[[1356,530],[1020,530],[1020,1200],[1022,1200]],'Không / thiếu policy',[1140,495]),
-       e('input','apply',[[800,750],[1100,750]]),e('apply','result',[[1400,820],[1400,906]]),
-       e('result','known',[[1444,950],[1760,950],[1760,1450],[1700,1450]],'Đã chốt',[1640,910]),
-       e('result','reject_merge',[[1400,994],[1400,1080],[1040,1080],[1040,1182]],'Từ chối',[1230,1050]),
-       e('result','pending',[[1356,950],[1080,950],[1080,1700],[1100,1700]],'Chưa rõ',[1150,915]),
-       e('reject_merge','rejected',[[1058,1200],[1100,1200]]),
-       e('rejected','finish_merge',[[1700,1200],[1820,1200],[1820,1970],[1758,1970]]),
-       e('known','finish_merge',[[1700,1450],[1780,1450],[1780,1970],[1758,1970]]),
-       e('pending','finish_merge',[[1700,1700],[1740,1700],[1740,1952]]),
-       e('finish_merge','finish',[[1740,1988],[1740,2073]])]
-    # Read-only known results are verified reads, never a fabricated commit.
-    if f['mode']=='read':
-        next(x for x in edges if x['source']=='result' and x['target']=='known')['guard']='Đã biết'
+    # User input exists before validation; a pre-input decision must not claim
+    # that consent/quantity/coupon values have already passed their guards.
+    positions={'input':[500,530],'check':[1400,530],'allowed':[1400,710],'apply':[1400,890],
+               'result':[1400,1090],'reject_merge':[1040,1310],'rejected':[1400,1310],
+               'known':[1400,1530],'pending':[1400,1750],'finish_merge':[1740,1980]}
+    for node in nodes:
+        if node['id'] in positions:node['at']=positions[node['id']]
+    edges=[e('start','open',[[500,263],[500,294]]),e('open','input',[[500,420],[500,474]]),
+       e('input','check',[[800,530],[1100,530]]),e('check','allowed',[[1400,600],[1400,666]]),
+       e('allowed','apply',[[1400,754],[1400,834]],'Có',[1530,795]),
+       e('allowed','reject_merge',[[1356,710],[1020,710],[1020,1310],[1022,1310]],'Không / thiếu policy',[1140,675]),
+       e('apply','result',[[1400,960],[1400,1046]]),
+       e('result','known',[[1444,1090],[1760,1090],[1760,1530],[1700,1530]],'Đã biết' if f['mode']=='read' else 'Đã chốt',[1640,1050]),
+       e('result','reject_merge',[[1400,1134],[1400,1200],[1040,1200],[1040,1292]],'Từ chối',[1230,1170]),
+       e('result','pending',[[1356,1090],[1080,1090],[1080,1750],[1100,1750]],'Chưa rõ',[1150,1055]),
+       e('reject_merge','rejected',[[1058,1310],[1100,1310]]),
+       e('rejected','finish_merge',[[1700,1310],[1820,1310],[1820,1980],[1758,1980]]),
+       e('known','finish_merge',[[1700,1530],[1780,1530],[1780,1980],[1758,1980]]),
+       e('pending','finish_merge',[[1700,1750],[1740,1750],[1740,1962]]),
+       e('finish_merge','finish',[[1740,1998],[1740,2073]])]
     model=dict(evidence_type='Simulated',status='Draft-Proposed',uc=f['uc'],fr=[r for r in uc['requirements'] if r.startswith('FR-')],
                title='MODEVA — Activity '+f['uc']+': '+f['title'],lanes=[LABELS[f['role']],'Hệ thống MODEVA'],size=[1900,2200],nodes=nodes,edges=edges)
     validate_activity(model);return model

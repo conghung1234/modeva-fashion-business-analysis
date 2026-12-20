@@ -1,0 +1,27 @@
+@startuml
+title MODEVA — Order states / SIMULATED-Proposed
+skinparam monochrome true
+state Pending
+state Confirmed
+state Processing
+state Shipping
+state Delivered
+state Completed
+state Cancelled
+state Returned
+Pending --> Confirmed : T01 [guard: STATE_DESIGN.md]
+Confirmed --> Processing : T02 [guard: STATE_DESIGN.md]
+Processing --> Shipping : T03 [guard: STATE_DESIGN.md]
+Shipping --> Delivered : T04 [guard: STATE_DESIGN.md]
+Delivered --> Completed : T05 [conditional; guard: STATE_DESIGN.md]
+Pending --> Cancelled : T06 [guard: STATE_DESIGN.md]
+Confirmed --> Cancelled : T07 [guard: STATE_DESIGN.md]
+Processing --> Cancelled : T08 [guard: STATE_DESIGN.md]
+Delivered --> Returned : T09 [conditional; guard: STATE_DESIGN.md]
+Completed --> Returned : T10 [conditional; guard: STATE_DESIGN.md]
+Shipping --> Returned : T11 [conditional; guard: STATE_DESIGN.md]
+Processing --> Delivered : T12 [conditional; guard: STATE_DESIGN.md]
+note bottom
+No initial/final Order assumed. Payment/source/posting are separate.
+end note
+@enduml

@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="2440" viewBox="0 0 2400 2440"><title>MODEVA — Sitemap web core</title><rect width="2400" height="2440" fill="white"/>
+<text x="1200.0" y="42.0" font-family="Segoe UI,sans-serif" font-size="30" font-weight="700" text-anchor="middle" dominant-baseline="central">MODEVA — Sitemap27 chức năng web core</text>
+<text x="1200.0" y="87.0" font-family="Segoe UI,sans-serif" font-size="21" font-weight="400" text-anchor="middle" dominant-baseline="central">MÔ PHỎNG / Proposed · các vùng là navigation logic, chưa route/UI hoặc menu cấp quyền</text>
+<rect x="835.0" y="145.0" width="730" height="80" rx="14" fill="#f1f5f9" stroke="black" stroke-width="2"/>
+<text x="1200.0" y="185.0" font-family="Segoe UI,sans-serif" font-size="23" font-weight="700" text-anchor="middle" dominant-baseline="central">MODEVA — Fashion Commerce &amp; Store Operations</text>
+<polyline points="1200,225 1200,270 305,270 305,315" fill="none" stroke="black" stroke-width="2"/>
+<rect x="45.0" y="315.0" width="520" height="80" rx="14" fill="#e0f2fe" stroke="black" stroke-width="2"/>
+<text x="305" y="355.0" font-family="Segoe UI,sans-serif" font-size="24" font-weight="700" text-anchor="middle" dominant-baseline="central">Cửa hàng công khai</text>
+<polyline points="305,395 35,395 35,500 65,500" fill="none" stroke="black" stroke-width="2"/>
+<rect x="65.0" y="450.0" width="520" height="100" rx="10" fill="white" stroke="black" stroke-width="2"/>
+<text x="325" y="487.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">UC-001</text>
+<text x="325" y="513.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">Đăng ký tài khoản khách hàng</text>
+<polyline points="305,395 35,395 35,630 65,630" fill="none" stroke="black" stroke-width="2"/>
+<rect x="65.0" y="580.0" width="520" height="100" rx="10" fill="white" stroke="black" stroke-width="2"/>
+<text x="325" y="617.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">UC-002</text>
+<text x="325" y="643.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">Đăng nhập vào phạm vi được cấp</text>
+<polyline points="305,395 35,395 35,760 65,760" fill="none" stroke="black" stroke-width="2"/>
+<rect x="65.0" y="710.0" width="520" height="100" rx="10" fill="white" stroke="black" stroke-width="2"/>
+<text x="325" y="747.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">UC-005</text>
+<text x="325" y="773.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">Khám phá danh mục và thông tin công bố</text>
+<polyline points="305,395 35,395 35,890 65,890" fill="none" stroke="black" stroke-width="2"/>
+<rect x="65.0" y="840.0" width="520" height="100" rx="10" fill="white" stroke="black" stroke-width="2"/>
+<text x="325" y="877.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">UC-006</text>
+<text x="325" y="903.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">Tìm kiếm và thu hẹp sản phẩm</text>
+<polyline points="305,395 35,395 35,1020 65,1020" fill="none" stroke="black" stroke-width="2"/>
+<rect x="65.0" y="970.0" width="520" height="100" rx="10" fill="white" stroke="black" stroke-width="2"/>
+<text x="325" y="1007.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">UC-007</text>
+<text x="325" y="1033.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">Xem chi tiết và chọn biến thể</text>
+<polyline points="1200,225 1200,270 895,270 895,315" fill="none" stroke="black" stroke-width="2"/>
+<rect x="635.0" y="315.0" width="520" height="80" rx="14" fill="#e0f2fe" stroke="black" stroke-width="2"/>
+<text x="895" y="355.0" font-family="Segoe UI,sans-serif" font-size="24" font-weight="700" text-anchor="middle" dominant-baseline="central">Không gian khách hàng</text>
+<polyline points="895,395 625,395 625,500 655,500" fill="none" stroke="black" stroke-width="2"/>
+<rect x="655.0" y="450.0" width="520" height="100" rx="10" fill="white" stroke="black" stroke-width="2"/>
+<text x="915" y="487.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">UC-003</text>
+<text x="915" y="513.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">Đăng xuất phiên hiện tại</text>
+<polyline points="895,395 625,395 625,630 655,630" fill="none" stroke="black" stroke-width="2"/>
+<rect x="655.0" y="580.0" width="520" height="100" rx="10" fill="white" stroke="black" stroke-width="2"/>
+<text x="915" y="617.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">UC-004</text>
+<text x="915" y="643.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">Quản lý hồ sơ và địa chỉ hiện hành</text>
+<polyline points="895,395 625,395 625,760 655,760" fill="none" stroke="black" stroke-width="2"/>
+<rect x="655.0" y="710.0" width="520" height="100" rx="10" fill="white" stroke="black" stroke-width="2"/>
+<text x="915" y="747.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">UC-008</text>
+<text x="915" y="773.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">Quản lý giỏ theo SKU</text>
+<polyline points="895,395 625,395 625,890 655,890" fill="none" stroke="black" stroke-width="2"/>
+<rect x="655.0" y="840.0" width="520" height="100" rx="10" fill="white" stroke="black" stroke-width="2"/>
+<text x="915" y="877.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">UC-009</text>
+<text x="915" y="903.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">Xem báo giá và xét mã ưu đãi core</text>
+<polyline points="895,395 625,395 625,1020 655,1020" fill="none" stroke="black" stroke-width="2"/>
+<rect x="655.0" y="970.0" width="520" height="100" rx="10" fill="white" stroke="black" stroke-width="2"/>
+<text x="915" y="1007.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">UC-010</text>
+<text x="915" y="1033.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">Checkout và xác nhận tạo đơn</text>
+<polyline points="895,395 625,395 625,1150 655,1150" fill="none" stroke="black" stroke-width="2"/>
+<rect x="655.0" y="1100.0" width="520" height="100" rx="10" fill="white" stroke="black" stroke-width="2"/>
+<text x="915" y="1137.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">UC-011</text>
+<text x="915" y="1163.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">Thanh toán online mô phỏng</text>
+<polyline points="895,395 625,395 625,1280 655,1280" fill="none" stroke="black" stroke-width="2"/>
+<rect x="655.0" y="1230.0" width="520" height="100" rx="10" fill="white" stroke="black" stroke-width="2"/>
+<text x="915" y="1267.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">UC-012</text>
+<text x="915" y="1293.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">Xem lịch sử đơn của tài khoản</text>
+<polyline points="895,395 625,395 625,1410 655,1410" fill="none" stroke="black" stroke-width="2"/>
+<rect x="655.0" y="1360.0" width="520" height="100" rx="10" fill="white" stroke="black" stroke-width="2"/>
+<text x="915" y="1397.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">UC-013</text>
+<text x="915" y="1423.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">Theo dõi chi tiết và tiến độ đơn</text>
+<polyline points="895,395 625,395 625,1540 655,1540" fill="none" stroke="black" stroke-width="2"/>
+<rect x="655.0" y="1490.0" width="520" height="100" rx="10" fill="white" stroke="black" stroke-width="2"/>
+<text x="915" y="1527.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">UC-017</text>
+<text x="915" y="1553.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">Yêu cầu hủy và xác minh kết quả</text>
+<polyline points="895,395 625,395 625,1670 655,1670" fill="none" stroke="black" stroke-width="2"/>
+<rect x="655.0" y="1620.0" width="520" height="100" rx="10" fill="white" stroke="black" stroke-width="2"/>
+<text x="915" y="1657.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">UC-018</text>
+<text x="915" y="1683.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">Xét trả hàng và ghi lựa chọn đổi core</text>
+<polyline points="895,395 625,395 625,1800 655,1800" fill="none" stroke="black" stroke-width="2"/>
+<rect x="655.0" y="1750.0" width="520" height="100" rx="10" fill="white" stroke="black" stroke-width="2"/>
+<text x="915" y="1787.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">UC-027</text>
+<text x="915" y="1813.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">Xử lý phản ánh tranh lệch giao nhận</text>
+<polyline points="1200,225 1200,270 1485,270 1485,315" fill="none" stroke="black" stroke-width="2"/>
+<rect x="1225.0" y="315.0" width="520" height="80" rx="14" fill="#e0f2fe" stroke="black" stroke-width="2"/>
+<text x="1485" y="355.0" font-family="Segoe UI,sans-serif" font-size="24" font-weight="700" text-anchor="middle" dominant-baseline="central">Vận hành theo nhiệm vụ</text>
+<polyline points="1485,395 1215,395 1215,500 1245,500" fill="none" stroke="black" stroke-width="2"/>
+<rect x="1245.0" y="450.0" width="520" height="100" rx="10" fill="white" stroke="black" stroke-width="2"/>
+<text x="1505" y="487.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">UC-014</text>
+<text x="1505" y="513.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">Quản lý sản phẩm và nội dung công bố</text>
+<polyline points="1485,395 1215,395 1215,630 1245,630" fill="none" stroke="black" stroke-width="2"/>
+<rect x="1245.0" y="580.0" width="520" height="100" rx="10" fill="white" stroke="black" stroke-width="2"/>
+<text x="1505" y="617.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">UC-015</text>
+<text x="1505" y="643.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">Tiếp nhận, bàn giao việc và xử lý đơn</text>
+<polyline points="1485,395 1215,395 1215,760 1245,760" fill="none" stroke="black" stroke-width="2"/>
+<rect x="1245.0" y="710.0" width="520" height="100" rx="10" fill="white" stroke="black" stroke-width="2"/>
+<text x="1505" y="747.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">UC-016</text>
+<text x="1505" y="773.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">Chuẩn bị và bàn giao hàng</text>
+<polyline points="1485,395 1215,395 1215,890 1245,890" fill="none" stroke="black" stroke-width="2"/>
+<rect x="1245.0" y="840.0" width="520" height="100" rx="10" fill="white" stroke="black" stroke-width="2"/>
+<text x="1505" y="877.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">UC-017</text>
+<text x="1505" y="903.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">Yêu cầu hủy và xác minh kết quả</text>
+<polyline points="1485,395 1215,395 1215,1020 1245,1020" fill="none" stroke="black" stroke-width="2"/>
+<rect x="1245.0" y="970.0" width="520" height="100" rx="10" fill="white" stroke="black" stroke-width="2"/>
+<text x="1505" y="1007.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">UC-018</text>
+<text x="1505" y="1033.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">Xét trả hàng và ghi lựa chọn đổi core</text>
+<polyline points="1485,395 1215,395 1215,1150 1245,1150" fill="none" stroke="black" stroke-width="2"/>
+<rect x="1245.0" y="1100.0" width="520" height="100" rx="10" fill="white" stroke="black" stroke-width="2"/>
+<text x="1505" y="1137.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">UC-019</text>
+<text x="1505" y="1163.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">Xét duyệt và hoàn tiền mô phỏng</text>
+<polyline points="1485,395 1215,395 1215,1280 1245,1280" fill="none" stroke="black" stroke-width="2"/>
+<rect x="1245.0" y="1230.0" width="520" height="100" rx="10" fill="white" stroke="black" stroke-width="2"/>
+<text x="1505" y="1267.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">UC-020</text>
+<text x="1505" y="1293.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">Nhận kho và kiểm nhận hàng</text>
+<polyline points="1485,395 1215,395 1215,1410 1245,1410" fill="none" stroke="black" stroke-width="2"/>
+<rect x="1245.0" y="1360.0" width="520" height="100" rx="10" fill="white" stroke="black" stroke-width="2"/>
+<text x="1505" y="1397.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">UC-021</text>
+<text x="1505" y="1423.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">Kiểm kê và điều chỉnh tồn có kiểm soát</text>
+<polyline points="1485,395 1215,395 1215,1540 1245,1540" fill="none" stroke="black" stroke-width="2"/>
+<rect x="1245.0" y="1490.0" width="520" height="100" rx="10" fill="white" stroke="black" stroke-width="2"/>
+<text x="1505" y="1527.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">UC-022</text>
+<text x="1505" y="1553.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">Khuyến mãi và mã ưu đãi core</text>
+<polyline points="1485,395 1215,395 1215,1670 1245,1670" fill="none" stroke="black" stroke-width="2"/>
+<rect x="1245.0" y="1620.0" width="520" height="100" rx="10" fill="white" stroke="black" stroke-width="2"/>
+<text x="1505" y="1657.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">UC-023</text>
+<text x="1505" y="1683.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">Đối soát giao dịch tiền và COD</text>
+<polyline points="1485,395 1215,395 1215,1800 1245,1800" fill="none" stroke="black" stroke-width="2"/>
+<rect x="1245.0" y="1750.0" width="520" height="100" rx="10" fill="white" stroke="black" stroke-width="2"/>
+<text x="1505" y="1787.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">UC-024</text>
+<text x="1505" y="1813.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">Thống kê và báo cáo core</text>
+<polyline points="1485,395 1215,395 1215,1930 1245,1930" fill="none" stroke="black" stroke-width="2"/>
+<rect x="1245.0" y="1880.0" width="520" height="100" rx="10" fill="white" stroke="black" stroke-width="2"/>
+<text x="1505" y="1917.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">UC-026</text>
+<text x="1505" y="1943.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">Bán hàng tại quầy dùng chung nguồn</text>
+<polyline points="1485,395 1215,395 1215,2060 1245,2060" fill="none" stroke="black" stroke-width="2"/>
+<rect x="1245.0" y="2010.0" width="520" height="100" rx="10" fill="white" stroke="black" stroke-width="2"/>
+<text x="1505" y="2047.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">UC-027</text>
+<text x="1505" y="2073.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">Xử lý phản ánh tranh lệch giao nhận</text>
+<polyline points="1200,225 1200,270 2075,270 2075,315" fill="none" stroke="black" stroke-width="2"/>
+<rect x="1815.0" y="315.0" width="520" height="80" rx="14" fill="#e0f2fe" stroke="black" stroke-width="2"/>
+<text x="2075" y="355.0" font-family="Segoe UI,sans-serif" font-size="24" font-weight="700" text-anchor="middle" dominant-baseline="central">Quản trị kỹ thuật</text>
+<polyline points="2075,395 1805,395 1805,500 1835,500" fill="none" stroke="black" stroke-width="2"/>
+<rect x="1835.0" y="450.0" width="520" height="100" rx="10" fill="white" stroke="black" stroke-width="2"/>
+<text x="2095" y="487.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">UC-025</text>
+<text x="2095" y="513.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">Quản trị nhân viên và tập quyền</text>
+<polyline points="2075,395 1805,395 1805,630 1835,630" fill="none" stroke="black" stroke-width="2"/>
+<rect x="1835.0" y="580.0" width="520" height="100" rx="10" fill="white" stroke="black" stroke-width="2"/>
+<text x="2095" y="617.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">UC-003</text>
+<text x="2095" y="643.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">Đăng xuất phiên hiện tại</text>
+<text x="1200.0" y="2266.0" font-family="Segoe UI,sans-serif" font-size="21" font-weight="400" text-anchor="middle" dominant-baseline="central">Cùng một UC có thể mở từ khách hoặc vận hành với action/DTO khác nhau; không gộp quyền vì dùng chung chức năng.</text>
+<text x="1200.0" y="2294.0" font-family="Segoe UI,sans-serif" font-size="21" font-weight="400" text-anchor="middle" dominant-baseline="central">Đăng xuất là utility cho mọi phiên; public catalogue cho cả6 role. Khu kỹ thuật không có nút nghiệp vụ mặc định.</text>
+<text x="1200.0" y="2370.0" font-family="Segoe UI,sans-serif" font-size="20" font-weight="400" text-anchor="middle" dominant-baseline="central">Dashboard/export/full exchange/PO/media/stacking đã hoãn không xuất hiện như chức năng core đã có.</text>
+</svg>

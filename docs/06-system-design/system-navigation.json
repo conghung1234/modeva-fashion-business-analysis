@@ -1,0 +1,1011 @@
+{
+  "version": "0.1",
+  "evidence_type": "Simulated",
+  "status": "Draft-Proposed",
+  "zones": [
+    {
+      "id": "public",
+      "label": "Cửa hàng công khai",
+      "roles": [
+        "Guest",
+        "Customer",
+        "Admin",
+        "Store Manager",
+        "Sales Staff",
+        "Warehouse Staff"
+      ],
+      "uc": [
+        "UC-001",
+        "UC-002",
+        "UC-005",
+        "UC-006",
+        "UC-007"
+      ]
+    },
+    {
+      "id": "account",
+      "label": "Không gian khách hàng",
+      "roles": [
+        "Guest",
+        "Customer"
+      ],
+      "uc": [
+        "UC-003",
+        "UC-004",
+        "UC-008",
+        "UC-009",
+        "UC-010",
+        "UC-011",
+        "UC-012",
+        "UC-013",
+        "UC-017",
+        "UC-018",
+        "UC-027"
+      ]
+    },
+    {
+      "id": "operations",
+      "label": "Vận hành theo nhiệm vụ",
+      "roles": [
+        "Store Manager",
+        "Sales Staff",
+        "Warehouse Staff"
+      ],
+      "uc": [
+        "UC-014",
+        "UC-015",
+        "UC-016",
+        "UC-017",
+        "UC-018",
+        "UC-019",
+        "UC-020",
+        "UC-021",
+        "UC-022",
+        "UC-023",
+        "UC-024",
+        "UC-026",
+        "UC-027"
+      ]
+    },
+    {
+      "id": "technical",
+      "label": "Quản trị kỹ thuật",
+      "roles": [
+        "Admin",
+        "Store Manager"
+      ],
+      "uc": [
+        "UC-025",
+        "UC-003"
+      ]
+    }
+  ],
+  "order_state": {
+    "size": [
+      2500,
+      1380
+    ],
+    "positions": {
+      "Pending": [
+        320,
+        300
+      ],
+      "Confirmed": [
+        880,
+        300
+      ],
+      "Processing": [
+        1440,
+        300
+      ],
+      "Shipping": [
+        2000,
+        300
+      ],
+      "Cancelled": [
+        320,
+        850
+      ],
+      "Returned": [
+        880,
+        850
+      ],
+      "Completed": [
+        1440,
+        850
+      ],
+      "Delivered": [
+        2000,
+        850
+      ]
+    },
+    "routes": {
+      "T01": {
+        "points": [
+          [
+            465,
+            300
+          ],
+          [
+            735,
+            300
+          ]
+        ],
+        "at": [
+          600,
+          260
+        ]
+      },
+      "T02": {
+        "points": [
+          [
+            1025,
+            300
+          ],
+          [
+            1295,
+            300
+          ]
+        ],
+        "at": [
+          1160,
+          260
+        ]
+      },
+      "T03": {
+        "points": [
+          [
+            1585,
+            300
+          ],
+          [
+            1855,
+            300
+          ]
+        ],
+        "at": [
+          1720,
+          260
+        ]
+      },
+      "T04": {
+        "points": [
+          [
+            2000,
+            345
+          ],
+          [
+            2000,
+            805
+          ]
+        ],
+        "at": [
+          2070,
+          580
+        ]
+      },
+      "T05": {
+        "points": [
+          [
+            1855,
+            850
+          ],
+          [
+            1585,
+            850
+          ]
+        ],
+        "at": [
+          1720,
+          810
+        ]
+      },
+      "T06": {
+        "points": [
+          [
+            320,
+            345
+          ],
+          [
+            320,
+            805
+          ]
+        ],
+        "at": [
+          245,
+          580
+        ]
+      },
+      "T07": {
+        "points": [
+          [
+            880,
+            345
+          ],
+          [
+            880,
+            600
+          ],
+          [
+            430,
+            600
+          ],
+          [
+            430,
+            805
+          ]
+        ],
+        "at": [
+          640,
+          560
+        ]
+      },
+      "T08": {
+        "points": [
+          [
+            1440,
+            345
+          ],
+          [
+            1440,
+            510
+          ],
+          [
+            100,
+            510
+          ],
+          [
+            100,
+            850
+          ],
+          [
+            175,
+            850
+          ]
+        ],
+        "at": [
+          1100,
+          470
+        ]
+      },
+      "T09": {
+        "points": [
+          [
+            2000,
+            895
+          ],
+          [
+            2000,
+            1160
+          ],
+          [
+            880,
+            1160
+          ],
+          [
+            880,
+            895
+          ]
+        ],
+        "at": [
+          1500,
+          1200
+        ]
+      },
+      "T10": {
+        "points": [
+          [
+            1295,
+            850
+          ],
+          [
+            1025,
+            850
+          ]
+        ],
+        "at": [
+          1160,
+          810
+        ]
+      },
+      "T11": {
+        "points": [
+          [
+            2145,
+            300
+          ],
+          [
+            2330,
+            300
+          ],
+          [
+            2330,
+            1050
+          ],
+          [
+            1000,
+            1050
+          ],
+          [
+            1000,
+            895
+          ]
+        ],
+        "at": [
+          2250,
+          750
+        ]
+      },
+      "T12": {
+        "points": [
+          [
+            1540,
+            345
+          ],
+          [
+            1540,
+            650
+          ],
+          [
+            1900,
+            650
+          ],
+          [
+            1900,
+            805
+          ]
+        ],
+        "at": [
+          1740,
+          610
+        ]
+      }
+    }
+  },
+  "views": {
+    "screen-flow": {
+      "title": "MODEVA — Screen Flow web core",
+      "size": [
+        2220,
+        1700
+      ],
+      "nodes": [
+        {
+          "id": "catalogue",
+          "label": "Danh mục / tìm kiếm",
+          "at": [
+            280,
+            270
+          ],
+          "box": [
+            390,
+            90
+          ],
+          "uc": "UC-005",
+          "related_uc": [
+            "UC-006"
+          ]
+        },
+        {
+          "id": "product",
+          "label": "Chi tiết / size-màu",
+          "at": [
+            820,
+            270
+          ],
+          "box": [
+            390,
+            90
+          ],
+          "uc": "UC-007"
+        },
+        {
+          "id": "cart",
+          "label": "Giỏ nháp",
+          "at": [
+            1360,
+            270
+          ],
+          "box": [
+            390,
+            90
+          ],
+          "uc": "UC-008"
+        },
+        {
+          "id": "quote",
+          "label": "Báo giá / mã core",
+          "at": [
+            1900,
+            270
+          ],
+          "box": [
+            390,
+            90
+          ],
+          "uc": "UC-009"
+        },
+        {
+          "id": "checkout",
+          "label": "Checkout / consent",
+          "at": [
+            1900,
+            590
+          ],
+          "box": [
+            390,
+            90
+          ],
+          "uc": "UC-010"
+        },
+        {
+          "id": "payment",
+          "label": "Thanh toán MOCK",
+          "at": [
+            1360,
+            590
+          ],
+          "box": [
+            390,
+            90
+          ],
+          "uc": "UC-011"
+        },
+        {
+          "id": "timeline",
+          "label": "Chi tiết đơn / tra ý định mua",
+          "at": [
+            820,
+            590
+          ],
+          "box": [
+            390,
+            90
+          ],
+          "uc": "UC-013",
+          "related_uc": [
+            "UC-010"
+          ]
+        },
+        {
+          "id": "aftersales",
+          "label": "Yêu cầu hủy / trả / phản ánh",
+          "at": [
+            280,
+            590
+          ],
+          "box": [
+            390,
+            90
+          ],
+          "uc": "UC-018",
+          "related_uc": [
+            "UC-017",
+            "UC-027"
+          ]
+        },
+        {
+          "id": "orderwork",
+          "label": "Tiếp nhận / phân công / đơn",
+          "at": [
+            280,
+            1080
+          ],
+          "box": [
+            390,
+            90
+          ],
+          "uc": "UC-015"
+        },
+        {
+          "id": "fulfillment",
+          "label": "Soạn / bàn giao",
+          "at": [
+            820,
+            1080
+          ],
+          "box": [
+            390,
+            90
+          ],
+          "uc": "UC-016"
+        },
+        {
+          "id": "cancel",
+          "label": "Xét hủy",
+          "at": [
+            1360,
+            1080
+          ],
+          "box": [
+            390,
+            90
+          ],
+          "uc": "UC-017"
+        },
+        {
+          "id": "returncase",
+          "label": "Nhận kiểm / xét trả",
+          "at": [
+            1900,
+            1080
+          ],
+          "box": [
+            390,
+            90
+          ],
+          "uc": "UC-018",
+          "related_uc": [
+            "UC-020"
+          ]
+        },
+        {
+          "id": "receiving",
+          "label": "Nhập hàng",
+          "at": [
+            280,
+            1430
+          ],
+          "box": [
+            390,
+            90
+          ],
+          "uc": "UC-020"
+        },
+        {
+          "id": "count",
+          "label": "Kiểm kê / điều chỉnh",
+          "at": [
+            820,
+            1430
+          ],
+          "box": [
+            390,
+            90
+          ],
+          "uc": "UC-021"
+        },
+        {
+          "id": "refund",
+          "label": "Duyệt / hoàn MOCK",
+          "at": [
+            1360,
+            1430
+          ],
+          "box": [
+            390,
+            90
+          ],
+          "uc": "UC-019"
+        },
+        {
+          "id": "report",
+          "label": "Đối soát / thống kê",
+          "at": [
+            1900,
+            1430
+          ],
+          "box": [
+            390,
+            90
+          ],
+          "uc": "UC-024",
+          "related_uc": [
+            "UC-023"
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "source": "catalogue",
+          "target": "product",
+          "label": "",
+          "points": null,
+          "label_at": null
+        },
+        {
+          "source": "product",
+          "target": "cart",
+          "label": "",
+          "points": null,
+          "label_at": null
+        },
+        {
+          "source": "cart",
+          "target": "quote",
+          "label": "",
+          "points": null,
+          "label_at": null
+        },
+        {
+          "source": "quote",
+          "target": "checkout",
+          "label": "Đọc lại tổng",
+          "points": [
+            [
+              1900,
+              315
+            ],
+            [
+              1900,
+              545
+            ]
+          ],
+          "label_at": [
+            2070,
+            430
+          ]
+        },
+        {
+          "source": "checkout",
+          "target": "payment",
+          "label": "Online mock",
+          "points": null,
+          "label_at": null
+        },
+        {
+          "source": "payment",
+          "target": "timeline",
+          "label": "Kết quả có nguồn",
+          "points": null,
+          "label_at": null
+        },
+        {
+          "source": "timeline",
+          "target": "aftersales",
+          "label": "Own / proof",
+          "points": null,
+          "label_at": null
+        },
+        {
+          "source": "checkout",
+          "target": "timeline",
+          "label": "COD / intent chưa rõ",
+          "points": [
+            [
+              1900,
+              635
+            ],
+            [
+              1900,
+              785
+            ],
+            [
+              820,
+              785
+            ],
+            [
+              820,
+              635
+            ]
+          ],
+          "label_at": [
+            1380,
+            755
+          ]
+        },
+        {
+          "source": "orderwork",
+          "target": "fulfillment",
+          "label": "",
+          "points": null,
+          "label_at": null
+        },
+        {
+          "source": "fulfillment",
+          "target": "cancel",
+          "label": "Nếu cần hủy",
+          "points": null,
+          "label_at": null
+        },
+        {
+          "source": "cancel",
+          "target": "returncase",
+          "label": "Đã ra shop: xét hậu mãi",
+          "points": null,
+          "label_at": null
+        },
+        {
+          "source": "receiving",
+          "target": "count",
+          "label": "Hàng/mốc liên quan",
+          "points": null,
+          "label_at": null
+        },
+        {
+          "source": "returncase",
+          "target": "refund",
+          "label": "Đề nghị riêng",
+          "points": [
+            [
+              1900,
+              1125
+            ],
+            [
+              1900,
+              1260
+            ],
+            [
+              1360,
+              1260
+            ],
+            [
+              1360,
+              1385
+            ]
+          ],
+          "label_at": [
+            1620,
+            1220
+          ]
+        },
+        {
+          "source": "refund",
+          "target": "report",
+          "label": "Nguồn/posting riêng",
+          "points": null,
+          "label_at": null
+        }
+      ],
+      "notes": [
+        "Phần trên: mua hàng; phần dưới: vận hành. Các đường cần đúng quyền từng action, không role chung.",
+        "Hủy/trả/phản ánh là form riêng theo case. Không tự paid/Cancelled/Returned từ thao tác UI."
+      ]
+    },
+    "navigation-flow": {
+      "title": "MODEVA — Navigation Flow và ranh giới quyền",
+      "size": [
+        1900,
+        1290
+      ],
+      "nodes": [
+        {
+          "id": "entry",
+          "label": "URL / menu / deep link",
+          "at": [
+            320,
+            260
+          ],
+          "box": [
+            390,
+            90
+          ],
+          "uc": null
+        },
+        {
+          "id": "classify",
+          "label": "Xác định public / cần proof",
+          "at": [
+            950,
+            260
+          ],
+          "box": [
+            390,
+            90
+          ],
+          "uc": null
+        },
+        {
+          "id": "identity",
+          "label": "Phiên hiệu lực / proof Guest",
+          "at": [
+            1580,
+            260
+          ],
+          "box": [
+            390,
+            90
+          ],
+          "uc": null
+        },
+        {
+          "id": "public",
+          "label": "DTO công khai",
+          "at": [
+            320,
+            630
+          ],
+          "box": [
+            390,
+            90
+          ],
+          "uc": null
+        },
+        {
+          "id": "guard",
+          "label": "Server kiểm action/object/field/mốc",
+          "at": [
+            950,
+            630
+          ],
+          "box": [
+            390,
+            90
+          ],
+          "uc": null
+        },
+        {
+          "id": "denied",
+          "label": "Deny / xác thực lại an toàn",
+          "at": [
+            1580,
+            630
+          ],
+          "box": [
+            390,
+            90
+          ],
+          "uc": null
+        },
+        {
+          "id": "workspace",
+          "label": "Đúng workspace / chức năng",
+          "at": [
+            320,
+            1030
+          ],
+          "box": [
+            390,
+            90
+          ],
+          "uc": null
+        },
+        {
+          "id": "known",
+          "label": "Known / rejected / unknown",
+          "at": [
+            950,
+            1030
+          ],
+          "box": [
+            390,
+            90
+          ],
+          "uc": null
+        },
+        {
+          "id": "pending",
+          "label": "Tra cùng nguồn/intent, kiểm lại quyền",
+          "at": [
+            1580,
+            1030
+          ],
+          "box": [
+            390,
+            90
+          ],
+          "uc": null
+        }
+      ],
+      "edges": [
+        {
+          "source": "entry",
+          "target": "classify",
+          "label": "",
+          "points": null,
+          "label_at": null
+        },
+        {
+          "source": "classify",
+          "target": "identity",
+          "label": "Cần proof",
+          "points": null,
+          "label_at": null
+        },
+        {
+          "source": "classify",
+          "target": "public",
+          "label": "Public",
+          "points": [
+            [
+              950,
+              305
+            ],
+            [
+              950,
+              420
+            ],
+            [
+              320,
+              420
+            ],
+            [
+              320,
+              585
+            ]
+          ],
+          "label_at": [
+            620,
+            385
+          ]
+        },
+        {
+          "source": "identity",
+          "target": "guard",
+          "label": "Proof hợp lệ",
+          "points": [
+            [
+              1580,
+              305
+            ],
+            [
+              1580,
+              450
+            ],
+            [
+              950,
+              450
+            ],
+            [
+              950,
+              585
+            ]
+          ],
+          "label_at": [
+            1250,
+            415
+          ]
+        },
+        {
+          "source": "identity",
+          "target": "denied",
+          "label": "Thiếu/hết hiệu lực",
+          "points": null,
+          "label_at": null
+        },
+        {
+          "source": "guard",
+          "target": "workspace",
+          "label": "Đủ điều kiện",
+          "points": [
+            [
+              950,
+              675
+            ],
+            [
+              950,
+              820
+            ],
+            [
+              320,
+              820
+            ],
+            [
+              320,
+              985
+            ]
+          ],
+          "label_at": [
+            600,
+            785
+          ]
+        },
+        {
+          "source": "guard",
+          "target": "denied",
+          "label": "Không đủ / policy thiếu",
+          "points": null,
+          "label_at": null
+        },
+        {
+          "source": "workspace",
+          "target": "known",
+          "label": "Read / mutation có guard",
+          "points": null,
+          "label_at": null
+        },
+        {
+          "source": "known",
+          "target": "pending",
+          "label": "Chưa rõ: giữ tham chiếu",
+          "points": null,
+          "label_at": null
+        }
+      ],
+      "notes": [
+        "Đổi ID / URL trực tiếp vẫn kiểm server; ẩn menu không là kiểm quyền. Admin kỹ thuật không tự vào nghiệp vụ.",
+        "Public không cần login; Guest checkout/tra đơn cần proof/policy. Unknown giữ việc chờ, không gửi mutation mới."
+      ]
+    }
+  }
+}
