@@ -4,6 +4,7 @@
 
 ## Xem sơ đồ
 
+- [database-overview SVG](database-overview.svg) · [PNG](database-overview.png) · [Mermaid](database-overview.mmd)
 - [identity-catalogue SVG](identity-catalogue.svg) · [PNG](identity-catalogue.png) · [Mermaid](identity-catalogue.mmd)
 - [orders SVG](orders.svg) · [PNG](orders.png) · [Mermaid](orders.mmd)
 - [inventory SVG](inventory.svg) · [PNG](inventory.png) · [Mermaid](inventory.mmd)
@@ -14,7 +15,7 @@
 
 ## Cách đọc quan hệ
 
-ERD gồm4 view bổ sung, không phải4 database; cùng collection xuất hiện lại theo ID để đọc rõ. Multiplicity nằm sát endpoint: `1`, `0..1`, `0..*`, `1..*`; quan hệ ghi đường ref/ý nghĩa. Một số đường nhấn quan hệ logic qua skuId hoặc quan hệ ngược, không phải mọi đường là field ObjectId trực tiếp tới `_id` của hộp bên cạnh. Hình chỉ chọn liên kết chính; register dưới đây resolve tất cả Ref path theo dictionary. Bản thân Ref/unique index không cấp quyền, tạo join hoặc bảo vệ snapshot.
+ERD gồm1 tổng quan12 collection/10 quan hệ và4 view chi tiết phủ24 collection, cùng một database thiết kế; cùng collection xuất hiện lại theo ID để đọc rõ. Multiplicity nằm sát endpoint: `1`, `0..1`, `0..*`, `1..*`; quan hệ ghi đường ref/ý nghĩa. Một số đường nhấn quan hệ logic qua skuId hoặc quan hệ ngược, không phải mọi đường là field ObjectId trực tiếp tới `_id` của hộp bên cạnh. Hình chỉ chọn liên kết chính; register dưới đây resolve tất cả Ref path theo dictionary. Bản thân Ref/unique index không cấp quyền, tạo join hoặc bảo vệ snapshot.
 
 ## Register mọi Ref path (không gồm actorId chung)
 

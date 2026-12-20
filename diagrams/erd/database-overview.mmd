@@ -1,0 +1,69 @@
+%% Generated selected ERD from JSON; PNG/SVG drawn by repository renderer.
+erDiagram
+  customers {
+    ObjectId _id PK
+    ObjectId_ userId
+  }
+  orders {
+    ObjectId _id PK
+    ObjectId_ customerId
+    ObjectId requestId
+  }
+  payments {
+    ObjectId _id PK
+    ObjectId orderId
+    enum sourceState
+  }
+  products {
+    ObjectId _id PK
+    ObjectId__ categoryIds
+  }
+  skus {
+    ObjectId _id PK
+    ObjectId productId
+    String code
+  }
+  refunds {
+    ObjectId _id PK
+    ObjectId paymentId
+    ObjectId_ returnCaseId
+  }
+  inventory {
+    ObjectId _id PK
+    ObjectId skuId
+    Qty q
+    Qty r
+  }
+  stockReservations {
+    ObjectId _id PK
+    ObjectId orderId
+    ObjectId skuId
+  }
+  returnCases {
+    ObjectId _id PK
+    ObjectId orderId
+  }
+  stockDocuments {
+    ObjectId _id PK
+    String_ sourceReceiptKey
+  }
+  stockMovements {
+    ObjectId _id PK
+    ObjectId_ documentId
+    ObjectId_ reservationId
+  }
+  moneyEvents {
+    ObjectId _id PK
+    ObjectId paymentId
+    ObjectId_ refundId
+  }
+  customers |o--o{ orders : "orders.customerId"
+  orders ||--o{ payments : "payments.orderId"
+  products ||--o{ skus : "skus.productId"
+  payments ||--o{ refunds : "refunds.paymentId"
+  skus ||--o{ stockReservations : "stockReservations.skuId"
+  skus ||--o| inventory : "inventory.skuId UNIQUE"
+  returnCases |o--o{ refunds : "refunds.returnCaseId"
+  stockDocuments |o--o{ stockMovements : "stockMovements.documentId"
+  stockReservations |o--o{ stockMovements : "reservationId"
+  payments ||--o{ moneyEvents : "moneyEvents.paymentId"

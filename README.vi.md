@@ -1,6 +1,6 @@
-# MODEVA — Website thời trang và quản lý cửa hàng
+# MODEVA — Fashion Commerce & Store Operations
 
-Dự án **mô phỏng phục vụ học tập và portfolio Business Analyst**, dành cho một cửa hàng thời trang Việt Nam bán online và tại cửa hàng. MODEVA kết nối hành trình mua hàng với vận hành đơn và nguồn tồn chung theo size/màu.
+Dự án **mô phỏng phục vụ học tập và portfolio Developer Intern + Business Analyst Intern**, dành cho một cửa hàng thời trang Việt Nam bán online và tại cửa hàng. MODEVA kết nối hành trình mua hàng với vận hành đơn và nguồn tồn chung theo size/màu.
 
 [English](README.md) · [Tiến độ](PROGRESS.md) · [Điểm tiếp tục](NEXT_STEPS.md)
 
@@ -52,6 +52,14 @@ Yêu cầu còn Proposed/Needs clarification, 24 OQ chưa đóng. Ngưỡng hi�
 
 
 Bổ sung UML theo mẫu người dùng sau P04-03: [Activity checkout](diagrams/uml/activity/README.md) gồm hai swimlane và toàn bộ nút dừng/kết thúc ở System; [Sequence lịch sử nhập](diagrams/uml/sequence/README.md) gồm một Quản lý + hai Boundary + một Control + một Entity. Use Case chính chuyển thành tổng quan toàn phạm vi có nhãn Planned, vẫn giữ [bản chi tiết13 UC](diagrams/uml/use-cases-details.svg). [Review và giới hạn](docs/project-control/REVIEW_UML_STYLES.md). UC vận hành đã bổ sung ở P04-04; các ví dụ UML chưa hoàn tất toàn Phase6.
+
+## Database diagram
+
+![MODEVA MongoDB database diagram](diagrams/erd/database-overview.png)
+
+Tổng quan mới chọn12 collection/10 quan hệ tham chiếu. [SVG](diagrams/erd/database-overview.svg) · [Mermaid chỉnh sửa](diagrams/erd/database-overview.mmd) · [4 view chi tiết phủ24 collection/79 Ref path](diagrams/erd/README.md). Server phải kiểm tham chiếu; MongoDB không có foreign key SQL tự động. Chỉ thiết kế, chưa tạo database.
+
+Hướng **BA Intern** trình bày yêu cầu, quy trình, rules, quyền và trace. Hướng **Developer Intern** trình bày kiến trúc, MongoDB/data contracts, transaction/retry và kế hoạch Next.js. Hiện có phân tích/thiết kế và công cụ tài liệu; ứng dụng chạy, test sản phẩm và deploy thuộc các mốc sau. [Nhận diện dự án](PROJECT_IDENTITY.md).
 
 ## Phân quyền tách biệt với Admin
 

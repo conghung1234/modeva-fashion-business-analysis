@@ -1,4 +1,4 @@
-# MODEVA — Project Overview
+# MODEVA — Fashion Commerce & Store Operations
 
 | Thuộc tính | Giá trị |
 |---|---|
@@ -11,7 +11,7 @@
 
 ## Mục đích và tính xác thực
 
-MODEVA là cửa hàng thời trang nam/nữ **giả định**, dùng để thực hành toàn bộ SDLC cho portfolio Business Analyst Intern. Không có khách hàng, sổ bán hàng hoặc phỏng vấn thật. Nguồn yêu cầu là [prompt dự án](../project-control/MASTER_PROMPT.txt); giả định bổ sung có mã tại [ASSUMPTIONS.md](../../ASSUMPTIONS.md). Các nguồn công khai dưới đây chỉ xác nhận cách nghiệp vụ có thể vận hành, không chứng minh số liệu của MODEVA.
+MODEVA là cửa hàng thời trang nam/nữ **giả định**, dùng để thực hành toàn bộ SDLC cho portfolio Developer Intern và Business Analyst Intern (định hướng cập nhật theo DEC-094). Không có khách hàng, sổ bán hàng hoặc phỏng vấn thật. Nguồn yêu cầu là [prompt dự án](../project-control/MASTER_PROMPT.txt); giả định bổ sung có mã tại [ASSUMPTIONS.md](../../ASSUMPTIONS.md). Các nguồn công khai dưới đây chỉ xác nhận cách nghiệp vụ có thể vận hành, không chứng minh số liệu của MODEVA.
 
 Cần đánh giá riêng hai loại thành công: (1) chất lượng hồ sơ và phần mềm được kiểm chứng trong môi trường dự án; (2) hiệu quả kinh doanh kỳ vọng cần pilot thật mới xác nhận. Hiện chưa có kết quả thuộc loại (2).
 

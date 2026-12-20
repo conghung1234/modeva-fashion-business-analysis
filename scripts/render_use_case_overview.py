@@ -29,7 +29,7 @@ def generate_overview():
     assert {g['id'] for g in goals if 'Admin' in g['actors']}=={'G23','G24'},'Technical Admin does not inherit business authority'
     assert {r for g in goals for r in g['fr']}=={r['Requirement_ID'] for r in rows if r['Classification']=='FR'}
     c=Canvas(1900,2700,'MODEVA - Use Case tổng quan, mô phỏng Draft/Proposed')
-    c.text(950,45,'MODEVA — Fashion E-commerce & Store Management',30,True)
+    c.text(950,45,'MODEVA — Fashion Commerce & Store Operations',30,True)
     c.text(950,94,'Use Case tổng quan · Mô phỏng / Draft-Proposed · một khung hệ thống',22)
     c.box(950,1390,1240,2500)
     c.text(950,180,'HỆ THỐNG MODEVA',27,True)

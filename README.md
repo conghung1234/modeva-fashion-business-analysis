@@ -1,6 +1,6 @@
-# MODEVA — Fashion E-commerce & Store Management
+# MODEVA — Fashion Commerce & Store Operations
 
-A **simulated Business Analyst portfolio project** for a Vietnamese fashion store selling online and at one physical location. The project connects customer purchases, store operations and shared inventory by size/color.
+A **simulated Developer Intern + Business Analyst Intern portfolio project** for a Vietnamese fashion store selling online and at one physical location. The project connects customer purchases, store operations and shared inventory by size/color.
 
 [Tiếng Việt](README.vi.md) · [Current progress](PROGRESS.md) · [Next steps](NEXT_STEPS.md)
 
@@ -52,6 +52,14 @@ The [core UI handoff](docs/04-requirements-specification/REQUIREMENT_VALIDATION.
 
 
 Additional UML examples requested after P04-03: [checkout activity](diagrams/uml/activity/README.md) with two swimlanes and every stop/final in System, and [receipt-history sequence](diagrams/uml/sequence/README.md) with one Manager actor plus two Boundary, one Control and one Entity. The main Use Case Diagram is now a full-scope overview with Planned goals; [the original13-UC detail](diagrams/uml/use-cases-details.svg) remains available. [Diagram review and limits](docs/project-control/REVIEW_UML_STYLES.md). The operational UC specifications were added in P04-04; Phase6 is not complete.
+
+## Database diagram
+
+![MODEVA MongoDB database diagram](diagrams/erd/database-overview.png)
+
+The overview selects12 collections/10 reference relationships. [SVG](diagrams/erd/database-overview.svg) · [Editable Mermaid](diagrams/erd/database-overview.mmd) · [4 detailed views covering all24 collections/79 Ref paths](diagrams/erd/README.md). References require application checks; no automatic SQL foreign keys. Design only; database not provisioned.
+
+The **BA track** presents requirements, workflows, rules, access boundaries and traceability. The **Developer track** presents architecture, MongoDB/data contracts, transaction/retry design and planned Next.js implementation. Current evidence is analysis/design and documentation tooling; working application, product tests and deployment are future milestones. [Project identity](PROJECT_IDENTITY.md).
 
 ## Roles and access boundaries
 

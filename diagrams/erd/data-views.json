@@ -2,6 +2,396 @@
   "evidence_type": "Simulated",
   "status": "Draft/Proposed",
   "erd_views": {
+    "database-overview": {
+      "title": "MODEVA — Database diagram MongoDB · Tổng quan12 collection tiêu biểu",
+      "size": [
+        2700,
+        1780
+      ],
+      "nodes": [
+        {
+          "name": "customers",
+          "box": [
+            400,
+            300,
+            510,
+            210
+          ],
+          "fields": [
+            "userId"
+          ]
+        },
+        {
+          "name": "orders",
+          "box": [
+            1300,
+            300,
+            510,
+            210
+          ],
+          "fields": [
+            "customerId",
+            "requestId"
+          ]
+        },
+        {
+          "name": "payments",
+          "box": [
+            2200,
+            300,
+            510,
+            210
+          ],
+          "fields": [
+            "orderId",
+            "sourceState"
+          ]
+        },
+        {
+          "name": "products",
+          "box": [
+            400,
+            700,
+            510,
+            210
+          ],
+          "fields": [
+            "categoryIds"
+          ]
+        },
+        {
+          "name": "skus",
+          "box": [
+            1300,
+            700,
+            510,
+            210
+          ],
+          "fields": [
+            "productId",
+            "code"
+          ]
+        },
+        {
+          "name": "refunds",
+          "box": [
+            2200,
+            700,
+            510,
+            210
+          ],
+          "fields": [
+            "paymentId",
+            "returnCaseId"
+          ]
+        },
+        {
+          "name": "inventory",
+          "box": [
+            400,
+            1100,
+            510,
+            210
+          ],
+          "fields": [
+            "skuId",
+            "q",
+            "r"
+          ]
+        },
+        {
+          "name": "stockReservations",
+          "box": [
+            1300,
+            1100,
+            510,
+            210
+          ],
+          "fields": [
+            "orderId",
+            "skuId"
+          ]
+        },
+        {
+          "name": "returnCases",
+          "box": [
+            2200,
+            1100,
+            510,
+            210
+          ],
+          "fields": [
+            "orderId"
+          ]
+        },
+        {
+          "name": "stockDocuments",
+          "box": [
+            400,
+            1500,
+            510,
+            210
+          ],
+          "fields": [
+            "sourceReceiptKey"
+          ]
+        },
+        {
+          "name": "stockMovements",
+          "box": [
+            1300,
+            1500,
+            510,
+            210
+          ],
+          "fields": [
+            "documentId",
+            "reservationId"
+          ]
+        },
+        {
+          "name": "moneyEvents",
+          "box": [
+            2200,
+            1500,
+            510,
+            210
+          ],
+          "fields": [
+            "paymentId",
+            "refundId"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "source": "customers",
+          "target": "orders",
+          "label": "orders.customerId",
+          "source_cardinality": "0..1",
+          "target_cardinality": "0..*",
+          "points": [
+            [
+              655,
+              300
+            ],
+            [
+              1045,
+              300
+            ]
+          ],
+          "at": [
+            850,
+            262
+          ]
+        },
+        {
+          "source": "orders",
+          "target": "payments",
+          "label": "payments.orderId",
+          "source_cardinality": "1",
+          "target_cardinality": "0..*",
+          "points": [
+            [
+              1555,
+              300
+            ],
+            [
+              1945,
+              300
+            ]
+          ],
+          "at": [
+            1750,
+            262
+          ]
+        },
+        {
+          "source": "products",
+          "target": "skus",
+          "label": "skus.productId",
+          "source_cardinality": "1",
+          "target_cardinality": "0..*",
+          "points": [
+            [
+              655,
+              700
+            ],
+            [
+              1045,
+              700
+            ]
+          ],
+          "at": [
+            850,
+            662
+          ]
+        },
+        {
+          "source": "payments",
+          "target": "refunds",
+          "label": "refunds.paymentId",
+          "source_cardinality": "1",
+          "target_cardinality": "0..*",
+          "points": [
+            [
+              2200,
+              405
+            ],
+            [
+              2200,
+              595
+            ]
+          ],
+          "at": [
+            2390,
+            500
+          ]
+        },
+        {
+          "source": "skus",
+          "target": "stockReservations",
+          "label": "stockReservations.skuId",
+          "source_cardinality": "1",
+          "target_cardinality": "0..*",
+          "points": [
+            [
+              1300,
+              805
+            ],
+            [
+              1300,
+              995
+            ]
+          ],
+          "at": [
+            1510,
+            895
+          ]
+        },
+        {
+          "source": "skus",
+          "target": "inventory",
+          "label": "inventory.skuId UNIQUE",
+          "source_cardinality": "1",
+          "target_cardinality": "0..1",
+          "points": [
+            [
+              1160,
+              805
+            ],
+            [
+              1160,
+              915
+            ],
+            [
+              400,
+              915
+            ],
+            [
+              400,
+              995
+            ]
+          ],
+          "at": [
+            760,
+            881
+          ]
+        },
+        {
+          "source": "returnCases",
+          "target": "refunds",
+          "label": "refunds.returnCaseId",
+          "source_cardinality": "0..1",
+          "target_cardinality": "0..*",
+          "points": [
+            [
+              2200,
+              995
+            ],
+            [
+              2200,
+              805
+            ]
+          ],
+          "at": [
+            2390,
+            895
+          ]
+        },
+        {
+          "source": "stockDocuments",
+          "target": "stockMovements",
+          "label": "stockMovements.documentId",
+          "source_cardinality": "0..1",
+          "target_cardinality": "0..*",
+          "points": [
+            [
+              655,
+              1500
+            ],
+            [
+              1045,
+              1500
+            ]
+          ],
+          "at": [
+            850,
+            1462
+          ]
+        },
+        {
+          "source": "stockReservations",
+          "target": "stockMovements",
+          "label": "reservationId",
+          "source_cardinality": "0..1",
+          "target_cardinality": "0..*",
+          "points": [
+            [
+              1300,
+              1205
+            ],
+            [
+              1300,
+              1395
+            ]
+          ],
+          "at": [
+            1480,
+            1300
+          ]
+        },
+        {
+          "source": "payments",
+          "target": "moneyEvents",
+          "label": "moneyEvents.paymentId",
+          "source_cardinality": "1",
+          "target_cardinality": "0..*",
+          "points": [
+            [
+              2455,
+              300
+            ],
+            [
+              2580,
+              300
+            ],
+            [
+              2580,
+              1500
+            ],
+            [
+              2455,
+              1500
+            ]
+          ],
+          "at": [
+            2450,
+            1325
+          ]
+        }
+      ]
+    },
     "identity-catalogue": {
       "title": "ERD MongoDB · Danh tính, danh mục và policy",
       "size": [
