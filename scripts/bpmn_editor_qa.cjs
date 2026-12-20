@@ -10,8 +10,8 @@ const manifest = JSON.parse(fs.readFileSync(path.join(__dirname, 'bpmn-toolchain
 const cache = process.env.MODEVA_BPMN_CACHE || path.join(process.env.LOCALAPPDATA || process.env.HOME, manifest.cache_directory_name);
 const args = process.argv.slice(2);
 const processArg = args.includes('--process') ? args[args.indexOf('--process') + 1] : null;
-const allowed = ['PROC-001', 'PROC-002', 'PROC-003', 'PROC-004', 'PROC-005', 'PROC-006', 'PROC-007', 'PROC-008', 'PROC-009'];
-const published = allowed.filter(pid => fs.existsSync(path.join(root, 'diagrams/bpmn', pid, 'as-is.bpmn')));
+const allowed = Array.from({ length: 12 }, (_, i) => `PROC-${String(i + 1).padStart(3, '0')}`);
+const published = allowed.filter(pid => ['as-is', 'to-be'].some(v => fs.existsSync(path.join(root, 'diagrams/bpmn', pid, v + '.bpmn'))));
 if (processArg && !allowed.includes(processArg)) throw new Error('Unknown process');
 const write = args.includes('--write');
 if (!write && !args.includes('--check')) throw new Error('Choose --write or --check');

@@ -102,8 +102,9 @@ def check(path,require_editor=True):
             'message_flows':len(root.findall('b:collaboration/b:messageFlow',N)),'status':'Passed'}
 
 def main():
-    parser=argparse.ArgumentParser();parser.add_argument('--process',choices=[f'PROC-{n:03}' for n in range(1,10)]);parser.add_argument('--structural-only',action='store_true');args=parser.parse_args()
-    files=sorted((ROOT/'diagrams/bpmn').glob((args.process or 'PROC-00[1-9]')+'/*.bpmn'))
+    allowed={f'PROC-{n:03}' for n in range(1,13)}
+    parser=argparse.ArgumentParser();parser.add_argument('--process',choices=sorted(allowed));parser.add_argument('--structural-only',action='store_true');args=parser.parse_args()
+    files=sorted(p for p in (ROOT/'diagrams/bpmn').glob((args.process or 'PROC-*')+'/*.bpmn') if p.parent.name in allowed)
     assert files,'No published BPMN documents'
     for directory in {p.parent for p in files}:
         assert {p.stem for p in files if p.parent==directory}=={'as-is','to-be'},'Expected exactly AS-IS/TO-BE per process'
