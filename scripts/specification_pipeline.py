@@ -288,7 +288,88 @@ Ma trận có đủ41 FR/46 khái niệm, phần fullscope/conditional vẫn đ�
     return text
 
 
-RENDERERS={'srs':('SRS.md',srs),'frd':('FRD.md',frd),'data':('DATA_DICTIONARY.md',data_dictionary),'crud':('CRUD_MATRIX.md',crud)}
+def load_access(rows):
+    data,functional=load_data(rows);fr={f['id']:f for f in functional['functions']}
+    model=json.loads((OUT/'access-policy.json').read_text(encoding='utf-8'))
+    assert model['evidence_type']=='Simulated' and model['roles']==ROLES
+    actions=model['actions'];codes=[a['code'] for a in actions]
+    assert len(codes)==len(set(codes))
+    assert {rid for a in actions for rid in a['fr']}==set(fr),'Permission actions do not cover41 FR'
+    names={e['name'] for e in data['entities']}
+    for action in actions:
+        assert set(action)=={'code','fr','execution','grants','resources','scope','condition'} and all(action.values())
+        assert set(action['grants'])==set(ROLES) and set(action['grants'].values())<={'D','P','O','W','C','T'}
+        if 'P' in action['grants'].values():assert action['code'] in {'auth.start','catalogue.read_public','stock.query_public','collection.read_public','review.read_public'},'Private action exposed as public entry'
+        for role,grant in action['grants'].items():
+            if grant=='T':assert role=='Admin' and action['code'] in {'account.inspect_scope','staff.manage_identity','role.manage_grant','audit.read_scope'},'Technical capability used as business authority'
+        assert action['execution'] in {'human','system','external_mock'}
+        assert set(action['fr'])<=set(fr) and set(action['resources'])<=names
+        effects={e for rid in action['fr'] for refs in fr[rid]['data'].values() for e in refs}
+        assert set(action['resources'])<=effects,(action['code'],'resource outside linked FR effects')
+        actors={r for rid in action['fr'] for r in fr[rid]['actors']}
+        for role,grant in action['grants'].items():
+            if grant!='D':assert role in actors,(action['code'],'role outside participating actors',role)
+        if action['execution']!='human':assert set(action['grants'].values())=={'D'},'System effect granted directly to app role'
+        if action['code'] in {'refund.approve','refund.execute_mock','inventory.adjust_approve'}:
+            assert all(action['grants'][r]=='D' for r in ['Sales Staff','Warehouse Staff','Customer','Guest'])
+            assert all(action['grants'][r] in {'C','D'} for r in ['Admin','Store Manager'])
+        if action['code'] in {'history.direct_edit','stock.direct_set'}:assert set(action['grants'].values())=={'D'}
+    return model
+
+
+def permissions(rows,system):
+    model=load_access(rows)
+    text=header('Role & Permission Matrix theo hành động/đối tượng','DOC-SPEC-008')+'''## Ý nghĩa và nguồn
+
+**Mô phỏng phục vụ học tập, Proposed.** Sáu role giữ đúng master prompt: Admin, Store Manager, Sales Staff, Warehouse Staff, Customer, Guest. Đây là đề xuất phân quyền mức phân tích, chưa cấp quyền production/khách hàng phê duyệt; OQ-006 về ủy quyền/hạn mức/maker-checker còn mở. Một người có thể nhiều vai trò nhưng không thành hai reviewer độc lập. E05 ORD dùng subset nhiệm vụ của Sales Staff, không thêm role hoặc mặc định mọi Sales được duyệt tiền/kho.
+
+[SRS](SRS.md)/[FRD](FRD.md), [Data Dictionary](DATA_DICTIONARY.md), [CRUD](CRUD_MATRIX.md), catalogue và process là nguồn phân tích. access-policy.json chứa hành động logic, không endpoint/API/route đã có. Actor tham gia FR không có nghĩa được tất cả thao tác FR; CRUD C/U của handler không quyền user sửa trực tiếp field/ledger. Matrix không tự đổi grant của hệ thống chưa triển khai hoặc giải quyết policy còn thiếu.
+
+## Ký hiệu (các ô khác D vẫn cần điều kiện)
+
+| Mã | Phạm vi ý nghĩa |
+|---|---|
+| D | Deny/default: không có quyền trực tiếp; không được suy grant từ role khác hay UI |
+| P | Entry công khai theo action: chỉ bản/field public hoặc bắt đầu flow xác thực; không mở raw entity/đơn/PII/secret |
+| O | Own context đã xác minh (account/session/đơn được chứng minh đúng thiết kế), cùng action và field được phép; biết ID/số điện thoại chưa ownership |
+| W | Tác vụ nhân viên trong phạm vi được giao/đơn vị/field/mốc đã được cấp, không cả kho/tiền/khách hàng theo tên role |
+| C | Candidate conditional: chỉ thực hiện khi policy/capability/ủy quyền/eligibility/mốc/phạm vi và reviewer hợp lệ đã được thống nhất; chưa đủ thì **deny/chờ**, không grant tạm |
+| T | Quản trị kỹ thuật theo capability/phạm vi security/identity được cấp, không tự quyền kinh doanh hoặc tự nâng quyền mình |
+
+Cho phép chỉ khi đồng thời: danh tính/phiên hợp lệ (nếu cần) ∩ role/capability ∩ object/field scope ∩ version/mốc ∩ policy/eligibility/consent ∩ separation-of-duties nếu yêu cầu. Tái kiểm ở server lúc đọc/ghi/tạo-tải file, không chỉ frontend. Không tự chốt cơ chế RBAC/ABAC/package/session hoặc HTTP code ở matrix này.
+
+**Admin kỹ thuật không mặc nhiên duyệt refund/adjustment/giá/export.** Ô C của Admin là ứng viên khi người đó có ủy quyền nghiệp vụ riêng đủ nguồn, không vì mang role Admin. Owner/Admin cùng người không thỏa điều kiện hai người; khi không có reviewer hợp lệ giữ việc/ghi giới hạn, không mượn account. Store Manager cũng không tự mọi hạn mức. Các ô O/W không bỏ kiểm bản/policy hoặc mở quyền toàn thể staff.
+
+System handler/Payment mock/Carrier mock là tác nhân nguồn/thực hiện, không role app thứ bảy. D toàn hàng system nghĩa user không trực tiếp ghi effect; vẫn có thể yêu cầu action khác đủ quyền để handler xử lý. Nguồn mock phải được kiểm tin cậy/đơn/khoản/event theo thiết kế trước ghi, không endpoint public cho client tự gửi thành công.
+
+## Ma trận hành động
+
+Mỗi dòng có trace FR; fullscope/conditional chỉ áp khi chức năng được thực hiện và policy/thiết kế cho phép, không tự bật vì đã có dòng matrix. Chi tiết field/scope/điều kiện nằm sau bảng.
+
+| Hành động logic | FR | Admin | Store Manager | Sales Staff | Warehouse Staff | Customer | Guest | Actor thực hiện |
+|---|---|---|---|---|---|---|---|---|
+'''
+    for action in model['actions']:
+        text+=f'| [{action["code"]}](#action-{action["code"].replace(".","-")}) | {req_links(action["fr"])} | '+' | '.join(action['grants'][r] for r in ROLES)+f' | {action["execution"]} |\n'
+    text+='\n## Phạm vi đối tượng/field và điều kiện từng hành động\n'
+    for action in model['actions']:
+        text+=f'\n<a id="action-{action["code"].replace(".","-")}"></a>\n### {action["code"]}\n\n**Dữ liệu logic liên quan:** {data_links(action["resources"])}.\n\n**Object/field scope:** {action["scope"]}\n\n**Điều kiện/phân tách trách nhiệm:** {action["condition"]}\n'
+    text+='''
+## Kiểm quyền cần thiết khi có sản phẩm (chưa chạy)
+
+- Mỗi action được chọn phải có positive/negative theo role, object của mình/người khác, field nhạy cảm, bản cũ/mốc khác/quyền vừa bị thu; giữ coverage kể cả D. Deny không lộ dữ liệu qua thông báo lỗi hoặc object ID đoán được.
+- Customer/Guest đổi ID order/cart/case/profile/export không được nâng quyền; Guest proof/checkout/persistence chưa rule thì C vẫn deny/chờ thiết kế. Quầy ẩn danh không bịa account/ID để né quota hoặc đẹp KPI.
+- Sales/ORD gửi case/đề nghị refund không approve/execute; Warehouse đếm/nhận/kiểm không tự approve adjustment/hoàn hoặc set tồn. Manager/Admin ô C phải có nguồn quyền và reviewer theo policy, không test bằng cùng người hai account rồi gọi independent.
+- Hủy và giao cùng bản phải loại trừ tác động trái nhau; quyền được cấp lúc đọc không bảo đảm lúc ghi vẫn hợp lệ. Source/ACK/intent không được sửa thành kết quả chỉ để qua permission check.
+- Report và export riêng action/field/mục đích: quyền xem không tự quyền tải; kiểm lại lúc tải, không link public PII. Credential verifier/token không ở response/log/export, audit chỉ dữ liệu cần thiết.
+- Không action direct-edit Audit/MoneyEvent/StockMovement hoặc set balance. Reconcile/correction có operation mới/nguồn/lý do/ủy quyền, không xóa lịch sử để retry.
+
+Đây là yêu cầu kiểm dự kiến/ma trận Draft, không Passed bảo mật/permission/transaction/UAT. Policy/quota/refund/hạn mức/retention/purpose/maker-checker còn OQ như nguồn. Gate8/code và các phần API/DB/UC/AC/TC chi tiết chưa thực hiện; không tự mở P04-03.
+'''
+    return text
+
+
+RENDERERS={'srs':('SRS.md',srs),'frd':('FRD.md',frd),'data':('DATA_DICTIONARY.md',data_dictionary),'crud':('CRUD_MATRIX.md',crud),'permissions':('ROLE_PERMISSION_MATRIX.md',permissions)}
 
 
 def main():

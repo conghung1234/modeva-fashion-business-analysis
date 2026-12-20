@@ -136,7 +136,7 @@ Không mọi entity là persisted record: Report/StockBalance có thể là snap
 <a id="data-rolegrant"></a>
 ### RoleGrant — Cấp/thu role-capability theo phạm vi
 
-**Loại:** operational. **Ràng buộc/lifecycle:** Grant cần đúng thẩm quyền và audit; không self-elevate, owner hai account vẫn một người.
+**Loại:** operational. **Ràng buộc/lifecycle:** Grant cần đúng thẩm quyền và audit; không self-elevate, owner hai account vẫn một người. Guest có thể là context chưa xác thực, không bắt tạo UserAccount/RoleGrant cho mỗi Guest.
 
 **Trace FR:** [FR-029](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-029), [FR-030](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-030), [FR-040](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-040).
 

@@ -1,0 +1,2033 @@
+{
+  "evidence_type": "Simulated",
+  "version": "0.1",
+  "roles": [
+    "Admin",
+    "Store Manager",
+    "Sales Staff",
+    "Warehouse Staff",
+    "Customer",
+    "Guest"
+  ],
+  "actions": [
+    {
+      "code": "auth.start",
+      "fr": [
+        "FR-029",
+        "FR-030"
+      ],
+      "execution": "human",
+      "grants": {
+        "Admin": "P",
+        "Store Manager": "P",
+        "Sales Staff": "P",
+        "Warehouse Staff": "P",
+        "Customer": "P",
+        "Guest": "P"
+      },
+      "resources": [
+        "UserAccount",
+        "RoleGrant"
+      ],
+      "scope": "Entry đăng ký/đăng nhập, không trả verifier/role grant nhạy cảm hoặc cho chọn staff role từ client.",
+      "condition": "Public entry chỉ xác minh danh tính theo thiết kế; tài khoản/phiên/quyền trả về theo nguồn, không grant nhờ request role."
+    },
+    {
+      "code": "auth.end_own_session",
+      "fr": [
+        "FR-029"
+      ],
+      "execution": "human",
+      "grants": {
+        "Admin": "O",
+        "Store Manager": "O",
+        "Sales Staff": "O",
+        "Warehouse Staff": "O",
+        "Customer": "O",
+        "Guest": "D"
+      },
+      "resources": [
+        "UserAccount"
+      ],
+      "scope": "Phiên/tài khoản bản thân đã xác thực, không logout hoặc đọc session người khác.",
+      "condition": "Kết thúc phiên theo cơ chế thiết kế, không log token; tác động server/thu hồi đúng phạm vi, không đổi quyền nghiệp vụ."
+    },
+    {
+      "code": "account.inspect_scope",
+      "fr": [
+        "FR-029",
+        "FR-030"
+      ],
+      "execution": "human",
+      "grants": {
+        "Admin": "T",
+        "Store Manager": "C",
+        "Sales Staff": "O",
+        "Warehouse Staff": "O",
+        "Customer": "O",
+        "Guest": "D"
+      },
+      "resources": [
+        "UserAccount",
+        "RoleGrant"
+      ],
+      "scope": "Admin technical/security scope; Manager staff thuộc quyền; staff/customer chỉ trường account mình được xem.",
+      "condition": "Không expose verifier/token, không raw grant toàn hệ thống; quyền security không suy được duyệt tiền/kho."
+    },
+    {
+      "code": "staff.manage_identity",
+      "fr": [
+        "FR-030"
+      ],
+      "execution": "human",
+      "grants": {
+        "Admin": "T",
+        "Store Manager": "C",
+        "Sales Staff": "D",
+        "Warehouse Staff": "D",
+        "Customer": "D",
+        "Guest": "D"
+      },
+      "resources": [
+        "UserAccount",
+        "Audit"
+      ],
+      "scope": "Danh tính/trạng thái staff trong phạm vi ủy quyền, không tự thêm người vận hành.",
+      "condition": "Tạo/khóa/sửa có nguồn/version/audit và authority; không tự cấp business capability hoặc giả hai account là hai reviewer."
+    },
+    {
+      "code": "role.manage_grant",
+      "fr": [
+        "FR-030"
+      ],
+      "execution": "human",
+      "grants": {
+        "Admin": "T",
+        "Store Manager": "C",
+        "Sales Staff": "D",
+        "Warehouse Staff": "D",
+        "Customer": "D",
+        "Guest": "D"
+      },
+      "resources": [
+        "RoleGrant",
+        "UserAccount",
+        "Audit"
+      ],
+      "scope": "Chỉ6 role gốc và capability/scope đã được quyết định, ORD là subset Sales.",
+      "condition": "Không self-elevate/mặc định Admin được quyền kinh doanh; việc cấp/thu nhạy cảm cần authority/reviewer theo policy OQ-006."
+    },
+    {
+      "code": "profile.read_scope",
+      "fr": [
+        "FR-005",
+        "FR-029"
+      ],
+      "execution": "human",
+      "grants": {
+        "Admin": "C",
+        "Store Manager": "W",
+        "Sales Staff": "W",
+        "Warehouse Staff": "D",
+        "Customer": "O",
+        "Guest": "D"
+      },
+      "resources": [
+        "CustomerProfile",
+        "AddressSnapshot"
+      ],
+      "scope": "Khách own; staff hồ sơ liên quan request/đơn được giao; Admin chỉ hỗ trợ có authority/mục đích.",
+      "condition": "Che field ngoài mục đích; ID/số liên hệ chung không ownership, không raw export hoặc auto-merge."
+    },
+    {
+      "code": "profile.update_current",
+      "fr": [
+        "FR-005",
+        "FR-029"
+      ],
+      "execution": "human",
+      "grants": {
+        "Admin": "C",
+        "Store Manager": "C",
+        "Sales Staff": "W",
+        "Warehouse Staff": "D",
+        "Customer": "O",
+        "Guest": "D"
+      },
+      "resources": [
+        "CustomerProfile",
+        "AddressSnapshot",
+        "Audit"
+      ],
+      "scope": "Dữ liệu hiện hành của mình hoặc khách đã xác nhận trong phần việc; snapshot cũ chỉ đọc.",
+      "condition": "Phải có consent/căn cứ và version; sửa địa chỉ lần này không ghi đè đơn cũ, retention/xóa chưa policy không hard-delete."
+    },
+    {
+      "code": "profile.confirm_link",
+      "fr": [
+        "FR-005"
+      ],
+      "execution": "human",
+      "grants": {
+        "Admin": "C",
+        "Store Manager": "C",
+        "Sales Staff": "W",
+        "Warehouse Staff": "D",
+        "Customer": "O",
+        "Guest": "D"
+      },
+      "resources": [
+        "CustomerProfile",
+        "Order",
+        "Audit"
+      ],
+      "scope": "Liên kết có bằng chứng giữa chủ thể và đơn; Customer chỉ xác nhận dữ liệu own, không merge hồ sơ staff.",
+      "condition": "Tên/số chung chưa đủ; kết quả link cuối qua handler có quyền, uncertain giữ riêng/ẩn danh thay bịaID."
+    },
+    {
+      "code": "catalogue.read_public",
+      "fr": [
+        "FR-002",
+        "FR-031"
+      ],
+      "execution": "human",
+      "grants": {
+        "Admin": "P",
+        "Store Manager": "P",
+        "Sales Staff": "P",
+        "Warehouse Staff": "P",
+        "Customer": "P",
+        "Guest": "P"
+      },
+      "resources": [
+        "Category",
+        "Product",
+        "SKU",
+        "MediaAsset",
+        "SizeGuide",
+        "Policy"
+      ],
+      "scope": "Chỉ bản/field công bố như mô tả, giá hiện hành, ảnh/bảng đo có quyền và policy mô phỏng.",
+      "condition": "Không bản nháp/giá nội bộ/nguồn riêng/PII; xem không giữ hàng/quota hoặc tạo cam kết giá."
+    },
+    {
+      "code": "catalogue.propose_identity",
+      "fr": [
+        "FR-001"
+      ],
+      "execution": "human",
+      "grants": {
+        "Admin": "C",
+        "Store Manager": "W",
+        "Sales Staff": "D",
+        "Warehouse Staff": "W",
+        "Customer": "D",
+        "Guest": "D"
+      },
+      "resources": [
+        "Product",
+        "SKU",
+        "SizeGuide"
+      ],
+      "scope": "Kho góp dữ liệu nhận diện/size có nguồn, không giá/công bố hoặc số tồn; Manager theo phần việc.",
+      "condition": "Đề nghị/rà đúng SKU khác grant ghi master; thiếu chuẩn OQ-017 giữ kiểm, không gộp mã đã có lịch sử."
+    },
+    {
+      "code": "catalogue.write_master",
+      "fr": [
+        "FR-001"
+      ],
+      "execution": "human",
+      "grants": {
+        "Admin": "C",
+        "Store Manager": "C",
+        "Sales Staff": "D",
+        "Warehouse Staff": "D",
+        "Customer": "D",
+        "Guest": "D"
+      },
+      "resources": [
+        "Category",
+        "Product",
+        "SKU",
+        "MediaAsset",
+        "SizeGuide",
+        "Audit"
+      ],
+      "scope": "Danh mục/mẫu/SKU/giá/bảng đo/asset trong field được ủy quyền, không StockBalance.",
+      "condition": "Tái kiểm bản/trùng/nguồn quyền; Admin chỉ khi có authority nghiệp vụ riêng, không mặc địnhT đủ."
+    },
+    {
+      "code": "catalogue.archive",
+      "fr": [
+        "FR-001"
+      ],
+      "execution": "human",
+      "grants": {
+        "Admin": "C",
+        "Store Manager": "C",
+        "Sales Staff": "D",
+        "Warehouse Staff": "D",
+        "Customer": "D",
+        "Guest": "D"
+      },
+      "resources": [
+        "Product",
+        "SKU",
+        "OrderLine",
+        "StockReservation",
+        "Audit"
+      ],
+      "scope": "Ngừng bán/hiển thị mới, vẫn nội bộ truy được SKU/đơn/ledger/hậu mãi.",
+      "condition": "Không xóa/cascade lịch sử hoặc bỏ cam kết; rà nghĩa vụ hiện có và version, ẩn ảnh vi phạm không cần ảnh thay trước."
+    },
+    {
+      "code": "stock.query_public",
+      "fr": [
+        "FR-003"
+      ],
+      "execution": "human",
+      "grants": {
+        "Admin": "P",
+        "Store Manager": "P",
+        "Sales Staff": "P",
+        "Warehouse Staff": "P",
+        "Customer": "P",
+        "Guest": "P"
+      },
+      "resources": [
+        "SKU",
+        "StockBalance"
+      ],
+      "scope": "Chỉ output availability/đúng SKU được công khai, không raw Q/R/H/I/source reservations của người khác.",
+      "condition": "Handler chiếu nguồn đúng mức; P không grant toàn entity StockBalance; query không cam kết, thiếu nguồn không0 giả."
+    },
+    {
+      "code": "stock.read_operational",
+      "fr": [
+        "FR-003",
+        "FR-025"
+      ],
+      "execution": "human",
+      "grants": {
+        "Admin": "C",
+        "Store Manager": "W",
+        "Sales Staff": "W",
+        "Warehouse Staff": "W",
+        "Customer": "D",
+        "Guest": "D"
+      },
+      "resources": [
+        "SKU",
+        "StockBalance",
+        "StockReservation",
+        "StockMovement"
+      ],
+      "scope": "Kho/Manager đúng nhiệm vụ; Sales chỉ phần cần hứa/soạn đơn được giao, Admin có authority riêng.",
+      "condition": "Không tự giữ/nhả/set balance hoặc đọc tiền/PII vì quyền xem lượng; lịch sử theo scope nguồn."
+    },
+    {
+      "code": "request.intake",
+      "fr": [
+        "FR-004"
+      ],
+      "execution": "human",
+      "grants": {
+        "Admin": "D",
+        "Store Manager": "W",
+        "Sales Staff": "W",
+        "Warehouse Staff": "D",
+        "Customer": "D",
+        "Guest": "D"
+      },
+      "resources": [
+        "PurchaseRequest",
+        "WorkItem",
+        "Audit"
+      ],
+      "scope": "Nhận request quầy/social trong phạm vi công việc, ghi đủ/thiếu/người nhận và nguồn.",
+      "condition": "Không mỗi tin nhắn là request, không gộp theo liên hệ; quyền nhận việc không quyền giảm/hoàn/duyệt."
+    },
+    {
+      "code": "request.update_assigned",
+      "fr": [
+        "FR-004",
+        "FR-016"
+      ],
+      "execution": "human",
+      "grants": {
+        "Admin": "D",
+        "Store Manager": "C",
+        "Sales Staff": "W",
+        "Warehouse Staff": "D",
+        "Customer": "D",
+        "Guest": "D"
+      },
+      "resources": [
+        "PurchaseRequest",
+        "WorkItem",
+        "Audit"
+      ],
+      "scope": "Nhân viên request được giao và field/mốc được phép, Manager authority tương ứng.",
+      "condition": "Version/consent/điều kiện impact giữ, không sửa snapshot/giá nhạy cảm hoặc đóng việc chờ để làm đẹp KPI."
+    },
+    {
+      "code": "work.read_handoff",
+      "fr": [
+        "FR-007"
+      ],
+      "execution": "human",
+      "grants": {
+        "Admin": "D",
+        "Store Manager": "W",
+        "Sales Staff": "W",
+        "Warehouse Staff": "W",
+        "Customer": "D",
+        "Guest": "D"
+      },
+      "resources": [
+        "WorkItem",
+        "PurchaseRequest",
+        "Order",
+        "Shipment"
+      ],
+      "scope": "Chỉ công việc/đối tượng và field cần thiết cho người được giao/được quyền giao nhận.",
+      "condition": "Người tạo khác người đang xử lý; không tự giao để nâng quyền, queue không biến thành quyền approve tiền/kho."
+    },
+    {
+      "code": "cart.edit_own",
+      "fr": [
+        "FR-008"
+      ],
+      "execution": "human",
+      "grants": {
+        "Admin": "D",
+        "Store Manager": "D",
+        "Sales Staff": "D",
+        "Warehouse Staff": "D",
+        "Customer": "O",
+        "Guest": "O"
+      },
+      "resources": [
+        "Cart",
+        "SKU"
+      ],
+      "scope": "Customer/Guest chỉ giỏ account/session đã xác minh; xóa chỉ dòng nháp own.",
+      "condition": "Không R/quota, không cascade đơn; merge giỏ/persistence chưa policy không tự gộp, dữ liệu lỗi không mất nội dung an toàn."
+    },
+    {
+      "code": "checkout.submit",
+      "fr": [
+        "FR-009"
+      ],
+      "execution": "human",
+      "grants": {
+        "Admin": "D",
+        "Store Manager": "C",
+        "Sales Staff": "W",
+        "Warehouse Staff": "D",
+        "Customer": "O",
+        "Guest": "C"
+      },
+      "resources": [
+        "Cart",
+        "Order",
+        "AddressSnapshot",
+        "PriceDecision",
+        "Payment"
+      ],
+      "scope": "Khách own/cart context, nhân viên hỗ trợ request/đơn được giao; Guest cần ranh giới proof/checkout đã chốt.",
+      "condition": "Tổng/consent/version/SKU/quota và nguồn tái kiểm, không nhận giá/owner từclient; chưa policy Guest thìC vẫn deny/chờ."
+    },
+    {
+      "code": "order.create",
+      "fr": [
+        "FR-006"
+      ],
+      "execution": "human",
+      "grants": {
+        "Admin": "D",
+        "Store Manager": "C",
+        "Sales Staff": "W",
+        "Warehouse Staff": "D",
+        "Customer": "O",
+        "Guest": "C"
+      },
+      "resources": [
+        "Order",
+        "OrderLine",
+        "AddressSnapshot",
+        "PriceDecision",
+        "PurchaseRequest"
+      ],
+      "scope": "Đúng ý định/request và phạm vi người tạo, Guest conditional theo thiết kế; khách quầy ẩn danh do staff đủ quyền ghi.",
+      "condition": "Chốt chung SKU/quota/snapshot bằng handler; số đơn không cấp quyền tra; retry/mất ACK tra gốc."
+    },
+    {
+      "code": "order.read_scope",
+      "fr": [
+        "FR-014",
+        "FR-029"
+      ],
+      "execution": "human",
+      "grants": {
+        "Admin": "C",
+        "Store Manager": "W",
+        "Sales Staff": "W",
+        "Warehouse Staff": "W",
+        "Customer": "O",
+        "Guest": "C"
+      },
+      "resources": [
+        "Order",
+        "AddressSnapshot",
+        "Shipment"
+      ],
+      "scope": "Customer own; Warehouse chỉ field soạn/giao cần thiết, Sales assigned, Manager domain; Guest proof riêng chưa chốt.",
+      "condition": "Không raw profile/tiền/refund/đơn khác; địa chỉ giao chỉ theo mục đích, đổi objectID phải deny khi không quyền."
+    },
+    {
+      "code": "order.change_fields",
+      "fr": [
+        "FR-016"
+      ],
+      "execution": "human",
+      "grants": {
+        "Admin": "C",
+        "Store Manager": "C",
+        "Sales Staff": "W",
+        "Warehouse Staff": "D",
+        "Customer": "D",
+        "Guest": "D"
+      },
+      "resources": [
+        "Order",
+        "OrderLine",
+        "AddressSnapshot",
+        "PriceDecision",
+        "StockReservation",
+        "VoucherUsage",
+        "Audit"
+      ],
+      "scope": "Field×mốc×impact/bản có quyền; Sales chỉ sửa thường lệ được giao, không tự duyệt giá/tiền.",
+      "condition": "Bản/handoff/cancel/consent kiểm tại ghi, nhạy cảm cầnC/authority/reviewer; thiếu người hợp lệ giữ chờ."
+    },
+    {
+      "code": "order.confirm_process",
+      "fr": [
+        "FR-006",
+        "FR-014"
+      ],
+      "execution": "human",
+      "grants": {
+        "Admin": "D",
+        "Store Manager": "C",
+        "Sales Staff": "W",
+        "Warehouse Staff": "D",
+        "Customer": "D",
+        "Guest": "D"
+      },
+      "resources": [
+        "Order",
+        "WorkItem",
+        "Audit"
+      ],
+      "scope": "Sales/ORD chỉ action/mốc được giao; Manager theo authority, không tất cả chuyểnstate.",
+      "condition": "Tám state gốc/điều kiện tiền-kho/bản đủ; không tự Completed hoặc thông báo đã thu từ Delivered."
+    },
+    {
+      "code": "fulfillment.pack",
+      "fr": [
+        "FR-014",
+        "FR-028"
+      ],
+      "execution": "human",
+      "grants": {
+        "Admin": "D",
+        "Store Manager": "C",
+        "Sales Staff": "W",
+        "Warehouse Staff": "W",
+        "Customer": "D",
+        "Guest": "D"
+      },
+      "resources": [
+        "Order",
+        "Shipment",
+        "WorkItem",
+        "Audit"
+      ],
+      "scope": "Kho/ORD đúng đơn/kiện/bản/SKU/lượng, chỉ soạn/đóng gói, không quyết định tiền.",
+      "condition": "Soạn chưa giao/xuất, version/nguồn phải đúng; Sales chỉ subset nhiệm vụ, không mở hết quyền warehouse cho role."
+    },
+    {
+      "code": "fulfillment.handoff",
+      "fr": [
+        "FR-011",
+        "FR-014",
+        "FR-028"
+      ],
+      "execution": "human",
+      "grants": {
+        "Admin": "D",
+        "Store Manager": "C",
+        "Sales Staff": "W",
+        "Warehouse Staff": "W",
+        "Customer": "D",
+        "Guest": "D"
+      },
+      "resources": [
+        "Order",
+        "Shipment",
+        "StockMovement",
+        "Audit"
+      ],
+      "scope": "Người phụ trách quầy/kiện theo bản/cam kết/tiền, source xác nhận giao thực.",
+      "condition": "Quyền giao và hủy loại trừ tác động trái nhau tại mốc ghi; unknown có thể đã ra shop, không giao/nhả mù; journal do handler."
+    },
+    {
+      "code": "order.apply_state",
+      "fr": [
+        "FR-014",
+        "FR-025"
+      ],
+      "execution": "system",
+      "grants": {
+        "Admin": "D",
+        "Store Manager": "D",
+        "Sales Staff": "D",
+        "Warehouse Staff": "D",
+        "Customer": "D",
+        "Guest": "D"
+      },
+      "resources": [
+        "Order",
+        "Shipment",
+        "StockMovement",
+        "Audit"
+      ],
+      "scope": "Handler chỉ áp theo action/nguồn đủ quyền, tách điều kiện đơn/stock/money.",
+      "condition": "Không client/staff tự set trạng thái qua patch tùy ý; replay/version/cancellation conflict phải kiểm."
+    },
+    {
+      "code": "cancel.request",
+      "fr": [
+        "FR-015"
+      ],
+      "execution": "human",
+      "grants": {
+        "Admin": "D",
+        "Store Manager": "W",
+        "Sales Staff": "W",
+        "Warehouse Staff": "D",
+        "Customer": "O",
+        "Guest": "C"
+      },
+      "resources": [
+        "Cancellation",
+        "Order",
+        "WorkItem"
+      ],
+      "scope": "Khách own/Guest cóproof conditional, staff đúng đơn được giao, giữ cả từ chối/rút/lý do.",
+      "condition": "Chỉ request không tự Cancelled/nhả/refund; Guest chưa ownership thì deny, rút không xóa tác động."
+    },
+    {
+      "code": "cancel.assess_decide",
+      "fr": [
+        "FR-015"
+      ],
+      "execution": "human",
+      "grants": {
+        "Admin": "D",
+        "Store Manager": "C",
+        "Sales Staff": "C",
+        "Warehouse Staff": "D",
+        "Customer": "D",
+        "Guest": "D"
+      },
+      "resources": [
+        "Cancellation",
+        "Order",
+        "Shipment",
+        "WorkItem"
+      ],
+      "scope": "Manager/ORD subset có authority mốc/đối tượng và nguồn bàn giao/chặn.",
+      "condition": "Không phải mọi Sales được approve; trước/sau/bất định tách, thiếu rule/quyền giữC deny/chờ, không suy từ ACK."
+    },
+    {
+      "code": "cancel.stop_mock",
+      "fr": [
+        "FR-015"
+      ],
+      "execution": "external_mock",
+      "grants": {
+        "Admin": "D",
+        "Store Manager": "D",
+        "Sales Staff": "D",
+        "Warehouse Staff": "D",
+        "Customer": "D",
+        "Guest": "D"
+      },
+      "resources": [
+        "Cancellation",
+        "Shipment"
+      ],
+      "scope": "Nguồn carrier mock/handler đúng ý định/đơn/kiện, không app role xác nhận thay kết quả carrier.",
+      "condition": "Tra tác vụ gốc, ACK chưa stop success, nguồn muộn/trái giữ evidence, không gửi chặn lặp mù."
+    },
+    {
+      "code": "cancel.apply_effect",
+      "fr": [
+        "FR-010",
+        "FR-015",
+        "FR-018"
+      ],
+      "execution": "system",
+      "grants": {
+        "Admin": "D",
+        "Store Manager": "D",
+        "Sales Staff": "D",
+        "Warehouse Staff": "D",
+        "Customer": "D",
+        "Guest": "D"
+      },
+      "resources": [
+        "Cancellation",
+        "Order",
+        "StockReservation",
+        "StockBalance",
+        "StockMovement",
+        "VoucherUsage",
+        "Audit"
+      ],
+      "scope": "Handler quyết định đủ nguồn/policy; nhả chỉR chưa xuất, quota restoration theo rule riêng.",
+      "condition": "Không Q tăng vì nhả hoặc release đã xuất; unknown phải tra chứ không nhân effect."
+    },
+    {
+      "code": "cash.record_mock",
+      "fr": [
+        "FR-012"
+      ],
+      "execution": "human",
+      "grants": {
+        "Admin": "D",
+        "Store Manager": "C",
+        "Sales Staff": "W",
+        "Warehouse Staff": "D",
+        "Customer": "D",
+        "Guest": "D"
+      },
+      "resources": [
+        "Payment",
+        "MoneyEvent",
+        "Audit"
+      ],
+      "scope": "Nhân viên đủ quyền nhận tiền mặt mock theo đơn/phương thức, số nhận-trả-áp có căn cứ.",
+      "condition": "300k nhận-50k trả=250k áp, không tự ghi source thành công bằng input client; journal handler ghi sau kiểm."
+    },
+    {
+      "code": "cod.record_evidence",
+      "fr": [
+        "FR-012",
+        "FR-026"
+      ],
+      "execution": "human",
+      "grants": {
+        "Admin": "D",
+        "Store Manager": "C",
+        "Sales Staff": "C",
+        "Warehouse Staff": "D",
+        "Customer": "D",
+        "Guest": "D"
+      },
+      "resources": [
+        "Payment",
+        "MoneyEvent",
+        "Reconciliation",
+        "Audit"
+      ],
+      "scope": "ORD subset/Manager được giao đối chiếu nguồn gross/phí/net/settlement; không mọi Sales.",
+      "condition": "Không giao=shop nhận COD; chỉ có chứng từ đủ tin mới xác nhận; replay không tạo khoản mới, nguồn chưa rõ giữ pending."
+    },
+    {
+      "code": "payment.start_online_mock",
+      "fr": [
+        "FR-013"
+      ],
+      "execution": "human",
+      "grants": {
+        "Admin": "D",
+        "Store Manager": "C",
+        "Sales Staff": "W",
+        "Warehouse Staff": "D",
+        "Customer": "O",
+        "Guest": "C"
+      },
+      "resources": [
+        "Payment",
+        "Order"
+      ],
+      "scope": "Người có quyền đơn/intent, Guest proof/phạmvi checkout conditional.",
+      "condition": "Chỉ khởi tạo/tra nghĩa vụ mock, không tựsuccess; unknown/late phải tra intent gốc trước gửi mới."
+    },
+    {
+      "code": "payment.ingest_mock",
+      "fr": [
+        "FR-013"
+      ],
+      "execution": "external_mock",
+      "grants": {
+        "Admin": "D",
+        "Store Manager": "D",
+        "Sales Staff": "D",
+        "Warehouse Staff": "D",
+        "Customer": "D",
+        "Guest": "D"
+      },
+      "resources": [
+        "Payment",
+        "MoneyEvent",
+        "Order",
+        "Audit"
+      ],
+      "scope": "Nguồn mock/handler được kiểm tin cậy và đối chiếu khoản/amount/event, không returnpage.",
+      "condition": "Nguồn/ghi nội bộ riêng; cùngkey khácpayload giữ xung đột, không charge/refund mới vì ACK mất."
+    },
+    {
+      "code": "money.reconcile",
+      "fr": [
+        "FR-026"
+      ],
+      "execution": "human",
+      "grants": {
+        "Admin": "D",
+        "Store Manager": "C",
+        "Sales Staff": "C",
+        "Warehouse Staff": "D",
+        "Customer": "D",
+        "Guest": "D"
+      },
+      "resources": [
+        "Reconciliation",
+        "Payment",
+        "MoneyEvent",
+        "Refund",
+        "Order",
+        "Shipment",
+        "Audit"
+      ],
+      "scope": "Manager/ORD subset đúng khoản/đơn/nguồn và field được giao, không quyền toàn bộ tiền theo tên role.",
+      "condition": "Không sửa source/fee/giao/paid để số khớp, không0 hóa pending; action xác nhận lệch nhạy cảm cần authorityC."
+    },
+    {
+      "code": "money.apply_event",
+      "fr": [
+        "FR-012",
+        "FR-013",
+        "FR-022",
+        "FR-026"
+      ],
+      "execution": "system",
+      "grants": {
+        "Admin": "D",
+        "Store Manager": "D",
+        "Sales Staff": "D",
+        "Warehouse Staff": "D",
+        "Customer": "D",
+        "Guest": "D"
+      },
+      "resources": [
+        "Payment",
+        "MoneyEvent",
+        "Refund",
+        "Reconciliation",
+        "Audit"
+      ],
+      "scope": "Handler append MoneyEvent từ nguồn/decision hợp lệ và cập nhật projection.",
+      "condition": "Chống duplicate theo nguồn/loại/ý định, hai khoản thật khác ID cùng amount vẫn giữ; không user mark-paid/refunded."
+    },
+    {
+      "code": "price.preview",
+      "fr": [
+        "FR-017"
+      ],
+      "execution": "human",
+      "grants": {
+        "Admin": "C",
+        "Store Manager": "W",
+        "Sales Staff": "W",
+        "Warehouse Staff": "D",
+        "Customer": "O",
+        "Guest": "C"
+      },
+      "resources": [
+        "PriceDecision",
+        "Cart",
+        "SKU",
+        "Promotion",
+        "Coupon"
+      ],
+      "scope": "Báo giá/giỏ/request own hoặc phần việc được giao, không quyền sửa rule/cam kết.",
+      "condition": "Rule đủ/eligibility/nguồn rõ, Guest per-customer quota phải có căn cứ; quote không dùng lượt hoặc giữ SKU, chưa policy không tự cộng."
+    },
+    {
+      "code": "promotion.configure",
+      "fr": [
+        "FR-019"
+      ],
+      "execution": "human",
+      "grants": {
+        "Admin": "C",
+        "Store Manager": "C",
+        "Sales Staff": "D",
+        "Warehouse Staff": "D",
+        "Customer": "D",
+        "Guest": "D"
+      },
+      "resources": [
+        "Promotion",
+        "Coupon",
+        "Audit"
+      ],
+      "scope": "Bộ rule/hiệu lực/version được ủy quyền, không price snapshot đơn cũ.",
+      "condition": "Admin technical không tự kinh doanh; thiếu tương thích/quyền/bản giữ C deny/chờ, không bù tiền tay."
+    },
+    {
+      "code": "promotion.restore_assess",
+      "fr": [
+        "FR-018"
+      ],
+      "execution": "human",
+      "grants": {
+        "Admin": "C",
+        "Store Manager": "C",
+        "Sales Staff": "D",
+        "Warehouse Staff": "D",
+        "Customer": "D",
+        "Guest": "D"
+      },
+      "resources": [
+        "VoucherUsage",
+        "Promotion",
+        "Coupon",
+        "Order",
+        "Cancellation",
+        "Refund",
+        "Audit"
+      ],
+      "scope": "Xét căn cứ hủy/hoàn và policy khôi phục, không chỉnh counter trực tiếp.",
+      "condition": "ACK/request/hoàn phần chưa tự đủ lượt; authority/policy/bản và nguồn tác động gốc phải rõ."
+    },
+    {
+      "code": "promotion.commit_usage",
+      "fr": [
+        "FR-018"
+      ],
+      "execution": "system",
+      "grants": {
+        "Admin": "D",
+        "Store Manager": "D",
+        "Sales Staff": "D",
+        "Warehouse Staff": "D",
+        "Customer": "D",
+        "Guest": "D"
+      },
+      "resources": [
+        "VoucherUsage",
+        "Order",
+        "Promotion",
+        "Coupon",
+        "Audit"
+      ],
+      "scope": "Handler chốt cùng đơn/SKU/quota/snapshot hoặc restoration đủ căn cứ.",
+      "condition": "Không vượt/quota âm/duplicate, source unknown giữ tra; không app role tự chỉnh usage."
+    },
+    {
+      "code": "return.request",
+      "fr": [
+        "FR-020"
+      ],
+      "execution": "human",
+      "grants": {
+        "Admin": "D",
+        "Store Manager": "W",
+        "Sales Staff": "W",
+        "Warehouse Staff": "D",
+        "Customer": "O",
+        "Guest": "C"
+      },
+      "resources": [
+        "ReturnCase",
+        "ReturnLine",
+        "Order",
+        "WorkItem",
+        "Audit"
+      ],
+      "scope": "Case đúng đơn/dòng, Customer own/Guest proof conditional, staff được giao tiếp nhận.",
+      "condition": "Giữ cả từ chối, request không đủ quyền quyết định kho/hoàn; thiếu policy vẫn ghi yêu cầu/việc tiếp không tựapprove."
+    },
+    {
+      "code": "return.read_scope",
+      "fr": [
+        "FR-020",
+        "FR-021"
+      ],
+      "execution": "human",
+      "grants": {
+        "Admin": "C",
+        "Store Manager": "W",
+        "Sales Staff": "W",
+        "Warehouse Staff": "W",
+        "Customer": "O",
+        "Guest": "C"
+      },
+      "resources": [
+        "ReturnCase",
+        "ReturnLine",
+        "ReceiptLine",
+        "Order",
+        "Exchange"
+      ],
+      "scope": "Kho chỉ field kiểm vật lý, khách chỉ case own; Sales assigned, Admin authority hỗ trợ riêng.",
+      "condition": "Không lộ amount/phê duyệt/PII của case khác, Guest chưa có proof thìC deny; không đọc refund ledger toànstore."
+    },
+    {
+      "code": "return.inspect_goods",
+      "fr": [
+        "FR-020",
+        "FR-023"
+      ],
+      "execution": "human",
+      "grants": {
+        "Admin": "D",
+        "Store Manager": "C",
+        "Sales Staff": "D",
+        "Warehouse Staff": "W",
+        "Customer": "D",
+        "Guest": "D"
+      },
+      "resources": [
+        "ReturnLine",
+        "Receipt",
+        "ReceiptLine",
+        "SKU",
+        "Audit"
+      ],
+      "scope": "Kho ghi đếm/kiểm/đạt-lỗi-chờ theo source đã nhận, không eligibility hoàn hay giá.",
+      "condition": "Cùng source011, nhận vật lý/kiểm tiếp khác retry; ảnh/callback quay về chưa nhận đủ, không tăng Q trực tiếp."
+    },
+    {
+      "code": "return.assess_eligibility",
+      "fr": [
+        "FR-020",
+        "FR-021",
+        "FR-022"
+      ],
+      "execution": "human",
+      "grants": {
+        "Admin": "C",
+        "Store Manager": "C",
+        "Sales Staff": "D",
+        "Warehouse Staff": "D",
+        "Customer": "D",
+        "Guest": "D"
+      },
+      "resources": [
+        "ReturnCase",
+        "ReturnLine",
+        "Exchange",
+        "Refund",
+        "Audit"
+      ],
+      "scope": "Chỉ người đủ authority xét policy/lựa chọn/thẩm quyền, không account giả độc lập.",
+      "condition": "Lỗi không đồng nghĩa mất quyền hoàn hoặc bán lại; consent không thay eligibility/quyền, thiếu rule giữchờ."
+    },
+    {
+      "code": "exchange.record_choice",
+      "fr": [
+        "FR-021"
+      ],
+      "execution": "human",
+      "grants": {
+        "Admin": "D",
+        "Store Manager": "C",
+        "Sales Staff": "W",
+        "Warehouse Staff": "D",
+        "Customer": "O",
+        "Guest": "C"
+      },
+      "resources": [
+        "Exchange",
+        "ReturnCase",
+        "ReturnLine",
+        "PriceDecision",
+        "Order"
+      ],
+      "scope": "Khách xác nhận lựa chọn own, Sales ghi consent/phương án theo scope, Manager authority; chưa tự áp kho/tiền.",
+      "condition": "Fullscope021, không core button giả. Hết size không tự đổi; giá/chênh/nguồn/phiên bản rõ, cam kết thay phải qua handler."
+    },
+    {
+      "code": "exchange.apply_effect",
+      "fr": [
+        "FR-021"
+      ],
+      "execution": "system",
+      "grants": {
+        "Admin": "D",
+        "Store Manager": "D",
+        "Sales Staff": "D",
+        "Warehouse Staff": "D",
+        "Customer": "D",
+        "Guest": "D"
+      },
+      "resources": [
+        "Exchange",
+        "Order",
+        "OrderLine",
+        "PriceDecision",
+        "StockReservation",
+        "VoucherUsage",
+        "Payment",
+        "Refund",
+        "Audit"
+      ],
+      "scope": "Handler theo quyết định/consent đủ nguồn, SKU thay được kiểm/giữ tại điểm chung.",
+      "condition": "Từng effect cũ-mới và tiền trace riêng, unknown không áp lại hoặc nhập hàng trả hai lần."
+    },
+    {
+      "code": "refund.request",
+      "fr": [
+        "FR-022"
+      ],
+      "execution": "human",
+      "grants": {
+        "Admin": "D",
+        "Store Manager": "W",
+        "Sales Staff": "W",
+        "Warehouse Staff": "D",
+        "Customer": "O",
+        "Guest": "C"
+      },
+      "resources": [
+        "Refund",
+        "Payment",
+        "ReturnCase",
+        "Cancellation",
+        "WorkItem",
+        "Audit"
+      ],
+      "scope": "Chỉ đề nghị/ghi lý do và nguồn khoản own/được giao, không kết luận đã hoàn.",
+      "condition": "Request/approve/execute riêng; Guest chưa có proof thìdeny, Sales/ORD không duyệt/thực hiện refund từ quyền ghi case."
+    },
+    {
+      "code": "refund.approve",
+      "fr": [
+        "FR-022"
+      ],
+      "execution": "human",
+      "grants": {
+        "Admin": "C",
+        "Store Manager": "C",
+        "Sales Staff": "D",
+        "Warehouse Staff": "D",
+        "Customer": "D",
+        "Guest": "D"
+      },
+      "resources": [
+        "Refund",
+        "Payment",
+        "MoneyEvent",
+        "Audit"
+      ],
+      "scope": "Người có authority/hạn mức/policy đúng đối tượng, independent reviewer nếu được yêu cầu.",
+      "condition": "Trần thu confirmed−refund confirmed−nghĩa vụ pending, kiểm tại nhận thực hiện; thiếu reviewer/ủy quyền giữC deny/chờ."
+    },
+    {
+      "code": "refund.execute_mock",
+      "fr": [
+        "FR-022"
+      ],
+      "execution": "human",
+      "grants": {
+        "Admin": "C",
+        "Store Manager": "C",
+        "Sales Staff": "D",
+        "Warehouse Staff": "D",
+        "Customer": "D",
+        "Guest": "D"
+      },
+      "resources": [
+        "Refund",
+        "Payment",
+        "Audit"
+      ],
+      "scope": "Khởi tạo/tra thực hiện mock theo quyết định hợp lệ, không tự ghi event hoàn thành công.",
+      "condition": "Tái kiểm quyền/bản/trần/intent, pending giữ nghĩa vụ, nguồn success/ghi nội bộunknown reconcile gốc; không app role sửa ledger."
+    },
+    {
+      "code": "refund.ingest_mock",
+      "fr": [
+        "FR-022"
+      ],
+      "execution": "external_mock",
+      "grants": {
+        "Admin": "D",
+        "Store Manager": "D",
+        "Sales Staff": "D",
+        "Warehouse Staff": "D",
+        "Customer": "D",
+        "Guest": "D"
+      },
+      "resources": [
+        "Refund",
+        "MoneyEvent",
+        "Payment",
+        "Audit"
+      ],
+      "scope": "Nguồn mock/handler đúng khoản/intent/event, không Customer/Staff gửi success.",
+      "condition": "Tách sourceconfirmed và internalposting, hai khoản thật khác ID giữ riêng; replay không hoàn lại."
+    },
+    {
+      "code": "receipt.record_count",
+      "fr": [
+        "FR-023"
+      ],
+      "execution": "human",
+      "grants": {
+        "Admin": "D",
+        "Store Manager": "C",
+        "Sales Staff": "D",
+        "Warehouse Staff": "W",
+        "Customer": "D",
+        "Guest": "D"
+      },
+      "resources": [
+        "Receipt",
+        "ReceiptLine",
+        "SKU",
+        "Audit"
+      ],
+      "scope": "Kho ghi lần nhận thực/đếm/phân loại/chứng từ, không approve thừa/điều chỉnh ngoài quyền.",
+      "condition": "Chưađịnhdanh giữ cách ly, không gán gần giống/copy phiếu; trả hàng dùng sourcecase chung, không tựset balance."
+    },
+    {
+      "code": "receipt.accept_qualified",
+      "fr": [
+        "FR-023"
+      ],
+      "execution": "human",
+      "grants": {
+        "Admin": "D",
+        "Store Manager": "C",
+        "Sales Staff": "D",
+        "Warehouse Staff": "C",
+        "Customer": "D",
+        "Guest": "D"
+      },
+      "resources": [
+        "Receipt",
+        "ReceiptLine",
+        "StockBalance",
+        "StockMovement",
+        "Audit"
+      ],
+      "scope": "Chỉ phần nhận/kiểm đủ quyền/policy, Warehouse C theo ủy quyền phần thông thường đã chốt, ngoại lệ không tựaccept.",
+      "condition": "Phần đạt/cáchly/thiếu-thừa tách, handler ghi nguồn/movement; nhận đợt mới khác retry, H→Q kiểm sau không nhập lại."
+    },
+    {
+      "code": "inventory.record_count",
+      "fr": [
+        "FR-024"
+      ],
+      "execution": "human",
+      "grants": {
+        "Admin": "D",
+        "Store Manager": "C",
+        "Sales Staff": "D",
+        "Warehouse Staff": "W",
+        "Customer": "D",
+        "Guest": "D"
+      },
+      "resources": [
+        "StockCount",
+        "SKU",
+        "StockBalance",
+        "Audit"
+      ],
+      "scope": "Ghi số kiểm thực/loại lượng/mốc/phạm vi được giao; chỉ đọc sổ để so.",
+      "condition": "Không ghi tổng mới để khớp, chênh tạo đề nghị riêng; nguồn thiếu không giả0."
+    },
+    {
+      "code": "inventory.adjust_request",
+      "fr": [
+        "FR-024"
+      ],
+      "execution": "human",
+      "grants": {
+        "Admin": "D",
+        "Store Manager": "W",
+        "Sales Staff": "D",
+        "Warehouse Staff": "W",
+        "Customer": "D",
+        "Guest": "D"
+      },
+      "resources": [
+        "StockCount",
+        "Adjustment",
+        "StockBalance",
+        "Audit"
+      ],
+      "scope": "Manager/Kho đề nghị có chứng cứ/lý do theo SKU/loại tác động.",
+      "condition": "Đề nghị không approve/apply, version/scope cần rõ; không lách bằng tạo phiếu nhận giả."
+    },
+    {
+      "code": "inventory.adjust_approve",
+      "fr": [
+        "FR-024"
+      ],
+      "execution": "human",
+      "grants": {
+        "Admin": "C",
+        "Store Manager": "C",
+        "Sales Staff": "D",
+        "Warehouse Staff": "D",
+        "Customer": "D",
+        "Guest": "D"
+      },
+      "resources": [
+        "Adjustment",
+        "StockCount",
+        "StockBalance",
+        "Audit"
+      ],
+      "scope": "Authority/hạn mức/reviewer phù hợp, owner hai account không độc lập.",
+      "condition": "OQ-006/010 chưa baseline thì C deny/chờ, không Warehouse tự duyệt chỉ vì là người đếm."
+    },
+    {
+      "code": "inventory.adjust_apply",
+      "fr": [
+        "FR-024"
+      ],
+      "execution": "human",
+      "grants": {
+        "Admin": "D",
+        "Store Manager": "C",
+        "Sales Staff": "D",
+        "Warehouse Staff": "C",
+        "Customer": "D",
+        "Guest": "D"
+      },
+      "resources": [
+        "Adjustment",
+        "StockBalance",
+        "StockMovement",
+        "Audit"
+      ],
+      "scope": "Người được giao áp quyết định đã duyệt/bản còn hợp lệ, handler tạo journal/projection.",
+      "condition": "Không tự chọn lượng/lý do khác hoặc self-approve; đã ghi chưa rõ tra operation gốc, không bù thêm mù."
+    },
+    {
+      "code": "stock.append_movement",
+      "fr": [
+        "FR-025"
+      ],
+      "execution": "system",
+      "grants": {
+        "Admin": "D",
+        "Store Manager": "D",
+        "Sales Staff": "D",
+        "Warehouse Staff": "D",
+        "Customer": "D",
+        "Guest": "D"
+      },
+      "resources": [
+        "StockMovement",
+        "StockBalance",
+        "StockReservation",
+        "Audit"
+      ],
+      "scope": "Handler của action đủ quyền/source; append duy nhất theo loại/ý định.",
+      "condition": "Không xóa/sửa history, correction bằng effect đối ứng đủ căn cứ; nhả chưa xuất không tăngQ."
+    },
+    {
+      "code": "stock.direct_set",
+      "fr": [
+        "FR-025"
+      ],
+      "execution": "human",
+      "grants": {
+        "Admin": "D",
+        "Store Manager": "D",
+        "Sales Staff": "D",
+        "Warehouse Staff": "D",
+        "Customer": "D",
+        "Guest": "D"
+      },
+      "resources": [
+        "StockBalance",
+        "StockMovement"
+      ],
+      "scope": "Không role có quyền set Q/R/H/I hoặc ghi đè journal qua UI/API tự do.",
+      "condition": "Chỉ nghiệp vụ nhận/kiểm/dành/nhả/xuất/điều chỉnh đủ quyền gọi handler, không endpoint set total."
+    },
+    {
+      "code": "history.direct_edit",
+      "fr": [
+        "FR-025",
+        "FR-026",
+        "FR-028"
+      ],
+      "execution": "human",
+      "grants": {
+        "Admin": "D",
+        "Store Manager": "D",
+        "Sales Staff": "D",
+        "Warehouse Staff": "D",
+        "Customer": "D",
+        "Guest": "D"
+      },
+      "resources": [
+        "Audit",
+        "StockMovement",
+        "MoneyEvent"
+      ],
+      "scope": "Không sửa/xóa lịch sử audit/stock/money, kể cả Admin/Manager.",
+      "condition": "Sai sót xử lý case/nguồn/đối ứng có quyền và trace, không overwrite để retry/cân tổng hoặc giả đã chốt."
+    },
+    {
+      "code": "event.record_fact",
+      "fr": [
+        "FR-028"
+      ],
+      "execution": "human",
+      "grants": {
+        "Admin": "C",
+        "Store Manager": "C",
+        "Sales Staff": "W",
+        "Warehouse Staff": "W",
+        "Customer": "D",
+        "Guest": "D"
+      },
+      "resources": [
+        "Audit",
+        "Order",
+        "Shipment",
+        "PurchaseRequest",
+        "WorkItem"
+      ],
+      "scope": "Chỉ mốc/nguồn sự kiện của phần việc đúng quyền, không cập nhật giá/tiền hoặc timeline người khác.",
+      "condition": "Occurred khác recorded; thiếu occurred giữ missing, bổ sung có lý do/version/audit không đè nguồn quá khứ."
+    },
+    {
+      "code": "event.ingest_source",
+      "fr": [
+        "FR-028"
+      ],
+      "execution": "external_mock",
+      "grants": {
+        "Admin": "D",
+        "Store Manager": "D",
+        "Sales Staff": "D",
+        "Warehouse Staff": "D",
+        "Customer": "D",
+        "Guest": "D"
+      },
+      "resources": [
+        "Audit",
+        "Order",
+        "Shipment",
+        "MoneyEvent"
+      ],
+      "scope": "Handler nhận mock/systemsource đã kiểm phạmvi/event/bản, không role trực tiếp chọn confirmed outcome.",
+      "condition": "Nguồn muộn/lặp/trái thứ tự giữ evidence, không đổi occurred cho khớp kỳ/tiền."
+    },
+    {
+      "code": "policy.edit_publication",
+      "fr": [
+        "FR-031"
+      ],
+      "execution": "human",
+      "grants": {
+        "Admin": "C",
+        "Store Manager": "C",
+        "Sales Staff": "D",
+        "Warehouse Staff": "D",
+        "Customer": "D",
+        "Guest": "D"
+      },
+      "resources": [
+        "Policy",
+        "MediaAsset",
+        "Audit"
+      ],
+      "scope": "Nội dung policy/liên hệ/giới thiệu đã đủ authority/nguồn, không PII thật.",
+      "condition": "Không tự7/30ngày/fees/SLA, bản mới không sửa snapshot nghĩa vụ cũ; Guest/staff chỉ đọc không publish."
+    },
+    {
+      "code": "dispute.request",
+      "fr": [
+        "FR-032"
+      ],
+      "execution": "human",
+      "grants": {
+        "Admin": "D",
+        "Store Manager": "W",
+        "Sales Staff": "W",
+        "Warehouse Staff": "D",
+        "Customer": "O",
+        "Guest": "C"
+      },
+      "resources": [
+        "DeliveryDispute",
+        "WorkItem",
+        "Shipment",
+        "Order",
+        "Audit"
+      ],
+      "scope": "Khách own/Guest proof conditional hoặc staff được giao nhận phản ánh.",
+      "condition": "Giữ cả carrier báo giao và khách chưa nhận, không tự refund/hủy/kho hoặc tiết lộ địa chỉ người khác."
+    },
+    {
+      "code": "dispute.investigate",
+      "fr": [
+        "FR-032"
+      ],
+      "execution": "human",
+      "grants": {
+        "Admin": "D",
+        "Store Manager": "C",
+        "Sales Staff": "W",
+        "Warehouse Staff": "D",
+        "Customer": "D",
+        "Guest": "D"
+      },
+      "resources": [
+        "DeliveryDispute",
+        "Shipment",
+        "Order",
+        "WorkItem",
+        "Audit"
+      ],
+      "scope": "ORD/Manager theo case được giao/field cần thiết; không tự kết luận bởi quyền đọc.",
+      "condition": "Chứng cứ/mốc/nguồn giữ hai phía, có người/bước tiếp; kết luận nhạy cảm cần authority riêng."
+    },
+    {
+      "code": "dispute.conclude",
+      "fr": [
+        "FR-032"
+      ],
+      "execution": "human",
+      "grants": {
+        "Admin": "D",
+        "Store Manager": "C",
+        "Sales Staff": "C",
+        "Warehouse Staff": "D",
+        "Customer": "D",
+        "Guest": "D"
+      },
+      "resources": [
+        "DeliveryDispute",
+        "WorkItem",
+        "Audit"
+      ],
+      "scope": "Manager/ORD subset khi có authority policyđã chốt, không mọi Sales.",
+      "condition": "Kết luận đủ quyền/nguồn không tự thực hiện refund/stock/change history, action khác xét riêng."
+    },
+    {
+      "code": "collection.read_public",
+      "fr": [
+        "FR-002",
+        "FR-033"
+      ],
+      "execution": "human",
+      "grants": {
+        "Admin": "P",
+        "Store Manager": "P",
+        "Sales Staff": "P",
+        "Warehouse Staff": "P",
+        "Customer": "P",
+        "Guest": "P"
+      },
+      "resources": [
+        "Collection",
+        "MediaAsset",
+        "Product",
+        "SKU"
+      ],
+      "scope": "Chỉ collection/media/thứ tự được công bố và quyền asset đủ.",
+      "condition": "Không lộ bản nháp/credit riêng, membership không hứa tồn/quota/giá chốt."
+    },
+    {
+      "code": "collection.manage",
+      "fr": [
+        "FR-033"
+      ],
+      "execution": "human",
+      "grants": {
+        "Admin": "C",
+        "Store Manager": "C",
+        "Sales Staff": "D",
+        "Warehouse Staff": "D",
+        "Customer": "D",
+        "Guest": "D"
+      },
+      "resources": [
+        "Collection",
+        "MediaAsset",
+        "Product",
+        "SKU",
+        "Audit"
+      ],
+      "scope": "Biên tập/thứ tự/membership/publication với authority nghiệp vụ.",
+      "condition": "Fullscope033, bỏ membership/ẩn asset không xóa Product/SKU/đơn/history, version/quyền nguồn phải rõ."
+    },
+    {
+      "code": "wishlist.manage_own",
+      "fr": [
+        "FR-034"
+      ],
+      "execution": "human",
+      "grants": {
+        "Admin": "D",
+        "Store Manager": "D",
+        "Sales Staff": "D",
+        "Warehouse Staff": "D",
+        "Customer": "O",
+        "Guest": "C"
+      },
+      "resources": [
+        "Wishlist",
+        "Product",
+        "SKU",
+        "UserAccount"
+      ],
+      "scope": "Customer own list; Guest persistent/merge chỉC khi thiết kế/proof cho phép, chưa chốt deny.",
+      "condition": "Không tạoR/quota/giá hứa; D chỉ mục own chưa giao dịch, không cascade đơn/history."
+    },
+    {
+      "code": "purchase.propose",
+      "fr": [
+        "FR-035"
+      ],
+      "execution": "human",
+      "grants": {
+        "Admin": "D",
+        "Store Manager": "W",
+        "Sales Staff": "D",
+        "Warehouse Staff": "W",
+        "Customer": "D",
+        "Guest": "D"
+      },
+      "resources": [
+        "Supplier",
+        "PurchaseOrder",
+        "SKU",
+        "Audit"
+      ],
+      "scope": "Nguồn NCC/PO/dòng cần bổ sung theo scope, Kho/Manager đề nghị chứ không duyệt mọi mua.",
+      "condition": "Fullscope035, nguồn/quantities có căn cứ; tạo đề nghị PO không tăng A hoặc tự mua."
+    },
+    {
+      "code": "purchase.manage",
+      "fr": [
+        "FR-035"
+      ],
+      "execution": "human",
+      "grants": {
+        "Admin": "C",
+        "Store Manager": "C",
+        "Sales Staff": "D",
+        "Warehouse Staff": "D",
+        "Customer": "D",
+        "Guest": "D"
+      },
+      "resources": [
+        "Supplier",
+        "PurchaseOrder",
+        "Receipt",
+        "ReceiptLine",
+        "Audit"
+      ],
+      "scope": "Authority NCC/PO/điều kiện mua/bản; giá/contact NCC theo field mục đích.",
+      "condition": "Không kỹ thuật Admin tự mua, PO chưa nhận khôngA; nhận đủ vật lý chưa đóng claim lỗi."
+    },
+    {
+      "code": "purchase.read_receipts",
+      "fr": [
+        "FR-035"
+      ],
+      "execution": "human",
+      "grants": {
+        "Admin": "C",
+        "Store Manager": "W",
+        "Sales Staff": "D",
+        "Warehouse Staff": "W",
+        "Customer": "D",
+        "Guest": "D"
+      },
+      "resources": [
+        "PurchaseOrder",
+        "Receipt",
+        "ReceiptLine",
+        "SKU"
+      ],
+      "scope": "Kho cần lượng/đợt/chứng từ nhận, không mặc định giá/contact NCC ngoài scope.",
+      "condition": "Đợt mới khác replay, nguồn thiếu-thừa/lỗi giữ riêng; đọcPO không quyền approve/accept thừa."
+    },
+    {
+      "code": "stock.alert_configure",
+      "fr": [
+        "FR-036"
+      ],
+      "execution": "human",
+      "grants": {
+        "Admin": "C",
+        "Store Manager": "C",
+        "Sales Staff": "D",
+        "Warehouse Staff": "D",
+        "Customer": "D",
+        "Guest": "D"
+      },
+      "resources": [
+        "StockAlert",
+        "SKU",
+        "Audit"
+      ],
+      "scope": "Ngưỡng/theo SKU/loại lượng/người nhận theo authority và policy.",
+      "condition": "OQ-008/017 chưa chốt không tự ngưỡng; không autoPO/AI, nguồn chưa rõ không giả0."
+    },
+    {
+      "code": "stock.alert_read",
+      "fr": [
+        "FR-036"
+      ],
+      "execution": "human",
+      "grants": {
+        "Admin": "C",
+        "Store Manager": "W",
+        "Sales Staff": "D",
+        "Warehouse Staff": "W",
+        "Customer": "D",
+        "Guest": "D"
+      },
+      "resources": [
+        "StockAlert",
+        "SKU",
+        "StockBalance",
+        "PurchaseOrder",
+        "WorkItem"
+      ],
+      "scope": "Manager/Kho phạmvi cần rà lượng/coverage, không khách đọc lượng kho nội bộ.",
+      "condition": "Fullscope036, phân biệt R/H/I, repeated condition không spam/tạo PO."
+    },
+    {
+      "code": "report.view_drilldown",
+      "fr": [
+        "FR-027"
+      ],
+      "execution": "human",
+      "grants": {
+        "Admin": "C",
+        "Store Manager": "W",
+        "Sales Staff": "C",
+        "Warehouse Staff": "D",
+        "Customer": "D",
+        "Guest": "D"
+      },
+      "resources": [
+        "Report",
+        "Order",
+        "OrderLine",
+        "MoneyEvent",
+        "Refund",
+        "Reconciliation"
+      ],
+      "scope": "Manager domain, ORD subset khi được cấp report scope từng nguồn; Admin cần business authority, không raw PII export.",
+      "condition": "Công thức/filter/grain/as-of/coverage rõ, thiếu vẫn nhãn nháp/giới hạn nếu được phép; view không grant export."
+    },
+    {
+      "code": "report.calculate_snapshot",
+      "fr": [
+        "FR-027",
+        "FR-037"
+      ],
+      "execution": "system",
+      "grants": {
+        "Admin": "D",
+        "Store Manager": "D",
+        "Sales Staff": "D",
+        "Warehouse Staff": "D",
+        "Customer": "D",
+        "Guest": "D"
+      },
+      "resources": [
+        "Report",
+        "Order",
+        "OrderLine",
+        "PriceDecision",
+        "MoneyEvent",
+        "Refund",
+        "StockBalance",
+        "Reconciliation"
+      ],
+      "scope": "Handler tổng hợp theo source/definition/filter và quyền người yêu cầu.",
+      "condition": "Không nhân join/duplicate hoặc dùng kiến thức tương lai, missing/pending khác0, không sửa nguồn để khớp."
+    },
+    {
+      "code": "dashboard.view",
+      "fr": [
+        "FR-037"
+      ],
+      "execution": "human",
+      "grants": {
+        "Admin": "C",
+        "Store Manager": "W",
+        "Sales Staff": "D",
+        "Warehouse Staff": "D",
+        "Customer": "D",
+        "Guest": "D"
+      },
+      "resources": [
+        "Report",
+        "Order",
+        "OrderLine",
+        "StockBalance"
+      ],
+      "scope": "Manager/authority có đúngmetric/phạmvi fullscope, chỉ data/field cần thiết.",
+      "condition": "Tái dùng định nghĩa027, chưa metric thì không tạo giả chart/top SKU, không coi fixture là actual/KPI."
+    },
+    {
+      "code": "review.read_public",
+      "fr": [
+        "FR-002",
+        "FR-038"
+      ],
+      "execution": "human",
+      "grants": {
+        "Admin": "P",
+        "Store Manager": "P",
+        "Sales Staff": "P",
+        "Warehouse Staff": "P",
+        "Customer": "P",
+        "Guest": "P"
+      },
+      "resources": [
+        "Review",
+        "Product",
+        "SKU"
+      ],
+      "scope": "Chỉ nội dung đánh giá đã được phép công bố/identity hiển thị theo policy.",
+      "condition": "Không reviewer PII/nguồn mua riêng, không nhận verified purchase giả; public read không write."
+    },
+    {
+      "code": "review.write_purchased_own",
+      "fr": [
+        "FR-038"
+      ],
+      "execution": "human",
+      "grants": {
+        "Admin": "D",
+        "Store Manager": "D",
+        "Sales Staff": "D",
+        "Warehouse Staff": "D",
+        "Customer": "C",
+        "Guest": "D"
+      },
+      "resources": [
+        "Review",
+        "Order",
+        "OrderLine",
+        "UserAccount",
+        "Audit"
+      ],
+      "scope": "Customer own đủ eligibility mua theo OQ-024; khôngrole staff tự viết thay/Guest đoán đơn.",
+      "condition": "Fullscope038, rule chưa chốt C deny/chờ; sửa/ẩn/phạmvi review cóversion/lý do, không hủy lịch sử."
+    },
+    {
+      "code": "review.moderate",
+      "fr": [
+        "FR-038"
+      ],
+      "execution": "human",
+      "grants": {
+        "Admin": "C",
+        "Store Manager": "C",
+        "Sales Staff": "D",
+        "Warehouse Staff": "D",
+        "Customer": "D",
+        "Guest": "D"
+      },
+      "resources": [
+        "Review",
+        "OrderLine",
+        "Audit"
+      ],
+      "scope": "Authority kiểm duyệt với lý do/field/mốc theo policy.",
+      "condition": "Không xóa review xấu làm đẹp điểm, không đổi chứng cứ đã mua hoặc hard-delete lịch sử; OQ-024 còn mở."
+    },
+    {
+      "code": "notification.configure",
+      "fr": [
+        "FR-039"
+      ],
+      "execution": "human",
+      "grants": {
+        "Admin": "C",
+        "Store Manager": "C",
+        "Sales Staff": "D",
+        "Warehouse Staff": "D",
+        "Customer": "D",
+        "Guest": "D"
+      },
+      "resources": [
+        "Notification",
+        "Policy",
+        "UserAccount",
+        "Audit"
+      ],
+      "scope": "Chỉ sự kiện/kênh/nội dung/người nhận được chọn trong thiết kế.",
+      "condition": "FR-039 conditional chưa chọn thì không gửi/dịch vụ trả phí; authority business/consent và technical setup riêng."
+    },
+    {
+      "code": "notification.send_service",
+      "fr": [
+        "FR-039"
+      ],
+      "execution": "system",
+      "grants": {
+        "Admin": "D",
+        "Store Manager": "D",
+        "Sales Staff": "D",
+        "Warehouse Staff": "D",
+        "Customer": "D",
+        "Guest": "D"
+      },
+      "resources": [
+        "Notification",
+        "Order",
+        "Shipment",
+        "ReturnCase",
+        "Audit"
+      ],
+      "scope": "Handler đúng event/recipient/purpose/consent và kênh được chọn; nguồn mock nếu dùng mock.",
+      "condition": "Idempotent theo ý định, timeout tra trước; gửi thành công không đổi đơn thànhDelivered/Paid."
+    },
+    {
+      "code": "notification.read_result",
+      "fr": [
+        "FR-039"
+      ],
+      "execution": "human",
+      "grants": {
+        "Admin": "C",
+        "Store Manager": "W",
+        "Sales Staff": "W",
+        "Warehouse Staff": "D",
+        "Customer": "O",
+        "Guest": "D"
+      },
+      "resources": [
+        "Notification",
+        "Order",
+        "UserAccount"
+      ],
+      "scope": "Khách own thông báo nội dung tối thiểu; staff phần việc được giao, không toàn bộ recipient PII.",
+      "condition": "Delivery result khác khách đọc/giao/thu; chưa được chọn không xuất hiện chức năng/thông báo giả."
+    },
+    {
+      "code": "export.request_download",
+      "fr": [
+        "FR-040"
+      ],
+      "execution": "human",
+      "grants": {
+        "Admin": "C",
+        "Store Manager": "C",
+        "Sales Staff": "C",
+        "Warehouse Staff": "D",
+        "Customer": "D",
+        "Guest": "D"
+      },
+      "resources": [
+        "Export",
+        "Report",
+        "UserAccount",
+        "RoleGrant",
+        "Audit"
+      ],
+      "scope": "Export grant riêng/phạmvi/field/kỳ/purpose, ORD subset C không mặc định mọi Sales.",
+      "condition": "Tái kiểm lúc tạo và tải, revoke chặn; file tổng/filter/definition/coverage khớp và text safe, không link public PII hoặc file rỗng success."
+    },
+    {
+      "code": "audit.read_scope",
+      "fr": [
+        "FR-025",
+        "FR-028",
+        "FR-030"
+      ],
+      "execution": "human",
+      "grants": {
+        "Admin": "T",
+        "Store Manager": "C",
+        "Sales Staff": "D",
+        "Warehouse Staff": "D",
+        "Customer": "D",
+        "Guest": "D"
+      },
+      "resources": [
+        "Audit",
+        "StockMovement"
+      ],
+      "scope": "Admin chỉ security/identity field scope, Manager đúng domain thao tác nghiệp vụ có authority.",
+      "condition": "Không secret/raw PII/toàn audit by role, đọc không U/D, staff xem lịch sử own qua action đơn/case chứ không log thô."
+    },
+    {
+      "code": "price.stack_preview",
+      "fr": [
+        "FR-041"
+      ],
+      "execution": "human",
+      "grants": {
+        "Admin": "C",
+        "Store Manager": "W",
+        "Sales Staff": "W",
+        "Warehouse Staff": "D",
+        "Customer": "O",
+        "Guest": "C"
+      },
+      "resources": [
+        "PriceDecision",
+        "Promotion",
+        "Coupon",
+        "OrderLine",
+        "Refund"
+      ],
+      "scope": "Fullscope041, own/assignedcart/đơn theo quyền, Guest đủ eligibility khi policy cho phép.",
+      "condition": "Bảng tổ hợp/thứ tự/basis/cap/phân bổ đã đủ; thiếu không tự cộng mọi mã, core một mã giữ nguyên."
+    },
+    {
+      "code": "price.stack_commit",
+      "fr": [
+        "FR-041"
+      ],
+      "execution": "system",
+      "grants": {
+        "Admin": "D",
+        "Store Manager": "D",
+        "Sales Staff": "D",
+        "Warehouse Staff": "D",
+        "Customer": "D",
+        "Guest": "D"
+      },
+      "resources": [
+        "PriceDecision",
+        "VoucherUsage",
+        "Order",
+        "OrderLine",
+        "Refund",
+        "Audit"
+      ],
+      "scope": "Handler từ consent/quyết định đủ quyền/rule/version, cùng điểm chốt đơn/SKU/quota.",
+      "condition": "Không âm/vượt giảm, refund/restoration theo snapshot/phân bổ/source, retry/unknown không tạo effect mới."
+    }
+  ]
+}

@@ -397,7 +397,7 @@
       "name": "RoleGrant",
       "kind": "operational",
       "meaning": "Cấp/thu role-capability theo phạm vi",
-      "rule": "Grant cần đúng thẩm quyền và audit; không self-elevate, owner hai account vẫn một người.",
+      "rule": "Grant cần đúng thẩm quyền và audit; không self-elevate, owner hai account vẫn một người. Guest có thể là context chưa xác thực, không bắt tạo UserAccount/RoleGrant cho mỗi Guest.",
       "fields": [
         {
           "name": "account_ref",

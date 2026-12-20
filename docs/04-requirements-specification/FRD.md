@@ -1080,7 +1080,7 @@ Data Dictionary/CRUD/permission chi tiết thuộc cùng P04-02, được bàn g
 
 **Priority / release / Status:** Must Have / Core / Needs clarification. **OQ trực tiếp:** OQ-018.
 
-**Actor tham gia:** Admin, Store Manager, Sales Staff, Customer, Guest, System. **Process:** [PROC-001](../03-business-process-analysis/processes/PROC-001.md), [PROC-002](../03-business-process-analysis/processes/PROC-002.md), [PROC-003](../03-business-process-analysis/processes/PROC-003.md), [PROC-004](../03-business-process-analysis/processes/PROC-004.md).
+**Actor tham gia:** Admin, Store Manager, Sales Staff, Warehouse Staff, Customer, Guest, System. **Process:** [PROC-001](../03-business-process-analysis/processes/PROC-001.md), [PROC-002](../03-business-process-analysis/processes/PROC-002.md), [PROC-003](../03-business-process-analysis/processes/PROC-003.md), [PROC-004](../03-business-process-analysis/processes/PROC-004.md).
 
 **Input:** Đăng ký/đăng nhập/đăng xuất/profile/address và role/ownership context.
 

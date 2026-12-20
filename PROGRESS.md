@@ -1,6 +1,6 @@
 # Tiến độ MODEVA
 
-Ngày cập nhật: 2026-12-20. **P04-02 đang thực hiện.** A SRS pushc17491c, B FRD pushf91b9d1/local-remote khớp. C Data Dictionary46 khái niệm/214 field nghiệp vụ+6 dùng chung và CRUD41 FR đã kiểm nguồn/refs/append-only/3 guard dữ liệu trước commit/push; chưa physical schema. Permission6 role/review còn chờ, chưa P04-03/code.
+Ngày cập nhật: 2026-12-20. **P04-02 đã đủ5 tài liệu, đang review cuối.** A SRSc17491c, B FRDf91b9d1, C data/CRUD1ce3c4b đã push/local-remote khớp. D permission86 action×6 role/516 ô, phủ41 FR/46 data resource và3 guard quyền đã kiểm trước commit/push; làm rõ Warehouse auth/Guest context. E review/handoff còn chờ; chưa P04-03/code.
 
 Đã soạn Overview, Problem Statement và Business Objectives: 9 vấn đề PB liên kết 9 BO; các baseline được ghi rõ là giả định chưa đo. Đã tham khảo tài liệu chính thức Shopify về biến thể/trạng thái tồn và GHN về giao hàng–thu hộ–đối soát; không dùng các nguồn đó để chứng minh tỷ lệ lỗi hoặc hiệu quả của MODEVA.
 
