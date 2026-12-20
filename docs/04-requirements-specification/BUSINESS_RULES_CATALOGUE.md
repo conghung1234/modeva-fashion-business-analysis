@@ -3,7 +3,7 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-SPEC-081 |
-| Phần / phiên bản | P04-07; refinement Phase5 / 0.3 |
+| Phần / phiên bản | P04-07; refinement Phase5 / 0.4 |
 | Trạng thái | Draft/Proposed; mô phỏng phục vụ học tập |
 
 Quy tắc canonical cô đọng từ81 mệnh đề UC/Rn đã có. Mỗi nhóm có một trách nhiệm nghiệp vụ; cùng rule dùng lại giữa nhiều UC. Nguồn chi tiết vẫn giữ nguyên tại UC, không coi việc cấp ID là xác nhận policy hoặc đóng OQ. Các quyết định về proof/TTL/thời hạn/authority/phí còn mở phải chờ hoặc từ chối an toàn theo phạm vi liên quan.
@@ -112,12 +112,16 @@ Core một mã cấp đơn; tương thích với giảm sản phẩm phải có 
 
 **FR:** [FR-017](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-017), [FR-019](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-019). **Nguồn:** [UC-009/R1](use-cases/UC-009.md), [UC-022/R1](use-cases/UC-022.md).
 
+**Refinement Phase5:** [Chi tiết 1](../05-business-rules/PROMOTION_RULES.md#core-compatibility). Giữ nguyên ID và quan hệ UC/Rn; không tự đóng OQ.
+
 <a id="brl-015"></a>
 ## BRL-015 — Cam kết và khôi phục quota
 
 Báo giá chưa chiếm lượt. Quota tổng/theo khách kiểm nhất quán cùng đơn; khôi phục theo kết quả/policy một lần, không vì hủy request hoặc retry. Ẩn danh không giả account để né quota.
 
 **FR:** [FR-017](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-017), [FR-018](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-018). **Nguồn:** [UC-009/R2](use-cases/UC-009.md), [UC-017/R3](use-cases/UC-017.md), [UC-022/R2](use-cases/UC-022.md), [UC-026/R3](use-cases/UC-026.md).
+
+**Refinement Phase5:** [Chi tiết 1](../05-business-rules/PROMOTION_RULES.md#usage-restoration). Giữ nguyên ID và quan hệ UC/Rn; không tự đóng OQ.
 
 <a id="brl-016"></a>
 ## BRL-016 — Nguồn chung khi chốt
@@ -274,6 +278,8 @@ So sánh cùng mốc và định nghĩa lượng, request khác apply; retry cù
 Ngoài core: cần basis/thứ tự/cap/phân bổ đã quyết định trước áp nhiều ưu đãi. Field cấu hình không tự phê duyệt tổ hợp.
 
 **FR:** [FR-041](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-041). **Nguồn:** [UC-022/R3](use-cases/UC-022.md).
+
+**Refinement Phase5:** [Chi tiết 1](../05-business-rules/PROMOTION_RULES.md#core-compatibility). Giữ nguyên ID và quan hệ UC/Rn; không tự đóng OQ.
 
 <a id="brl-034"></a>
 ## BRL-034 — Tiền gross, phí, net

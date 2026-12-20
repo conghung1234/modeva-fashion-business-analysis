@@ -1,7 +1,7 @@
 {
   "evidence_type": "Simulated",
   "status": "Draft/Proposed",
-  "version": "0.3",
+  "version": "0.4",
   "rules": [
     {
       "id": "BRL-001",
@@ -141,6 +141,9 @@
       "refs": [
         "UC-009/R1",
         "UC-022/R1"
+      ],
+      "refinements": [
+        "../05-business-rules/PROMOTION_RULES.md#core-compatibility"
       ]
     },
     {
@@ -152,6 +155,9 @@
         "UC-017/R3",
         "UC-022/R2",
         "UC-026/R3"
+      ],
+      "refinements": [
+        "../05-business-rules/PROMOTION_RULES.md#usage-restoration"
       ]
     },
     {
@@ -366,6 +372,9 @@
       "text": "Ngoài core: cần basis/thứ tự/cap/phân bổ đã quyết định trước áp nhiều ưu đãi. Field cấu hình không tự phê duyệt tổ hợp.",
       "refs": [
         "UC-022/R3"
+      ],
+      "refinements": [
+        "../05-business-rules/PROMOTION_RULES.md#core-compatibility"
       ]
     },
     {
