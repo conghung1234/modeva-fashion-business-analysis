@@ -15,7 +15,7 @@ Dự án **mô phỏng phục vụ học tập và portfolio Business Analyst**,
 
 ## Đã làm đến đâu?
 
-**Đã hoàn thành đầu ra và review nội bộ Phase 1–3, P04-01…05. Chưa lập trình ứng dụng, chưa có website được deploy.**
+**Đã hoàn thành đầu ra và review nội bộ Phase 1–3, P04-01…06. Chưa lập trình ứng dụng, chưa có website được deploy.**
 
 | Nhóm | Đầu ra hiện có |
 |---|---|
@@ -23,7 +23,8 @@ Dự án **mô phỏng phục vụ học tập và portfolio Business Analyst**,
 | Quy trình | 15 quy trình, 30 BPMN AS-IS/TO-BE chỉnh sửa được, hình xem, GAP và đề xuất cải tiến |
 | Đặc tả | SRS/FRD cho 41 FR, 15 NFR; từ điển dữ liệu logic, CRUD và quyền 6 vai trò |
 | Use Case | 27 UC:13 khách +14 vận hành, bao phủ31/31 FR core;36 FR có trace,5 UC ngoài core hoãn chi tiết |
-| User Stories khách | [20 stories core Anh-Việt](docs/04-requirements-specification/user-stories/README.md), [60 AC Gherkin dự thảo](docs/04-requirements-specification/ACCEPTANCE_CRITERIA.md), trace tới19 FR/17 UC |
+| User Stories core | [40 stories Anh-Việt](docs/04-requirements-specification/user-stories/README.md):20 khách +20 vận hành, [120 AC Gherkin dự thảo](docs/04-requirements-specification/ACCEPTANCE_CRITERIA.md), trace tới31 FR core/27 UC |
+| Backlog | [Product Backlog/phụ thuộc/DoR/DoD](docs/08-product-backlog/PRODUCT_BACKLOG.md), [sprint candidate7 stories](docs/08-product-backlog/SPRINT_BACKLOG.md); chưa cam kết estimate/capacity/lịch |
 | Bằng chứng review | Kiểm nguồn, coverage, liên kết và biên bản nội bộ; test sản phẩm/UAT vẫn Not Run |
 
 Yêu cầu còn Proposed/Needs clarification, 24 OQ chưa đóng. Ngưỡng hiệu năng/khôi phục và một số policy chưa baseline; tài liệu hoàn thành không đồng nghĩa chức năng đã hoạt động.
@@ -35,7 +36,7 @@ Yêu cầu còn Proposed/Needs clarification, 24 OQ chưa đóng. Ngưỡng hi�
 3. [MVP và phạm vi đầy đủ được giữ lại](docs/04-requirements-specification/MVP_SCOPE.md): ranh giới phát hành, lý do và trade-off.
 4. [SRS](docs/04-requirements-specification/SRS.md), [FRD](docs/04-requirements-specification/FRD.md), [Data Dictionary](docs/04-requirements-specification/DATA_DICTIONARY.md): hành vi mong đợi và dữ liệu logic.
 5. [27 Use Case Specifications](docs/04-requirements-specification/use-cases/README.md), [nguồn UML chỉnh sửa](diagrams/uml/use-cases.puml), [hướng dẫn sơ đồ](diagrams/uml/README.md): actor, luồng chính/thay thế/ngoại lệ và Gherkin dự thảo.
-6. [Role & Permission Matrix](docs/04-requirements-specification/ROLE_PERMISSION_MATRIX.md), [Review P04-05](docs/project-control/REVIEW_P04_05.md): phạm vi quyền, kiểm đã chạy và giới hạn.
+6. [Role & Permission Matrix](docs/04-requirements-specification/ROLE_PERMISSION_MATRIX.md), [Review P04-06](docs/project-control/REVIEW_P04_06.md): phạm vi quyền, kiểm đã chạy và giới hạn.
 
 [Xem Use Case Diagram SVG](diagrams/uml/use-cases.svg) · [PNG](diagrams/uml/use-cases.png)
 
@@ -73,6 +74,6 @@ Server phải kiểm role/capability, ownership/phân công, field, mốc, bản
 
 `docs/` chứa hồ sơ nghiệp vụ/đặc tả/review; `diagrams/` chứa nguồn sơ đồ và hình xem; `scripts/` là công cụ tạo/kiểm tài liệu, **chưa phải ứng dụng MODEVA**. Chỉnh CSV/JSON nguồn rồi sinh lại view theo hướng dẫn trong register/review. Toàn bộ nguồn/phỏng vấn cũ được giữ trong Git.
 
-Phần tiếp theo khi được giao là **P04-06**: stories vận hành và Product/Sprint Backlog gọn theo core, bắt đầu US-021 và AC-061. Những phần thiết kế/review sau còn Planned; code ứng dụng bắt đầu sau Requirement Review Gate Phase 8 theo trình tự gốc. Mỗi nhóm hoàn thành đã kiểm được commit/push riêng.
+Phần tiếp theo khi được giao là **P04-07**: rules, decision/state models, validation và traceability core trước các phần thiết kế sau. ID story/AC mới tiếp US-041/AC-121. Code ứng dụng bắt đầu sau Requirement Review Gate Phase 8 theo trình tự gốc. Mỗi nhóm hoàn thành đã kiểm được commit/push riêng.
 
 Để sớm tới thiết kế web core, hoãn UC chi tiết cho wishlist, NCC/đơn mua, cảnh báo tồn, review và thông báo tự động.5 FR nguồn vẫn trong catalogue/SRS/FRD, không xóa chức năng hoặc đổi release. P04-04 thêm42 scenario Gherkin dự thảo (lũy kế81), chưa phải test sản phẩm đã chạy.

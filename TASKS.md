@@ -194,4 +194,13 @@ Bản ghi review/README/trạng thái là nhóm riêng sau hai nhóm nghiệp v�
 - [x] B US-008…014/AC-022…042 giỏ/giá/checkout/COD/mock/chính sách: pushfdbdcaf và main khớp.
 - [x] C US-015…020/AC-043…060 theo dõi/hủy/trả/đề nghị hoàn/tranh lệch: pushb4ba947 và main khớp.
 - [x] D review/README/ID allocation/tracking/proofread renderer, source-view/AC uniqueness/trace/preservation/link/diff; commit/push riêng sau kiểm, mã tra Git log/remote.
-- [ ] P04-06 khi được giao: stories vận hành từUS-021, AC từ061, Product/Sprint Backlog/phụ thuộc gọn theo core; chưa thực hiện.
+- [x] P04-06 đủ20 stories vận hành mới, Product/Sprint Backlog/phụ thuộc core; xem mục dưới.
+
+## P04-06 — Hoàn thành stories vận hành và backlog core
+
+- [x] A US-021…027/AC-061…081 catalogue/phản ánh/request/owner/xử lý/sửa/soạn: push933f240, main khớp.
+- [x] B US-028…034/AC-082…102 giao/hủy/trả/hoàn/nhận/kiểm kê: pushea0a500, main khớp.
+- [x] C US-035…040/AC-103…120 điều chỉnh/promotion/tiền/POS/report/quyền: push8af8545, main khớp.
+- [x] D Product/Sprint Backlog40 items/DAG64 edges/7-story candidate/DoR/DoD, source/pipeline/trace: push90ae377, main khớp.
+- [x] E review/README/tracking/ID allocation, source-view/độc lập unique goals-AC/preservation/local links/staged diff; commit/push sau kiểm, mã tra Git log/remote.
+- [ ] P04-07 khi được giao: rules/decision/state/validation/change log/RTM và workbook theo prompt21, core/gọn; chưa thực hiện.

@@ -1,6 +1,16 @@
 # Tiến độ MODEVA
 
-Ngày cập nhật: 2026-12-20. **P04-06 đủ40 stories/120 AC và backlog core, đang bàn giao**. A933f240/Bea0a500/C8af8545 đã push/main khớp; D Product/Sprint Backlog40 stories/DAG,7-story candidate và DoR/DoD đã kiểm trước push. Chưa sprint cam kết/capacity thực hoặc P04-07/code.
+Ngày cập nhật: 2026-12-20. **P04-06 đủ40 stories/120 AC và Product/Sprint Backlog core**, xem [review](docs/project-control/REVIEW_P04_06.md). A933f240/Bea0a500/C8af8545/D90ae377 đã kiểm/push/main khớp; E review/README/tracking sau kiểm. Có31 FR core/27 UC, dependency DAG và DoR/DoD; sprint7 stories là candidate, chưa capacity/lịch/implementation hoặc P04-07.
+
+## P04-06 — Điểm bàn giao mới nhất
+
+Thêm20 stories vận hành US-021…040/AC-061…120, giữ nguyên20 stories/file khách và60 AC data đầu. Tổng40 stories/120 AC (40 positive/40 negative/40 boundary),31 FR core/27 UC/6 app role. Admin technical không tự authority tiền/kho; request/approve/execute riêng. work.read_handoff chỉ đọc, ghi WorkItem qua request.update_assigned đúng request/field/mốc/bản, không tự giao nâng quyền.
+
+[Product Backlog](docs/08-product-backlog/PRODUCT_BACKLOG.md) có40 dòng,39 Must/1 Should theo FR chính,64 hard dependency edges topo không vòng, không Must hard-depend Should; US-024 queue Should có workaround kiểm soát. [Sprint candidate](docs/08-product-backlog/SPRINT_BACKLOG.md) có7 stories/7 task Planned, đủ hard dependencies, cut006 vẫn đóng tập; capacity/estimate/lịch chưa xác định. Có DoR thiết kế/implementation và DoD, không actual/Done hoặc sprint commitment giả.
+
+Story/UC/backlog pipelines, kiểm độc lập40 mục tiêu/120 criteria/anchors và source preservation so0aa3032 Passed; business sources/UML/27 UC definitions không đổi. UC Markdown chỉ thêm trace/status prose. Kiểm cuối Passed174 Markdown/131 business Document ID duy nhất/10038 local links và explicit anchors, UTF-8/limited secret patterns. Không vẽ thêm UML/BPMN, rerun editor/XSD hoặc tạo test suite chưa cần.24 OQ8 partial/16 Open/0 Closed và NFR010/011 quantitative acceptance Blocked giữ như nguồn.
+
+A/B/C/D đã push từng nhóm và đối chiếu main; E review/README/tracking sau kiểm, mã tra Git log/remote tránh self-reference. Product/permission/transaction/UAT/gate8 Not Run; chưa P04-07 hoặc code. Lần cấp mới US-041/AC-121. Các mục dưới là lịch sử.
 
 ## P04-05 — Điểm bàn giao mới nhất
 
