@@ -211,4 +211,12 @@ Bản ghi review/README/trạng thái là nhóm riêng sau hai nhóm nghiệp v�
 - [x] B4 decision tables/28 dòng/108 tổ hợp,8 state/11 cạnh guarded candidate và hình/source: push60b41e7, main khớp.
 - [x] C CR log/validation/18-type mapping/UI direction, RTM41 FR/103 paths và2 XLSX filter/freeze: push7eb1d33, main khớp.
 - [x] D review/README/tracking/prose đồng bộ, regression/preservation/links/diff và kiểm workbook bằng Artifact Tool/XML/Microsoft Excel read-only; commit/push sau kiểm, hash cuối tra Git log/remote.
-- [ ] P05-01 khi được giao: rules SKU/tồn core và decision tables, tái dùng BRL hiện có; chưa code hoặc tự thực hiện.
+- [x] P05-01 rules SKU/tồn core và decision tables; xem bàn giao dưới.
+
+## P05-01 — Hoàn thành SKU và tồn kho core
+
+- [x] A Product Variant Rules/SKU/size guide/UI handoff, refinement BRL-011/038: push222b67e, main khớp.
+- [x] B Inventory Rules/Q/R/A/H/I/9 sự kiện/cạnh tranh/nhận/kiểm kê/quyền,9 refinement link tiếp: push130e1df, main khớp.
+- [x] C2 decision tables/14 dòng/54 tổ hợp,20 fixture/6 lịch sử mô phỏng và pipeline source-view: pushd44f0a0, main khớp.
+- [x] D review/README/ID allocation/tracking, regression/preservation/links/diff; commit/push sau kiểm, mã cuối tra Git log/remote.
+- [ ] P05-02 khi được giao:8 trạng thái đơn/quyền/guard/tác động kho, tiền riêng/COD/payment mock/refund/retry theo core; chưa tự thực hiện hoặc code.

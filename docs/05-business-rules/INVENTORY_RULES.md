@@ -22,6 +22,8 @@ Refinement của [BRL-012/016/017/023/024/026/029/031/032](../04-requirements-sp
 
 Tổng hàng vật lý **đã định danh/phân loại** còn shop là Q+H nếu cùng mốc/phạm vi; không cộng R lần nữa, không cộng I. Kiểm kê phải bao gồm hàng dành vẫn còn shop. Không có nguồn hoặc số liệu mâu thuẫn thì đánh dấu chưa rõ/cần đối soát và chặn cam kết cần dữ liệu đó; không ép A về0 bằng `max(0,Q−R)` để giấu R>Q. Không tuyên bố toàn kho khớp khi còn hàng chưa định danh.
 
+Độ rõ theo từng loại lượng: I chưa rõ riêng không làm A=0 hoặc thay công thức nếu Q/R đã được xác minh độc lập. Nếu phần thiếu nguồn ảnh hưởng độ tin cậy Q/R thì A chưa được dùng để cam kết. Không coi việc tính được A là đã đối soát xong H/I hoặc toàn kho.
+
 <a id="movement-contract"></a>
 ## Tác động hợp lệ theo SKU
 

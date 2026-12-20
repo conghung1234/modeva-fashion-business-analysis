@@ -9,7 +9,8 @@ OUT=ROOT/'docs/05-business-rules'
 
 
 def available(state):
-    if any(type(v) is not int or v<0 for v in state) or state[1]>state[0]:return None
+    # A depends on verified Q/R; missing I alone does not mean Q/R are missing.
+    if any(type(v) is not int or v<0 for v in state[:2]) or state[1]>state[0]:return None
     return state[0]-state[1]
 
 
@@ -34,6 +35,7 @@ def load_validate():
             assert f['coverage'] in {'Unknown','Inconsistent'}
             continue
         assert available(before) is not None and available(after) is not None
+        assert all(type(v) is int and v>=0 for v in before+after)
         assert all(type(x) is int for x in delta)
         assert after==[a+b for a,b in zip(before,delta)],f['id']
         if kind in {'reserve','release','issue','inspect'}:assert type(q) is int and q>0

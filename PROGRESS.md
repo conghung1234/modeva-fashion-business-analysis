@@ -1,6 +1,14 @@
 # Tiến độ MODEVA
 
-Ngày cập nhật: 2026-12-20. **P04-07 đủ đầu ra core và review nội bộ**, xem [review](docs/project-control/REVIEW_P04_07.md). A6a186ed/B60b41e7/C7eb1d33 đã kiểm/push/main khớp; D README/review/tracking sau kiểm. Chưa P05-01, ứng dụng hoặc deploy.
+Ngày cập nhật: 2026-12-20. **P05-01 đủ đầu ra core và review nội bộ**, xem [review](docs/project-control/REVIEW_P05_01.md). A222b67e/B130e1df/Cd44f0a0 đã kiểm/push/main khớp; D README/review/tracking sau kiểm. Chưa P05-02, ứng dụng hoặc deploy.
+
+## P05-01 — Điểm bàn giao mới nhất
+
+Ba tài liệu gọn: [SKU/size guide](docs/05-business-rules/PRODUCT_VARIANT_RULES.md), [inventory rules](docs/05-business-rules/INVENTORY_RULES.md), [decision tables/fixture](docs/05-business-rules/INVENTORY_DECISION_TABLES.md), DOC-SPEC-087…089. Chốt ý nghĩa Q/R/A/H/I,9 loại sự kiện có actor/guard/delta, giỏ chưa giữ, SKU cuối dùng nguồn chung, hủy–handoff, receipt/retry/H→Q, kiểm kê/điều chỉnh đúng mốc/quyền. Hai bảng mới14 dòng/54 tổ hợp,20 fixture số học/guard và6 lịch sử kỳ vọng, không phải test database thật.
+
+Catalogue giữ38 BRL/81 UC-Rn, version0.2 thêm11 refinement link; không thêm ID trùng. Nguồn80 yêu cầu/27 UC definitions/40 stories/120 AC/backlog/quyền/functional-details/ASSUMPTIONS và RTM không đổi soeb88634; không đổi diagrams/Excel. Các pipeline liên quan Passed, kiểm preservation độc lập và link/ID/diff đã thực hiện; chi tiết ở review. Hướng UI thêm chọn biến thể rõ, phân biệt hết/tổ hợp không có/đang xác minh, tách nhãn lượng và không sửa tổng kho tự do.
+
+OQ24 chưa đóng, normalization/TTL/authority/ngưỡng chưa chốt; FR-036 đầy đủ ngoài core giữ nguyên. Actual unique/concurrency/rollback/recovery/permission/UI/UAT/gate8 Not Run. Chưa thực hiện P05-02; ID kế tiếp DOC-SPEC-090/BRL-039/US-041/AC-121. Các mục sau là snapshot lịch sử.
 
 ## P04-07 — Điểm bàn giao mới nhất
 

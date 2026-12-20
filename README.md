@@ -15,7 +15,7 @@ These are proposed outcomes, **not measured business improvements**. MODEVA, sta
 
 ## Current delivery
 
-**Completed internal documentation: Phase 1–3 and P04-01…07 within the prioritized core scope. Application implementation has not started. There is no deployed website yet.**
+**Completed internal documentation: Phase 1–3, P04-01…07 and P05-01 within the prioritized core scope. Application implementation has not started. There is no deployed website yet.**
 
 | Area | Available evidence |
 |---|---|
@@ -26,6 +26,7 @@ These are proposed outcomes, **not measured business improvements**. MODEVA, sta
 | Core stories | [40 bilingual stories](docs/04-requirements-specification/user-stories/README.md):20 customer +20 operations, [120 draft Gherkin AC](docs/04-requirements-specification/ACCEPTANCE_CRITERIA.md), trace to31 core FR/27 UC |
 | Backlogs | [Product Backlog with dependencies/DoR/DoD](docs/08-product-backlog/PRODUCT_BACKLOG.md) and [7-story sprint candidate](docs/08-product-backlog/SPRINT_BACKLOG.md); estimates/capacity/dates are not committed |
 | Rules and trace | [38 BRL](docs/04-requirements-specification/BUSINESS_RULES_CATALOGUE.md), [4 decision tables](docs/04-requirements-specification/DECISION_TABLES.md), [8 proposed order states](diagrams/uml/states.md), [RTM and Excel exports](docs/04-requirements-specification/RTM.md) |
+| SKU and core inventory | [Variants/size guides](docs/05-business-rules/PRODUCT_VARIANT_RULES.md), [Q/R/A/H/I and stock effects](docs/05-business-rules/INVENTORY_RULES.md), [2 decision tables/20 simulated fixtures](docs/05-business-rules/INVENTORY_DECISION_TABLES.md); database transactions not tested |
 | Review evidence | Source/coverage/link checks and internal review reports; product tests and UAT remain Not Run |
 
 Requirements remain Proposed/Needs clarification; 24 open questions are tracked. Quantitative performance/recovery targets and several business policies are not baselined. A completed document does not mean the functionality works in an application.
@@ -37,7 +38,7 @@ Requirements remain Proposed/Needs clarification; 24 open questions are tracked.
 3. [Proposed MVP and retained full scope](docs/04-requirements-specification/MVP_SCOPE.md): release boundaries and trade-offs.
 4. [SRS](docs/04-requirements-specification/SRS.md), [FRD](docs/04-requirements-specification/FRD.md) and [data dictionary](docs/04-requirements-specification/DATA_DICTIONARY.md): expected behavior and logical data.
 5. [27 use cases](docs/04-requirements-specification/use-cases/README.md), [editable diagram source](diagrams/uml/use-cases.puml) and [diagram notes](diagrams/uml/README.md): actors, main/alternative/exception flows and draft Gherkin criteria.
-6. [Permission matrix](docs/04-requirements-specification/ROLE_PERMISSION_MATRIX.md) and [P04-07 review](docs/project-control/REVIEW_P04_07.md): scope, limitations and checks actually run.
+6. [Permission matrix](docs/04-requirements-specification/ROLE_PERMISSION_MATRIX.md) and [P05-01 review](docs/project-control/REVIEW_P05_01.md): scope, limitations and checks actually run.
 
 The [core UI handoff](docs/04-requirements-specification/REQUIREMENT_VALIDATION.md#web-design-handoff) proposes a light fashion storefront, explicit size/color choices, clear checkout, separate order/payment/delivery information and distinct operations/Admin areas. Three simulated walkthroughs can support a future prototype presentation. There is no interactive web demo yet; policy/state decisions and trace gaps remain visible.
 

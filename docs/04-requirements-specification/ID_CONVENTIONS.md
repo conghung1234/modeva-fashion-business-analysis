@@ -89,3 +89,5 @@ P04-05 đã cấp US-001…020 và AC-001…060, một ID cho mỗi story/criter
 P04-06 đã nối US-021…040/AC-061…120, giữ20 stories/60 AC đầu; lần cấp mới tiếp US-041/AC-121. DOC-SPEC-059…078 là20 story vận hành,079/080 là Product/Sprint Backlog. SB1-xx chỉ task cục bộ sprint candidate, không US/AC/TC mới.
 
 P04-07 cấp BRL-001…038 và DOC-SPEC-081…086 (rules, decision tables, state model, CR log, validation, RTM). [RTM](RTM.md) và hai workbook đã có; Screen/API/TC còn Planned. T01…T11, DT-01…04 và revision D1/D2 là nhãn mô hình cục bộ, không TC/CR canonical. Chưa CR chính thức vì chưa baseline; tiếp BRL-039/US-041/AC-121/DOC-SPEC-087 khi có nội dung thật. Các phân bổ Planned trong snapshot cũ giữ nguyên lịch sử.
+
+P05-01 cấp DOC-SPEC-087…089 cho quy tắc biến thể/tồn kho và decision tables tại docs/05-business-rules. Giữ38 BRL canonical, thêm11 refinement link; INV-F01…20/INV-H01…06/INV-DT01…02 chỉ fixture/lịch sử/bảng cục bộ, không TC/AC/BRL mới. Lần cấp kế tiếp DOC-SPEC-090/BRL-039/US-041/AC-121; CR chính thức vẫn chưa cấp.

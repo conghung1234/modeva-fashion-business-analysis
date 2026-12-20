@@ -1,5 +1,19 @@
 # Điểm tiếp tục
 
+**Bàn giao hiện hành: P05-01 đã đủ đầu ra core/review nội bộ.** [SKU/size guide](docs/05-business-rules/PRODUCT_VARIANT_RULES.md), [inventory rules](docs/05-business-rules/INVENTORY_RULES.md), [decision tables/fixture](docs/05-business-rules/INVENTORY_DECISION_TABLES.md), [review](docs/project-control/REVIEW_P05_01.md). A222b67e/B130e1df/Cd44f0a0 đã push/local-remote khớp; D review/README/tracking sau kiểm, hash cuối tra Git log/remote. Các mục bên dưới phần lịch sử không phải trạng thái hiện hành.
+
+Nguồn mới docs/05-business-rules/inventory-fixtures.json +scripts/inventory_rules_pipeline.py --write/--check. Có20 fixture số học/guard,2 bảng/14 dòng/54 tổ hợp và6 lịch sử kỳ vọng; không stock service/TC/database tests. Hai tài liệu PRODUCT_VARIANT_RULES.md và INVENTORY_RULES.md viết trực tiếp; catalogue business-rules.json0.2 giữ38 ID/text/UC-Rn,11 refinement link kiểm file/anchor qua rules_pipeline.py. Nếu sửa refinement, kiểm lại catalogue, source-view và trace liên quan.
+
+Giữ80 yêu cầu/31 core FR/27 UC/40 US/120 AC/6 role,24 OQ8 partial/16 Open/0 Closed; NFR010/011 quantitative Blocked. RTM/Excel/UML/BPMN không đổi, các mẫu sơ đồ người dùng giữ nguyên. FR-036 cảnh báo đầy đủ ngoài core; không chọn normalization/TTL/authority/reviewer/ngưỡng nếu chưa có quyết định. Giữ source/profile snapshot và các gap RTM/state cũ rõ ràng, không giả đã giải quyết FR-004 hoặc Completed/Returned/POS trong P05-01.
+
+**Phần tiếp P05-02, chỉ khi người dùng giao:** ORDER_STATE_RULES.md, PAYMENT_RULES.md, ORDER_PAYMENT_DECISION_TABLES.md tại docs/05-business-rules và diagrams/uml/order-payment-states.* theo prompt23. Tái dùng8 trạng thái đơn/guard từ states.* và rules38 có thật; tách trạng thái tiền, COD/Payment mock/thất bại/lặp/hủy/hoàn toàn-phần, gắn quyền và tác động kho P05-01. Giữ source money khác posting, refund cap/capture/pending và C thiếu điều kiện deny/chờ. Không thanh toán thật; viết gọn cho core và đầu vào UI đẹp/dễ dùng, chưa tự code trước gate8.
+
+Lần cấp mới DOC-SPEC-090/BRL-039/US-041/AC-121, CR chính thức chưa cấp. INV-F/INV-H/INV-DT là nhãn cục bộ, không tăng số TC. Lệnh tiếp tục đề xuất:
+
+> Tiếp tục P05-02, tập trung trạng thái đơn và thanh toán mock cần cho web core, viết gọn, tái dùng quy tắc đã có để nhanh đến thiết kế giao diện đẹp/dễ dùng; ghi rõ mô phỏng và commit, push từng phần hoàn thành.
+
+## Lịch sử bàn giao P04-07
+
 **Bàn giao hiện hành: P04-07 đã đủ đầu ra core/review nội bộ.** [Review](docs/project-control/REVIEW_P04_07.md), [38 BRL](docs/04-requirements-specification/BUSINESS_RULES_CATALOGUE.md), [Decision Tables](docs/04-requirements-specification/DECISION_TABLES.md), [State model](diagrams/uml/states.md), [Validation/UI direction](docs/04-requirements-specification/REQUIREMENT_VALIDATION.md#web-design-handoff), [RTM/2 Excel](docs/04-requirements-specification/RTM.md). A6a186ed/B60b41e7/C7eb1d33 đã push/local-remote khớp; D handoff sau kiểm, hash cuối tra Git log/remote. Các mục bên dưới phần lịch sử không phải trạng thái hiện hành.
 
 Nguồn mới business-rules.json +rules_pipeline.py; decision-tables.json và diagrams/uml/states.json +decision_state_pipeline.py. Story/UC renderers đã nối BRL thật; sau đổi rules chạy lại view/check liên quan. traceability_pipeline.py --write tạo RTM và tmp/p04-07/workbooks.json; build_requirements_workbooks.mjs dùng Artifact Tool để tạo/reopen hai XLSX. Node packages chỉ cho authoring, junction tạm đã gỡ, không cài app. Microsoft Excel đã mở read-only cả2 workbook/5 sheet và kiểm filters/freeze; bằng chứng kết quả ở review.
