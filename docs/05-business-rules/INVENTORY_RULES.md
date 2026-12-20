@@ -87,7 +87,7 @@ Kho ghi số kiểm theo SKU/loại lượng/mốc/phạm vi qua inventory.recor
 
 Manager đủ authority xét qua inventory.adjust_approve; Admin chỉ ô C khi có authority riêng, không vì quản trị tài khoản. Quyết định cần lý do/nguồn/phần chênh lệch, reviewer nếu policy yêu cầu. Người được giao áp qua inventory.adjust_apply phải tái kiểm bản, ghi một journal và trước/sau. Bản cũ thì rà lại, không overwrite số kiểm thành tổng hiện hành. Điều chỉnh Q từ4 xuống2 với R1 có thể xét d=−2 nếu đủ căn cứ; từ2 xuống0 với R1 chưa được áp như balance hợp lệ, phải xử lý thiếu hàng/cam kết. Không bỏ reservation để cho phép phép trừ.
 
-Thiếu authority/hạn mức/reviewer theo [OQ-006](../02-requirement-elicitation/OPEN_QUESTIONS_LOG.md#oq-006)/[OQ-010](../02-requirement-elicitation/OPEN_QUESTIONS_LOG.md#oq-010) thì chờ; owner hai account vẫn một người. Điều chỉnh H/I cần nguồn và rule đúng loại riêng, không bù qua Q để che lệch.
+Thiếu authority/hạn mức/reviewer theo [OQ-006](../02-requirement-elicitation/OPEN_QUESTIONS_LOG.md#oq-006)/[OQ-007](../02-requirement-elicitation/OPEN_QUESTIONS_LOG.md#oq-007) thì chờ; điều kiện hàng trả vẫn theo [OQ-010](../02-requirement-elicitation/OPEN_QUESTIONS_LOG.md#oq-010). Owner hai account vẫn một người. Điều chỉnh H/I cần nguồn và rule đúng loại riêng, không bù qua Q để che lệch.
 
 <a id="alert-boundary"></a>
 ## Cảnh báo và đầu vào UI
@@ -96,4 +96,4 @@ Core cần hiển thị availability theo SKU và trạng thái đang xác minh,
 
 UI khách có nhãn còn/hết/đang xác minh và nhắc giỏ chưa giữ. UI vận hành tách “Đủ bán tại shop (Q)”, “Đã dành (R)”, “Còn khả dụng (A)”, “Cách ly (H)”, “Đang về (I)” cùng nguồn/mốc; bảng lịch sử mở theo đúng action, không nút sửa tổng. Hủy/nhận/điều chỉnh có preview tác động, lỗi sát trường, kết quả đang kiểm khi bất định và đường tra tham chiếu cũ. Đây là hợp đồng thiết kế để tiếp tục [hướng UI core](../04-requirements-specification/REQUIREMENT_VALIDATION.md#web-design-handoff), chưa app hoặc usability test.
 
-Các ví dụ trên là expected behavior mô phỏng, không test concurrency/rollback/permission/recovery bằng ứng dụng. Các bảng quyết định và fixture số học của P05-01 được bàn giao riêng sau khi kiểm; Screen/API/TC và sản phẩm vẫn chưa triển khai.
+Các ví dụ trên là expected behavior mô phỏng, không test concurrency/rollback/permission/recovery bằng ứng dụng. [Decision Tables và20 fixture số học](INVENTORY_DECISION_TABLES.md) có nguồn riêng để kiểm mô hình; Screen/API/TC và sản phẩm vẫn chưa triển khai.

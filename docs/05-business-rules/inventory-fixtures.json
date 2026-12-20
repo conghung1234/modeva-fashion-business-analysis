@@ -1,0 +1,858 @@
+{
+  "evidence_type": "Simulated",
+  "status": "Draft/Proposed",
+  "version": "0.1",
+  "vector_order": [
+    "Q",
+    "R",
+    "H",
+    "I"
+  ],
+  "fixtures": [
+    {
+      "id": "INV-F01",
+      "title": "Dành chiếc cuối",
+      "kind": "reserve",
+      "before": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "delta": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "after": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "available": 0,
+      "q": 1,
+      "remaining": 0
+    },
+    {
+      "id": "INV-F02",
+      "title": "Retry dành đã áp",
+      "kind": "replay",
+      "before": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "delta": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "after": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "available": 0,
+      "original": "INV-F01"
+    },
+    {
+      "id": "INV-F03",
+      "title": "Người thứ hai không còn A",
+      "kind": "blocked_reserve",
+      "before": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "delta": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "after": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "available": 0,
+      "q": 1
+    },
+    {
+      "id": "INV-F04",
+      "title": "Nhả trước xuất",
+      "kind": "release",
+      "before": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "delta": [
+        0,
+        -1,
+        0,
+        0
+      ],
+      "after": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "available": 1,
+      "q": 1,
+      "remaining": 1,
+      "handoff": "NotLeft"
+    },
+    {
+      "id": "INV-F05",
+      "title": "Xuất thực một lần",
+      "kind": "issue",
+      "before": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "delta": [
+        -1,
+        -1,
+        0,
+        0
+      ],
+      "after": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "available": 0,
+      "q": 1,
+      "remaining": 1,
+      "handoff": "Left"
+    },
+    {
+      "id": "INV-F06",
+      "title": "Đã xuất không nhả",
+      "kind": "blocked_release",
+      "before": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "delta": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "after": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "available": 0,
+      "q": 1,
+      "remaining": 0,
+      "handoff": "Left"
+    },
+    {
+      "id": "INV-F07",
+      "title": "Nhận9 gồm8 đạt1 lỗi",
+      "kind": "receive",
+      "before": [
+        0,
+        0,
+        0,
+        10
+      ],
+      "delta": [
+        8,
+        0,
+        1,
+        -9
+      ],
+      "after": [
+        8,
+        0,
+        1,
+        1
+      ],
+      "available": 8,
+      "good": 8,
+      "quarantine": 1,
+      "incoming_received": 9
+    },
+    {
+      "id": "INV-F08",
+      "title": "Retry lần nhận9",
+      "kind": "replay",
+      "before": [
+        8,
+        0,
+        1,
+        1
+      ],
+      "delta": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "after": [
+        8,
+        0,
+        1,
+        1
+      ],
+      "available": 8,
+      "original": "INV-F07"
+    },
+    {
+      "id": "INV-F09",
+      "title": "Đợt sau nhận1 đạt",
+      "kind": "receive",
+      "before": [
+        8,
+        0,
+        1,
+        1
+      ],
+      "delta": [
+        1,
+        0,
+        0,
+        -1
+      ],
+      "after": [
+        9,
+        0,
+        1,
+        0
+      ],
+      "available": 9,
+      "good": 1,
+      "quarantine": 0,
+      "incoming_received": 1
+    },
+    {
+      "id": "INV-F10",
+      "title": "Kiểm1 đạt trong H2",
+      "kind": "inspect",
+      "before": [
+        0,
+        0,
+        2,
+        0
+      ],
+      "delta": [
+        1,
+        0,
+        -1,
+        0
+      ],
+      "after": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "available": 1,
+      "q": 1
+    },
+    {
+      "id": "INV-F11",
+      "title": "Retry phần kiểm đã áp",
+      "kind": "replay",
+      "before": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "delta": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "after": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "available": 1,
+      "original": "INV-F10"
+    },
+    {
+      "id": "INV-F12",
+      "title": "Điều chỉnh giảm2 đã đủ quyền",
+      "kind": "adjust",
+      "before": [
+        4,
+        1,
+        0,
+        0
+      ],
+      "delta": [
+        -2,
+        0,
+        0,
+        0
+      ],
+      "after": [
+        2,
+        1,
+        0,
+        0
+      ],
+      "available": 1,
+      "change": -2,
+      "authority": "Allowed",
+      "version": "Current"
+    },
+    {
+      "id": "INV-F13",
+      "title": "Giảm Q xuống dưới R bị chặn",
+      "kind": "blocked_adjust",
+      "before": [
+        2,
+        1,
+        0,
+        0
+      ],
+      "delta": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "after": [
+        2,
+        1,
+        0,
+        0
+      ],
+      "available": 1,
+      "change": -2,
+      "authority": "Allowed",
+      "version": "Current"
+    },
+    {
+      "id": "INV-F14",
+      "title": "Đề nghị điều chỉnh bản cũ",
+      "kind": "blocked_adjust",
+      "before": [
+        4,
+        1,
+        0,
+        0
+      ],
+      "delta": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "after": [
+        4,
+        1,
+        0,
+        0
+      ],
+      "available": 3,
+      "change": -1,
+      "authority": "Allowed",
+      "version": "Stale"
+    },
+    {
+      "id": "INV-F15",
+      "title": "Handoff chưa rõ không nhả",
+      "kind": "blocked_release",
+      "before": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "delta": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "after": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "available": 0,
+      "q": 1,
+      "remaining": 1,
+      "handoff": "Unknown"
+    },
+    {
+      "id": "INV-F16",
+      "title": "R tổng2 nhưng dòng own chỉ1",
+      "kind": "blocked_release",
+      "before": [
+        3,
+        2,
+        0,
+        0
+      ],
+      "delta": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "after": [
+        3,
+        2,
+        0,
+        0
+      ],
+      "available": 1,
+      "q": 2,
+      "remaining": 1,
+      "handoff": "NotLeft"
+    },
+    {
+      "id": "INV-F17",
+      "title": "Chỉ có H/I vẫn không dành",
+      "kind": "blocked_reserve",
+      "before": [
+        0,
+        0,
+        2,
+        10
+      ],
+      "delta": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "after": [
+        0,
+        0,
+        2,
+        10
+      ],
+      "available": 0,
+      "q": 1
+    },
+    {
+      "id": "INV-F18",
+      "title": "Lượng0 không tạo cam kết",
+      "kind": "blocked_reserve",
+      "before": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "delta": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "after": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "available": 1,
+      "q": 0
+    },
+    {
+      "id": "INV-F19",
+      "title": "Q/R thiếu nguồn không suy A",
+      "kind": "unavailable",
+      "before": [
+        null,
+        null,
+        1,
+        3
+      ],
+      "delta": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "after": [
+        null,
+        null,
+        1,
+        3
+      ],
+      "available": null,
+      "coverage": "Unknown"
+    },
+    {
+      "id": "INV-F20",
+      "title": "R lớn hơn Q không clamp A",
+      "kind": "unavailable",
+      "before": [
+        1,
+        2,
+        0,
+        0
+      ],
+      "delta": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "after": [
+        1,
+        2,
+        0,
+        0
+      ],
+      "available": null,
+      "coverage": "Inconsistent"
+    }
+  ],
+  "tables": [
+    {
+      "id": "INV-DT01",
+      "title": "Nhả phần giữ trước xuất",
+      "conditions": [
+        "Quyền/authority/nguồn đủ?",
+        "Bàn giao của phần hàng đó",
+        "Bản/eligibility/phần R còn của dòng"
+      ],
+      "domains": [
+        [
+          "Allowed",
+          "Denied",
+          "Unknown"
+        ],
+        [
+          "NotLeft",
+          "Left",
+          "Unknown"
+        ],
+        [
+          "Valid",
+          "Invalid",
+          "Unknown"
+        ]
+      ],
+      "brl": [
+        "BRL-017",
+        "BRL-023",
+        "BRL-024",
+        "BRL-029"
+      ],
+      "rows": [
+        {
+          "when": [
+            "Denied",
+            "-",
+            "-"
+          ],
+          "outcome": "Deny",
+          "result": "Không nhả; quyền request không tự thành quyền quyết định."
+        },
+        {
+          "when": [
+            "Unknown",
+            "-",
+            "-"
+          ],
+          "outcome": "Wait",
+          "result": "Chờ đủ authority/policy/nguồn, chưa tác động Q/R."
+        },
+        {
+          "when": [
+            "Allowed",
+            "Left",
+            "-"
+          ],
+          "outcome": "Aftercare",
+          "result": "Không nhả R đã xuất; theo chặn/thu hồi/hậu mãi và thực nhận."
+        },
+        {
+          "when": [
+            "Allowed",
+            "Unknown",
+            "-"
+          ],
+          "outcome": "Reconcile",
+          "result": "Tra handoff gốc trước, không đoán từ trạng thái đơn."
+        },
+        {
+          "when": [
+            "Allowed",
+            "NotLeft",
+            "Invalid"
+          ],
+          "outcome": "Deny",
+          "result": "Không nhả vượt phần giữ còn lại hoặc bằng bản/quyết định không hợp lệ."
+        },
+        {
+          "when": [
+            "Allowed",
+            "NotLeft",
+            "Unknown"
+          ],
+          "outcome": "Reconcile",
+          "result": "Tra nguồn/bản/eligibility, chưa nhả."
+        },
+        {
+          "when": [
+            "Allowed",
+            "NotLeft",
+            "Valid"
+          ],
+          "outcome": "ReleaseOnce",
+          "result": "Nhả đúng q dương của phần R chưa xuất một lần; Q giữ nguyên, A tăng q."
+        }
+      ]
+    },
+    {
+      "id": "INV-DT02",
+      "title": "Áp điều chỉnh Q đã được xét",
+      "conditions": [
+        "Authority/quyết định/reviewer đủ?",
+        "Bản/mốc lúc áp",
+        "Q sau áp và cam kết"
+      ],
+      "domains": [
+        [
+          "Allowed",
+          "Denied",
+          "Unknown"
+        ],
+        [
+          "Current",
+          "Stale",
+          "Unknown"
+        ],
+        [
+          "Valid",
+          "Invalid",
+          "Unknown"
+        ]
+      ],
+      "brl": [
+        "BRL-017",
+        "BRL-029",
+        "BRL-031",
+        "BRL-032"
+      ],
+      "rows": [
+        {
+          "when": [
+            "Denied",
+            "-",
+            "-"
+          ],
+          "outcome": "Deny",
+          "result": "Không apply; người đếm/gửi đề nghị không tự quyền duyệt."
+        },
+        {
+          "when": [
+            "Unknown",
+            "-",
+            "-"
+          ],
+          "outcome": "Wait",
+          "result": "Chờ authority/quyết định/reviewer hợp lệ."
+        },
+        {
+          "when": [
+            "Allowed",
+            "Stale",
+            "-"
+          ],
+          "outcome": "ReviewAgain",
+          "result": "Rà movement/chênh lệch lại, không overwrite bằng số đếm cũ."
+        },
+        {
+          "when": [
+            "Allowed",
+            "Unknown",
+            "-"
+          ],
+          "outcome": "Reconcile",
+          "result": "Tra mốc/bản, chưa áp."
+        },
+        {
+          "when": [
+            "Allowed",
+            "Current",
+            "Invalid"
+          ],
+          "outcome": "ResolveCommitments",
+          "result": "Ghi thiếu hàng/bằng chứng và xử lý cam kết; không tạo balance Q<R hoặc bỏ R để bù."
+        },
+        {
+          "when": [
+            "Allowed",
+            "Current",
+            "Unknown"
+          ],
+          "outcome": "Reconcile",
+          "result": "Tra Q/R/phần chênh lệch có nguồn, không giả0."
+        },
+        {
+          "when": [
+            "Allowed",
+            "Current",
+            "Valid"
+          ],
+          "outcome": "ApplyOnce",
+          "result": "Append adjustment đúng d đã duyệt một lần, Q+d≥R≥0; giữ trước/sau và nguồn."
+        }
+      ]
+    }
+  ],
+  "histories": [
+    {
+      "id": "INV-H01",
+      "kind": "last_unit",
+      "title": "Web thắng cam kết trước",
+      "order": [
+        "Web",
+        "POS"
+      ],
+      "expected_winner": "Web"
+    },
+    {
+      "id": "INV-H02",
+      "kind": "last_unit",
+      "title": "POS thắng cam kết trước",
+      "order": [
+        "POS",
+        "Web"
+      ],
+      "expected_winner": "POS"
+    },
+    {
+      "id": "INV-H03",
+      "kind": "cancel_handoff",
+      "title": "Hủy trước ra shop thắng, không xuất theo bản cũ",
+      "order": [
+        "Release",
+        "Issue"
+      ],
+      "after": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "INV-H04",
+      "kind": "cancel_handoff",
+      "title": "Bàn giao thực thắng, không nhả lần nữa",
+      "order": [
+        "Issue",
+        "Release"
+      ],
+      "after": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "INV-H05",
+      "kind": "basket",
+      "title": "Một dòng thiếu, không dành nửa giỏ",
+      "stock": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "quantities": [
+        1,
+        1
+      ],
+      "abort": false,
+      "after": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "INV-H06",
+      "kind": "basket",
+      "title": "Rollback mô phỏng, không để lại phần giữ",
+      "stock": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          0,
+          0
+        ]
+      ],
+      "quantities": [
+        1,
+        1
+      ],
+      "abort": true,
+      "after": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          0,
+          0
+        ]
+      ]
+    }
+  ]
+}
