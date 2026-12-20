@@ -227,4 +227,12 @@ Bản ghi review/README/trạng thái là nhóm riêng sau hai nhóm nghiệp v�
 - [x] B Payment Rules/cash-COD/source-posting/trần/full-partial refund/quyền/refinement: pushb060d72, main khớp.
 - [x] C2 decision tables/14 dòng/54 tổ hợp,18 fixture/2 lịch sử kỳ vọng và sơ đồPNG/SVG/PlantUML/source: push07676f4, main khớp.
 - [x] D review/README/ID allocation/tracking, regression/preservation/ma trận/SVG/link/diff; commit/push sau kiểm, mã cuối tra Git log/remote.
-- [ ] P05-03 khi được giao:promotion/return rules core và bảng quyết định, tái dùng refund/inventory hiện có; chưa tự thực hiện hoặc code.
+- [x] P05-03 promotion/return rules core, xem bàn giao dưới.
+
+## P05-03 — Hoàn thành khuyến mãi và trả hàng core
+
+- [x] A Promotion Rules/basis/minimum/cap/hiệu lực/quota/restoration/refinement: push3abe386, main khớp.
+- [x] B Return/Refund Rules/eligibility/window/inspection/lỗi/từ chối/exchange boundary: push29b5458, main khớp.
+- [x] C3 decision tables/21 dòng/81 tổ hợp,19 fixture/3 lịch sử quota/6 trace và pipeline source-view: push8802eb1, main khớp.
+- [x] D review/README/ID allocation/tracking/làm rõ câu rounding, regression/preservation/link/diff; commit/push sau kiểm, mã cuối tra Git log/remote.
+- [ ] P05-04 khi được giao:10 chỉ số báo cáo/review rules và nguồn liên quan theo core, viết gọn; chưa tự thực hiện hoặc code.

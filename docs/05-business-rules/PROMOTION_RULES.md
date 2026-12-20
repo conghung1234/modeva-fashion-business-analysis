@@ -25,7 +25,7 @@ Mỗi rule cần có phiên bản, loại giảm, điều kiện khách/SKU, că
 
 **Fixture mô phỏng:** tiền hàng và hai căn cứ đều400.000 VND, minimum300.000, phí được giả định0 cho riêng ca này. Mã A giảm15%, cap50.000 cho D50.000/tổng350.000. Thay bằng mã B giảm30.000 cho tổng370.000. Hai mã A+B không thành320.000 trong core. Tại minimum300.000, giảm15% cho45.000/tổng255.000;299.999 chưa đạt. Đây không là mức minimum/cap mặc định của shop.
 
-Nếu D_raw lẻ như333.333×15%=49.999,95 VND và chưa có rounding thì chưa chốt số giảm/tổng; không tự chọn làm tròn lên/xuống. Nếu phí chưa rõ nhưng phần giảm đã đủ rule, có thể giải thích tiền hàng sau giảm cùng nhãn “Phí/tổng chưa xác định”, không coi đó là tổng khách đã đồng ý.
+Nếu phần giảm sau cap còn lẻ, ví dụ333.333×15%=49.999,95 VND với cap50.000, và chưa có rounding thì chưa chốt số giảm/tổng; không tự chọn làm tròn lên/xuống. Nếu cap đã đưa phần giảm về giá trị nguyên thì không tự thêm một bước rounding khác. Nếu phí chưa rõ nhưng phần giảm đã đủ rule, có thể giải thích tiền hàng sau giảm cùng nhãn “Phí/tổng chưa xác định”, không coi đó là tổng khách đã đồng ý.
 
 <a id="core-compatibility"></a>
 ## Một mã core và tương thích giảm sản phẩm

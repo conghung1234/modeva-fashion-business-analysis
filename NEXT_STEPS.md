@@ -1,5 +1,21 @@
 # Điểm tiếp tục
 
+**Bàn giao hiện hành: P05-03 đã đủ đầu ra core/review nội bộ.** [Promotion Rules](docs/05-business-rules/PROMOTION_RULES.md), [Return/Refund Rules](docs/05-business-rules/RETURN_REFUND_RULES.md), [Decision Tables/fixture](docs/05-business-rules/PROMOTION_RETURN_DECISION_TABLES.md), [review](docs/project-control/REVIEW_P05_03.md). A3abe386/B29b5458/C8802eb1 đã push/local-remote khớp; D review/README/tracking sau kiểm, hash cuối tra Git log/remote. Các mục dưới phần lịch sử không phải trạng thái hiện hành.
+
+Nguồn mới docs/05-business-rules/promotion-return-model.json +scripts/promotion_return_pipeline.py --write/--check sinh Decision Tables; Promotion Rules/Return Refund Rules viết trực tiếp. Có3 bảng/21 dòng/81 tổ hợp,19 fixture mô phỏng/3 lịch sử quota kỳ vọng,6 trace story-FR-UC-AC đối chiếu source. Model gồm ca cap/minimum/phí/rounding/tương thích Forbidden khác Unknown, biên hiệu lực minh họa, quá hạn/ngoại lệ/hàng lỗi/hết SKU và restore/replay; không commerce service hoặc TC/product tests.
+
+Catalogue business-rules.json0.4 giữ38 ID/title/text/UC-Rn; P05-03 thêm7 refinement link, lũy kế34 link trên23 BRL. Dùng rules_pipeline.py kiểm file/anchor sau sửa. Nguồn80 yêu cầu/31 core FR/27 UC/40 US/120 AC/6 role/backlog/quyền/RTM/Excel/diagrams/inventory/payment giữ nguyên. FR-021 đổi đầy đủ/FR-041 full stacking vẫn outside core, core một mã với tương thích giảm sản phẩm rõ; không UI đổi hàng giả. Không tự hoàn/nhập kho/trả quota từ một request hoặc callback.
+
+24 OQ8 partial/16 Open/0 Closed giữ nguyên, NFR010/011 quantitative Blocked. Chưa tự chọn W/ngoại lệ/phí/rounding/identity/authority/reviewer/timezone/cut-off. Mốc Pending/Completed/Returned/POS và gap rule trực tiếp FR-004 vẫn cần review đúng phần; các ca Valid/Allow chỉ giả định đủ guard tương lai, không baseline/sign-off. Giữ3 mẫu UML người dùng đã chốt; không rerun editor/XSD khi source không đổi.
+
+**Phần tiếp P05-04, chỉ khi người dùng giao:** REPORTING_METRICS.md và BUSINESS_RULES_REVIEW.md tại docs/05-business-rules theo prompt25. Định nghĩa10 chỉ số báo cáo bằng công thức/grain/nguồn/filter/mốc/coverage, hủy/hoàn/đổi và ví dụ mô phỏng; phân biệt với10 KPI đo mục tiêu Phase1. Tái dùng gross/phí/net/COD, snapshot, nguồn tiền/posting, không cộng trùng hoặc missing→0; chưa tự chọn timezone/cut-off/chuẩn doanh thu. Rà BRL/decision/BRD-SRS-FRD/BPMN/RTM và ghi cách xử lý từng mâu thuẫn/gap; chỉ sửa/export lại hiện vật thực sự bị tác động. Viết gọn cho core để tới thiết kế, chưa tự P05-04/Screen/API/app hoặc code trước gate8.
+
+Lần cấp mới DOC-SPEC-096/BRL-039/US-041/AC-121; CR chính thức chưa cấp. PR-F/PR-H/PR-DT là nhãn cục bộ, không TC/AC mới. Lệnh tiếp tục đề xuất:
+
+> Tiếp tục P05-04, tập trung10 chỉ số báo cáo và review rules cần cho web core, viết gọn, tái dùng nguồn hiện có để nhanh đến thiết kế giao diện; ghi rõ mô phỏng và commit, push từng phần hoàn thành.
+
+## Lịch sử bàn giao P05-02
+
 **Bàn giao hiện hành: P05-02 đã đủ đầu ra core/review nội bộ.** [Order State Rules](docs/05-business-rules/ORDER_STATE_RULES.md), [Payment Rules](docs/05-business-rules/PAYMENT_RULES.md), [Decision Tables/fixture](docs/05-business-rules/ORDER_PAYMENT_DECISION_TABLES.md), [sơ đồ](diagrams/uml/order-payment-states.md), [review](docs/project-control/REVIEW_P05_02.md). Ae494b4d/Bb060d72/C07676f4 đã push/local-remote khớp; D review/README/tracking sau kiểm, hash cuối tra Git log/remote. Các mục dưới phần lịch sử không phải trạng thái hiện hành.
 
 Nguồn mới docs/05-business-rules/order-payment-model.json +scripts/order_payment_pipeline.py --write/--check sinh Order State Rules/Decision Tables/4 view diagram. Payment Rules viết trực tiếp. Có8 state Order/64 ô (12 T/8 S/44 D),6 nhãn nguồn tiền/8 cạnh,3 nhãn posting/3 cạnh;2 bảng/14 dòng/54 tổ hợp,18 fixture/2 lịch sử hoàn cạnh tranh kỳ vọng. Kiểm là mô hình tài liệu, chưa stock/payment service/database tests. PlantUML engine Not Run; SVG/PNG đã kiểm parse/labels/source-view và mở xem PNG.

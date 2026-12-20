@@ -1,6 +1,14 @@
 # Tiến độ MODEVA
 
-Ngày cập nhật: 2026-12-20. **P05-02 đủ đầu ra core và review nội bộ**, xem [review](docs/project-control/REVIEW_P05_02.md). Ae494b4d/Bb060d72/C07676f4 đã kiểm/push/main khớp; D README/review/tracking sau kiểm. Chưa P05-03, ứng dụng hoặc deploy.
+Ngày cập nhật: 2026-12-20. **P05-03 đủ đầu ra core và review nội bộ**, xem [review](docs/project-control/REVIEW_P05_03.md). A3abe386/B29b5458/C8802eb1 đã kiểm/push/main khớp; D README/review/tracking sau kiểm. Chưa P05-04, ứng dụng hoặc deploy.
+
+## P05-03 — Điểm bàn giao mới nhất
+
+[Promotion Rules](docs/05-business-rules/PROMOTION_RULES.md), [Return/Refund Rules](docs/05-business-rules/RETURN_REFUND_RULES.md), [Decision Tables/fixture](docs/05-business-rules/PROMOTION_RETURN_DECISION_TABLES.md), DOC-SPEC-093…095. Tập trung minimum/cap/basis/hiệu lực/quota/khôi phục và eligibility/quá hạn/ngoại lệ/nhận kiểm/lỗi/từ chối; FR-021 đổi đầy đủ/FR-041 full stacking giữ ngoài core. Có3 bảng21 dòng/81 tổ hợp,19 fixture mô phỏng/3 lịch sử quota kỳ vọng và6 trace story-FR-UC-AC có thật.
+
+Catalogue38 BRL version0.4 thêm7 refinement link, tổng34 link trên23 rule; definitions/UC-Rn giữ nguyên.13 nguồn/view CSV/OQ/UC/US-AC/backlog/quyền/functional-details/ASSUMPTIONS/RTM/inventory/payment giữ nguyên; không đổi diagrams/exports/Phase1–3.10 pipelines liên quan, preservation và link/ID/diff đã kiểm; xem review. UI thêm giải thích mã/cap/phí/tổng, giữ giỏ khi quota đổi, case trả có lý do/chờ/việc còn và quyền tách biệt.
+
+24 OQ chưa đóng, NFR010/011 quantitative Blocked, chưa tự chọn thời hạn/rounding/phí/authority/timezone. Product/database/concurrency/UX/UAT/gate8 Not Run. Phần tiếp P05-04 reporting/review khi được giao, ID mới DOC-SPEC-096/BRL-039/US-041/AC-121. Các mục sau là snapshot lịch sử.
 
 ## P05-02 — Điểm bàn giao mới nhất
 
