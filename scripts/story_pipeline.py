@@ -74,13 +74,13 @@ def render_story(s,uc):
 | Vai trò / release | {role} / Core theo FR; Guest conditional theo policy |
 | Implementation / Product Test Result | Not Started / Not Run |
 
-**As a** {statement['as_a'].removeprefix('a ')}, **I want** {statement['want']}, **so that** {statement['so_that']}.
+**As a** {statement['as_a'].removeprefix('a ')}, **I want** to {statement['want']}, **so that** I can {statement['so_that']}.
 
 **Diễn giải:** {s['vi']}
 
 **Điều kiện/phạm vi:** {s['entry']}
 
-**Điểm chạm gợi ý cho thiết kế:** {s['ui_scope']} Đây là gợi ý nhóm màn hình, chưa Screen ID hoặc giao diện đã xây dựng.
+**Điểm chạm gợi ý cho thiết kế:** {s['ui_scope']}. Đây là gợi ý nhóm màn hình, chưa Screen ID hoặc giao diện đã xây dựng.
 
 **FR:** {fr_links(s['fr'],'../../')}.
 

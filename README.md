@@ -15,7 +15,7 @@ These are proposed outcomes, **not measured business improvements**. MODEVA, sta
 
 ## Current delivery
 
-**Completed internal documentation: Phase 1–3 and P04-01…04. Application implementation has not started. There is no deployed website yet.**
+**Completed internal documentation: Phase 1–3 and P04-01…05. Application implementation has not started. There is no deployed website yet.**
 
 | Area | Available evidence |
 |---|---|
@@ -23,6 +23,7 @@ These are proposed outcomes, **not measured business improvements**. MODEVA, sta
 | Process analysis | 15 processes, 30 editable AS-IS/TO-BE BPMN models, previews, gap analysis and proposed improvements |
 | Specification | SRS/FRD covering 41 FR and 15 NFR; logical data dictionary, CRUD and six-role permission matrix |
 | Use cases | 27 specifications:13 customer +14 operations, covering all31 core FR;36 FR total mapped,5 non-core UC details deferred |
+| Customer stories | [20 bilingual core stories](docs/04-requirements-specification/user-stories/README.md) and [60 draft Gherkin AC](docs/04-requirements-specification/ACCEPTANCE_CRITERIA.md), linked to19 FR/17 UC |
 | Review evidence | Source/coverage/link checks and internal review reports; product tests and UAT remain Not Run |
 
 Requirements remain Proposed/Needs clarification; 24 open questions are tracked. Quantitative performance/recovery targets and several business policies are not baselined. A completed document does not mean the functionality works in an application.
@@ -34,7 +35,7 @@ Requirements remain Proposed/Needs clarification; 24 open questions are tracked.
 3. [Proposed MVP and retained full scope](docs/04-requirements-specification/MVP_SCOPE.md): release boundaries and trade-offs.
 4. [SRS](docs/04-requirements-specification/SRS.md), [FRD](docs/04-requirements-specification/FRD.md) and [data dictionary](docs/04-requirements-specification/DATA_DICTIONARY.md): expected behavior and logical data.
 5. [27 use cases](docs/04-requirements-specification/use-cases/README.md), [editable diagram source](diagrams/uml/use-cases.puml) and [diagram notes](diagrams/uml/README.md): actors, main/alternative/exception flows and draft Gherkin criteria.
-6. [Permission matrix](docs/04-requirements-specification/ROLE_PERMISSION_MATRIX.md) and [P04-04 review](docs/project-control/REVIEW_P04_04.md): scope, limitations and checks actually run.
+6. [Permission matrix](docs/04-requirements-specification/ROLE_PERMISSION_MATRIX.md) and [P04-05 review](docs/project-control/REVIEW_P04_05.md): scope, limitations and checks actually run.
 
 [View the Use Case Diagram](diagrams/uml/use-cases.svg) · [PNG](diagrams/uml/use-cases.png)
 
@@ -72,6 +73,6 @@ This is an implementation direction, not an installed stack or deployment claim.
 
 `docs/` holds business/specification/review materials; `diagrams/` holds editable models and previews; `scripts/` contains documentation generation/validation tools, **not the MODEVA application**. Edit source CSV/JSON and regenerate views; instructions are linked from each register/review. All previous source/interview content remains available in Git.
 
-Next requested part: **P04-05**, customer user stories and Gherkin criteria focused on the core web journey. Later design/review work remains planned; application coding starts after the Phase 8 requirement review gate in the original sequence. Completed, checked groups are committed and pushed separately.
+Next requested part: **P04-06**, core operational stories and concise product/sprint backlogs, starting at US-021 and AC-061. Later design/review work remains planned; application coding starts after the Phase 8 requirement review gate in the original sequence. Completed, checked groups are committed and pushed separately.
 
 To reach core web design sooner, detailed UCs for wishlist, supplier/purchasing, stock alerts, product reviews and automatic notifications are deferred explicitly. Their five source requirements remain in the catalogue/SRS/FRD; no feature or release decision was deleted. P04-04 adds42 draft Gherkin scenarios (81 total), not executed product tests.

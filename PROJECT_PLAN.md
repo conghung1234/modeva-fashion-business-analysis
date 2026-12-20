@@ -1,5 +1,7 @@
 # Kế hoạch thực hiện MODEVA
 
+**Bàn giao mới nhất P04-05:** [20 stories khách core](docs/04-requirements-specification/user-stories/README.md), [60 AC canonical dự thảo](docs/04-requirements-specification/ACCEPTANCE_CRITERIA.md), [review](docs/project-control/REVIEW_P04_05.md). Có trace19 FR/17 UC; BRL Planned theo UC/Rn,27 định nghĩa UC/UML/yêu cầu gốc không đổi. Đã push từng nhóm A/B/C, nhóm README/review/tracking cuối sau kiểm. P04-06 khi được giao tiếp US-021/AC-061 cho vận hành/backlog gọn để chuẩn bị thiết kế; chưa code hoặc tự mở phần đó.
+
 Ngày cập nhật: 2026-12-20. Thực hiện theo bộ 76 phần đã chia; mỗi yêu cầu tiếp tục chỉ mở một phần. Phase 1 đủ hồ sơ/review nội bộ. [WBS](docs/01-project-initiation/WBS.md) và [Timeline](docs/01-project-initiation/PROJECT_TIMELINE.md): 976–1.580 giờ quy đổi trước dự phòng, cộng một lần 20%; không phải actual hoặc lịch người dùng đã cam kết. Ở công suất giả định 20 giờ hữu ích/tuần, toàn lịch tương đối 59–95 tuần gồm cả Phase 1; không coi đó là remaining kể từ hôm nay.
 
 | Mốc | Phạm vi | Điều kiện chuyển |

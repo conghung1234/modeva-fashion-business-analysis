@@ -83,3 +83,5 @@ Chỉ dẫn user hiện hành và [master prompt](../project-control/MASTER_PROM
 Cập nhật phân bổ P04-03: UC-001…013 đã có nội dung/nguồn/luồng/rules/Gherkin dự thảo. BRL/AC canonical vẫn Planned; nhãn R/scenario cục bộ không là ID toàn cục hoặc test Passed. Các đoạn nói “ở P04-01” phía trên là snapshot phạm vi khi quy ước được lập, không phủ nhận phân bổ UC mới. Các namespace/ID yêu cầu khác giữ nguyên.
 
 P04-04 bổ sung UC-014…027, không đổi định nghĩa001…013. Theo yêu cầu ưu tiên thiết kế web, hoãn UC chi tiết cho FR-034/035/036/038/039 ngoài core, giữ nguyên catalogue/SRS/FRD/release. Các namespace BRL/AC/US… tiếp tục cấp khi được giao; chưa code hoặc product tests.
+
+P04-05 đã cấp US-001…020 và AC-001…060, một ID cho mỗi story/criterion; tiếp US-021/AC-061. AC lưu nguồn chung, UC thêm trace;81 scenario UC giữ cục bộ, không tự tính thành AC/TC. BRL canonical còn Planned, story dẫn UC/Rn để nối sau khi catalogue được giao. Các đoạn Planned của phần trước là snapshot lịch sử, không phủ nhận AC/US mới.

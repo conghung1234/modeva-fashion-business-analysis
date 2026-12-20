@@ -1,6 +1,14 @@
 # Tiến độ MODEVA
 
-Ngày cập nhật: 2026-12-20. **P04-05 đã có20 stories/60 AC, đang bàn giao cuối**. A3cf8bb7/Bfdbdcaf đã push/local-remote khớp; C015…020/AC043…060 theo dõi đơn/hậu mãi đã kiểm trước push. Còn review/README/handoff; core Customer/Guest, BRL Planned theo rule UC, chưa P04-06/code.
+Ngày cập nhật: 2026-12-20. **P04-05 đủ20 stories khách core/60 AC canonical dự thảo**, xem [review](docs/project-control/REVIEW_P04_05.md). A3cf8bb7/Bfdbdcaf/Cb4ba947 đã kiểm/push, main local-remote khớp; D review/README/tracking/proofread renderer commit sau kiểm. Có trace19 FR/17 UC, BRL Planned với UC/Rn thật; chưa P04-06/code/UI triển khai.
+
+## P04-05 — Điểm bàn giao mới nhất
+
+[20 stories](docs/04-requirements-specification/user-stories/README.md) và [60 AC nguồn chung](docs/04-requirements-specification/ACCEPTANCE_CRITERIA.md):20 câu English/diễn giải tiếng Việt; mỗi story3 AC canonical (20 positive/20 negative/20 boundary), điều kiện, gợi ý điểm chạm, FR/UC/rule/action/OQ.81 scenario UC giữ cục bộ, không cộng thành AC mới. Khách chỉ request hoàn; UC-019 là Manager xử lý nội bộ, không grant approve/execute cho Customer/Guest.
+
+Story/UC source-view pipelines,20 mục tiêu/60 bộ Given-When-Then không trùng,60 anchors và source preservation so2d0655d Passed. ASM/Phase1/2/3/diagrams/BRD/MVP/SRS/FRD/data/CRUD/permission/27 UC definitions/catalogue80 dòng/24 OQ không đổi; UC Markdown chỉ thêm trace/status prose. Kiểm cuối Passed151 Markdown/109 business Document ID duy nhất/8838 local links và explicit anchors, UTF-8/limited secret patterns. Không vẽ lại diagram/rerun editor/XSD hoặc tạo test suite chưa cần.
+
+Các nhóm A/B/C đã push riêng; nhóm D README/review/ID allocation/handoff sau kiểm, mã tra Git log/remote tránh self-reference. Product/permission/transaction/UAT/gate8 Not Run; NFR010/011 quantitative acceptance vẫn Blocked. Tiếp P04-06 khi được giao, bắt đầu US-021/AC-061 cho stories vận hành và backlog gọn để chuẩn bị thiết kế; chưa làm phần đó. Các mục dưới là lịch sử.
 
 Đã soạn Overview, Problem Statement và Business Objectives: 9 vấn đề PB liên kết 9 BO; các baseline được ghi rõ là giả định chưa đo. Đã tham khảo tài liệu chính thức Shopify về biến thể/trạng thái tồn và GHN về giao hàng–thu hộ–đối soát; không dùng các nguồn đó để chứng minh tỷ lệ lỗi hoặc hiệu quả của MODEVA.
 

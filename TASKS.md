@@ -186,4 +186,12 @@ Bản ghi review/README/trạng thái là nhóm riêng sau hai nhóm nghiệp v�
 - [x] C UC-022…027 promotion/đối soát/report/quyền/POS/tranh lệch: kiểm/pushb5107ac, local-remote khớp.
 - [x] D diagram27 mapping/README/review/ID allocation/tracking; kiểm source/view/core coverage/preservation/local links, mở PNG. Commit/push riêng sau kiểm, mã tra Git log/remote.
 - [ ] UC chi tiết cho034/035/036/038/039 hoãn theo yêu cầu tốc độ; giữ FRD/SRS/catalogue/full scope, không gọi đã đặc tả.
-- [ ] P04-05 khi được giao:20 User Stories khách/AC Gherkin, tập trung core, đủ trace và không lặp. Chưa code hoặc mở phần đó.
+- [x] P04-05 đủ20 stories khách core/60 AC canonical, xem mục dưới; chưa code.
+
+## P04-05 — Hoàn thành stories/AC khách web core
+
+- [x] A US-001…007/AC-001…021 tài khoản/tìm hàng/source/pipeline/register/trace UC: push3cf8bb7 và main khớp.
+- [x] B US-008…014/AC-022…042 giỏ/giá/checkout/COD/mock/chính sách: pushfdbdcaf và main khớp.
+- [x] C US-015…020/AC-043…060 theo dõi/hủy/trả/đề nghị hoàn/tranh lệch: pushb4ba947 và main khớp.
+- [x] D review/README/ID allocation/tracking/proofread renderer, source-view/AC uniqueness/trace/preservation/link/diff; commit/push riêng sau kiểm, mã tra Git log/remote.
+- [ ] P04-06 khi được giao: stories vận hành từUS-021, AC từ061, Product/Sprint Backlog/phụ thuộc gọn theo core; chưa thực hiện.
