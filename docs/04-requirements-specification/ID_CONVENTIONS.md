@@ -95,3 +95,5 @@ P05-01 cấp DOC-SPEC-087…089 cho quy tắc biến thể/tồn kho và decisio
 P05-02 cấp DOC-SPEC-090…092 cho trạng thái đơn/payment/bảng quyết định; CTRL-UML-004 là sơ đồ đơn/nguồn tiền/posting. T12/P01…08/OP-F01…18/OP-H01…02/OP-DT01…02 đều là nhãn cục bộ; T01…11 kế thừa nguồn P04-07, không TC/AC mới. BRL vẫn001…038, version0.3 có27 refinement link; tiếp DOC-SPEC-093/BRL-039/US-041/AC-121 khi có nội dung thật.
 
 P05-03 cấp DOC-SPEC-093…095 cho promotion/return/decision tables; PR-F01…19/PR-H01…03/PR-DT01…03 là nhãn cục bộ, không TC/AC/BRL mới. Giữ38 BRL, version0.4 có34 refinement link; FR-021/041 không đổi release ngoài core. Lần cấp kế tiếp DOC-SPEC-096/BRL-039/US-041/AC-121 khi có nội dung thật.
+
+P05-04 cấp DOC-SPEC-096/097 cho Reporting Metrics/Business Rules Review; RPT-01…10/REP-S1/S2/SIM-REP chỉ nhãn metric/snapshot/fixture cục bộ, khác10 KPI Phase1 và không TC/FR/BRL mới. Giữ38 BRL version0.5 có38 refinement link; không đồng nhất số link với số rule. Tiếp DOC-SPEC-098/BRL-039/US-041/AC-121 khi có nội dung thật; chưa CR chính thức.

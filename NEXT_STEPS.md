@@ -1,5 +1,23 @@
 # Điểm tiếp tục
 
+**Bàn giao hiện hành: P05-04 đã đủ đầu ra core/review nội bộ, kết thúc hồ sơ phân tích Phase5 theo ưu tiên hiện tại.** [10 chỉ số/2 snapshot](docs/05-business-rules/REPORTING_METRICS.md), [Business Rules Review](docs/05-business-rules/BUSINESS_RULES_REVIEW.md), [review lượt](docs/project-control/REVIEW_P05_04.md). Ab253be9/B1686ebb/C696b82c đã push/local-remote khớp; D README/review/tracking sau kiểm, mã cuối tra Git log/remote. Các mục dưới phần lịch sử không phải trạng thái hiện hành.
+
+Reporting Metrics viết trực tiếp10 định nghĩa, riêng block reporting-fixtures:start/end sinh từ docs/05-business-rules/reporting-fixtures.json qua scripts/reporting_pipeline.py --write/--check.2 snapshot cùng kỳ khác as-of, probes grain/duplicate/conflict/equal amounts/adjustment trùng phần/late/filter/cohort/empty/query/stock đã chạy; không reporting API/database tests. Mốc bán Proposed có source riêng, không lấy Delivered/cash làm revenue; G850k−D70k=780k,điều chỉnh175k đủ nguồn cho N605k, cash kỳ tương ứng755k là dòng riêng.
+
+Business Rules Review rà9 nhóm đủ38 BRL, catalogue0.5 có38 refinement link trên25 rule (khác số rule). BRD/MVP/SRS/FRD giữ nguyên thân cũ và thêm appendix từ scripts/phase5_handoff.py; sau sửa renderer chạy brd_pipeline/mvp_pipeline và specification_pipeline --document srs/frd. PROC-014 chỉ thêm link, không đổi BPMN.13 nguồn/view canonical/80 yêu cầu/31 core FR/27 UC/40 US/120 AC/6 role/RTM giữ nguyên, không đổi exports/diagrams. Chỉ tái xuất workbook khi dữ liệu trace thực sự thay đổi, dùng workflow/skill Excel đúng phần.
+
+Các khoảng trống có hướng xử lý tại BUSINESS_RULES_REVIEW.md#issues-and-actions:15 đường RTM thiếu BRL trực tiếp/11 FR, riêngFR-004 cần refinement nguồn FRD/UC-015 bước1/2 trước code; không nối rule không phù hợp cho đủ bảng.24 OQ8 partial/16 Open/0 Closed, NFR010/011 quantitative Blocked. Mốc ghi nhận/timezone/cut-off, Pending/Completed/Returned/POS, identity/normalization/TTL/window/fees/rounding/authority/reviewer vẫn Proposed/chưa baseline. Không gate8/app/DB/UX/UAT/deploy hoặc khách duyệt thật.
+
+**Phần tiếp P06-01, chỉ khi người dùng giao:** docs/06-system-design/SYSTEM_ARCHITECTURE.md, diagrams/architecture/* và diagrams/dfd/* theo prompt26. System Context/Architecture/Component/Deployment và DFD Level0/1, có nguồn sửa và SVG/PNG; DFD cân bằng các mức và phân biệt context với Level0. Tái dùng CTX-001/12 data flow Phase3,6 role/2 mock integration và logical data/CRUD/quyền/UC/US/rules mới; không thiết kế lại nghiệp vụ hoặc đổi release. Nêu trách nhiệm/ranh giới/thành phần và ràng buộc NFR/transaction/recovery rõ, chưa khởi tạo ứng dụng.
+
+Stack mới chỉ dự kiến Next.js +Node.js/PostgreSQL/Prisma và demo Vercel, chưa chọn phiên bản/cài/deploy hoặc cần NestJS riêng. Khi đưa ra lựa chọn kỹ thuật cụ thể phải xác minh khả năng/phiên bản/ràng buộc nền tảng hiện hành. Giữ hướng UI đẹp/dễ dùng/dễ trình bày, scope core gọn; các mẫu Use Case/Activity/Sequence vẫn đúng mẫu đã chốt (Activity final System, Sequence1 actor+4 BCE), không ép ký pháp đó lên DFD/architecture. Chưa tự P06-01 hoặc code trước gate8.
+
+Lần cấp mới DOC-SPEC-098/BRL-039/US-041/AC-121; CR chính thức chưa cấp. RPT/REP là nhãn mô hình cục bộ, khác10 KPI Phase1. Lệnh tiếp tục đề xuất:
+
+> Tiếp tục P06-01, thiết kế kiến trúc và DFD cần cho web core, viết gọn để tiến tới giao diện đẹp/dễ dùng; ghi rõ mô phỏng, giữ các mẫu sơ đồ đã chốt và commit, push từng phần hoàn thành.
+
+## Lịch sử bàn giao P05-03
+
 **Bàn giao hiện hành: P05-03 đã đủ đầu ra core/review nội bộ.** [Promotion Rules](docs/05-business-rules/PROMOTION_RULES.md), [Return/Refund Rules](docs/05-business-rules/RETURN_REFUND_RULES.md), [Decision Tables/fixture](docs/05-business-rules/PROMOTION_RETURN_DECISION_TABLES.md), [review](docs/project-control/REVIEW_P05_03.md). A3abe386/B29b5458/C8802eb1 đã push/local-remote khớp; D review/README/tracking sau kiểm, hash cuối tra Git log/remote. Các mục dưới phần lịch sử không phải trạng thái hiện hành.
 
 Nguồn mới docs/05-business-rules/promotion-return-model.json +scripts/promotion_return_pipeline.py --write/--check sinh Decision Tables; Promotion Rules/Return Refund Rules viết trực tiếp. Có3 bảng/21 dòng/81 tổ hợp,19 fixture mô phỏng/3 lịch sử quota kỳ vọng,6 trace story-FR-UC-AC đối chiếu source. Model gồm ca cap/minimum/phí/rounding/tương thích Forbidden khác Unknown, biên hiệu lực minh họa, quá hạn/ngoại lệ/hàng lỗi/hết SKU và restore/replay; không commerce service hoặc TC/product tests.

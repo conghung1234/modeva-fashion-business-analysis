@@ -1,6 +1,14 @@
 # Tiến độ MODEVA
 
-Ngày cập nhật: 2026-12-20. **P05-03 đủ đầu ra core và review nội bộ**, xem [review](docs/project-control/REVIEW_P05_03.md). A3abe386/B29b5458/C8802eb1 đã kiểm/push/main khớp; D README/review/tracking sau kiểm. Chưa P05-04, ứng dụng hoặc deploy.
+Ngày cập nhật: 2026-12-20. **P05-04 đủ đầu ra core và review nội bộ**, xem [review](docs/project-control/REVIEW_P05_04.md). Ab253be9/B1686ebb/C696b82c đã kiểm/push/main khớp; D README/review/tracking sau kiểm. Bước tiếp là P06-01 thiết kế hệ thống, chưa tự thực hiện/app/deploy.
+
+## P05-04 — Điểm bàn giao mới nhất
+
+[10 Reporting Metrics](docs/05-business-rules/REPORTING_METRICS.md) và [Business Rules Review](docs/05-business-rules/BUSINESS_RULES_REVIEW.md), DOC-SPEC-096/097, có công thức/grain/nguồn/filter/mốc/coverage/hủy-hoàn và9 nhóm review đủ38 rule.2 snapshot mô phỏng khác as-of phân biệt phần biết/chưa đủ nguồn, N605k khác tiền755k; probe replay/conflict/trùng phần/join/equal amounts/late/filter/cohort/empty/query/stock đã kiểm, không report API/database test.
+
+Catalogue38 BRL version0.5 thêm4 refinement link, tổng38 link trên25 rule. BRD/MVP/SRS/FRD giữ nguyên thân cũ, append ghi chú P05-04 để Planned ở snapshot cũ không thành trạng thái hiện tại; PROC-014 chỉ link refinement, BPMN không đổi.13 nguồn/view canonical/80 yêu cầu/27 UC/40 US/120 AC/quyền/RTM giữ nguyên; không đổi exports/diagrams. Source-view/regression/preservation/38-rule coverage/link/diff đã chạy, xem review.
+
+Đủ hồ sơ phân tích Phase5 core để sang thiết kế có điều kiện;24 OQ chưa đóng, NFR010/011 quantitative Blocked và15 nhánh RTM thiếu rule trực tiếp có hướng xử lý trước code. Mốc ghi nhận/phiên bản/cut-off/policy vẫn Proposed, không chuẩn doanh thu hoặc KPI actual. API/DB/UX/UAT/gate8 Not Run. Tiếp P06-01 khi được giao, ID mới DOC-SPEC-098/BRL-039/US-041/AC-121. Các mục sau là snapshot lịch sử.
 
 ## P05-03 — Điểm bàn giao mới nhất
 

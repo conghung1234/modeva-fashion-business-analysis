@@ -235,4 +235,12 @@ Bản ghi review/README/trạng thái là nhóm riêng sau hai nhóm nghiệp v�
 - [x] B Return/Refund Rules/eligibility/window/inspection/lỗi/từ chối/exchange boundary: push29b5458, main khớp.
 - [x] C3 decision tables/21 dòng/81 tổ hợp,19 fixture/3 lịch sử quota/6 trace và pipeline source-view: push8802eb1, main khớp.
 - [x] D review/README/ID allocation/tracking/làm rõ câu rounding, regression/preservation/link/diff; commit/push sau kiểm, mã cuối tra Git log/remote.
-- [ ] P05-04 khi được giao:10 chỉ số báo cáo/review rules và nguồn liên quan theo core, viết gọn; chưa tự thực hiện hoặc code.
+- [x] P05-04 reporting/review rules core, xem bàn giao dưới.
+
+## P05-04 — Hoàn thành chỉ số báo cáo và review rules core
+
+- [x] A10 metric/công thức/grain/nguồn/filter/mốc/coverage và arithmetic minh họa: pushb253be9, main khớp.
+- [x] B2 snapshot/fixture/probe replay/join/as-of/filter/cohort/missing và pipeline: push1686ebb, main khớp.
+- [x] C review9 nhóm đủ38 rules, gap/actions, catalogue refinement và note BRD/MVP/SRS/FRD/PROC-014: push696b82c, main khớp.
+- [x] D README/review/ID allocation/tracking, regression/preservation/link/diff; commit/push sau kiểm, mã cuối tra Git log/remote.
+- [ ] P06-01 khi được giao:context/architecture/component/deployment/DFD0–1 core, source/SVG-PNG, chưa khởi tạo app hoặc code.
