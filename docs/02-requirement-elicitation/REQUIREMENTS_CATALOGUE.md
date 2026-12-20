@@ -22,7 +22,7 @@ Parent Requirements là quan hệ phân rã/đóng góp, không tính như tính
 
 Các trường CSV: Requirement_ID, Classification, Name, Description, Source, Stakeholder, Business_Value, Priority, Status, Related_Business_Objective, Dependencies, Parent_Requirements, Candidate_IDs, Open_Questions, Release_Scope, Priority_Rationale, Deferral_Impact, Validation_Approach, Evidence_Type. Mười trường bắt buộc theo prompt được giữ đủ; các trường bổ sung giúp phân loại, truy xuất và quyết định. None là không có ID trực tiếp; không dùng ô trống. Validation Approach là cách kiểm dự kiến, **không phải AC/TC hoặc kết quả đã chạy**.
 
-[Quy ước ID P04-01](../04-requirements-specification/ID_CONVENTIONS.md) phân biệt nguồn/parent/dependency, trạng thái requirement/implementation/test và Planned.0.2 chỉ làm rõ cách rà10 BR theo Phase3; không thêm/xóa/re-ID hoặc tự phê duyệt80 yêu cầu.
+[Quy ước ID P04-01](../04-requirements-specification/ID_CONVENTIONS.md) phân biệt nguồn/parent/dependency, trạng thái requirement/implementation/test và Planned.0.2 chỉ làm rõ cách rà10 BR theo Phase3; không thêm/xóa/re-ID hoặc tự phê duyệt80 yêu cầu. [BRD](../04-requirements-specification/BRD.md) đặc tả10 BR hiện có, [MVP_SCOPE](../04-requirements-specification/MVP_SCOPE.md) giải thích phạm vi/hoãn mà không đổi priority/release.
 
 ## Thống kê catalogue
 

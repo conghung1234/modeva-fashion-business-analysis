@@ -142,5 +142,5 @@ Bản ghi review/README/trạng thái là nhóm riêng sau hai nhóm nghiệp v�
 
 ## Phần sau P03-06
 
-- [ ] P04-01: A ID/catalogue push2de11f9; B BRD10 BR/30 tình huống/pipeline đã kiểm trước commit/push; C MVP/full scope, D review còn chờ.
+- [ ] P04-01: A push2de11f9; B BRD push5128d47; C MVP31 FR/11 ngoài core-conditional và links/pipeline đã kiểm, push trước D review/handoff.
 - [ ] Các phần sau chỉ mở khi chủ dự án yêu cầu. Chưa code trước gate Phase8; DEC-027 giữ công bố đầy đủ mô phỏng.

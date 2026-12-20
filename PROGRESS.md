@@ -1,6 +1,6 @@
 # Tiến độ MODEVA
 
-Ngày cập nhật: 2026-12-20. **P04-01 đang thực hiện.** A ID/catalogue đã kiểm/push2de11f9, local/remote khớp. B BRD trên10 BR/9 BO/30 tình huống mô phỏng, nguồn/giá trị/ưu tiên/owner/ranh giới/cách đo/trace được kiểm với CSV+JSON,3 negative guard trong bộ nhớ bị từ chối đúng; chuẩn bị commit/push. MVP/review còn chờ, chưa P04-02/code.
+Ngày cập nhật: 2026-12-20. **P04-01 đang review cuối.** A ID/catalogue push2de11f9; B BRD push5128d47; local/remote khớp. C MVP31 FR/10 nhóm core và11 hồ sơ ngoài core/conditional, lý do/workaround/điều kiện/owner,69/10/1 dòng đúng CSV; đã kiểm3 guard MVP và đồng bộ link trước commit/push. D review/handoff còn chờ; chưa P04-02/code.
 
 Đã soạn Overview, Problem Statement và Business Objectives: 9 vấn đề PB liên kết 9 BO; các baseline được ghi rõ là giả định chưa đo. Đã tham khảo tài liệu chính thức Shopify về biến thể/trạng thái tồn và GHN về giao hàng–thu hộ–đối soát; không dùng các nguồn đó để chứng minh tỷ lệ lỗi hoặc hiệu quả của MODEVA.
 

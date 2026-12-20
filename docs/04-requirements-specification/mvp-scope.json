@@ -1,0 +1,188 @@
+{
+  "evidence_type": "Simulated",
+  "version": "0.1",
+  "authored_date": "2026-12-20",
+  "purpose": "MVP/core proposal retains all80 catalogue release decisions; no budget/policy approval",
+  "core_groups": [
+    {
+      "name": "Catalogue và tra SKU có nguồn",
+      "requirements": [
+        "FR-001",
+        "FR-002",
+        "FR-003"
+      ],
+      "reason": "Khách/nhân viên phải phân biệt đúng mẫu/màu/size và biết lượng nào có thể hứa trước nhận mua.",
+      "minimum_outcome": "Danh mục/SKU/ảnh/bảng đo có quyền/nguồn; tìm/lọc/chọn và loading/empty/error, H/I/R không tự là available; xem chưa giữ."
+    },
+    {
+      "name": "Tiếp nhận, dữ liệu khách và nội dung đã chốt",
+      "requirements": [
+        "FR-004",
+        "FR-005",
+        "FR-006",
+        "FR-007"
+      ],
+      "reason": "Cần một ý định mua/nguồn/bản và người nhận việc thay vì phiếu đứt đoạn; giữ ca quầy đơn giản.",
+      "minimum_outcome": "Tạo/liên kết request kể cả chưa thành đơn, snapshot/consent và dữ liệu tối thiểu; không gộp theo số chung. FR-007 Should/Core có queue giản lược hoặc bàn giao kiểm soát, không bỏ nguồn việc."
+    },
+    {
+      "name": "Giỏ và checkout",
+      "requirements": [
+        "FR-008",
+        "FR-009"
+      ],
+      "reason": "Website phải đi từ lựa chọn tới quyết định mua có tổng rõ, không chỉ trưng bày.",
+      "minimum_outcome": "Giỏ đúng biến thể/lượng, tổng dự kiến; checkout xác nhận tổng/địa chỉ/điều kiện và kết quả gửi chưa rõ có đường tra, giỏ chưa SKU/quota cam kết."
+    },
+    {
+      "name": "Cam kết và nguồn hình thành tồn",
+      "requirements": [
+        "FR-010",
+        "FR-023",
+        "FR-024",
+        "FR-025"
+      ],
+      "reason": "Không thể bán đúng hoặc giải thích tồn nếu bỏ giữ/nhả/nhận/điều chỉnh có nguồn.",
+      "minimum_outcome": "Điểm cam kết chung, không âm/lặp; Q/R/A/H/I tách rõ, nhả chưa xuất khác nhận lại; phiếu thực nhận/đạt/lỗi/thiếu và kiểm kê/duyệt/ledger có trước-sau/lý do."
+    },
+    {
+      "name": "Bán quầy và nguồn thu mock",
+      "requirements": [
+        "FR-011",
+        "FR-012",
+        "FR-013"
+      ],
+      "reason": "Quầy là kênh chính trong kịch bản và tiền cần nguồn độc lập với kết quả giao.",
+      "minimum_outcome": "POS cùng giá/tồn/quota, khách ẩn danh hợp lệ, không kho riêng/offline/carrier ép buộc. Cash/COD/online mock có nghĩa vụ/nguồn/kết quả nội bộ; bất định không thu lại mù hoặc báo thành công giả."
+    },
+    {
+      "name": "Vòng đời đơn, sửa/hủy và tranh lệch",
+      "requirements": [
+        "FR-014",
+        "FR-015",
+        "FR-016",
+        "FR-028",
+        "FR-032"
+      ],
+      "reason": "Cần biết việc đã xảy ra và nghĩa vụ còn lại, không chỉ nhãn trạng thái.",
+      "minimum_outcome": "Tám state đơn gốc/mapping phải chốt, mốc thực/ghi riêng; sửa theo field×mốc×impact/quyền/bản. Hủy-giao loại trừ tác động trái nhau, tranh lệch giữ hai nguồn và người tra, request/ACK chưa kết quả."
+    },
+    {
+      "name": "Giá, chương trình và lượt dùng",
+      "requirements": [
+        "FR-017",
+        "FR-018",
+        "FR-019"
+      ],
+      "reason": "Lời hứa tổng/quy tắc giảm phải thống nhất trước khi nhận tiền và cam kết hàng.",
+      "minimum_outcome": "Core một mã cấp đơn có tương thích giảm sản phẩm, minimum/cap/thời hạn theo rule sẽ chốt; báo giá chưa quota, chốt đơn/SKU/quota/snapshot nhất quán; hủy/hoàn không tự khôi phục lượt."
+    },
+    {
+      "name": "Tiếp nhận hậu mãi, hoàn mock và thông tin chính sách",
+      "requirements": [
+        "FR-020",
+        "FR-022",
+        "FR-031"
+      ],
+      "reason": "Hoãn workflow đổi nâng cao không cho phép bỏ tiếp nhận/từ chối hoặc tạo hàng/tiền ảo.",
+      "minimum_outcome": "Case gắn đơn/dòng/kiểm hàng/consent, kho và tiền riêng; trần hoàn tính cả đang xử lý, đúng quyền/nguồn/không lặp. Trang chính sách/giao-đổi/liên hệ/giới thiệu chỉ hứa điều kiện đã chốt, mô phỏng rõ; core chưa nút đổi021 tự động giả."
+    },
+    {
+      "name": "Đối soát và số quản trị nền",
+      "requirements": [
+        "FR-026",
+        "FR-027"
+      ],
+      "reason": "Owner cần kiểm số bán/giao/thu/hoàn/phí theo nguồn trước chart nâng cao.",
+      "minimum_outcome": "Core báo cáo/lọc/drill-down nguồn, công thức/grain/kỳ/as-of/coverage phải chốt; gross/phí/net/tiền chưa rõ tách; không nhân do join/retry hoặc điền missing thành0."
+    },
+    {
+      "name": "Không gian khách và quản trị quyền",
+      "requirements": [
+        "FR-029",
+        "FR-030"
+      ],
+      "reason": "Tài khoản/phạm vi dữ liệu và quyền sửa nhạy cảm là điều kiện vận hành, không phần trang trí.",
+      "minimum_outcome": "Khách chỉ dữ liệu mình được phép, staff quyền server/đối tượng; quản lý nhân viên/tập quyền/audit. Không ép account quầy, không cấp quyền toàn Sales hoặc owner/Admin giả hai reviewer; matrix chi tiết ở phần sau."
+    }
+  ],
+  "deferred": [
+    {
+      "id": "FR-021",
+      "reason": "Workflow đổi hàng/chênh lệch cần policy eligibility/giá/thu-hoàn/quyền và liên kết dòng cũ-mới đủ; giữ core tiếp nhận/hoàn trước.",
+      "workaround": "FR-020/022 ghi case/lựa chọn/quyết định có quyền và nghĩa vụ theo nguồn; nếu xử lý thủ công có kiểm soát phải nói rõ, không nút đổi giả hoặc bỏ consent/kiểm SKU.",
+      "return_condition": "Sau core, refine OQ-007/010, cam kết SKU thay, giá/phân bổ và recovery; đặc tả/triển khai/kiểm đổi đầy đủ trong full scope.",
+      "decision_owner": "SH-002"
+    },
+    {
+      "id": "FR-033",
+      "reason": "Media/collection/thứ tự hiển thị nâng cao không cần cho đường mua cơ bản nhưng thuộc catalogue đầy đủ.",
+      "workaround": "FR-001 giữ ảnh/danh mục/size guide cơ bản có quyền; chưa editor media/bộ sưu tập nâng cao, không dùng asset không rõ nguồn.",
+      "return_condition": "Sau core và dữ liệu/quyền nội dung OQ-017 đủ, đặc tả media/collection/lifecycle và credit rồi thực hiện full scope.",
+      "decision_owner": "SH-002"
+    },
+    {
+      "id": "FR-034",
+      "reason": "Wishlist chưa trên đường chốt bán/đối soát, Won't core không xóa nhu cầu lưu yêu thích khỏi prompt.",
+      "workaround": "Khách tra/mua trực tiếp qua002/008; giỏ không được gọi là wishlist thay thế, chưa hứa giữ hàng/giá vì xem/lưu.",
+      "return_condition": "Sau core, chốt mô hình lưu theo sản phẩm/SKU/quyền tài khoản, trường hợp ngừng bán và thực hiện wishlist theo full scope.",
+      "decision_owner": "SH-002"
+    },
+    {
+      "id": "FR-035",
+      "reason": "NCC/đơn mua/đang về nhiều đợt cần chuẩn nguồn/dữ liệu riêng ngoài đường nhận core.",
+      "workaround": "FR-023/025 dùng chứng từ nguồn hợp lệ và lần nhận/ledger, có phần thiếu/lỗi; chưa module quản trị NCC/PO, PO chưa về không tăng A.",
+      "return_condition": "Sau core, OQ-017 và quan hệ đơn mua/lần nhận/chênh lệch được đặc tả, thực hiện quản lý NCC/PO đầy đủ.",
+      "decision_owner": "SH-004"
+    },
+    {
+      "id": "FR-036",
+      "reason": "Cảnh báo cần ngưỡng theo SKU/định nghĩa lượng/điều kiện thông tin, chưa thể tự đặt mức cho đủ tính năng.",
+      "workaround": "Kho rà lượng theo FR-003 có nguồn, phân biệt R/H/I; tăng công rà và chưa cảnh báo tự động, không tự đặt mua/dự báo AI.",
+      "return_condition": "Sau core, refine OQ-008/017/định nghĩa ngưỡng và người nhận, thực hiện cảnh báo có nguồn/không bão thông báo.",
+      "decision_owner": "SH-004"
+    },
+    {
+      "id": "FR-037",
+      "reason": "Dashboard/chỉ số đầy đủ cần công thức/grain/kỳ/workload đã thống nhất, ưu tiên số đối chiếu core trước.",
+      "workaround": "FR-027 báo cáo nền/lọc/dòng nguồn thật khi triển khai, chưa đủ chart ngày/tháng/năm/top SKU/tồn đầy đủ; không hình số cố định giả.",
+      "return_condition": "Sau core, chốt OQ-005/008 và metric/bộ lọc, tái dùng số nguồn cho dashboard đầy đủ theo Phase5/thiết kế sau.",
+      "decision_owner": "SH-002"
+    },
+    {
+      "id": "FR-038",
+      "reason": "Review sau mua/moderation còn eligibility/quyền/ẩn-sửa cần chốt, chưa cần để khép đơn core.",
+      "workaround": "Core chưa chức năng review, không tạo đánh giá giả đã mua hoặc xóa phản hồi xấu; catalogue/trang thông tin không được coi đã thay review.",
+      "return_condition": "Sau core và OQ-024 đủ điều kiện mua hợp lệ/lifecycle/quyền/dữ liệu, thực hiện review/kiểm duyệt có audit như full scope.",
+      "decision_owner": "SH-002"
+    },
+    {
+      "id": "FR-039",
+      "reason": "Ứng viên conditional cần quyết định sự kiện/kênh/nguồn gửi/quyền/cost, không mặc nhiên chọn dịch vụ thật.",
+      "workaround": "Khách/nhân viên tra kết quả/việc chờ core; chưa hứa email/SMS/push thật hoặc gửi thông tin nhạy cảm.",
+      "return_condition": "OQ-023 cần quyết định thiết kế có nguồn khi được giao; nếu chọn phải đặc tả/kiểm, nếu không chọn ghi rõ căn cứ, không tự xóa dòng.",
+      "decision_owner": "SH-005"
+    },
+    {
+      "id": "FR-040",
+      "reason": "Excel/CSV exporter cần đúng quyền/filters/kỳ/định nghĩa và văn bản an toàn, ngoài báo cáo nền core.",
+      "workaround": "Đối chiếu trong FR-027 có dòng nguồn, chưa file xuất tự động; không nút tải rỗng hoặc tuyên bố bảng màn hình là export.",
+      "return_condition": "Sau core, chốt OQ-005/006, định dạng/grain/download/quyền và kiểm file đọc được/tổng khớp/không chạy công thức văn bản ngoài ý muốn.",
+      "decision_owner": "SH-002"
+    },
+    {
+      "id": "FR-041",
+      "reason": "Stacking nhiều ưu đãi tăng tổ hợp/tương thích/thứ tự/basis/cap/phân bổ hoàn; core chọn rule tối thiểu thay cộng tùy ý.",
+      "workaround": "FR-017/018/019 core một mã cấp đơn có tương thích, giải thích chọn/thay mã;400k→350k hoặc370k, không tự320k và không giảm tiền tay né quota.",
+      "return_condition": "Sau core, OQ-004 và rule/giá/phân bổ hoàn022 đủ; thực hiện stacking/bảng tổ hợp/kiểm đồng thời theo full scope, không tuyên bố xong toàn dự án trước khi có.",
+      "decision_owner": "SH-001"
+    },
+    {
+      "id": "TR-001",
+      "reason": "Bộ demo định lượng đầy đủ là gói chuẩn bị riêng sau core, không đồng nhất với dữ liệu tối thiểu để phát triển/kiểm mỗi luồng.",
+      "workaround": "Core vẫn có bootstrap/fixture/seed phù hợp NFR-013 để UI–API–DB chạy thật sau gate; bộ nhỏ phải ghi rõ chưa đạt chỉ tiêu toàn dự án, không hardcode thay database.",
+      "return_condition": "Khi đủ chức năng/schema và nguồn/quyền ảnh OQ-017, tạo/đối chiếu bộ đủ60 sản phẩm/8 danh mục/200 SKU/50 khách/5 nhân viên/300 đơn6 tháng/10 promotion và case biên theo nguồn.",
+      "decision_owner": "SH-004"
+    }
+  ]
+}
