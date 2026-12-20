@@ -1,0 +1,384 @@
+{
+  "evidence_type": "Simulated",
+  "status": "Draft/Proposed",
+  "version": "0.1",
+  "time_note": "D1…D5 là mốc số trừu tượng, không ngày/timezone/cut-off thật; kỳ fixture[start,end).",
+  "recognition_note": "Nguồn ghi nhận bán giả định đã đủ điều kiện của fixture,không suy từ Delivered/cash.",
+  "data": {
+    "orders": [
+      {
+        "id": "SIM-REP-O1",
+        "customer": "SIM-REP-C1",
+        "channel": "Web",
+        "created_at": 1,
+        "known_at": 1
+      },
+      {
+        "id": "SIM-REP-O2",
+        "customer": "SIM-REP-C2",
+        "channel": "Social",
+        "created_at": 1,
+        "known_at": 1
+      },
+      {
+        "id": "SIM-REP-O3",
+        "customer": "SIM-REP-C1",
+        "channel": "POS",
+        "created_at": 2,
+        "known_at": 2
+      },
+      {
+        "id": "SIM-REP-O4",
+        "customer": "SIM-REP-C2",
+        "channel": "Web",
+        "created_at": 2,
+        "known_at": 2
+      }
+    ],
+    "lines": [
+      {
+        "id": "SIM-REP-L11",
+        "order": "SIM-REP-O1",
+        "sku": "SIM-REP-SKU-A",
+        "qty": 1,
+        "unit_gross": 200000,
+        "discount": 25000
+      },
+      {
+        "id": "SIM-REP-L12",
+        "order": "SIM-REP-O1",
+        "sku": "SIM-REP-SKU-B",
+        "qty": 1,
+        "unit_gross": 200000,
+        "discount": 25000
+      },
+      {
+        "id": "SIM-REP-L3",
+        "order": "SIM-REP-O3",
+        "sku": "SIM-REP-SKU-A",
+        "qty": 1,
+        "unit_gross": 250000,
+        "discount": 0
+      },
+      {
+        "id": "SIM-REP-L4",
+        "order": "SIM-REP-O4",
+        "sku": "SIM-REP-SKU-A",
+        "qty": 1,
+        "unit_gross": 200000,
+        "discount": 20000
+      }
+    ],
+    "recognitions": [
+      {
+        "id": "SIM-REP-S1",
+        "order": "SIM-REP-O1",
+        "at": 1,
+        "known_at": 1
+      },
+      {
+        "id": "SIM-REP-S3",
+        "order": "SIM-REP-O3",
+        "at": 2,
+        "known_at": 2
+      },
+      {
+        "id": "SIM-REP-S4",
+        "order": "SIM-REP-O4",
+        "at": 2,
+        "known_at": 2
+      }
+    ],
+    "deliveries": [
+      {
+        "id": "SIM-REP-D1",
+        "order": "SIM-REP-O1",
+        "at": 1,
+        "known_at": 1
+      },
+      {
+        "id": "SIM-REP-D3",
+        "order": "SIM-REP-O3",
+        "at": 2,
+        "known_at": 2
+      },
+      {
+        "id": "SIM-REP-D4",
+        "order": "SIM-REP-O4",
+        "at": 3,
+        "known_at": 3
+      }
+    ],
+    "cancellations": [
+      {
+        "id": "SIM-REP-X2",
+        "order": "SIM-REP-O2",
+        "at": 2,
+        "known_at": 2
+      }
+    ],
+    "adjustments": [
+      {
+        "id": "SIM-REP-A1",
+        "order": "SIM-REP-O1",
+        "line": "SIM-REP-L12",
+        "sku": "SIM-REP-SKU-B",
+        "net_reduction": 175000,
+        "qty_reduction": 1,
+        "at": 3,
+        "known_at": 4,
+        "case": "SIM-REP-R1"
+      }
+    ],
+    "returns": [
+      {
+        "id": "SIM-REP-R1",
+        "order": "SIM-REP-O1",
+        "status": "Accepted",
+        "at": 3,
+        "known_at": 4,
+        "physical_received": false
+      },
+      {
+        "id": "SIM-REP-R2",
+        "order": "SIM-REP-O4",
+        "status": "Rejected",
+        "at": 3,
+        "known_at": 3,
+        "physical_received": false
+      }
+    ],
+    "cash": [
+      {
+        "id": "SIM-REP-COD1",
+        "order": "SIM-REP-O1",
+        "kind": "Receipt",
+        "net_shop": 325000,
+        "gross": 350000,
+        "fee": 25000,
+        "at": 3,
+        "known_at": 3
+      },
+      {
+        "id": "SIM-REP-CASH3",
+        "order": "SIM-REP-O3",
+        "kind": "Receipt",
+        "net_shop": 250000,
+        "gross": 250000,
+        "fee": 0,
+        "at": 2,
+        "known_at": 2
+      },
+      {
+        "id": "SIM-REP-ONLINE4",
+        "order": "SIM-REP-O4",
+        "kind": "Receipt",
+        "net_shop": 180000,
+        "gross": 180000,
+        "fee": 0,
+        "at": 2,
+        "known_at": 2
+      },
+      {
+        "id": "SIM-REP-REF1",
+        "order": "SIM-REP-O1",
+        "kind": "Refund",
+        "net_shop": 175000,
+        "gross": 175000,
+        "fee": 0,
+        "at": 4,
+        "known_at": 5
+      }
+    ],
+    "stock": [
+      {
+        "id": "SIM-REP-ST-A",
+        "sku": "SIM-REP-SKU-A",
+        "at": 3,
+        "known_at": 3,
+        "Q": 3,
+        "R": 1,
+        "H": 1,
+        "I": 2
+      },
+      {
+        "id": "SIM-REP-ST-B",
+        "sku": "SIM-REP-SKU-B",
+        "at": 3,
+        "known_at": 3,
+        "Q": 1,
+        "R": 1,
+        "H": 0,
+        "I": 0
+      }
+    ],
+    "usages": [
+      {
+        "id": "SIM-REP-U1",
+        "order": "SIM-REP-O1",
+        "campaign": "SIM-REP-PROMO-A",
+        "discount": 50000,
+        "at": 1,
+        "known_at": 1
+      },
+      {
+        "id": "SIM-REP-U4",
+        "order": "SIM-REP-O4",
+        "campaign": "SIM-REP-PROMO-B",
+        "discount": 20000,
+        "at": 2,
+        "known_at": 2
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "REP-S1",
+      "start": 1,
+      "end": 4,
+      "as_of": 3,
+      "stock_at": 3,
+      "channels": [
+        "Web",
+        "POS",
+        "Social"
+      ],
+      "definition_complete": true,
+      "query_ok": true,
+      "adjustments_complete": false,
+      "returns_complete": false,
+      "history_complete": true,
+      "expected": {
+        "gross": 850000,
+        "discount": 70000,
+        "known_net": 780000,
+        "net": null,
+        "orders": 4,
+        "cancelled": 1,
+        "cancel_ratio": [
+          1,
+          4
+        ],
+        "delivered": 3,
+        "accepted_returns_known": 0,
+        "return_ratio": null,
+        "aov": [
+          780000,
+          3
+        ],
+        "net_units": null,
+        "stock": {
+          "SIM-REP-SKU-A": {
+            "Q": 3,
+            "R": 1,
+            "A": 2,
+            "H": 1,
+            "I": 2
+          },
+          "SIM-REP-SKU-B": {
+            "Q": 1,
+            "R": 1,
+            "A": 0,
+            "H": 0,
+            "I": 0
+          }
+        },
+        "returning_customers": 1,
+        "identified_customers": 2,
+        "anonymous_orders": 0,
+        "repeat_ratio": [
+          1,
+          2
+        ],
+        "promo_orders": 2,
+        "promo_discount": 70000,
+        "promo_before_returns": 530000,
+        "promo_after_returns": null,
+        "promo_share": [
+          2,
+          3
+        ],
+        "shop_receipts": 755000,
+        "shop_refunds": 0,
+        "shop_net": 755000
+      }
+    },
+    {
+      "id": "REP-S2",
+      "start": 1,
+      "end": 4,
+      "as_of": 5,
+      "stock_at": 3,
+      "channels": [
+        "Web",
+        "POS",
+        "Social"
+      ],
+      "definition_complete": true,
+      "query_ok": true,
+      "adjustments_complete": true,
+      "returns_complete": true,
+      "history_complete": true,
+      "expected": {
+        "gross": 850000,
+        "discount": 70000,
+        "known_net": 605000,
+        "net": 605000,
+        "orders": 4,
+        "cancelled": 1,
+        "cancel_ratio": [
+          1,
+          4
+        ],
+        "delivered": 3,
+        "accepted_returns_known": 1,
+        "return_ratio": [
+          1,
+          3
+        ],
+        "aov": [
+          780000,
+          3
+        ],
+        "net_units": {
+          "SIM-REP-SKU-A": 3,
+          "SIM-REP-SKU-B": 0
+        },
+        "stock": {
+          "SIM-REP-SKU-A": {
+            "Q": 3,
+            "R": 1,
+            "A": 2,
+            "H": 1,
+            "I": 2
+          },
+          "SIM-REP-SKU-B": {
+            "Q": 1,
+            "R": 1,
+            "A": 0,
+            "H": 0,
+            "I": 0
+          }
+        },
+        "returning_customers": 1,
+        "identified_customers": 2,
+        "anonymous_orders": 0,
+        "repeat_ratio": [
+          1,
+          2
+        ],
+        "promo_orders": 2,
+        "promo_discount": 70000,
+        "promo_before_returns": 530000,
+        "promo_after_returns": 355000,
+        "promo_share": [
+          2,
+          3
+        ],
+        "shop_receipts": 755000,
+        "shop_refunds": 0,
+        "shop_net": 755000
+      }
+    }
+  ]
+}

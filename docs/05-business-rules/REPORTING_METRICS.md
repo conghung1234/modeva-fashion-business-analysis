@@ -17,6 +17,7 @@
 - “Ghi nhận bán” dưới đây là **mốc nghiệp vụ đề xuất cần phê duyệt**, có nguồn riêng; không tự lấy Created/Delivered/thu COD/giờ nhập làm doanh thu. Hủy trước mốc này chưa tạo khoản bán; đảo khoản đã ghi nhận phải có adjustment riêng.
 - Grain trước join:đơn, dòng hàng, khoản tiền, usage, case hoặc SKU snapshot. Aggregate từng nguồn trước nối, không SUM(DISTINCT amount) để xóa hai khoản thật trùng tiền. Replay cùng nguồn/nội dung không thêm effect; key khác nội dung giữ xung đột.
 - Query lỗi/nguồn thiếu khác tập rỗng đã xác minh đầy đủ. Thiếu nguồn cần cho chỉ số thì số cuối chưa xác định; phần đã biết được trình bày riêng với coverage/việc chờ nếu đủ quyền. Mẫu số0 cho tỷ lệ/AOV là không áp dụng, không0% giả.
+- Gộp tỷ lệ/AOV từ tử và mẫu đúng grain, không trung bình đơn giản tỷ lệ/AOV ngày. Khách distinct, snapshot tồn và bản cohort/as-of không cộng như dòng tiền hay dòng bán theo kỳ sự kiện.
 
 <a id="rpt-01"></a>
 ## RPT-01 — Doanh thu tiền hàng trước giảm/điều chỉnh
@@ -79,12 +80,12 @@
 
 **Công thức đề xuất:** đếm khách có identity được chứng minh, có lần bán hợp lệ trong kỳ mà trước lần đó đã có lần bán khác trong lịch sử được bao phủ; kèm tỷ trọng trên số khách được nhận diện có bán trong kỳ. Hai lần trong cùng kỳ có thể tạo một khách quay lại. **Grain/nguồn:** customer canonical và tập Order ghi nhận bán, dùng thời điểm/quan hệ lịch sử đã biết tới as-of, không gộp tên/số dùng chung.
 
-**Hủy/hoàn/đổi:** đơn hủy trước bán không tạo lần mua, case trả/refund không tự tạo lần mua mới; đơn thay ngoài core không tự là lần mua độc lập. Theo định nghĩa này lần mua đã ghi nhận ban đầu vẫn có lịch sử khi trả sau đó, không xóa để sửa tỷ lệ. **Filter/coverage:** kênh/scope và phạm vi lịch sử phải rõ; ẩn danh/chưa chứng minh identity ghi số loại trừ, không ép tạo account. Thiếu coverage lịch sử thì tỷ lệ chưa rõ, không khẳng định khách mới hoặc suy toàn shop từ tập nhận diện; mẫu0 không áp dụng.
+**Hủy/hoàn/đổi:** đơn hủy trước bán không tạo lần mua, case trả/refund không tự tạo lần mua mới; đơn thay ngoài core không tự là lần mua độc lập. Theo định nghĩa này lần mua đã ghi nhận ban đầu vẫn có lịch sử khi trả sau đó, không xóa để sửa tỷ lệ. **Filter/coverage:** kênh/scope và phạm vi lịch sử phải rõ; lần mua trước dùng cùng phạm vi được phép, không lấy lịch sử Web ngoài scope để tính báo cáo POS. Ẩn danh/chưa chứng minh identity ghi số loại trừ, không ép tạo account. Thiếu coverage lịch sử/ordering cần thiết thì tỷ lệ chưa rõ, không khẳng định khách mới hoặc suy toàn shop từ tập nhận diện; mẫu0 không áp dụng.
 
 <a id="rpt-10"></a>
 ## RPT-10 — Hiệu quả chương trình khuyến mãi (mô tả)
 
-**Bộ số đề xuất:** số Order bán có mã, tổng giảm mã và giá trị bán sau giảm gắn campaign; phần trả/đảo được gán về usage/campaign gốc nếu đủ phân bổ. Có thể kèm tỷ trọng đơn bán có mã trên cùng cohort bán; không lấy số lần nhập mã làm số đơn dùng mã. **Grain/nguồn:** Order bán + PriceDecision + usage canonical, aggregate từng nguồn trước nối. Filter campaign/kênh/kỳ bán/as-of; hiển thị rõ phần trước trả và phần sau điều chỉnh đã biết của cohort.
+**Bộ số đề xuất:** số Order bán có mã, tổng giảm mã và giá trị bán sau giảm gắn campaign; phần trả/đảo được gán về usage/campaign gốc nếu đủ phân bổ. Có thể kèm tỷ trọng đơn bán có mã trên cùng cohort bán; không lấy số lần nhập mã làm số đơn dùng mã. **Grain/nguồn:** Order bán + PriceDecision + usage canonical, aggregate từng nguồn trước nối. Filter campaign/kênh/kỳ bán/as-of; hiển thị rõ phần trước trả và phần sau điều chỉnh đã biết của cohort. Phần sau điều chỉnh tính các adjustment gắn cohort đã biết tới as-of, kể cả khác kỳ bán; không cộng các bản cohort này thay N theo kỳ sự kiện ở RPT-02.
 
 **Hủy/hoàn/đổi:** hủy trước ghi nhận không thành doanh số campaign; khôi phục lượt không xóa usage/giảm giá lịch sử. Đếm usage cam kết/khôi phục theo sự kiện là số khác với đơn bán có mã; trả một phần không tự phục hồi toàn lượt hoặc đổi campaign gốc. **Coverage:** thiếu nguồn phân bổ hoàn/usage thì phần liên quan chưa rõ. Không suy ROI/uplift/conversion hoặc hiệu quả nhân quả khi thiếu chi phí, exposure và nhóm đối chứng; full stacking/dashboard vẫn ngoài core.
 
@@ -98,3 +99,37 @@ report.view_drilldown:Manager theo domain, Sales chỉ ô C đúng nguồn đư�
 **Ví dụ số học mô phỏng:** ba đơn bán có tiền hàng trước giảm850.000, giảm70.000 thì trước điều chỉnh còn780.000 và AOV ban đầu260.000. Nếu có điều chỉnh tiền hàng175.000 đủ nguồn trong kỳ thì N605.000; tiền refund là dòng riêng. Bốn đơn tạo có một hủy hợp lệ cho tỷ lệ hủy cohort1/4=25%. Q3/R1/H1/I2 cho A2, không cộng H/I vào A.
 
 Thiết kế báo cáo core ưu tiên số có định nghĩa/ngày-kỳ/as-of/coverage và nút mở nguồn đúng quyền. Không tô0 khi lỗi/thiếu, không biểu đồ cố định làm dữ liệu thật. OQ-005/006/011/018 và quy tắc phân bổ/ghi nhận còn cần quyết định trước code; đây là đầu vào thiết kế, chưa baseline/phê duyệt doanh nghiệp.
+
+<!-- reporting-fixtures:start -->
+<a id="reporting-fixtures"></a>
+## Bộ số đối chiếu mô phỏng và kiểm nguồn
+
+Nguồn sửa: [reporting-fixtures.json](reporting-fixtures.json), sinh/kiểm phần này bằng [reporting_pipeline.py](../../scripts/reporting_pipeline.py). Các phần định nghĩa phía trên viết trực tiếp. D1…D5 là mốc số trừu tượng, không là ngày/timezone/cut-off shop. Giả định kỳ[D1,D4), nguồn ghi nhận bán riêng; các số đo không là KPI actual.
+
+4 đơn tạo gồm1 hủy trước ghi nhận và3 đơn bán. Đơn SIM-REP-O1 có2 dòng200.000, mỗi dòng giảm25.000; đơn O3 có250.000 không giảm; O4 có200.000 giảm20.000. Coupon áp trên O1/O4. Hai khách dùng ID mô phỏng đã có căn cứ trong riêng fixture; C1 mua ở D1 và D2, C2 mua một lần. Không tên/số điện thoại/PII thật.
+
+O1 có điều chỉnh tiền hàng175.000/qty1 ở D3 nhưng tới D4 mới biết, gắn case Accepted; case bị từ chối khác vẫn giữ nguồn. Thu hồi/nhận kho chưa được suy từ case; stock là projection độc lập có nguồn, không được tính từ bộ dữ liệu bán thiếu đầu kỳ/nhập kho này. Nguồn refund175.000 xảy ra D4, biết D5 nên nằm ngoài kỳ[D1,D4).
+
+Bản S1 as-ofD3 chưa đủ coverage nguồn trả/adjustment:không xuất N/tỷ lệ đổi trả/ranking ròng cuối thành0 hoặc G−D giả. Bản S2 cùng kỳ as-ofD5 biết nguồn bổ sung và đủ coverage giả định của fixture. Chỉ coverage lịch sử trong thế giới mô phỏng được coi đầy đủ, không khẳng định lịch sử khách thật.
+
+| Chỉ số | REP-S1 as-ofD3 | REP-S2 as-ofD5 |
+|---|---|---|
+| RPT-01 G | 850.000 | 850.000 |
+| RPT-02 N | ?; phần biết=780.000 | 605.000 |
+| RPT-03 đơn tạo | 4 | 4 |
+| RPT-04 hủy/cohort | 1/4 | 1/4 |
+| RPT-05 case chấp nhận/cohort giao | Chưa rõ / không áp dụng | 1/3 |
+| RPT-06 AOV ban đầu | 780.000/3=260.000 VND | 780.000/3=260.000 VND |
+| RPT-07 lượng ròng theo SKU | Chưa đủ nguồn trả | SKU-A3/SKU-B0, A đứng đầu theo lượng ròng |
+| RPT-08 Q/R/A/H/I | SKU-A3/1/2/1/2; SKU-B1/1/0/0/0 | Giữ projection stock_atD3, không tự cộng hàng từ case |
+| RPT-09 khách quay lại/nhận diện | 1/2 | 1/2 |
+| RPT-10 đơn mã/giảm/giá trị sau điều chỉnh | 2 đơn, giảm70.000; trước trả530.000, sau trả chưa rõ | 2 đơn, giảm70.000; trước trả530.000, sau trả355.000 |
+
+Đối soát riêng:shop nhận net COD325.000+cash250.000+online180.000=755.000 trong kỳ, không phải N605.000. Mở kỳ đếnD5 để gồm refund175.000 cho tiền net580.000; không trừ khoản refund đó vào N lần hai. Khoản phí carrier25.000 không tự là giảm tiền hàng. Mã có ảnh hưởng trên2/3 đơn bán là tỷ trọng mô tả, không conversion/ROI/uplift.
+
+Các probe kiểm mô hình đã chạy:replay toàn nguồn giữ tổng; cùng ID khác nội dung dừng để tra; điều chỉnh trùng phần vượt giá trị/qty gốc dù khác ID bị chặn; hai khoản thật cùng tiền vẫn cộng đủ; nguồn biếtD9 không lọt as-ofD5; filter POS không lấy adjustment/khách trước từ Web ngoài scope; tách kỳ cộng được G/N theo kỳ sự kiện; AOV gộp tử/mẫu, không trung bình AOV ngày; tập rỗng đã xác minh cho0 nhưng mẫu0 là không áp dụng; thiếu lịch sử không khẳng định khách mới; query/definition lỗi dừng; I chưa rõ riêng không ép A0; snapshot cũ không bị cộng vào tồn hiện tại. Chỉ riêng kỳ[D3,D4) có N−175.000 hợp lệ từ điều chỉnh đơn kỳ trước; bỏ nguồn giao không làm thay nguồn ghi nhận bán.
+
+Phản ví dụ join:2 dòng×2 khoản thật175.000 tạo4 dòng và SUM ngây thơ700.000, trong khi tiền đúng350.000; SUM(DISTINCT amount) lại còn175.000 sai. Cần grain/identity nguồn, không chỉ DISTINCT tiền.
+
+Chạy `python -X utf8 scripts/reporting_pipeline.py --write` để cập nhật riêng phần sinh này, `--check` để đối chiếu fixture/probe/anchors. Cả hai snapshot là dự thảo theo giả định, không report database/export/permission/UX test hoặc chuẩn doanh thu đã baseline. REP-S/RPT chỉ nhãn mô hình cục bộ, không TC/FR/KPI canonical.
+<!-- reporting-fixtures:end -->
