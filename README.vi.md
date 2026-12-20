@@ -15,7 +15,7 @@ Dự án **mô phỏng phục vụ học tập và portfolio Business Analyst**,
 
 ## Đã làm đến đâu?
 
-**Đã hoàn thành đầu ra và review nội bộ Phase 1–3, P04-01…07 và P05-01 theo phạm vi core ưu tiên. Chưa lập trình ứng dụng, chưa có website được deploy.**
+**Đã hoàn thành đầu ra và review nội bộ Phase 1–3, P04-01…07 và P05-01…02 theo phạm vi core ưu tiên. Chưa lập trình ứng dụng, chưa có website được deploy.**
 
 | Nhóm | Đầu ra hiện có |
 |---|---|
@@ -27,6 +27,7 @@ Dự án **mô phỏng phục vụ học tập và portfolio Business Analyst**,
 | Backlog | [Product Backlog/phụ thuộc/DoR/DoD](docs/08-product-backlog/PRODUCT_BACKLOG.md), [sprint candidate7 stories](docs/08-product-backlog/SPRINT_BACKLOG.md); chưa cam kết estimate/capacity/lịch |
 | Rules và trace | [38 BRL](docs/04-requirements-specification/BUSINESS_RULES_CATALOGUE.md), [4 bảng quyết định](docs/04-requirements-specification/DECISION_TABLES.md), [8 trạng thái đơn đề xuất](diagrams/uml/states.md), [RTM và Excel](docs/04-requirements-specification/RTM.md) |
 | SKU và tồn kho core | [Biến thể/bảng size](docs/05-business-rules/PRODUCT_VARIANT_RULES.md), [Q/R/A/H/I và tác động kho](docs/05-business-rules/INVENTORY_RULES.md), [2 bảng quyết định/20 fixture mô phỏng](docs/05-business-rules/INVENTORY_DECISION_TABLES.md); chưa test giao dịch database |
+| Đơn và tiền mock | [Ma trận8×8/12 cạnh có guard](docs/05-business-rules/ORDER_STATE_RULES.md), [payment/refund/COD](docs/05-business-rules/PAYMENT_RULES.md), [2 bảng/18 fixture tiền](docs/05-business-rules/ORDER_PAYMENT_DECISION_TABLES.md), [sơ đồ tách đơn/nguồn tiền/posting](diagrams/uml/order-payment-states.md) |
 | Bằng chứng review | Kiểm nguồn, coverage, liên kết và biên bản nội bộ; test sản phẩm/UAT vẫn Not Run |
 
 Yêu cầu còn Proposed/Needs clarification, 24 OQ chưa đóng. Ngưỡng hiệu năng/khôi phục và một số policy chưa baseline; tài liệu hoàn thành không đồng nghĩa chức năng đã hoạt động.
@@ -38,7 +39,7 @@ Yêu cầu còn Proposed/Needs clarification, 24 OQ chưa đóng. Ngưỡng hi�
 3. [MVP và phạm vi đầy đủ được giữ lại](docs/04-requirements-specification/MVP_SCOPE.md): ranh giới phát hành, lý do và trade-off.
 4. [SRS](docs/04-requirements-specification/SRS.md), [FRD](docs/04-requirements-specification/FRD.md), [Data Dictionary](docs/04-requirements-specification/DATA_DICTIONARY.md): hành vi mong đợi và dữ liệu logic.
 5. [27 Use Case Specifications](docs/04-requirements-specification/use-cases/README.md), [nguồn UML chỉnh sửa](diagrams/uml/use-cases.puml), [hướng dẫn sơ đồ](diagrams/uml/README.md): actor, luồng chính/thay thế/ngoại lệ và Gherkin dự thảo.
-6. [Role & Permission Matrix](docs/04-requirements-specification/ROLE_PERMISSION_MATRIX.md), [Review P05-01](docs/project-control/REVIEW_P05_01.md): phạm vi quyền, kiểm đã chạy và giới hạn.
+6. [Role & Permission Matrix](docs/04-requirements-specification/ROLE_PERMISSION_MATRIX.md), [Review P05-02](docs/project-control/REVIEW_P05_02.md): phạm vi quyền, kiểm đã chạy và giới hạn.
 
 Đầu vào thiết kế tiếp theo: [hướng giao diện web core](docs/04-requirements-specification/REQUIREMENT_VALIDATION.md#web-design-handoff) đề xuất cửa hàng sáng/thoáng, chọn size/màu rõ, checkout dễ hiểu, timeline đơn tách tiền/giao và khu vận hành/Admin riêng. Có ba hành trình mô phỏng để trình bày khi có prototype; hiện chưa là demo web tương tác. Các điều kiện state/policy và khoảng trống trace vẫn được nêu rõ.
 

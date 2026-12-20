@@ -1,5 +1,21 @@
 # Điểm tiếp tục
 
+**Bàn giao hiện hành: P05-02 đã đủ đầu ra core/review nội bộ.** [Order State Rules](docs/05-business-rules/ORDER_STATE_RULES.md), [Payment Rules](docs/05-business-rules/PAYMENT_RULES.md), [Decision Tables/fixture](docs/05-business-rules/ORDER_PAYMENT_DECISION_TABLES.md), [sơ đồ](diagrams/uml/order-payment-states.md), [review](docs/project-control/REVIEW_P05_02.md). Ae494b4d/Bb060d72/C07676f4 đã push/local-remote khớp; D review/README/tracking sau kiểm, hash cuối tra Git log/remote. Các mục dưới phần lịch sử không phải trạng thái hiện hành.
+
+Nguồn mới docs/05-business-rules/order-payment-model.json +scripts/order_payment_pipeline.py --write/--check sinh Order State Rules/Decision Tables/4 view diagram. Payment Rules viết trực tiếp. Có8 state Order/64 ô (12 T/8 S/44 D),6 nhãn nguồn tiền/8 cạnh,3 nhãn posting/3 cạnh;2 bảng/14 dòng/54 tổ hợp,18 fixture/2 lịch sử hoàn cạnh tranh kỳ vọng. Kiểm là mô hình tài liệu, chưa stock/payment service/database tests. PlantUML engine Not Run; SVG/PNG đã kiểm parse/labels/source-view và mở xem PNG.
+
+Catalogue business-rules.json0.3 vẫn38 ID/title/text/UC-Rn, P05-02 thêm16 refinement link; lũy kế27 link trên19 BRL, dùng rules_pipeline.py để kiểm file/anchor. Source80 yêu cầu/27 UC/40 US/120 AC/6 role/backlog/quyền/RTM/Excel/inventory và mẫu Use Case/Activity/Sequence cũ giữ nguyên. P04-07 states.* là snapshot11 cạnh; mô hình mới giữ11 guard đó và thêm T12 Processing→Delivered cho nhận trực tiếp/quầy Proposed, không carrier giả.
+
+Mốc Pending/Confirmed, Completed/Returned toàn-phần/sau hoàn tất, mapping POS, authority/TTL/fee/rounding/refund policy còn cần quyết định trước code.24 OQ8 partial/16 Open/0 Closed giữ nguyên, NFR010/011 quantitative Blocked. Source tiền khác posting, thành công nguồn nhưng posting chưa rõ vẫn chiếm trần; thu muộn không hồi đơn/tồn/auto-refund, Rf/P không trừ trùng. Giữ gap RTM cũ như FR-004, không giả đã baseline từ mô hình thuận lợi.
+
+**Phần tiếp P05-03, chỉ khi người dùng giao:** PROMOTION_RULES.md, RETURN_REFUND_RULES.md, PROMOTION_RETURN_DECISION_TABLES.md tại docs/05-business-rules theo prompt24. Core một mã cấp đơn với tương thích giảm sản phẩm, quota tổng/theo khách/cam kết/khôi phục; eligibility trả, hết size, nhận kiểm, hàng lỗi/từ chối và liên kết hoàn theo nguồn. Dùng lại inventory/payment/refund, ghi boundary cho full stacking/đổi đầy đủ ngoài core thay tự mở scope hoặc chọn thời hạn/fees. Liên kết FR/UC/AC có thật, không thêm TC/Approved giả. Chưa tự P05-03/Screen/API/app hoặc code trước gate8.
+
+Lần cấp mới DOC-SPEC-093/BRL-039/US-041/AC-121; CR chính thức chưa cấp. Txx/Pxx/OP-F/OP-H/OP-DT là nhãn cục bộ. Lệnh tiếp tục đề xuất:
+
+> Tiếp tục P05-03, tập trung khuyến mãi và đổi trả cần cho web core, viết gọn, tái dùng quy tắc tồn kho/thanh toán để nhanh đến thiết kế giao diện; ghi rõ mô phỏng và commit, push từng phần hoàn thành.
+
+## Lịch sử bàn giao P05-01
+
 **Bàn giao hiện hành: P05-01 đã đủ đầu ra core/review nội bộ.** [SKU/size guide](docs/05-business-rules/PRODUCT_VARIANT_RULES.md), [inventory rules](docs/05-business-rules/INVENTORY_RULES.md), [decision tables/fixture](docs/05-business-rules/INVENTORY_DECISION_TABLES.md), [review](docs/project-control/REVIEW_P05_01.md). A222b67e/B130e1df/Cd44f0a0 đã push/local-remote khớp; D review/README/tracking sau kiểm, hash cuối tra Git log/remote. Các mục bên dưới phần lịch sử không phải trạng thái hiện hành.
 
 Nguồn mới docs/05-business-rules/inventory-fixtures.json +scripts/inventory_rules_pipeline.py --write/--check. Có20 fixture số học/guard,2 bảng/14 dòng/54 tổ hợp và6 lịch sử kỳ vọng; không stock service/TC/database tests. Hai tài liệu PRODUCT_VARIANT_RULES.md và INVENTORY_RULES.md viết trực tiếp; catalogue business-rules.json0.2 giữ38 ID/text/UC-Rn,11 refinement link kiểm file/anchor qua rules_pipeline.py. Nếu sửa refinement, kiểm lại catalogue, source-view và trace liên quan.

@@ -91,3 +91,5 @@ P04-06 đã nối US-021…040/AC-061…120, giữ20 stories/60 AC đầu; lần
 P04-07 cấp BRL-001…038 và DOC-SPEC-081…086 (rules, decision tables, state model, CR log, validation, RTM). [RTM](RTM.md) và hai workbook đã có; Screen/API/TC còn Planned. T01…T11, DT-01…04 và revision D1/D2 là nhãn mô hình cục bộ, không TC/CR canonical. Chưa CR chính thức vì chưa baseline; tiếp BRL-039/US-041/AC-121/DOC-SPEC-087 khi có nội dung thật. Các phân bổ Planned trong snapshot cũ giữ nguyên lịch sử.
 
 P05-01 cấp DOC-SPEC-087…089 cho quy tắc biến thể/tồn kho và decision tables tại docs/05-business-rules. Giữ38 BRL canonical, thêm11 refinement link; INV-F01…20/INV-H01…06/INV-DT01…02 chỉ fixture/lịch sử/bảng cục bộ, không TC/AC/BRL mới. Lần cấp kế tiếp DOC-SPEC-090/BRL-039/US-041/AC-121; CR chính thức vẫn chưa cấp.
+
+P05-02 cấp DOC-SPEC-090…092 cho trạng thái đơn/payment/bảng quyết định; CTRL-UML-004 là sơ đồ đơn/nguồn tiền/posting. T12/P01…08/OP-F01…18/OP-H01…02/OP-DT01…02 đều là nhãn cục bộ; T01…11 kế thừa nguồn P04-07, không TC/AC mới. BRL vẫn001…038, version0.3 có27 refinement link; tiếp DOC-SPEC-093/BRL-039/US-041/AC-121 khi có nội dung thật.

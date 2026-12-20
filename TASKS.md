@@ -219,4 +219,12 @@ Bản ghi review/README/trạng thái là nhóm riêng sau hai nhóm nghiệp v�
 - [x] B Inventory Rules/Q/R/A/H/I/9 sự kiện/cạnh tranh/nhận/kiểm kê/quyền,9 refinement link tiếp: push130e1df, main khớp.
 - [x] C2 decision tables/14 dòng/54 tổ hợp,20 fixture/6 lịch sử mô phỏng và pipeline source-view: pushd44f0a0, main khớp.
 - [x] D review/README/ID allocation/tracking, regression/preservation/links/diff; commit/push sau kiểm, mã cuối tra Git log/remote.
-- [ ] P05-02 khi được giao:8 trạng thái đơn/quyền/guard/tác động kho, tiền riêng/COD/payment mock/refund/retry theo core; chưa tự thực hiện hoặc code.
+- [x] P05-02 đơn/tiền mock core, xem bàn giao dưới.
+
+## P05-02 — Hoàn thành trạng thái đơn và tiền mock core
+
+- [x] A ma trận8×8/12 cạnh guarded/T12 quầy Proposed, source/pipeline/refinement: pushe494b4d, main khớp.
+- [x] B Payment Rules/cash-COD/source-posting/trần/full-partial refund/quyền/refinement: pushb060d72, main khớp.
+- [x] C2 decision tables/14 dòng/54 tổ hợp,18 fixture/2 lịch sử kỳ vọng và sơ đồPNG/SVG/PlantUML/source: push07676f4, main khớp.
+- [x] D review/README/ID allocation/tracking, regression/preservation/ma trận/SVG/link/diff; commit/push sau kiểm, mã cuối tra Git log/remote.
+- [ ] P05-03 khi được giao:promotion/return rules core và bảng quyết định, tái dùng refund/inventory hiện có; chưa tự thực hiện hoặc code.

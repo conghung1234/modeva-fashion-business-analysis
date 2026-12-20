@@ -1,6 +1,14 @@
 # Tiến độ MODEVA
 
-Ngày cập nhật: 2026-12-20. **P05-01 đủ đầu ra core và review nội bộ**, xem [review](docs/project-control/REVIEW_P05_01.md). A222b67e/B130e1df/Cd44f0a0 đã kiểm/push/main khớp; D README/review/tracking sau kiểm. Chưa P05-02, ứng dụng hoặc deploy.
+Ngày cập nhật: 2026-12-20. **P05-02 đủ đầu ra core và review nội bộ**, xem [review](docs/project-control/REVIEW_P05_02.md). Ae494b4d/Bb060d72/C07676f4 đã kiểm/push/main khớp; D README/review/tracking sau kiểm. Chưa P05-03, ứng dụng hoặc deploy.
+
+## P05-02 — Điểm bàn giao mới nhất
+
+[Order State Rules](docs/05-business-rules/ORDER_STATE_RULES.md), [Payment Rules](docs/05-business-rules/PAYMENT_RULES.md), [Decision Tables/fixture](docs/05-business-rules/ORDER_PAYMENT_DECISION_TABLES.md), DOC-SPEC-090…092 và [sơ đồ3 chiều](diagrams/uml/order-payment-states.md). Có8 state/64 ô ma trận,12 cạnh có guard gồm11 cạnh nguồn và T12 giao trực tiếp/quầy Proposed;6 nhãn nguồn/3 nhãn posting tách riêng. Thêm2 bảng14 dòng/54 tổ hợp,18 fixture tiền/2 lịch sử trần hoàn kỳ vọng; không là test database/tiền thật.
+
+Catalogue38 BRL version0.3 thêm16 refinement link, tổng27 link trên19 rule; definitions/UC-Rn giữ nguyên. Nguồn80 yêu cầu/27 UC/40 stories/120 AC/quyền/backlog/functional-details/ASSUMPTIONS/RTM/variant/inventory không đổi; không đổi exports/mẫu UML cũ. Chín pipeline liên quan, kiểm ma trận Markdown/SVG, preservation và tài liệu đã chạy; xem review. UI tách đơn/tiền/giao, có mock/đang xác minh/tra tham chiếu và trần hoàn rõ theo quyền.
+
+Mốc Pending/Confirmed/Completed/Returned/POS và policy/authority/TTL/refund vẫn Proposed/chưa baseline;24 OQ chưa đóng, NFR010/011 quantitative Blocked. Không tự hồi đơn/tồn/refund vì capture muộn hoặc gửi lại. Application/database/permission/UX/UAT/gate8 Not Run. Phần tiếp P05-03 khi được giao, ID mới DOC-SPEC-093/BRL-039/US-041/AC-121. Các mục sau là snapshot lịch sử.
 
 ## P05-01 — Điểm bàn giao mới nhất
 
