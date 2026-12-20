@@ -37,3 +37,5 @@
 | [UC-013 — Theo dõi chi tiết và tiến độ đơn](UC-013.md) | Customer, Guest | FR-014, FR-029, FR-006, FR-028 | Draft/Proposed; implementation Not Started; tests Not Run |
 
 Các UC kho/sản phẩm/vận hành đơn/hủy/đổi trả/khuyến mãi quản trị/báo cáo/phân quyền/POS và fullscope còn Planned cho P04-04 khi được giao; chưa cấp định nghĩa UC-014 trở đi. Diagram chỉ phản ánh nhóm đã đặc tả, chưa toàn hệ thống/25 UC. Không code trước gate Phase8.
+
+[Sơ đồ SVG](../../../diagrams/uml/use-cases.svg), [PNG](../../../diagrams/uml/use-cases.png), [nguồn UML chỉnh sửa](../../../diagrams/uml/use-cases.puml) và [hướng dẫn/phạm vi kiểm](../../../diagrams/uml/README.md). Hai view cùng hệ thống, lặp hình một UC không tạo thêm định nghĩa.

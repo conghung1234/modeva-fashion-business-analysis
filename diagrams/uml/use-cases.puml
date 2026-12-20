@@ -1,0 +1,76 @@
+@startuml
+left to right direction
+skinparam shadowing false
+title MODEVA — P04-03 / 13 UC / Mô phỏng Draft-Proposed
+actor "Admin" as admin
+actor "Store Manager" as manager
+actor "Sales Staff" as sales
+actor "Warehouse Staff" as warehouse
+actor "Customer" as customer
+actor "Guest" as guest
+actor "Payment mock" as payment_mock
+rectangle "MODEVA — phạm vi UC-001…013" {
+  usecase "UC-001\nĐăng ký tài khoản khách hàng" as UC_001
+  usecase "UC-002\nĐăng nhập vào phạm vi được cấp" as UC_002
+  usecase "UC-003\nĐăng xuất phiên hiện tại" as UC_003
+  usecase "UC-004\nQuản lý hồ sơ và địa chỉ hiện hành" as UC_004
+  usecase "UC-005\nKhám phá danh mục và thông tin công bố" as UC_005
+  usecase "UC-006\nTìm kiếm và thu hẹp sản phẩm" as UC_006
+  usecase "UC-007\nXem chi tiết và chọn biến thể" as UC_007
+  usecase "UC-008\nQuản lý giỏ theo SKU" as UC_008
+  usecase "UC-009\nXem báo giá và xét mã ưu đãi core" as UC_009
+  usecase "UC-010\nCheckout và xác nhận tạo đơn" as UC_010
+  usecase "UC-011\nThanh toán online mô phỏng" as UC_011
+  usecase "UC-012\nXem lịch sử đơn của tài khoản" as UC_012
+  usecase "UC-013\nTheo dõi chi tiết và tiến độ đơn" as UC_013
+}
+admin -- UC_002
+admin -- UC_003
+admin -- UC_005
+admin -- UC_006
+admin -- UC_007
+customer -- UC_002
+customer -- UC_003
+customer -- UC_004
+customer -- UC_005
+customer -- UC_006
+customer -- UC_007
+customer -- UC_008
+customer -- UC_009
+customer -- UC_010
+customer -- UC_011
+customer -- UC_012
+customer -- UC_013
+guest -- UC_001
+guest -- UC_002
+guest -- UC_005
+guest -- UC_006
+guest -- UC_007
+guest -- UC_008
+guest -- UC_009
+guest -- UC_010
+guest -- UC_011
+guest -- UC_013
+payment_mock -- UC_011
+sales -- UC_002
+sales -- UC_003
+sales -- UC_005
+sales -- UC_006
+sales -- UC_007
+manager -- UC_002
+manager -- UC_003
+manager -- UC_005
+manager -- UC_006
+manager -- UC_007
+warehouse -- UC_002
+warehouse -- UC_003
+warehouse -- UC_005
+warehouse -- UC_006
+warehouse -- UC_007
+note bottom
+Association là tham gia, không phải grant hoặc thứ tự.
+Guest checkout/quote/payment/tra đơn: conditional, thiếu policy thì deny/chờ.
+Payment mock không là app role. System handler nằm trong MODEVA.
+Vận hành/POS/fullscope UC tiếp theo: Planned P04-04, chưa đặc tả ở đây.
+end note
+@enduml

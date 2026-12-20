@@ -22,7 +22,7 @@
 | NFR-NNN | Non-functional Requirement: chất lượng/kiểm soát/ràng buộc kiểm | NFR-001…015 | Cùng CSV; số tham số chưa chốt giữ câu hỏi |
 | TR-NNN | Transition Requirement: chuẩn bị/chuyển tiếp/đào tạo/đo, không tính năng vĩnh viễn | TR-001…005 | Cùng CSV |
 | BRL-NNN | Business Rule: điều kiện/quyết định nghiệp vụ được đặc tả riêng | Planned, chưa cấp bản ghi canonical | Bộ rules ở phần được giao sau; note PROC-Rxx chưa phải BRL |
-| UC-NNN | Use Case Specification: mục tiêu actor và các luồng | Planned | Đặc tả UC ở phần sau, không suy từ15 process rằng đủ UC |
+| UC-NNN | Use Case Specification: mục tiêu actor và các luồng | UC-001…013 Draft/Proposed tại P04-03 | [Register/13 đặc tả](use-cases/README.md); UC-014 trở đi Planned, không suy từ15 process rằng đủ UC |
 | US-NNN | User Story: nhu cầu vai trò/giá trị | Planned | Backlog khi được giao, không một ID mới cho mỗi bản dịch |
 | AC-NNN | Acceptance Criteria, một tiêu chí có trace; viết Gherkin theo prompt khi đặc tả | Planned | AC gắn FR/BRL/UC/US; ID AC riêng toàn dự án, không tái dùng mỗi story |
 | TC-NNN | Test Case: thiết kế kiểm với input/expected và liên kết tiêu chí | Planned | Danh mục TC khi được giao; kết quả từng lần chạy là bản ghi riêng |
@@ -79,3 +79,5 @@ Khi tách/gộp yêu cầu: giữ ID cũ và liên kết superseded/replaced-by 
 Rà namespace/ID duy nhất, loại quan hệ hợp lệ và file/anchor có thật; đối chiếu CSV với views bằng pipeline. Rà riêng ý nghĩa source/BO/giá trị, không chỉ regex/đếm dòng; kiểm lại dependency Must không đòi phần deferred và full scope không mất. Checker cần phân biệt Document ID, placeholder định dạng và ID thực, không công nhận link Planned là có thật. Chỉ ghi Passed cho kiểm đã chạy; không gọi kiểm link là xác minh nghiệp vụ/permission/race/UAT.
 
 Chỉ dẫn user hiện hành và [master prompt](../project-control/MASTER_PROMPT.txt) là nguồn hợp đồng thực hiện; file này chuẩn hóa cách dùng ID đã có, không tự phê duyệt policy hoặc mở phần sau/gate code.
+
+Cập nhật phân bổ P04-03: UC-001…013 đã có nội dung/nguồn/luồng/rules/Gherkin dự thảo. BRL/AC canonical vẫn Planned; nhãn R/scenario cục bộ không là ID toàn cục hoặc test Passed. Các đoạn nói “ở P04-01” phía trên là snapshot phạm vi khi quy ước được lập, không phủ nhận phân bổ UC mới. Các namespace/ID yêu cầu khác giữ nguyên.

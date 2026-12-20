@@ -1,6 +1,6 @@
 # Tiến độ MODEVA
 
-Ngày cập nhật: 2026-12-20. **P04-03 đã có13 UC, đang làm diagram/review**. A129bb90 và B933ac13 đã push/local-remote khớp; C009…013 báo giá/checkout/payment mock/lịch sử/theo dõi đã kiểm trước commit/push. Có39 Gherkin dự thảo, chưa test sản phẩm. Mô phỏng/Draft/Proposed; BRL/AC canonical Planned, chưa P04-04/code.
+Ngày cập nhật: 2026-12-20. **P04-03 đủ13 UC và diagram, đang review cuối**. A129bb90/B933ac13/C8fc0e6c đã push/local-remote khớp. D diagram13 UC/6 role/1 mock/43 association, SVG/PNG/PlantUML source và update phân bổ UC đã kiểm/mở hình trước commit/push. Còn E review/handoff; mô phỏng, chưa P04-04/code.
 
 Đã soạn Overview, Problem Statement và Business Objectives: 9 vấn đề PB liên kết 9 BO; các baseline được ghi rõ là giả định chưa đo. Đã tham khảo tài liệu chính thức Shopify về biến thể/trạng thái tồn và GHN về giao hàng–thu hộ–đối soát; không dùng các nguồn đó để chứng minh tỷ lệ lỗi hoặc hiệu quả của MODEVA.
 
