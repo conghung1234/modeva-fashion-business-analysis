@@ -60,3 +60,9 @@ Nguồn chỉnh sửa là [use-cases.json](../../docs/04-requirements-specificat
 Đã chạy kiểm source/coverage41 FR, role/action nguồn và guard Admin chỉ technical; XML/ID/label widths,6 output khớp byte. Đã mở PNG để rà bố cục actor hai bên/oval/boundary/nhãn; đường nối không xuyên oval/nhãn khác. Bản chi tiết giữ43 association đúng13 UC. **PlantUML engine và product tests: Not Run**; SVG/PNG được dựng trực tiếp từ nguồn, chưa UML engine conformance hoặc ứng dụng chạy.
 
 Ảnh/PDF mẫu người dùng chỉ dùng để tham khảo phong cách; không sao chép nghiệp vụ, logo/watermark hoặc đưa file mẫu vào GitHub. Toàn bộ nội dung sơ đồ là MODEVA mô phỏng, không giả phê duyệt khách hàng hoặc bổ sung nhân sự.
+
+## Mẫu Activity và Sequence mới
+
+- [Activity checkout](activity/README.md): hai swimlane, tất cả stop/final ở System theo yêu cầu mới nhất.
+- [Sequence lịch sử nhập](sequence/README.md): một Quản lý + hai Boundary + một Control + một Entity.
+- [Review thay đổi theo mẫu](../../docs/project-control/REVIEW_UML_STYLES.md). Đây là ví dụ được yêu cầu riêng, chưa toàn Phase6; nội dung nghiệp vụ vẫn mô phỏng/Proposed.

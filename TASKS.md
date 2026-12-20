@@ -170,3 +170,11 @@ Bản ghi review/README/trạng thái là nhóm riêng sau hai nhóm nghiệp v�
 
 - [ ] P04-04 khi được giao: ít nhất12 UC vận hành tiếp theo từUC-014, bao phủ kho/sản phẩm/đơn/hủy/đổi trả/khuyến mãi/báo cáo/phân quyền/POS và thêm nếu25 chưa đủ coverage; cập nhật diagram theo prompt18.
 - [ ] Các phần sau chỉ mở khi chủ dự án yêu cầu; full scope/mô phỏng và chưa code trước gate8.
+
+## Bổ sung UML theo mẫu người dùng sau P04-03
+
+- [x] Use Case một boundary/actor hai bên,26 mục tiêu tham chiếu41 FR/48 primary association và giữ13 UC chi tiết; push4ce6258.
+- [x] Activity checkout hai swimlane,22 node/22 edge; push338b9ac. Chỉnh4 final sang System và guard regression theo user; push5201b1a.
+- [x] Sequence lịch sử nhập đúng1 Quản lý+4 cột BCE/25 message/guards; push49fb850. Các nhóm đã kiểm/mở PNG và đối chiếu local/remote.
+- [x] Review/README/navigation/tiến độ,3 negative guard, source preservation và source-output checks; nhóm cuối commit/push sau kiểm, mã tra Git log/remote.
+- [ ] P04-04 và phần Phase6 đầy đủ giữ Planned đến khi được giao, không tự cấp UC vận hành từ tên sơ đồ mẫu.

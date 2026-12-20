@@ -38,6 +38,9 @@ Yêu cầu còn Proposed/Needs clarification, 24 OQ chưa đóng. Ngưỡng hi�
 
 [Xem Use Case Diagram SVG](diagrams/uml/use-cases.svg) · [PNG](diagrams/uml/use-cases.png)
 
+
+Bổ sung UML theo mẫu người dùng sau P04-03: [Activity checkout](diagrams/uml/activity/README.md) gồm hai swimlane và toàn bộ nút dừng/kết thúc ở System; [Sequence lịch sử nhập](diagrams/uml/sequence/README.md) gồm một Quản lý + hai Boundary + một Control + một Entity. Use Case chính chuyển thành tổng quan toàn phạm vi có nhãn Planned, vẫn giữ [bản chi tiết13 UC](diagrams/uml/use-cases-details.svg). [Review và giới hạn](docs/project-control/REVIEW_UML_STYLES.md). Các ví dụ này chưa hoàn tất Phase6 hoặc đặc tả UC vận hành.
+
 ## Phân quyền tách biệt với Admin
 
 Sáu vai trò có **phạm vi hành động, đối tượng và field khác nhau**. Đây là đặc tả đề xuất; kiểm thực thi quyền chờ ứng dụng được xây dựng.

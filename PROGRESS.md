@@ -1,6 +1,6 @@
 # Tiến độ MODEVA
 
-Ngày cập nhật: 2026-12-20. Chỉnh UML theo3 mẫu: A Use Case4ce6258, B Activity338b9ac, sửa4 final sang System5201b1a đã push/local-remote khớp. C Sequence25 messages/1 Manager+2 Boundary+1 Control+1 Entity đã kiểm/mở hình trước push. Còn review/handoff;13 UC chi tiết giữ nguyên, chưa P04-04/toàn Phase6/code.
+Ngày cập nhật: 2026-12-20. **Đã chỉnh Use Case/Activity/Sequence theo3 mẫu người dùng**. Use Case4ce6258/Activity338b9ac/sửa4 final sang System5201b1a/Sequence49fb850 đã push/local-remote khớp. Nhóm review/README/tracking cuối commit/push riêng sau kiểm.13 UC chi tiết không đổi; chưa P04-04/toàn Phase6/code/deploy.
 
 Đã soạn Overview, Problem Statement và Business Objectives: 9 vấn đề PB liên kết 9 BO; các baseline được ghi rõ là giả định chưa đo. Đã tham khảo tài liệu chính thức Shopify về biến thể/trạng thái tồn và GHN về giao hàng–thu hộ–đối soát; không dùng các nguồn đó để chứng minh tỷ lệ lỗi hoặc hiệu quả của MODEVA.
 
@@ -189,3 +189,11 @@ Dc273fea có diagram13 unique UC/6 app role/1 Payment mock/43 association,2 view
 [Review P04-03](docs/project-control/REVIEW_P04_03.md) và README Anh-Việt mới đáp ứng yêu cầu đẩy nhanh/giải thích dự án/phân quyền khác Admin. Vai trò staff/customer/guest có action/object/field scope riêng; Admin kỹ thuật không tự business approval, C thiếu policy thì deny/chờ. Next.js/Node.js/PostgreSQL/Prisma/Vercel là định hướng tương lai, không app hoặc deploy đã có, chưa dự kiến NestJS riêng. E review/README/tracking/handoff commit/push riêng sau kiểm, mã cuối tra Git log/remote tránh tự tham chiếu.
 
 UC/diagram pipelines,4 negative guards trong bộ nhớ, catalogue/5 P04-02 view regression/source preservation/Markdown/local links/UTF-8/limited secret patterns Passed; 110 Markdown/73 business Document ID duy nhất/6767 local links và explicit anchors. PlantUML engine/ứng dụng/transaction/race/permission/performance/restore/UAT/pilot/gate8 Not Run.80 yêu cầu/24 OQ8 partial/16 Open giữ nguyên; NFR-010/011 acceptance định lượng Blocked OQ-021/022. Chưa toàn Phase4 hoặc P04-04; phần tiếp chỉ UC vận hành theo prompt18 khi được giao.
+
+## Bổ sung UML theo mẫu người dùng — Hoàn thành và review nội bộ
+
+[Review thay đổi](docs/project-control/REVIEW_UML_STYLES.md): Use Case tổng quan26 mục tiêu/41 FR/6 role/1 mock/48 primary association, một boundary và actor hai bên; Admin chỉ technical/audit.13 UC/43 association cũ giữ byte-identical ở details.*, không tăng UC canonical. Activity checkout2 lanes/22 node/22 edge, guard/merge và toàn bộ4 final/stop nằm System theo sửa trực tiếp; Sequence25 message đúng1 Quản lý+2 Boundary+1 Control+1 Entity, break/alt quyền/có/rỗng/lỗi.12 output của4 bộ SVG/PNG/editable-source có thật; đã mở PNG rà layout, sửa chữ/đường/lane.
+
+A4ce6258/B338b9ac/sửa5201b1a/C49fb850 kiểm/push riêng và local/remote khớp; D review/README/tracking commit sau kiểm, mã tra Git log/remote tránh self-reference.3 negative guard trong bộ nhớ Passed (final sai lane, actor thứ2, actor gọi Entity); các renderer/source checks Passed. Toàn bộ nguồn ASM/Phase1/2/3/BPMN/context/master/catalogue/P04-01/02 và13 UC definitions giữ nguyên so36f6f1b. Không công bố ảnh/PDF mẫu người dùng; chỉ áp dụng phong cách vào nội dung MODEVA mô phỏng.
+
+Kiểm Markdown/local links/anchors/UTF-8/unique business IDs/limited secret patterns: Passed113 Markdown/73 business Document ID duy nhất/6816 local links và explicit anchors. PlantUML compile/Draw.io editor/product/permission/UAT/gate8 Not Run; Activity/Sequence là ví dụ người dùng yêu cầu riêng, không toàn Phase6 hoặc P04-04.80 yêu cầu/24 OQ8 partial/16 Open không đổi; chưa code/deploy, policy/threshold chưa tự baseline.

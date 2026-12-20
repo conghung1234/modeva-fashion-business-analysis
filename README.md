@@ -38,6 +38,9 @@ Requirements remain Proposed/Needs clarification; 24 open questions are tracked.
 
 [View the Use Case Diagram](diagrams/uml/use-cases.svg) · [PNG](diagrams/uml/use-cases.png)
 
+
+Additional UML examples requested after P04-03: [checkout activity](diagrams/uml/activity/README.md) with two swimlanes and every stop/final in System, and [receipt-history sequence](diagrams/uml/sequence/README.md) with one Manager actor plus two Boundary, one Control and one Entity. The main Use Case Diagram is now a full-scope overview with Planned goals; [the original13-UC detail](diagrams/uml/use-cases-details.svg) remains available. [Diagram review and limits](docs/project-control/REVIEW_UML_STYLES.md). These examples do not mean Phase6 or the operational UC specifications are complete.
+
 ## Roles and access boundaries
 
 The six roles have **different action, object and field scopes**. This is a proposed access model; enforcement tests await implementation.

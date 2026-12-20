@@ -16,7 +16,9 @@ def load_validate():
     nodes={n['id']:n for n in m['nodes']};assert len(nodes)==len(m['nodes'])
     assert sum(n['kind']=='start' for n in nodes.values())==1
     assert all(n['lane']==1 for n in nodes.values() if n['kind']=='final'),'All final/stop nodes must be in System per user correction'
-    for n in nodes.values():assert n['lane'] in {0,1} and n['kind'] in {'start','final','action','decision','merge'}
+    for n in nodes.values():
+        assert n['lane'] in {0,1} and n['kind'] in {'start','final','action','decision','merge'}
+        assert (n['at'][0]<950)==(n['lane']==0),'Node geometry must match its lane'
     adjacency={nid:[] for nid in nodes};incoming={nid:[] for nid in nodes}
     for e in m['edges']:
         assert e['source'] in nodes and e['target'] in nodes and len(e['points'])>=2
