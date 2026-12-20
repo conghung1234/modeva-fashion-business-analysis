@@ -1,0 +1,620 @@
+{
+  "evidence_type": "Simulated",
+  "status": "Draft/Proposed",
+  "version": "0.1",
+  "use_cases": [
+    {
+      "id": "UC-001",
+      "name": "Đăng ký tài khoản khách hàng",
+      "description": "Người chưa có tài khoản tạo danh tính Customer để quản lý không gian mua hàng của mình; không biến một số điện thoại thành bằng chứng sở hữu các đơn cũ.",
+      "primary": [
+        "Guest"
+      ],
+      "secondary": [],
+      "trigger": "Guest chọn đăng ký tài khoản khách.",
+      "preconditions": [
+        "MODEVA có chức năng đăng ký Customer; dữ liệu đầu vào chỉ dùng tài khoản demo mô phỏng.",
+        "Thiết kế xác thực, dữ liệu bắt buộc và quy tắc nhận diện đã được chốt trước chạy; OQ-018 còn mở ở bản đặc tả này."
+      ],
+      "postconditions": {
+        "success": "Một tài khoản Customer được xác lập theo kết quả có nguồn, hồ sơ gắn đúng danh tính; trạng thái phiên được thông báo riêng theo thiết kế.",
+        "minimal": "Không cấp role staff, không gộp hồ sơ/đơn cũ hoặc tạo tài khoản thứ hai do gửi lại; dữ liệu xác thực không phản hồi/log/export."
+      },
+      "main": [
+        {
+          "actor": "Mở đăng ký và xem dữ liệu cần cung cấp.",
+          "system": "Hiển thị mục đích, trường cần thiết, nhãn mô phỏng và validation theo thiết kế."
+        },
+        {
+          "actor": "Nhập thông tin đăng ký và gửi xác nhận.",
+          "system": "Kiểm hợp lệ ở server; phân biệt dữ liệu danh tính với thông tin liên hệ dùng chung."
+        },
+        {
+          "actor": "Hoàn tất bước chứng minh danh tính được thiết kế nếu cần.",
+          "system": "Xác minh kết quả bằng cơ chế/thư viện đã được chọn; không tin role hoặc cờ verified từ client."
+        },
+        {
+          "actor": "Chờ kết quả đăng ký.",
+          "system": "Kiểm lại tham chiếu/định danh theo policy; ghi tài khoản Customer và liên kết hồ sơ đúng nguồn một lần."
+        },
+        {
+          "actor": "Đọc thông báo kết quả.",
+          "system": "Trả kết quả biết được; không tự nối đơn cũ theo số liên hệ và không ngầm merge giỏ Guest."
+        }
+      ],
+      "alternatives": [
+        {
+          "at": 2,
+          "condition": "Người dùng nhận ra đã có tài khoản",
+          "steps": [
+            "Dừng tạo tài khoản mới, chọn đăng nhập.",
+            "Giữ nội dung không nhạy cảm phù hợp, không chuyển credential qua URL."
+          ],
+          "ends": "Kết thúc UC; chuyển mục tiêu đăng nhập UC-002."
+        },
+        {
+          "at": 3,
+          "condition": "Guest dừng trước khi hoàn tất chứng minh",
+          "steps": [
+            "Hủy thao tác theo flow thiết kế, bỏ dữ liệu nhạy cảm khỏi giao diện.",
+            "Không báo đăng ký hoàn tất khi chưa đủ điều kiện."
+          ],
+          "ends": "Kết thúc, chưa có success guarantee."
+        }
+      ],
+      "exceptions": [
+        {
+          "at": 2,
+          "condition": "Dữ liệu sai hoặc client gửi role Admin",
+          "steps": [
+            "Server từ chối dữ liệu/quyền sai, không tạo grant kỹ thuật.",
+            "Hiển thị phản hồi phù hợp mà không tiết lộ tài khoản người khác."
+          ],
+          "ends": "Quay bước2 sau sửa, hoặc dừng."
+        },
+        {
+          "at": 4,
+          "condition": "Hai lần gửi hoặc mất phản hồi sau ghi",
+          "steps": [
+            "Tra kết quả theo tham chiếu và căn cứ danh tính đủ quyền.",
+            "Không tạo tài khoản mới hoặc tự nối hồ sơ khi kết quả còn bất định."
+          ],
+          "ends": "Kết thúc với kết quả gốc hoặc chờ xác minh; không giả rollback."
+        }
+      ],
+      "rules": [
+        {
+          "text": "Đăng ký công khai chỉ tạo Customer theo policy, không tự cấp Admin/nhân viên.",
+          "fr": [
+            "FR-029"
+          ]
+        },
+        {
+          "text": "Tên/số dùng chung không đủ auto-merge hoặc quyền đơn cũ; cần căn cứ liên kết.",
+          "fr": [
+            "FR-029"
+          ]
+        },
+        {
+          "text": "Chưa policy nhận diện/xác minh thì không bịa bước OTP/email, số phút hoặc tuyên bố account verified.",
+          "fr": [
+            "FR-029"
+          ]
+        }
+      ],
+      "requirements": [
+        "FR-029",
+        "NFR-001",
+        "NFR-004",
+        "NFR-006",
+        "NFR-007"
+      ],
+      "processes": [
+        "PROC-001"
+      ],
+      "actions": [
+        "auth.start"
+      ],
+      "questions": [
+        "OQ-018",
+        "OQ-014"
+      ],
+      "data": {
+        "read": [
+          "UserAccount",
+          "CustomerProfile",
+          "RoleGrant"
+        ],
+        "write": [
+          "UserAccount",
+          "CustomerProfile",
+          "Audit"
+        ]
+      },
+      "boundary": "Chỉ Customer self-registration. Mời/cấp role staff, reset mật khẩu, merge account và liên kết lịch sử chưa đủ policy không thuộc success flow này.",
+      "acceptance": [
+        {
+          "kind": "positive",
+          "given": "SIM-REG-A là danh tính demo chưa có tài khoản theo policy đã chốt",
+          "when": "Guest hoàn tất đăng ký hợp lệ",
+          "then": "chỉ một Customer được xác lập đúng nguồn và kết quả phiên được thông báo rõ"
+        },
+        {
+          "kind": "negative",
+          "given": "Guest gửi thêm role Admin trong payload",
+          "when": "server nhận đăng ký",
+          "then": "không tạo quyền staff/Admin và không lộ thông tin nhạy cảm"
+        },
+        {
+          "kind": "boundary",
+          "given": "kết quả lần gửi SIM-REG-A bị mất sau lúc ghi",
+          "when": "Guest gửi lại cùng ý định",
+          "then": "tra kết quả gốc, không thêm account hoặc tự gộp hồ sơ dùng chung số"
+        }
+      ]
+    },
+    {
+      "id": "UC-002",
+      "name": "Đăng nhập vào phạm vi được cấp",
+      "description": "Người dùng chứng minh danh tính để nhận phiên và quyền hiện hành đúng tài khoản; tài khoản staff không được chọn bằng role gửi từ client.",
+      "primary": [
+        "Guest",
+        "Customer",
+        "Admin",
+        "Store Manager",
+        "Sales Staff",
+        "Warehouse Staff"
+      ],
+      "secondary": [],
+      "trigger": "Người dùng chọn đăng nhập hoặc cần xác thực lại cho thao tác được phép.",
+      "preconditions": [
+        "Có tài khoản theo nguồn được cấp/đăng ký hợp lệ; không dùng credential thật trong ví dụ.",
+        "Có cơ chế xác thực/thư viện được chọn ở thiết kế; account status, role grant và nguồn quyền có thể kiểm ở server."
+      ],
+      "postconditions": {
+        "success": "Phiên hợp lệ gắn đúng danh tính/quyền hiện hành; chỉ chuyển đến tài nguyên trong scope được cấp.",
+        "minimal": "Không có quyền mới khi xác thực sai/chưa rõ; không để lộ verifier/token hay tự nhận role từ URL/payload."
+      },
+      "main": [
+        {
+          "actor": "Mở đăng nhập từ trang công khai hoặc thao tác cần xác thực.",
+          "system": "Hiển thị flow xác thực và mục tiêu quay lại an toàn, không tin URL tùy ý."
+        },
+        {
+          "actor": "Gửi thông tin xác thực demo theo cơ chế đã chọn.",
+          "system": "Xác minh ở server và kiểm trạng thái tài khoản; không log credential."
+        },
+        {
+          "actor": "Chờ kết quả xác thực.",
+          "system": "Đọc quyền/capability hiện hành từ nguồn tin cậy; bỏ role do client tự khai."
+        },
+        {
+          "actor": "Tiếp tục sau xác thực.",
+          "system": "Thiết lập phiên theo thiết kế và kiểm lại quyền trên đối tượng đích."
+        },
+        {
+          "actor": "Xem không gian được phép.",
+          "system": "Trả thông tin tối thiểu; nếu có giỏ Guest thì giữ ranh giới cũ đến khi có policy merge/consent."
+        }
+      ],
+      "alternatives": [
+        {
+          "at": 1,
+          "condition": "Người chưa có tài khoản chọn đăng ký",
+          "steps": [
+            "Chuyển mục tiêu đăng ký Customer, không tạo staff account tại đây.",
+            "Không mang credential qua link chuyển trang."
+          ],
+          "ends": "Kết thúc; chuyển UC-001."
+        },
+        {
+          "at": 5,
+          "condition": "Mục tiêu quay lại không còn được phép",
+          "steps": [
+            "Mở trang an toàn trong scope của tài khoản.",
+            "Không tải dữ liệu mục tiêu cũ hoặc coi login là grant cho mọi đối tượng."
+          ],
+          "ends": "Kết thúc đăng nhập; thao tác đích bị từ chối riêng."
+        }
+      ],
+      "exceptions": [
+        {
+          "at": 2,
+          "condition": "Thông tin sai hoặc tài khoản không đủ điều kiện",
+          "steps": [
+            "Trả lỗi xác thực thích hợp không lộ danh tính người khác.",
+            "Không mở phiên được xác thực hoặc trả role nhạy cảm."
+          ],
+          "ends": "Quay bước2 hoặc dừng theo policy, không tự đặt số lần khóa."
+        },
+        {
+          "at": 4,
+          "condition": "Quyền vừa bị thu hoặc kết quả thiết lập phiên chưa rõ",
+          "steps": [
+            "Đối chiếu trạng thái hiện hành trước thao tác tiếp.",
+            "Không báo có quyền từ dữ liệu cache/client; cho xác thực lại hoặc tra theo thiết kế."
+          ],
+          "ends": "Kết thúc chưa có quyền tới tài nguyên; không bypass vì đã thấy trang login thành công."
+        }
+      ],
+      "rules": [
+        {
+          "text": "Nguồn quyền phía server quyết định role/capability, không nhận role staff từ client.",
+          "fr": [
+            "FR-029"
+          ]
+        },
+        {
+          "text": "Đăng nhập không chứng minh quyền mọi order/profile; kiểm ownership/assignment từng action.",
+          "fr": [
+            "FR-029"
+          ]
+        },
+        {
+          "text": "Giỏ Guest và hồ sơ không tự merge vì vừa login, chưa có policy thì giữ riêng.",
+          "fr": [
+            "FR-029"
+          ]
+        }
+      ],
+      "requirements": [
+        "FR-029",
+        "NFR-001",
+        "NFR-006",
+        "NFR-009"
+      ],
+      "processes": [
+        "PROC-001",
+        "PROC-003"
+      ],
+      "actions": [
+        "auth.start"
+      ],
+      "questions": [
+        "OQ-006",
+        "OQ-014",
+        "OQ-018"
+      ],
+      "data": {
+        "read": [
+          "UserAccount",
+          "RoleGrant",
+          "CustomerProfile",
+          "Cart"
+        ],
+        "write": [
+          "UserAccount",
+          "Audit"
+        ]
+      },
+      "boundary": "Bao gồm đăng nhập/xác thực lại; chưa tự chọn provider, cơ chế session, lockout, reset password hoặc timeout. Admin kỹ thuật vẫn không tự quyền duyệt tiền/kho.",
+      "acceptance": [
+        {
+          "kind": "positive",
+          "given": "SIM-E04 là tài khoản Warehouse Staff hợp lệ",
+          "when": "đăng nhập hợp lệ và mở công việc đã được giao",
+          "then": "chỉ nhận scope Warehouse hiện hành, không trở thành quản lý hoặc người duyệt hoàn"
+        },
+        {
+          "kind": "negative",
+          "given": "client khai role Admin nhưng danh tính chỉ Customer",
+          "when": "gửi xác thực",
+          "then": "role khai báo không tạo grant và đơn người khác vẫn bị từ chối"
+        },
+        {
+          "kind": "boundary",
+          "given": "quyền đối tượng đích đã bị thu sau khi mở form",
+          "when": "đăng nhập và tiếp tục tới đích",
+          "then": "server tái kiểm, không lộ dữ liệu và không auto-merge giỏ Guest"
+        }
+      ]
+    },
+    {
+      "id": "UC-003",
+      "name": "Đăng xuất phiên hiện tại",
+      "description": "Người đang dùng thiết bị chấm dứt quyền của phiên hiện tại để người sử dụng tiếp không truy cập không gian riêng qua phiên đó.",
+      "primary": [
+        "Customer",
+        "Admin",
+        "Store Manager",
+        "Sales Staff",
+        "Warehouse Staff"
+      ],
+      "secondary": [],
+      "trigger": "Người dùng chọn đăng xuất phiên hiện tại.",
+      "preconditions": [
+        "Có ngữ cảnh phiên hiện tại có thể nhận diện ở server, hoặc phiên đã hết hiệu lực được xử lý tương đương an toàn.",
+        "Thiết kế định nghĩa rõ mốc kết thúc hiệu lực; logout không mặc nhiên thu hồi mọi thiết bị."
+      ],
+      "postconditions": {
+        "success": "Phiên hiện tại mất quyền truy cập được xác thực; dữ liệu riêng trên giao diện được dọn theo thiết kế và quay về phạm vi công khai.",
+        "minimal": "Không xóa tài khoản/đơn/giỏ đã giao dịch; chưa biết kết quả server thì thông báo chưa rõ, không tuyên bố toàn bộ phiên đã vô hiệu."
+      },
+      "main": [
+        {
+          "actor": "Chọn đăng xuất.",
+          "system": "Nhận action trên phiên hiện tại; không chấp nhận ID phiên người khác từ client để mở rộng tác động."
+        },
+        {
+          "actor": "Xác nhận rời phiên nếu giao diện có nội dung chưa lưu cần giải thích.",
+          "system": "Ghi kết thúc hiệu lực phiên theo thiết kế, không xóa dữ liệu nghiệp vụ."
+        },
+        {
+          "actor": "Chờ kết quả kết thúc phiên.",
+          "system": "Trả kết quả rõ sau khi có nguồn xác nhận; không để credential trong response/log."
+        },
+        {
+          "actor": "Quay về nội dung công khai.",
+          "system": "Bỏ nội dung riêng khỏi màn hình và kiểm lại các yêu cầu sau đó ở server."
+        },
+        {
+          "actor": "Thử mở lại trang riêng từ lịch sử điều hướng.",
+          "system": "Yêu cầu xác thực lại, không dựa vào nút Back để giữ quyền cũ."
+        }
+      ],
+      "alternatives": [
+        {
+          "at": 1,
+          "condition": "Phiên đã hết hiệu lực trước khi bấm",
+          "steps": [
+            "Trả trạng thái không còn phiên được xác thực.",
+            "Dọn ngữ cảnh riêng hiện tại theo thiết kế."
+          ],
+          "ends": "Tiếp tục bước4, không lỗi giả hoặc tạo phiên mới."
+        },
+        {
+          "at": 2,
+          "condition": "Người dùng chọn ở lại trước khi gửi logout",
+          "steps": [
+            "Giải thích nội dung chưa lưu theo trạng thái hiện hành.",
+            "Giữ nguyên phiên nếu chưa thực hiện kết thúc."
+          ],
+          "ends": "Kết thúc lựa chọn ở lại; chưa thực hiện success logout."
+        }
+      ],
+      "exceptions": [
+        {
+          "at": 3,
+          "condition": "Mất kết nối hoặc mất phản hồi logout",
+          "steps": [
+            "Dọn dữ liệu nhạy cảm khỏi giao diện phù hợp và báo kết quả server chưa xác minh.",
+            "Tra/thử kết thúc chính phiên theo thiết kế, không thông báo mọi thiết bị đã logout."
+          ],
+          "ends": "Kết thúc chưa rõ hoặc trở lại bước3 sau tra; thao tác riêng vẫn tái kiểm server."
+        },
+        {
+          "at": 5,
+          "condition": "Yêu cầu dùng lại phiên đã kết thúc",
+          "steps": [
+            "Server từ chối truy cập riêng qua phiên đã hết hiệu lực.",
+            "Không trả dữ liệu cũ từ response mới; UX điều hướng xác thực lại."
+          ],
+          "ends": "Kết thúc từ chối; truy cập công khai vẫn độc lập."
+        }
+      ],
+      "rules": [
+        {
+          "text": "Chỉ kết thúc phiên own context; việc thu hồi mọi thiết bị/quyền tài khoản là policy khác.",
+          "fr": [
+            "FR-029"
+          ]
+        },
+        {
+          "text": "Logout không xóa lịch sử mua/địa chỉ snapshot hoặc hoàn tác đơn đã ghi.",
+          "fr": [
+            "FR-029"
+          ]
+        },
+        {
+          "text": "Thông báo logout thành công phải phù hợp nguồn kết thúc hiệu lực, không chỉ ẩn UI.",
+          "fr": [
+            "FR-029"
+          ]
+        }
+      ],
+      "requirements": [
+        "FR-029",
+        "NFR-001",
+        "NFR-006",
+        "NFR-009"
+      ],
+      "processes": [
+        "PROC-001"
+      ],
+      "actions": [
+        "auth.end_own_session"
+      ],
+      "questions": [
+        "OQ-014",
+        "OQ-018"
+      ],
+      "data": {
+        "read": [
+          "UserAccount",
+          "RoleGrant"
+        ],
+        "write": [
+          "UserAccount",
+          "Audit"
+        ]
+      },
+      "boundary": "Không mở rộng thành quản trị tài khoản/thu hồi mọi phiên. Nội dung giỏ nháp chưa có policy persistence/merge không được tự xóa hoặc hứa lưu vĩnh viễn.",
+      "acceptance": [
+        {
+          "kind": "positive",
+          "given": "SIM-SESSION-A đang có quyền Customer",
+          "when": "đăng xuất được server xác nhận",
+          "then": "phiên A không đọc được dữ liệu riêng qua yêu cầu mới"
+        },
+        {
+          "kind": "negative",
+          "given": "payload đổi tham chiếu sang phiên người khác",
+          "when": "gửi action logout",
+          "then": "không được điều khiển phiên người khác và không lộ dữ liệu phiên"
+        },
+        {
+          "kind": "boundary",
+          "given": "server có thể đã kết thúc phiên nhưng phản hồi bị mất",
+          "when": "người dùng thử lại",
+          "then": "tra/kết thúc cùng phiên và nêu đúng điều biết được, không tuyên bố thu hồi mọi thiết bị"
+        }
+      ]
+    },
+    {
+      "id": "UC-004",
+      "name": "Quản lý hồ sơ và địa chỉ hiện hành",
+      "description": "Customer xem và sửa thông tin hiện hành của chính mình để phục vụ lần mua tiếp theo; địa chỉ của đơn đã chốt vẫn là snapshot riêng.",
+      "primary": [
+        "Customer"
+      ],
+      "secondary": [],
+      "trigger": "Customer mở hồ sơ/địa chỉ của mình và chọn cập nhật.",
+      "preconditions": [
+        "Danh tính/phiên hợp lệ, có căn cứ ownership của hồ sơ.",
+        "Các field được phép sửa và quy tắc xác nhận liên hệ đã được thiết kế; không dùng việc biết số điện thoại để tự liên kết hồ sơ khác."
+      ],
+      "postconditions": {
+        "success": "Hồ sơ hiện hành được ghi đúng bản, field được phép, có dấu vết cần thiết; đơn cũ/địa chỉ snapshot không thay đổi.",
+        "minimal": "Không đọc/sửa hồ sơ người khác hoặc gộp lịch sử; nội dung nhập an toàn được giữ khi có lỗi, credential/field nhạy cảm không lộ."
+      },
+      "main": [
+        {
+          "actor": "Mở hồ sơ của mình.",
+          "system": "Kiểm quyền đối tượng và trả field cần thiết, không cho client chọn owner tùy ý."
+        },
+        {
+          "actor": "Chọn sửa thông tin/địa chỉ hiện hành.",
+          "system": "Hiển thị dữ liệu hiện tại và bản đang sửa, phân biệt với địa chỉ trên đơn đã chốt."
+        },
+        {
+          "actor": "Nhập thay đổi và gửi xác nhận.",
+          "system": "Kiểm field/type/địa chỉ/liên hệ và yêu cầu chứng minh bổ sung nếu policy đã quy định."
+        },
+        {
+          "actor": "Xác nhận đúng thay đổi hiện hành.",
+          "system": "Tái kiểm quyền/bản tại ghi; cập nhật profile và ghi audit đã lọc dữ liệu nhạy cảm."
+        },
+        {
+          "actor": "Đọc lại kết quả.",
+          "system": "Trả bản hiện hành và giải thích đơn cũ không bị sửa; địa chỉ cho đơn mới còn cần xác nhận ở checkout."
+        }
+      ],
+      "alternatives": [
+        {
+          "at": 2,
+          "condition": "Chỉ xem, không đổi dữ liệu",
+          "steps": [
+            "Đọc thông tin trong scope own.",
+            "Không tạo thay đổi hoặc cập nhật snapshot đơn cũ."
+          ],
+          "ends": "Kết thúc với dữ liệu đọc, không success ghi."
+        },
+        {
+          "at": 3,
+          "condition": "Liên hệ dùng chung/chưa đủ căn cứ thay định danh",
+          "steps": [
+            "Giữ dữ liệu hiện hành có căn cứ và giải thích phần cần xác minh.",
+            "Cho sửa phần độc lập đủ quyền nếu policy cho phép, không tự nối account/đơn."
+          ],
+          "ends": "Dừng phần nhạy cảm chờ policy/xác minh; không tự khẳng định merge xong."
+        }
+      ],
+      "exceptions": [
+        {
+          "at": 1,
+          "condition": "Đổi profile ID hoặc phiên không còn quyền",
+          "steps": [
+            "Từ chối ở server mà không lộ thông tin hồ sơ đích.",
+            "Không ghi audit chứa PII không cần thiết."
+          ],
+          "ends": "Kết thúc từ chối, có thể đăng nhập lại đúng scope."
+        },
+        {
+          "at": 4,
+          "condition": "Bản cũ hoặc mất phản hồi sau ghi",
+          "steps": [
+            "Tra bản/kết quả hiện hành, không overwrite thay đổi mới.",
+            "Cho xem lại khác biệt và xác nhận lại nội dung an toàn khi cần."
+          ],
+          "ends": "Quay bước2 với bản hiện hành hoặc kết thúc chưa rõ, không tạo snapshot giao dịch giả."
+        }
+      ],
+      "rules": [
+        {
+          "text": "Customer chỉ own profile; biết tên/số dùng chung không là quyền truy cập/auto-merge.",
+          "fr": [
+            "FR-005",
+            "FR-029"
+          ]
+        },
+        {
+          "text": "Sửa địa chỉ hiện tại không đổi AddressSnapshot của đơn đã xác nhận.",
+          "fr": [
+            "FR-005"
+          ]
+        },
+        {
+          "text": "Xóa/retention hồ sơ cần policy riêng; không hard-delete dấu vết đơn, tiền, kho từ form profile.",
+          "fr": [
+            "FR-005",
+            "FR-029"
+          ]
+        }
+      ],
+      "requirements": [
+        "FR-005",
+        "FR-029",
+        "NFR-001",
+        "NFR-002",
+        "NFR-006",
+        "NFR-007"
+      ],
+      "processes": [
+        "PROC-001",
+        "PROC-004"
+      ],
+      "actions": [
+        "profile.read_scope",
+        "profile.update_current"
+      ],
+      "questions": [
+        "OQ-018",
+        "OQ-003",
+        "OQ-014"
+      ],
+      "data": {
+        "read": [
+          "CustomerProfile",
+          "UserAccount",
+          "AddressSnapshot",
+          "Order"
+        ],
+        "write": [
+          "CustomerProfile",
+          "Audit"
+        ]
+      },
+      "boundary": "Chỉ customer self-service. Staff sửa khách theo scope nghiệp vụ và việc sửa đơn sau chốt thuộc UC vận hành ở P04-04; không dùng UC này để đổi địa chỉ phiếu giao.",
+      "acceptance": [
+        {
+          "kind": "positive",
+          "given": "SIM-CUST-A có địa chỉ hiện hành A1 và đơn cũ snapshot A0",
+          "when": "khách sửa địa chỉ hiện hành thành A2 hợp lệ",
+          "then": "profile là A2, snapshot A0 giữ nguyên và checkout mới vẫn yêu cầu xác nhận"
+        },
+        {
+          "kind": "negative",
+          "given": "Customer A đổi profile ID thành B",
+          "when": "gửi đọc hoặc cập nhật",
+          "then": "server từ chối, không lộ/sửa profile B"
+        },
+        {
+          "kind": "boundary",
+          "given": "hai tab mở cùng phiên bản profile",
+          "when": "tab sau ghi bản cũ sau khi tab trước đã lưu",
+          "then": "không đè im lặng, yêu cầu tải/đối chiếu bản hiện hành"
+        }
+      ]
+    }
+  ]
+}

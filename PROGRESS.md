@@ -1,6 +1,6 @@
 # Tiến độ MODEVA
 
-Ngày cập nhật: 2026-12-20. **P04-02 đủ5 tài liệu/review nội bộ**, xem [review](docs/project-control/REVIEW_P04_02.md). A c17491c, B f91b9d1, C1ce3c4b, D5a66f07 đã push/local-remote khớp; E review/README/tiến độ được commit/push riêng sau kiểm.41 FR/15 NFR giữ nguyên; data46 khái niệm/214 field+6 định nghĩa chung, quyền86 action×6 role. Dừng sau P04-02, chưa P04-03/code; ngưỡng NFR-010/011 vẫn Blocked bởi OQ-021/022.
+Ngày cập nhật: 2026-12-20. **P04-03 đang thực hiện**, đầu vào P04-02 đủ/review tại36c59ce. Nhóm A có UC-001…004 tài khoản/hồ sơ và source/pipeline/register đã kiểm trước commit/push; còn005…013, diagram và review. Mô phỏng/Draft/Proposed; chưa P04-04/code.
 
 Đã soạn Overview, Problem Statement và Business Objectives: 9 vấn đề PB liên kết 9 BO; các baseline được ghi rõ là giả định chưa đo. Đã tham khảo tài liệu chính thức Shopify về biến thể/trạng thái tồn và GHN về giao hàng–thu hộ–đối soát; không dùng các nguồn đó để chứng minh tỷ lệ lỗi hoặc hiệu quả của MODEVA.
 
