@@ -218,7 +218,7 @@ Giữ cả đề nghị bị từ chối và lý do. Nhận vật lý, kiểm, �
 
 **FR:** [FR-020](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-020), [FR-021](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-021). **Nguồn:** [UC-018/R1](use-cases/UC-018.md), [UC-018/R3](use-cases/UC-018.md).
 
-**Refinement Phase5:** [Chi tiết 1](../05-business-rules/INVENTORY_RULES.md#receipts), [Chi tiết 2](../05-business-rules/ORDER_STATE_RULES.md#order-state-contract). Giữ nguyên ID và quan hệ UC/Rn; không tự đóng OQ.
+**Refinement Phase5:** [Chi tiết 1](../05-business-rules/INVENTORY_RULES.md#receipts), [Chi tiết 2](../05-business-rules/ORDER_STATE_RULES.md#order-state-contract), [Chi tiết 3](../05-business-rules/RETURN_REFUND_RULES.md#return-eligibility). Giữ nguyên ID và quan hệ UC/Rn; không tự đóng OQ.
 
 <a id="brl-027"></a>
 ## BRL-027 — Đổi SKU có nguồn
@@ -227,6 +227,8 @@ Giữ cả đề nghị bị từ chối và lý do. Nhận vật lý, kiểm, �
 
 **FR:** [FR-021](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-021). **Nguồn:** [UC-018/R2](use-cases/UC-018.md).
 
+**Refinement Phase5:** [Chi tiết 1](../05-business-rules/RETURN_REFUND_RULES.md#exchange-boundary). Giữ nguyên ID và quan hệ UC/Rn; không tự đóng OQ.
+
 <a id="brl-028"></a>
 ## BRL-028 — Trần hoàn tiền
 
@@ -234,7 +236,7 @@ Trần còn hoàn = capture hợp lệ − hoàn xác nhận − nghĩa vụ pen
 
 **FR:** [FR-022](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-022). **Nguồn:** [UC-019/R1](use-cases/UC-019.md).
 
-**Refinement Phase5:** [Chi tiết 1](../05-business-rules/PAYMENT_RULES.md#refund-cap). Giữ nguyên ID và quan hệ UC/Rn; không tự đóng OQ.
+**Refinement Phase5:** [Chi tiết 1](../05-business-rules/PAYMENT_RULES.md#refund-cap), [Chi tiết 2](../05-business-rules/RETURN_REFUND_RULES.md#refund-link). Giữ nguyên ID và quan hệ UC/Rn; không tự đóng OQ.
 
 <a id="brl-029"></a>
 ## BRL-029 — Tách request, approve, execute
@@ -243,7 +245,7 @@ Capability và authority theo người/action/scope. Admin technical không tự
 
 **FR:** [FR-022](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-022), [FR-024](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-024), [FR-030](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-030). **Nguồn:** [UC-019/R2](use-cases/UC-019.md), [UC-021/R1](use-cases/UC-021.md), [UC-025/R2](use-cases/UC-025.md).
 
-**Refinement Phase5:** [Chi tiết 1](../05-business-rules/INVENTORY_RULES.md#stock-count), [Chi tiết 2](../05-business-rules/ORDER_STATE_RULES.md#transition-matrix), [Chi tiết 3](../05-business-rules/PAYMENT_RULES.md#refund-workflow). Giữ nguyên ID và quan hệ UC/Rn; không tự đóng OQ.
+**Refinement Phase5:** [Chi tiết 1](../05-business-rules/INVENTORY_RULES.md#stock-count), [Chi tiết 2](../05-business-rules/ORDER_STATE_RULES.md#transition-matrix), [Chi tiết 3](../05-business-rules/PAYMENT_RULES.md#refund-workflow), [Chi tiết 4](../05-business-rules/RETURN_REFUND_RULES.md#refund-link). Giữ nguyên ID và quan hệ UC/Rn; không tự đóng OQ.
 
 <a id="brl-030"></a>
 ## BRL-030 — Nguồn tiền và ghi nội bộ

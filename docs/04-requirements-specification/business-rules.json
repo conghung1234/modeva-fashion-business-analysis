@@ -293,7 +293,8 @@
       ],
       "refinements": [
         "../05-business-rules/INVENTORY_RULES.md#receipts",
-        "../05-business-rules/ORDER_STATE_RULES.md#order-state-contract"
+        "../05-business-rules/ORDER_STATE_RULES.md#order-state-contract",
+        "../05-business-rules/RETURN_REFUND_RULES.md#return-eligibility"
       ]
     },
     {
@@ -302,6 +303,9 @@
       "text": "Đổi cần đúng SKU thay được cam kết trước khi hứa. Hết size phải ghi phương án và consent, không ép size gần hoặc tự refund. Workflow đổi đầy đủ giữ ngoài web core.",
       "refs": [
         "UC-018/R2"
+      ],
+      "refinements": [
+        "../05-business-rules/RETURN_REFUND_RULES.md#exchange-boundary"
       ]
     },
     {
@@ -312,7 +316,8 @@
         "UC-019/R1"
       ],
       "refinements": [
-        "../05-business-rules/PAYMENT_RULES.md#refund-cap"
+        "../05-business-rules/PAYMENT_RULES.md#refund-cap",
+        "../05-business-rules/RETURN_REFUND_RULES.md#refund-link"
       ]
     },
     {
@@ -327,7 +332,8 @@
       "refinements": [
         "../05-business-rules/INVENTORY_RULES.md#stock-count",
         "../05-business-rules/ORDER_STATE_RULES.md#transition-matrix",
-        "../05-business-rules/PAYMENT_RULES.md#refund-workflow"
+        "../05-business-rules/PAYMENT_RULES.md#refund-workflow",
+        "../05-business-rules/RETURN_REFUND_RULES.md#refund-link"
       ]
     },
     {
