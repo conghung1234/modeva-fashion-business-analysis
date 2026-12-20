@@ -125,5 +125,5 @@ Bản ghi review/README/trạng thái là nhóm riêng sau hai nhóm nghiệp v�
 
 ## Phần sau P03-04
 
-- [ ] P03-05: đang thực hiện theo DEC-055; A PROC-010 đã kiểm/push8fec7dc; B PROC-011 đủ cặp BPMN/mô tả/12 tình huống, đã kiểm trước commit; PROC-012 chưa bắt đầu.
+- [ ] P03-05: A PROC-010 đã kiểm/push8fec7dc; B PROC-011 đã kiểm/push26e06f5; C PROC-012 đủ cặp BPMN/mô tả/12 tình huống đã kiểm. C cũng sửa PostHold của011 thành userTask và tái kiểm. Cần push C rồi review/handoff D, chưa mở P03-06.
 - [ ] Các phần sau theo bộ prompt; chỉ mở khi chủ dự án yêu cầu. DEC-027 thay giới hạn giữ riêng trước đó.

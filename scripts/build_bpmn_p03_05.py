@@ -17,7 +17,7 @@ def stage(m, key, task, question, fallback, y, x=500, manual=False, kind=None):
     kind = kind or ('manualTask' if manual else 'userTask')
     m.node(key, kind, task, x, y)
     m.node(key+'OK', 'exclusiveGateway', question, x+300, y)
-    m.node(key+'Hold', kind, fallback, x+650, y)
+    m.node(key+'Hold', 'manualTask' if manual else 'userTask', fallback, x+650, y)
     m.node(key+'Wait', 'endEvent', 'Giữ kết quả / việc tiếp', x+900, y)
     m.flow(key, key+'OK')
     m.flow(key+'OK', key+'Hold', 'Chưa đủ / cần xử lý', default=True,
@@ -95,8 +95,31 @@ def receiving(variant):
     return m
 
 
+def catalogue(variant):
+    manual=variant=='as-is'
+    m=model(12,variant,'PROC-012 '+variant.upper()+' — Catalogue / SKU / nguồn nội dung',2400,
+            'Bên gửi thông tin mẫu / nội dung có nguồn',
+            'MÔ PHỎNG. Chỉ tổ hợp thực kinh doanh, SKU không trùng; chưa chốt chuẩn mã/case/alias. Giá/size hiện hành không đè snapshot cũ. Ngừng bán vẫn giữ lịch sử/nghĩa vụ. Form sản phẩm không ghi số tồn. Media/size guide có nguồn/quyền; review/wishlist/full scope giữ, chưa có CMS/asset hãng thật.',width=1850)
+    m.node('Start','startEvent','Thêm / sửa / ngừng bán dữ liệu mẫu',250,430)
+    stage(m,'Request','QL / Admin: ghi thao tác, quyền / bản / nguồn','Đúng quyền / rõ việc cần đổi?','QL: giữ yêu cầu / tra bản hoặc kết quả cũ',430,manual=manual)
+    m.flow('Start','Request')
+    stage(m,'Identity','QL / kho: đối chiếu mã mẫu / màu / size','Định danh và tổ hợp hợp lệ?','QL / kho: giữ trùng / thiếu, không tự gộp SKU',730,manual=manual)
+    advance(m,'RequestOK','Identity')
+    stage(m,'Content','QL: rà giá, bảng đo và nguồn / quyền ảnh','Đủ nội dung cho thao tác?','QL: bổ sung / sửa nguồn, chưa công bố thiếu',1030,manual=manual)
+    advance(m,'IdentityOK','Content')
+    stage(m,'History','QL: rà đơn / tồn / cam kết và phạm vi hiệu lực','Đổi lifecycle không mất nghĩa vụ?','QL: giữ tham chiếu, chọn ngừng bán / việc tiếp hợp lệ',1330,manual=manual)
+    advance(m,'ContentOK','History')
+    stage(m,'Save','QL: sửa bảng / nhãn, ghi lý do theo phiếu' if manual else 'Ứng dụng: tái kiểm bản / trùng, lưu audit nhất quán','Ghi thay đổi hợp lệ đã rõ?','QL: tra bản / xung đột / ghi gốc, không ghi đè mù',1630,manual=manual,kind='manualTask' if manual else 'serviceTask')
+    advance(m,'HistoryOK','Save')
+    m.node('Publish','manualTask' if manual else 'userTask','QL / bán hàng: kiểm hiển thị, báo dữ liệu hiện hành',500,1930)
+    m.node('End','endEvent','Dữ liệu có lịch sử, tồn / đơn cũ giữ nguồn',800,1930)
+    advance(m,'SaveOK','Publish');m.flow('Publish','End')
+    return m
+
+
 BUILDERS={'PROC-010': [lambda: returns('as-is'), lambda: returns('to-be')],
-          'PROC-011': [lambda: receiving('as-is'), lambda: receiving('to-be')]}
+          'PROC-011': [lambda: receiving('as-is'), lambda: receiving('to-be')],
+          'PROC-012': [lambda: catalogue('as-is'), lambda: catalogue('to-be')]}
 
 
 def main():

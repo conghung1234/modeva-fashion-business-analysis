@@ -119,11 +119,11 @@
       <bpmn:outgoing>PROC011_TOBE_Flow_14</bpmn:outgoing>
       <bpmn:outgoing>PROC011_TOBE_Flow_17</bpmn:outgoing>
     </bpmn:exclusiveGateway>
-    <bpmn:serviceTask id="PROC011_TOBE_PostHold" name="Kho / QL: tra biến động gốc, không nhập lại mù">
+    <bpmn:userTask id="PROC011_TOBE_PostHold" name="Kho / QL: tra biến động gốc, không nhập lại mù">
       <bpmn:documentation>PROC-011 to-be; mô phỏng. Tác vụ/điều kiện nghiệp vụ Proposed khi TO-BE, không phải bằng chứng thực thi.</bpmn:documentation>
       <bpmn:incoming>PROC011_TOBE_Flow_14</bpmn:incoming>
       <bpmn:outgoing>PROC011_TOBE_Flow_15</bpmn:outgoing>
-    </bpmn:serviceTask>
+    </bpmn:userTask>
     <bpmn:endEvent id="PROC011_TOBE_PostWait" name="Giữ kết quả / việc tiếp">
       <bpmn:documentation>PROC-011 to-be; mô phỏng. Tác vụ/điều kiện nghiệp vụ Proposed khi TO-BE, không phải bằng chứng thực thi.</bpmn:documentation>
       <bpmn:incoming>PROC011_TOBE_Flow_15</bpmn:incoming>
