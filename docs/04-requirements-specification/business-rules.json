@@ -1,7 +1,7 @@
 {
   "evidence_type": "Simulated",
   "status": "Draft/Proposed",
-  "version": "0.1",
+  "version": "0.2",
   "rules": [
     {
       "id": "BRL-001",
@@ -109,6 +109,9 @@
         "UC-006/R1",
         "UC-007/R1",
         "UC-014/R1"
+      ],
+      "refinements": [
+        "../05-business-rules/PRODUCT_VARIANT_RULES.md#sku-identity"
       ]
     },
     {
@@ -351,6 +354,9 @@
       "refs": [
         "UC-007/R1",
         "UC-014/R2"
+      ],
+      "refinements": [
+        "../05-business-rules/PRODUCT_VARIANT_RULES.md#size-guide"
       ]
     }
   ]

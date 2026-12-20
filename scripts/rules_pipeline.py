@@ -23,6 +23,12 @@ def load_validate():
             uid, rn = ref.split('/R'); n = int(rn)
             assert uid in uc and 1 <= n <= len(uc[uid]['rules']), ref
             covered.add(ref)
+        details=r.get('refinements',[])
+        assert len(set(details))==len(details)
+        for detail in details:
+            file,sep,anchor=detail.partition('#'); target=(SPEC/file).resolve()
+            assert target.is_relative_to(ROOT) and target.is_file(),detail
+            assert not sep or f'id="{anchor}"' in target.read_text(encoding='utf-8'),detail
     assert covered == {f'{uid}/R{i}' for uid,u in uc.items() for i in range(1,len(u['rules'])+1)}
     return model, uc
 
@@ -41,12 +47,12 @@ def rule_frs(rule, uc):
 
 
 def render(model, uc):
-    text = '''# MODEVA — Business Rules Catalogue
+    text = f'''# MODEVA — Business Rules Catalogue
 
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-SPEC-081 |
-| Phần / phiên bản | P04-07 / 0.1 |
+| Phần / phiên bản | P04-07; refinement P05-01 / {model['version']} |
 | Trạng thái | Draft/Proposed; mô phỏng phục vụ học tập |
 
 Quy tắc canonical cô đọng từ81 mệnh đề UC/Rn đã có. Mỗi nhóm có một trách nhiệm nghiệp vụ; cùng rule dùng lại giữa nhiều UC. Nguồn chi tiết vẫn giữ nguyên tại UC, không coi việc cấp ID là xác nhận policy hoặc đóng OQ. Các quyết định về proof/TTL/thời hạn/authority/phí còn mở phải chờ hoặc từ chối an toàn theo phạm vi liên quan.
@@ -59,6 +65,8 @@ Nguồn sửa: [business-rules.json](business-rules.json), [27 UC](use-cases/REA
         text += f'<a id="{r["id"].lower()}"></a>\n## {r["id"]} — {r["title"]}\n\n{r["text"]}\n\n'
         text += '**FR:** '+', '.join(f'[{fr}](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#{fr.lower()})' for fr in frs)+'. **Nguồn:** '
         text += ', '.join(f'[{ref}](use-cases/{ref.split("/")[0]}.md)' for ref in r['refs'])+'.\n\n'
+        if r.get('refinements'):
+            text+='**Refinement P05-01:** '+', '.join(f'[Chi tiết {i}]({detail})' for i,detail in enumerate(r['refinements'],1))+'. Giữ nguyên ID và quan hệ UC/Rn; không tự đóng OQ.\n\n'
     return text.rstrip()+'\n'
 
 

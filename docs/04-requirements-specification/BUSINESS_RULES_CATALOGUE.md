@@ -3,7 +3,7 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-SPEC-081 |
-| Phần / phiên bản | P04-07 / 0.1 |
+| Phần / phiên bản | P04-07; refinement P05-01 / 0.2 |
 | Trạng thái | Draft/Proposed; mô phỏng phục vụ học tập |
 
 Quy tắc canonical cô đọng từ81 mệnh đề UC/Rn đã có. Mỗi nhóm có một trách nhiệm nghiệp vụ; cùng rule dùng lại giữa nhiều UC. Nguồn chi tiết vẫn giữ nguyên tại UC, không coi việc cấp ID là xác nhận policy hoặc đóng OQ. Các quyết định về proof/TTL/thời hạn/authority/phí còn mở phải chờ hoặc từ chối an toàn theo phạm vi liên quan.
@@ -86,6 +86,8 @@ Khám phá/search/giỏ không giữ SKU, chiếm quota hay thu tiền. Giá/ava
 Tìm/chọn/tạo sản phẩm phải dùng đúng tổ hợp thực bán, mã SKU không trùng. Không ghép size của SKU này với màu của SKU khác hoặc sửa tồn từ form sản phẩm.
 
 **FR:** [FR-001](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-001), [FR-002](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-002). **Nguồn:** [UC-006/R1](use-cases/UC-006.md), [UC-007/R1](use-cases/UC-007.md), [UC-014/R1](use-cases/UC-014.md).
+
+**Refinement P05-01:** [Chi tiết 1](../05-business-rules/PRODUCT_VARIANT_RULES.md#sku-identity). Giữ nguyên ID và quan hệ UC/Rn; không tự đóng OQ.
 
 <a id="brl-012"></a>
 ## BRL-012 — Lượng sẵn bán
@@ -275,3 +277,5 @@ Giữ cả phản ánh khách và sự kiện carrier. Kết luận cần author
 Ảnh/bảng đo/media phải đúng mẫu và có nguồn/quyền sử dụng. Collection không xóa lịch sử. Phần media/collection đầy đủ ngoài core giữ nguyên nguồn.
 
 **FR:** [FR-001](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-001), [FR-002](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-002), [FR-033](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-033). **Nguồn:** [UC-007/R1](use-cases/UC-007.md), [UC-014/R2](use-cases/UC-014.md).
+
+**Refinement P05-01:** [Chi tiết 1](../05-business-rules/PRODUCT_VARIANT_RULES.md#size-guide). Giữ nguyên ID và quan hệ UC/Rn; không tự đóng OQ.
