@@ -1225,6 +1225,811 @@
           "then": "giỏ rỗng được xác minh, đơn/snapshot/lịch sử cũ giữ nguyên"
         }
       ]
+    },
+    {
+      "id": "UC-009",
+      "name": "Xem báo giá và xét mã ưu đãi core",
+      "description": "Khách xem căn cứ tiền hàng, giảm, phí và kết quả xét một mã cấp đơn trước khi đồng ý mua; đây là báo giá, chưa chốt lượt dùng.",
+      "primary": [
+        "Customer",
+        "Guest"
+      ],
+      "secondary": [],
+      "trigger": "Khách xem tổng hoặc nhập/bỏ mã trên giỏ/checkout.",
+      "preconditions": [
+        "Có quyền own cart/context và nguồn SKU/giá/rule có phiên bản.",
+        "Guest price.preview là C: cần policy nhận diện/quota đủ căn cứ; thiếu thì chờ, không bịa account để né giới hạn."
+      ],
+      "postconditions": {
+        "success": "Có báo giá hoặc lý do mã không hợp lệ rõ, gắn phiên bản/điều kiện và tổng dự kiến; chưa chiếm quota/giữ SKU.",
+        "minimal": "Không nhận tổng do client tự khai, không tự cộng nhiều mã hoặc coi nguồn lỗi là giảm0 chắc chắn; không thay snapshot đơn cũ."
+      },
+      "main": [
+        {
+          "actor": "Mở tổng dự kiến trong own context.",
+          "system": "Đọc SKU/lượng, giá, promotion và phí có nguồn; kiểm quyền và bản."
+        },
+        {
+          "actor": "Nhập một mã cấp đơn hoặc chọn không dùng mã.",
+          "system": "Kiểm thời hạn/điều kiện/minimum/cap/tương thích giảm cấp sản phẩm theo rule đủ nguồn."
+        },
+        {
+          "actor": "Chờ kết quả xét.",
+          "system": "Tính tiền hàng/giảm/phí/tổng theo thứ tự đã được đặc tả; chỉ tra eligibility/quota, chưa dùng lượt."
+        },
+        {
+          "actor": "Đọc căn cứ và xác nhận phương án muốn mua.",
+          "system": "Hiển thị phần được áp/phần bị từ chối/lý do, giữ bản báo giá để checkout so lại."
+        },
+        {
+          "actor": "Tiếp tục checkout hoặc sửa giỏ.",
+          "system": "Chuyển lựa chọn; chốt đơn phải tái kiểm SKU/giá/quota/consent tại lúc ghi."
+        }
+      ],
+      "alternatives": [
+        {
+          "at": 2,
+          "condition": "Mã không đủ điều kiện nhưng khách muốn mua không mã",
+          "steps": [
+            "Giải thích lý do và đưa tổng không mã từ nguồn hợp lệ.",
+            "Khách tự chọn tiếp tục, không tự áp tổng cao hơn im lặng."
+          ],
+          "ends": "Quay bước4 với lựa chọn rõ."
+        },
+        {
+          "at": 2,
+          "condition": "Khách bỏ mã hoặc chọn mã khác",
+          "steps": [
+            "Xét một mã cấp đơn theo core, không cộng hai mã.",
+            "Báo giá lại trên cùng nội dung giỏ/bản hiện hành."
+          ],
+          "ends": "Quay bước3, chưa chiếm lượt."
+        }
+      ],
+      "exceptions": [
+        {
+          "at": 3,
+          "condition": "Rule/phí/rounding hoặc eligibility chưa đủ căn cứ",
+          "steps": [
+            "Không tính tổng cuối bằng số tự đặt; nêu phần cần xác minh.",
+            "Guest thiếu proof/quota policy không dùng định danh giả để hợp thức hóa."
+          ],
+          "ends": "Kết thúc chờ làm rõ hoặc quay bước2 khi có nguồn."
+        },
+        {
+          "at": 5,
+          "condition": "Giá/quota vừa đổi sau báo giá",
+          "steps": [
+            "Yêu cầu checkout tái kiểm và trình tổng/bản mới cho khách.",
+            "Không dùng báo giá cũ như một reservation hoặc lượt đã chiếm."
+          ],
+          "ends": "Chuyển UC-010 với điều kiện xác nhận lại, không success mua từ quote."
+        }
+      ],
+      "rules": [
+        {
+          "text": "Core chỉ một mã cấp đơn và tương thích giảm sản phẩm có rule; full stacking FR-041 vẫn giữ ngoài core.",
+          "fr": [
+            "FR-017"
+          ]
+        },
+        {
+          "text": "Báo giá không chiếm quota; quota tổng/theo khách kiểm nhất quán tại chốt.",
+          "fr": [
+            "FR-018"
+          ]
+        },
+        {
+          "text": "Tổng/căn cứ từ server, snapshot đã chốt không đổi theo catalogue mới.",
+          "fr": [
+            "FR-017"
+          ]
+        }
+      ],
+      "requirements": [
+        "FR-017",
+        "FR-018",
+        "NFR-001",
+        "NFR-007",
+        "NFR-012"
+      ],
+      "processes": [
+        "PROC-013",
+        "PROC-004"
+      ],
+      "actions": [
+        "price.preview"
+      ],
+      "questions": [
+        "OQ-004",
+        "OQ-018",
+        "OQ-019"
+      ],
+      "data": {
+        "read": [
+          "Cart",
+          "SKU",
+          "Promotion",
+          "Coupon",
+          "VoucherUsage",
+          "PriceDecision"
+        ],
+        "write": [
+          "PriceDecision"
+        ]
+      },
+      "boundary": "Chỉ báo giá core, không quản trị promotion, dùng/khôi phục lượt hoặc full stacking. PriceDecision nếu lưu ở đây chỉ bản báo giá, không snapshot đơn đã cam kết.",
+      "acceptance": [
+        {
+          "kind": "positive",
+          "given": "giỏ mô phỏng400k và rule hợp lệ giảm15% cap50k",
+          "when": "khách xét mã này",
+          "then": "báo tổng350k trước phí khác nếu có, giải thích cap50k và chưa dùng lượt"
+        },
+        {
+          "kind": "negative",
+          "given": "khách gửi hai mã hoặc sửa tổng client thành320k",
+          "when": "server xét core",
+          "then": "không tự stacking/nhận tổng giả, trả lý do/phương án đúng để khách chọn"
+        },
+        {
+          "kind": "boundary",
+          "given": "quota còn một khi báo giá nhưng giao dịch khác dùng trước lúc chốt",
+          "when": "khách tiếp tục checkout",
+          "then": "kiểm lại quota và xin lựa chọn mới, không hứa giữ lượt từ báo giá"
+        }
+      ]
+    },
+    {
+      "id": "UC-010",
+      "name": "Checkout và xác nhận tạo đơn",
+      "description": "Khách xác nhận nội dung mua, giao/nhận, phương thức tiền và tổng để tạo đúng một đơn với snapshot và cam kết SKU/quota chung.",
+      "primary": [
+        "Customer",
+        "Guest"
+      ],
+      "secondary": [],
+      "trigger": "Khách chọn checkout và gửi xác nhận đặt hàng.",
+      "preconditions": [
+        "Có giỏ/nội dung mua hợp lệ và own context; Guest chỉ khi policy checkout/proof đã chốt, C chưa đủ thì deny/chờ.",
+        "Nguồn SKU/giá/quota/phí và ranh giới cam kết nhất quán có thể kiểm; không tự chốt TTL hoặc điều kiện nhả khi chưa có policy."
+      ],
+      "postconditions": {
+        "success": "Một đơn/tham chiếu với snapshot nội dung đã đồng ý và hiệu ứng SKU/quota hợp lệ một lần; nghĩa vụ tiền được phân biệt với khoản đã thu.",
+        "minimal": "Nếu bị từ chối trước ghi không có cam kết mới; nếu mất phản hồi sau ghi thì giữ tác động thực/kết quả gốc để tra, không giả rollback hoặc tạo lại."
+      },
+      "main": [
+        {
+          "actor": "Mở checkout từ giỏ own context.",
+          "system": "Đọc lại SKU/lượng/giá/giảm/phí và hình thức nhận, nêu phần chưa hợp lệ."
+        },
+        {
+          "actor": "Điền/xác nhận thông tin nhận hàng và chọn COD hoặc online mock được hỗ trợ.",
+          "system": "Validation theo hình thức; lấy dữ liệu cần thiết, không dùng số liên hệ để mở hồ sơ khác."
+        },
+        {
+          "actor": "Xem tổng cuối và nội dung bản đang mua.",
+          "system": "Trình nội dung/địa chỉ/tổng/phương thức, căn cứ giá và điều kiện để khách đồng ý đúng bản."
+        },
+        {
+          "actor": "Gửi xác nhận với cùng ý định mua.",
+          "system": "Tra ý định gốc; tái kiểm quyền/bản/consent/SKU/quota tại mốc cam kết chung, không tin tổng client."
+        },
+        {
+          "actor": "Chờ kết quả đặt hàng.",
+          "system": "Ghi đơn/dòng/snapshot và hiệu ứng dành SKU/quota có nguồn theo ranh giới nhất quán; không mặc định quầy thắng."
+        },
+        {
+          "actor": "Đọc tham chiếu và bước tiếp theo.",
+          "system": "Chỉ báo kết quả biết được; COD là nghĩa vụ chưa thu, online chuyển UC-011; đơn mới không tự Confirmed/Completed/paid nếu chưa đủ nguồn."
+        }
+      ],
+      "alternatives": [
+        {
+          "at": 2,
+          "condition": "Khách chọn COD hợp lệ",
+          "steps": [
+            "Ghi lựa chọn/nghĩa vụ phải thu gắn đơn trong lần cam kết hợp lệ.",
+            "Không tạo capture hoặc coi giao hàng là shop đã nhận COD."
+          ],
+          "ends": "Tiếp tục bước3…6, không chạy thanh toán online."
+        },
+        {
+          "at": 3,
+          "condition": "Khách sửa giỏ/địa chỉ hoặc tổng đã thay đổi",
+          "steps": [
+            "Quay đọc lại thông tin và tính lại từ nguồn.",
+            "Yêu cầu đồng ý bản mới, không áp thay đổi im lặng."
+          ],
+          "ends": "Quay bước1/2/3 trước gửi xác nhận."
+        }
+      ],
+      "exceptions": [
+        {
+          "at": 4,
+          "condition": "Sai quyền, Guest thiếu proof/policy hoặc input bị sửa",
+          "steps": [
+            "Từ chối phía server và nêu phần cần bổ sung trong phạm vi an toàn.",
+            "Không tự tạo Customer/định danh giả để vượt policy/quota."
+          ],
+          "ends": "Quay bước2 hoặc kết thúc chờ/deny."
+        },
+        {
+          "at": 5,
+          "condition": "SKU/quota cuối bị kênh khác chốt hoặc response bị mất",
+          "steps": [
+            "Khi chắc chưa cam kết: báo không đủ điều kiện và xin phương án mới.",
+            "Khi chưa rõ đã ghi: tra cùng ý định/tham chiếu, không tạo đơn/R/lượt lần hai hoặc tuyên bố rollback."
+          ],
+          "ends": "Kết thúc từ chối hoặc chưa rõ có đường tra; chỉ quay bước3 sau biết kết quả gốc và có consent hợp lệ."
+        }
+      ],
+      "rules": [
+        {
+          "text": "Giỏ/quote chưa giữ; chốt chung SKU/quota/snapshot tại lúc ghi, không ưu tiên kênh ngầm.",
+          "fr": [
+            "FR-006",
+            "FR-010",
+            "FR-018"
+          ]
+        },
+        {
+          "text": "Giữ nội dung/tổng/địa chỉ theo bản khách đã đồng ý; không nhận giá/owner client hoặc ghi đè lịch sử.",
+          "fr": [
+            "FR-006",
+            "FR-009"
+          ]
+        },
+        {
+          "text": "Retry cùng ý định trả/tra kết quả gốc; COD chưa thu và online chưa có nguồn không paid.",
+          "fr": [
+            "FR-009",
+            "FR-012",
+            "FR-013"
+          ]
+        }
+      ],
+      "requirements": [
+        "FR-006",
+        "FR-009",
+        "FR-010",
+        "FR-012",
+        "FR-013",
+        "FR-017",
+        "FR-018",
+        "NFR-001",
+        "NFR-003",
+        "NFR-004",
+        "NFR-005",
+        "NFR-009"
+      ],
+      "processes": [
+        "PROC-004",
+        "PROC-005",
+        "PROC-007",
+        "PROC-013"
+      ],
+      "actions": [
+        "checkout.submit",
+        "order.create"
+      ],
+      "questions": [
+        "OQ-001",
+        "OQ-004",
+        "OQ-014",
+        "OQ-018",
+        "OQ-019"
+      ],
+      "data": {
+        "read": [
+          "Cart",
+          "SKU",
+          "StockBalance",
+          "Promotion",
+          "Coupon",
+          "VoucherUsage",
+          "CustomerProfile",
+          "Order"
+        ],
+        "write": [
+          "Order",
+          "OrderLine",
+          "AddressSnapshot",
+          "PriceDecision",
+          "StockReservation",
+          "StockMovement",
+          "StockBalance",
+          "VoucherUsage",
+          "Payment",
+          "Audit"
+        ]
+      },
+      "boundary": "Chỉ customer checkout. Tiếp nhận social/quầy, duyệt/xử lý đơn, nhả hết hạn, sửa/hủy và POS thuộc P04-04. Có dữ liệu Payment không đồng nghĩa đã thu; ranh giới giao dịch kỹ thuật/API/schema chưa thiết kế.",
+      "acceptance": [
+        {
+          "kind": "positive",
+          "given": "SIM-CART-A hợp lệ, SKU/quota đủ và khách đồng ý tổng450k",
+          "when": "gửi đặt hàng với ý định SIM-CHECKOUT-A",
+          "then": "chỉ một đơn snapshot450k và một cam kết hợp lệ; catalogue sau đổi470k không đổi đơn"
+        },
+        {
+          "kind": "negative",
+          "given": "Guest chưa có proof/policy checkout hoặc client sửa giá/owner",
+          "when": "gửi xác nhận",
+          "then": "không tạo quyền/cam kết trái điều kiện, không báo đơn thành công giả"
+        },
+        {
+          "kind": "boundary",
+          "given": "online và quầy tranh cùng SKU cuối hoặc cùng quota cuối",
+          "when": "hai yêu cầu chốt đồng thời rồi một yêu cầu retry",
+          "then": "chỉ cam kết hợp lệ được nhận, không âm/vượt quota; retry tra ý định gốc"
+        }
+      ]
+    },
+    {
+      "id": "UC-011",
+      "name": "Thanh toán online mô phỏng",
+      "description": "Khách khởi tạo hoặc tra nghĩa vụ online mock của đơn thuộc quyền, nhận kết quả có nguồn và phân biệt trạng thái chưa rõ với đã thu.",
+      "primary": [
+        "Customer",
+        "Guest"
+      ],
+      "secondary": [
+        "Payment mock"
+      ],
+      "trigger": "Chọn thanh toán online mock cho đơn/ý định hợp lệ, hoặc quay lại tra kết quả đang chờ.",
+      "preconditions": [
+        "Có quyền order/intent và số tiền theo snapshot; Guest cần proof/policy đã chốt.",
+        "Có mock được chọn ở thiết kế, xác minh nguồn/event/khoản và đường tra; không dùng tiền thật hoặc tự chọn provider tại UC."
+      ],
+      "postconditions": {
+        "success": "Kết quả thu mock có nguồn được đối chiếu đúng khoản/amount/event và posting nội bộ một lần khi đủ điều kiện; người dùng thấy kết quả đúng điều đã biết.",
+        "minimal": "Không paid chỉ từ return page/ảnh; nguồn thành công mà ghi nội bộ bất định vẫn giữ nghĩa vụ tra, không gửi thu/hoàn mới hoặc tự phục hồi đơn."
+      },
+      "main": [
+        {
+          "actor": "Mở thanh toán/tra kết quả cho đơn own context.",
+          "system": "Tái kiểm quyền, nghĩa vụ, số tiền và tham chiếu ý định hiện có."
+        },
+        {
+          "actor": "Xác nhận thực hiện online mock nếu chưa có ý định đang chờ.",
+          "system": "Khởi tạo/liên kết đúng intent theo policy; intent cũ chưa rõ phải tra trước gửi mới."
+        },
+        {
+          "actor": "Tương tác với Payment mock theo flow mô phỏng.",
+          "system": "Nhận dữ liệu nguồn mock hoặc trạng thái chờ, không tin client tự báo success."
+        },
+        {
+          "actor": "Quay về hoặc yêu cầu xem kết quả.",
+          "system": "Đối chiếu nguồn/khoản/amount/event; tách kết quả nguồn với ghi nội bộ, chống lặp/trái nội dung."
+        },
+        {
+          "actor": "Đọc trạng thái thu mock và việc còn lại.",
+          "system": "Khi đủ nguồn ghi MoneyEvent/Payment/audit đúng một lần; không tự đẩy đơn giao/hủy/hoàn tất hoặc chiếm lại SKU."
+        }
+      ],
+      "alternatives": [
+        {
+          "at": 3,
+          "condition": "Nguồn mock xác nhận từ chối hoặc người dùng dừng",
+          "steps": [
+            "Ghi kết quả có căn cứ, phân biệt dừng UI với nguồn đã thu hay chưa.",
+            "Chỉ cho lựa chọn tiếp theo theo policy và trạng thái intent đã tra."
+          ],
+          "ends": "Kết thúc thất bại/dừng; không tự nhả tồn hay cho thu lại khi còn unknown."
+        },
+        {
+          "at": 4,
+          "condition": "Nguồn xác nhận đến muộn sau đơn hủy/hết giữ",
+          "steps": [
+            "Giữ sự kiện tiền và nghĩa vụ đối soát gắn ý định gốc.",
+            "Không hồi đơn/giành SKU hoặc auto-refund từ callback muộn."
+          ],
+          "ends": "Kết thúc với kết quả tiền/việc chờ riêng, hậu xử lý thuộc UC vận hành sau."
+        }
+      ],
+      "exceptions": [
+        {
+          "at": 4,
+          "condition": "Return page success nhưng chưa có nguồn tin cậy hoặc timeout",
+          "steps": [
+            "Hiển thị chờ xác minh thay vì paid.",
+            "Tra đúng intent và giữ tham chiếu; không gọi thu mới vì mất ACK."
+          ],
+          "ends": "Kết thúc chưa rõ hoặc tiếp tục bước4 khi có nguồn."
+        },
+        {
+          "at": 5,
+          "condition": "Event lặp, cùng key khác payload hoặc posting nội bộ bất định",
+          "steps": [
+            "Lặp giống: đọc hiệu ứng gốc; khác payload: giữ xung đột/việc kiểm.",
+            "Nguồn đã thu nhưng posting chưa rõ: đối chiếu/khôi phục ghi nội bộ theo thiết kế, không tạo khoản thu thứ hai."
+          ],
+          "ends": "Kết thúc có kết quả gốc hoặc chờ kiểm, không giả trạng thái thành công."
+        }
+      ],
+      "rules": [
+        {
+          "text": "Chỉ Payment mock nguồn đủ tin cậy/đúng intent/amount/event mới căn cứ thu; return page không chứng minh paid.",
+          "fr": [
+            "FR-013"
+          ]
+        },
+        {
+          "text": "Hai khoản thật khác nhau không gộp chỉ vì cùng số tiền; một event gửi lại không thêm effect.",
+          "fr": [
+            "FR-013"
+          ]
+        },
+        {
+          "text": "Thu muộn giữ nghĩa vụ, không tự hồi đơn/hoàn tiền/giữ lại SKU đã được bán cho người khác.",
+          "fr": [
+            "FR-013"
+          ]
+        }
+      ],
+      "requirements": [
+        "FR-013",
+        "FR-028",
+        "NFR-001",
+        "NFR-002",
+        "NFR-004",
+        "NFR-009"
+      ],
+      "processes": [
+        "PROC-005",
+        "PROC-004"
+      ],
+      "actions": [
+        "payment.start_online_mock",
+        "payment.ingest_mock"
+      ],
+      "questions": [
+        "OQ-014",
+        "OQ-019",
+        "OQ-018"
+      ],
+      "data": {
+        "read": [
+          "Order",
+          "Payment",
+          "MoneyEvent",
+          "Policy"
+        ],
+        "write": [
+          "Payment",
+          "MoneyEvent",
+          "Audit"
+        ]
+      },
+      "boundary": "Chỉ thanh toán online mock, không đối soát COD, duyệt/chạy hoàn hoặc tích hợp cổng thật. Customer khởi tạo/tra theo quyền; effect từ payment.ingest_mock là handler nguồn, mọi user role vẫn D ở action này.",
+      "acceptance": [
+        {
+          "kind": "positive",
+          "given": "SIM-PAY-A gắn đơn450k và nguồn mock xác nhận đúng khoản/amount/event",
+          "when": "MODEVA đối chiếu nguồn rồi nhận lại cùng event",
+          "then": "ghi hiệu ứng thu một lần và trả kết quả có nguồn, không thu900k"
+        },
+        {
+          "kind": "negative",
+          "given": "return page do client gửi success nhưng nguồn chưa xác minh",
+          "when": "khách mở kết quả",
+          "then": "hiển thị chờ xác minh, không paid hoặc cấp quyền ghi MoneyEvent cho khách"
+        },
+        {
+          "kind": "boundary",
+          "given": "nguồn xác nhận đến sau khi đơn đã hủy và SKU đã bán cho đơn khác",
+          "when": "handler nhận event muộn",
+          "then": "giữ tiền/nghĩa vụ của ý định gốc, không hồi đơn/giành SKU/auto-refund"
+        }
+      ]
+    },
+    {
+      "id": "UC-012",
+      "name": "Xem lịch sử đơn của tài khoản",
+      "description": "Customer xem danh sách đơn đã được chứng minh thuộc tài khoản để chọn đơn cần kiểm tra, không tìm toàn bộ lịch sử mua bằng số điện thoại.",
+      "primary": [
+        "Customer"
+      ],
+      "secondary": [],
+      "trigger": "Customer mở mục lịch sử đơn của mình.",
+      "preconditions": [
+        "Có phiên Customer hợp lệ và nguồn liên kết account/order có căn cứ.",
+        "Nguồn danh sách/phân trang có thể phân biệt tập rỗng, dữ liệu thiếu và truy vấn lỗi."
+      ],
+      "postconditions": {
+        "success": "Danh sách/phân trang chỉ gồm đơn thuộc mình với thông tin tóm tắt phù hợp, có đường mở chi tiết đúng scope.",
+        "minimal": "Không đọc lịch sử người khác, không auto-link theo số liên hệ hoặc sửa đơn/tiền/tồn từ thao tác xem; query lỗi không là chưa từng mua."
+      },
+      "main": [
+        {
+          "actor": "Mở lịch sử đơn trong không gian tài khoản.",
+          "system": "Kiểm danh tính và scope liên kết account/order phía server."
+        },
+        {
+          "actor": "Chọn trang/khoảng hiển thị được hỗ trợ.",
+          "system": "Validation đầu vào, truy đơn own context và giữ ngữ cảnh phân trang."
+        },
+        {
+          "actor": "Đọc danh sách.",
+          "system": "Trả tham chiếu/tổng và trạng thái tóm tắt đã được phép, không raw dữ liệu nội bộ/đơn khác."
+        },
+        {
+          "actor": "Chọn một đơn hoặc dừng xem.",
+          "system": "Tái kiểm quyền trước chuyển chi tiết; không coi ID đã xuất hiện trên UI là quyền vĩnh viễn."
+        }
+      ],
+      "alternatives": [
+        {
+          "at": 3,
+          "condition": "Tài khoản chưa có đơn liên kết được xác minh",
+          "steps": [
+            "Hiển thị tập lịch sử rỗng đúng phạm vi tài khoản.",
+            "Không tự kéo đơn từ số điện thoại/email dùng chung để làm đầy."
+          ],
+          "ends": "Kết thúc đọc hoặc quay mua."
+        },
+        {
+          "at": 1,
+          "condition": "Guest muốn tìm một đơn đã mua",
+          "steps": [
+            "Không mở lịch sử tài khoản khi chưa có account ownership.",
+            "Chỉ hướng tới flow tra một đơn theo proof conditional ở UC-013 khi policy cho phép."
+          ],
+          "ends": "Kết thúc UC này; không nâng Guest thành Customer."
+        }
+      ],
+      "exceptions": [
+        {
+          "at": 2,
+          "condition": "Sửa account ID/filter để đọc đơn người khác",
+          "steps": [
+            "Ràng buộc scope ở server thay vì tin owner ID client.",
+            "Không trả danh sách/tổng giúp suy thông tin của tài khoản khác."
+          ],
+          "ends": "Kết thúc từ chối hoặc quay own context."
+        },
+        {
+          "at": 3,
+          "condition": "Nguồn lỗi, quyền liên kết bị thu hoặc dữ liệu đang kiểm",
+          "steps": [
+            "Nêu phần lỗi/chưa xác minh, không gán danh sách rỗng như actual.",
+            "Cho đọc lại theo phiên/quyền hiện hành, không đổi liên kết để né lỗi."
+          ],
+          "ends": "Quay bước1/2 hoặc kết thúc với trạng thái rõ."
+        }
+      ],
+      "rules": [
+        {
+          "text": "Lịch sử theo account ownership được chứng minh; số dùng chung không đủ liên kết đơn.",
+          "fr": [
+            "FR-029"
+          ]
+        },
+        {
+          "text": "Xem danh sách không tự quyền sửa/hủy/hoàn hoặc xem raw ghi chú nội bộ.",
+          "fr": [
+            "FR-014",
+            "FR-029"
+          ]
+        },
+        {
+          "text": "Tám trạng thái đơn khác tiền/giao/việc chờ; tóm tắt không gọi Delivered là đã thu COD.",
+          "fr": [
+            "FR-014"
+          ]
+        }
+      ],
+      "requirements": [
+        "FR-029",
+        "FR-014",
+        "NFR-001",
+        "NFR-006",
+        "NFR-007"
+      ],
+      "processes": [
+        "PROC-001",
+        "PROC-006",
+        "PROC-008"
+      ],
+      "actions": [
+        "order.read_scope"
+      ],
+      "questions": [
+        "OQ-018",
+        "OQ-013",
+        "OQ-020"
+      ],
+      "data": {
+        "read": [
+          "Order",
+          "OrderLine",
+          "CustomerProfile",
+          "UserAccount"
+        ],
+        "write": []
+      },
+      "boundary": "Mục tiêu danh sách để tìm lại một đơn, khác theo dõi sự kiện/nguồn của một đơn ở UC-013. Không export, sửa liên kết account/order hoặc xử lý vận hành đơn.",
+      "acceptance": [
+        {
+          "kind": "positive",
+          "given": "Customer SIM-A có hai đơn đã liên kết, SIM-B có một đơn",
+          "when": "A mở lịch sử",
+          "then": "chỉ hai đơn của A trong phạm vi/phân trang, không tổng hoặc dữ liệu B"
+        },
+        {
+          "kind": "negative",
+          "given": "A thay account ID sang B trong yêu cầu",
+          "when": "server truy lịch sử",
+          "then": "không trả lịch sử/tổng của B dù UI không hiện nút đó"
+        },
+        {
+          "kind": "boundary",
+          "given": "tài khoản mới chưa có đơn nhưng nguồn khác có cùng số liên hệ",
+          "when": "mở lịch sử",
+          "then": "hiển thị rỗng theo ownership, không tự gộp đơn hoặc giả đã xác minh"
+        }
+      ]
+    },
+    {
+      "id": "UC-013",
+      "name": "Theo dõi chi tiết và tiến độ đơn",
+      "description": "Khách đọc nội dung đã chốt, tiến độ và kết quả tiền/giao được phép của một đơn để hiểu điều đã biết, việc còn chờ và hướng liên hệ phù hợp.",
+      "primary": [
+        "Customer",
+        "Guest"
+      ],
+      "secondary": [],
+      "trigger": "Chọn một đơn từ lịch sử hoặc yêu cầu tra đơn riêng theo proof được thiết kế.",
+      "preconditions": [
+        "Customer có own order; Guest chỉ khi cơ chế chứng minh quyền từng đơn đã được chốt, C thiếu thì deny/chờ.",
+        "Nguồn lịch sử trạng thái/giao/tiền phân biệt nguồn/mốc và phần chưa rõ; không dựa vào ID/số liên hệ đoán được."
+      ],
+      "postconditions": {
+        "success": "Chi tiết đúng snapshot, timeline có nguồn và các trạng thái đơn/tiền/giao/việc chờ được phân biệt; khách biết đường liên hệ khi có lệch/chưa rõ.",
+        "minimal": "Không lộ đơn người khác hoặc ghi chú/PII nội bộ không cần thiết; xem không đổi state/giữ tồn/ghi thu/hoàn hoặc tự kết luận tranh lệch."
+      },
+      "main": [
+        {
+          "actor": "Mở một tham chiếu đơn cần theo dõi.",
+          "system": "Xác minh ownership/proof và scope field ở server, không chỉ quyền xem trang."
+        },
+        {
+          "actor": "Đọc nội dung đơn.",
+          "system": "Trả SKU/lượng/giá/giảm/phí/địa chỉ snapshot đã chốt trong phạm vi cần thiết, không lấy giá hiện hành đè lịch sử."
+        },
+        {
+          "actor": "Mở tiến độ/trạng thái tiền và giao được phép.",
+          "system": "Trình các mốc có nguồn và phân biệt8 state đơn với trạng thái thu/giao/việc chờ; nguồn thiếu đánh dấu chưa rõ."
+        },
+        {
+          "actor": "Yêu cầu làm mới hoặc xem giải thích.",
+          "system": "Đọc lại bản hiện hành, nêu thời điểm/nguồn cập nhật biết được; không hứa realtime carrier."
+        },
+        {
+          "actor": "Dừng hoặc chọn hướng liên hệ hỗ trợ.",
+          "system": "Chỉ dẫn theo thông tin công bố; không tự đổi trạng thái/hoàn tiền/đóng tranh lệch từ thao tác xem."
+        }
+      ],
+      "alternatives": [
+        {
+          "at": 1,
+          "condition": "Guest cung cấp proof hợp lệ theo policy đã chốt",
+          "steps": [
+            "Chỉ mở đúng đơn/context được chứng minh và field cần thiết.",
+            "Không mở lịch sử mọi đơn cùng số liên hệ hoặc tạo Customer ngầm."
+          ],
+          "ends": "Tiếp tục bước2; nếu policy chưa chốt thì không vào nhánh thuận lợi này."
+        },
+        {
+          "at": 3,
+          "condition": "Nguồn báo đã giao nhưng khách nói chưa nhận",
+          "steps": [
+            "Hiển thị điều nguồn biết và hướng liên hệ/tra có người nhận theo quy trình.",
+            "Không tự sửa Delivered hoặc khẳng định khách sai; xử lý tranh lệch riêng ở phần vận hành."
+          ],
+          "ends": "Tiếp tục bước4/5, chưa kết luận case."
+        }
+      ],
+      "exceptions": [
+        {
+          "at": 1,
+          "condition": "Đổi order ID, proof không đủ hoặc quyền vừa bị thu",
+          "steps": [
+            "Server từ chối mà không lộ đơn/mốc/PII của người khác.",
+            "Không dùng số điện thoại/đơn đoán được làm proof."
+          ],
+          "ends": "Kết thúc từ chối; có thể xác thực lại đúng scope."
+        },
+        {
+          "at": 4,
+          "condition": "Nguồn giao/tiền thiếu, chậm hoặc trái nhau",
+          "steps": [
+            "Giữ phần đã có nguồn và nêu phần chưa rõ; không giả0/paid/Cancelled.",
+            "Mốc nhập khác mốc xảy ra; callback/ACK chưa được biến thành kết luận hàng/tiền."
+          ],
+          "ends": "Kết thúc đọc có giới hạn hoặc làm mới bước3 khi có nguồn."
+        }
+      ],
+      "rules": [
+        {
+          "text": "Khách chỉ own/proven order; Guest proof conditional không tự mở private order bằng số đơn/số điện thoại.",
+          "fr": [
+            "FR-029",
+            "FR-014"
+          ]
+        },
+        {
+          "text": "Trạng thái đơn/tiền/giao/việc chờ tách biệt; Delivered không là COD đã về và hủy request chưa là Cancelled.",
+          "fr": [
+            "FR-014"
+          ]
+        },
+        {
+          "text": "Timeline giữ nguồn và mốc thực có căn cứ; không dùng giờ nhập thay giờ thực hoặc đổi snapshot từ catalogue mới.",
+          "fr": [
+            "FR-028",
+            "FR-006"
+          ]
+        }
+      ],
+      "requirements": [
+        "FR-014",
+        "FR-029",
+        "FR-006",
+        "FR-028",
+        "NFR-001",
+        "NFR-006",
+        "NFR-009"
+      ],
+      "processes": [
+        "PROC-001",
+        "PROC-006",
+        "PROC-008",
+        "PROC-005"
+      ],
+      "actions": [
+        "order.read_scope"
+      ],
+      "questions": [
+        "OQ-013",
+        "OQ-014",
+        "OQ-018",
+        "OQ-019",
+        "OQ-020"
+      ],
+      "data": {
+        "read": [
+          "Order",
+          "OrderLine",
+          "AddressSnapshot",
+          "Shipment",
+          "Payment",
+          "WorkItem"
+        ],
+        "write": []
+      },
+      "boundary": "Chỉ theo dõi một đơn. Carrier mock là nguồn của quy trình giao sẵn có, không tương tác trực tiếp với khách trong UC đọc này; System handler nằm trong MODEVA. Hủy/sửa/đổi trả/tranh lệch/notification thuộc các phần riêng, không tự thực hiện ở đây.",
+      "acceptance": [
+        {
+          "kind": "positive",
+          "given": "đơn SIM-A chốt450k, catalogue sau470k, giao Delivered nhưng COD chưa xác nhận về",
+          "when": "khách đủ quyền mở chi tiết",
+          "then": "giữ giá450k, hiện Delivered tách trạng thái COD và các mốc có nguồn"
+        },
+        {
+          "kind": "negative",
+          "given": "Guest chỉ biết số đơn/số điện thoại nhưng chưa có proof được duyệt",
+          "when": "yêu cầu tra đơn",
+          "then": "không trả chi tiết/PII hoặc lịch sử mọi đơn cùng số"
+        },
+        {
+          "kind": "boundary",
+          "given": "callback báo giao trong khi khách phản ánh chưa nhận, hoặc mốc thực chưa có",
+          "when": "khách làm mới timeline",
+          "then": "giữ nguồn/điểm chưa rõ và hướng tra, không tự đổi state/ghi thu/hoàn hoặc bịa mốc"
+        }
+      ]
     }
   ]
 }
