@@ -121,6 +121,9 @@
       "refs": [
         "UC-007/R3",
         "UC-020/R1"
+      ],
+      "refinements": [
+        "../05-business-rules/INVENTORY_RULES.md#quantity-contract"
       ]
     },
     {
@@ -158,6 +161,9 @@
       "refs": [
         "UC-010/R1",
         "UC-026/R1"
+      ],
+      "refinements": [
+        "../05-business-rules/INVENTORY_RULES.md#commit-concurrency"
       ]
     },
     {
@@ -168,6 +174,9 @@
         "UC-010/R3",
         "UC-011/R2",
         "UC-020/R3"
+      ],
+      "refinements": [
+        "../05-business-rules/INVENTORY_RULES.md#effect-identity"
       ]
     },
     {
@@ -223,6 +232,9 @@
       "text": "Soạn hàng hoặc shipping label chưa là bàn giao. Cần nguồn xác nhận hàng ra shop; bất định phải tra trước khi nhả hoặc giao lại.",
       "refs": [
         "UC-016/R1"
+      ],
+      "refinements": [
+        "../05-business-rules/INVENTORY_RULES.md#commit-concurrency"
       ]
     },
     {
@@ -232,6 +244,9 @@
       "refs": [
         "UC-016/R2",
         "UC-017/R2"
+      ],
+      "refinements": [
+        "../05-business-rules/INVENTORY_RULES.md#release-issue"
       ]
     },
     {
@@ -249,6 +264,9 @@
       "refs": [
         "UC-018/R1",
         "UC-018/R3"
+      ],
+      "refinements": [
+        "../05-business-rules/INVENTORY_RULES.md#receipts"
       ]
     },
     {
@@ -275,6 +293,9 @@
         "UC-019/R2",
         "UC-021/R1",
         "UC-025/R2"
+      ],
+      "refinements": [
+        "../05-business-rules/INVENTORY_RULES.md#stock-count"
       ]
     },
     {
@@ -294,6 +315,9 @@
         "UC-020/R2",
         "UC-021/R2",
         "UC-023/R3"
+      ],
+      "refinements": [
+        "../05-business-rules/INVENTORY_RULES.md#ledger"
       ]
     },
     {
@@ -302,6 +326,9 @@
       "text": "So sánh cùng mốc và định nghĩa lượng, request khác apply; retry cùng operation không thêm adjustment.",
       "refs": [
         "UC-021/R3"
+      ],
+      "refinements": [
+        "../05-business-rules/INVENTORY_RULES.md#stock-count"
       ]
     },
     {

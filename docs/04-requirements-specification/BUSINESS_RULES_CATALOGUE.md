@@ -96,6 +96,8 @@ Q là hàng đủ bán còn tại shop, bao gồm R đã dành; A=Q−R. H cách
 
 **FR:** [FR-003](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-003), [FR-023](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-023). **Nguồn:** [UC-007/R3](use-cases/UC-007.md), [UC-020/R1](use-cases/UC-020.md).
 
+**Refinement P05-01:** [Chi tiết 1](../05-business-rules/INVENTORY_RULES.md#quantity-contract). Giữ nguyên ID và quan hệ UC/Rn; không tự đóng OQ.
+
 <a id="brl-013"></a>
 ## BRL-013 — Giỏ đúng chủ
 
@@ -124,12 +126,16 @@ Web và POS chốt SKU/giá/quota/snapshot nhất quán trên cùng nguồn tạ
 
 **FR:** [FR-006](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-006), [FR-010](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-010), [FR-011](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-011), [FR-018](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-018). **Nguồn:** [UC-010/R1](use-cases/UC-010.md), [UC-026/R1](use-cases/UC-026.md).
 
+**Refinement P05-01:** [Chi tiết 1](../05-business-rules/INVENTORY_RULES.md#commit-concurrency). Giữ nguyên ID và quan hệ UC/Rn; không tự đóng OQ.
+
 <a id="brl-017"></a>
 ## BRL-017 — Retry và định danh tác động
 
 Cùng ý định/event/lần nhận tra kết quả gốc, không tạo tác động lặp. Hai khoản thật hoặc hai đợt nhận khác nhau không gộp vì trùng tiền/SKU. COD chưa thu hoặc online chưa có nguồn không paid.
 
 **FR:** [FR-009](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-009), [FR-012](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-012), [FR-013](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-013), [FR-023](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-023), [FR-028](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-028). **Nguồn:** [UC-010/R3](use-cases/UC-010.md), [UC-011/R2](use-cases/UC-011.md), [UC-020/R3](use-cases/UC-020.md).
+
+**Refinement P05-01:** [Chi tiết 1](../05-business-rules/INVENTORY_RULES.md#effect-identity). Giữ nguyên ID và quan hệ UC/Rn; không tự đóng OQ.
 
 <a id="brl-018"></a>
 ## BRL-018 — Bằng chứng thu online
@@ -173,12 +179,16 @@ Soạn hàng hoặc shipping label chưa là bàn giao. Cần nguồn xác nhậ
 
 **FR:** [FR-014](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-014). **Nguồn:** [UC-016/R1](use-cases/UC-016.md).
 
+**Refinement P05-01:** [Chi tiết 1](../05-business-rules/INVENTORY_RULES.md#commit-concurrency). Giữ nguyên ID và quan hệ UC/Rn; không tự đóng OQ.
+
 <a id="brl-024"></a>
 ## BRL-024 — Nhả và xuất tồn
 
 Nhả trước xuất chỉ giảm R, không tăng Q. Xuất có nguồn giảm Q/R đúng phần một lần; hàng đã xuất về phải nhận/kiểm, không nhả R đã kết thúc rồi nhập trùng.
 
 **FR:** [FR-010](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-010), [FR-025](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-025). **Nguồn:** [UC-016/R2](use-cases/UC-016.md), [UC-017/R2](use-cases/UC-017.md).
+
+**Refinement P05-01:** [Chi tiết 1](../05-business-rules/INVENTORY_RULES.md#release-issue). Giữ nguyên ID và quan hệ UC/Rn; không tự đóng OQ.
 
 <a id="brl-025"></a>
 ## BRL-025 — Yêu cầu hủy và kết quả
@@ -193,6 +203,8 @@ Quyền gửi đề nghị khác quyền quyết định/thực hiện hủy; AC
 Giữ cả đề nghị bị từ chối và lý do. Nhận vật lý, kiểm, đủ bán và tiền là tác động riêng; đủ điều kiện hoàn không tự nghĩa hàng bán lại được.
 
 **FR:** [FR-020](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-020), [FR-021](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-021). **Nguồn:** [UC-018/R1](use-cases/UC-018.md), [UC-018/R3](use-cases/UC-018.md).
+
+**Refinement P05-01:** [Chi tiết 1](../05-business-rules/INVENTORY_RULES.md#receipts). Giữ nguyên ID và quan hệ UC/Rn; không tự đóng OQ.
 
 <a id="brl-027"></a>
 ## BRL-027 — Đổi SKU có nguồn
@@ -215,6 +227,8 @@ Capability và authority theo người/action/scope. Admin technical không tự
 
 **FR:** [FR-022](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-022), [FR-024](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-024), [FR-030](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-030). **Nguồn:** [UC-019/R2](use-cases/UC-019.md), [UC-021/R1](use-cases/UC-021.md), [UC-025/R2](use-cases/UC-025.md).
 
+**Refinement P05-01:** [Chi tiết 1](../05-business-rules/INVENTORY_RULES.md#stock-count). Giữ nguyên ID và quan hệ UC/Rn; không tự đóng OQ.
+
 <a id="brl-030"></a>
 ## BRL-030 — Nguồn tiền và ghi nội bộ
 
@@ -229,12 +243,16 @@ StockMovement/MoneyEvent/audit giữ lịch sử; correction có nguồn mới, 
 
 **FR:** [FR-025](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-025), [FR-026](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-026), [FR-028](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-028). **Nguồn:** [UC-020/R2](use-cases/UC-020.md), [UC-021/R2](use-cases/UC-021.md), [UC-023/R3](use-cases/UC-023.md).
 
+**Refinement P05-01:** [Chi tiết 1](../05-business-rules/INVENTORY_RULES.md#ledger). Giữ nguyên ID và quan hệ UC/Rn; không tự đóng OQ.
+
 <a id="brl-032"></a>
 ## BRL-032 — Đối chiếu kiểm kê
 
 So sánh cùng mốc và định nghĩa lượng, request khác apply; retry cùng operation không thêm adjustment.
 
 **FR:** [FR-024](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-024), [FR-028](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-028). **Nguồn:** [UC-021/R3](use-cases/UC-021.md).
+
+**Refinement P05-01:** [Chi tiết 1](../05-business-rules/INVENTORY_RULES.md#stock-count). Giữ nguyên ID và quan hệ UC/Rn; không tự đóng OQ.
 
 <a id="brl-033"></a>
 ## BRL-033 — Stacking đầy đủ
