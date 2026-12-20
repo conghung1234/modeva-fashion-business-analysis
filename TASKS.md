@@ -120,7 +120,7 @@ Bản ghi review/README/trạng thái là nhóm riêng sau hai nhóm nghiệp v�
 - [x] Đọc prompt/nguồn/giả định/trạng thái Git, giữ đúng phạm vi/mô phỏng.
 - [x] Tạo/kiểm nhóm A PROC-007 tra/giữ/nhả,14 trường/12 tình huống, XML/schema/Modeler/preview; xuất bản riêng sau kiểm, mã/push tra Git.
 - [x] Tạo/kiểm nhóm B PROC-008 đóng gói/giao,14 trường/12 tình huống, XML/schema/Modeler/preview; xuất bản riêng sau kiểm, mã/push tra Git.
-- [ ] Tạo/kiểm và push nhóm C PROC-009 hủy đơn hàng.
+- [x] Tạo/kiểm nhóm C PROC-009 hủy đơn,14 trường/14 tình huống, XML/schema/Modeler/preview; xuất bản riêng sau kiểm, mã/push tra Git.
 - [ ] Review ba quy trình/đồng bộ trace/README/tiến độ, push nhóm D sau kiểm.
 
 ## Phần sau P03-04

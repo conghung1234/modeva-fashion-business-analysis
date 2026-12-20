@@ -99,7 +99,55 @@ def delivery():
     return m
 
 
-BUILDERS={'PROC-007':[manual_inventory,inventory],'PROC-008':[manual_delivery,delivery]}
+def manual_cancellation():
+    m=model(9,'as-is','PROC-009 AS-IS — Nhận hủy / hỏi kho / tra chặn thủ công',2700,
+            [('Ops','ORD / quản lý tiếp nhận, liên hệ — SH-005 / SH-002',250,510),('Stock','Kho / ORD đối chiếu tác động — SH-004 / SH-005',760,940)],
+            'MÔ PHỎNG giấy: tin xin hủy chưa là hủy xong. Hỏi đúng mốc/phiếu/nguồn; trước xuất chỉ nhả đúng phần giữ, sau xuất phải nhận/kiểm riêng. Nguồn chặn chưa rõ hoặc không chặn được phải báo đúng, chưa cộng tồn/hoàn COD chưa thu; ghi rời có rủi ro hiểu nhầm việc đã xong.')
+    carrier_pool(m,1700)
+    for a in [('Start','startEvent','Khách / vai trò hợp lệ đề nghị hủy',160,430,'Ops'),('Receive','manualTask','Ghi đơn / lý do / tham chiếu yêu cầu',400,430,'Ops'),('Check','manualTask','Tra phiếu / việc cũ / căn cứ cho phép',650,430,'Ops'),('Eligible','exclusiveGateway','Đủ căn cứ xem xét?',900,430,'Ops'),('Stage','exclusiveGateway','Mốc bàn giao đã rõ?',1150,430,'Ops'),('Refuse','sendTask','Báo không hợp lệ / cần bổ sung',900,650,'Ops'),('RefuseEnd','endEvent','Chưa hủy theo yêu cầu này',1150,650,'Ops'),('Contact','manualTask','Liên hệ / tra nguồn chặn giao giả lập',1400,430,'Ops'),('Result','exclusiveGateway','Kết quả chặn có căn cứ?',1650,430,'Ops'),('Review','manualTask','Đối chiếu và báo kết quả / việc tiếp',1900,430,'Ops'),('ReviewEnd','endEvent','Đã ghi, chưa hứa kho / tiền xong',2150,430,'Ops'),('Fail','sendTask','Báo không chặn được / hướng hậu mãi',1650,650,'Ops'),('FailEnd','endEvent','Không ép hủy thành công',1900,650,'Ops'),('Stock','manualTask','Hỏi kho đúng phần còn giữ / chưa xuất',1150,1000,'Stock'),('CancelOK','exclusiveGateway','Đủ căn cứ hủy trước giao?',1400,1000,'Stock'),('Cancel','manualTask','Ghi hủy / nhả giữ đúng phần theo phiếu',1650,1000,'Stock'),('Reply','sendTask','Báo kết quả và nghĩa vụ tiền còn lại',1900,1000,'Stock'),('End','endEvent','Đã ghi hủy thủ công',2150,1000,'Stock'),('Wait','manualTask','Giữ yêu cầu / nguồn / người kiểm',1400,1280,'Stock'),('WaitEnd','endEvent','Chưa rõ, chưa nhả / hoàn mù',1650,1280,'Stock')]:m.node(*a)
+    for s,t in [('Start','Receive'),('Receive','Check'),('Check','Eligible'),('Contact','Result'),('Review','ReviewEnd'),('Refuse','RefuseEnd'),('Fail','FailEnd'),('Stock','CancelOK'),('Cancel','Reply'),('Reply','End'),('Wait','WaitEnd')]:m.flow(s,t)
+    m.flow('Eligible','Stage','Đủ');m.flow('Eligible','Refuse','Không đủ / sai quyền',side1='b',side2='t',default=True,label=[920,555,100,50])
+    m.flow('Stage','Contact','Đã bàn giao');m.flow('Stage','Stock','Chắc chắn chưa giao',side1='b',side2='t',via=[(1150,520),(1260,520),(1260,900),(1150,900)],label=[1275,830,175,35])
+    m.flow('Stage','Wait','Chưa rõ',start_override=(1138,443),side2='l',via=[(1030,443),(1030,1280)],default=True,label=[850,1150,155,35])
+    m.flow('Result','Review','Có nguồn để xét');m.flow('Result','Fail','Không chặn được',side1='b',side2='t',label=[1670,540,155,35])
+    m.flow('Result','Wait','Chưa rõ / trái nguồn',start_override=(1638,443),side2='t',via=[(1550,443),(1550,1160),(1400,1160)],default=True,label=[1565,1140,175,35])
+    m.flow('CancelOK','Cancel','Đủ');m.flow('CancelOK','Wait','Thiếu / đã giao / cũ',side1='b',side2='t',default=True,label=[1210,1080,175,35])
+    external_label(m,'Start',[105,455,190,45])
+    return m
+
+
+def cancellation():
+    m=model(9,'to-be','PROC-009 TO-BE — Yêu cầu hủy khác kết quả / kho / tiền',3950,
+            [('Main','Ứng dụng MODEVA — Proposed, quyền / bản / tác động một lần',250,1710),('Ops','ORD / kho / người xét hợp lệ — SH-005 / SH-004 / SH-002',1960,650)],
+            'MÔ PHỎNG: không Cancelled chỉ vì nhận đề nghị/chặn giao. Hủy trước bàn giao cần tái kiểm/loại trừ quyền giao, nhả đúng R chưa xuất/quota theo policy; sau bàn giao xét theo nguồn, nhận/kiểm/tiền là nghĩa vụ riêng. Chưa rõ không nhả/hoàn/gửi lại mù. Mapping state/quyền/TTL/refund chưa baseline.')
+    carrier_pool(m,2610)
+    for a in [('Start','startEvent','Đề nghị / gửi lại / nguồn kết quả hủy',160,430,'Main'),('Receive','serviceTask','Ghi yêu cầu / lý do / tham chiếu gốc',400,430,'Main'),('Lookup','serviceTask','Tra quyền / kết quả cùng việc / bản',650,430,'Main'),('Outcome','exclusiveGateway','Kết quả cùng việc đã rõ?',900,430,'Main'),('Old','sendTask','Trả kết quả / nghĩa vụ chờ đã có',1150,430,'Main'),('OldEnd','endEvent','Không hủy / nhả / hoàn lặp',1400,430,'Main'),('Wait','serviceTask','Ghi việc tra yêu cầu / nguồn gốc',1150,650,'Main'),('WaitEnd','endEvent','Chưa áp lại tác động',1400,650,'Main'),('Check','serviceTask','Rà quyền / bản / ý định / mốc / nguồn',900,1050,'Main'),('Eligible','exclusiveGateway','Đủ căn cứ xử lý yêu cầu?',1150,1050,'Main'),('Stage','exclusiveGateway','Mốc bàn giao có căn cứ?',1400,1050,'Main'),('Reject','sendTask','Báo từ chối / thiếu căn cứ, giữ yêu cầu',1150,1250,'Main'),('RejectEnd','endEvent','Không hủy ngoài điều kiện',1400,1250,'Main'),('Withdraw','serviceTask','Ghi việc rút đề nghị / rà tác động đã có',1150,850,'Main'),('WithdrawEnd','endEvent','Chưa tự đảo kết quả đơn',1400,850,'Main'),('CancelPre','serviceTask','Tái kiểm mốc / hủy / nhả R-quota nhất quán',1650,1050,'Main'),('PreResult','exclusiveGateway','Kết quả hủy trước giao?',1900,1050,'Main'),('Work','serviceTask','Giữ kết quả hủy / giao việc tiền nếu cần',2150,1050,'Main'),('Reply','sendTask','Trả hủy đã rõ, tiền / việc còn riêng',2400,1050,'Main'),('End','endEvent','Đã hủy có căn cứ, chưa hoàn tự động',2650,1050,'Main'),('Pending','serviceTask','Tra tác động gốc / ghi lý do bị chặn',1900,1250,'Main'),('PendingEnd','endEvent','Chưa hủy mới, không nhả lại',2150,1250,'Main'),('Await','serviceTask','Tra bàn giao bất định, chặn tác động trái',1400,1430,'Main'),('AwaitEnd','endEvent','Chưa kết luận trước / sau giao',1650,1430,'Main'),('StopLookup','serviceTask','Tra việc chặn giao / kết quả gốc',1400,1630,'Main'),('NeedSend','exclusiveGateway','Đã có nguồn / được gửi mới?',1650,1630,'Main'),('Send','sendTask','Gửi yêu cầu chặn mock một lần',1650,1830,'Main'),('Source','serviceTask','Đọc / tra kết quả khớp tham chiếu',1900,1630,'Main'),('CarrierResult','exclusiveGateway','Nguồn chặn / hoàn đủ căn cứ?',2150,1630,'Main'),('NoStop','sendTask','Báo không chặn được, hậu mãi theo điều kiện',2150,1830,'Main'),('NoStopEnd','endEvent','Không ép Cancelled',2400,1830,'Main'),('Follow','userTask','Kiểm nguồn / việc chưa rõ với các bên',2150,2230,'Ops'),('FollowEnd','endEvent','Có người theo dõi, chưa hứa hủy',2400,2230,'Ops'),('Assess','userTask','Xét kết quả / bản / hàng / nghĩa vụ tiền',2400,2230,'Ops'),('CloseOK','exclusiveGateway','Đủ căn cứ chuyển trạng thái hủy?',2650,1630,'Main'),('WriteAfter','serviceTask','Ghi hủy theo căn cứ, giữ việc nhận kiểm / tiền',2900,1630,'Main'),('AfterSaved','exclusiveGateway','Ghi kết quả hủy đã rõ?',3150,1630,'Main'),('AfterReply','sendTask','Trả kết quả và nghĩa vụ còn chờ',3400,1630,'Main'),('AfterEnd','endEvent','Đã ghi hủy, kho / tiền chưa tự xong',3650,1630,'Main'),('Conditions','serviceTask','Ghi điều thiếu / giao nhận kiểm hoặc hậu mãi',2650,1830,'Main'),('ConditionsEnd','endEvent','Chưa đủ để Cancelled',2900,1830,'Main'),('AfterPending','serviceTask','Tra ghi hủy gốc / giữ các nghĩa vụ',3150,1830,'Main'),('AfterPendingEnd','endEvent','Chưa rõ kết quả ghi',3400,1830,'Main')]:m.node(*a)
+    # Keep follow-up result separate from the decision task on the same row.
+    m.move('FollowEnd',2400,2440)
+    for s,t in [('Start','Receive'),('Receive','Lookup'),('Lookup','Outcome'),('Old','OldEnd'),('Wait','WaitEnd'),('Check','Eligible'),('Reject','RejectEnd'),('Withdraw','WithdrawEnd'),('CancelPre','PreResult'),('Work','Reply'),('Reply','End'),('Pending','PendingEnd'),('Await','AwaitEnd'),('StopLookup','NeedSend'),('Source','CarrierResult'),('NoStop','NoStopEnd'),('WriteAfter','AfterSaved'),('AfterReply','AfterEnd'),('Conditions','ConditionsEnd'),('AfterPending','AfterPendingEnd')]:m.flow(s,t)
+    m.flow('Follow','FollowEnd',side1='b',side2='l',via=[(2150,2440)])
+    m.flow('Outcome','Old','Có kết quả cùng việc');m.flow('Outcome','Check','Chắc chắn chưa xử lý',side1='b',side2='t',label=[715,900,175,35])
+    m.flow('Outcome','Wait','Chưa rõ / xung đột',start_override=(912,443),via=[(1020,443),(1020,650)],default=True,label=[1035,540,165,35])
+    m.flow('Eligible','Stage','Đủ căn cứ hủy');m.flow('Eligible','Withdraw','Đề nghị rút',side1='t',side2='b',label=[1170,930,140,35])
+    m.flow('Eligible','Reject','Không đủ / sai quyền',side1='b',side2='t',default=True,label=[1170,1140,100,50])
+    m.flow('Stage','CancelPre','Chắc chắn chưa bàn giao')
+    m.flow('Stage','StopLookup','Đã bàn giao',side1='b',side2='t',via=[(1400,1110),(1500,1110),(1500,1510),(1400,1510)],label=[1420,1520,150,35])
+    m.flow('Stage','Await','Chưa rõ / đang bàn giao',start_override=(1388,1063),via=[(1280,1063),(1280,1430)],default=True,label=[1080,1360,185,35])
+    m.flow('PreResult','Work','Đã hủy nhất quán');m.flow('PreResult','Pending','Chưa rõ / bị chặn',side1='b',side2='t',default=True,label=[1920,1140,155,35])
+    m.flow('NeedSend','Source','Có kết quả để kiểm');m.flow('NeedSend','Send','Chưa gửi, đủ điều kiện',side1='b',side2='t',label=[1670,1720,170,35])
+    m.flow('NeedSend','Follow','Chưa rõ / chưa đủ để gửi',start_override=(1638,1643),side2='l',via=[(1530,1643),(1530,2230)],default=True,label=[1330,2110,185,35])
+    m.flow('Send','Source',side1='r',side2='b',via=[(1900,1830)])
+    m.flow('CarrierResult','Assess','Có nguồn để xét',side1='r',side2='l',via=[(2280,1630),(2280,2230)],label=[2295,2100,150,35])
+    m.flow('CarrierResult','NoStop','Không chặn được',side1='b',side2='t',label=[1960,1720,175,35])
+    m.flow('CarrierResult','Follow','Chưa rõ / trái nguồn / muộn',start_override=(2162,1643),side2='t',via=[(2250,1643),(2250,2130),(2150,2130)],default=True,label=[1960,2010,175,45])
+    m.flow('Assess','CloseOK',side1='r',side2='l',via=[(2530,2230),(2530,1630)])
+    m.flow('CloseOK','WriteAfter','Đủ');m.flow('CloseOK','Conditions','Chưa đủ / cần hậu mãi',side1='b',side2='t',default=True,label=[2670,1720,175,35])
+    m.flow('AfterSaved','AfterReply','Đã rõ');m.flow('AfterSaved','AfterPending','Chưa rõ / xung đột',side1='b',side2='t',default=True,label=[3170,1720,170,35])
+    external_label(m,'Eligible',[960,970,170,35])
+    return m
+
+
+BUILDERS={'PROC-007':[manual_inventory,inventory],'PROC-008':[manual_delivery,delivery],'PROC-009':[manual_cancellation,cancellation]}
 
 
 def main():

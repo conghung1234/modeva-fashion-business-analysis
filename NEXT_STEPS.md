@@ -1,6 +1,6 @@
 # Điểm tiếp tục
 
-Phase 1, Phase 2 và P03-01…03 đã đủ đầu ra/review nội bộ. **P03-04 đang thực hiện: PROC-007 đã push ee23a8b, PROC-008 có cặp BPMN/mô tả được kiểm; còn009 và review.** Người dùng yêu cầu làm từng phần, công bố đầy đủ nguồn/câu hỏi/transcript/tình huống theo prompt và DEC-027, ghi rõ mô phỏng, commit/push từng nhóm đã kiểm. Không rewrite lịch sử hoặc tự code trước gate Phase8.
+Phase 1, Phase 2 và P03-01…03 đã đủ đầu ra/review nội bộ. **P03-04 đang thực hiện: PROC-007 đã push ee23a8b, PROC-008 đã push9e0bad3, PROC-009 đủ cặp BPMN/mô tả được kiểm; còn review/đồng bộ cuối.** Người dùng yêu cầu làm từng phần, công bố đầy đủ nguồn/câu hỏi/transcript/tình huống theo prompt và DEC-027, ghi rõ mô phỏng, commit/push từng nhóm đã kiểm. Không rewrite lịch sử hoặc tự code trước gate Phase8.
 
 Đọc PROGRESS/TASKS/DECISION_LOG/ASSUMPTIONS/PROJECT_PLAN, Scope/BO, catalogue/MoSCoW/OQ/PP/OBS/CFX, bộ P03-01 và [review P03-02](docs/project-control/REVIEW_P03_02.md), [review P03-03](docs/project-control/REVIEW_P03_03.md). Kiểm Git để không làm lại phần đã xong. JSON process là nguồn sửa register/analysis; JSON context là nguồn sơ đồ context. File .bpmn là tài liệu chuẩn chỉnh sửa sơ đồ chi tiết; các bootstrap bảo vệ file có sẵn, không dùng --force để ghi đè ngoài ý muốn. Nguồn nền và PROC-001…003 không đổi trong P03-03; overview0.3 chỉ bổ sung actor/trace004…006 theo nguồn chi tiết có sẵn.
 
