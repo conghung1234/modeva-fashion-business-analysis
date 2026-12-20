@@ -15,6 +15,14 @@ Sổ gồm giả định quản lý thực thi, kinh doanh và lập kế hoạc
 
 ## Giả định kinh doanh dùng chung
 
+### Giới hạn fixture thiết kế P07-02
+
+| ID | Giả định thiết kế | Trạng thái / cách kiểm |
+|---|---|---|
+| ASM-UI01 |2 mẫu/5 SKU tổ hợp, giá và bảng đo trong prototype đủ minh họa chọn hàng/tìm/lọc; không là catalogue60 mẫu/240 SKU baseline hoặc seed database | MÔ PHỎNG. Có size hết/không bán/unknown; kiểm fixture bằng Chrome. Chưa đo coverage dữ liệu production hoặc performance |
+| ASM-UI02 | Email/password, maxlength input, ngưỡng giá và form địa chỉ đầy đủ là concept phục vụ bố cục | Proposed, chưa chốt identity/password/address contract hoặc OQ. Cần auth library/policy/nguồn hành chính hợp lệ và server validation trước code; không tự chọn OTP/TTL hoặc auto-merge |
+| ASM-UI03 | Ảnh thời trang AI riêng và CSS panel layout phù hợp hướng nhận diện MODEVA | Có prompt/nguồn/nhãn và xem ảnh/screenshot thực; không ảnh hàng bán thật, không research/brand approval hoặc bản quyền độc quyền. Usability với người thật Not Run |
+
 Ngày lập: 2026-12-19. Nguồn tất cả ASM-B là mô hình do người soạn xây dựng dựa bối cảnh prompt, không phải số liệu từ nguồn công khai. Khi tiếp tục Phase 2, dùng các giả định này để thiết kế câu hỏi; không đổi nhãn thành dữ liệu doanh nghiệp đã xác minh.
 
 | ID | Giá trị / giả định | Lý do, nhạy cảm và cách kiểm chứng trong tình huống thật |

@@ -1,5 +1,9 @@
 # Kế hoạch thực hiện MODEVA
 
+**Bàn giao mới nhất P07-02:** [6 màn khám phá/tài khoản low/high](docs/07-ui-ux-design/CUSTOMER_DISCOVERY.md), [prototype và screenshot gallery](designs/mockups/customer-discovery/README.md), [review](docs/project-control/REVIEW_P07_02.md).6 Screen Specifications,21 partial AC links/18 AC,40 screenshot Chrome và source/hash/viewport/state checks thực. Dùng Design System/ảnh AI riêng; là thiết kế mô phỏng Draft, chưa app/DB hoặc auth. A ac87a5d đã push/main khớp; B README/review/tracking sau kiểm. Tiếp P07-03 nhóm mua hàng/đơn khách khi được giao; wishlist/full collection/media manager vẫn hoãn. API P06-05/06 còn Planned, phải hoàn thành trước gate8/code. Các mục sau là snapshot lịch sử.
+
+## Lịch sử bàn giao tại P07-01
+
 **Bàn giao mới nhất P07-01:** [Design System/gallery](designs/design-system/README.md), [UX Foundation](docs/07-ui-ux-design/UX_FOUNDATION.md), [44 Screen ID Proposed](docs/07-ui-ux-design/SCREEN_REGISTER.md) và [review](docs/project-control/REVIEW_P07_01.md). Nhận diện/18 component/typography Việt/VNĐ/contrast và gallery responsive được kiểm có phạm vi;6 persona/3 journey refine, IA/flow gắn44 ID theo27 UC/31 core FR. A bb9e5f6/B30436ef đã push/main khớp; C review/tracking sau kiểm. Tiếp P07-02 wireframe/mockup nhóm khám phá/tài khoản khi được giao; API P06-05/06 còn Planned, phải hoàn thành trước gate/code. Chưa screen mockups/app/DB/deploy; lịch sử bên dưới không thay bàn giao hiện hành.
 
 Ngày cập nhật: 2026-12-20. Thực hiện theo bộ 76 phần đã chia; mỗi yêu cầu tiếp tục chỉ mở một phần. Phase 1 đủ hồ sơ/review nội bộ. [WBS](docs/01-project-initiation/WBS.md) và [Timeline](docs/01-project-initiation/PROJECT_TIMELINE.md): 976–1.580 giờ quy đổi trước dự phòng, cộng một lần 20%; không phải actual hoặc lịch người dùng đã cam kết. Ở công suất giả định 20 giờ hữu ích/tuần, toàn lịch tương đối 59–95 tuần gồm cả Phase 1; không coi đó là remaining kể từ hôm nay.

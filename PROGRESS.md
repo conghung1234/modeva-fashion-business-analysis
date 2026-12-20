@@ -1,5 +1,15 @@
 # Tiến độ MODEVA
 
+Ngày cập nhật: 2026-12-20. **P07-02 đủ đầu ra core/review nội bộ ở mức Designed-Draft-Proposed.** [Mở mockup HTML cục bộ](designs/mockups/customer-discovery/index.html), [wireframe](designs/wireframes/customer-discovery/index.html), [gallery screenshot](designs/mockups/customer-discovery/README.md), [6 Screen Specifications](docs/07-ui-ux-design/CUSTOMER_DISCOVERY.md), [review](docs/project-control/REVIEW_P07_02.md).
+
+6 màn SCR-001/002/003/008/009/010: trang chủ, tìm/lọc/sort/phân trang, chi tiết/size/SKU, đăng ký, đăng nhập và hồ sơ/địa chỉ. Có2 fidelity và desktop/tablet/mobile; ảnh AI riêng có nguồn/prompt/nhãn, sản phẩm/giá/hồ sơ mô phỏng. Form/preview không tạo tài khoản/phiên, ghi hồ sơ, thêm giỏ hoặc giữ tồn; chưa ứng dụng/API/DB/deploy.
+
+DOC-SPEC-108…114,21 Screen–AC links/18 AC với19 Partial-UI +2 Deferred-server và lý do từng dòng, mọi product Test Not Run. Register44 ID giữ nguyên:6 low/high Designed-Draft,38 Planned. Chrome thực kiểm60 layout tại320/390/768/1024/1440px,96 render states,40 screenshot, tương tác/bàn phím/form/SKU/no storage/external request; hash nguồn/ảnh trong evidence. Không full WCAG/usability/security/API acceptance.
+
+A [ac87a5d](https://github.com/conghung1234/modeva-fashion-commerce/commit/ac87a5d525944a1754e1db4245e8fff6e09db353) prototype/spec/assets/QA/register đã push riêng/main khớp; B README/review/tracking sau kiểm, hash cuối tra Git log/remote. Nguồn nghiệp vụ/quyền/MongoDB/UML cũ giữ nguyên; Activity1 final System, Sequence1 actor+4 BCE.24 OQ/RTM gap/NFR Blocked không đổi. Tiếp **P07-03** khi được giao, chưa tự thực hiện. API P06-05/06 vẫn Planned cần trước gate8/code.
+
+## Lịch sử tại P07-01
+
 Ngày cập nhật: 2026-12-20. **P07-01 đủ đầu ra/review nội bộ ở mức thiết kế Draft-Proposed.** [Mở gallery HTML cục bộ](designs/design-system/index.html), [preview](designs/design-system/previews/overview-desktop.png), [Design System](designs/design-system/DESIGN_SYSTEM.md), [UX Foundation](docs/07-ui-ux-design/UX_FOUNDATION.md), [Screen Register](docs/07-ui-ux-design/SCREEN_REGISTER.md), [review](docs/project-control/REVIEW_P07_01.md).
 
 Logo SVG/tọa độ gốc, token trắng-đen-kem, Be Vietnam Pro/Lora self-host với4 font file/2 OFL,18 nhóm component và14 cặp contrast đã kiểm. Gallery có form/select/SKU/quantity/pricing/table/badge/timeline/tabs/dialog/drawer và các trạng thái rõ; chỉ đổi mẫu cục bộ, không thực hiện đơn/tiền/kho. Chrome thực kiểm320/390/768/1024/1440 CSS px, control chính44px, font/VNĐ, form lỗi, quantity, tab bàn phím, modal focus/Escape/return, reduced-motion/skip/focus và không request ngoài. Đây không full WCAG hoặc product UX/UAT.

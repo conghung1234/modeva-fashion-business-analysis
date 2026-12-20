@@ -283,5 +283,15 @@ Bản ghi review/README/trạng thái là nhóm riêng sau hai nhóm nghiệp v�
 - [x] B DOC-SPEC-104/105,44 Screen ID Proposed,6 persona/3 journey refinement/IA và3 flow views gắn ID; namespace SCR và CSV candidate trace; push30436ef, main khớp.
 - [x] Kiểm source-view/grant/coverage/negative guards, gallery browser keyboard/modal/responsive/links, bảo toàn nguồn và regression phù hợp; xem review, không product Passed.
 - [x] C README/review/tiến độ/handoff đồng bộ và commit/push sau kiểm, hash cuối tra Git log/remote.
-- [ ] P07-02 khi được giao: wireframe/mockup khám phá/tài khoản theo core, Screen Specification/exact AC mapping và viewport/states; chưa thực hiện.
+- [x] P07-02 đã hoàn thành thiết kế core và partial AC trace theo mục riêng bên dưới; không product AC Passed.
 - [ ] API contracts P06-05/06 vẫn Planned; chưa gate8/code/app/DB hoặc deploy.
+
+## P07-02 — Hoàn thành wireframe/mockup khám phá và tài khoản
+
+- [x] A6 màn SCR-001/002/003/008/009/010 low/high fidelity; desktop/tablet/mobile,8 chế độ review gồm normal; dùng Design System/ảnh AI có prompt/nguồn/nhãn. Push ac87a5d, `main` đã khớp remote.
+- [x] DOC-SPEC-108…114,6 Screen Specifications đủ field/action/navigation/rule/validation/message/state/permission/FR;21 partial links tới18 AC, không server/product acceptance.
+- [x] Chrome thực kiểm60 layout/96 render states/40 screenshot; hành vi tìm/lọc/sort/trang/SKU/size dialog/quantity/form; source/screenshot hash; không storage/request ngoài hoặc false success.
+- [x] Register/CSV/source/footer sitemap phân biệt6 Designed-Draft và38 Planned; regression/source preservation, tài liệu và [review](docs/project-control/REVIEW_P07_02.md) được kiểm.
+- [x] B README/tiến độ/decision/assumption/handoff đồng bộ, commit/push sau kiểm; hash cuối tra Git log/remote.
+- [ ] P07-03 chỉ khi được giao: thiết kế nhóm mua hàng/đơn khách, giữ phạm vi core và phần hoãn; chưa thực hiện.
+- [ ] API P06-05/06/gate8, app/auth/API/DB/UAT/deploy còn Planned/Not Run.

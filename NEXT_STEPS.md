@@ -1,5 +1,28 @@
 # Điểm tiếp tục
 
+**Bàn giao hiện hành P07-02: đủ thiết kế core/review nội bộ Designed-Draft-Proposed.** [Mockup HTML](designs/mockups/customer-discovery/index.html), [wireframe](designs/wireframes/customer-discovery/index.html), [cách xem/screenshot/nguồn ảnh](designs/mockups/customer-discovery/README.md), [6 Screen Specifications](docs/07-ui-ux-design/CUSTOMER_DISCOVERY.md), [review](docs/project-control/REVIEW_P07_02.md). Tải repo và mở HTML local, không cần cài đặt/tài khoản. Chưa website live, app hoặc auth thật.
+
+SCR-001/002/003/008/009/010 có low/high responsive; trang chủ, tìm/lọc/sort/trang, chi tiết SKU/bảng size, đăng ký/đăng nhập và own profile/address.6 trong44 màn Designed-Draft,38 Planned; không route app.2 mẫu/5 SKU tổ hợp và ảnh AI có prompt/nguồn/nhãn, không thay giả định catalogue/seed database. Không fake cart/account/save success; form giữ DOM trong trang, không storage/HTTP/API/MongoDB.
+
+Nguồn/công cụ hiện hành:
+
+- `designs/mockups/customer-discovery/index.html`, `prototype.css`, `prototype.js`, asset AI gốc; entry low fidelity `designs/wireframes/customer-discovery/index.html` dùng chung renderer. Không sửa ảnh hoặc font/OFL nguồn để qua diff check.
+- `node scripts/customer_discovery_qa.cjs --write` rồi `--check` (Playwright/Chrome như README):60 layout/96 render states/40 screenshot và hành vi fixture thực, source/screenshot hashes. Chỉ design artifact QA, không product/permission/API/DB/usability Passed.
+- `docs/07-ui-ux-design/customer-discovery.json` → `python -X utf8 scripts/customer_discovery_pipeline.py --write` rồi `--check`:6 spec/21 links tới18 AC và overview/CSV, DOC-SPEC-108…114. Mỗi AC có coverage Partial-UI/Deferred-server và server dependency; Product Test Not Run. Không chuyển RTM toàn cục thành acceptance Passed.
+- `ux-model.json` → `ux_foundation_pipeline.py --check`:44 ID/27 UC/31 core FR/6 role,6 Designed-Draft có spec/preview thật và38 Planned. Giữ grant theo action/role/object/field; không hợp tất cả quyền của actor trên screen. Design System P07-01 tiếp tục dùng, không đổi nhận diện.
+
+**Phần tiếp P07-03 chỉ khi được giao (prompt34):** wireframe/mockup nhóm mua hàng và đơn khách theo core. Tái dùng SCR-004…007 và các Screen ID mua/đơn/policy còn Planned trong register; không renumber SCR-008…010 đã xong. Gồm giỏ/voucher/quote/checkout/thanh toán mock/kết quả/lịch sử-chi tiết-theo dõi đơn/hủy/đề nghị trả-hoàn/policy/liên hệ/giới thiệu theo phân bổ; full review/wishlist/exchange hoặc feature đã hoãn không tự bật. `designs/wireframes/customer-purchase/*`, `designs/mockups/customer-purchase/*`, `docs/07-ui-ux-design/screens/*`.
+
+Giữ thông tin đơn/tiền/giao và pending/unknown riêng; xem/giỏ chưa giữ hàng. Lỗi nguồn khác empty/0, COD Delivered khác đã thu và shop settled, hoàn pending vẫn giữ P trong C−Rf−P; không hứa miễn phí hoặc window/TTL tự đặt. Public chỉ availability; Q gồm R/A=Q−R, H/I ngoàiQ. Actual handoff/cancel cùng fence. Snapshot đơn cũ không bị profile đổi, Admin technical không tự business approval. Mỗi Activity1 final System và Sequence1 actor+2 Boundary+1 Control+1 Entity; không sửa UML chỉ để hợp UI.
+
+P06-05/06 API contracts vẫn Planned và cần trước gate8/code ứng dụng; thiết kế UI hiện Draft theo steering ưu tiên sớm giao diện, không giả prerequisites gốc/gate đã đạt.24 OQ8 partial/16 Open/0 Closed,15 nhánh RTM thiếu BRL trực tiếp/11 FR, FR-004 refinement, NFR010/011 Blocked giữ nguyên. Provider/Guest proof/identity/password/address/OTP/TTL/fees/window/rounding/authority/reviewer/timezone/cut-off vẫn có điều kiện.
+
+A ac87a5d đã push riêng và HEAD/remote main khớp; B README/review/tracking sau kiểm, hash cuối tra Git log/remote. Tiếp DOC-SPEC-115/SCR-045/DEC-101/CTRL-REVIEW-033/BRL-039/US-041/AC-121 khi có nội dung thật; chưa API/TC/CR chính thức. Quyền commit/push từng nhóm đã kiểm còn hiệu lực, không hỏi lại. Chưa app/auth/API/DB/seed/report query/transactions/races/ownership/UAT/deploy.
+
+> Tiếp tục P07-03, thiết kế wireframe/mockup nhóm mua hàng và quản lý đơn theo core; giữ Design System/Screen ID hiện có, ghi rõ mô phỏng và commit, push từng phần hoàn thành.
+
+## Lịch sử tại P07-01
+
 **Bàn giao hiện hành P07-01: đủ nền tảng UI/UX/Design System Draft-Proposed và review nội bộ.** [Gallery HTML](designs/design-system/index.html), [guide](designs/design-system/DESIGN_SYSTEM.md), [UX Foundation](docs/07-ui-ux-design/UX_FOUNDATION.md), [Screen Register](docs/07-ui-ux-design/SCREEN_REGISTER.md), [review](docs/project-control/REVIEW_P07_01.md). Clone/open HTML để xem offline, font lưu kèm; đây chỉ bộ mẫu tương tác, chưa website MODEVA được deploy.
 
 Nhận diện MODEVA — Fashion Commerce & Store Operations / Developer Intern +BA Intern; repository/origin/local hiện hành vẫn modeva-fashion-commerce. LogoSVG từ tọa độ M gấp nếp và wordmark Lora outline; trắng/đen/kem, Be Vietnam Pro cho UI/tiền vì Lora thiếu ₫.4 font file/2 OFL nguyên bản, manifest nguồn/blob/SHA-256 và Asset Credits.18 component contracts,14 cặp contrast Passed. Gallery không HTTP/API/storage/đơn/tiền/kho, chỉ sample form/SKU/quantity/tabs/dialog/drawer/status; Chrome evidence có scope riêng.
