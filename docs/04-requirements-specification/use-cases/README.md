@@ -5,7 +5,7 @@
 | Document ID | DOC-SPEC-009 |
 | Version / ngày | 0.2 / 2026-12-20 |
 | Phần / trạng thái | P04-03/04 / Draft/Proposed, mô phỏng phục vụ học tập |
-| Đã đặc tả | 21/27 UC theo phạm vi ưu tiên thiết kế core; không phải toàn Phase4 |
+| Đã đặc tả | 27/27 UC theo phạm vi ưu tiên thiết kế core; không phải toàn Phase4 |
 
 **Mô phỏng phục vụ học tập.** Đọc [ID conventions](../ID_CONVENTIONS.md), [SRS](../SRS.md), [FRD](../FRD.md), [quyền](../ROLE_PERMISSION_MATRIX.md), [data](../DATA_DICTIONARY.md) và process theo từng UC. Catalogue80 ID/priority/status/release/OQ không bị sửa để khớp UC. Nguồn chuẩn đặc tả là [use-cases.json](../use-cases.json); [pipeline](../../../scripts/use_case_pipeline.py) sinh/kiểm index và UC, không ứng dụng.
 
@@ -43,6 +43,12 @@
 | [UC-019 — Xét duyệt và hoàn tiền mô phỏng](UC-019.md) | Store Manager | FR-022 | Draft/Proposed; implementation Not Started; tests Not Run |
 | [UC-020 — Nhận kho và kiểm nhận hàng](UC-020.md) | Warehouse Staff, Store Manager | FR-023, FR-025, FR-028 | Draft/Proposed; implementation Not Started; tests Not Run |
 | [UC-021 — Kiểm kê và điều chỉnh tồn có kiểm soát](UC-021.md) | Warehouse Staff, Store Manager | FR-024, FR-025, FR-028 | Draft/Proposed; implementation Not Started; tests Not Run |
+| [UC-022 — Quản lý khuyến mãi và quy tắc áp dụng](UC-022.md) | Store Manager | FR-019, FR-017, FR-018, FR-041 | Draft/Proposed; implementation Not Started; tests Not Run |
+| [UC-023 — Đối soát giao dịch tiền và COD](UC-023.md) | Store Manager, Sales Staff | FR-026, FR-012, FR-013, FR-022, FR-028 | Draft/Proposed; implementation Not Started; tests Not Run |
+| [UC-024 — Xem báo cáo, dashboard và xuất dữ liệu](UC-024.md) | Store Manager, Sales Staff | FR-027, FR-037, FR-040 | Draft/Proposed; implementation Not Started; tests Not Run |
+| [UC-025 — Quản trị nhân viên và tập quyền](UC-025.md) | Admin, Store Manager | FR-030 | Draft/Proposed; implementation Not Started; tests Not Run |
+| [UC-026 — Bán hàng tại quầy dùng chung nguồn](UC-026.md) | Sales Staff, Store Manager | FR-011, FR-012, FR-003, FR-006, FR-010, FR-017, FR-018, FR-028 | Draft/Proposed; implementation Not Started; tests Not Run |
+| [UC-027 — Xử lý phản ánh tranh lệch giao nhận](UC-027.md) | Customer, Guest, Sales Staff, Store Manager | FR-032, FR-028 | Draft/Proposed; implementation Not Started; tests Not Run |
 
 ## Phần để sau theo yêu cầu đẩy nhanh tới thiết kế web
 
