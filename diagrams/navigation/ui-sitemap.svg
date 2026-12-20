@@ -1,0 +1,196 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2800" height="2580" viewBox="0 0 2800 2580"><title>MODEVA — UI Information Architecture</title><rect width="2800" height="2580" fill="white"/>
+<text x="1400.0" y="45.0" font-family="Segoe UI,sans-serif" font-size="31" font-weight="700" text-anchor="middle" dominant-baseline="central">MODEVA — Information Architecture /44 Screen ID Proposed</text>
+<text x="1400.0" y="90.0" font-family="Segoe UI,sans-serif" font-size="21" font-weight="400" text-anchor="middle" dominant-baseline="central">MÔ PHỎNG ·4 vùng chức năng +utilities · chưa44 màn dựng hoặc route triển khai</text>
+<rect x="1040.0" y="145.0" width="720" height="80" rx="8" fill="#ede5d8" stroke="black" stroke-width="2"/>
+<text x="1400.0" y="185.0" font-family="Segoe UI,sans-serif" font-size="24" font-weight="700" text-anchor="middle" dominant-baseline="central">MODEVA — Fashion Commerce &amp; Store Operations</text>
+<polyline points="1400,225 1400,270 350,270 350,315" fill="none" stroke="black" stroke-width="2"/>
+<rect x="40.0" y="315.0" width="620" height="80" rx="8" fill="#ede5d8" stroke="black" stroke-width="2"/>
+<text x="350" y="355.0" font-family="Segoe UI,sans-serif" font-size="25" font-weight="700" text-anchor="middle" dominant-baseline="central">Cửa hàng công khai</text>
+<polyline points="350,395 28,395 28,475 50,475" fill="none" stroke="black" stroke-width="2"/>
+<rect x="50.0" y="438.0" width="620" height="74" rx="5" fill="#ffffff" stroke="black" stroke-width="2"/>
+<text x="360" y="462.5" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">SCR-001 / page</text>
+<text x="360" y="487.5" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">Trang chủ</text>
+<polyline points="350,395 28,395 28,563 50,563" fill="none" stroke="black" stroke-width="2"/>
+<rect x="50.0" y="526.0" width="620" height="74" rx="5" fill="#ffffff" stroke="black" stroke-width="2"/>
+<text x="360" y="550.5" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">SCR-002 / page</text>
+<text x="360" y="575.5" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">Danh sách và tìm sản phẩm</text>
+<polyline points="350,395 28,395 28,651 50,651" fill="none" stroke="black" stroke-width="2"/>
+<rect x="50.0" y="614.0" width="620" height="74" rx="5" fill="#ffffff" stroke="black" stroke-width="2"/>
+<text x="360" y="638.5" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">SCR-003 / page</text>
+<text x="360" y="663.5" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">Chi tiết sản phẩm và SKU</text>
+<polyline points="350,395 28,395 28,739 50,739" fill="none" stroke="black" stroke-width="2"/>
+<rect x="50.0" y="702.0" width="620" height="74" rx="5" fill="#ffffff" stroke="black" stroke-width="2"/>
+<text x="360" y="726.5" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">SCR-008 / page</text>
+<text x="360" y="751.5" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">Đăng ký Customer</text>
+<polyline points="350,395 28,395 28,827 50,827" fill="none" stroke="black" stroke-width="2"/>
+<rect x="50.0" y="790.0" width="620" height="74" rx="5" fill="#ffffff" stroke="black" stroke-width="2"/>
+<text x="360" y="814.5" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">SCR-009 / page</text>
+<text x="360" y="839.5" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">Đăng nhập đúng phạm vi</text>
+<polyline points="350,395 28,395 28,915 50,915" fill="none" stroke="black" stroke-width="2"/>
+<rect x="50.0" y="878.0" width="620" height="74" rx="5" fill="#ffffff" stroke="black" stroke-width="2"/>
+<text x="360" y="902.5" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">SCR-043 / page</text>
+<text x="360" y="927.5" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">Chính sách, giới thiệu và liên hệ</text>
+<polyline points="1400,225 1400,270 1050,270 1050,315" fill="none" stroke="black" stroke-width="2"/>
+<rect x="740.0" y="315.0" width="620" height="80" rx="8" fill="#ede5d8" stroke="black" stroke-width="2"/>
+<text x="1050" y="355.0" font-family="Segoe UI,sans-serif" font-size="25" font-weight="700" text-anchor="middle" dominant-baseline="central">Không gian khách</text>
+<polyline points="1050,395 728,395 728,475 750,475" fill="none" stroke="black" stroke-width="2"/>
+<rect x="750.0" y="438.0" width="620" height="74" rx="5" fill="#ffffff" stroke="black" stroke-width="2"/>
+<text x="1060" y="462.5" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">SCR-004 / page</text>
+<text x="1060" y="487.5" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">Giỏ và báo giá core</text>
+<polyline points="1050,395 728,395 728,563 750,563" fill="none" stroke="black" stroke-width="2"/>
+<rect x="750.0" y="526.0" width="620" height="74" rx="5" fill="#ffffff" stroke="black" stroke-width="2"/>
+<text x="1060" y="550.5" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">SCR-005 / page</text>
+<text x="1060" y="575.5" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">Checkout và consent</text>
+<polyline points="1050,395 728,395 728,651 750,651" fill="none" stroke="black" stroke-width="2"/>
+<rect x="750.0" y="614.0" width="620" height="74" rx="5" fill="#ffffff" stroke="black" stroke-width="2"/>
+<text x="1060" y="638.5" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">SCR-006 / page</text>
+<text x="1060" y="663.5" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">Thanh toán online MOCK</text>
+<polyline points="1050,395 728,395 728,739 750,739" fill="none" stroke="black" stroke-width="2"/>
+<rect x="750.0" y="702.0" width="620" height="74" rx="5" fill="#ffffff" stroke="black" stroke-width="2"/>
+<text x="1060" y="726.5" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">SCR-007 / page</text>
+<text x="1060" y="751.5" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">Kết quả mua và tra ý định gốc</text>
+<polyline points="1050,395 728,395 728,827 750,827" fill="none" stroke="black" stroke-width="2"/>
+<rect x="750.0" y="790.0" width="620" height="74" rx="5" fill="#ffffff" stroke="black" stroke-width="2"/>
+<text x="1060" y="814.5" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">SCR-010 / page</text>
+<text x="1060" y="839.5" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">Hồ sơ và địa chỉ hiện hành</text>
+<polyline points="1050,395 728,395 728,915 750,915" fill="none" stroke="black" stroke-width="2"/>
+<rect x="750.0" y="878.0" width="620" height="74" rx="5" fill="#ffffff" stroke="black" stroke-width="2"/>
+<text x="1060" y="902.5" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">SCR-011 / page</text>
+<text x="1060" y="927.5" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">Lịch sử đơn own</text>
+<polyline points="1050,395 728,395 728,1003 750,1003" fill="none" stroke="black" stroke-width="2"/>
+<rect x="750.0" y="966.0" width="620" height="74" rx="5" fill="#ffffff" stroke="black" stroke-width="2"/>
+<text x="1060" y="990.5" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">SCR-012 / page</text>
+<text x="1060" y="1015.5" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">Chi tiết và timeline đơn</text>
+<polyline points="1050,395 728,395 728,1091 750,1091" fill="none" stroke="black" stroke-width="2"/>
+<rect x="750.0" y="1054.0" width="620" height="74" rx="5" fill="#ffffff" stroke="black" stroke-width="2"/>
+<text x="1060" y="1078.5" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">SCR-013 / dialog</text>
+<text x="1060" y="1103.5" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">Gửi yêu cầu hủy</text>
+<polyline points="1050,395 728,395 728,1179 750,1179" fill="none" stroke="black" stroke-width="2"/>
+<rect x="750.0" y="1142.0" width="620" height="74" rx="5" fill="#ffffff" stroke="black" stroke-width="2"/>
+<text x="1060" y="1166.5" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">SCR-014 / page</text>
+<text x="1060" y="1191.5" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">Gửi yêu cầu trả core</text>
+<polyline points="1050,395 728,395 728,1267 750,1267" fill="none" stroke="black" stroke-width="2"/>
+<rect x="750.0" y="1230.0" width="620" height="74" rx="5" fill="#ffffff" stroke="black" stroke-width="2"/>
+<text x="1060" y="1254.5" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">SCR-015 / page</text>
+<text x="1060" y="1279.5" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">Hồ sơ trả và việc còn</text>
+<polyline points="1050,395 728,395 728,1355 750,1355" fill="none" stroke="black" stroke-width="2"/>
+<rect x="750.0" y="1318.0" width="620" height="74" rx="5" fill="#ffffff" stroke="black" stroke-width="2"/>
+<text x="1060" y="1342.5" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">SCR-016 / dialog</text>
+<text x="1060" y="1367.5" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">Gửi đề nghị hoàn</text>
+<polyline points="1050,395 728,395 728,1443 750,1443" fill="none" stroke="black" stroke-width="2"/>
+<rect x="750.0" y="1406.0" width="620" height="74" rx="5" fill="#ffffff" stroke="black" stroke-width="2"/>
+<text x="1060" y="1430.5" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">SCR-017 / page</text>
+<text x="1060" y="1455.5" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">Phản ánh giao nhận</text>
+<polyline points="1400,225 1400,270 1750,270 1750,315" fill="none" stroke="black" stroke-width="2"/>
+<rect x="1440.0" y="315.0" width="620" height="80" rx="8" fill="#ede5d8" stroke="black" stroke-width="2"/>
+<text x="1750" y="355.0" font-family="Segoe UI,sans-serif" font-size="25" font-weight="700" text-anchor="middle" dominant-baseline="central">Vận hành theo nhiệm vụ</text>
+<polyline points="1750,395 1428,395 1428,475 1450,475" fill="none" stroke="black" stroke-width="2"/>
+<rect x="1450.0" y="438.0" width="620" height="74" rx="5" fill="#ffffff" stroke="black" stroke-width="2"/>
+<text x="1760" y="462.5" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">SCR-018 / page</text>
+<text x="1760" y="487.5" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">Hàng đợi theo nhiệm vụ</text>
+<polyline points="1750,395 1428,395 1428,563 1450,563" fill="none" stroke="black" stroke-width="2"/>
+<rect x="1450.0" y="526.0" width="620" height="74" rx="5" fill="#ffffff" stroke="black" stroke-width="2"/>
+<text x="1760" y="550.5" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">SCR-019 / page</text>
+<text x="1760" y="575.5" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">Tiếp nhận yêu cầu mua</text>
+<polyline points="1750,395 1428,395 1428,651 1450,651" fill="none" stroke="black" stroke-width="2"/>
+<rect x="1450.0" y="614.0" width="620" height="74" rx="5" fill="#ffffff" stroke="black" stroke-width="2"/>
+<text x="1760" y="638.5" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">SCR-020 / page</text>
+<text x="1760" y="663.5" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">Chi tiết đơn vận hành</text>
+<polyline points="1750,395 1428,395 1428,739 1450,739" fill="none" stroke="black" stroke-width="2"/>
+<rect x="1450.0" y="702.0" width="620" height="74" rx="5" fill="#ffffff" stroke="black" stroke-width="2"/>
+<text x="1760" y="726.5" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">SCR-021 / drawer</text>
+<text x="1760" y="751.5" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">Sửa đơn theo field và mốc</text>
+<polyline points="1750,395 1428,395 1428,827 1450,827" fill="none" stroke="black" stroke-width="2"/>
+<rect x="1450.0" y="790.0" width="620" height="74" rx="5" fill="#ffffff" stroke="black" stroke-width="2"/>
+<text x="1760" y="814.5" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">SCR-022 / page</text>
+<text x="1760" y="839.5" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">Soạn và bàn giao</text>
+<polyline points="1750,395 1428,395 1428,915 1450,915" fill="none" stroke="black" stroke-width="2"/>
+<rect x="1450.0" y="878.0" width="620" height="74" rx="5" fill="#ffffff" stroke="black" stroke-width="2"/>
+<text x="1760" y="902.5" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">SCR-023 / page</text>
+<text x="1760" y="927.5" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">Bán tại quầy</text>
+<polyline points="1750,395 1428,395 1428,1003 1450,1003" fill="none" stroke="black" stroke-width="2"/>
+<rect x="1450.0" y="966.0" width="620" height="74" rx="5" fill="#ffffff" stroke="black" stroke-width="2"/>
+<text x="1760" y="990.5" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">SCR-024 / page</text>
+<text x="1760" y="1015.5" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">Xét hủy và handoff</text>
+<polyline points="1750,395 1428,395 1428,1091 1450,1091" fill="none" stroke="black" stroke-width="2"/>
+<rect x="1450.0" y="1054.0" width="620" height="74" rx="5" fill="#ffffff" stroke="black" stroke-width="2"/>
+<text x="1760" y="1078.5" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">SCR-025 / page</text>
+<text x="1760" y="1103.5" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">Tra tồn và lịch sử SKU</text>
+<polyline points="1750,395 1428,395 1428,1179 1450,1179" fill="none" stroke="black" stroke-width="2"/>
+<rect x="1450.0" y="1142.0" width="620" height="74" rx="5" fill="#ffffff" stroke="black" stroke-width="2"/>
+<text x="1760" y="1166.5" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">SCR-026 / page</text>
+<text x="1760" y="1191.5" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">Danh sách phiếu nhận</text>
+<polyline points="1750,395 1428,395 1428,1267 1450,1267" fill="none" stroke="black" stroke-width="2"/>
+<rect x="1450.0" y="1230.0" width="620" height="74" rx="5" fill="#ffffff" stroke="black" stroke-width="2"/>
+<text x="1760" y="1254.5" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">SCR-027 / page</text>
+<text x="1760" y="1279.5" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">Kiểm nhận và nhập hàng</text>
+<polyline points="1750,395 1428,395 1428,1355 1450,1355" fill="none" stroke="black" stroke-width="2"/>
+<rect x="1450.0" y="1318.0" width="620" height="74" rx="5" fill="#ffffff" stroke="black" stroke-width="2"/>
+<text x="1760" y="1342.5" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">SCR-028 / page</text>
+<text x="1760" y="1367.5" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">Nhận kiểm hàng trả</text>
+<polyline points="1750,395 1428,395 1428,1443 1450,1443" fill="none" stroke="black" stroke-width="2"/>
+<rect x="1450.0" y="1406.0" width="620" height="74" rx="5" fill="#ffffff" stroke="black" stroke-width="2"/>
+<text x="1760" y="1430.5" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">SCR-029 / page</text>
+<text x="1760" y="1455.5" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">Kiểm kê theo mốc</text>
+<polyline points="1750,395 1428,395 1428,1531 1450,1531" fill="none" stroke="black" stroke-width="2"/>
+<rect x="1450.0" y="1494.0" width="620" height="74" rx="5" fill="#ffffff" stroke="black" stroke-width="2"/>
+<text x="1760" y="1518.5" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">SCR-030 / page</text>
+<text x="1760" y="1543.5" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">Hồ sơ điều chỉnh tồn</text>
+<polyline points="1750,395 1428,395 1428,1619 1450,1619" fill="none" stroke="black" stroke-width="2"/>
+<rect x="1450.0" y="1582.0" width="620" height="74" rx="5" fill="#ffffff" stroke="black" stroke-width="2"/>
+<text x="1760" y="1606.5" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">SCR-031 / page</text>
+<text x="1760" y="1631.5" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">Xét điều kiện trả</text>
+<polyline points="1750,395 1428,395 1428,1707 1450,1707" fill="none" stroke="black" stroke-width="2"/>
+<rect x="1450.0" y="1670.0" width="620" height="74" rx="5" fill="#ffffff" stroke="black" stroke-width="2"/>
+<text x="1760" y="1694.5" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">SCR-032 / page</text>
+<text x="1760" y="1719.5" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">Xét duyệt đề nghị hoàn</text>
+<polyline points="1750,395 1428,395 1428,1795 1450,1795" fill="none" stroke="black" stroke-width="2"/>
+<rect x="1450.0" y="1758.0" width="620" height="74" rx="5" fill="#ffffff" stroke="black" stroke-width="2"/>
+<text x="1760" y="1782.5" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">SCR-033 / page</text>
+<text x="1760" y="1807.5" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">Thực hiện và tra hoàn MOCK</text>
+<polyline points="1750,395 1428,395 1428,1883 1450,1883" fill="none" stroke="black" stroke-width="2"/>
+<rect x="1450.0" y="1846.0" width="620" height="74" rx="5" fill="#ffffff" stroke="black" stroke-width="2"/>
+<text x="1760" y="1870.5" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">SCR-034 / page</text>
+<text x="1760" y="1895.5" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">Đối soát tiền và COD</text>
+<polyline points="1750,395 1428,395 1428,1971 1450,1971" fill="none" stroke="black" stroke-width="2"/>
+<rect x="1450.0" y="1934.0" width="620" height="74" rx="5" fill="#ffffff" stroke="black" stroke-width="2"/>
+<text x="1760" y="1958.5" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">SCR-035 / page</text>
+<text x="1760" y="1983.5" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">Thống kê và báo cáo core</text>
+<polyline points="1750,395 1428,395 1428,2059 1450,2059" fill="none" stroke="black" stroke-width="2"/>
+<rect x="1450.0" y="2022.0" width="620" height="74" rx="5" fill="#ffffff" stroke="black" stroke-width="2"/>
+<text x="1760" y="2046.5" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">SCR-036 / page</text>
+<text x="1760" y="2071.5" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">Dòng nguồn của chỉ số</text>
+<polyline points="1750,395 1428,395 1428,2147 1450,2147" fill="none" stroke="black" stroke-width="2"/>
+<rect x="1450.0" y="2110.0" width="620" height="74" rx="5" fill="#ffffff" stroke="black" stroke-width="2"/>
+<text x="1760" y="2134.5" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">SCR-037 / page</text>
+<text x="1760" y="2159.5" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">Chương trình và mã core</text>
+<polyline points="1750,395 1428,395 1428,2235 1450,2235" fill="none" stroke="black" stroke-width="2"/>
+<rect x="1450.0" y="2198.0" width="620" height="74" rx="5" fill="#ffffff" stroke="black" stroke-width="2"/>
+<text x="1760" y="2222.5" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">SCR-038 / page</text>
+<text x="1760" y="2247.5" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">Catalogue và SKU</text>
+<polyline points="1400,225 1400,270 2450,270 2450,315" fill="none" stroke="black" stroke-width="2"/>
+<rect x="2140.0" y="315.0" width="620" height="80" rx="8" fill="#ede5d8" stroke="black" stroke-width="2"/>
+<text x="2450" y="355.0" font-family="Segoe UI,sans-serif" font-size="25" font-weight="700" text-anchor="middle" dominant-baseline="central">Quản trị kỹ thuật</text>
+<polyline points="2450,395 2128,395 2128,475 2150,475" fill="none" stroke="black" stroke-width="2"/>
+<rect x="2150.0" y="438.0" width="620" height="74" rx="5" fill="#ffffff" stroke="black" stroke-width="2"/>
+<text x="2460" y="462.5" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">SCR-039 / page</text>
+<text x="2460" y="487.5" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">Nhân viên và tài khoản</text>
+<polyline points="2450,395 2128,395 2128,563 2150,563" fill="none" stroke="black" stroke-width="2"/>
+<rect x="2150.0" y="526.0" width="620" height="74" rx="5" fill="#ffffff" stroke="black" stroke-width="2"/>
+<text x="2460" y="550.5" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">SCR-040 / page</text>
+<text x="2460" y="575.5" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">Tập quyền và phiên bản grant</text>
+<polyline points="2450,395 2128,395 2128,651 2150,651" fill="none" stroke="black" stroke-width="2"/>
+<rect x="2150.0" y="614.0" width="620" height="74" rx="5" fill="#ffffff" stroke="black" stroke-width="2"/>
+<text x="2460" y="638.5" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">SCR-041 / page</text>
+<text x="2460" y="663.5" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">Audit theo phạm vi</text>
+<text x="2450" y="900.0" font-family="Segoe UI,sans-serif" font-size="24" font-weight="700" text-anchor="middle" dominant-baseline="central">Utilities dùng chung</text>
+<rect x="2140.0" y="970.0" width="620" height="100" rx="5" fill="#f7f5f0" stroke="black" stroke-width="2"/>
+<text x="2450" y="1007.5" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">SCR-042 / state_page</text>
+<text x="2450" y="1032.5" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">Không đủ quyền hoặc phiên hết hiệu lực</text>
+<rect x="2140.0" y="1150.0" width="620" height="100" rx="5" fill="#f7f5f0" stroke="black" stroke-width="2"/>
+<text x="2450" y="1187.5" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">SCR-044 / dialog</text>
+<text x="2450" y="1212.5" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">Thoát phiên hiện tại</text>
+<text x="1400.0" y="2406.0" font-family="Segoe UI,sans-serif" font-size="21" font-weight="400" text-anchor="middle" dominant-baseline="central">Một screen chỉ cung cấp action/field đúng actor; các role của screen không được hợp thành mọi quyền.</text>
+<text x="1400.0" y="2434.0" font-family="Segoe UI,sans-serif" font-size="21" font-weight="400" text-anchor="middle" dominant-baseline="central">Mọi page/dialog/drawer/state page đã có ID, nhưng wireframe/mockup/implementation vẫn Planned/Not Started.</text>
+<text x="1400.0" y="2510.0" font-family="Segoe UI,sans-serif" font-size="20" font-weight="400" text-anchor="middle" dominant-baseline="central">Nguồn ux-model.json · xem Screen Register để đọc fields/validation/states/permission/trace.</text>
+</svg>

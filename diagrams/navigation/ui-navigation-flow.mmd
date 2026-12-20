@@ -1,0 +1,20 @@
+%% Design only: generated from system-navigation.json
+flowchart TB
+  entry --> classify
+  classify -->|"Cần proof"| identity
+  classify -->|"Public"| public
+  identity -->|"Proof hợp lệ"| guard
+  identity -->|"Thiếu/hết hiệu lực"| denied
+  guard -->|"Đủ điều kiện"| workspace
+  guard -->|"Không đủ / policy thiếu"| denied
+  workspace -->|"Read / mutation có guard"| known
+  known -->|"Chưa rõ: giữ tham chiếu"| pending
+  entry["URL/menu theo Screen Register"]
+  classify["Public: SCR-001…003/043"]
+  identity["Phiên/proof: SCR-009/005"]
+  public["Cửa hàng: SCR-001…003/043"]
+  guard["Tái kiểm action/object/field/mốc"]
+  denied["Deny/phiên hết: SCR-042"]
+  workspace["Khách / vận hành / kỹ thuật"]
+  known["Kết quả có nguồn và đúng scope"]
+  pending["Pending tại màn có quyền / intent cũ"]

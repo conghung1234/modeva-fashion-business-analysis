@@ -8,6 +8,10 @@
 
 # Preserve third-party license bytes, including upstream trailing spaces.
 designs/design-system/assets/fonts/*-OFL.txt -text whitespace=-blank-at-eol
+designs/design-system/*.html text eol=lf
+designs/design-system/*.css text eol=lf
+designs/design-system/*.js text eol=lf
+designs/design-system/assets/fonts/*.ttf binary
 *.drawio text eol=lf
 *.bpmn text eol=lf
 *.docx binary

@@ -1,0 +1,76 @@
+%% Proposed example Screen paths, not state transitions
+flowchart LR
+  subgraph buy["Khách mua lần đầu"]
+    buy_0["SCR-002 / Danh sách và tìm sản phẩm"]
+    buy_1["SCR-003 / Chi tiết sản phẩm và SKU"]
+    buy_0 --> buy_1
+    buy_2["SCR-004 / Giỏ và báo giá core"]
+    buy_1 --> buy_2
+    buy_3["SCR-005 / Checkout và consent"]
+    buy_2 --> buy_3
+    buy_4["SCR-006 / Thanh toán online MOCK"]
+    buy_3 --> buy_4
+    buy_5["SCR-007 / Kết quả mua và tra ý định gốc"]
+    buy_4 --> buy_5
+  end
+  subgraph after["Khách theo dõi / trả core"]
+    after_0["SCR-011 / Lịch sử đơn own"]
+    after_1["SCR-012 / Chi tiết và timeline đơn"]
+    after_0 --> after_1
+    after_2["SCR-014 / Gửi yêu cầu trả core"]
+    after_1 --> after_2
+    after_3["SCR-015 / Hồ sơ trả và việc còn"]
+    after_2 --> after_3
+    after_4["SCR-016 / Gửi đề nghị hoàn"]
+    after_3 --> after_4
+  end
+  subgraph sales["Bán hàng / xử lý đơn"]
+    sales_0["SCR-018 / Hàng đợi theo nhiệm vụ"]
+    sales_1["SCR-019 / Tiếp nhận yêu cầu mua"]
+    sales_0 --> sales_1
+    sales_2["SCR-020 / Chi tiết đơn vận hành"]
+    sales_1 --> sales_2
+    sales_3["SCR-021 / Sửa đơn theo field và mốc"]
+    sales_2 --> sales_3
+    sales_4["SCR-020 / Chi tiết đơn vận hành"]
+    sales_3 --> sales_4
+    sales_5["SCR-022 / Soạn và bàn giao"]
+    sales_4 --> sales_5
+  end
+  subgraph warehouse["Kho / kiểm nhận / tồn"]
+    warehouse_0["SCR-018 / Hàng đợi theo nhiệm vụ"]
+    warehouse_1["SCR-026 / Danh sách phiếu nhận"]
+    warehouse_0 --> warehouse_1
+    warehouse_2["SCR-027 / Kiểm nhận và nhập hàng"]
+    warehouse_1 --> warehouse_2
+    warehouse_3["SCR-025 / Tra tồn và lịch sử SKU"]
+    warehouse_2 --> warehouse_3
+    warehouse_4["SCR-029 / Kiểm kê theo mốc"]
+    warehouse_3 --> warehouse_4
+    warehouse_5["SCR-030 / Hồ sơ điều chỉnh tồn"]
+    warehouse_4 --> warehouse_5
+  end
+  subgraph manager["Quản lý / tiền / báo cáo"]
+    manager_0["SCR-031 / Xét điều kiện trả"]
+    manager_1["SCR-032 / Xét duyệt đề nghị hoàn"]
+    manager_0 --> manager_1
+    manager_2["SCR-033 / Thực hiện và tra hoàn MOCK"]
+    manager_1 --> manager_2
+    manager_3["SCR-034 / Đối soát tiền và COD"]
+    manager_2 --> manager_3
+    manager_4["SCR-035 / Thống kê và báo cáo core"]
+    manager_3 --> manager_4
+    manager_5["SCR-036 / Dòng nguồn của chỉ số"]
+    manager_4 --> manager_5
+  end
+  subgraph technical["Kỹ thuật / phiên / audit"]
+    technical_0["SCR-039 / Nhân viên và tài khoản"]
+    technical_1["SCR-040 / Tập quyền và phiên bản grant"]
+    technical_0 --> technical_1
+    technical_2["SCR-041 / Audit theo phạm vi"]
+    technical_1 --> technical_2
+    technical_3["SCR-044 / Thoát phiên hiện tại"]
+    technical_2 --> technical_3
+    technical_4["SCR-009 / Đăng nhập đúng phạm vi"]
+    technical_3 --> technical_4
+  end

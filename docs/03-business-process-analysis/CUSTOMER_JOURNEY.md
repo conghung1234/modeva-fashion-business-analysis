@@ -71,3 +71,15 @@ AS-IS là cách đáp ứng bằng quầy/tin nhắn/phiếu/Excel trong kịch 
 Các điểm cần thử: chọn đúng mẫu, hiểu tổng/giữ hàng, xác nhận địa chỉ, tra kết quả chưa rõ, biết đầu mối và hiểu lựa chọn hậu mãi. Dùng thông tin đúng nhu cầu thay thuật ngữ triển khai; không bắt khách hiểu callback/idempotency hoặc tự giải quyết đối soát nội bộ. Tác vụ phía sau phải có owner/quyền/source để lời giải thích phía trước có căn cứ.
 
 Chưa có prototype, người dùng thật hoặc kết quả thử. Điều kiện thử/khả năng tiếp cận/thời gian vẫn OQ-015/021; ngưỡng/SLA/policy không được chốt bằng journey. Không thay80 requirement/MoSCoW/24 OQ hoặc tuyên bố đạt BO. BPMN chi tiết và UAT sản phẩm Not Run.
+
+<!-- p07-journey-refinement:start -->
+
+## P07-01 — Journey sang Screen ID (mô phỏng)
+
+Giữ nguyên nội dung/nguồn Phase3 phía trên. Đây là refinement thiết kế Proposed, chưa nghiên cứu hoặc đo tác vụ thật; không đổi headcount/policy hoặc coi gallery là sản phẩm. [UX Foundation](../07-ui-ux-design/UX_FOUNDATION.md), [Screen Register](../07-ui-ux-design/SCREEN_REGISTER.md).
+
+- CJ-001: Chọn SKU→xem tổng/consent→mock→tra kết quả. Mất phản hồi vẫn tra own intent khi chưa biết Order ID, không thu/tạo đơn mới. [SCR-002](../07-ui-ux-design/SCREEN_REGISTER.md#scr-002), [SCR-003](../07-ui-ux-design/SCREEN_REGISTER.md#scr-003), [SCR-004](../07-ui-ux-design/SCREEN_REGISTER.md#scr-004), [SCR-005](../07-ui-ux-design/SCREEN_REGISTER.md#scr-005), [SCR-006](../07-ui-ux-design/SCREEN_REGISTER.md#scr-006), [SCR-007](../07-ui-ux-design/SCREEN_REGISTER.md#scr-007), [SCR-012](../07-ui-ux-design/SCREEN_REGISTER.md#scr-012), [SCR-017](../07-ui-ux-design/SCREEN_REGISTER.md#scr-017), [SCR-043](../07-ui-ux-design/SCREEN_REGISTER.md#scr-043).
+- CJ-002: Quầy250.000đ trong caA không ép account hoặc duyệt mọi sửa nhỏ. CaB tranh chiếc cuối dùng cùng nguồn cam kết, không ưu tiên quầy. [SCR-023](../07-ui-ux-design/SCREEN_REGISTER.md#scr-023), [SCR-025](../07-ui-ux-design/SCREEN_REGISTER.md#scr-025), [SCR-020](../07-ui-ux-design/SCREEN_REGISTER.md#scr-020), [SCR-022](../07-ui-ux-design/SCREEN_REGISTER.md#scr-022), [SCR-034](../07-ui-ux-design/SCREEN_REGISTER.md#scr-034).
+- CJ-003: M→L hết: ghi nhu cầu/lựa chọn, nhận/kiểm và xét theo policy. Core không có workflow đổi đầy đủ hoặc thu chênh tự động. [SCR-012](../07-ui-ux-design/SCREEN_REGISTER.md#scr-012), [SCR-014](../07-ui-ux-design/SCREEN_REGISTER.md#scr-014), [SCR-015](../07-ui-ux-design/SCREEN_REGISTER.md#scr-015), [SCR-028](../07-ui-ux-design/SCREEN_REGISTER.md#scr-028), [SCR-031](../07-ui-ux-design/SCREEN_REGISTER.md#scr-031), [SCR-016](../07-ui-ux-design/SCREEN_REGISTER.md#scr-016), [SCR-032](../07-ui-ux-design/SCREEN_REGISTER.md#scr-032), [SCR-033](../07-ui-ux-design/SCREEN_REGISTER.md#scr-033).
+
+<!-- p07-journey-refinement:end -->

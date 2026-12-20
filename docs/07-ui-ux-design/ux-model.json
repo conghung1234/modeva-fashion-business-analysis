@@ -1,0 +1,2390 @@
+{
+  "version": "0.1",
+  "evidence_type": "Simulated",
+  "status": "Draft-Proposed",
+  "prerequisite_override": "User prioritized P07-01 after P06-04; P06-05/06 API remain Planned. Concept only; not gate-approved.",
+  "screens": [
+    {
+      "id": "SCR-001",
+      "name": "Trang chủ",
+      "area": "public",
+      "kind": "page",
+      "uc": [
+        "UC-005"
+      ],
+      "fr": [
+        "FR-002",
+        "FR-031"
+      ],
+      "roles": [
+        "Guest",
+        "Customer",
+        "Admin",
+        "Store Manager",
+        "Sales Staff",
+        "Warehouse Staff"
+      ],
+      "actions": [
+        "catalogue.read_public"
+      ],
+      "purpose": "Trang chủ trong phạm vi được cấp; chưa triển khai màn hình.",
+      "components_fields": "Điều hướng, nhóm sản phẩm công bố, chính sách/liên hệ",
+      "validation": "Chỉ nội dung công bố có nguồn; không bịa giá/tồn/ảnh",
+      "buttons": [
+        "Khám phá sản phẩm",
+        "Xem chính sách"
+      ],
+      "next": [
+        "SCR-002",
+        "SCR-003",
+        "SCR-009",
+        "SCR-043"
+      ],
+      "states": {
+        "loading": "Đang đọc dữ liệu/căn cứ, chưa báo đã thực hiện.",
+        "empty": "Chỉ dùng Empty sau khi đọc thành công xác minh tập rỗng; form chưa nhập là draft, không kết luận dữ liệu nghiệp vụ bằng0.",
+        "error": "Chưa đọc/ghi được kết quả đủ căn cứ; giữ input an toàn và tham chiếu gốc.",
+        "permission": "Không đủ quyền/điều kiện cho action này; chỉ trả DTO có scope.",
+        "conflict": "Bản hoặc nội dung đã đổi. Xem lại trước khi xác nhận.",
+        "pending": "Kết quả chưa rõ. Giữ tham chiếu để tra; không tạo tác động mới."
+      },
+      "design_status": "Registered / Draft-Proposed",
+      "wireframe": "Planned",
+      "mockup": "Planned",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "id": "SCR-002",
+      "name": "Danh sách và tìm sản phẩm",
+      "area": "public",
+      "kind": "page",
+      "uc": [
+        "UC-005",
+        "UC-006"
+      ],
+      "fr": [
+        "FR-002"
+      ],
+      "roles": [
+        "Guest",
+        "Customer",
+        "Admin",
+        "Store Manager",
+        "Sales Staff",
+        "Warehouse Staff"
+      ],
+      "actions": [
+        "catalogue.read_public"
+      ],
+      "purpose": "Danh sách và tìm sản phẩm trong phạm vi được cấp; chưa triển khai màn hình.",
+      "components_fields": "Từ khóa, filter danh mục/giá/size/màu, sort, kết quả/phân trang",
+      "validation": "Query lỗi khác rỗng; giữ filter/sort và không dùng A từ nguồn thiếu",
+      "buttons": [
+        "Lọc",
+        "Xóa bộ lọc",
+        "Xem chi tiết"
+      ],
+      "next": [
+        "SCR-001",
+        "SCR-003",
+        "SCR-004"
+      ],
+      "states": {
+        "loading": "Đang đọc dữ liệu/căn cứ, chưa báo đã thực hiện.",
+        "empty": "Chỉ dùng Empty sau khi đọc thành công xác minh tập rỗng; form chưa nhập là draft, không kết luận dữ liệu nghiệp vụ bằng0.",
+        "error": "Chưa đọc/ghi được kết quả đủ căn cứ; giữ input an toàn và tham chiếu gốc.",
+        "permission": "Không đủ quyền/điều kiện cho action này; chỉ trả DTO có scope.",
+        "conflict": "Bản hoặc nội dung đã đổi. Xem lại trước khi xác nhận.",
+        "pending": "Kết quả chưa rõ. Giữ tham chiếu để tra; không tạo tác động mới."
+      },
+      "design_status": "Registered / Draft-Proposed",
+      "wireframe": "Planned",
+      "mockup": "Planned",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "id": "SCR-003",
+      "name": "Chi tiết sản phẩm và SKU",
+      "area": "public",
+      "kind": "page",
+      "uc": [
+        "UC-007"
+      ],
+      "fr": [
+        "FR-002",
+        "FR-003"
+      ],
+      "roles": [
+        "Guest",
+        "Customer",
+        "Admin",
+        "Store Manager",
+        "Sales Staff",
+        "Warehouse Staff"
+      ],
+      "actions": [
+        "catalogue.read_public",
+        "stock.query_public"
+      ],
+      "purpose": "Chi tiết sản phẩm và SKU trong phạm vi được cấp; chưa triển khai màn hình.",
+      "components_fields": "Ảnh có quyền, guide theo mẫu, size/màu, lượng, availability công khai",
+      "validation": "Chỉ tổ hợp thực bán; hết khác chưa rõ; không raw Q/R/H/I",
+      "buttons": [
+        "Chọn size/màu",
+        "Xem hướng dẫn size",
+        "Tới giỏ"
+      ],
+      "next": [
+        "SCR-002",
+        "SCR-004",
+        "SCR-043"
+      ],
+      "states": {
+        "loading": "Đang đọc dữ liệu/căn cứ, chưa báo đã thực hiện.",
+        "empty": "Chỉ dùng Empty sau khi đọc thành công xác minh tập rỗng; form chưa nhập là draft, không kết luận dữ liệu nghiệp vụ bằng0.",
+        "error": "Chưa đọc/ghi được kết quả đủ căn cứ; giữ input an toàn và tham chiếu gốc.",
+        "permission": "Không đủ quyền/điều kiện cho action này; chỉ trả DTO có scope.",
+        "conflict": "Bản hoặc nội dung đã đổi. Xem lại trước khi xác nhận.",
+        "pending": "Kết quả chưa rõ. Giữ tham chiếu để tra; không tạo tác động mới."
+      },
+      "design_status": "Registered / Draft-Proposed",
+      "wireframe": "Planned",
+      "mockup": "Planned",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "id": "SCR-004",
+      "name": "Giỏ và báo giá core",
+      "area": "account",
+      "kind": "page",
+      "uc": [
+        "UC-008",
+        "UC-009"
+      ],
+      "fr": [
+        "FR-008",
+        "FR-017",
+        "FR-018"
+      ],
+      "roles": [
+        "Guest",
+        "Customer"
+      ],
+      "actions": [
+        "cart.edit_own",
+        "price.preview"
+      ],
+      "purpose": "Giỏ và báo giá core trong phạm vi được cấp; chưa triển khai màn hình.",
+      "components_fields": "Dòng SKU/lượng đích, mã core, breakdown dự kiến, nhắc chưa giữ",
+      "validation": "Retry không cộng lượng; mã không hợp lệ có lý do; query giá lỗi không làm mất giỏ đã lưu",
+      "buttons": [
+        "Cập nhật lượng",
+        "Bỏ dòng",
+        "Xem lại tổng",
+        "Tới checkout"
+      ],
+      "next": [
+        "SCR-003",
+        "SCR-005"
+      ],
+      "states": {
+        "loading": "Đang đọc dữ liệu/căn cứ, chưa báo đã thực hiện.",
+        "empty": "Giỏ không có dòng hàng sau khi đọc giỏ own thành công; query lỗi không xóa giỏ đã lưu.",
+        "error": "Chưa đọc/ghi được kết quả đủ căn cứ; giữ input an toàn và tham chiếu gốc.",
+        "permission": "Không đủ quyền/điều kiện cho action này; chỉ trả DTO có scope.",
+        "conflict": "Bản hoặc nội dung đã đổi. Xem lại trước khi xác nhận.",
+        "pending": "Kết quả chưa rõ. Giữ tham chiếu để tra; không tạo tác động mới."
+      },
+      "design_status": "Registered / Draft-Proposed",
+      "wireframe": "Planned",
+      "mockup": "Planned",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "id": "SCR-005",
+      "name": "Checkout và consent",
+      "area": "account",
+      "kind": "page",
+      "uc": [
+        "UC-010"
+      ],
+      "fr": [
+        "FR-006",
+        "FR-009",
+        "FR-010",
+        "FR-012",
+        "FR-013",
+        "FR-017",
+        "FR-018"
+      ],
+      "roles": [
+        "Guest",
+        "Customer"
+      ],
+      "actions": [
+        "checkout.submit",
+        "order.create"
+      ],
+      "purpose": "Checkout và consent trong phạm vi được cấp; chưa triển khai màn hình.",
+      "components_fields": "Giao/nhận, địa chỉ hiện tại, phương thức tiền, tổng cuối/bản/consent",
+      "validation": "Thiếu proof/policy/fee/rounding thì chờ; kiểm lại toàn SKU/quota/giá; giá đổi xin consent mới",
+      "buttons": [
+        "Xem lại tổng",
+        "Xác nhận đặt hàng"
+      ],
+      "next": [
+        "SCR-004",
+        "SCR-006",
+        "SCR-007",
+        "SCR-009"
+      ],
+      "states": {
+        "loading": "Đang đọc dữ liệu/căn cứ, chưa báo đã thực hiện.",
+        "empty": "Chỉ dùng Empty sau khi đọc thành công xác minh tập rỗng; form chưa nhập là draft, không kết luận dữ liệu nghiệp vụ bằng0.",
+        "error": "Chưa đọc/ghi được kết quả đủ căn cứ; giữ input an toàn và tham chiếu gốc.",
+        "permission": "Không đủ quyền/điều kiện cho action này; chỉ trả DTO có scope.",
+        "conflict": "Bản hoặc nội dung đã đổi. Xem lại trước khi xác nhận.",
+        "pending": "Kết quả chưa rõ. Giữ tham chiếu để tra; không tạo tác động mới."
+      },
+      "design_status": "Registered / Draft-Proposed",
+      "wireframe": "Planned",
+      "mockup": "Planned",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "id": "SCR-006",
+      "name": "Thanh toán online MOCK",
+      "area": "account",
+      "kind": "page",
+      "uc": [
+        "UC-011"
+      ],
+      "fr": [
+        "FR-013",
+        "FR-028"
+      ],
+      "roles": [
+        "Guest",
+        "Customer"
+      ],
+      "actions": [
+        "payment.start_online_mock"
+      ],
+      "purpose": "Thanh toán online MOCK trong phạm vi được cấp; chưa triển khai màn hình.",
+      "components_fields": "Nghĩa vụ/amount có nguồn, tham chiếu intent, nhãn MOCK, kết quả riêng nguồn/ghi nhận",
+      "validation": "Không nhận success client làm đã thu; persist intent trước dispatch server; nguồn/unknown tra cũ",
+      "buttons": [
+        "Thực hiện thanh toán mô phỏng",
+        "Tra kết quả"
+      ],
+      "next": [
+        "SCR-007",
+        "SCR-012"
+      ],
+      "states": {
+        "loading": "Đang đọc dữ liệu/căn cứ, chưa báo đã thực hiện.",
+        "empty": "Chỉ dùng Empty sau khi đọc thành công xác minh tập rỗng; form chưa nhập là draft, không kết luận dữ liệu nghiệp vụ bằng0.",
+        "error": "Chưa đọc/ghi được kết quả đủ căn cứ; giữ input an toàn và tham chiếu gốc.",
+        "permission": "Không đủ quyền/điều kiện cho action này; chỉ trả DTO có scope.",
+        "conflict": "Bản hoặc nội dung đã đổi. Xem lại trước khi xác nhận.",
+        "pending": "Chưa rõ kết quả thanh toán. Tra ý định gốc, chưa thanh toán lại hoặc tự hủy đơn."
+      },
+      "design_status": "Registered / Draft-Proposed",
+      "wireframe": "Planned",
+      "mockup": "Planned",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "id": "SCR-007",
+      "name": "Kết quả mua và tra ý định gốc",
+      "area": "account",
+      "kind": "page",
+      "uc": [
+        "UC-010",
+        "UC-011",
+        "UC-013"
+      ],
+      "fr": [
+        "FR-006",
+        "FR-009",
+        "FR-013",
+        "FR-028",
+        "FR-029"
+      ],
+      "roles": [
+        "Guest",
+        "Customer"
+      ],
+      "actions": [
+        "checkout.submit",
+        "order.read_scope"
+      ],
+      "purpose": "Kết quả mua và tra ý định gốc trong phạm vi được cấp; chưa triển khai màn hình.",
+      "components_fields": "Tham chiếu own intent, đơn nếu đã biết ID, trạng thái biết/chưa rõ và bước tiếp",
+      "validation": "Tra không submit mutation mới; chưa có orderId vẫn tra cùng intent đủ proof; unknown không Empty",
+      "buttons": [
+        "Tra kết quả",
+        "Xem đơn nếu đã xác minh",
+        "Về cửa hàng"
+      ],
+      "next": [
+        "SCR-001",
+        "SCR-009",
+        "SCR-012"
+      ],
+      "states": {
+        "loading": "Đang đọc dữ liệu/căn cứ, chưa báo đã thực hiện.",
+        "empty": "Không dùng Empty để thay lookup chưa rõ: giữ Pending khi chưa có kết quả/Order ID được xác minh.",
+        "error": "Chưa đọc/ghi được kết quả đủ căn cứ; giữ input an toàn và tham chiếu gốc.",
+        "permission": "Không đủ quyền/điều kiện cho action này; chỉ trả DTO có scope.",
+        "conflict": "Bản hoặc nội dung đã đổi. Xem lại trước khi xác nhận.",
+        "pending": "Kết quả chưa rõ. Giữ tham chiếu để tra; không tạo tác động mới."
+      },
+      "design_status": "Registered / Draft-Proposed",
+      "wireframe": "Planned",
+      "mockup": "Planned",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "id": "SCR-008",
+      "name": "Đăng ký Customer",
+      "area": "public",
+      "kind": "page",
+      "uc": [
+        "UC-001"
+      ],
+      "fr": [
+        "FR-029"
+      ],
+      "roles": [
+        "Guest"
+      ],
+      "actions": [
+        "auth.start"
+      ],
+      "purpose": "Đăng ký Customer trong phạm vi được cấp; chưa triển khai màn hình.",
+      "components_fields": "Dữ liệu danh tính cần thiết theo policy, nhãn demo, kết quả chứng minh/phiên riêng",
+      "validation": "Chưa chọn provider/OTP/TTL; không cấp role staff, không auto-merge đơn/hồ sơ theo contact",
+      "buttons": [
+        "Gửi đăng ký theo policy",
+        "Chuyển đăng nhập"
+      ],
+      "next": [
+        "SCR-009",
+        "SCR-010",
+        "SCR-042"
+      ],
+      "states": {
+        "loading": "Đang đọc dữ liệu/căn cứ, chưa báo đã thực hiện.",
+        "empty": "Chỉ dùng Empty sau khi đọc thành công xác minh tập rỗng; form chưa nhập là draft, không kết luận dữ liệu nghiệp vụ bằng0.",
+        "error": "Chưa đọc/ghi được kết quả đủ căn cứ; giữ input an toàn và tham chiếu gốc.",
+        "permission": "Không đủ quyền/điều kiện cho action này; chỉ trả DTO có scope.",
+        "conflict": "Bản hoặc nội dung đã đổi. Xem lại trước khi xác nhận.",
+        "pending": "Kết quả chưa rõ. Giữ tham chiếu để tra; không tạo tác động mới."
+      },
+      "design_status": "Registered / Draft-Proposed",
+      "wireframe": "Planned",
+      "mockup": "Planned",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "id": "SCR-009",
+      "name": "Đăng nhập đúng phạm vi",
+      "area": "public",
+      "kind": "page",
+      "uc": [
+        "UC-002"
+      ],
+      "fr": [
+        "FR-029"
+      ],
+      "roles": [
+        "Guest",
+        "Customer",
+        "Admin",
+        "Store Manager",
+        "Sales Staff",
+        "Warehouse Staff"
+      ],
+      "actions": [
+        "auth.start"
+      ],
+      "purpose": "Đăng nhập đúng phạm vi trong phạm vi được cấp; chưa triển khai màn hình.",
+      "components_fields": "Trường xác thực theo thư viện/policy được chọn, safe return target, phản hồi an toàn",
+      "validation": "Không lấy role client; không log credential/chặn password manager; kiểm phiên/quyền đích server",
+      "buttons": [
+        "Đăng nhập",
+        "Về cửa hàng"
+      ],
+      "next": [
+        "SCR-001",
+        "SCR-010",
+        "SCR-018",
+        "SCR-039",
+        "SCR-042"
+      ],
+      "states": {
+        "loading": "Đang đọc dữ liệu/căn cứ, chưa báo đã thực hiện.",
+        "empty": "Chỉ dùng Empty sau khi đọc thành công xác minh tập rỗng; form chưa nhập là draft, không kết luận dữ liệu nghiệp vụ bằng0.",
+        "error": "Chưa đọc/ghi được kết quả đủ căn cứ; giữ input an toàn và tham chiếu gốc.",
+        "permission": "Không đủ quyền/điều kiện cho action này; chỉ trả DTO có scope.",
+        "conflict": "Bản hoặc nội dung đã đổi. Xem lại trước khi xác nhận.",
+        "pending": "Kết quả chưa rõ. Giữ tham chiếu để tra; không tạo tác động mới."
+      },
+      "design_status": "Registered / Draft-Proposed",
+      "wireframe": "Planned",
+      "mockup": "Planned",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "id": "SCR-010",
+      "name": "Hồ sơ và địa chỉ hiện hành",
+      "area": "account",
+      "kind": "page",
+      "uc": [
+        "UC-004"
+      ],
+      "fr": [
+        "FR-005",
+        "FR-029"
+      ],
+      "roles": [
+        "Customer"
+      ],
+      "actions": [
+        "profile.read_scope",
+        "profile.update_current"
+      ],
+      "purpose": "Hồ sơ và địa chỉ hiện hành trong phạm vi được cấp; chưa triển khai màn hình.",
+      "components_fields": "Thông tin own profile, danh sách/biên tập địa chỉ, trạng thái danh tính",
+      "validation": "Sửa field có quyền/bản; không ghi đè snapshot đơn cũ hoặc tự link theo số dùng chung",
+      "buttons": [
+        "Lưu hồ sơ",
+        "Lưu địa chỉ",
+        "Xem đơn"
+      ],
+      "next": [
+        "SCR-011",
+        "SCR-012",
+        "SCR-044"
+      ],
+      "states": {
+        "loading": "Đang đọc dữ liệu/căn cứ, chưa báo đã thực hiện.",
+        "empty": "Chỉ dùng Empty sau khi đọc thành công xác minh tập rỗng; form chưa nhập là draft, không kết luận dữ liệu nghiệp vụ bằng0.",
+        "error": "Chưa đọc/ghi được kết quả đủ căn cứ; giữ input an toàn và tham chiếu gốc.",
+        "permission": "Không đủ quyền/điều kiện cho action này; chỉ trả DTO có scope.",
+        "conflict": "Bản hoặc nội dung đã đổi. Xem lại trước khi xác nhận.",
+        "pending": "Kết quả chưa rõ. Giữ tham chiếu để tra; không tạo tác động mới."
+      },
+      "design_status": "Registered / Draft-Proposed",
+      "wireframe": "Planned",
+      "mockup": "Planned",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "id": "SCR-011",
+      "name": "Lịch sử đơn own",
+      "area": "account",
+      "kind": "page",
+      "uc": [
+        "UC-012"
+      ],
+      "fr": [
+        "FR-014",
+        "FR-029"
+      ],
+      "roles": [
+        "Customer"
+      ],
+      "actions": [
+        "order.read_scope"
+      ],
+      "purpose": "Lịch sử đơn own trong phạm vi được cấp; chưa triển khai màn hình.",
+      "components_fields": "Filter trạng thái/kỳ, danh sách đơn own, nguồn/mốc và phân trang",
+      "validation": "Đúng chủ đã xác minh, không đọc đơn khác bằng đổi ID",
+      "buttons": [
+        "Lọc đơn",
+        "Mở chi tiết"
+      ],
+      "next": [
+        "SCR-012",
+        "SCR-001"
+      ],
+      "states": {
+        "loading": "Đang đọc dữ liệu/căn cứ, chưa báo đã thực hiện.",
+        "empty": "Chỉ dùng Empty sau khi đọc thành công xác minh tập rỗng; form chưa nhập là draft, không kết luận dữ liệu nghiệp vụ bằng0.",
+        "error": "Chưa đọc/ghi được kết quả đủ căn cứ; giữ input an toàn và tham chiếu gốc.",
+        "permission": "Không đủ quyền/điều kiện cho action này; chỉ trả DTO có scope.",
+        "conflict": "Bản hoặc nội dung đã đổi. Xem lại trước khi xác nhận.",
+        "pending": "Kết quả chưa rõ. Giữ tham chiếu để tra; không tạo tác động mới."
+      },
+      "design_status": "Registered / Draft-Proposed",
+      "wireframe": "Planned",
+      "mockup": "Planned",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "id": "SCR-012",
+      "name": "Chi tiết và timeline đơn",
+      "area": "account",
+      "kind": "page",
+      "uc": [
+        "UC-013"
+      ],
+      "fr": [
+        "FR-006",
+        "FR-014",
+        "FR-028",
+        "FR-029"
+      ],
+      "roles": [
+        "Guest",
+        "Customer"
+      ],
+      "actions": [
+        "order.read_scope"
+      ],
+      "purpose": "Chi tiết và timeline đơn trong phạm vi được cấp; chưa triển khai màn hình.",
+      "components_fields": "Snapshot hàng/giá/địa chỉ, timeline đơn/giao/tiền/việc tách biệt",
+      "validation": "Guest proof/policy đủ; mốc thực khác mốc ghi; tranh lệch giữ cả nguồn",
+      "buttons": [
+        "Yêu cầu hủy",
+        "Gửi yêu cầu trả",
+        "Phản ánh giao nhận"
+      ],
+      "next": [
+        "SCR-006",
+        "SCR-013",
+        "SCR-014",
+        "SCR-015",
+        "SCR-016",
+        "SCR-017",
+        "SCR-043"
+      ],
+      "states": {
+        "loading": "Đang đọc dữ liệu/căn cứ, chưa báo đã thực hiện.",
+        "empty": "Chỉ dùng Empty sau khi đọc thành công xác minh tập rỗng; form chưa nhập là draft, không kết luận dữ liệu nghiệp vụ bằng0.",
+        "error": "Chưa đọc/ghi được kết quả đủ căn cứ; giữ input an toàn và tham chiếu gốc.",
+        "permission": "Không đủ quyền/điều kiện cho action này; chỉ trả DTO có scope.",
+        "conflict": "Bản hoặc nội dung đã đổi. Xem lại trước khi xác nhận.",
+        "pending": "Kết quả chưa rõ. Giữ tham chiếu để tra; không tạo tác động mới."
+      },
+      "design_status": "Registered / Draft-Proposed",
+      "wireframe": "Planned",
+      "mockup": "Planned",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "id": "SCR-013",
+      "name": "Gửi yêu cầu hủy",
+      "area": "account",
+      "kind": "dialog",
+      "uc": [
+        "UC-017"
+      ],
+      "fr": [
+        "FR-010",
+        "FR-015",
+        "FR-018"
+      ],
+      "roles": [
+        "Guest",
+        "Customer"
+      ],
+      "actions": [
+        "cancel.request"
+      ],
+      "purpose": "Gửi yêu cầu hủy trong phạm vi được cấp; chưa triển khai màn hình.",
+      "components_fields": "Đơn/dòng cần hủy, lý do, bản hiện hành và tác động dự kiến",
+      "validation": "Chỉ request; sau handoff chưa tự Cancelled/nhả/refund; giữ ý định gốc khi unknown",
+      "buttons": [
+        "Gửi yêu cầu hủy",
+        "Quay lại"
+      ],
+      "next": [
+        "SCR-012",
+        "SCR-007"
+      ],
+      "states": {
+        "loading": "Đang đọc dữ liệu/căn cứ, chưa báo đã thực hiện.",
+        "empty": "Chỉ dùng Empty sau khi đọc thành công xác minh tập rỗng; form chưa nhập là draft, không kết luận dữ liệu nghiệp vụ bằng0.",
+        "error": "Chưa đọc/ghi được kết quả đủ căn cứ; giữ input an toàn và tham chiếu gốc.",
+        "permission": "Không đủ quyền/điều kiện cho action này; chỉ trả DTO có scope.",
+        "conflict": "Bản hoặc nội dung đã đổi. Xem lại trước khi xác nhận.",
+        "pending": "Kết quả chưa rõ. Giữ tham chiếu để tra; không tạo tác động mới."
+      },
+      "design_status": "Registered / Draft-Proposed",
+      "wireframe": "Planned",
+      "mockup": "Planned",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "id": "SCR-014",
+      "name": "Gửi yêu cầu trả core",
+      "area": "account",
+      "kind": "page",
+      "uc": [
+        "UC-018"
+      ],
+      "fr": [
+        "FR-020"
+      ],
+      "roles": [
+        "Guest",
+        "Customer"
+      ],
+      "actions": [
+        "return.request",
+        "exchange.record_choice"
+      ],
+      "purpose": "Gửi yêu cầu trả core trong phạm vi được cấp; chưa triển khai màn hình.",
+      "components_fields": "Dòng/SKU/lượng đã nhận, lý do, bằng chứng và lựa chọn cần hỗ trợ",
+      "validation": "Không vượt phần còn xét; window/policy còn mở không tự chốt7/30 ngày; đổi đầy đủ hoãn",
+      "buttons": [
+        "Gửi yêu cầu",
+        "Ghi lựa chọn",
+        "Xem hồ sơ"
+      ],
+      "next": [
+        "SCR-015",
+        "SCR-012",
+        "SCR-043"
+      ],
+      "states": {
+        "loading": "Đang đọc dữ liệu/căn cứ, chưa báo đã thực hiện.",
+        "empty": "Chỉ dùng Empty sau khi đọc thành công xác minh tập rỗng; form chưa nhập là draft, không kết luận dữ liệu nghiệp vụ bằng0.",
+        "error": "Chưa đọc/ghi được kết quả đủ căn cứ; giữ input an toàn và tham chiếu gốc.",
+        "permission": "Không đủ quyền/điều kiện cho action này; chỉ trả DTO có scope.",
+        "conflict": "Bản hoặc nội dung đã đổi. Xem lại trước khi xác nhận.",
+        "pending": "Kết quả chưa rõ. Giữ tham chiếu để tra; không tạo tác động mới."
+      },
+      "design_status": "Registered / Draft-Proposed",
+      "wireframe": "Planned",
+      "mockup": "Planned",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "id": "SCR-015",
+      "name": "Hồ sơ trả và việc còn",
+      "area": "account",
+      "kind": "page",
+      "uc": [
+        "UC-018"
+      ],
+      "fr": [
+        "FR-020"
+      ],
+      "roles": [
+        "Guest",
+        "Customer",
+        "Sales Staff",
+        "Warehouse Staff",
+        "Store Manager"
+      ],
+      "actions": [
+        "return.read_scope"
+      ],
+      "purpose": "Hồ sơ trả và việc còn trong phạm vi được cấp; chưa triển khai màn hình.",
+      "components_fields": "Yêu cầu, nhận/kiểm, eligibility/quyết định, tiền/việc còn theo DTO scope",
+      "validation": "Own/assigned và field scope; kho không từ quyền đọc mà duyệt/chạy hoàn; reject giữ lịch sử",
+      "buttons": [
+        "Xem nguồn theo quyền",
+        "Bổ sung yêu cầu",
+        "Đề nghị hoàn khi đủ quyền"
+      ],
+      "next": [
+        "SCR-012",
+        "SCR-016",
+        "SCR-020",
+        "SCR-028",
+        "SCR-031"
+      ],
+      "states": {
+        "loading": "Đang đọc dữ liệu/căn cứ, chưa báo đã thực hiện.",
+        "empty": "Chỉ dùng Empty sau khi đọc thành công xác minh tập rỗng; form chưa nhập là draft, không kết luận dữ liệu nghiệp vụ bằng0.",
+        "error": "Chưa đọc/ghi được kết quả đủ căn cứ; giữ input an toàn và tham chiếu gốc.",
+        "permission": "Không đủ quyền/điều kiện cho action này; chỉ trả DTO có scope.",
+        "conflict": "Bản hoặc nội dung đã đổi. Xem lại trước khi xác nhận.",
+        "pending": "Kết quả chưa rõ. Giữ tham chiếu để tra; không tạo tác động mới."
+      },
+      "design_status": "Registered / Draft-Proposed",
+      "wireframe": "Planned",
+      "mockup": "Planned",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "id": "SCR-016",
+      "name": "Gửi đề nghị hoàn",
+      "area": "account",
+      "kind": "dialog",
+      "uc": [
+        "UC-018",
+        "UC-019"
+      ],
+      "fr": [
+        "FR-020",
+        "FR-022"
+      ],
+      "roles": [
+        "Guest",
+        "Customer",
+        "Sales Staff",
+        "Store Manager"
+      ],
+      "actions": [
+        "refund.request"
+      ],
+      "purpose": "Gửi đề nghị hoàn trong phạm vi được cấp; chưa triển khai màn hình.",
+      "components_fields": "Case/đơn, phần/amount đề nghị, lý do và tham chiếu nguồn",
+      "validation": "Request khác approve/execute; amount/phí phân bổ chưa đủ thì chờ, không tự tính từ số món",
+      "buttons": [
+        "Gửi đề nghị hoàn",
+        "Quay hồ sơ"
+      ],
+      "next": [
+        "SCR-015",
+        "SCR-012",
+        "SCR-032"
+      ],
+      "states": {
+        "loading": "Đang đọc dữ liệu/căn cứ, chưa báo đã thực hiện.",
+        "empty": "Chỉ dùng Empty sau khi đọc thành công xác minh tập rỗng; form chưa nhập là draft, không kết luận dữ liệu nghiệp vụ bằng0.",
+        "error": "Chưa đọc/ghi được kết quả đủ căn cứ; giữ input an toàn và tham chiếu gốc.",
+        "permission": "Không đủ quyền/điều kiện cho action này; chỉ trả DTO có scope.",
+        "conflict": "Bản hoặc nội dung đã đổi. Xem lại trước khi xác nhận.",
+        "pending": "Kết quả chưa rõ. Giữ tham chiếu để tra; không tạo tác động mới."
+      },
+      "design_status": "Registered / Draft-Proposed",
+      "wireframe": "Planned",
+      "mockup": "Planned",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "id": "SCR-017",
+      "name": "Phản ánh giao nhận",
+      "area": "account",
+      "kind": "page",
+      "uc": [
+        "UC-027"
+      ],
+      "fr": [
+        "FR-028",
+        "FR-032"
+      ],
+      "roles": [
+        "Guest",
+        "Customer",
+        "Sales Staff",
+        "Store Manager"
+      ],
+      "actions": [
+        "dispute.request"
+      ],
+      "purpose": "Phản ánh giao nhận trong phạm vi được cấp; chưa triển khai màn hình.",
+      "components_fields": "Claim chưa nhận/tranh lệch, đơn, bằng chứng, người phụ trách và việc chờ",
+      "validation": "Chỉ đúng scope; claim khác kết luận; không tự đổi Delivered hoặc hoàn tiền",
+      "buttons": [
+        "Gửi phản ánh",
+        "Xem việc kiểm"
+      ],
+      "next": [
+        "SCR-012",
+        "SCR-020"
+      ],
+      "states": {
+        "loading": "Đang đọc dữ liệu/căn cứ, chưa báo đã thực hiện.",
+        "empty": "Chỉ dùng Empty sau khi đọc thành công xác minh tập rỗng; form chưa nhập là draft, không kết luận dữ liệu nghiệp vụ bằng0.",
+        "error": "Chưa đọc/ghi được kết quả đủ căn cứ; giữ input an toàn và tham chiếu gốc.",
+        "permission": "Không đủ quyền/điều kiện cho action này; chỉ trả DTO có scope.",
+        "conflict": "Bản hoặc nội dung đã đổi. Xem lại trước khi xác nhận.",
+        "pending": "Kết quả chưa rõ. Giữ tham chiếu để tra; không tạo tác động mới."
+      },
+      "design_status": "Registered / Draft-Proposed",
+      "wireframe": "Planned",
+      "mockup": "Planned",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "id": "SCR-018",
+      "name": "Hàng đợi theo nhiệm vụ",
+      "area": "operations",
+      "kind": "page",
+      "uc": [
+        "UC-015",
+        "UC-016",
+        "UC-020"
+      ],
+      "fr": [
+        "FR-004",
+        "FR-007",
+        "FR-014",
+        "FR-023",
+        "FR-028"
+      ],
+      "roles": [
+        "Sales Staff",
+        "Warehouse Staff",
+        "Store Manager"
+      ],
+      "actions": [
+        "work.read_handoff",
+        "request.intake",
+        "order.read_scope",
+        "purchase.read_receipts"
+      ],
+      "purpose": "Hàng đợi theo nhiệm vụ trong phạm vi được cấp; chưa triển khai màn hình.",
+      "components_fields": "Việc/đơn/chứng từ assigned, bộ lọc, người nhận việc và lý do chờ",
+      "validation": "Tách vai trò/field; không coi người tạo là người xử lý; chỉ đọc theo nhiệm vụ",
+      "buttons": [
+        "Mở việc",
+        "Tiếp nhận request",
+        "Mở nhận kho"
+      ],
+      "next": [
+        "SCR-019",
+        "SCR-020",
+        "SCR-022",
+        "SCR-024",
+        "SCR-026",
+        "SCR-028",
+        "SCR-030",
+        "SCR-031",
+        "SCR-032",
+        "SCR-034",
+        "SCR-035"
+      ],
+      "states": {
+        "loading": "Đang đọc dữ liệu/căn cứ, chưa báo đã thực hiện.",
+        "empty": "Chỉ dùng Empty sau khi đọc thành công xác minh tập rỗng; form chưa nhập là draft, không kết luận dữ liệu nghiệp vụ bằng0.",
+        "error": "Chưa đọc/ghi được kết quả đủ căn cứ; giữ input an toàn và tham chiếu gốc.",
+        "permission": "Không đủ quyền/điều kiện cho action này; chỉ trả DTO có scope.",
+        "conflict": "Bản hoặc nội dung đã đổi. Xem lại trước khi xác nhận.",
+        "pending": "Kết quả chưa rõ. Giữ tham chiếu để tra; không tạo tác động mới."
+      },
+      "design_status": "Registered / Draft-Proposed",
+      "wireframe": "Planned",
+      "mockup": "Planned",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "id": "SCR-019",
+      "name": "Tiếp nhận yêu cầu mua",
+      "area": "operations",
+      "kind": "page",
+      "uc": [
+        "UC-015"
+      ],
+      "fr": [
+        "FR-004",
+        "FR-005",
+        "FR-006",
+        "FR-007",
+        "FR-028"
+      ],
+      "roles": [
+        "Sales Staff",
+        "Store Manager"
+      ],
+      "actions": [
+        "request.intake",
+        "request.update_assigned",
+        "profile.confirm_link"
+      ],
+      "purpose": "Tiếp nhận yêu cầu mua trong phạm vi được cấp; chưa triển khai màn hình.",
+      "components_fields": "Kênh, nhu cầu/SKU, contact có căn cứ, phần thiếu, người phụ trách",
+      "validation": "Không mỗi tin nhắn một request; không auto-merge người; request khác đơn; FR-004 cần refinement đúng nguồn trước code",
+      "buttons": [
+        "Lưu yêu cầu",
+        "Bàn giao việc",
+        "Mở đơn liên kết"
+      ],
+      "next": [
+        "SCR-018",
+        "SCR-020",
+        "SCR-025"
+      ],
+      "states": {
+        "loading": "Đang đọc dữ liệu/căn cứ, chưa báo đã thực hiện.",
+        "empty": "Chỉ dùng Empty sau khi đọc thành công xác minh tập rỗng; form chưa nhập là draft, không kết luận dữ liệu nghiệp vụ bằng0.",
+        "error": "Chưa đọc/ghi được kết quả đủ căn cứ; giữ input an toàn và tham chiếu gốc.",
+        "permission": "Không đủ quyền/điều kiện cho action này; chỉ trả DTO có scope.",
+        "conflict": "Bản hoặc nội dung đã đổi. Xem lại trước khi xác nhận.",
+        "pending": "Kết quả chưa rõ. Giữ tham chiếu để tra; không tạo tác động mới."
+      },
+      "design_status": "Registered / Draft-Proposed",
+      "wireframe": "Planned",
+      "mockup": "Planned",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "id": "SCR-020",
+      "name": "Chi tiết đơn vận hành",
+      "area": "operations",
+      "kind": "page",
+      "uc": [
+        "UC-015",
+        "UC-016",
+        "UC-017",
+        "UC-018"
+      ],
+      "fr": [
+        "FR-004",
+        "FR-006",
+        "FR-007",
+        "FR-014",
+        "FR-015",
+        "FR-016",
+        "FR-020",
+        "FR-028"
+      ],
+      "roles": [
+        "Sales Staff",
+        "Warehouse Staff",
+        "Store Manager"
+      ],
+      "actions": [
+        "order.read_scope",
+        "work.read_handoff",
+        "order.confirm_process"
+      ],
+      "purpose": "Chi tiết đơn vận hành trong phạm vi được cấp; chưa triển khai màn hình.",
+      "components_fields": "Bản đơn/snapshot, assignment, việc chờ, mốc/nguồn; action theo capability",
+      "validation": "Kho chỉ field soạn/handoff cần thiết; T01/T02 không giữ/thu lại; không patch state tùy ý",
+      "buttons": [
+        "Xác nhận theo quyền",
+        "Mở sửa",
+        "Soạn",
+        "Xét hủy",
+        "Xem hậu mãi"
+      ],
+      "next": [
+        "SCR-018",
+        "SCR-021",
+        "SCR-022",
+        "SCR-024",
+        "SCR-015",
+        "SCR-017"
+      ],
+      "states": {
+        "loading": "Đang đọc dữ liệu/căn cứ, chưa báo đã thực hiện.",
+        "empty": "Chỉ dùng Empty sau khi đọc thành công xác minh tập rỗng; form chưa nhập là draft, không kết luận dữ liệu nghiệp vụ bằng0.",
+        "error": "Chưa đọc/ghi được kết quả đủ căn cứ; giữ input an toàn và tham chiếu gốc.",
+        "permission": "Không đủ quyền/điều kiện cho action này; chỉ trả DTO có scope.",
+        "conflict": "Bản hoặc nội dung đã đổi. Xem lại trước khi xác nhận.",
+        "pending": "Kết quả chưa rõ. Giữ tham chiếu để tra; không tạo tác động mới."
+      },
+      "design_status": "Registered / Draft-Proposed",
+      "wireframe": "Planned",
+      "mockup": "Planned",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "id": "SCR-021",
+      "name": "Sửa đơn theo field và mốc",
+      "area": "operations",
+      "kind": "drawer",
+      "uc": [
+        "UC-015"
+      ],
+      "fr": [
+        "FR-006",
+        "FR-016",
+        "FR-028"
+      ],
+      "roles": [
+        "Sales Staff",
+        "Store Manager"
+      ],
+      "actions": [
+        "order.change_fields"
+      ],
+      "purpose": "Sửa đơn theo field và mốc trong phạm vi được cấp; chưa triển khai màn hình.",
+      "components_fields": "Field cho phép, trước/sau, lý do, consent và preview chênh lệch",
+      "validation": "Kiểm bản/handoff/cancel/giá/kho; không sửa lịch sử đã chốt hoặc tự nhả/giữ mù",
+      "buttons": [
+        "Xem tác động",
+        "Lưu thay đổi đủ điều kiện",
+        "Hủy nháp"
+      ],
+      "next": [
+        "SCR-020",
+        "SCR-025"
+      ],
+      "states": {
+        "loading": "Đang đọc dữ liệu/căn cứ, chưa báo đã thực hiện.",
+        "empty": "Chỉ dùng Empty sau khi đọc thành công xác minh tập rỗng; form chưa nhập là draft, không kết luận dữ liệu nghiệp vụ bằng0.",
+        "error": "Chưa đọc/ghi được kết quả đủ căn cứ; giữ input an toàn và tham chiếu gốc.",
+        "permission": "Không đủ quyền/điều kiện cho action này; chỉ trả DTO có scope.",
+        "conflict": "Bản hoặc nội dung đã đổi. Xem lại trước khi xác nhận.",
+        "pending": "Kết quả chưa rõ. Giữ tham chiếu để tra; không tạo tác động mới."
+      },
+      "design_status": "Registered / Draft-Proposed",
+      "wireframe": "Planned",
+      "mockup": "Planned",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "id": "SCR-022",
+      "name": "Soạn và bàn giao",
+      "area": "operations",
+      "kind": "page",
+      "uc": [
+        "UC-016"
+      ],
+      "fr": [
+        "FR-011",
+        "FR-014",
+        "FR-025",
+        "FR-028"
+      ],
+      "roles": [
+        "Warehouse Staff",
+        "Sales Staff",
+        "Store Manager"
+      ],
+      "actions": [
+        "fulfillment.pack",
+        "fulfillment.handoff",
+        "order.read_scope"
+      ],
+      "purpose": "Soạn và bàn giao trong phạm vi được cấp; chưa triển khai màn hình.",
+      "components_fields": "Bản đơn/kiện, SKU/lượng, bằng chứng bàn giao, kết quả xuất",
+      "validation": "Soạn/label/ACK không là hàng đã ra shop; issue Q/R một lần và loại trừ hủy; unknown không giao lại",
+      "buttons": [
+        "Ghi soạn",
+        "Xem lại nguồn",
+        "Xác nhận bàn giao theo quyền"
+      ],
+      "next": [
+        "SCR-020",
+        "SCR-025",
+        "SCR-024"
+      ],
+      "states": {
+        "loading": "Đang đọc dữ liệu/căn cứ, chưa báo đã thực hiện.",
+        "empty": "Chỉ dùng Empty sau khi đọc thành công xác minh tập rỗng; form chưa nhập là draft, không kết luận dữ liệu nghiệp vụ bằng0.",
+        "error": "Chưa đọc/ghi được kết quả đủ căn cứ; giữ input an toàn và tham chiếu gốc.",
+        "permission": "Không đủ quyền/điều kiện cho action này; chỉ trả DTO có scope.",
+        "conflict": "Bản hoặc nội dung đã đổi. Xem lại trước khi xác nhận.",
+        "pending": "Kết quả chưa rõ. Giữ tham chiếu để tra; không tạo tác động mới."
+      },
+      "design_status": "Registered / Draft-Proposed",
+      "wireframe": "Planned",
+      "mockup": "Planned",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "id": "SCR-023",
+      "name": "Bán tại quầy",
+      "area": "operations",
+      "kind": "page",
+      "uc": [
+        "UC-026"
+      ],
+      "fr": [
+        "FR-003",
+        "FR-006",
+        "FR-010",
+        "FR-011",
+        "FR-012",
+        "FR-017",
+        "FR-018",
+        "FR-028"
+      ],
+      "roles": [
+        "Sales Staff",
+        "Store Manager"
+      ],
+      "actions": [
+        "order.create",
+        "cash.record_mock",
+        "fulfillment.handoff",
+        "stock.read_operational",
+        "price.preview"
+      ],
+      "purpose": "Bán tại quầy trong phạm vi được cấp; chưa triển khai màn hình.",
+      "components_fields": "Tra SKU, giỏ quầy, giá/tổng, tiền mặt mock/tiền trả lại, giao trực tiếp",
+      "validation": "Chung nguồn SKU/quota; không ép account/ưu tiên quầy/offline; thu/giao có nguồn riêng, T12 conditional",
+      "buttons": [
+        "Báo giá",
+        "Chốt đơn",
+        "Ghi thu mock",
+        "Ghi giao đúng action"
+      ],
+      "next": [
+        "SCR-018",
+        "SCR-020",
+        "SCR-025",
+        "SCR-034"
+      ],
+      "states": {
+        "loading": "Đang đọc dữ liệu/căn cứ, chưa báo đã thực hiện.",
+        "empty": "Chỉ dùng Empty sau khi đọc thành công xác minh tập rỗng; form chưa nhập là draft, không kết luận dữ liệu nghiệp vụ bằng0.",
+        "error": "Chưa đọc/ghi được kết quả đủ căn cứ; giữ input an toàn và tham chiếu gốc.",
+        "permission": "Không đủ quyền/điều kiện cho action này; chỉ trả DTO có scope.",
+        "conflict": "Bản hoặc nội dung đã đổi. Xem lại trước khi xác nhận.",
+        "pending": "Kết quả chưa rõ. Giữ tham chiếu để tra; không tạo tác động mới."
+      },
+      "design_status": "Registered / Draft-Proposed",
+      "wireframe": "Planned",
+      "mockup": "Planned",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "id": "SCR-024",
+      "name": "Xét hủy và handoff",
+      "area": "operations",
+      "kind": "page",
+      "uc": [
+        "UC-017"
+      ],
+      "fr": [
+        "FR-010",
+        "FR-015",
+        "FR-018"
+      ],
+      "roles": [
+        "Sales Staff",
+        "Store Manager"
+      ],
+      "actions": [
+        "cancel.assess_decide",
+        "cancel.request"
+      ],
+      "purpose": "Xét hủy và handoff trong phạm vi được cấp; chưa triển khai màn hình.",
+      "components_fields": "Yêu cầu, source handoff/stop, bản, authority và nghĩa vụ tiền",
+      "validation": "C đủ authority; chắc chưa ra shop mới nhả R/Q giữ; unknown hoặc đã xuất chuyển việc khác",
+      "buttons": [
+        "Ghi quyết định",
+        "Tra nguồn",
+        "Chuyển hậu mãi"
+      ],
+      "next": [
+        "SCR-020",
+        "SCR-022",
+        "SCR-015",
+        "SCR-034"
+      ],
+      "states": {
+        "loading": "Đang đọc dữ liệu/căn cứ, chưa báo đã thực hiện.",
+        "empty": "Chỉ dùng Empty sau khi đọc thành công xác minh tập rỗng; form chưa nhập là draft, không kết luận dữ liệu nghiệp vụ bằng0.",
+        "error": "Chưa đọc/ghi được kết quả đủ căn cứ; giữ input an toàn và tham chiếu gốc.",
+        "permission": "Không đủ quyền/điều kiện cho action này; chỉ trả DTO có scope.",
+        "conflict": "Bản hoặc nội dung đã đổi. Xem lại trước khi xác nhận.",
+        "pending": "Kết quả chưa rõ. Giữ tham chiếu để tra; không tạo tác động mới."
+      },
+      "design_status": "Registered / Draft-Proposed",
+      "wireframe": "Planned",
+      "mockup": "Planned",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "id": "SCR-025",
+      "name": "Tra tồn và lịch sử SKU",
+      "area": "operations",
+      "kind": "page",
+      "uc": [
+        "UC-007",
+        "UC-021",
+        "UC-026"
+      ],
+      "fr": [
+        "FR-003",
+        "FR-024",
+        "FR-025"
+      ],
+      "roles": [
+        "Warehouse Staff",
+        "Sales Staff",
+        "Store Manager"
+      ],
+      "actions": [
+        "stock.read_operational"
+      ],
+      "purpose": "Tra tồn và lịch sử SKU trong phạm vi được cấp; chưa triển khai màn hình.",
+      "components_fields": "Q/R/A/H/I theo scope/mốc, SKU, nguồn/journal và before-after",
+      "validation": "Q gồm R/A=Q−R; H/I ngoàiQ; nguồn thiếu không gán0; Sales chỉ scope cần thiết; không direct set",
+      "buttons": [
+        "Lọc SKU",
+        "Xem sổ nguồn",
+        "Mở chứng từ đúng quyền"
+      ],
+      "next": [
+        "SCR-026",
+        "SCR-027",
+        "SCR-029",
+        "SCR-030",
+        "SCR-020"
+      ],
+      "states": {
+        "loading": "Đang đọc dữ liệu/căn cứ, chưa báo đã thực hiện.",
+        "empty": "Chỉ dùng Empty sau khi đọc thành công xác minh tập rỗng; form chưa nhập là draft, không kết luận dữ liệu nghiệp vụ bằng0.",
+        "error": "Chưa đọc/ghi được kết quả đủ căn cứ; giữ input an toàn và tham chiếu gốc.",
+        "permission": "Không đủ quyền/điều kiện cho action này; chỉ trả DTO có scope.",
+        "conflict": "Bản hoặc nội dung đã đổi. Xem lại trước khi xác nhận.",
+        "pending": "Kết quả chưa rõ. Giữ tham chiếu để tra; không tạo tác động mới."
+      },
+      "design_status": "Registered / Draft-Proposed",
+      "wireframe": "Planned",
+      "mockup": "Planned",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "id": "SCR-026",
+      "name": "Danh sách phiếu nhận",
+      "area": "operations",
+      "kind": "page",
+      "uc": [
+        "UC-020"
+      ],
+      "fr": [
+        "FR-023",
+        "FR-025",
+        "FR-028"
+      ],
+      "roles": [
+        "Warehouse Staff",
+        "Store Manager"
+      ],
+      "actions": [
+        "purchase.read_receipts"
+      ],
+      "purpose": "Danh sách phiếu nhận trong phạm vi được cấp; chưa triển khai màn hình.",
+      "components_fields": "Nguồn/lần nhận, state chứng từ, ngày ghi/ngày thực có nguồn, phần lệch",
+      "validation": "Receipt core dùng nguồn chứng từ, không module NCC/PO đầy đủ; readfail khác Empty",
+      "buttons": [
+        "Mở phiếu",
+        "Tạo phiếu nhận từ nguồn"
+      ],
+      "next": [
+        "SCR-027",
+        "SCR-025",
+        "SCR-018"
+      ],
+      "states": {
+        "loading": "Đang đọc dữ liệu/căn cứ, chưa báo đã thực hiện.",
+        "empty": "Chỉ dùng Empty sau khi đọc thành công xác minh tập rỗng; form chưa nhập là draft, không kết luận dữ liệu nghiệp vụ bằng0.",
+        "error": "Chưa đọc/ghi được kết quả đủ căn cứ; giữ input an toàn và tham chiếu gốc.",
+        "permission": "Không đủ quyền/điều kiện cho action này; chỉ trả DTO có scope.",
+        "conflict": "Bản hoặc nội dung đã đổi. Xem lại trước khi xác nhận.",
+        "pending": "Kết quả chưa rõ. Giữ tham chiếu để tra; không tạo tác động mới."
+      },
+      "design_status": "Registered / Draft-Proposed",
+      "wireframe": "Planned",
+      "mockup": "Planned",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "id": "SCR-027",
+      "name": "Kiểm nhận và nhập hàng",
+      "area": "operations",
+      "kind": "page",
+      "uc": [
+        "UC-020"
+      ],
+      "fr": [
+        "FR-023",
+        "FR-025",
+        "FR-028"
+      ],
+      "roles": [
+        "Warehouse Staff",
+        "Store Manager"
+      ],
+      "actions": [
+        "receipt.record_count",
+        "receipt.accept_qualified",
+        "event.record_fact"
+      ],
+      "purpose": "Kiểm nhận và nhập hàng trong phạm vi được cấp; chưa triển khai màn hình.",
+      "components_fields": "sourceReceiptKey, SKU, thực nhận/đạt/lỗi/chờ/thiếu/thừa, đối ứng I",
+      "validation": "Không copy expected thành actual; mỗi lần nhận/effect không lặp; I giảm đúng nguồn, C đủ quyền mới vào bán",
+      "buttons": [
+        "Lưu số kiểm",
+        "Xem preview",
+        "Áp phần đủ điều kiện",
+        "Tra lần nhận"
+      ],
+      "next": [
+        "SCR-026",
+        "SCR-025",
+        "SCR-028"
+      ],
+      "states": {
+        "loading": "Đang đọc dữ liệu/căn cứ, chưa báo đã thực hiện.",
+        "empty": "Chỉ dùng Empty sau khi đọc thành công xác minh tập rỗng; form chưa nhập là draft, không kết luận dữ liệu nghiệp vụ bằng0.",
+        "error": "Chưa đọc/ghi được kết quả đủ căn cứ; giữ input an toàn và tham chiếu gốc.",
+        "permission": "Không đủ quyền/điều kiện cho action này; chỉ trả DTO có scope.",
+        "conflict": "Bản hoặc nội dung đã đổi. Xem lại trước khi xác nhận.",
+        "pending": "Lần nhận có thể đã ghi. Tra đúng chứng từ/nguồn và operation trước khi áp lại."
+      },
+      "design_status": "Registered / Draft-Proposed",
+      "wireframe": "Planned",
+      "mockup": "Planned",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "id": "SCR-028",
+      "name": "Nhận kiểm hàng trả",
+      "area": "operations",
+      "kind": "page",
+      "uc": [
+        "UC-018",
+        "UC-020"
+      ],
+      "fr": [
+        "FR-020",
+        "FR-023",
+        "FR-025",
+        "FR-028"
+      ],
+      "roles": [
+        "Warehouse Staff",
+        "Store Manager"
+      ],
+      "actions": [
+        "return.inspect_goods",
+        "receipt.record_count",
+        "receipt.accept_qualified"
+      ],
+      "purpose": "Nhận kiểm hàng trả trong phạm vi được cấp; chưa triển khai màn hình.",
+      "components_fields": "Case/phần hàng, thực nhận, H, phần kiểm đạt, nguồn/effect liên kết",
+      "validation": "Nhận vàoH và H→Q sau kiểm là effect riêng; không nhả reservation đã xuất; kho không tự approve refund",
+      "buttons": [
+        "Ghi thực nhận",
+        "Ghi kiểm",
+        "Xác nhận phần đủ bán theo quyền"
+      ],
+      "next": [
+        "SCR-015",
+        "SCR-025",
+        "SCR-031"
+      ],
+      "states": {
+        "loading": "Đang đọc dữ liệu/căn cứ, chưa báo đã thực hiện.",
+        "empty": "Chỉ dùng Empty sau khi đọc thành công xác minh tập rỗng; form chưa nhập là draft, không kết luận dữ liệu nghiệp vụ bằng0.",
+        "error": "Chưa đọc/ghi được kết quả đủ căn cứ; giữ input an toàn và tham chiếu gốc.",
+        "permission": "Không đủ quyền/điều kiện cho action này; chỉ trả DTO có scope.",
+        "conflict": "Bản hoặc nội dung đã đổi. Xem lại trước khi xác nhận.",
+        "pending": "Kết quả chưa rõ. Giữ tham chiếu để tra; không tạo tác động mới."
+      },
+      "design_status": "Registered / Draft-Proposed",
+      "wireframe": "Planned",
+      "mockup": "Planned",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "id": "SCR-029",
+      "name": "Kiểm kê theo mốc",
+      "area": "operations",
+      "kind": "page",
+      "uc": [
+        "UC-021"
+      ],
+      "fr": [
+        "FR-024",
+        "FR-025",
+        "FR-028"
+      ],
+      "roles": [
+        "Warehouse Staff",
+        "Store Manager"
+      ],
+      "actions": [
+        "inventory.record_count",
+        "inventory.adjust_request"
+      ],
+      "purpose": "Kiểm kê theo mốc trong phạm vi được cấp; chưa triển khai màn hình.",
+      "components_fields": "SKU/phạm vi/loại lượng/mốc, số kiểm, movement giữa mốc, bằng chứng",
+      "validation": "Không so số t0 với balance t1; không sửa tổng để khớp; request khác apply",
+      "buttons": [
+        "Lưu số kiểm",
+        "Lập đề nghị điều chỉnh"
+      ],
+      "next": [
+        "SCR-030",
+        "SCR-025"
+      ],
+      "states": {
+        "loading": "Đang đọc dữ liệu/căn cứ, chưa báo đã thực hiện.",
+        "empty": "Chỉ dùng Empty sau khi đọc thành công xác minh tập rỗng; form chưa nhập là draft, không kết luận dữ liệu nghiệp vụ bằng0.",
+        "error": "Chưa đọc/ghi được kết quả đủ căn cứ; giữ input an toàn và tham chiếu gốc.",
+        "permission": "Không đủ quyền/điều kiện cho action này; chỉ trả DTO có scope.",
+        "conflict": "Bản hoặc nội dung đã đổi. Xem lại trước khi xác nhận.",
+        "pending": "Kết quả chưa rõ. Giữ tham chiếu để tra; không tạo tác động mới."
+      },
+      "design_status": "Registered / Draft-Proposed",
+      "wireframe": "Planned",
+      "mockup": "Planned",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "id": "SCR-030",
+      "name": "Hồ sơ điều chỉnh tồn",
+      "area": "operations",
+      "kind": "page",
+      "uc": [
+        "UC-021"
+      ],
+      "fr": [
+        "FR-024",
+        "FR-025",
+        "FR-028"
+      ],
+      "roles": [
+        "Warehouse Staff",
+        "Store Manager"
+      ],
+      "actions": [
+        "inventory.adjust_request",
+        "inventory.adjust_approve",
+        "inventory.adjust_apply"
+      ],
+      "purpose": "Hồ sơ điều chỉnh tồn trong phạm vi được cấp; chưa triển khai màn hình.",
+      "components_fields": "Đề nghị/nguồn/delta, quyết định đủ quyền, reviewer và previewQ+d≥R",
+      "validation": "Warehouse không có approve; apply chỉ sau approval/reviewer/policy đủ; thiếu độc lập giữ chờ, không dùng2 account cùng người",
+      "buttons": [
+        "Gửi đề nghị",
+        "Duyệt theo quyền",
+        "Áp theo quyền",
+        "Tra operation"
+      ],
+      "next": [
+        "SCR-029",
+        "SCR-025",
+        "SCR-018"
+      ],
+      "states": {
+        "loading": "Đang đọc dữ liệu/căn cứ, chưa báo đã thực hiện.",
+        "empty": "Chỉ dùng Empty sau khi đọc thành công xác minh tập rỗng; form chưa nhập là draft, không kết luận dữ liệu nghiệp vụ bằng0.",
+        "error": "Chưa đọc/ghi được kết quả đủ căn cứ; giữ input an toàn và tham chiếu gốc.",
+        "permission": "Không đủ quyền/điều kiện cho action này; chỉ trả DTO có scope.",
+        "conflict": "Bản hoặc nội dung đã đổi. Xem lại trước khi xác nhận.",
+        "pending": "Kết quả chưa rõ. Giữ tham chiếu để tra; không tạo tác động mới."
+      },
+      "design_status": "Registered / Draft-Proposed",
+      "wireframe": "Planned",
+      "mockup": "Planned",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "id": "SCR-031",
+      "name": "Xét điều kiện trả",
+      "area": "operations",
+      "kind": "page",
+      "uc": [
+        "UC-018"
+      ],
+      "fr": [
+        "FR-020"
+      ],
+      "roles": [
+        "Store Manager"
+      ],
+      "actions": [
+        "return.assess_eligibility",
+        "return.read_scope",
+        "exchange.record_choice"
+      ],
+      "purpose": "Xét điều kiện trả trong phạm vi được cấp; chưa triển khai màn hình.",
+      "components_fields": "Case/đơn/snapshot, phần đã nhận/đã xét, policy/window, quyết định và lý do",
+      "validation": "Không lấy policy mới hồi tố; thiếu window/phí/authority thì chờ; accepted chưa refund/restock; full exchange hoãn",
+      "buttons": [
+        "Ghi quyết định",
+        "Yêu cầu bổ sung",
+        "Ghi lựa chọn",
+        "Mở đề nghị hoàn"
+      ],
+      "next": [
+        "SCR-015",
+        "SCR-016",
+        "SCR-032"
+      ],
+      "states": {
+        "loading": "Đang đọc dữ liệu/căn cứ, chưa báo đã thực hiện.",
+        "empty": "Chỉ dùng Empty sau khi đọc thành công xác minh tập rỗng; form chưa nhập là draft, không kết luận dữ liệu nghiệp vụ bằng0.",
+        "error": "Chưa đọc/ghi được kết quả đủ căn cứ; giữ input an toàn và tham chiếu gốc.",
+        "permission": "Không đủ quyền/điều kiện cho action này; chỉ trả DTO có scope.",
+        "conflict": "Bản hoặc nội dung đã đổi. Xem lại trước khi xác nhận.",
+        "pending": "Kết quả chưa rõ. Giữ tham chiếu để tra; không tạo tác động mới."
+      },
+      "design_status": "Registered / Draft-Proposed",
+      "wireframe": "Planned",
+      "mockup": "Planned",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "id": "SCR-032",
+      "name": "Xét duyệt đề nghị hoàn",
+      "area": "operations",
+      "kind": "page",
+      "uc": [
+        "UC-019"
+      ],
+      "fr": [
+        "FR-022"
+      ],
+      "roles": [
+        "Store Manager"
+      ],
+      "actions": [
+        "refund.approve"
+      ],
+      "purpose": "Xét duyệt đề nghị hoàn trong phạm vi được cấp; chưa triển khai màn hình.",
+      "components_fields": "Capture có nguồn, proposal/bản/phân bổ, C−Rf−P, reviewer độc lập và lý do",
+      "validation": "Authority/reviewer/policy đủ; COD chưa thu khác nguồn chưa rõ; approve không execute; Admin technical không mặc nhiên duyệt",
+      "buttons": [
+        "Ghi quyết định",
+        "Xem nguồn",
+        "Mở thực hiện nếu được phép"
+      ],
+      "next": [
+        "SCR-033",
+        "SCR-034",
+        "SCR-015"
+      ],
+      "states": {
+        "loading": "Đang đọc dữ liệu/căn cứ, chưa báo đã thực hiện.",
+        "empty": "Chỉ dùng Empty sau khi đọc thành công xác minh tập rỗng; form chưa nhập là draft, không kết luận dữ liệu nghiệp vụ bằng0.",
+        "error": "Chưa đọc/ghi được kết quả đủ căn cứ; giữ input an toàn và tham chiếu gốc.",
+        "permission": "Không đủ quyền/điều kiện cho action này; chỉ trả DTO có scope.",
+        "conflict": "Bản hoặc nội dung đã đổi. Xem lại trước khi xác nhận.",
+        "pending": "Kết quả chưa rõ. Giữ tham chiếu để tra; không tạo tác động mới."
+      },
+      "design_status": "Registered / Draft-Proposed",
+      "wireframe": "Planned",
+      "mockup": "Planned",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "id": "SCR-033",
+      "name": "Thực hiện và tra hoàn MOCK",
+      "area": "operations",
+      "kind": "page",
+      "uc": [
+        "UC-019"
+      ],
+      "fr": [
+        "FR-022"
+      ],
+      "roles": [
+        "Store Manager"
+      ],
+      "actions": [
+        "refund.execute_mock"
+      ],
+      "purpose": "Thực hiện và tra hoàn MOCK trong phạm vi được cấp; chưa triển khai màn hình.",
+      "components_fields": "Approval/intent, amount, nguồn/ghi nhận/budget, kết quả rõ hoặc chờ",
+      "validation": "Tái kiểm trần/quyền/reviewer; P trước dispatch ngoài transaction; source confirmed/posting unknown vẫnP; không refund mới vì timeout",
+      "buttons": [
+        "Nhận thực hiện mock",
+        "Tra ý định gốc",
+        "Xem nguồn"
+      ],
+      "next": [
+        "SCR-032",
+        "SCR-034",
+        "SCR-015"
+      ],
+      "states": {
+        "loading": "Đang đọc dữ liệu/căn cứ, chưa báo đã thực hiện.",
+        "empty": "Chỉ dùng Empty sau khi đọc thành công xác minh tập rỗng; form chưa nhập là draft, không kết luận dữ liệu nghiệp vụ bằng0.",
+        "error": "Chưa đọc/ghi được kết quả đủ căn cứ; giữ input an toàn và tham chiếu gốc.",
+        "permission": "Không đủ quyền/điều kiện cho action này; chỉ trả DTO có scope.",
+        "conflict": "Bản hoặc nội dung đã đổi. Xem lại trước khi xác nhận.",
+        "pending": "Chưa rõ kết quả hoàn. Nghĩa vụ vẫn đang xử lý, chưa giải phóng P hoặc gửi hoàn mới."
+      },
+      "design_status": "Registered / Draft-Proposed",
+      "wireframe": "Planned",
+      "mockup": "Planned",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "id": "SCR-034",
+      "name": "Đối soát tiền và COD",
+      "area": "operations",
+      "kind": "page",
+      "uc": [
+        "UC-023"
+      ],
+      "fr": [
+        "FR-012",
+        "FR-013",
+        "FR-022",
+        "FR-026",
+        "FR-028"
+      ],
+      "roles": [
+        "Store Manager",
+        "Sales Staff"
+      ],
+      "actions": [
+        "cod.record_evidence",
+        "money.reconcile"
+      ],
+      "purpose": "Đối soát tiền và COD trong phạm vi được cấp; chưa triển khai màn hình.",
+      "components_fields": "Nguồn event/economic effect, gross/fee/net, ngày sự kiện/ngày ghi, pending/tranh lệch",
+      "validation": "Delivered khác shop settled; không cộng gross+net/receipt+posting; cùng amount khác nguồn không gộp",
+      "buttons": [
+        "Ghi evidence",
+        "Tra nguồn",
+        "Ghi đối soát đúng quyền"
+      ],
+      "next": [
+        "SCR-020",
+        "SCR-033",
+        "SCR-035",
+        "SCR-036"
+      ],
+      "states": {
+        "loading": "Đang đọc dữ liệu/căn cứ, chưa báo đã thực hiện.",
+        "empty": "Chỉ dùng Empty sau khi đọc thành công xác minh tập rỗng; form chưa nhập là draft, không kết luận dữ liệu nghiệp vụ bằng0.",
+        "error": "Chưa đọc/ghi được kết quả đủ căn cứ; giữ input an toàn và tham chiếu gốc.",
+        "permission": "Không đủ quyền/điều kiện cho action này; chỉ trả DTO có scope.",
+        "conflict": "Bản hoặc nội dung đã đổi. Xem lại trước khi xác nhận.",
+        "pending": "Kết quả chưa rõ. Giữ tham chiếu để tra; không tạo tác động mới."
+      },
+      "design_status": "Registered / Draft-Proposed",
+      "wireframe": "Planned",
+      "mockup": "Planned",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "id": "SCR-035",
+      "name": "Thống kê và báo cáo core",
+      "area": "operations",
+      "kind": "page",
+      "uc": [
+        "UC-024"
+      ],
+      "fr": [
+        "FR-027"
+      ],
+      "roles": [
+        "Store Manager",
+        "Sales Staff"
+      ],
+      "actions": [
+        "report.view_drilldown"
+      ],
+      "purpose": "Thống kê và báo cáo core trong phạm vi được cấp; chưa triển khai màn hình.",
+      "components_fields": "Metric/filter/kỳ/as-of/coverage, số đã biết/phần thiếu, liên kết dòng nguồn",
+      "validation": "Aggregate đúng grain; thiếu/queryfail khác0; không mặc định Delivered là doanh thu; dashboard/export vẫn hoãn",
+      "buttons": [
+        "Chọn chỉ số/kỳ",
+        "Xem báo cáo",
+        "Mở dòng nguồn"
+      ],
+      "next": [
+        "SCR-036",
+        "SCR-034"
+      ],
+      "states": {
+        "loading": "Đang đọc dữ liệu/căn cứ, chưa báo đã thực hiện.",
+        "empty": "Chỉ hiển thị0/tập rỗng khi định nghĩa/kỳ/scope/coverage và query đủ để xác minh; missing/nguồn lỗi không là0.",
+        "error": "Chưa đọc/ghi được kết quả đủ căn cứ; giữ input an toàn và tham chiếu gốc.",
+        "permission": "Không đủ quyền/điều kiện cho action này; chỉ trả DTO có scope.",
+        "conflict": "Bản hoặc nội dung đã đổi. Xem lại trước khi xác nhận.",
+        "pending": "Kết quả chưa rõ. Giữ tham chiếu để tra; không tạo tác động mới."
+      },
+      "design_status": "Registered / Draft-Proposed",
+      "wireframe": "Planned",
+      "mockup": "Planned",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "id": "SCR-036",
+      "name": "Dòng nguồn của chỉ số",
+      "area": "operations",
+      "kind": "page",
+      "uc": [
+        "UC-024",
+        "UC-023"
+      ],
+      "fr": [
+        "FR-012",
+        "FR-013",
+        "FR-022",
+        "FR-026",
+        "FR-027",
+        "FR-028"
+      ],
+      "roles": [
+        "Store Manager",
+        "Sales Staff"
+      ],
+      "actions": [
+        "report.view_drilldown",
+        "money.reconcile"
+      ],
+      "purpose": "Dòng nguồn của chỉ số trong phạm vi được cấp; chưa triển khai màn hình.",
+      "components_fields": "Định nghĩa/scope lọc kế thừa, dòng/bằng chứng, dấu khoản/ghi nhận",
+      "validation": "Recheck field/scope khi drilldown; số không nhân do join; không tự mở quyền audit/PII hoặc export",
+      "buttons": [
+        "Xem tham chiếu nguồn theo quyền",
+        "Quay tổng hợp"
+      ],
+      "next": [
+        "SCR-035",
+        "SCR-034",
+        "SCR-020"
+      ],
+      "states": {
+        "loading": "Đang đọc dữ liệu/căn cứ, chưa báo đã thực hiện.",
+        "empty": "Chỉ dùng Empty sau khi đọc thành công xác minh tập rỗng; form chưa nhập là draft, không kết luận dữ liệu nghiệp vụ bằng0.",
+        "error": "Chưa đọc/ghi được kết quả đủ căn cứ; giữ input an toàn và tham chiếu gốc.",
+        "permission": "Không đủ quyền/điều kiện cho action này; chỉ trả DTO có scope.",
+        "conflict": "Bản hoặc nội dung đã đổi. Xem lại trước khi xác nhận.",
+        "pending": "Kết quả chưa rõ. Giữ tham chiếu để tra; không tạo tác động mới."
+      },
+      "design_status": "Registered / Draft-Proposed",
+      "wireframe": "Planned",
+      "mockup": "Planned",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "id": "SCR-037",
+      "name": "Chương trình và mã core",
+      "area": "operations",
+      "kind": "page",
+      "uc": [
+        "UC-022"
+      ],
+      "fr": [
+        "FR-017",
+        "FR-018",
+        "FR-019"
+      ],
+      "roles": [
+        "Store Manager"
+      ],
+      "actions": [
+        "promotion.configure",
+        "promotion.restore_assess",
+        "price.preview"
+      ],
+      "purpose": "Chương trình và mã core trong phạm vi được cấp; chưa triển khai màn hình.",
+      "components_fields": "Minimum/cap/basis/hiệu lực/quota/đối tượng/compatibility một mã cấp đơn",
+      "validation": "Version policy bất biến; quota tại commit, restore theo guard; không full stacking hoặc đặt rounding/window tự ý",
+      "buttons": [
+        "Lưu version",
+        "Xem preview",
+        "Bật/ngừng theo quyền",
+        "Xét restore"
+      ],
+      "next": [
+        "SCR-018",
+        "SCR-038",
+        "SCR-035"
+      ],
+      "states": {
+        "loading": "Đang đọc dữ liệu/căn cứ, chưa báo đã thực hiện.",
+        "empty": "Chỉ dùng Empty sau khi đọc thành công xác minh tập rỗng; form chưa nhập là draft, không kết luận dữ liệu nghiệp vụ bằng0.",
+        "error": "Chưa đọc/ghi được kết quả đủ căn cứ; giữ input an toàn và tham chiếu gốc.",
+        "permission": "Không đủ quyền/điều kiện cho action này; chỉ trả DTO có scope.",
+        "conflict": "Bản hoặc nội dung đã đổi. Xem lại trước khi xác nhận.",
+        "pending": "Kết quả chưa rõ. Giữ tham chiếu để tra; không tạo tác động mới."
+      },
+      "design_status": "Registered / Draft-Proposed",
+      "wireframe": "Planned",
+      "mockup": "Planned",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "id": "SCR-038",
+      "name": "Catalogue và SKU",
+      "area": "operations",
+      "kind": "page",
+      "uc": [
+        "UC-014"
+      ],
+      "fr": [
+        "FR-001",
+        "FR-031"
+      ],
+      "roles": [
+        "Store Manager",
+        "Warehouse Staff"
+      ],
+      "actions": [
+        "catalogue.propose_identity",
+        "catalogue.write_master",
+        "catalogue.archive",
+        "policy.edit_publication"
+      ],
+      "purpose": "Catalogue và SKU trong phạm vi được cấp; chưa triển khai màn hình.",
+      "components_fields": "Mẫu/SKU thực bán, size/màu/guide, giá, ảnh có credits, nội dung công bố",
+      "validation": "Kho đề xuất khác Manager publish conditional; identity unique theo policy chưa chốt; không xóa lịch sử hoặc full media manager",
+      "buttons": [
+        "Đề xuất SKU",
+        "Lưu/công bố theo quyền",
+        "Ẩn theo quyền"
+      ],
+      "next": [
+        "SCR-003",
+        "SCR-025",
+        "SCR-037",
+        "SCR-043"
+      ],
+      "states": {
+        "loading": "Đang đọc dữ liệu/căn cứ, chưa báo đã thực hiện.",
+        "empty": "Chỉ dùng Empty sau khi đọc thành công xác minh tập rỗng; form chưa nhập là draft, không kết luận dữ liệu nghiệp vụ bằng0.",
+        "error": "Chưa đọc/ghi được kết quả đủ căn cứ; giữ input an toàn và tham chiếu gốc.",
+        "permission": "Không đủ quyền/điều kiện cho action này; chỉ trả DTO có scope.",
+        "conflict": "Bản hoặc nội dung đã đổi. Xem lại trước khi xác nhận.",
+        "pending": "Kết quả chưa rõ. Giữ tham chiếu để tra; không tạo tác động mới."
+      },
+      "design_status": "Registered / Draft-Proposed",
+      "wireframe": "Planned",
+      "mockup": "Planned",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "id": "SCR-039",
+      "name": "Nhân viên và tài khoản",
+      "area": "technical",
+      "kind": "page",
+      "uc": [
+        "UC-025"
+      ],
+      "fr": [
+        "FR-030"
+      ],
+      "roles": [
+        "Admin",
+        "Store Manager"
+      ],
+      "actions": [
+        "staff.manage_identity",
+        "account.inspect_scope"
+      ],
+      "purpose": "Nhân viên và tài khoản trong phạm vi được cấp; chưa triển khai màn hình.",
+      "components_fields": "Danh tính nhân viên, trạng thái, personKey có proof, tập quyền hiện hành",
+      "validation": "T scopeAdmin/C scopeManager; không thêm role/headcount hoặc auto business authority",
+      "buttons": [
+        "Xem theo scope",
+        "Cập nhật danh tính",
+        "Mở tập quyền"
+      ],
+      "next": [
+        "SCR-040",
+        "SCR-041",
+        "SCR-044"
+      ],
+      "states": {
+        "loading": "Đang đọc dữ liệu/căn cứ, chưa báo đã thực hiện.",
+        "empty": "Chỉ dùng Empty sau khi đọc thành công xác minh tập rỗng; form chưa nhập là draft, không kết luận dữ liệu nghiệp vụ bằng0.",
+        "error": "Chưa đọc/ghi được kết quả đủ căn cứ; giữ input an toàn và tham chiếu gốc.",
+        "permission": "Không đủ quyền/điều kiện cho action này; chỉ trả DTO có scope.",
+        "conflict": "Bản hoặc nội dung đã đổi. Xem lại trước khi xác nhận.",
+        "pending": "Kết quả chưa rõ. Giữ tham chiếu để tra; không tạo tác động mới."
+      },
+      "design_status": "Registered / Draft-Proposed",
+      "wireframe": "Planned",
+      "mockup": "Planned",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "id": "SCR-040",
+      "name": "Tập quyền và phiên bản grant",
+      "area": "technical",
+      "kind": "page",
+      "uc": [
+        "UC-025"
+      ],
+      "fr": [
+        "FR-030"
+      ],
+      "roles": [
+        "Admin",
+        "Store Manager"
+      ],
+      "actions": [
+        "role.manage_grant",
+        "account.inspect_scope"
+      ],
+      "purpose": "Tập quyền và phiên bản grant trong phạm vi được cấp; chưa triển khai màn hình.",
+      "components_fields": "Action/object/field/mốc/capability, trước/sau, lý do, authVersion/thu phiên",
+      "validation": "Guard server/fence; không role client tự cấp;2 account cùng người không independent reviewer; thiếu authority giữC deny",
+      "buttons": [
+        "Xem preview",
+        "Lưu thay đổi đủ quyền",
+        "Xem audit"
+      ],
+      "next": [
+        "SCR-039",
+        "SCR-041",
+        "SCR-044"
+      ],
+      "states": {
+        "loading": "Đang đọc dữ liệu/căn cứ, chưa báo đã thực hiện.",
+        "empty": "Chỉ dùng Empty sau khi đọc thành công xác minh tập rỗng; form chưa nhập là draft, không kết luận dữ liệu nghiệp vụ bằng0.",
+        "error": "Chưa đọc/ghi được kết quả đủ căn cứ; giữ input an toàn và tham chiếu gốc.",
+        "permission": "Không đủ quyền/điều kiện cho action này; chỉ trả DTO có scope.",
+        "conflict": "Bản hoặc nội dung đã đổi. Xem lại trước khi xác nhận.",
+        "pending": "Kết quả chưa rõ. Giữ tham chiếu để tra; không tạo tác động mới."
+      },
+      "design_status": "Registered / Draft-Proposed",
+      "wireframe": "Planned",
+      "mockup": "Planned",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "id": "SCR-041",
+      "name": "Audit theo phạm vi",
+      "area": "technical",
+      "kind": "page",
+      "uc": [
+        "UC-025"
+      ],
+      "fr": [
+        "FR-030"
+      ],
+      "roles": [
+        "Admin",
+        "Store Manager"
+      ],
+      "actions": [
+        "audit.read_scope"
+      ],
+      "purpose": "Audit theo phạm vi trong phạm vi được cấp; chưa triển khai màn hình.",
+      "components_fields": "Filter action/subject/mốc, evidence tối thiểu và kết quả, không secret",
+      "validation": "Chỉ read field/purpose scope; history.direct_edit bị từ chối cho mọi role; không rawcredential/PII không cần",
+      "buttons": [
+        "Lọc audit",
+        "Xem bằng chứng theo quyền"
+      ],
+      "next": [
+        "SCR-039",
+        "SCR-040"
+      ],
+      "states": {
+        "loading": "Đang đọc dữ liệu/căn cứ, chưa báo đã thực hiện.",
+        "empty": "Chỉ dùng Empty sau khi đọc thành công xác minh tập rỗng; form chưa nhập là draft, không kết luận dữ liệu nghiệp vụ bằng0.",
+        "error": "Chưa đọc/ghi được kết quả đủ căn cứ; giữ input an toàn và tham chiếu gốc.",
+        "permission": "Không đủ quyền/điều kiện cho action này; chỉ trả DTO có scope.",
+        "conflict": "Bản hoặc nội dung đã đổi. Xem lại trước khi xác nhận.",
+        "pending": "Kết quả chưa rõ. Giữ tham chiếu để tra; không tạo tác động mới."
+      },
+      "design_status": "Registered / Draft-Proposed",
+      "wireframe": "Planned",
+      "mockup": "Planned",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "id": "SCR-042",
+      "name": "Không đủ quyền hoặc phiên hết hiệu lực",
+      "area": "shared",
+      "kind": "state_page",
+      "uc": [
+        "UC-002",
+        "UC-005"
+      ],
+      "fr": [
+        "FR-002",
+        "FR-029"
+      ],
+      "roles": [
+        "Guest",
+        "Customer",
+        "Admin",
+        "Store Manager",
+        "Sales Staff",
+        "Warehouse Staff"
+      ],
+      "actions": [
+        "auth.start",
+        "catalogue.read_public"
+      ],
+      "purpose": "Không đủ quyền hoặc phiên hết hiệu lực trong phạm vi được cấp; chưa triển khai màn hình.",
+      "components_fields": "Thông báo an toàn, đường xác thực lại/về public, input không nhạy cảm",
+      "validation": "Không lộ sự tồn tại đối tượng ngoài scope; return target safe; không đặt TTL tự chọn",
+      "buttons": [
+        "Xác thực lại",
+        "Về cửa hàng"
+      ],
+      "next": [
+        "SCR-009",
+        "SCR-001"
+      ],
+      "states": {
+        "loading": "Đang đọc dữ liệu/căn cứ, chưa báo đã thực hiện.",
+        "empty": "Chỉ dùng Empty sau khi đọc thành công xác minh tập rỗng; form chưa nhập là draft, không kết luận dữ liệu nghiệp vụ bằng0.",
+        "error": "Chưa đọc/ghi được kết quả đủ căn cứ; giữ input an toàn và tham chiếu gốc.",
+        "permission": "Không đủ quyền/điều kiện cho action này; chỉ trả DTO có scope.",
+        "conflict": "Bản hoặc nội dung đã đổi. Xem lại trước khi xác nhận.",
+        "pending": "Kết quả chưa rõ. Giữ tham chiếu để tra; không tạo tác động mới."
+      },
+      "design_status": "Registered / Draft-Proposed",
+      "wireframe": "Planned",
+      "mockup": "Planned",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "id": "SCR-043",
+      "name": "Chính sách, giới thiệu và liên hệ",
+      "area": "public",
+      "kind": "page",
+      "uc": [
+        "UC-005"
+      ],
+      "fr": [
+        "FR-002",
+        "FR-031"
+      ],
+      "roles": [
+        "Guest",
+        "Customer",
+        "Admin",
+        "Store Manager",
+        "Sales Staff",
+        "Warehouse Staff"
+      ],
+      "actions": [
+        "catalogue.read_public"
+      ],
+      "purpose": "Chính sách, giới thiệu và liên hệ trong phạm vi được cấp; chưa triển khai màn hình.",
+      "components_fields": "Nội dung công bố có version/nguồn, điều kiện chưa chốt ghi rõ, thông tin mô phỏng",
+      "validation": "Không hứa miễn phí/7-30ngày/carrier SLA hoặc số liên hệ doanh nghiệp thật bịa; không chat/ticket service chưa có",
+      "buttons": [
+        "Đọc chính sách",
+        "Quay sản phẩm hoặc đơn"
+      ],
+      "next": [
+        "SCR-001",
+        "SCR-003",
+        "SCR-012"
+      ],
+      "states": {
+        "loading": "Đang đọc dữ liệu/căn cứ, chưa báo đã thực hiện.",
+        "empty": "Chỉ dùng Empty sau khi đọc thành công xác minh tập rỗng; form chưa nhập là draft, không kết luận dữ liệu nghiệp vụ bằng0.",
+        "error": "Chưa đọc/ghi được kết quả đủ căn cứ; giữ input an toàn và tham chiếu gốc.",
+        "permission": "Không đủ quyền/điều kiện cho action này; chỉ trả DTO có scope.",
+        "conflict": "Bản hoặc nội dung đã đổi. Xem lại trước khi xác nhận.",
+        "pending": "Kết quả chưa rõ. Giữ tham chiếu để tra; không tạo tác động mới."
+      },
+      "design_status": "Registered / Draft-Proposed",
+      "wireframe": "Planned",
+      "mockup": "Planned",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "id": "SCR-044",
+      "name": "Thoát phiên hiện tại",
+      "area": "shared",
+      "kind": "dialog",
+      "uc": [
+        "UC-003"
+      ],
+      "fr": [
+        "FR-029"
+      ],
+      "roles": [
+        "Customer",
+        "Admin",
+        "Store Manager",
+        "Sales Staff",
+        "Warehouse Staff"
+      ],
+      "actions": [
+        "auth.end_own_session"
+      ],
+      "purpose": "Thoát phiên hiện tại trong phạm vi được cấp; chưa triển khai màn hình.",
+      "components_fields": "Phiên hiện tại/nhắc dữ liệu nháp an toàn, kết quả server",
+      "validation": "Logout thu hiệu lực server, không chỉ xóa UI; không tự xóa giỏ/đơn; unknown xác thực lại an toàn",
+      "buttons": [
+        "Thoát phiên này",
+        "Quay lại"
+      ],
+      "next": [
+        "SCR-001",
+        "SCR-009",
+        "SCR-042"
+      ],
+      "states": {
+        "loading": "Đang đọc dữ liệu/căn cứ, chưa báo đã thực hiện.",
+        "empty": "Chỉ dùng Empty sau khi đọc thành công xác minh tập rỗng; form chưa nhập là draft, không kết luận dữ liệu nghiệp vụ bằng0.",
+        "error": "Chưa đọc/ghi được kết quả đủ căn cứ; giữ input an toàn và tham chiếu gốc.",
+        "permission": "Không đủ quyền/điều kiện cho action này; chỉ trả DTO có scope.",
+        "conflict": "Bản hoặc nội dung đã đổi. Xem lại trước khi xác nhận.",
+        "pending": "Kết quả chưa rõ. Giữ tham chiếu để tra; không tạo tác động mới."
+      },
+      "design_status": "Registered / Draft-Proposed",
+      "wireframe": "Planned",
+      "mockup": "Planned",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    }
+  ],
+  "personas": [
+    {
+      "id": "PER-001",
+      "screens": [
+        "SCR-001",
+        "SCR-002",
+        "SCR-003",
+        "SCR-004",
+        "SCR-005",
+        "SCR-006",
+        "SCR-007",
+        "SCR-008",
+        "SCR-009",
+        "SCR-043"
+      ],
+      "need": "Chọn đúng SKU, hiểu tổng và biết phần chắc/chưa rõ; không phải học thuật ngữ kỹ thuật.",
+      "decision": "Size/màu có tên, guide theo mẫu; breakdown/consent, giỏ chưa giữ và trang tra own intent khi ACK mất.",
+      "probe": "Thử một size hết và một intent chưa rõ; chưa có task run/người dùng thật."
+    },
+    {
+      "id": "PER-002",
+      "screens": [
+        "SCR-010",
+        "SCR-011",
+        "SCR-012",
+        "SCR-013",
+        "SCR-014",
+        "SCR-015",
+        "SCR-016",
+        "SCR-017"
+      ],
+      "need": "Tìm đúng đơn/dữ liệu lần mua, gửi hậu mãi và đọc nhận/kiểm/quyết định/tiền riêng.",
+      "decision": "Own/proof và snapshot rõ; partial qty/case, lựa chọn đổi chỉ ghi nhu cầu trong core, không full exchange giả.",
+      "probe": "Thử số liên hệ dùng chung, địa chỉ hiện tại khác snapshot, hàng trả còn chờ kiểm."
+    },
+    {
+      "id": "PER-003",
+      "screens": [
+        "SCR-018",
+        "SCR-019",
+        "SCR-020",
+        "SCR-021",
+        "SCR-023",
+        "SCR-025"
+      ],
+      "need": "Ca quầy/social thường lệ nhanh gọn, ghi đủ nguồn và bàn giao được việc dở.",
+      "decision": "Queue theo người phụ trách, form tối thiểu có phần thiếu, POS không ép account; preview sửa đúng field/mốc.",
+      "probe": "Ca đơn giản250k và ca chiếc cuối là hai biến thể mô phỏng riêng, không đo tốc độ từ gallery."
+    },
+    {
+      "id": "PER-004",
+      "screens": [
+        "SCR-018",
+        "SCR-022",
+        "SCR-025",
+        "SCR-026",
+        "SCR-027",
+        "SCR-028",
+        "SCR-029",
+        "SCR-030"
+      ],
+      "need": "Đúng SKU/lần thực nhận/mốc kiểm; tách đạt/H/I/phần đã dành và authority.",
+      "decision": "Bảng kiểm theo phần, nguồn/effect không lặp; Kho không có nút duyệt/chạy hoàn, approval tồn riêng capability.",
+      "probe": "Nhận9=8 đạt+1 lỗi từ I10; kiểmH→Q không nhận vật lý lại, chưa mặc định có barcode/hardware."
+    },
+    {
+      "id": "PER-005",
+      "screens": [
+        "SCR-018",
+        "SCR-019",
+        "SCR-020",
+        "SCR-021",
+        "SCR-024",
+        "SCR-015",
+        "SCR-017",
+        "SCR-034"
+      ],
+      "need": "Biết việc thuộc ai, đơn/giao/tiền/claim khác nhau và nguồn nào còn chờ.",
+      "decision": "Timeline nhiều chiều, hủy cần evidence handoff, deny/pending có lý do và đường tra cùng tham chiếu.",
+      "probe": "Đã ra shop nhưng Shipping chưa ghi; COD gross350/fee25/net325 ở kỳ sau, không tự chốt số."
+    },
+    {
+      "id": "PER-006",
+      "screens": [
+        "SCR-018",
+        "SCR-020",
+        "SCR-024",
+        "SCR-030",
+        "SCR-031",
+        "SCR-032",
+        "SCR-033",
+        "SCR-034",
+        "SCR-035",
+        "SCR-036",
+        "SCR-037",
+        "SCR-038"
+      ],
+      "need": "Xét ngoại lệ đúng thẩm quyền và đối chiếu số có grain/kỳ/as-of/coverage.",
+      "decision": "Request/approve/execute tách; kiểm độc lập theo người thật; báo cáo mở dòng nguồn, thiếu khác0.",
+      "probe": "Nguồn tiền chưa rõ, reviewer không độc lập, report query fail. Không gán owner/Admin vào persona Manager."
+    }
+  ],
+  "journeys": [
+    {
+      "id": "CJ-001",
+      "scenario": "SIM-CJ-01",
+      "screens": [
+        "SCR-002",
+        "SCR-003",
+        "SCR-004",
+        "SCR-005",
+        "SCR-006",
+        "SCR-007",
+        "SCR-012",
+        "SCR-017",
+        "SCR-043"
+      ],
+      "refinement": "Chọn SKU→xem tổng/consent→mock→tra kết quả. Mất phản hồi vẫn tra own intent khi chưa biết Order ID, không thu/tạo đơn mới.",
+      "counterexample": "Nếu đã xác minh thành công thì hiển thị kết quả gốc; lỗi query/unknown không dùng empty hoặc paid giả."
+    },
+    {
+      "id": "CJ-002",
+      "scenario": "SIM-CJ-02A / SIM-CJ-02B",
+      "screens": [
+        "SCR-023",
+        "SCR-025",
+        "SCR-020",
+        "SCR-022",
+        "SCR-034"
+      ],
+      "refinement": "Quầy250.000đ trong caA không ép account hoặc duyệt mọi sửa nhỏ. CaB tranh chiếc cuối dùng cùng nguồn cam kết, không ưu tiên quầy.",
+      "counterexample": "Thu và handoff có nguồn/mốc riêng; không promise offline hoặc giả chuyến carrier."
+    },
+    {
+      "id": "CJ-003",
+      "scenario": "SIM-CJ-03",
+      "screens": [
+        "SCR-012",
+        "SCR-014",
+        "SCR-015",
+        "SCR-028",
+        "SCR-031",
+        "SCR-016",
+        "SCR-032",
+        "SCR-033"
+      ],
+      "refinement": "M→L hết: ghi nhu cầu/lựa chọn, nhận/kiểm và xét theo policy. Core không có workflow đổi đầy đủ hoặc thu chênh tự động.",
+      "counterexample": "Có thể reject/chờ/bổ sung, hàng lỗi có thể đủ điều kiện hoàn nhưng vẫnH; refund không tự nhập kho."
+    }
+  ],
+  "flows": [
+    {
+      "id": "buy",
+      "title": "Khách mua lần đầu",
+      "screens": [
+        "SCR-002",
+        "SCR-003",
+        "SCR-004",
+        "SCR-005",
+        "SCR-006",
+        "SCR-007"
+      ]
+    },
+    {
+      "id": "after",
+      "title": "Khách theo dõi / trả core",
+      "screens": [
+        "SCR-011",
+        "SCR-012",
+        "SCR-014",
+        "SCR-015",
+        "SCR-016"
+      ]
+    },
+    {
+      "id": "sales",
+      "title": "Bán hàng / xử lý đơn",
+      "screens": [
+        "SCR-018",
+        "SCR-019",
+        "SCR-020",
+        "SCR-021",
+        "SCR-020",
+        "SCR-022"
+      ]
+    },
+    {
+      "id": "warehouse",
+      "title": "Kho / kiểm nhận / tồn",
+      "screens": [
+        "SCR-018",
+        "SCR-026",
+        "SCR-027",
+        "SCR-025",
+        "SCR-029",
+        "SCR-030"
+      ]
+    },
+    {
+      "id": "manager",
+      "title": "Quản lý / tiền / báo cáo",
+      "screens": [
+        "SCR-031",
+        "SCR-032",
+        "SCR-033",
+        "SCR-034",
+        "SCR-035",
+        "SCR-036"
+      ]
+    },
+    {
+      "id": "technical",
+      "title": "Kỹ thuật / phiên / audit",
+      "screens": [
+        "SCR-039",
+        "SCR-040",
+        "SCR-041",
+        "SCR-044",
+        "SCR-009"
+      ]
+    }
+  ],
+  "common": {
+    "permission": "Role/capability/object/field/mốc/version/policy kiểm ở server; C thiếu điều kiện giữ deny/chờ. Menu không là authz.",
+    "states": "Áp dụng loading/empty/error/permission/conflict/pending theo loại screen; không gọi unsupported Empty khi lookup/nguồn chưa rõ.",
+    "navigation": "Next là điểm có thể điều hướng khi đúng quyền/ngữ cảnh; không chạy nghiệp vụ kế tiếp tự động hoặc cấp quyền qua link.",
+    "trace": "Screen↔FR/UC là proposed design allocation. US/AC candidate nối qua nguồn; chưa từng-AC→Screen validation, chưa Screen Specification/wireframe/mockup/implementation."
+  }
+}

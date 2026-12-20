@@ -1,0 +1,61 @@
+%% P07-01 proposed Screen allocation; not application routes
+flowchart TB
+  ROOT["MODEVA"]
+  subgraph public["Cửa hàng công khai"]
+    SCR_001["SCR-001 / Trang chủ"]
+    SCR_002["SCR-002 / Danh sách và tìm sản phẩm"]
+    SCR_003["SCR-003 / Chi tiết sản phẩm và SKU"]
+    SCR_008["SCR-008 / Đăng ký Customer"]
+    SCR_009["SCR-009 / Đăng nhập đúng phạm vi"]
+    SCR_043["SCR-043 / Chính sách, giới thiệu và liên hệ"]
+  end
+  ROOT --> public
+  subgraph account["Không gian khách"]
+    SCR_004["SCR-004 / Giỏ và báo giá core"]
+    SCR_005["SCR-005 / Checkout và consent"]
+    SCR_006["SCR-006 / Thanh toán online MOCK"]
+    SCR_007["SCR-007 / Kết quả mua và tra ý định gốc"]
+    SCR_010["SCR-010 / Hồ sơ và địa chỉ hiện hành"]
+    SCR_011["SCR-011 / Lịch sử đơn own"]
+    SCR_012["SCR-012 / Chi tiết và timeline đơn"]
+    SCR_013["SCR-013 / Gửi yêu cầu hủy"]
+    SCR_014["SCR-014 / Gửi yêu cầu trả core"]
+    SCR_015["SCR-015 / Hồ sơ trả và việc còn"]
+    SCR_016["SCR-016 / Gửi đề nghị hoàn"]
+    SCR_017["SCR-017 / Phản ánh giao nhận"]
+  end
+  ROOT --> account
+  subgraph operations["Vận hành theo nhiệm vụ"]
+    SCR_018["SCR-018 / Hàng đợi theo nhiệm vụ"]
+    SCR_019["SCR-019 / Tiếp nhận yêu cầu mua"]
+    SCR_020["SCR-020 / Chi tiết đơn vận hành"]
+    SCR_021["SCR-021 / Sửa đơn theo field và mốc"]
+    SCR_022["SCR-022 / Soạn và bàn giao"]
+    SCR_023["SCR-023 / Bán tại quầy"]
+    SCR_024["SCR-024 / Xét hủy và handoff"]
+    SCR_025["SCR-025 / Tra tồn và lịch sử SKU"]
+    SCR_026["SCR-026 / Danh sách phiếu nhận"]
+    SCR_027["SCR-027 / Kiểm nhận và nhập hàng"]
+    SCR_028["SCR-028 / Nhận kiểm hàng trả"]
+    SCR_029["SCR-029 / Kiểm kê theo mốc"]
+    SCR_030["SCR-030 / Hồ sơ điều chỉnh tồn"]
+    SCR_031["SCR-031 / Xét điều kiện trả"]
+    SCR_032["SCR-032 / Xét duyệt đề nghị hoàn"]
+    SCR_033["SCR-033 / Thực hiện và tra hoàn MOCK"]
+    SCR_034["SCR-034 / Đối soát tiền và COD"]
+    SCR_035["SCR-035 / Thống kê và báo cáo core"]
+    SCR_036["SCR-036 / Dòng nguồn của chỉ số"]
+    SCR_037["SCR-037 / Chương trình và mã core"]
+    SCR_038["SCR-038 / Catalogue và SKU"]
+  end
+  ROOT --> operations
+  subgraph technical["Quản trị kỹ thuật"]
+    SCR_039["SCR-039 / Nhân viên và tài khoản"]
+    SCR_040["SCR-040 / Tập quyền và phiên bản grant"]
+    SCR_041["SCR-041 / Audit theo phạm vi"]
+  end
+  ROOT --> technical
+  SCR_042["SCR-042 / Không đủ quyền hoặc phiên hết hiệu lực"]
+  ROOT --> SCR_042
+  SCR_044["SCR-044 / Thoát phiên hiện tại"]
+  ROOT --> SCR_044
