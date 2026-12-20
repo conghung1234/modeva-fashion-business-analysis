@@ -615,6 +615,616 @@
           "then": "không đè im lặng, yêu cầu tải/đối chiếu bản hiện hành"
         }
       ]
+    },
+    {
+      "id": "UC-005",
+      "name": "Khám phá danh mục và thông tin công bố",
+      "description": "Người xem chưa có truy vấn cụ thể khám phá trang chủ, danh mục và chính sách được công bố để định hướng lựa chọn trước khi mua.",
+      "primary": [
+        "Guest",
+        "Customer",
+        "Admin",
+        "Store Manager",
+        "Sales Staff",
+        "Warehouse Staff"
+      ],
+      "secondary": [],
+      "trigger": "Mở trang chủ hoặc một danh mục/trang chính sách công khai.",
+      "preconditions": [
+        "Chỉ nội dung có trạng thái được phép công bố và asset có nguồn/quyền sử dụng được đưa ra.",
+        "Phân loại danh mục, bản chính sách và trạng thái truy nguồn phải phân biệt được với dữ liệu chưa công bố/lỗi."
+      ],
+      "postconditions": {
+        "success": "Người xem có danh mục/nội dung công khai đúng bản và có thể chọn bước tìm, xem sản phẩm hoặc dừng; không phát sinh cam kết mua.",
+        "minimal": "Không lộ bản nội bộ hoặc hứa chính sách chưa chốt; query lỗi không biến thành không có hàng, không thay stock/quota."
+      },
+      "main": [
+        {
+          "actor": "Mở trang chủ.",
+          "system": "Trả nội dung thương hiệu mô phỏng và điểm vào danh mục/chính sách đã công bố."
+        },
+        {
+          "actor": "Chọn danh mục muốn xem.",
+          "system": "Truy tập sản phẩm thuộc danh mục được công bố, phân trang và giữ ngữ cảnh đang xem."
+        },
+        {
+          "actor": "Duyệt sản phẩm hoặc mở chính sách liên quan.",
+          "system": "Hiển thị ảnh có quyền và nội dung chính sách đúng bản; không tự hứa miễn phí/đổi trả/carrier SLA chưa chốt."
+        },
+        {
+          "actor": "Chọn một sản phẩm, chuyển sang tìm kiếm hoặc dừng.",
+          "system": "Giữ lựa chọn điều hướng cần thiết; chưa giữ SKU, tạo đơn hoặc áp lượt voucher."
+        }
+      ],
+      "alternatives": [
+        {
+          "at": 2,
+          "condition": "Danh mục có tập sản phẩm rỗng đã được xác minh",
+          "steps": [
+            "Hiển thị trạng thái rỗng kèm danh mục/bộ lọc hiện hành.",
+            "Cho quay danh mục khác hoặc tìm kiếm, không tạo sản phẩm gợi ý giả."
+          ],
+          "ends": "Quay bước2 với lựa chọn mới hoặc kết thúc."
+        },
+        {
+          "at": 3,
+          "condition": "Chính sách có điểm chưa chốt",
+          "steps": [
+            "Chỉ công bố nội dung có căn cứ và nêu phần chưa xác định thích hợp.",
+            "Không biến ví dụ/giả định thành thời hạn hoặc cam kết miễn phí."
+          ],
+          "ends": "Quay bước3 hoặc kết thúc; chưa có cam kết mua."
+        }
+      ],
+      "exceptions": [
+        {
+          "at": 2,
+          "condition": "Nguồn danh mục không truy vấn được",
+          "steps": [
+            "Phân biệt lỗi/loading với tập rỗng được xác minh.",
+            "Giữ điều hướng phù hợp, cho thử đọc lại không phát sinh nghiệp vụ."
+          ],
+          "ends": "Quay bước2 khi nguồn phục hồi hoặc dừng."
+        },
+        {
+          "at": 3,
+          "condition": "URL đoán tới sản phẩm/media chưa công bố",
+          "steps": [
+            "Kiểm trạng thái công bố phía server.",
+            "Không lộ nội dung nội bộ/PII/ảnh thiếu quyền qua URL hoặc lỗi."
+          ],
+          "ends": "Kết thúc từ chối đối tượng đó, vẫn có thể xem nội dung công khai khác."
+        }
+      ],
+      "rules": [
+        {
+          "text": "Public chỉ là field/bản được công bố, không toàn bộ entity hoặc hồ sơ quản trị.",
+          "fr": [
+            "FR-002",
+            "FR-031"
+          ]
+        },
+        {
+          "text": "Chính sách chưa có nguồn quyết định không được hứa thời hạn/miễn phí hoặc SLA thật.",
+          "fr": [
+            "FR-031"
+          ]
+        },
+        {
+          "text": "Khám phá chỉ đọc, không tạo stock reservation, đơn hoặc quota usage.",
+          "fr": [
+            "FR-002"
+          ]
+        }
+      ],
+      "requirements": [
+        "FR-002",
+        "FR-031",
+        "NFR-007",
+        "NFR-008",
+        "NFR-014"
+      ],
+      "processes": [
+        "PROC-002"
+      ],
+      "actions": [
+        "catalogue.read_public"
+      ],
+      "questions": [
+        "OQ-010",
+        "OQ-013",
+        "OQ-017"
+      ],
+      "data": {
+        "read": [
+          "Category",
+          "Product",
+          "MediaAsset",
+          "Policy"
+        ],
+        "write": []
+      },
+      "boundary": "Không gồm tìm kiếm/lọc có chủ đích (UC-006), chi tiết SKU (UC-007) hoặc quản trị collection/media/chính sách. Cùng FR-002 và dữ liệu nguồn với tìm kiếm, không tạo một năng lực catalogue cạnh tranh.",
+      "acceptance": [
+        {
+          "kind": "positive",
+          "given": "danh mục SIM-CAT-A có ba mẫu đã công bố và một mẫu nháp",
+          "when": "người xem mở danh mục A",
+          "then": "chỉ ba mẫu công bố xuất hiện và có đường xem chi tiết"
+        },
+        {
+          "kind": "negative",
+          "given": "URL trực tiếp trỏ media nội bộ chưa được công bố",
+          "when": "Guest mở URL đó",
+          "then": "không lộ media/bản nội bộ và không coi URL biết được là quyền xem"
+        },
+        {
+          "kind": "boundary",
+          "given": "danh mục A xác minh không có sản phẩm còn được công bố",
+          "when": "mở trang danh mục",
+          "then": "trả tập rỗng rõ, khác lỗi truy vấn, và không thay lượng tồn"
+        }
+      ]
+    },
+    {
+      "id": "UC-006",
+      "name": "Tìm kiếm và thu hẹp sản phẩm",
+      "description": "Người xem có ý định chọn hàng cụ thể dùng từ khóa, lọc giá/size/màu/danh mục, sắp xếp và phân trang để nhận tập phù hợp.",
+      "primary": [
+        "Guest",
+        "Customer",
+        "Admin",
+        "Store Manager",
+        "Sales Staff",
+        "Warehouse Staff"
+      ],
+      "secondary": [],
+      "trigger": "Gửi truy vấn hoặc thay bộ lọc/sắp xếp trên danh sách.",
+      "preconditions": [
+        "Nguồn catalogue có thể truy vấn trong phạm vi công bố, đầu vào search/filter được validation ở server.",
+        "Quy ước normalization/alias/thứ tự hòa điểm và giới hạn đầu vào phải được chốt ở thiết kế; không tự xác nhận OQ-017 đã đóng."
+      ],
+      "postconditions": {
+        "success": "Tập kết quả hoặc empty được xác minh phù hợp bộ lọc và thứ tự/phân trang; người xem chọn đúng sản phẩm để đọc tiếp.",
+        "minimal": "Không truy cập bản nội bộ, không coi nguồn lỗi là0 hoặc giữ SKU từ kết quả tìm; không âm thầm bỏ filter sai."
+      },
+      "main": [
+        {
+          "actor": "Nhập từ khóa hoặc mở chế độ lọc.",
+          "system": "Hiển thị tiêu chí đang áp dụng và lựa chọn được công bố."
+        },
+        {
+          "actor": "Chọn khoảng giá/size/màu/danh mục và gửi tìm.",
+          "system": "Validation khoảng/giá trị, truy nguồn theo toàn bộ điều kiện đã chấp nhận."
+        },
+        {
+          "actor": "Xem kết quả và tổng/phạm vi phân trang được xác minh.",
+          "system": "Trả sản phẩm đúng điều kiện, ảnh/tên và giá công khai; chọn size/màu phải khớp tổ hợp thực bán."
+        },
+        {
+          "actor": "Đổi sắp xếp hoặc chuyển trang.",
+          "system": "Giữ bộ lọc, áp thứ tự ổn định theo thiết kế và trả trang phù hợp; không hứa snapshot xuyên trang khi chưa chốt."
+        },
+        {
+          "actor": "Chọn một kết quả.",
+          "system": "Chuyển sang chi tiết sản phẩm/biến thể với ngữ cảnh đã chọn, chưa cam kết availability."
+        }
+      ],
+      "alternatives": [
+        {
+          "at": 3,
+          "condition": "Không có kết quả thỏa tất cả điều kiện",
+          "steps": [
+            "Nêu không tìm thấy với đúng bộ lọc đã áp dụng.",
+            "Cho người xem tự bỏ/nới bộ lọc, không âm thầm trả món sai màu/size."
+          ],
+          "ends": "Quay bước2 nếu đổi tiêu chí hoặc kết thúc."
+        },
+        {
+          "at": 4,
+          "condition": "Người xem bỏ bộ lọc để quay duyệt danh mục",
+          "steps": [
+            "Gỡ các điều kiện theo lựa chọn rõ của người xem.",
+            "Giữ nguồn catalogue công khai, không dùng quyền quản trị để tăng kết quả."
+          ],
+          "ends": "Quay bước3 hoặc chuyển UC-005."
+        }
+      ],
+      "exceptions": [
+        {
+          "at": 2,
+          "condition": "Khoảng giá đảo, giá trị size không hợp lệ hoặc tham số bị sửa",
+          "steps": [
+            "Báo tiêu chí sai và giữ phần đầu vào an toàn.",
+            "Không áp ngầm một tập khác rồi khẳng định đúng yêu cầu."
+          ],
+          "ends": "Quay bước2 để sửa."
+        },
+        {
+          "at": 4,
+          "condition": "Nguồn lỗi hoặc trang cuối thay đổi do catalogue cập nhật",
+          "steps": [
+            "Phân biệt lỗi nguồn với trang không còn kết quả.",
+            "Cho đọc lại/điều chỉnh trang với bộ lọc rõ; không lặp/đẻ kết quả để đủ số trang."
+          ],
+          "ends": "Quay bước3 hoặc kết thúc với trạng thái có căn cứ."
+        }
+      ],
+      "rules": [
+        {
+          "text": "Filter size/màu phải khớp tổ hợp SKU thực được công bố, không chỉ hai thuộc tính ở hai SKU khác nhau.",
+          "fr": [
+            "FR-002"
+          ]
+        },
+        {
+          "text": "Search/filter/sort/paging cùng nguồn public; không tìm trong draft bằng URL/tham số client.",
+          "fr": [
+            "FR-002"
+          ]
+        },
+        {
+          "text": "Kết quả search không phải cam kết giữ hàng; tìm rỗng khác query lỗi.",
+          "fr": [
+            "FR-002"
+          ]
+        }
+      ],
+      "requirements": [
+        "FR-002",
+        "NFR-007",
+        "NFR-008",
+        "NFR-010",
+        "NFR-012"
+      ],
+      "processes": [
+        "PROC-002"
+      ],
+      "actions": [
+        "catalogue.read_public"
+      ],
+      "questions": [
+        "OQ-017",
+        "OQ-021"
+      ],
+      "data": {
+        "read": [
+          "Category",
+          "Product",
+          "SKU",
+          "MediaAsset"
+        ],
+        "write": []
+      },
+      "boundary": "Khác UC-005 ở mục tiêu truy vấn có điều kiện rõ, nhưng dùng cùng catalogue. Không tự định nghĩa thuật toán search, ngưỡng response hoặc benchmark khi OQ-021 chưa có số.",
+      "acceptance": [
+        {
+          "kind": "positive",
+          "given": "SIM-P có SKU đen-M và trắng-L được công bố",
+          "when": "lọc màu đen và size M",
+          "then": "trả P theo tổ hợp đen-M, không suy đen-L chỉ từ hai thuộc tính khác SKU"
+        },
+        {
+          "kind": "negative",
+          "given": "người xem gửi khoảng giá từ500k đến300k",
+          "when": "server nhận bộ lọc",
+          "then": "báo điều kiện sai, không bỏ filter im lặng hoặc trả dữ liệu quản trị"
+        },
+        {
+          "kind": "boundary",
+          "given": "bộ lọc hiện hành chỉ có một trang và nguồn vừa thay đổi",
+          "when": "người xem yêu cầu trang tiếp",
+          "then": "nêu trang không còn kết quả theo nguồn, giữ bộ lọc, không giả lỗi là hết hàng"
+        }
+      ]
+    },
+    {
+      "id": "UC-007",
+      "name": "Xem chi tiết và chọn biến thể",
+      "description": "Người xem đọc ảnh, bảng đo, giá và availability công khai để chọn đúng tổ hợp size/màu trước khi thêm giỏ.",
+      "primary": [
+        "Guest",
+        "Customer",
+        "Admin",
+        "Store Manager",
+        "Sales Staff",
+        "Warehouse Staff"
+      ],
+      "secondary": [],
+      "trigger": "Mở một sản phẩm công bố và chọn size/màu.",
+      "preconditions": [
+        "Sản phẩm/ảnh/bảng đo có căn cứ công bố và quyền sử dụng.",
+        "Nguồn SKU/availability có trạng thái rõ; khách chỉ đọc mức public, không raw Q/R/H/I hoặc đơn đã giữ của người khác."
+      ],
+      "postconditions": {
+        "success": "Người xem chọn được SKU thực bán và biết thông tin/điều chưa xác minh; có thể chuyển đúng SKU sang giỏ, chưa giữ hàng.",
+        "minimal": "Không tự chọn size gần nhất, không hứa còn hàng từ query cũ hoặc lộ dữ liệu kho/vận hành; nguồn chưa rõ được nêu đúng."
+      },
+      "main": [
+        {
+          "actor": "Mở chi tiết sản phẩm.",
+          "system": "Kiểm bản công bố; trả mô tả, ảnh có nguồn/quyền và bảng đo đúng mẫu."
+        },
+        {
+          "actor": "Chọn size/màu.",
+          "system": "Đối chiếu tổ hợp thực bán và định danh đúng SKU; chỉ rõ tổ hợp chưa chọn hoặc không tồn tại."
+        },
+        {
+          "actor": "Xem giá và mức có thể đặt công khai.",
+          "system": "Đọc nguồn hiện hành, chiếu availability phù hợp quyền và phân biệt đã xác minh/chưa rõ."
+        },
+        {
+          "actor": "Đọc bảng đo/chính sách hoặc đổi lựa chọn.",
+          "system": "Cập nhật thông tin theo đúng SKU/mẫu, không coi hàng đang về/chờ kiểm là sẵn bán."
+        },
+        {
+          "actor": "Chọn thêm SKU vào giỏ hoặc rời trang.",
+          "system": "Chuyển yêu cầu cùng SKU/lượng sang giỏ có validation riêng; thao tác xem chưa tạo R/quota."
+        }
+      ],
+      "alternatives": [
+        {
+          "at": 2,
+          "condition": "Tổ hợp màu/size không kinh doanh",
+          "steps": [
+            "Nêu tổ hợp không tồn tại thay vì gán SKU gần giống.",
+            "Cho chọn tổ hợp thực khác hoặc dừng."
+          ],
+          "ends": "Quay bước2 hoặc kết thúc."
+        },
+        {
+          "at": 3,
+          "condition": "SKU hết khả năng cam kết theo nguồn đã rõ",
+          "steps": [
+            "Nêu unavailable đúng mức public, không dùng tổng mẫu để hứa SKU.",
+            "Cho chọn SKU khác; không giữ hàng I/H hoặc tự tạo đơn chờ."
+          ],
+          "ends": "Quay bước2 hoặc dừng, không success mua."
+        }
+      ],
+      "exceptions": [
+        {
+          "at": 1,
+          "condition": "Mẫu bị ngừng công bố sau khi mở link",
+          "steps": [
+            "Không phục vụ bản nội bộ qua URL cũ.",
+            "Thông báo phù hợp không tiết lộ trạng thái vận hành nhạy cảm."
+          ],
+          "ends": "Kết thúc đọc mẫu hoặc quay danh mục."
+        },
+        {
+          "at": 3,
+          "condition": "Nguồn availability lỗi/chưa rõ hoặc đổi ngay sau đọc",
+          "steps": [
+            "Nêu không thể xác minh, không chuyển thành0 chắc chắn hoặc còn hàng chắc chắn.",
+            "Giữ đường đọc lại; mọi cam kết sau phải kiểm lại tại lúc ghi."
+          ],
+          "ends": "Quay bước3 khi tra được hoặc dừng, không phát sinh reservation."
+        }
+      ],
+      "rules": [
+        {
+          "text": "Chỉ chọn SKU thuộc tổ hợp thực bán; bảng đo/ảnh phải đúng mẫu và có quyền.",
+          "fr": [
+            "FR-002"
+          ]
+        },
+        {
+          "text": "Khách xem public availability, không danh sách reservation/đơn hoặc raw lượng vận hành.",
+          "fr": [
+            "FR-003"
+          ]
+        },
+        {
+          "text": "Xem A còn không bảo đảm chốt được; H/I không tính vào lượng sẵn bán.",
+          "fr": [
+            "FR-003"
+          ]
+        }
+      ],
+      "requirements": [
+        "FR-002",
+        "FR-003",
+        "NFR-001",
+        "NFR-007",
+        "NFR-014"
+      ],
+      "processes": [
+        "PROC-002",
+        "PROC-007"
+      ],
+      "actions": [
+        "catalogue.read_public",
+        "stock.query_public"
+      ],
+      "questions": [
+        "OQ-001",
+        "OQ-010",
+        "OQ-017"
+      ],
+      "data": {
+        "read": [
+          "Product",
+          "SKU",
+          "MediaAsset",
+          "SizeGuide",
+          "StockBalance"
+        ],
+        "write": []
+      },
+      "boundary": "Chỉ chọn và đọc public, không tạo reservation hoặc read operational stock. Lượng Q/R/A/H/I là ký hiệu phân tích; UI public hiển thị mức nào còn theo thiết kế, không hứa số lượng thô.",
+      "acceptance": [
+        {
+          "kind": "positive",
+          "given": "nguồn SIM-SKU-BL-M có Q2/R1/H1/I3 và cho phép đặt1",
+          "when": "khách chọn đúng đen-M",
+          "then": "availability phản ánh A1 theo mức public, không đưa H/I thành hàng đặt được"
+        },
+        {
+          "kind": "negative",
+          "given": "Guest đổi query để xin reservation ID/đơn đang giữ SKU",
+          "when": "đọc chi tiết",
+          "then": "không trả dữ liệu vận hành/đơn khác"
+        },
+        {
+          "kind": "boundary",
+          "given": "lúc xem còn một SKU nhưng kênh khác chốt trước",
+          "when": "khách chuyển sang giỏ/checkout",
+          "then": "màn hình xem không là quyền giữ; chốt sau phải kiểm lại nguồn chung"
+        }
+      ]
+    },
+    {
+      "id": "UC-008",
+      "name": "Quản lý giỏ theo SKU",
+      "description": "Customer/Guest thêm, đổi số lượng hoặc bỏ dòng nháp trong giỏ thuộc tài khoản/phiên của mình và xem tổng dự kiến trước checkout.",
+      "primary": [
+        "Customer",
+        "Guest"
+      ],
+      "secondary": [],
+      "trigger": "Chọn thêm SKU vào giỏ hoặc sửa một giỏ hiện có.",
+      "preconditions": [
+        "Có own cart context đã xác minh theo account/session; biết cart ID không tạo quyền.",
+        "SKU/lượng và nguồn giá có thể được kiểm; policy persistence/merge Guest chưa chốt được giữ là giới hạn."
+      ],
+      "postconditions": {
+        "success": "Giỏ nháp phản ánh đúng SKU/lượng mới và tổng dự kiến có nguồn; không phát sinh đơn, reservation hoặc quota.",
+        "minimal": "Không sửa giỏ người khác, không cascade đơn/lịch sử; input an toàn được giữ khi lỗi và kết quả chưa rõ không tự làm lặp lượng."
+      },
+      "main": [
+        {
+          "actor": "Chọn SKU/lượng hoặc mở giỏ own context.",
+          "system": "Kiểm scope account/session và đọc bản giỏ hiện hành."
+        },
+        {
+          "actor": "Gửi thêm, đổi số lượng hoặc bỏ dòng nháp.",
+          "system": "Validation SKU/lượng/action; bỏ dòng là action rõ, không biến lượng âm thành tác vụ kho."
+        },
+        {
+          "actor": "Chờ cập nhật giỏ.",
+          "system": "Kiểm bản/ý định và ghi đúng nội dung nháp; retry không cộng thêm số lượng ngoài ý định."
+        },
+        {
+          "actor": "Xem tổng và các dòng còn hợp lệ.",
+          "system": "Đọc nguồn giá/điều kiện hiện hành, ghi rõ dự kiến/chưa cam kết; đánh dấu SKU không còn hợp lệ."
+        },
+        {
+          "actor": "Tiếp tục mua hoặc chuyển checkout.",
+          "system": "Chuyển nội dung cần xác nhận, không tự giữ stock/quota hoặc coi tổng giỏ là snapshot đã chốt."
+        }
+      ],
+      "alternatives": [
+        {
+          "at": 2,
+          "condition": "Người dùng bỏ dòng cuối",
+          "steps": [
+            "Xác nhận action xóa nháp own, không xóa đơn đã tạo từ giỏ trước đây.",
+            "Hiển thị giỏ rỗng được xác minh và đường quay mua."
+          ],
+          "ends": "Kết thúc giỏ rỗng, không checkout tự động."
+        },
+        {
+          "at": 1,
+          "condition": "Đăng nhập khi đang có giỏ Guest",
+          "steps": [
+            "Giữ hai context tách biệt đến khi có policy merge/persistence/consent.",
+            "Không ghi đè giỏ tài khoản hoặc chiếm quyền giỏ chỉ theo tên/số liên hệ."
+          ],
+          "ends": "Tiếp tục bước1 với context được xác minh; merge còn chờ thiết kế."
+        }
+      ],
+      "exceptions": [
+        {
+          "at": 2,
+          "condition": "SKU ngừng bán, lượng0/âm hoặc đổi cart ID",
+          "steps": [
+            "Server từ chối điều kiện/quyền sai, không âm thầm đổi SKU.",
+            "Giữ phần nhập an toàn và không lộ giỏ khác."
+          ],
+          "ends": "Quay bước1/2 với own context hợp lệ hoặc kết thúc từ chối."
+        },
+        {
+          "at": 3,
+          "condition": "Hai tab sửa bản cũ hoặc phản hồi ghi bị mất",
+          "steps": [
+            "Tra bản/kết quả theo ý định, không cộng thêm lượng do retry.",
+            "Cho đọc lại bản mới; giá query lỗi không được trình bày như giỏ rỗng."
+          ],
+          "ends": "Quay bước1 hoặc kết thúc chưa rõ có đường tra."
+        }
+      ],
+      "rules": [
+        {
+          "text": "Thêm/xóa/đổi giỏ chỉ thay nháp; không dành SKU, dùng lượt voucher hoặc thu tiền.",
+          "fr": [
+            "FR-008"
+          ]
+        },
+        {
+          "text": "Customer/Guest chỉ own account/session cart; xóa dòng nháp không purge đơn cũ.",
+          "fr": [
+            "FR-008"
+          ]
+        },
+        {
+          "text": "Giá/availability trong giỏ phải kiểm lại khi checkout; merge/persistence chưa policy không tự gộp.",
+          "fr": [
+            "FR-008"
+          ]
+        }
+      ],
+      "requirements": [
+        "FR-008",
+        "NFR-001",
+        "NFR-004",
+        "NFR-007",
+        "NFR-009"
+      ],
+      "processes": [
+        "PROC-003"
+      ],
+      "actions": [
+        "cart.edit_own"
+      ],
+      "questions": [
+        "OQ-001",
+        "OQ-004",
+        "OQ-014",
+        "OQ-018"
+      ],
+      "data": {
+        "read": [
+          "Cart",
+          "SKU",
+          "PriceDecision",
+          "Promotion"
+        ],
+        "write": [
+          "Cart"
+        ]
+      },
+      "boundary": "Một mục tiêu quản lý giỏ gồm add/change/remove, không tách ba UC chỉ để đạt số. TTL/persistence/giới hạn số lượng không tự đặt; bỏ dòng cuối khác submit lượng0 không hợp lệ.",
+      "acceptance": [
+        {
+          "kind": "positive",
+          "given": "SIM-CART-A chứa SKU M số lượng1",
+          "when": "chủ giỏ đổi thành2 hợp lệ",
+          "then": "chỉ giỏ thành2 và tổng dự kiến được cập nhật, R/quota/đơn không đổi"
+        },
+        {
+          "kind": "negative",
+          "given": "client dùng cart ID của phiên B hoặc gửi lượng âm",
+          "when": "server xử lý cập nhật",
+          "then": "không lộ/sửa giỏ B, không ghi dòng lượng âm"
+        },
+        {
+          "kind": "boundary",
+          "given": "giỏ chỉ có một dòng đã dùng để tạo đơn cũ",
+          "when": "chủ giỏ bỏ dòng nháp cuối",
+          "then": "giỏ rỗng được xác minh, đơn/snapshot/lịch sử cũ giữ nguyên"
+        }
+      ]
     }
   ]
 }

@@ -1,6 +1,6 @@
 # Tiến độ MODEVA
 
-Ngày cập nhật: 2026-12-20. **P04-03 đang thực hiện**, đầu vào P04-02 đủ/review tại36c59ce. Nhóm A có UC-001…004 tài khoản/hồ sơ và source/pipeline/register đã kiểm trước commit/push; còn005…013, diagram và review. Mô phỏng/Draft/Proposed; chưa P04-04/code.
+Ngày cập nhật: 2026-12-20. **P04-03 đang thực hiện**. A UC-001…004 đã push129bb90/local-remote khớp; B005…008 khám phá/tìm hàng/chọn SKU/giỏ đã kiểm trước commit/push. Còn009…013, diagram và review. Mô phỏng/Draft/Proposed; BRL/AC canonical Planned, chưa P04-04/code.
 
 Đã soạn Overview, Problem Statement và Business Objectives: 9 vấn đề PB liên kết 9 BO; các baseline được ghi rõ là giả định chưa đo. Đã tham khảo tài liệu chính thức Shopify về biến thể/trạng thái tồn và GHN về giao hàng–thu hộ–đối soát; không dùng các nguồn đó để chứng minh tỷ lệ lỗi hoặc hiệu quả của MODEVA.
 
