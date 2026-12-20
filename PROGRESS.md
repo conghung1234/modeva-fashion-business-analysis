@@ -1,8 +1,16 @@
 # Tiến độ MODEVA
 
+Ngày cập nhật: 2026-12-20. **P06-04 đã hoàn thành đầu ra và review nội bộ theo phạm vi mở rộng.** [27 cặp Activity–Sequence](diagrams/uml/functions/README.md), [10 Sequence chi tiết](diagrams/uml/sequences/README.md), [State](docs/06-system-design/STATE_DESIGN.md), [điều hướng](docs/06-system-design/NAVIGATION_DESIGN.md), [review](docs/project-control/REVIEW_P06_04.md). Có đầy đủ thanh toán/thống kê/nhập hàng. Mỗi Activity đúng1 final ở System; mỗi Sequence1 actor+4 BCE.
+
+Nhận diện hiện hành **MODEVA — Fashion Commerce & Store Operations**, hướng Developer Intern +BA Intern. [GitHub mới](https://github.com/conghung1234/modeva-fashion-commerce), cùng repository/lịch sử/main; `origin` và thư mục local `D:\web\modeva-fashion-commerce` đã đổi. [Database diagram mới](diagrams/erd/database-overview.svg) chọn12 collection/10 quan hệ, gắn README Anh-Việt;4 view chi tiết vẫn phủ24 collection/79 Ref path, schema MongoDB không đổi.
+
+A68d6319 (5 Sequence/120 message), B81c1c26 (nhận diện/database), C7a101a1 (27 cặp và1 final), D0fba053 (State/navigation và rà bố cục/validation) đã push riêng/main khớp. E README/review/tracking sau kiểm; mã cuối tra Git log/remote. Nguồn nghiệp vụ/quyền/RTM/Excel giữ nguyên,24 OQ/gap/NFR Blocked còn mở. Chưa UI/API/app/MongoDB/seed/report query/UAT/deploy.
+
+Ưu tiên bàn giao UI/UX theo yêu cầu mới; P06-05/06 API vẫn Planned, chưa bị gọi hoàn tất hoặc xóa khỏi kế hoạch, cần bổ sung trước gate/code. Chưa tự thực hiện P07-01 hoặc phần API. Các đoạn sau là snapshot lịch sử.
+
 Ngày cập nhật: 2026-12-20. **P06-03 đủ đầu ra core và review nội bộ**, xem [5 Sequence và trace](docs/06-system-design/INTERACTION_DESIGN.md), [sơ đồ liên quan](diagrams/uml/README.md#p06-03--tương-tác-web-core), [review](docs/project-control/REVIEW_P06_03.md). A0772c41/B4687f0c đã kiểm/push và main khớp; C README/review/tracking commit sau kiểm, mã cuối tra Git log/remote. Bước tiếp P06-04 khi được giao; chưa app/UI/API/database/deploy.
 
-## P06-03 — Điểm bàn giao mới nhất
+## P06-03 — Bàn giao lịch sử
 
 DOC-SPEC-101 mô tả5 luồng đăng nhập/giỏ/đặt hàng/thanh toán online mock/nhân viên xác nhận đơn được phân công, tổng127 message và các fragment thành công/lỗi/unknown. Mỗi hình đúng1 actor+2 Boundary+1 Control+1 Entity, Entity là facade phân tích aggregate/UoW, không collection ôm mọi dữ liệu. Payment mock trusted server trong self-call Control để giữ mẫu, không tin return browser; dispatch ngoài transaction sau intent commit chắc chắn. Quote lỗi dừng trước consent; unknown tra cùng intent, không giả rollback/thu mới.
 

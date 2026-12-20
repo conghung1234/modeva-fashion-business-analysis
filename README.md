@@ -15,7 +15,7 @@ These are proposed outcomes, **not measured business improvements**. MODEVA, sta
 
 ## Current delivery
 
-**Completed internal documentation: Phase 1–3, P04-01…07, P05-01…04 and P06-01…03 architecture/data/interaction design within the prioritized core scope. The current design uses MongoDB and one Next.js application. Application implementation has not started. There is no deployed website yet.**
+**Completed internal documentation: Phase 1–3, P04-01…07, P05-01…04 and P06-01…04 architecture/data/interaction/navigation design within the prioritized core scope. The current design uses MongoDB and one Next.js application. Application implementation has not started. There is no deployed website yet.**
 
 | Area | Available evidence |
 |---|---|
@@ -33,7 +33,7 @@ These are proposed outcomes, **not measured business improvements**. MODEVA, sta
 | Core system design | [Architecture/components/deployment](docs/06-system-design/SYSTEM_ARCHITECTURE.md), [context](diagrams/architecture/core-context.svg), [balanced DFD Level 0/1](diagrams/dfd/README.md); editable JSON/Mermaid and SVG/PNG, no running application |
 | MongoDB data design | [Embedding/references/keys/indexes/transaction guards](docs/06-system-design/DATABASE_DESIGN.md), [field dictionary](docs/06-system-design/DATA_DICTIONARY.md), [4 ERD views](diagrams/erd/README.md), [Class Diagram](diagrams/uml/classes.svg) and [CRUD refinement](docs/04-requirements-specification/CRUD_MATRIX.md); design only, no database execution |
 | Review evidence | Source/coverage/link checks and internal review reports; product tests and UAT remain Not Run |
-| Core interactions | [5 Sequence diagrams and trace](docs/06-system-design/INTERACTION_DESIGN.md): login/cart/checkout/mock payment/order confirmation; [related Activity/State/focused Use Case](diagrams/uml/README.md#p06-03--tương-tác-web-core), editable sources and SVG/PNG; [P06-03 review](docs/project-control/REVIEW_P06_03.md) |
+| Core interactions | [27 Activity–Sequence pairs](diagrams/uml/functions/README.md), [10 detailed Sequences](diagrams/uml/sequences/README.md), [State design](docs/06-system-design/STATE_DESIGN.md), [Sitemap/Screen Flow/Navigation Flow](docs/06-system-design/NAVIGATION_DESIGN.md); payment/reporting/receiving included; every Activity has exactly1 final in System; [P06-04 review](docs/project-control/REVIEW_P06_04.md) |
 
 Requirements remain Proposed/Needs clarification; 24 open questions are tracked. Quantitative performance/recovery targets and several business policies are not baselined. A completed document does not mean the functionality works in an application.
 
@@ -92,6 +92,6 @@ This is an implementation direction, not an installed stack or deployment claim.
 
 `docs/` holds business/specification/review materials; `diagrams/` holds editable models and previews; `scripts/` contains documentation generation/validation tools, **not the MODEVA application**. Edit source CSV/JSON and regenerate views; instructions are linked from each register/review. All previous source/interview content remains available in Git.
 
-Next part, when requested: **P06-04**, the five remaining core sequences (reservation, cancellation, returns, refunds and receiving), related Activity/State and system navigation/screen flow for the UI/UX handoff. Keep this concise to reach attractive, usable UI design. Further story/AC IDs start at US-041/AC-121. Application coding starts after the Phase 8 requirement review gate in the original sequence. Completed, checked groups are committed and pushed separately.
+Next design priority requested by the user: **P07-01 UI/UX foundation** (information architecture, design system and Screen Register), reusing this navigation handoff. P06-05/06 API contracts remain Planned and must be completed before the requirement/code gate; Phase6 is not fully complete. Application implementation has not started. Checked groups are committed and pushed separately.
 
 To reach core web design sooner, detailed UCs for wishlist, supplier/purchasing, stock alerts, product reviews and automatic notifications are deferred explicitly. Their five source requirements remain in the catalogue/SRS/FRD; no feature or release decision was deleted. P04-04 adds42 draft Gherkin scenarios (81 total), not executed product tests.

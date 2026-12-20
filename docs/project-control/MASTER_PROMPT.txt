@@ -1,3 +1,5 @@
+CHỈ DẪN HIỆN HÀNH P06-04 (DEC-094/095): tên MODEVA — Fashion Commerce & Store Operations; repository modeva-fashion-commerce; mục tiêu Developer Intern và Business Analyst Intern. Xem PROJECT_IDENTITY.md và NEXT_STEPS.md ở root. Nguyên văn prompt ban đầu bên dưới giữ làm nguồn lịch sử; chỉ dẫn mới nhất của người dùng ưu tiên áp dụng.
+
 Bạn hãy đóng vai một đội ngũ phát triển phần mềm chuyên nghiệp bao gồm:
 
 - Senior Business Analyst

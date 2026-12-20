@@ -3,11 +3,11 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-INIT-001 |
-| Version / ngày | 0.3 / 2026-12-19 |
+| Version / ngày | 0.4 / 2026-12-20 |
 | Phần thực hiện | P01-01 |
 | Trạng thái | Bản phân tích mô phỏng ban đầu; chưa elicitation hoặc phê duyệt kinh doanh |
 | Người soạn | Chủ portfolio với hỗ trợ AI |
-| Revision | 0.1: xác lập bối cảnh, quy mô và cơ sở phân tích; 0.2: điều chỉnh phạm vi công bố, giữ bản nguồn riêng; 0.3: khôi phục đầy đủ theo chỉ dẫn mới nhất |
+| Revision | 0.1: xác lập bối cảnh, quy mô và cơ sở phân tích; 0.2: điều chỉnh phạm vi công bố, giữ bản nguồn riêng; 0.3: khôi phục đầy đủ theo chỉ dẫn mới nhất; 0.4: cập nhật nhận diện/mục tiêu Dev +BA theo DEC-094, giữ bối cảnh nghiệp vụ |
 
 ## Mục đích và tính xác thực
 

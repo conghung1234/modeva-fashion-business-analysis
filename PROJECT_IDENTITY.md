@@ -13,4 +13,4 @@ MODEVA mô phỏng một shop thời trang bán web/quầy với nguồn tồn S
 
 Đổi tên trên cùng repository GitHub, giữ lịch sử commit, nhánh và quyền công bố. `origin` được cập nhật URL mới. Tên repository, đường dẫn và mục tiêu BA trong tài liệu/prompt/biên bản lịch sử mô tả thời điểm cũ; các quyết định hiện hành ở đây và DEC-094 ưu tiên áp dụng. Không sửa lời stakeholder hoặc viết lại lịch sử để đổi nhận diện.
 
-Tên thư mục làm việc đích: `D:\web\modeva-fashion-commerce`; các công cụ tài liệu dùng đường dẫn tương đối theo repository. Nhận diện này không đổi80 yêu cầu, phạm vi core/hoãn, quyền hoặc trạng thái test.
+Thư mục làm việc hiện hành: `D:\web\modeva-fashion-commerce`; các công cụ tài liệu dùng đường dẫn tương đối theo repository. Nhận diện này không đổi80 yêu cầu, phạm vi core/hoãn, quyền hoặc trạng thái test.

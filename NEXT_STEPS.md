@@ -1,6 +1,31 @@
 # Điểm tiếp tục
 
-**Bàn giao hiện hành: P06-03 đủ tương tác cho5 luồng web core và review nội bộ.** [Interaction Design](docs/06-system-design/INTERACTION_DESIGN.md), [register sơ đồ](diagrams/uml/README.md#p06-03--tương-tác-web-core), [review](docs/project-control/REVIEW_P06_03.md). A0772c41/B4687f0c đã push riêng, HEAD/remote main khớp sau mỗi nhóm; C README/review/tracking sau kiểm, mã cuối tra Git log/remote. Các phần dưới là snapshot lịch sử.
+**Bàn giao hiện hành P06-04: hoàn thành tương tác/điều hướng và các bổ sung người dùng.** [27 cặp theo chức năng](diagrams/uml/functions/README.md), [10 Sequence chi tiết](diagrams/uml/sequences/README.md), [STATE_DESIGN](docs/06-system-design/STATE_DESIGN.md), [NAVIGATION_DESIGN](docs/06-system-design/NAVIGATION_DESIGN.md), [review](docs/project-control/REVIEW_P06_04.md). Thanh toán/thống kê/nhập đều có hai loại hình. Đúng1 final System cho toàn29 Activity models (27 chức năng+2 bản checkout);37 Sequence core (27 chức năng+10 chi tiết), không tính ví dụ lịch sử nhập cũ. Không gọi số hình là số feature mới hoặc test.
+
+Nhận diện: [MODEVA — Fashion Commerce & Store Operations](PROJECT_IDENTITY.md), portfolio Developer Intern +BA Intern. Repository https://github.com/conghung1234/modeva-fashion-commerce; local `D:\web\modeva-fashion-commerce`, origin mới đã kiểm. Cùng repository/lịch sử/main, không force/rewrite. Database overview12 collection/10 Ref relation gắn README;4 ERD chi tiết/24 collection/79 Ref path giữ nguyên. Nguồn schema P06-02 chưa thay; chưa database thật.
+
+Nguồn và công cụ (mỗi lệnh dùng `--write` rồi `--check`, không truyền hai cờ cùng lúc):
+
+- `operations-interactions.json` → `python -X utf8 scripts/operations_interactions.py --check`:5 luồng vận hành/120 message, register đủ10 chi tiết.
+- `web-functions.json` +UC/quyền canonical → `python -X utf8 scripts/web_function_diagrams.py --check`:27 Activity/27 Sequence và register,190 source/views. Activity13 node/15 cạnh/1 final; `activity_canvas.py` là renderer chung.
+- `system-navigation.json` → `python -X utf8 scripts/system_flow_design.py --check`:14 output gồm2 DOC-SPEC-102/103 +State/Sitemap/Screen Flow/Navigation Flow. Không Screen/API ID mới.
+- `diagrams/erd/data-views.json` → `python -X utf8 scripts/render_data_design.py --check`:19 output, thêm1 overview;4 view/Class cũ không đổi. Checkout mẫu/core dùng `render_activity.py` /`interaction_support.py` để kiểm đồng bộ1 final.
+
+**Ưu tiên tiếp theo khi được giao: P07-01 nền tảng UI/UX** theo hướng người dùng yêu cầu sớm tới giao diện: refine Persona/Journey Phase3, Information Architecture, reuse Sitemap/Flow, nhận diện/logo MODEVA, Design System trắng/đen/kem/trung tính, typography/component/breakpoint/VNĐ/tiếng Việt/accessibility; `designs/design-system/*`, `docs/07-ui-ux-design/UX_FOUNDATION.md`, `SCREEN_REGISTER.md`, `ASSET_CREDITS.md`. Đọc prompt32 và chỉ dẫn mới nhất trước làm. Đây chỉ là điểm bàn giao, chưa tạo thiết kế UI ở P06-04.
+
+P06-05/06 OpenAPI/API contracts trong trình tự gốc **vẫn Planned**, chưa thực hiện hoặc xóa; cần quay lại hoàn thành trước gate8/code ứng dụng. Nếu phần UI/UX yêu cầu đầu vào API còn thiếu, giữ thiết kế concept/Draft và ghi dependency, không giả gate đã đạt. Không tự bắt đầu phần API hoặc UI/UX trong lượt P06-04.
+
+Giữ1 actor+2 Boundary+1 Control+1 Entity; Entity là facade aggregate/UoW, không collection ôm mọi dữ liệu. Mỗi Activity chỉ1 final ở System, các nhánh merge; final không đóng nghĩa vụ unknown. Tái dùng8 state/12 cạnh P05-02,27 UC/40 US/120 AC/38 BRL/6 role. Admin technical không tự business approval; maker-checker theo personKey/proof, không hai account cùng người. Q gồm R/A=Q−R, nhả không tăngQ; actual handoff/cancel cùng version/fence; H→Q là phân loại khác nhận thực. Tiền/source/posting/unknown riêng, C−Rf−P giữ pending unknown; mock sau commit intent, không dispatch trong transaction retry. Missing/query fail khác0; report giữ grain/kỳ/as-of/coverage.
+
+24 OQ8 partial/16 Open/0 Closed, NFR010/011 quantitative Blocked OQ-021/022,15 nhánh RTM thiếu BRL trực tiếp/11 FR và FR-004 cần refinement trước code vẫn mở. Identity/Guest proof/TTL/window/fees/rounding/authority/reviewer/timezone/cut-off/mốc còn Proposed/conditional. App/UI/API/MongoDB/transaction/permission/race/recovery/query report/UX/UAT/gate8/deploy Not Run.
+
+A68d6319/B81c1c26/C7a101a1/D0fba053 đã push riêng và xác minh main; E review/tracking commit sau kiểm, mã cuối tra Git log/remote. Tiếp DOC-SPEC-104/BRL-039/US-041/AC-121; Screen/API/TC/CR chính thức chưa cấp. Quyền commit/push từng nhóm còn hiệu lực, không hỏi lại.
+
+> Tiếp tục P07-01, làm gọn nền tảng UI/UX và design system MODEVA để sớm tới giao diện đẹp, dễ dùng; giữ các API contracts còn Planned, ghi rõ mô phỏng và commit, push từng phần hoàn thành.
+
+## Lịch sử bàn giao P06-03
+
+**Bàn giao tại P06-03 đủ tương tác cho5 luồng web core và review nội bộ.** [Interaction Design](docs/06-system-design/INTERACTION_DESIGN.md), [register sơ đồ](diagrams/uml/README.md#p06-03--tương-tác-web-core), [review](docs/project-control/REVIEW_P06_03.md). A0772c41/B4687f0c đã push riêng, HEAD/remote main khớp sau mỗi nhóm; C README/review/tracking sau kiểm, mã cuối tra Git log/remote. Các phần dưới là snapshot lịch sử.
 
 Nguồn chính `docs/06-system-design/interaction-model.json`, chạy `python -X utf8 scripts/interaction_pipeline.py --write/--check` (chọn một cờ);5 Sequence/127 message và bảng trace/bước trong DOC-SPEC-101. Nguồn bổ trợ `interaction-support.json` cùng `diagrams/uml/activities/checkout-core.json`, chạy `python -X utf8 scripts/interaction_support.py --write/--check`; Activity22 node/22 cạnh/4 final System, State4 node/5 cạnh T01/T02/T06/T07/T08, focused6 UC/7 liên kết. SVG/PNG vẽ trực tiếp từ nguồn; chưa chạy PlantUML/Draw.io engine. Không sửa riêng view sinh.
 

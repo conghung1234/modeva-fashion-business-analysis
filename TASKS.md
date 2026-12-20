@@ -265,4 +265,14 @@ Bản ghi review/README/trạng thái là nhóm riêng sau hai nhóm nghiệp v�
 - [x] B: Activity22 node/22 cạnh/4 final ở System; State4 node/5 cạnh canonical; Use Case focused6 UC/7 liên kết. Cải thiện quote-error và ranh giới payment; commit/push4687f0c và xác minh remote.
 - [x] Kiểm127 message, source-view/trace/quyền/collection/fragment,8 negative guards,8 PNG, regression các mô hình cũ và bảo toàn nguồn; xem [review](docs/project-control/REVIEW_P06_03.md).
 - [x] C: README/review/ID/Plan/tiến độ/bàn giao đồng bộ; mã push cuối tra Git log/remote, không tự ghi hash vào chính commit.
-- [ ] P06-04 khi được giao:5 Sequence giữ tồn/hủy/trả/hoàn/nhập, Activity/State và navigation/screen flow core. Chưa tự thực hiện/code/UI/chạy database.
+- [x] P06-04 hoàn thành theo phạm vi mở rộng, xem bàn giao bên dưới.
+
+## P06-04 — Hoàn thành tương tác/điều hướng và mở rộng theo yêu cầu
+
+- [x] A5 Sequence còn lại/120 message, đủ10 Sequence chi tiết: commit/push68d6319, main khớp.
+- [x] B đổi tên GitHub/origin và định hướng Dev +BA, database overview mới gắn README; commit/push81c1c26, main khớp. Thư mục local đổi sau D, đã kiểm Git tại đường dẫn mới.
+- [x] C27 UC/31 core FR đều có1 Activity +1 Sequence chức năng; đúng1 final System và1 actor+4 BCE; commit/push7a101a1, main khớp.
+- [x] D State8/12 cạnh +Sitemap/Screen Flow/Navigation Flow cho27 UC/6 role; sửa input trước validation, nhãn Draw.io và căn lề; commit/push0fba053, main khớp.
+- [x] Kiểm toàn29 Activity models chỉ1 final System, source-view/trace/quyền/core coverage/negative guards/PNG/regression/preservation và links; [review](docs/project-control/REVIEW_P06_04.md).
+- [x] E review/README/ID/tiến độ/bàn giao đồng bộ và commit/push sau kiểm; hash cuối tra Git log/remote.
+- [ ] Ưu tiên P07-01 UI/UX foundation khi được giao; chưa thực hiện. P06-05/06 API contracts vẫn Planned, cần hoàn thành trước gate/code, không coi toàn Phase6 Done.

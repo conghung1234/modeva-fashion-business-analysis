@@ -15,7 +15,7 @@ Dự án **mô phỏng phục vụ học tập và portfolio Developer Intern + 
 
 ## Đã làm đến đâu?
 
-**Đã hoàn thành đầu ra và review nội bộ Phase 1–3, P04-01…07, P05-01…04 và P06-01…03 kiến trúc/dữ liệu/tương tác theo phạm vi core ưu tiên. Thiết kế hiện hành dùng MongoDB và một ứng dụng Next.js. Chưa lập trình ứng dụng, chưa có website được deploy.**
+**Đã hoàn thành đầu ra và review nội bộ Phase 1–3, P04-01…07, P05-01…04 và P06-01…04 kiến trúc/dữ liệu/tương tác/điều hướng theo phạm vi core ưu tiên. Thiết kế hiện hành dùng MongoDB và một ứng dụng Next.js. Chưa lập trình ứng dụng, chưa có website được deploy.**
 
 | Nhóm | Đầu ra hiện có |
 |---|---|
@@ -33,7 +33,7 @@ Dự án **mô phỏng phục vụ học tập và portfolio Developer Intern + 
 | Thiết kế hệ thống core | [Kiến trúc/component/deployment](docs/06-system-design/SYSTEM_ARCHITECTURE.md), [context](diagrams/architecture/core-context.svg), [DFD Level0/1 cân bằng](diagrams/dfd/README.md); nguồn JSON/Mermaid và SVG/PNG, chưa ứng dụng chạy |
 | Thiết kế dữ liệu MongoDB | [Nhúng/tham chiếu/khóa/index/transaction guard](docs/06-system-design/DATABASE_DESIGN.md), [từ điển field](docs/06-system-design/DATA_DICTIONARY.md), [4 góc ERD](diagrams/erd/README.md), [Class Diagram](diagrams/uml/classes.svg), [CRUD refinement](docs/04-requirements-specification/CRUD_MATRIX.md); chỉ thiết kế, chưa chạy database |
 | Bằng chứng review | Kiểm nguồn, coverage, liên kết và biên bản nội bộ; test sản phẩm/UAT vẫn Not Run |
-| Tương tác core | [5 Sequence và trace](docs/06-system-design/INTERACTION_DESIGN.md): đăng nhập/giỏ/đặt hàng/thanh toán mock/xác nhận đơn; [Activity/State/Use Case liên quan](diagrams/uml/README.md#p06-03--tương-tác-web-core), nguồn chỉnh sửa và SVG/PNG; [review P06-03](docs/project-control/REVIEW_P06_03.md) |
+| Tương tác core | [27 cặp Activity–Sequence](diagrams/uml/functions/README.md), [10 Sequence chi tiết](diagrams/uml/sequences/README.md), [State Design](docs/06-system-design/STATE_DESIGN.md), [Sitemap/Screen Flow/Navigation Flow](docs/06-system-design/NAVIGATION_DESIGN.md); đủ thanh toán/thống kê/nhập hàng; mỗi Activity đúng1 final ở System; [review P06-04](docs/project-control/REVIEW_P06_04.md) |
 
 Yêu cầu còn Proposed/Needs clarification, 24 OQ chưa đóng. Ngưỡng hiệu năng/khôi phục và một số policy chưa baseline; tài liệu hoàn thành không đồng nghĩa chức năng đã hoạt động.
 
@@ -92,6 +92,6 @@ Server phải kiểm role/capability, ownership/phân công, field, mốc, bản
 
 `docs/` chứa hồ sơ nghiệp vụ/đặc tả/review; `diagrams/` chứa nguồn sơ đồ và hình xem; `scripts/` là công cụ tạo/kiểm tài liệu, **chưa phải ứng dụng MODEVA**. Chỉnh CSV/JSON nguồn rồi sinh lại view theo hướng dẫn trong register/review. Toàn bộ nguồn/phỏng vấn cũ được giữ trong Git.
 
-Phần tiếp theo khi được giao là **P06-04**: năm Sequence còn lại (giữ tồn, hủy, trả hàng, hoàn tiền, nhập kho), Activity/State liên quan và navigation/screen flow hệ thống để bàn giao UI/UX. Viết gọn để sớm tới thiết kế giao diện đẹp/dễ dùng. ID story/AC mới tiếp US-041/AC-121. Code ứng dụng bắt đầu sau Requirement Review Gate Phase 8 theo trình tự gốc. Mỗi nhóm hoàn thành đã kiểm được commit/push riêng.
+Ưu tiên tiếp theo theo hướng người dùng yêu cầu: **P07-01 nền tảng UI/UX** (kiến trúc thông tin, design system, Screen Register), dùng lại bộ điều hướng này. P06-05/06 API contracts vẫn Planned, cần bổ sung trước gate yêu cầu/code; chưa hoàn tất toàn Phase6. Chưa lập trình ứng dụng. Mỗi nhóm đã kiểm được commit/push riêng.
 
 Để sớm tới thiết kế web core, hoãn UC chi tiết cho wishlist, NCC/đơn mua, cảnh báo tồn, review và thông báo tự động.5 FR nguồn vẫn trong catalogue/SRS/FRD, không xóa chức năng hoặc đổi release. P04-04 thêm42 scenario Gherkin dự thảo (lũy kế81), chưa phải test sản phẩm đã chạy.
