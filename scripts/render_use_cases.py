@@ -15,7 +15,7 @@ FONT = 'C:/Windows/Fonts/segoeui.ttf'
 BOLD = 'C:/Windows/Fonts/segoeuib.ttf'
 
 
-def generate(model):
+def generate_details(model):
     items = model['use_cases']
     assert len(items) == 13, 'Diagram is published only with all13 specifications'
     links = {(a, u['id']) for u in items for a in u['primary']+u['secondary']}
@@ -115,6 +115,13 @@ def generate(model):
     return {'use-cases.puml':'\n'.join(puml).encode('utf-8'), 'use-cases.svg':xml.encode('utf-8'), 'use-cases.png':buf.getvalue()}
 
 
+def generate(model):
+    from render_use_case_overview import generate_overview
+    outputs={name.replace('use-cases.', 'use-cases-details.'):content for name,content in generate_details(model).items()}
+    outputs.update(generate_overview())
+    return outputs
+
+
 def main():
     p=argparse.ArgumentParser();p.add_argument('--write',action='store_true');p.add_argument('--check',action='store_true');a=p.parse_args()
     assert a.write != a.check
@@ -122,7 +129,7 @@ def main():
     for name,content in outputs.items():
         if a.write:(OUT/name).write_bytes(content)
         else:assert (OUT/name).read_bytes()==content,(name,'differs from model/render')
-    print('Passed:13 unique UC/6 app roles/1 external mock/43 associations, two views, XML/IDs/label widths and matching SVG/PNG/PlantUML text. PlantUML engine and product tests Not Run.')
+    print('Passed: overview26 goals/41 FR/6 app roles/1 mock with known permission actions; details13 UC/43 associations. XML/IDs/labels and all6 generated files match sources. PlantUML engine and product tests Not Run.')
 
 
 if __name__=='__main__':main()

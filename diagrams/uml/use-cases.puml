@@ -1,76 +1,93 @@
 @startuml
 left to right direction
+skinparam monochrome true
 skinparam shadowing false
-title MODEVA — P04-03 / 13 UC / Mô phỏng Draft-Proposed
-actor "Admin" as admin
-actor "Store Manager" as manager
-actor "Sales Staff" as sales
-actor "Warehouse Staff" as warehouse
-actor "Customer" as customer
-actor "Guest" as guest
-actor "Payment mock" as payment_mock
-rectangle "MODEVA — phạm vi UC-001…013" {
-  usecase "UC-001\nĐăng ký tài khoản khách hàng" as UC_001
-  usecase "UC-002\nĐăng nhập vào phạm vi được cấp" as UC_002
-  usecase "UC-003\nĐăng xuất phiên hiện tại" as UC_003
-  usecase "UC-004\nQuản lý hồ sơ và địa chỉ hiện hành" as UC_004
-  usecase "UC-005\nKhám phá danh mục và thông tin công bố" as UC_005
-  usecase "UC-006\nTìm kiếm và thu hẹp sản phẩm" as UC_006
-  usecase "UC-007\nXem chi tiết và chọn biến thể" as UC_007
-  usecase "UC-008\nQuản lý giỏ theo SKU" as UC_008
-  usecase "UC-009\nXem báo giá và xét mã ưu đãi core" as UC_009
-  usecase "UC-010\nCheckout và xác nhận tạo đơn" as UC_010
-  usecase "UC-011\nThanh toán online mô phỏng" as UC_011
-  usecase "UC-012\nXem lịch sử đơn của tài khoản" as UC_012
-  usecase "UC-013\nTheo dõi chi tiết và tiến độ đơn" as UC_013
+title MODEVA — Use Case tổng quan / mô phỏng Draft-Proposed
+actor "Guest" as a0
+actor "Customer" as a1
+actor "Sales Staff" as a2
+actor "Warehouse Staff" as a3
+actor "Store Manager" as a4
+actor "Admin" as a5
+actor "Payment mock" as a6
+rectangle "Hệ thống MODEVA" {
+usecase "Xác thực và quản lý phiên" as G01
+usecase "Quản lý hồ sơ khách" as G02
+usecase "Tra cứu và chọn sản phẩm" as G03
+usecase "Quản lý giỏ theo SKU" as G04
+usecase "Xem giá và xét ưu đãi" as G05
+usecase "Checkout và tạo đơn" as G06
+usecase "Thanh toán online mock" as G07
+usecase "Xem và theo dõi đơn" as G08
+usecase "Yêu cầu hỗ trợ đơn hàng" as G09
+usecase "Quản lý yêu thích" as G10
+usecase "Đánh giá sản phẩm đã mua" as G11
+usecase "Bán hàng tại quầy (POS)" as G12
+usecase "Tiếp nhận và xử lý đơn" as G13
+usecase "Quản lý sản phẩm, media" as G14
+usecase "Nhận và kiểm hàng" as G15
+usecase "Kiểm kê, đề nghị điều chỉnh" as G16
+usecase "Chuẩn bị và bàn giao hàng" as G17
+usecase "Quản lý chương trình ưu đãi" as G18
+usecase "Duyệt hoàn / điều chỉnh tồn" as G19
+usecase "Đối soát tiền, COD và hoàn" as G20
+usecase "Quản lý NCC và đơn mua" as G21
+usecase "Báo cáo, dashboard, xuất file" as G22
+usecase "Quản trị tài khoản, tập quyền" as G23
+usecase "Tra audit và lịch sử nguồn" as G24
+usecase "Theo dõi cảnh báo tồn thấp" as G25
+usecase "Công bố, kiểm duyệt nội dung\nvà cấu hình thông báo" as G26
 }
-admin -- UC_002
-admin -- UC_003
-admin -- UC_005
-admin -- UC_006
-admin -- UC_007
-customer -- UC_002
-customer -- UC_003
-customer -- UC_004
-customer -- UC_005
-customer -- UC_006
-customer -- UC_007
-customer -- UC_008
-customer -- UC_009
-customer -- UC_010
-customer -- UC_011
-customer -- UC_012
-customer -- UC_013
-guest -- UC_001
-guest -- UC_002
-guest -- UC_005
-guest -- UC_006
-guest -- UC_007
-guest -- UC_008
-guest -- UC_009
-guest -- UC_010
-guest -- UC_011
-guest -- UC_013
-payment_mock -- UC_011
-sales -- UC_002
-sales -- UC_003
-sales -- UC_005
-sales -- UC_006
-sales -- UC_007
-manager -- UC_002
-manager -- UC_003
-manager -- UC_005
-manager -- UC_006
-manager -- UC_007
-warehouse -- UC_002
-warehouse -- UC_003
-warehouse -- UC_005
-warehouse -- UC_006
-warehouse -- UC_007
+a0 -- G01
+a1 -- G01
+a1 -- G02
+a0 -- G03
+a1 -- G03
+a0 -- G04
+a1 -- G04
+a0 -- G05
+a1 -- G05
+a2 -- G05
+a0 -- G06
+a1 -- G06
+a2 -- G06
+a0 -- G07
+a1 -- G07
+a6 -- G07
+a0 -- G08
+a1 -- G08
+a2 -- G08
+a0 -- G09
+a1 -- G09
+a2 -- G09
+a0 -- G10
+a1 -- G10
+a1 -- G11
+a2 -- G12
+a2 -- G13
+a4 -- G14
+a3 -- G14
+a3 -- G15
+a4 -- G15
+a3 -- G16
+a4 -- G16
+a3 -- G17
+a4 -- G17
+a4 -- G18
+a4 -- G19
+a4 -- G20
+a3 -- G21
+a4 -- G21
+a4 -- G22
+a5 -- G23
+a4 -- G23
+a5 -- G24
+a4 -- G24
+a3 -- G25
+a4 -- G25
+a4 -- G26
 note bottom
-Association là tham gia, không phải grant hoặc thứ tự.
-Guest checkout/quote/payment/tra đơn: conditional, thiếu policy thì deny/chờ.
-Payment mock không là app role. System handler nằm trong MODEVA.
-Vận hành/POS/fullscope UC tiếp theo: Planned P04-04, chưa đặc tả ở đây.
+Planned/Conditional không là chức năng đã có hoặc UC đã đặc tả.
+Admin kỹ thuật không tự quyền nghiệp vụ. Guest proof chưa đủ thì deny/chờ.
 end note
 @enduml

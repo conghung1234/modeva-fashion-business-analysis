@@ -1,6 +1,6 @@
 # Tiến độ MODEVA
 
-Ngày cập nhật: 2026-12-20. **P04-03 đủ13 UC và Use Case Diagram/review nội bộ**. A129bb90/B933ac13/C8fc0e6c/Dc273fea đã push/local-remote khớp. E review/README Anh-Việt giải thích dự án và6 quyền tách Admin/tiến độ được commit/push sau kiểm. Mô phỏng/Draft/Proposed; chưa P04-04/code/deploy; BRL/AC canonical Planned, product tests Not Run.
+Ngày cập nhật: 2026-12-20. Đang chỉnh UML theo3 mẫu người dùng (DEC-070): A Use Case tổng quan một boundary/actor hai bên/26 mục tiêu tham chiếu41 FR đã kiểm trước push, giữ13 UC chi tiết riêng. Còn Activity checkout2 swimlane và Sequence1 actor+4 cột, review/handoff. Chưa P04-04/toàn Phase6/code/deploy.
 
 Đã soạn Overview, Problem Statement và Business Objectives: 9 vấn đề PB liên kết 9 BO; các baseline được ghi rõ là giả định chưa đo. Đã tham khảo tài liệu chính thức Shopify về biến thể/trạng thái tồn và GHN về giao hàng–thu hộ–đối soát; không dùng các nguồn đó để chứng minh tỷ lệ lỗi hoặc hiệu quả của MODEVA.
 

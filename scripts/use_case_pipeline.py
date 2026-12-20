@@ -183,7 +183,7 @@ def render_index(model):
         text += f"| [{u['id']} — {u['name']}]({u['id']}.md) | {', '.join(u['primary'])} | {', '.join(r for r in u['requirements'] if r.startswith('FR-'))} | Draft/Proposed; implementation Not Started; tests Not Run |\n"
     text += '\nCác UC kho/sản phẩm/vận hành đơn/hủy/đổi trả/khuyến mãi quản trị/báo cáo/phân quyền/POS và fullscope còn Planned cho P04-04 khi được giao; chưa cấp định nghĩa UC-014 trở đi. Diagram chỉ phản ánh nhóm đã đặc tả, chưa toàn hệ thống/25 UC. Không code trước gate Phase8.\n'
     if len(items) == 13:
-        text += '\n[Sơ đồ SVG](../../../diagrams/uml/use-cases.svg), [PNG](../../../diagrams/uml/use-cases.png), [nguồn UML chỉnh sửa](../../../diagrams/uml/use-cases.puml) và [hướng dẫn/phạm vi kiểm](../../../diagrams/uml/README.md). Hai view cùng hệ thống, lặp hình một UC không tạo thêm định nghĩa.\n'
+        text += '\n[Sơ đồ tổng quan MODEVA](../../../diagrams/uml/use-cases.svg), [bản chi tiết13 UC](../../../diagrams/uml/use-cases-details.svg), [nguồn UML chỉnh sửa](../../../diagrams/uml/use-cases.puml) và [hướng dẫn/phạm vi kiểm](../../../diagrams/uml/README.md). Bản tổng quan có mục tiêu Planned, không tăng số UC đã đặc tả. Bản chi tiết có hai view cùng hệ thống; lặp hình một UC không tạo thêm định nghĩa.\n'
     return text
 
 
