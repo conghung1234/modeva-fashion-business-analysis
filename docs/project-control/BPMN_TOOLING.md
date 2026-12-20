@@ -3,7 +3,7 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Control ID | CTRL-TOOL-001 |
-| Version / ngày | 0.4 / 2026-12-20 |
+| Version / ngày | 0.5 / 2026-12-20 |
 | Mục đích | Công cụ tài liệu, không phải source ứng dụng MODEVA hoặc process engine |
 
 ## Nguồn và phạm vi kiểm
@@ -56,3 +56,9 @@ Các nguồn và giới hạn phiên bản/cache giữ nguyên P03-02; P03-03 b�
 [Bootstrap P03-05](../../scripts/build_bpmn_p03_05.py) chỉ tạo010…012, bảo vệ file sẵn có; chọn `--process PROC-010` tương tự lệnh trên. XML là hiện vật chỉnh sửa, QA không rebuild. Modeler/checker nhận001…012; không có process thì kiểm mọi cặp đã có trong phạm vi, nhận cả trường hợp chỉ có một biến thể để báo thiếu thay vì bỏ sót. Python mở rộng pattern để không bỏ các ID hai chữ số010…012, yêu cầu đúng cặp AS-IS/TO-BE.
 
 Mỗi sơ đồ P03-05 dùng lane shop tổng hợp, trách nhiệm ghi trên tác vụ; nguồn bên ngoài là black-box và message chỉ dữ liệu. Lượt này sửa PostHold011 thành userTask vì kho/QL tra, không service tự kiểm kết luận. Task type/bố cục phải review ngoài XSD; checker không tự hiểu policy hoặc chứng minh invariant kho/tiền. Giữ pin/cache/provenance hiện tại; đã chạy Modeler/checker toàn24 XML đã công bố,6 negative guard trong bộ nhớ và review hình. PROC-013…015 chưa thực hiện, chưa đổi scope công cụ sang phần đó.
+
+## Mở rộng P03-06 và bộ đủ15 quy trình
+
+[Bootstrap P03-06](../../scripts/build_bpmn_p03_06.py) chỉ tạo013…015 với bảo vệ file sẵn có, chọn `--process PROC-013` tương tự trên. Không rebuild001…012 để QA. Modeler/checker nhận001…015 và yêu cầu các cặp thực có; sau đủ bộ đã chạy Modeler --check/checker toàn30 XML,6 negative BPMN guard trong bộ nhớ và review6 PNG mới. Gateways/end chờ là mô hình nghiệp vụ, không token execution. Quản lý giá có ba loại việc, báo cáo phân biệt draft/coverage/export full scope, quầy có quyền giao/nguồn thu/handoff bất định; không runtime/app đang chạy.
+
+[Checker phân tích](../../scripts/check_process_artifacts.py) mở rộng7 tài liệu, ma trận đủ15 quy trình/12 action plan và kiểm sự có mặt30 BPMN/60 preview/15 mô tả/evidence. Presence check không thay XSD/Modeler. Kiểm ID loại trừ prefix Document ID để không nhầm DOC-PROC-022 với PROC-022;3 negative guard tài liệu trong bộ nhớ đã từ chối thiếu mapping/action và Process ID ngoài phạm vi. Nguồn/pin/cache/XSD/provenance/giới hạn so byte giữ nguyên như trên.

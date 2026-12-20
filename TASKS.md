@@ -131,7 +131,16 @@ Bản ghi review/README/trạng thái là nhóm riêng sau hai nhóm nghiệp v�
 - [x] Nhóm C PROC-012:2 BPMN/4 preview/1 mô tả/12 tình huống; sửa PostHold011 thành userTask và tái kiểm, pushf50f4e3 và local/remote khớp.
 - [x] Nhóm D review14 trường/39 scenario/fixture/handoff,6 negative guard trong bộ nhớ, Modeler/checker toàn24 XML; JSON0.5/trace/README/tiến độ. Commit/push nhóm D riêng sau kiểm, mã cuối tra Git log/remote.
 
-## Phần sau P03-05
+## P03-06 — Hoàn thành đầu ra/review nội bộ Phase3
 
-- [ ] P03-06: A013 pushfed4791; B014 push89e2750; C015 pushe056e26; D GAP/12 BPI action plans và checker đã kiểm, push trước review/handoff E.
-- [ ] Các phần sau theo bộ prompt; chỉ mở khi chủ dự án yêu cầu. DEC-027 thay giới hạn giữ riêng trước đó.
+- [x] Đọc prompt14/nguồn/handoff/Git; giữ mô phỏng/phạm vi/DEC-027/058.
+- [x] A013:2 BPMN/4 preview/mô tả/14 scenario, kiểm và pushfed4791, local/remote khớp.
+- [x] B014:2 BPMN/4 preview/mô tả/14 scenario, kiểm và push89e2750, local/remote khớp.
+- [x] C015:2 BPMN/4 preview/mô tả/14 scenario, kiểm và pushe056e26, local/remote khớp.
+- [x] D GAP đủ15 mapping/12 BPI action plans và checker, push a68c5a1/local-remote khớp;3 negative guard tài liệu.
+- [x] E review Phase3/14 trường toàn15 mô tả/42 scenario mới/fixture/6 negative BPMN guard, Modeler/checker toàn30 XML, JSON0.6/trace/README/tiến độ/handoff. Commit/push E riêng sau kiểm, mã cuối tra Git log/remote.
+
+## Phần sau P03-06
+
+- [ ] P04-01: BRD, quy ước ID, phạm vi MVP/refine catalogue; ít nhất10 BR trace BO/nguồn/giá trị/priority, giữ full scope ngoài core. Chưa bắt đầu.
+- [ ] Các phần sau chỉ mở khi chủ dự án yêu cầu. Chưa code trước gate Phase8; DEC-027 giữ công bố đầy đủ mô phỏng.

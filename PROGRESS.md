@@ -1,6 +1,6 @@
 # Tiến độ MODEVA
 
-Ngày cập nhật: 2026-12-20. **P03-06 đang review cuối.** A013 pushfed4791, B014 push89e2750, C015 pushe056e26; mỗi nhóm đã kiểm/local-remote khớp. D hoàn thiện GAP với15 mapping và PROCESS_IMPROVEMENTS với12 BPI/owner/phụ thuộc/trade-off/evidence, checker mở rộng7 tài liệu/30 BPMN/60 preview/15 mô tả; đã kiểm link và3 negative guard tài liệu. Chưa đóng toàn lượt; cần push D rồi review/handoff E, chưa P04-01/code.
+Ngày cập nhật: 2026-12-20. **Phase1, Phase2 và Phase3/P03-01…06 đủ đầu ra/review nội bộ; P04-01 chưa bắt đầu.** Đủ30 BPMN/60 preview/15 mô tả và174 tình huống kỳ vọng,12 GAP/BPI với coverage/action plan. Toàn bộ nghiệp vụ mô phỏng; chưa triển khai/đo lợi ích hoặc qua gate Phase8/code.
 
 Đã soạn Overview, Problem Statement và Business Objectives: 9 vấn đề PB liên kết 9 BO; các baseline được ghi rõ là giả định chưa đo. Đã tham khảo tài liệu chính thức Shopify về biến thể/trạng thái tồn và GHN về giao hàng–thu hộ–đối soát; không dùng các nguồn đó để chứng minh tỷ lệ lỗi hoặc hiệu quả của MODEVA.
 
@@ -153,3 +153,13 @@ Thực hiện đúng010 đổi trả/hoàn,011 nhập/kiểm nhận,012 sản ph
 D đồng bộ overview/JSON0.5, trace NFR/quyền/nhất quán/FR-031 công bố chính sách đúng catalogue (DEC-056), README/Plan/TASKS/NEXT_STEPS/tooling và review. Nguồn ASM/Phase1/Phase2/master prompt, mô tả/BPMN001…009 giữ nguyên so với0192f95.80 yêu cầu/24 OQ/ưu tiên/nhân sự/policy không đổi. D commit/push riêng sau kiểm, mã cuối tra Git log/remote để tránh tự tham chiếu.
 
 DEC-057 chốt đầu ra nội bộ P03-05; lũy kế24/30 BPMN,48 SVG/PNG,12/15 mô tả,132 scenario. PROC-013…015 và hoàn thiện GAP/cải tiến thuộc P03-06 khi được giao. Chưa toàn Phase3/code; app/workflow/transaction/race/permission/idempotency/UAT/pilot/gate Phase8 Not Run.
+
+## P03-06 — Đủ đầu ra và review hồ sơ Phase3
+
+A013 khuyến mãi [fed4791](https://github.com/conghung1234/modeva-fashion-business-analysis/commit/fed4791a5fba16121051526b25a7c167e02db103), B014 báo cáo [89e2750](https://github.com/conghung1234/modeva-fashion-business-analysis/commit/89e2750961611d45577d80036891c72030aeb3f8), C015 quầy [e056e26](https://github.com/conghung1234/modeva-fashion-business-analysis/commit/e056e2635a977030901bf7cce339f2659e5b3cc1) đã kiểm XSD/Modeler0 warning/edit/move/undo/save/reimport/roundtrip/checker/xem hình và push riêng, local/remote khớp từng nhóm.6 XML/12 preview/3 mô tả mới có42 scenario (14 mỗi quy trình), không là TC Passed.
+
+D [a68c5a1](https://github.com/conghung1234/modeva-fashion-business-analysis/commit/a68c5a19ff82509acdb8f4fdcbf8c29332aaba9d) hoàn thiện GAP0.2 và PROCESS_IMPROVEMENTS với ma trận15/12 action plans, owner/điều kiện/trade-off/evidence. Checker mở rộng7 tài liệu và đủ15 mô tả/30 XML/60 preview; sửa nhận diện Document ID không nhầm Process ID,3 negative guard tài liệu bị từ chối đúng.12 BPI vẫn Proposed/Not Started/Not Run, chưa đóng GAP/OQ hoặc xác nhận lợi ích.
+
+E [Review P03-06](docs/project-control/REVIEW_P03_06.md), overview/JSON0.6, README/Plan/TASKS/NEXT_STEPS/tooling và handoff. Modeler --check/checker toàn30 XML Passed;6 negative guard BPMN trong bộ nhớ,14 nhóm trường của toàn15 mô tả,42 scenario mới, fixture giá/COD/cash-change/Q-R và bảo toàn nguồn đã kiểm. ASM/Phase1/Phase2/master prompt/chi tiết và BPMN001…012 không đổi so với b5c60a4,12 row overview đầu giữ nguyên. E commit/push riêng sau kiểm; mã cuối tra Git log/remote để tránh tự tham chiếu.
+
+DEC-058…061 ghi đúng phạm vi/nguồn/trace và chốt hồ sơ.30 BPMN/60 preview/15 mô tả,174 scenario,9 RCA/12 GAP/12 BPI/sáu proto-persona/ba journey/CTX-001 đủ hồ sơ Phase3 nội bộ, không là baseline/khách phê duyệt/hiệu quả.80 yêu cầu21 Proposed/59 Needs clarification và24 OQ8 partial/16 Open/0 Closed không đổi, full scope giữ nguyên. P04-01 khi được giao chỉ BRD/ID/MVP/catalogue theo prompt15; chưa thực hiện. App/workflow execution/race/permission/idempotency/exporter/restore/UAT/pilot/gate Phase8 Not Run.

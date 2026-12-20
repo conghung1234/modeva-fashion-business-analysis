@@ -75,9 +75,9 @@ def register(rows):
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-PROC-001 |
-| Version / ngày | 0.5 / 2026-12-20 |
-| Phần | P03-01, tracking sau P03-05 |
-| Trạng thái | 15 tổng quan; BPMN PROC-001…012 đã review tài liệu, PROC-013…015 Planned |
+| Version / ngày | 0.6 / 2026-12-20 |
+| Phần | P03-01, tracking sau P03-06 |
+| Trạng thái | 15 tổng quan/15 mô tả,30 BPMN/60 preview đã kiểm tài liệu; Phase3 đủ hồ sơ nội bộ |
 
 ## Nguồn và ranh giới phần này
 
@@ -127,7 +127,7 @@ Kiểm XML/schema và reference; đúng pool/lane/sequence/message, gateway và 
 
 Register có15 quy trình, mức phân tích tổng quan đủ P03-01. Tám trạng thái đơn gốc và ma trận quyền/TTL/policy/công thức chưa được chốt chỉ nhờ vẽ luồng. 24 OQ giữ8 Partially clarified — Proposed/16 Open/0 Closed. Catalogue vẫn80 dòng,21 Proposed/59 Needs clarification. Gate Phase8 và build/test/UAT/pilot sản phẩm Not Run.
 
-## Tracking chi tiết sau P03-05
+## Tracking chi tiết sau P03-06
 
 | Canonical / alias prompt | Mô tả và cặp BPMN | Kiểm tài liệu / giới hạn |
 |---|---|---|
@@ -143,9 +143,11 @@ Register có15 quy trình, mức phân tích tổng quan đủ P03-01. Tám tr�
 | PROC-010 / PR-010 | [Mô tả](processes/PROC-010.md), [AS-IS](../../diagrams/bpmn/PROC-010/as-is.bpmn), [TO-BE](../../diagrams/bpmn/PROC-010/to-be.bpmn) | Như trên; nhận/kiểm, consent và dành size thay, trần/kết quả hoàn mock, từ chối vẫn giữ hồ sơ |
 | PROC-011 / PR-011 | [Mô tả](processes/PROC-011.md), [AS-IS](../../diagrams/bpmn/PROC-011/as-is.bpmn), [TO-BE](../../diagrams/bpmn/PROC-011/to-be.bpmn) | Như trên; dự kiến/thực nhận/đạt/cách ly/thiếu, nhận từng đợt và H→Q có nguồn, không nhập lặp |
 | PROC-012 / PR-012 | [Mô tả](processes/PROC-012.md), [AS-IS](../../diagrams/bpmn/PROC-012/as-is.bpmn), [TO-BE](../../diagrams/bpmn/PROC-012/to-be.bpmn) | Như trên; SKU trùng, nguồn ảnh/bảng đo, giá/snapshot/lifecycle và nghĩa vụ lịch sử |
-| PROC-013…015 / PR-013…015 | Chưa mô tả/BPMN chi tiết ở lượt này | Planned theo phần sau; không tạo link/file giả |
+| PROC-013 / PR-013 | [Mô tả](processes/PROC-013.md), [AS-IS](../../diagrams/bpmn/PROC-013/as-is.bpmn), [TO-BE](../../diagrams/bpmn/PROC-013/to-be.bpmn) | Như trên; cấu hình/báo giá/chốt/khôi phục có nguồn, quota chung và core/full stacking |
+| PROC-014 / PR-014 | [Mô tả](processes/PROC-014.md), [AS-IS](../../diagrams/bpmn/PROC-014/as-is.bpmn), [TO-BE](../../diagrams/bpmn/PROC-014/to-be.bpmn) | Như trên; grain/kỳ/as-of/coverage, gross/phí/net và export full scope cùng nguồn/quyền |
+| PROC-015 / PR-015 | [Mô tả](processes/PROC-015.md), [AS-IS](../../diagrams/bpmn/PROC-015/as-is.bpmn), [TO-BE](../../diagrams/bpmn/PROC-015/to-be.bpmn) | Như trên; quầy cùng tồn/giá/quota, ca thường lệ gọn, tiền/giao bất định không áp lại mù |
 
-Hiện24/30 file BPMN AS-IS/TO-BE chi tiết,12/15 mô tả chi tiết và48 SVG/PNG; đây là số hiện vật, không % effort hoặc hiệu quả nghiệp vụ. Nguồn/giới hạn XSD và editor tại [BPMN Tooling](../project-control/BPMN_TOOLING.md), review phần tại [P03-02](../project-control/REVIEW_P03_02.md), [P03-03](../project-control/REVIEW_P03_03.md), [P03-04](../project-control/REVIEW_P03_04.md) và [P03-05](../project-control/REVIEW_P03_05.md). Trace PROC-010…012 làm rõ quyền/nhất quán/nguồn nhận-kho-tiền, snapshot và nội dung full scope theo catalogue/CFX/INT/OBS có sẵn. Owner/Admin vẫn cùng người; không thêm yêu cầu/nhân sự hoặc thay policy/OQ.
+Hiện30/30 file BPMN AS-IS/TO-BE chi tiết,15/15 mô tả và60 SVG/PNG; đây là số hiện vật, không % effort hoặc hiệu quả. Nguồn/giới hạn XSD/editor ở [BPMN Tooling](../project-control/BPMN_TOOLING.md), review tại [P03-02](../project-control/REVIEW_P03_02.md), [P03-03](../project-control/REVIEW_P03_03.md), [P03-04](../project-control/REVIEW_P03_04.md), [P03-05](../project-control/REVIEW_P03_05.md) và [P03-06](../project-control/REVIEW_P03_06.md). [GAP](GAP_ANALYSIS.md) đối chiếu đủ15 quy trình, [kế hoạch cải tiến](PROCESS_IMPROVEMENTS.md) giữ12 BPI có owner/điều kiện/evidence. Trace013…015 chỉ làm rõ ID/nguồn đã có, không thêm requirement/headcount hoặc đổi policy/OQ; owner/Admin vẫn cùng người. Đủ hồ sơ Phase3 nội bộ, chưa baseline/sign-off/gate Phase8 hoặc ứng dụng.
 '''
     return text
 
@@ -156,8 +158,8 @@ def analysis(rows):
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-PROC-002 |
-| Version / ngày | 0.5 / 2026-12-20 |
-| Phần | P03-01, nguồn/trace cập nhật sau P03-05 |
+| Version / ngày | 0.6 / 2026-12-20 |
+| Phần | P03-01, nguồn/trace cập nhật sau P03-06 |
 | Trạng thái | Tài liệu tổng quan Proposed; BPMN chi tiết theo tracking register, chưa BRL baseline hoặc quan sát thật |
 
 ## Cách đọc và giới hạn
@@ -202,7 +204,7 @@ Nguồn gốc PP/giả thuyết: [Pain Point Analysis](../02-requirement-elicita
 
 Ưu tiên khép nghĩa vụ và kiểm soát nguồn: chuẩn SKU/size, một mốc cam kết, bản chốt có lịch sử, phân công/việc chờ, tách giao–thu–hủy, hậu mãi có kiểm, giá có điều kiện và báo cáo truy được. Cải tiến gồm cả quy ước/trách nhiệm/đo lường, không chỉ tự động hóa. Giữ ca quầy thuận lợi, không biến mọi sửa thông tin nhỏ thành chờ owner.
 
-Lợi ích chỉ là kỳ vọng theo BO. Khi có điều kiện thật phải kiểm tập request đầy đủ, lý do lỗi, mốc đối chứng, thời gian active/chờ và số đối soát; không dùng survey/role-play thay actual. Scope core/full và priority vẫn theo catalogue/MoSCoW; quy trình không tự đổi priority hoặc chốt policy. Ở snapshot P03-01 chưa có BPMN/XML/BPMNDI; sau P03-05 đã có chi tiết PROC-001…012 theo [tracking register](PROCESS_REGISTER.md), còn PROC-013…015 Planned. Chưa test thực thi quy trình hoặc ứng dụng.
+Lợi ích chỉ là kỳ vọng theo BO. Khi có điều kiện thật phải kiểm tập request đầy đủ, lý do lỗi, mốc đối chứng, thời gian active/chờ và số đối soát; không dùng survey/role-play thay actual. Scope core/full và priority vẫn theo catalogue/MoSCoW; quy trình không tự đổi priority hoặc chốt policy. Ở snapshot P03-01 chưa có BPMN/XML/BPMNDI; sau P03-06 đủ chi tiết PROC-001…015 theo [tracking register](PROCESS_REGISTER.md),30 BPMN đã kiểm tài liệu. GAP và kế hoạch12 BPI được rà đủ15 quy trình, không đồng nghĩa cải tiến đã triển khai hoặc được đo. Chưa test thực thi quy trình hoặc ứng dụng.
 '''
     return text
 

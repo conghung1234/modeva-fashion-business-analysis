@@ -1,8 +1,8 @@
 {
   "evidence_type": "Simulated",
-  "version": "0.5",
+  "version": "0.6",
   "authored_date": "2026-12-19",
-  "purpose": "Nguồn register/phân tích tổng quan P03-01, trace làm rõ sau P03-02…05; không log thực địa hoặc BPMN đã thực thi.",
+  "purpose": "Nguồn register/phân tích tổng quan P03-01, trace làm rõ sau P03-02…06; đủ15 mô tả/30 BPMN đã kiểm tài liệu, chưa workflow thực thi.",
   "processes": [
     {
       "id": "PROC-001",
@@ -1232,7 +1232,8 @@
       ],
       "rule_notes": [
         "Ví dụ riêng:400.000đ ×15%=60.000đ, cap50.000đ →350.000đ; mã khác giảm30.000đ →370.000đ.",
-        "Không tự cộng thành320.000đ trong core; phí/thuế/làm tròn/khôi phục chưa phải policy cố định."
+        "Không tự cộng thành320.000đ trong core; phí/thuế/làm tròn/khôi phục chưa phải policy cố định.",
+        "Báo giá chưa chiếm lượt; chốt cùng đơn/SKU/quota/snapshot và tra cùng ý định. Request hủy/hoàn một phần chưa là policy khôi phục lượt; nguồn/ghi bất định tra gốc."
       ],
       "pain_points": [
         "PP-007",
@@ -1250,7 +1251,15 @@
         "FR-041",
         "NFR-003",
         "NFR-005",
-        "NFR-012"
+        "NFR-012",
+        "FR-004",
+        "FR-010",
+        "FR-016",
+        "FR-022",
+        "NFR-001",
+        "NFR-002",
+        "NFR-004",
+        "NFR-009"
       ],
       "objectives": [
         "BO-002",
@@ -1261,7 +1270,9 @@
         "OQ-003",
         "OQ-004",
         "OQ-006",
-        "OQ-019"
+        "OQ-019",
+        "OQ-001",
+        "OQ-007"
       ],
       "sources": [
         "../02-requirement-elicitation/REQUIREMENT_CONFLICT_RESOLUTION.md#cfx-004",
@@ -1322,7 +1333,8 @@
       ],
       "rule_notes": [
         "Ví dụ dựng:350.000đ phải thu−25.000đ phí=325.000đ chuyển ròng; ngày giao khác ngày tiền về.",
-        "So thời gian công chủ động, chờ và tổng trôi qua riêng; không lấy155 giây dựng cảnh làm baseline."
+        "So thời gian công chủ động, chờ và tổng trôi qua riêng; không lấy155 giây dựng cảnh làm baseline.",
+        "Tổng theo grain trước khi liên kết, không nhân do nhiều dòng hàng/khoản thu. Kỳ/bộ lọc/as-of/coverage và quyền giữ cùng trên chart/drill-down/export; pending/missing khác0, chưa chuẩn doanh thu pháp định."
       ],
       "pain_points": [
         "PP-004",
@@ -1342,7 +1354,11 @@
         "NFR-010",
         "NFR-012",
         "NFR-015",
-        "TR-004"
+        "TR-004",
+        "NFR-001",
+        "NFR-002",
+        "NFR-004",
+        "NFR-009"
       ],
       "objectives": [
         "BO-004",
@@ -1355,7 +1371,8 @@
         "OQ-009",
         "OQ-011",
         "OQ-012",
-        "OQ-021"
+        "OQ-021",
+        "OQ-006"
       ],
       "sources": [
         "../02-requirement-elicitation/interviews/INT-001.md#ans-001-04",
@@ -1371,7 +1388,8 @@
         "SH-003",
         "SH-004",
         "SH-002",
-        "SH-006"
+        "SH-006",
+        "SH-001"
       ],
       "objective": "Khép ca mua quầy đơn giản nhưng dùng chung giá/tồn/quyền với từ xa, không hi sinh kiểm soát để nhanh.",
       "trigger": "Khách tại quầy chọn mua và yêu cầu thanh toán/nhận hàng.",
@@ -1415,7 +1433,8 @@
       ],
       "rule_notes": [
         "Vai trò E02/E03 không là hai nguồn tồn; chỉ có chủ shop+năm nhân viên.",
-        "Khách quầy ẩn danh tách mẫu định danh BO-006 nhưng không mất tổng đơn kiểm soát."
+        "Khách quầy ẩn danh tách mẫu định danh BO-006 nhưng không mất tổng đơn kiểm soát.",
+        "Owner chỉ ngoại lệ đúng quyền, không reviewer mọi ca. Rà bản/hủy/quyền tại giao; có thể hàng đã ra shop khi ghi chưa rõ. Thu/giao/xuất retry không lặp, khách ẩn danh không né quota theo khách."
       ],
       "pain_points": [
         "PP-001",
@@ -1435,7 +1454,19 @@
         "FR-012",
         "FR-018",
         "NFR-008",
-        "NFR-009"
+        "NFR-009",
+        "FR-013",
+        "FR-014",
+        "FR-015",
+        "FR-016",
+        "FR-017",
+        "FR-025",
+        "FR-028",
+        "NFR-001",
+        "NFR-002",
+        "NFR-003",
+        "NFR-004",
+        "NFR-005"
       ],
       "objectives": [
         "BO-001",
@@ -1447,7 +1478,13 @@
         "OQ-001",
         "OQ-002",
         "OQ-004",
-        "OQ-014"
+        "OQ-014",
+        "OQ-003",
+        "OQ-006",
+        "OQ-013",
+        "OQ-015",
+        "OQ-018",
+        "OQ-019"
       ],
       "sources": [
         "../02-requirement-elicitation/OBSERVATION_NOTES.md#obs-001",

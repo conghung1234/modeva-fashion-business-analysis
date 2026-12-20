@@ -2,7 +2,7 @@
 
 A simulated software development project for a **Business Analyst Intern portfolio**, focused on business analysis, requirements traceability, and evidence-based delivery.
 
-**Current status:** Phase 1, Phase 2, and P03-01 through P03-05 have completed internal deliverables and review. Process analysis includes 15 simulated process overviews, 12 gaps/improvements, six proto-personas, three customer journeys, and a viewable system context. Detailed analysis now covers PROC-001…012 with 24 editable AS-IS/TO-BE BPMN files, 48 SVG/PNG previews, and 12 descriptions. The 80-requirement catalogue remains proposed (59 need clarification), with 24 unresolved questions (8 partially clarified, 16 Open). Application development, product testing, and the Phase 8 gate have not started; there is no live demo.
+**Current status:** Phase 1, Phase 2, and Phase 3 (P03-01…06) have completed internal deliverables and review. Process analysis includes 15 simulated process overviews, 12 gaps/improvements, six proto-personas, three customer journeys, and a viewable system context. Detailed analysis now covers all 15 processes with 30 editable AS-IS/TO-BE BPMN files, 60 SVG/PNG previews, and 15 descriptions. The 12 gaps/improvements now have a complete process coverage matrix and proposed action plans. The 80-requirement catalogue remains proposed (59 need clarification), with 24 unresolved questions (8 partially clarified, 16 Open). Application development, product testing, and the Phase 8 gate have not started; there is no live demo.
 
 MODEVA is a fictional Vietnamese fashion store. The project will examine fragmented sales channels, inventory by size and color, order handling, promotions, returns, and management reporting. Stakeholders, survey data, and business figures will be explicitly identified as simulated.
 
@@ -67,7 +67,7 @@ From the repository root, run `python -X utf8 scripts/survey_pipeline.py --check
 - [MoSCoW decisions and deferral impacts](docs/02-requirement-elicitation/MOSCOW_PRIORITIZATION.md)
 - [P02-05 review and full Phase 2 coverage](docs/project-control/REVIEW_P02_05.md)
 
-Run `python -X utf8 scripts/requirements_pipeline.py --check` to validate the CSV, source links, dependency/parent traces, and both generated views. Edit the CSV and run `--write` to regenerate the catalogue and MoSCoW together. These are documentation checks, not implementation or product test evidence. Continue with P03-06 only when requested.
+Run `python -X utf8 scripts/requirements_pipeline.py --check` to validate the CSV, source links, dependency/parent traces, and both generated views. Edit the CSV and run `--write` to regenerate the catalogue and MoSCoW together. These are documentation checks, not implementation or product test evidence. Continue with P04-01 only when requested.
 
 ## Process analysis (simulated)
 
@@ -87,7 +87,7 @@ Each published XML/BPMNDI pair passed cached-XSD validation and local bpmn-js Mo
 - P03-03 simulated detail: [order placement](docs/03-business-process-analysis/processes/PROC-004.md), [payment/COD](docs/03-business-process-analysis/processes/PROC-005.md), [order confirmation](docs/03-business-process-analysis/processes/PROC-006.md)
 - [P03-03 review, source trace, and limitations](docs/project-control/REVIEW_P03_03.md)
 
-P03-03 adds 34 expected business scenarios covering resubmission, shared-stock commitment, late or uncertain mock payment, version changes, and pending handoffs. Order, payment, inventory, delivery, and pending-work meanings remain separate; no real money is processed. These expected scenarios are documentation, not 34 passed product tests. Next requested part: P03-06 (promotions, revenue reporting, store sales, and final gap/improvement review).
+P03-03 adds 34 expected business scenarios covering resubmission, shared-stock commitment, late or uncertain mock payment, version changes, and pending handoffs. Order, payment, inventory, delivery, and pending-work meanings remain separate; no real money is processed. These expected scenarios are documentation, not 34 passed product tests. Next requested part: P04-01 (BRD, ID conventions, MVP scope, and catalogue refinement).
 
 - P03-04 simulated detail: [inventory commitment/release](docs/03-business-process-analysis/processes/PROC-007.md), [packing/delivery](docs/03-business-process-analysis/processes/PROC-008.md), [cancellation](docs/03-business-process-analysis/processes/PROC-009.md)
 - [P03-04 review, cross-process checks, and limitations](docs/project-control/REVIEW_P03_04.md)
@@ -97,4 +97,10 @@ P03-04 adds 38 expected scenarios for the last SKU, conditional release/restocki
 - P03-05 simulated detail: [returns/refunds](docs/03-business-process-analysis/processes/PROC-010.md), [stock receiving/inspection](docs/03-business-process-analysis/processes/PROC-011.md), [product management](docs/03-business-process-analysis/processes/PROC-012.md)
 - [P03-05 review, checks, and limitations](docs/project-control/REVIEW_P03_05.md)
 
-P03-05 adds 39 expected scenarios: unavailable replacement sizes, faulty/partially received goods, partial or uncertain refunds, duplicate SKUs, asset provenance, and historical prices. Received goods require inspection before being sellable; refunds have their own verified source and authority. There are 132 expected scenarios across the four detailed-process parts, not passed product tests. PROC-013…015 remain Planned; no application code or Phase 8 gate has run.
+P03-05 adds 39 expected scenarios: unavailable replacement sizes, faulty/partially received goods, partial or uncertain refunds, duplicate SKUs, asset provenance, and historical prices. Received goods require inspection before being sellable; refunds have their own verified source and authority. There are 132 expected scenarios across the four detailed-process parts, not passed product tests. The remaining process details were completed in P03-06 below; no application code or Phase 8 gate has run.
+
+- P03-06 simulated detail: [promotions/pricing/quota](docs/03-business-process-analysis/processes/PROC-013.md), [management reporting](docs/03-business-process-analysis/processes/PROC-014.md), [store sales](docs/03-business-process-analysis/processes/PROC-015.md)
+- [Completed gap coverage](docs/03-business-process-analysis/GAP_ANALYSIS.md) and [12 proposed improvement action plans](docs/03-business-process-analysis/PROCESS_IMPROVEMENTS.md)
+- [P03-06 and Phase 3 review](docs/project-control/REVIEW_P03_06.md)
+
+P03-06 adds 42 expected scenarios, bringing the total to 174 across the five detailed-process parts. Shared SKU/voucher commitment, uncertain money/handoffs, reporting grain/period/coverage, and full-scope features remain explicit. All 30 BPMN documents passed compatible Modeler checks with zero warnings; these are documentation checks, not product tests. Improvements are proposed, implementation has not started, and policy/questions remain unresolved. P04-01 has not started.

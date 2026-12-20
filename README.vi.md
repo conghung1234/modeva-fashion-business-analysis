@@ -2,7 +2,7 @@
 
 Dự án mô phỏng phục vụ học tập và portfolio ứng tuyển **Business Analyst Intern**. Trọng tâm là phân tích nghiệp vụ, tính nhất quán tài liệu và khả năng truy xuất yêu cầu.
 
-**Trạng thái hiện tại:** Phase 1, Phase 2 và P03-01…05 đã đủ đầu ra/review nội bộ. Có15 quy trình tổng quan mô phỏng,12 GAP/12 BPI, sáu proto-persona, ba journey và context diagram xem được. Chi tiết PROC-001…012 hiện có24 BPMN AS-IS/TO-BE chỉnh sửa được,48 SVG/PNG và12 mô tả. Catalogue80 yêu cầu vẫn Proposed/Needs clarification (59 cần làm rõ),24 OQ chưa đóng (8 rõ một phần/16 Open). Chưa code ứng dụng, kiểm thử sản phẩm, gate Phase8 hoặc website demo.
+**Trạng thái hiện tại:** Phase1, Phase2 và Phase3 (P03-01…06) đã đủ đầu ra/review nội bộ. Có15 quy trình tổng quan mô phỏng,12 GAP/12 BPI, sáu proto-persona, ba journey và context diagram xem được. Đủ15 quy trình chi tiết với30 BPMN AS-IS/TO-BE chỉnh sửa được,60 SVG/PNG và15 mô tả.12 GAP/BPI có ma trận coverage toàn bộ quy trình và kế hoạch hành động Proposed. Catalogue80 yêu cầu vẫn Proposed/Needs clarification (59 cần làm rõ),24 OQ chưa đóng (8 rõ một phần/16 Open). Chưa code ứng dụng, kiểm thử sản phẩm, gate Phase8 hoặc website demo.
 
 MODEVA là cửa hàng thời trang giả định tại Việt Nam. Bài toán dự kiến bao gồm các kênh bán hàng phân tán, tồn kho theo size/màu, đơn hàng, khuyến mãi, đổi trả và báo cáo. Mọi stakeholder, khảo sát và số liệu giả lập sẽ được ghi nhãn mô phỏng.
 
@@ -67,7 +67,7 @@ Kiểm lại dữ liệu/báo cáo bằng `python -X utf8 scripts/survey_pipelin
 - [MoSCoW, lý do và hệ quả hoãn](docs/02-requirement-elicitation/MOSCOW_PRIORITIZATION.md)
 - [Review P02-05 và đủ hồ sơ Phase 2](docs/project-control/REVIEW_P02_05.md)
 
-Chạy `python -X utf8 scripts/requirements_pipeline.py --check` để kiểm CSV, nguồn, parent/dependencies và hai bản sinh. Sửa CSV rồi chạy `--write` để sinh lại catalogue/MoSCoW cùng nhau. Đây là kiểm tài liệu, không phải bằng chứng đã triển khai hoặc kiểm thử sản phẩm. Chỉ tiếp tục P03-06 khi người dùng yêu cầu.
+Chạy `python -X utf8 scripts/requirements_pipeline.py --check` để kiểm CSV, nguồn, parent/dependencies và hai bản sinh. Sửa CSV rồi chạy `--write` để sinh lại catalogue/MoSCoW cùng nhau. Đây là kiểm tài liệu, không phải bằng chứng đã triển khai hoặc kiểm thử sản phẩm. Chỉ tiếp tục P04-01 khi người dùng yêu cầu.
 
 ## Phân tích quy trình mô phỏng
 
@@ -87,7 +87,7 @@ Từng cặp XML/BPMNDI đã qua kiểm XSD cache và bpmn-js Modeler local: imp
 - Chi tiết mô phỏng P03-03: [đặt hàng](docs/03-business-process-analysis/processes/PROC-004.md), [tiền/COD](docs/03-business-process-analysis/processes/PROC-005.md), [xác nhận đơn](docs/03-business-process-analysis/processes/PROC-006.md)
 - [Review P03-03, truy nguồn và giới hạn](docs/project-control/REVIEW_P03_03.md)
 
-P03-03 có34 tình huống kỳ vọng nghiệp vụ về gửi lại, cam kết tồn chung, tiền mock muộn/chưa rõ, thay phiên bản và bàn giao còn chờ. Trạng thái đơn/tiền/tồn/giao/việc chờ được tách biệt; không giao dịch tiền thật. Đây là mô tả kỳ vọng, không phải34 test sản phẩm Passed. Phần tiếp theo khi được giao là P03-06 (khuyến mãi, báo cáo doanh thu, bán tại quầy và hoàn thiện GAP/cải tiến).
+P03-03 có34 tình huống kỳ vọng nghiệp vụ về gửi lại, cam kết tồn chung, tiền mock muộn/chưa rõ, thay phiên bản và bàn giao còn chờ. Trạng thái đơn/tiền/tồn/giao/việc chờ được tách biệt; không giao dịch tiền thật. Đây là mô tả kỳ vọng, không phải34 test sản phẩm Passed. Phần tiếp theo khi được giao là P04-01 (BRD, quy ước ID, phạm vi MVP và refinement catalogue).
 
 - Chi tiết mô phỏng P03-04: [kiểm/giữ/nhả tồn](docs/03-business-process-analysis/processes/PROC-007.md), [đóng gói/giao](docs/03-business-process-analysis/processes/PROC-008.md), [hủy đơn](docs/03-business-process-analysis/processes/PROC-009.md)
 - [Review P03-04, kiểm liên quy trình và giới hạn](docs/project-control/REVIEW_P03_04.md)
@@ -97,4 +97,10 @@ P03-04 có38 tình huống kỳ vọng về SKU cuối, nhả/nhận lại theo 
 - Chi tiết mô phỏng P03-05: [đổi trả/hoàn](docs/03-business-process-analysis/processes/PROC-010.md), [nhập kho/kiểm nhận](docs/03-business-process-analysis/processes/PROC-011.md), [quản lý sản phẩm](docs/03-business-process-analysis/processes/PROC-012.md)
 - [Review P03-05, kiểm tra và giới hạn](docs/project-control/REVIEW_P03_05.md)
 
-P03-05 có39 tình huống kỳ vọng: hết size thay, hàng lỗi/nhận thiếu, hoàn một phần/bất định, SKU trùng, nguồn nội dung và giá lịch sử. Hàng nhận phải kiểm trước bán, tiền hoàn có nguồn/quyền riêng. Lũy kế132 scenario qua bốn lượt chi tiết, không là test sản phẩm Passed. PROC-013…015 còn Planned; chưa code ứng dụng hoặc qua gate Phase8.
+P03-05 có39 tình huống kỳ vọng: hết size thay, hàng lỗi/nhận thiếu, hoàn một phần/bất định, SKU trùng, nguồn nội dung và giá lịch sử. Hàng nhận phải kiểm trước bán, tiền hoàn có nguồn/quyền riêng. Lũy kế132 scenario qua bốn lượt chi tiết, không là test sản phẩm Passed. Chi tiết013…015 đã hoàn thành ở P03-06 bên dưới; chưa code ứng dụng hoặc qua gate Phase8.
+
+- Chi tiết mô phỏng P03-06: [khuyến mãi/giá/quota](docs/03-business-process-analysis/processes/PROC-013.md), [báo cáo quản trị](docs/03-business-process-analysis/processes/PROC-014.md), [bán tại quầy](docs/03-business-process-analysis/processes/PROC-015.md)
+- [GAP đủ coverage](docs/03-business-process-analysis/GAP_ANALYSIS.md) và [12 kế hoạch cải tiến Proposed](docs/03-business-process-analysis/PROCESS_IMPROVEMENTS.md)
+- [Review P03-06 và hồ sơ Phase3](docs/project-control/REVIEW_P03_06.md)
+
+P03-06 thêm42 tình huống kỳ vọng, lũy kế174 qua5 lượt chi tiết. Giữ cam kết SKU/quota chung, nguồn tiền/giao bất định, grain/kỳ/coverage báo cáo và đầy đủ full scope.30 BPMN đã kiểm compatible Modeler0 warning; kiểm tài liệu không là test sản phẩm. Cải tiến vẫn Proposed/chưa triển khai/chưa đo; policy/OQ chưa tự đóng. P04-01 chưa bắt đầu.
