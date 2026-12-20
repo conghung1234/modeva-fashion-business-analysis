@@ -1,5 +1,19 @@
 # Điểm tiếp tục
 
+**Bàn giao hiện hành: P04-07 đã đủ đầu ra core/review nội bộ.** [Review](docs/project-control/REVIEW_P04_07.md), [38 BRL](docs/04-requirements-specification/BUSINESS_RULES_CATALOGUE.md), [Decision Tables](docs/04-requirements-specification/DECISION_TABLES.md), [State model](diagrams/uml/states.md), [Validation/UI direction](docs/04-requirements-specification/REQUIREMENT_VALIDATION.md#web-design-handoff), [RTM/2 Excel](docs/04-requirements-specification/RTM.md). A6a186ed/B60b41e7/C7eb1d33 đã push/local-remote khớp; D handoff sau kiểm, hash cuối tra Git log/remote. Các mục bên dưới phần lịch sử không phải trạng thái hiện hành.
+
+Nguồn mới business-rules.json +rules_pipeline.py; decision-tables.json và diagrams/uml/states.json +decision_state_pipeline.py. Story/UC renderers đã nối BRL thật; sau đổi rules chạy lại view/check liên quan. traceability_pipeline.py --write tạo RTM và tmp/p04-07/workbooks.json; build_requirements_workbooks.mjs dùng Artifact Tool để tạo/reopen hai XLSX. Node packages chỉ cho authoring, junction tạm đã gỡ, không cài app. Microsoft Excel đã mở read-only cả2 workbook/5 sheet và kiểm filters/freeze; bằng chứng kết quả ở review.
+
+Giữ41 FR/15 NFR/80 yêu cầu,31 core FR/27 UC/40 US/120 AC/6 role,24 OQ8 partial/16 Open/0 Closed. Source nghiệp vụ và dữ liệu story/AC không đổi. Catalogue BRL38 nhóm đủ81 UC/Rn, nhưng RTM join chặt vẫn có15 đường thiếu BRL trực tiếp trong11 FR (6 core/5 ngoài core), không suy mọi rule UC áp mọi FR. FR-004 cần refinement từ luồng tiếp nhận; các nhánh core khác có trace ở chỗ khác. AC chỉ kế thừa story, chưa AC→TC coverage. Screen/API/TC Planned, implementation Not Started, product Test Not Run. Completed/Returned/mapping POS và các policy/proof/quota/authority còn phải chốt trước code.
+
+**Phần tiếp P05-01, chỉ khi người dùng yêu cầu:** đặc tả biến thể/SKU/size guide và Q/R/A/H/I, giữ/xuất/nhả/nhận, hai khách mua SKU cuối, lịch sử/kiểm kê/điều chỉnh và decision tables/ví dụ biên. Tận dụng38 BRL đã có, không lặp toàn bộ docs; cảnh báo đầy đủ ngoài core giữ release. Đầu ra prompt22 tại docs/05-business-rules/PRODUCT_VARIANT_RULES.md, INVENTORY_RULES.md, INVENTORY_DECISION_TABLES.md và cập nhật catalogue BRL khi cần. Giữ hướng UI đẹp/dễ dùng đã ghi, chưa tự tạo app hoặc code trước gate8. ID mới BRL-039/US-041/AC-121/DOC-SPEC-087, CR chính thức chưa cấp.
+
+Lệnh tiếp tục đề xuất:
+
+> Tiếp tục P05-01, tập trung quy tắc SKU và tồn kho cần cho web core, viết gọn, dùng lại BRL đã có, giữ hướng giao diện đẹp/dễ dùng và commit, push từng phần hoàn thành.
+
+## Lịch sử bàn giao
+
 **Bàn giao mới nhất: P04-06 đủ40 stories/120 AC và backlog core.** [Stories](docs/04-requirements-specification/user-stories/README.md), [AC](docs/04-requirements-specification/ACCEPTANCE_CRITERIA.md), [Product Backlog](docs/08-product-backlog/PRODUCT_BACKLOG.md), [Sprint candidate](docs/08-product-backlog/SPRINT_BACKLOG.md), [review](docs/project-control/REVIEW_P04_06.md).31 FR core/27 UC/6 role có trace.20 stories/60 AC đầu giữ nguyên; source nghiệp vụ/27 UC definitions/UML không đổi. A933f240/Bea0a500/C8af8545/D90ae377 đã push/main khớp, nhóm cuối tra Git log/remote. Các mục dưới là snapshot cũ, ưu tiên mục này.
 
 Nguồn web-core-stories.json0.2 +story_pipeline.py --write/--check; sau đổi trace chạy use_case_pipeline.py. Backlog nguồn docs/08-product-backlog/core-backlog.json, sinh/kiểm bằng backlog_pipeline.py. Dependency hard là DAG64 edges; ưu tiên theo FR chính (39 Must/1 Should), không hạ kiểm soát FR phụ. US-024 FR007 Should chỉ optional cho US-025, bàn giao kiểm soát vẫn giữ. Sprint7 stories/7 task mới Proposed/Candidate, chưa estimate/capacity/dates/commitment; đủ hard prerequisites trong tập và phương án cut006 không phá dependency. DoR/DoD chưa được đánh dấu đã đạt.

@@ -1,6 +1,16 @@
 # Tiến độ MODEVA
 
-Ngày cập nhật: 2026-12-20. **P04-06 đủ40 stories/120 AC và Product/Sprint Backlog core**, xem [review](docs/project-control/REVIEW_P04_06.md). A933f240/Bea0a500/C8af8545/D90ae377 đã kiểm/push/main khớp; E review/README/tracking sau kiểm. Có31 FR core/27 UC, dependency DAG và DoR/DoD; sprint7 stories là candidate, chưa capacity/lịch/implementation hoặc P04-07.
+Ngày cập nhật: 2026-12-20. **P04-07 đủ đầu ra core và review nội bộ**, xem [review](docs/project-control/REVIEW_P04_07.md). A6a186ed/B60b41e7/C7eb1d33 đã kiểm/push/main khớp; D README/review/tracking sau kiểm. Chưa P05-01, ứng dụng hoặc deploy.
+
+## P04-07 — Điểm bàn giao mới nhất
+
+[38 BRL](docs/04-requirements-specification/BUSINESS_RULES_CATALOGUE.md) từ81 UC/Rn, nối từng UC/story; [4 decision tables](docs/04-requirements-specification/DECISION_TABLES.md) có28 dòng/108 tổ hợp không gap/overlap; [8 state/11 cạnh candidate](diagrams/uml/states.md), CR log0 CR chính thức, validation/checklist đủ18 loại tài liệu theo cấu trúc. Không gọi hồ sơ nháp/core là baseline hoặc toàn bộ full scope hoàn tất.
+
+[RTM](docs/04-requirements-specification/RTM.md) có41 FR/103 đường FR×UC×US,39 yêu cầu khác riêng; hai workbook thật có filter/freeze, catalogue giữ80 dòng/19 trường. Artifact Tool export/reopen so mọi giá trị/formula, XML kiểm pane/table/no cached error, Microsoft Excel mở readonly cả2 file/5 sheet và xác nhận filters/panes. AC mapping ở mức story, chưa TC.15 nhánh BRL trực tiếp còn trống theo join chặt được hiện rõ, gồm FR-004 cần refinement; không gán trace giả.
+
+[Handoff UI](docs/04-requirements-specification/REQUIREMENT_VALIDATION.md#web-design-handoff) đề xuất storefront sáng/thoáng, chọn SKU rõ, checkout có tổng/snapshot/lỗi, timeline tách tiền/giao/việc và vận hành/Admin riêng, mobile/keyboard và ba đường trình bày mô phỏng tương lai. Chưa Screen ID/prototype/giao diện đã code/UX test. Mẫu UML người dùng giữ nguyên, state model không thay Activity/Sequence/Use Case.
+
+Nguồn80 requirements/27 UC definitions/40 stories/120 AC/backlog/quyền/functional-details/ASSUMPTIONS giữ nguyên so2c49c66. Rules/decision-state/trace và regression nguồn/story/UC/backlog/document checks đã chạy; chi tiết ở review. OQ24 chưa đóng, NFR010/011 quantitative Blocked; application/product tests/UAT/gate8 Not Run. Phần tiếp P05-01 theo core, chưa tự mở; ID mới BRL-039/US-041/AC-121/DOC-SPEC-087.
 
 ## P04-06 — Điểm bàn giao mới nhất
 

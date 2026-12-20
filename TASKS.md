@@ -203,4 +203,12 @@ Bản ghi review/README/trạng thái là nhóm riêng sau hai nhóm nghiệp v�
 - [x] C US-035…040/AC-103…120 điều chỉnh/promotion/tiền/POS/report/quyền: push8af8545, main khớp.
 - [x] D Product/Sprint Backlog40 items/DAG64 edges/7-story candidate/DoR/DoD, source/pipeline/trace: push90ae377, main khớp.
 - [x] E review/README/tracking/ID allocation, source-view/độc lập unique goals-AC/preservation/local links/staged diff; commit/push sau kiểm, mã tra Git log/remote.
-- [ ] P04-07 khi được giao: rules/decision/state/validation/change log/RTM và workbook theo prompt21, core/gọn; chưa thực hiện.
+- [x] P04-07 theo prompt21, core/gọn; xem bàn giao dưới.
+
+## P04-07 — Hoàn thành rules và trace cho thiết kế core
+
+- [x] A38 BRL có nguồn81 UC/Rn, trace UC/stories và ID allocation: push6a186ed, main khớp.
+- [x] B4 decision tables/28 dòng/108 tổ hợp,8 state/11 cạnh guarded candidate và hình/source: push60b41e7, main khớp.
+- [x] C CR log/validation/18-type mapping/UI direction, RTM41 FR/103 paths và2 XLSX filter/freeze: push7eb1d33, main khớp.
+- [x] D review/README/tracking/prose đồng bộ, regression/preservation/links/diff và kiểm workbook bằng Artifact Tool/XML/Microsoft Excel read-only; commit/push sau kiểm, hash cuối tra Git log/remote.
+- [ ] P05-01 khi được giao: rules SKU/tồn core và decision tables, tái dùng BRL hiện có; chưa code hoặc tự thực hiện.

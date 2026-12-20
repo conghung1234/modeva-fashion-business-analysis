@@ -234,6 +234,7 @@ def render_index(model):
     text=text.replace('BRL canonical còn **Planned**; AC đã cấp ở [P04-05/06](../ACCEPTANCE_CRITERIA.md), không tự thành test Passed', 'BRL canonical đã cấp ở [P04-07](../BUSINESS_RULES_CATALOGUE.md); AC đã cấp ở [P04-05/06](../ACCEPTANCE_CRITERIA.md), không tự thành test Passed')
     text=text.replace('Khi lập catalogue chính thức phải deduplicate/cấp ID và nối lại UC, không mất mệnh đề đang có.', 'P04-07 nhóm81 mệnh đề nguồn thành38 BRL và nối lại từng UC, giữ nguyên nội dung nguồn.')
     text=text.replace('BRL canonical vẫn Planned; AC khách đã cấp ở P04-05, AC khác giữ đúng phần.', 'BRL-001…038 và AC-001…120 đã cấp, xem liên kết từng UC; các phần thiết kế/TC còn Planned.')
+    text=text.replace('Screen/API/TC/RTM Excel/Implementation chi tiết Planned', 'Screen/API/TC Planned; [RTM/Excel P04-07](../RTM.md) đã có; Implementation Not Started')
     return text
 
 

@@ -72,7 +72,7 @@ Tất cả các dòng dưới còn Draft/Not Ready for Build, chưa ước lư�
 
 **Cho implementation/sprint cam kết:** đủ điều kiện trên; dependency/enabler đã có phương án; policy liên quan được chốt hoặc có quyết định workaround kiểm soát được; role×action×object×field×stage/maker-checker rõ; thiết kế giao diện/API/data và cách kiểm được review; dữ liệu/asset hợp lệ, mock/secret/config rõ; Requirement Review Gate Phase8 có evidence; nhóm đã ước lượng, capacity và scope được xác nhận. Hiện chưa qua các điều kiện này.
 
-BRL canonical/Screen/API/TC/RTM chi tiết chưa đủ vẫn Planned; không gán ID giả hoặc nâng OQ thành Closed. User muốn nhanh được đáp ứng bằng core và lược phần lặp, không bỏ kiểm quyền/toàn vẹn hoặc tạo thành công giả.
+[BRL canonical](../04-requirements-specification/BUSINESS_RULES_CATALOGUE.md) và [RTM/Excel](../04-requirements-specification/RTM.md) đã có tại P04-07; Screen/API/TC còn Planned, implementation Not Started, product test Not Run. Không gán ID giả hoặc nâng OQ thành Closed. User muốn nhanh được đáp ứng bằng core và lược phần lặp, không bỏ kiểm quyền/toàn vẹn hoặc tạo thành công giả.
 
 ## Definition of Done dự kiến
 
