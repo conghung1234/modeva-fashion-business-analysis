@@ -1,6 +1,6 @@
 # Tiến độ MODEVA
 
-Ngày cập nhật: 2026-12-20. **Phase 1, Phase 2, P03-01…03 đủ đầu ra/review nội bộ; P03-04 đang thực hiện.** Tiếp tục công bố đầy đủ theo prompt ban đầu, ghi rõ dữ liệu mô phỏng. Đây không phải phê duyệt khách hàng thật hoặc đủ điều kiện code trước gate Phase 8.
+Ngày cập nhật: 2026-12-20. **Phase 1, Phase 2, P03-01…04 đủ đầu ra/review nội bộ; P03-05 chưa bắt đầu.** Tiếp tục công bố đầy đủ theo prompt ban đầu, ghi rõ dữ liệu mô phỏng. Đây không phải phê duyệt khách hàng thật hoặc đủ điều kiện code trước gate Phase 8.
 
 Đã soạn Overview, Problem Statement và Business Objectives: 9 vấn đề PB liên kết 9 BO; các baseline được ghi rõ là giả định chưa đo. Đã tham khảo tài liệu chính thức Shopify về biến thể/trạng thái tồn và GHN về giao hàng–thu hộ–đối soát; không dùng các nguồn đó để chứng minh tỷ lệ lỗi hoặc hiệu quả của MODEVA.
 
@@ -130,7 +130,7 @@ Nhóm D: [Review P03-03](docs/project-control/REVIEW_P03_03.md) đối chiếu6 
 
 P03-03 đủ đầu ra/review nội bộ, lũy kế12/30 BPMN và6/15 mô tả chi tiết,24 preview (SVG/PNG),55 scenario của hai lượt. Phần còn lại PROC-007…015 Planned; P03-04 khi được giao chỉ giữ tồn/đóng gói-giao/hủy. Không có blocker tài liệu để đề xuất phần đó, nhưng TTL/quyền/state matrix/nguồn payment/công thức/24 OQ chưa baseline. Không bắt đầu P03-04, app/workflow execution/UAT/pilot hoặc gate Phase8; các kiểm sản phẩm này Not Run.
 
-## P03-04 — Đang thực hiện
+## P03-04 — Hoàn thành đầu ra và review nội bộ
 
 Đầu phiên Git sạch, main local/remote cùng `00c84b43a7d2313d69f22d54dc2ffde44bc98d30`. Đã đọc prompt12/nguồn/giả định/điểm bàn giao; người dùng giao đúng PROC-007…009 và cho phép push từng nhóm đã kiểm. Không thấy AGENTS.md áp dụng qua kiểm đường dẫn tổ tiên và workspace. Chưa P03-05 hoặc code ứng dụng.
 
@@ -138,4 +138,8 @@ Nhóm A: PROC-007 AS-IS/TO-BE, XML/BPMNDI/SVG/PNG/editor evidence và mô tả14
 
 Nhóm B: PROC-008 AS-IS/TO-BE, ba pool và mô tả14 nhóm trường/12 tình huống; nhánh soạn/giao quầy/nguồn carrier tách riêng. Rà bản/cam kết/tiền/hủy tại bàn giao, ghi xuất và kết thúc giữ đúng một lần; bàn giao chưa rõ không nhả mù. Giao thất bại/quay về/trái ý khách có người theo dõi, chưa tự Cancelled/nhập tồn/hoàn/ghi thu COD. XSD, Modeler0 warning/edit/move/undo/roundtrip, checker và review PNG đã chạy; sửa route qua end event/đường trùng/nhãn trước công bố. Đã push nhóm B [9e0bad3](https://github.com/conghung1234/modeva-fashion-business-analysis/commit/9e0bad3f62bf8fb9e0f62ea7eaea103c197d6362), local/remote khớp.
 
-Nhóm C: PROC-009 AS-IS/TO-BE, ba pool và mô tả14 nhóm trường/14 tình huống. Tách trước/sau/bất định bàn giao, sai quyền/điều kiện, không chặn được, rút đề nghị và nguồn muộn/lặp; kết quả hủy không tự hoàn thành nhận/kiểm/tồn/tiền. XSD, Modeler0 warning/edit/move/undo/roundtrip và checker đã chạy; đã mở PNG và dời nhãn cắt đường trước công bố. Hiện đủ6 XML/12 preview/3 mô tả/38 tình huống của P03-04; còn review/đồng bộ cuối, mã nhóm C tra Git sau push.
+Nhóm C: PROC-009 AS-IS/TO-BE, ba pool và mô tả14 nhóm trường/14 tình huống. Tách trước/sau/bất định bàn giao, sai quyền/điều kiện, không chặn được, rút đề nghị và nguồn muộn/lặp; kết quả hủy không tự hoàn thành nhận/kiểm/tồn/tiền. XSD, Modeler0 warning/edit/move/undo/roundtrip và checker đã chạy; đã mở PNG và dời nhãn cắt đường trước công bố. Đã push nhóm C [a7db4f3](https://github.com/conghung1234/modeva-fashion-business-analysis/commit/a7db4f3d662b9914b77bbe363f5ce3bc84cdc755), local/remote khớp.
+
+Nhóm D: [Review P03-04](docs/project-control/REVIEW_P03_04.md) đối chiếu6 XML/12 preview/3 mô tả/38 tình huống,14 nhóm trường, handoff và số học lượng trên các lịch sử thay thế tách biệt. Sáu negative guard trong bộ nhớ bị checker từ chối đúng; Modeler --check/checker toàn18 XML đã có Passed. JSON0.4 sinh/kiểm overview, bổ sung trace007…009 tới nguồn/ID có sẵn; không đổi ASM/Phase1/Phase2/master prompt hoặc BPMN001…006. Đồng bộ README/Plan/TASKS/NEXT_STEPS/tooling; nhóm D commit riêng sau kiểm, mã cuối tra Git log/remote sau push để tránh tự tham chiếu.
+
+P03-04 đủ đầu ra/review nội bộ. Lũy kế18/30 BPMN,36 SVG/PNG,9/15 mô tả chi tiết và93 scenario của ba lượt; không là % effort hoặc test sản phẩm Passed. PROC-010…015 còn Planned; P03-05 khi được giao chỉ đổi trả/hoàn, nhập kho và quản lý sản phẩm. Không có blocker tài liệu để đề xuất phần đó; policy TTL/quyền/hủy/nhận kiểm/refund/SLA và24 OQ chưa baseline. Chưa P03-05/code, app/workflow execution/UAT/pilot/gate Phase8 Not Run.

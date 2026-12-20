@@ -3,8 +3,8 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-PROC-002 |
-| Version / ngày | 0.3 / 2026-12-19 |
-| Phần | P03-01, nguồn/trace cập nhật sau P03-03 |
+| Version / ngày | 0.4 / 2026-12-20 |
+| Phần | P03-01, nguồn/trace cập nhật sau P03-04 |
 | Trạng thái | Tài liệu tổng quan Proposed; BPMN chi tiết theo tracking register, chưa BRL baseline hoặc quan sát thật |
 
 ## Cách đọc và giới hạn
@@ -381,7 +381,7 @@ Actor là nhóm vai trò, không phải thêm người: một owner + E01 quản
 
 **Process ID:** PROC-007. **Mục tiêu:** Chỉ hứa lượng có thể cam kết đúng SKU, dùng chung quầy/từ xa và bảo toàn dấu vết giữ/nhả.
 
-**Actor:** SH-003, SH-004, SH-005, SH-002. **Owner đề xuất:** SH-004.
+**Actor:** SH-003, SH-004, SH-005, SH-002, SH-001. **Owner đề xuất:** SH-004.
 
 **Trigger:** Có yêu cầu tra hoặc cam kết/nhả một lượng SKU theo sự kiện hợp lệ.
 
@@ -431,18 +431,18 @@ Actor là nhóm vai trò, không phải thêm người: một owner + E01 quản
 
 **Pain Points:** [PP-001](../02-requirement-elicitation/PAIN_POINT_ANALYSIS.md#pp-001), [PP-004](../02-requirement-elicitation/PAIN_POINT_ANALYSIS.md#pp-004), [PP-009](../02-requirement-elicitation/PAIN_POINT_ANALYSIS.md#pp-009). **BO:** BO-001, BO-004, BO-009.
 
-**Requirements:** [FR-003](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-003), [FR-010](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-010), [FR-024](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-024), [FR-025](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-025), [FR-036](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-036), [NFR-003](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#nfr-003), [NFR-004](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#nfr-004), [NFR-005](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#nfr-005).
+**Requirements:** [FR-003](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-003), [FR-010](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-010), [FR-024](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-024), [FR-025](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-025), [FR-036](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-036), [NFR-003](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#nfr-003), [NFR-004](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#nfr-004), [NFR-005](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#nfr-005), [FR-006](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-006), [FR-018](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-018), [NFR-001](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#nfr-001), [NFR-002](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#nfr-002), [NFR-007](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#nfr-007), [NFR-009](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#nfr-009).
 
-**Open Questions:** [OQ-001](../02-requirement-elicitation/OPEN_QUESTIONS_LOG.md#oq-001), [OQ-010](../02-requirement-elicitation/OPEN_QUESTIONS_LOG.md#oq-010), [OQ-014](../02-requirement-elicitation/OPEN_QUESTIONS_LOG.md#oq-014), [OQ-019](../02-requirement-elicitation/OPEN_QUESTIONS_LOG.md#oq-019).
+**Open Questions:** [OQ-001](../02-requirement-elicitation/OPEN_QUESTIONS_LOG.md#oq-001), [OQ-010](../02-requirement-elicitation/OPEN_QUESTIONS_LOG.md#oq-010), [OQ-014](../02-requirement-elicitation/OPEN_QUESTIONS_LOG.md#oq-014), [OQ-019](../02-requirement-elicitation/OPEN_QUESTIONS_LOG.md#oq-019), [OQ-006](../02-requirement-elicitation/OPEN_QUESTIONS_LOG.md#oq-006), [OQ-013](../02-requirement-elicitation/OPEN_QUESTIONS_LOG.md#oq-013).
 
-**Nguồn mô phỏng/Scope:** [OBSERVATION_NOTES/obs-003](../02-requirement-elicitation/OBSERVATION_NOTES.md#obs-003), [INT-004/ans-004-03](../02-requirement-elicitation/interviews/INT-004.md#ans-004-03), [REQUIREMENT_CONFLICT_RESOLUTION/cfx-001](../02-requirement-elicitation/REQUIREMENT_CONFLICT_RESOLUTION.md#cfx-001).
+**Nguồn mô phỏng/Scope:** [OBSERVATION_NOTES/obs-003](../02-requirement-elicitation/OBSERVATION_NOTES.md#obs-003), [INT-004/ans-004-03](../02-requirement-elicitation/interviews/INT-004.md#ans-004-03), [REQUIREMENT_CONFLICT_RESOLUTION/cfx-001](../02-requirement-elicitation/REQUIREMENT_CONFLICT_RESOLUTION.md#cfx-001), [INT-004/ans-004-04](../02-requirement-elicitation/interviews/INT-004.md#ans-004-04), [INT-004/ans-004-11](../02-requirement-elicitation/interviews/INT-004.md#ans-004-11), [REQUIREMENT_CONFLICT_RESOLUTION/cfx-002](../02-requirement-elicitation/REQUIREMENT_CONFLICT_RESOLUTION.md#cfx-002).
 
 <a id="proc-008"></a>
 ## PROC-008 — Đóng gói và giao hàng
 
 **Process ID:** PROC-008. **Mục tiêu:** Soạn đúng bản đơn, ghi bàn giao và xử lý nguồn giao nhận/tranh lệch mà không đồng nhất với thu tiền.
 
-**Actor:** SH-004, SH-005, SH-006, SH-007, SH-002. **Owner đề xuất:** SH-005.
+**Actor:** SH-004, SH-005, SH-006, SH-007, SH-002, SH-001. **Owner đề xuất:** SH-005.
 
 **Trigger:** Đơn đáp ứng điều kiện soạn/giao hoặc nhận sự kiện/khách phản ánh giao nhận.
 
@@ -491,20 +491,20 @@ Actor là nhóm vai trò, không phải thêm người: một owner + E01 quản
 - Gắn mốc với nguồn và bản đơn
 - Có đầu mối khi hai nguồn giao nhận trái nhau
 
-**Pain Points:** [PP-002](../02-requirement-elicitation/PAIN_POINT_ANALYSIS.md#pp-002), [PP-004](../02-requirement-elicitation/PAIN_POINT_ANALYSIS.md#pp-004), [PP-005](../02-requirement-elicitation/PAIN_POINT_ANALYSIS.md#pp-005). **BO:** BO-002, BO-004, BO-008.
+**Pain Points:** [PP-002](../02-requirement-elicitation/PAIN_POINT_ANALYSIS.md#pp-002), [PP-004](../02-requirement-elicitation/PAIN_POINT_ANALYSIS.md#pp-004), [PP-005](../02-requirement-elicitation/PAIN_POINT_ANALYSIS.md#pp-005). **BO:** BO-002, BO-004, BO-008, BO-009.
 
-**Requirements:** [FR-014](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-014), [FR-028](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-028), [FR-032](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-032), [FR-039](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-039), [NFR-002](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#nfr-002), [NFR-004](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#nfr-004), [NFR-009](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#nfr-009).
+**Requirements:** [FR-014](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-014), [FR-028](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-028), [FR-032](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-032), [FR-039](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-039), [NFR-002](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#nfr-002), [NFR-004](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#nfr-004), [NFR-009](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#nfr-009), [FR-010](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-010), [FR-015](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-015), [FR-016](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-016), [FR-020](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-020), [FR-025](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-025), [NFR-001](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#nfr-001), [NFR-003](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#nfr-003), [NFR-005](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#nfr-005).
 
-**Open Questions:** [OQ-003](../02-requirement-elicitation/OPEN_QUESTIONS_LOG.md#oq-003), [OQ-011](../02-requirement-elicitation/OPEN_QUESTIONS_LOG.md#oq-011), [OQ-020](../02-requirement-elicitation/OPEN_QUESTIONS_LOG.md#oq-020), [OQ-023](../02-requirement-elicitation/OPEN_QUESTIONS_LOG.md#oq-023).
+**Open Questions:** [OQ-003](../02-requirement-elicitation/OPEN_QUESTIONS_LOG.md#oq-003), [OQ-011](../02-requirement-elicitation/OPEN_QUESTIONS_LOG.md#oq-011), [OQ-020](../02-requirement-elicitation/OPEN_QUESTIONS_LOG.md#oq-020), [OQ-023](../02-requirement-elicitation/OPEN_QUESTIONS_LOG.md#oq-023), [OQ-001](../02-requirement-elicitation/OPEN_QUESTIONS_LOG.md#oq-001), [OQ-006](../02-requirement-elicitation/OPEN_QUESTIONS_LOG.md#oq-006), [OQ-010](../02-requirement-elicitation/OPEN_QUESTIONS_LOG.md#oq-010), [OQ-013](../02-requirement-elicitation/OPEN_QUESTIONS_LOG.md#oq-013), [OQ-014](../02-requirement-elicitation/OPEN_QUESTIONS_LOG.md#oq-014).
 
-**Nguồn mô phỏng/Scope:** [INT-005/ans-005-11](../02-requirement-elicitation/interviews/INT-005.md#ans-005-11), [INT-006/ans-006-08](../02-requirement-elicitation/interviews/INT-006.md#ans-006-08), [OBSERVATION_NOTES/obs-007](../02-requirement-elicitation/OBSERVATION_NOTES.md#obs-007).
+**Nguồn mô phỏng/Scope:** [INT-005/ans-005-11](../02-requirement-elicitation/interviews/INT-005.md#ans-005-11), [INT-006/ans-006-08](../02-requirement-elicitation/interviews/INT-006.md#ans-006-08), [OBSERVATION_NOTES/obs-007](../02-requirement-elicitation/OBSERVATION_NOTES.md#obs-007), [INT-004/ans-004-03](../02-requirement-elicitation/interviews/INT-004.md#ans-004-03), [INT-004/ans-004-12](../02-requirement-elicitation/interviews/INT-004.md#ans-004-12), [REQUIREMENT_CONFLICT_RESOLUTION/cfx-002](../02-requirement-elicitation/REQUIREMENT_CONFLICT_RESOLUTION.md#cfx-002).
 
 <a id="proc-009"></a>
 ## PROC-009 — Hủy đơn hàng
 
 **Process ID:** PROC-009. **Mục tiêu:** Tiếp nhận hủy và theo dõi kết quả đúng mốc, không nhả kho/hoàn tiền chỉ vì đã nhận yêu cầu.
 
-**Actor:** SH-005, SH-004, SH-006, SH-007, SH-002. **Owner đề xuất:** SH-005.
+**Actor:** SH-005, SH-004, SH-006, SH-007, SH-002, SH-001. **Owner đề xuất:** SH-005.
 
 **Trigger:** Khách hoặc vai trò hợp lệ đề nghị hủy đơn.
 
@@ -552,13 +552,13 @@ Actor là nhóm vai trò, không phải thêm người: một owner + E01 quản
 - Không báo hủy thành công quá sớm
 - Theo dõi nghĩa vụ còn lại sau bàn giao
 
-**Pain Points:** [PP-004](../02-requirement-elicitation/PAIN_POINT_ANALYSIS.md#pp-004), [PP-008](../02-requirement-elicitation/PAIN_POINT_ANALYSIS.md#pp-008), [PP-009](../02-requirement-elicitation/PAIN_POINT_ANALYSIS.md#pp-009). **BO:** BO-001, BO-004, BO-008.
+**Pain Points:** [PP-004](../02-requirement-elicitation/PAIN_POINT_ANALYSIS.md#pp-004), [PP-008](../02-requirement-elicitation/PAIN_POINT_ANALYSIS.md#pp-008), [PP-009](../02-requirement-elicitation/PAIN_POINT_ANALYSIS.md#pp-009). **BO:** BO-001, BO-004, BO-008, BO-009.
 
-**Requirements:** [FR-015](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-015), [FR-014](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-014), [FR-010](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-010), [FR-020](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-020), [FR-022](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-022), [NFR-004](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#nfr-004).
+**Requirements:** [FR-015](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-015), [FR-014](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-014), [FR-010](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-010), [FR-020](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-020), [FR-022](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-022), [NFR-004](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#nfr-004), [FR-016](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-016), [FR-018](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-018), [FR-025](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-025), [FR-028](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-028), [NFR-001](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#nfr-001), [NFR-002](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#nfr-002), [NFR-003](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#nfr-003), [NFR-005](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#nfr-005), [NFR-009](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#nfr-009).
 
-**Open Questions:** [OQ-007](../02-requirement-elicitation/OPEN_QUESTIONS_LOG.md#oq-007), [OQ-010](../02-requirement-elicitation/OPEN_QUESTIONS_LOG.md#oq-010), [OQ-013](../02-requirement-elicitation/OPEN_QUESTIONS_LOG.md#oq-013), [OQ-019](../02-requirement-elicitation/OPEN_QUESTIONS_LOG.md#oq-019).
+**Open Questions:** [OQ-007](../02-requirement-elicitation/OPEN_QUESTIONS_LOG.md#oq-007), [OQ-010](../02-requirement-elicitation/OPEN_QUESTIONS_LOG.md#oq-010), [OQ-013](../02-requirement-elicitation/OPEN_QUESTIONS_LOG.md#oq-013), [OQ-019](../02-requirement-elicitation/OPEN_QUESTIONS_LOG.md#oq-019), [OQ-001](../02-requirement-elicitation/OPEN_QUESTIONS_LOG.md#oq-001), [OQ-003](../02-requirement-elicitation/OPEN_QUESTIONS_LOG.md#oq-003), [OQ-006](../02-requirement-elicitation/OPEN_QUESTIONS_LOG.md#oq-006), [OQ-011](../02-requirement-elicitation/OPEN_QUESTIONS_LOG.md#oq-011), [OQ-014](../02-requirement-elicitation/OPEN_QUESTIONS_LOG.md#oq-014), [OQ-020](../02-requirement-elicitation/OPEN_QUESTIONS_LOG.md#oq-020).
 
-**Nguồn mô phỏng/Scope:** [REQUIREMENT_CONFLICT_RESOLUTION/cfx-002](../02-requirement-elicitation/REQUIREMENT_CONFLICT_RESOLUTION.md#cfx-002), [OBSERVATION_NOTES/obs-004](../02-requirement-elicitation/OBSERVATION_NOTES.md#obs-004), [SURVEY_RESULTS/svf-009](../02-requirement-elicitation/SURVEY_RESULTS.md#svf-009).
+**Nguồn mô phỏng/Scope:** [REQUIREMENT_CONFLICT_RESOLUTION/cfx-002](../02-requirement-elicitation/REQUIREMENT_CONFLICT_RESOLUTION.md#cfx-002), [OBSERVATION_NOTES/obs-004](../02-requirement-elicitation/OBSERVATION_NOTES.md#obs-004), [SURVEY_RESULTS/svf-009](../02-requirement-elicitation/SURVEY_RESULTS.md#svf-009), [INT-004/ans-004-11](../02-requirement-elicitation/interviews/INT-004.md#ans-004-11), [REQUIREMENT_CONFLICT_RESOLUTION/cfx-005](../02-requirement-elicitation/REQUIREMENT_CONFLICT_RESOLUTION.md#cfx-005).
 
 <a id="proc-010"></a>
 ## PROC-010 — Đổi trả và hoàn tiền
@@ -949,4 +949,4 @@ Nguồn gốc PP/giả thuyết: [Pain Point Analysis](../02-requirement-elicita
 
 Ưu tiên khép nghĩa vụ và kiểm soát nguồn: chuẩn SKU/size, một mốc cam kết, bản chốt có lịch sử, phân công/việc chờ, tách giao–thu–hủy, hậu mãi có kiểm, giá có điều kiện và báo cáo truy được. Cải tiến gồm cả quy ước/trách nhiệm/đo lường, không chỉ tự động hóa. Giữ ca quầy thuận lợi, không biến mọi sửa thông tin nhỏ thành chờ owner.
 
-Lợi ích chỉ là kỳ vọng theo BO. Khi có điều kiện thật phải kiểm tập request đầy đủ, lý do lỗi, mốc đối chứng, thời gian active/chờ và số đối soát; không dùng survey/role-play thay actual. Scope core/full và priority vẫn theo catalogue/MoSCoW; quy trình không tự đổi priority hoặc chốt policy. Ở snapshot P03-01 chưa có BPMN/XML/BPMNDI; sau P03-03 đã có chi tiết PROC-001…006 theo [tracking register](PROCESS_REGISTER.md), còn PROC-007…015 Planned. Chưa test thực thi quy trình hoặc ứng dụng.
+Lợi ích chỉ là kỳ vọng theo BO. Khi có điều kiện thật phải kiểm tập request đầy đủ, lý do lỗi, mốc đối chứng, thời gian active/chờ và số đối soát; không dùng survey/role-play thay actual. Scope core/full và priority vẫn theo catalogue/MoSCoW; quy trình không tự đổi priority hoặc chốt policy. Ở snapshot P03-01 chưa có BPMN/XML/BPMNDI; sau P03-04 đã có chi tiết PROC-001…009 theo [tracking register](PROCESS_REGISTER.md), còn PROC-010…015 Planned. Chưa test thực thi quy trình hoặc ứng dụng.

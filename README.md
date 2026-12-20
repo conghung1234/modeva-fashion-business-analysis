@@ -2,7 +2,7 @@
 
 A simulated software development project for a **Business Analyst Intern portfolio**, focused on business analysis, requirements traceability, and evidence-based delivery.
 
-**Current status:** Phase 1, Phase 2, and P03-01 through P03-03 have completed internal deliverables and review. Process analysis includes 15 simulated process overviews, 12 gaps/improvements, six proto-personas, three customer journeys, and a viewable system context. Detailed analysis now covers PROC-001…006 with 12 editable AS-IS/TO-BE BPMN files, 24 SVG/PNG previews, and six descriptions. The 80-requirement catalogue remains proposed (59 need clarification), with 24 unresolved questions (8 partially clarified, 16 Open). P03-04 is in progress: inventory commitment/release PROC-007 has checked document artifacts; delivery and cancellation follow. Application development, product testing, and the Phase 8 gate have not started; there is no live demo.
+**Current status:** Phase 1, Phase 2, and P03-01 through P03-04 have completed internal deliverables and review. Process analysis includes 15 simulated process overviews, 12 gaps/improvements, six proto-personas, three customer journeys, and a viewable system context. Detailed analysis now covers PROC-001…009 with 18 editable AS-IS/TO-BE BPMN files, 36 SVG/PNG previews, and nine descriptions. The 80-requirement catalogue remains proposed (59 need clarification), with 24 unresolved questions (8 partially clarified, 16 Open). Application development, product testing, and the Phase 8 gate have not started; there is no live demo.
 
 MODEVA is a fictional Vietnamese fashion store. The project will examine fragmented sales channels, inventory by size and color, order handling, promotions, returns, and management reporting. Stakeholders, survey data, and business figures will be explicitly identified as simulated.
 
@@ -67,7 +67,7 @@ From the repository root, run `python -X utf8 scripts/survey_pipeline.py --check
 - [MoSCoW decisions and deferral impacts](docs/02-requirement-elicitation/MOSCOW_PRIORITIZATION.md)
 - [P02-05 review and full Phase 2 coverage](docs/project-control/REVIEW_P02_05.md)
 
-Run `python -X utf8 scripts/requirements_pipeline.py --check` to validate the CSV, source links, dependency/parent traces, and both generated views. Edit the CSV and run `--write` to regenerate the catalogue and MoSCoW together. These are documentation checks, not implementation or product test evidence. Continue with P03-04 only when requested.
+Run `python -X utf8 scripts/requirements_pipeline.py --check` to validate the CSV, source links, dependency/parent traces, and both generated views. Edit the CSV and run `--write` to regenerate the catalogue and MoSCoW together. These are documentation checks, not implementation or product test evidence. Continue with P03-05 only when requested.
 
 ## Process analysis (simulated)
 
@@ -77,7 +77,7 @@ Run `python -X utf8 scripts/requirements_pipeline.py --check` to validate the CS
 - [System boundary](docs/03-business-process-analysis/SYSTEM_BOUNDARY.md), [context PNG](diagrams/architecture/context.png), [SVG](diagrams/architecture/context.svg), [Mermaid](diagrams/architecture/context.mmd)
 - [P03-01 review and limits](docs/project-control/REVIEW_P03_01.md)
 
-Run `python -X utf8 scripts/process_pipeline.py --check`, `python -X utf8 scripts/check_process_artifacts.py`, and `python -X utf8 scripts/render_context.py --check` for the process views, cross-document traces, and context artifacts. The renderer uses Pillow and Windows Segoe UI fonts; it was run with Pillow 12.3.0. Use the respective `--write` option after editing the JSON source. These scripts create/check documentation, not an application or BPMN execution result. The context is not a BPMN diagram. Detailed AS-IS/TO-BE files for PROC-001…006 are complete for internal review; PROC-007…015 remain Planned (12/30 BPMN files, 6/15 detailed descriptions).
+Run `python -X utf8 scripts/process_pipeline.py --check`, `python -X utf8 scripts/check_process_artifacts.py`, and `python -X utf8 scripts/render_context.py --check` for the process views, cross-document traces, and context artifacts. The renderer uses Pillow and Windows Segoe UI fonts; it was run with Pillow 12.3.0. Use the respective `--write` option after editing the JSON source. These scripts create/check documentation, not an application or BPMN execution result. The context is not a BPMN diagram. Detailed AS-IS/TO-BE files for PROC-001…009 are complete for internal review; PROC-010…015 remain Planned (18/30 BPMN files, 9/15 detailed descriptions).
 
 - Detailed simulated processes: [account access](docs/03-business-process-analysis/processes/PROC-001.md), [product selection](docs/03-business-process-analysis/processes/PROC-002.md), [cart](docs/03-business-process-analysis/processes/PROC-003.md)
 - [P03-02 review and evidence](docs/project-control/REVIEW_P03_02.md), [BPMN tools and reproduction commands](docs/project-control/BPMN_TOOLING.md)
@@ -87,4 +87,9 @@ Each published XML/BPMNDI pair passed cached-XSD validation and local bpmn-js Mo
 - P03-03 simulated detail: [order placement](docs/03-business-process-analysis/processes/PROC-004.md), [payment/COD](docs/03-business-process-analysis/processes/PROC-005.md), [order confirmation](docs/03-business-process-analysis/processes/PROC-006.md)
 - [P03-03 review, source trace, and limitations](docs/project-control/REVIEW_P03_03.md)
 
-P03-03 adds 34 expected business scenarios covering resubmission, shared-stock commitment, late or uncertain mock payment, version changes, and pending handoffs. Order, payment, inventory, delivery, and pending-work meanings remain separate; no real money is processed. These expected scenarios are documentation, not 34 passed product tests. Next requested part: P03-04 (inventory reservation, packing/delivery, cancellation).
+P03-03 adds 34 expected business scenarios covering resubmission, shared-stock commitment, late or uncertain mock payment, version changes, and pending handoffs. Order, payment, inventory, delivery, and pending-work meanings remain separate; no real money is processed. These expected scenarios are documentation, not 34 passed product tests. Next requested part: P03-05 (returns/refunds, stock receiving, product management).
+
+- P03-04 simulated detail: [inventory commitment/release](docs/03-business-process-analysis/processes/PROC-007.md), [packing/delivery](docs/03-business-process-analysis/processes/PROC-008.md), [cancellation](docs/03-business-process-analysis/processes/PROC-009.md)
+- [P03-04 review, cross-process checks, and limitations](docs/project-control/REVIEW_P03_04.md)
+
+P03-04 adds 38 expected scenarios for the last SKU, conditional release/restocking, uncertain handoff, delivery failure/disputes, invalid cancellation, and repeated or late results. A cancellation request does not prove cancellation, returned stock is not automatically sellable, and delivery does not prove COD settlement. These remain simulated process documents; application/workflow execution tests are Not Run.

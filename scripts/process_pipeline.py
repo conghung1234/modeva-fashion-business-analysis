@@ -75,9 +75,9 @@ def register(rows):
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-PROC-001 |
-| Version / ngày | 0.3 / 2026-12-19 |
-| Phần | P03-01, tracking sau P03-03 |
-| Trạng thái | 15 tổng quan; BPMN PROC-001…006 đã review tài liệu, PROC-007…015 Planned |
+| Version / ngày | 0.4 / 2026-12-20 |
+| Phần | P03-01, tracking sau P03-04 |
+| Trạng thái | 15 tổng quan; BPMN PROC-001…009 đã review tài liệu, PROC-010…015 Planned |
 
 ## Nguồn và ranh giới phần này
 
@@ -127,7 +127,7 @@ Kiểm XML/schema và reference; đúng pool/lane/sequence/message, gateway và 
 
 Register có15 quy trình, mức phân tích tổng quan đủ P03-01. Tám trạng thái đơn gốc và ma trận quyền/TTL/policy/công thức chưa được chốt chỉ nhờ vẽ luồng. 24 OQ giữ8 Partially clarified — Proposed/16 Open/0 Closed. Catalogue vẫn80 dòng,21 Proposed/59 Needs clarification. Gate Phase8 và build/test/UAT/pilot sản phẩm Not Run.
 
-## Tracking chi tiết sau P03-03
+## Tracking chi tiết sau P03-04
 
 | Canonical / alias prompt | Mô tả và cặp BPMN | Kiểm tài liệu / giới hạn |
 |---|---|---|
@@ -137,9 +137,12 @@ Register có15 quy trình, mức phân tích tổng quan đủ P03-01. Tám tr�
 | PROC-004 / PR-004 | [Mô tả](processes/PROC-004.md), [AS-IS](../../diagrams/bpmn/PROC-004/as-is.bpmn), [TO-BE](../../diagrams/bpmn/PROC-004/to-be.bpmn) | Như trên; request/gửi lại/consent theo bản, cam kết ở interface PROC-007, chưa thu |
 | PROC-005 / PR-005 | [Mô tả](processes/PROC-005.md), [AS-IS](../../diagrams/bpmn/PROC-005/as-is.bpmn), [TO-BE](../../diagrams/bpmn/PROC-005/to-be.bpmn) | Như trên; ba pool, tách COD/online/quầy và thu/ghi nội bộ/muộn, không tiền thật |
 | PROC-006 / PR-006 | [Mô tả](processes/PROC-006.md), [AS-IS](../../diagrams/bpmn/PROC-006/as-is.bpmn), [TO-BE](../../diagrams/bpmn/PROC-006/to-be.bpmn) | Như trên; bản/quyền/điều kiện tiền/tồn, sửa có căn cứ và chờ bàn giao |
-| PROC-007…015 / PR-007…015 | Chưa mô tả/BPMN chi tiết ở lượt này | Planned theo các phần sau; không tạo link/file giả |
+| PROC-007 / PR-007 | [Mô tả](processes/PROC-007.md), [AS-IS](../../diagrams/bpmn/PROC-007/as-is.bpmn), [TO-BE](../../diagrams/bpmn/PROC-007/to-be.bpmn) | Như trên; tra/giữ/nhả, đúng phần chưa xuất, không âm/lặp hoặc hứa hàng chờ kiểm |
+| PROC-008 / PR-008 | [Mô tả](processes/PROC-008.md), [AS-IS](../../diagrams/bpmn/PROC-008/as-is.bpmn), [TO-BE](../../diagrams/bpmn/PROC-008/to-be.bpmn) | Như trên; ba pool, bản/bàn giao/xuất/nguồn giao, thất bại và tranh lệch có việc theo dõi |
+| PROC-009 / PR-009 | [Mô tả](processes/PROC-009.md), [AS-IS](../../diagrams/bpmn/PROC-009/as-is.bpmn), [TO-BE](../../diagrams/bpmn/PROC-009/to-be.bpmn) | Như trên; hủy trước/sau/bàn giao bất định, không tự nhả hàng đã xuất/hoàn tiền |
+| PROC-010…015 / PR-010…015 | Chưa mô tả/BPMN chi tiết ở lượt này | Planned theo các phần sau; không tạo link/file giả |
 
-Hiện12/30 file BPMN AS-IS/TO-BE chi tiết,6/15 mô tả chi tiết; đây là số hiện vật, không % effort hoặc hiệu quả nghiệp vụ. Nguồn/giới hạn XSD và editor tại [BPMN Tooling](../project-control/BPMN_TOOLING.md), review phần tại [P03-02](../project-control/REVIEW_P03_02.md) và [P03-03](../project-control/REVIEW_P03_03.md). Actor/trace PROC-004…006 được làm rõ từ mô tả/source chi tiết, gồm kho tại đặt hàng và nguồn COD khi đối soát; không thêm nhân sự/yêu cầu hoặc thay policy.
+Hiện18/30 file BPMN AS-IS/TO-BE chi tiết,9/15 mô tả chi tiết; đây là số hiện vật, không % effort hoặc hiệu quả nghiệp vụ. Nguồn/giới hạn XSD và editor tại [BPMN Tooling](../project-control/BPMN_TOOLING.md), review phần tại [P03-02](../project-control/REVIEW_P03_02.md), [P03-03](../project-control/REVIEW_P03_03.md) và [P03-04](../project-control/REVIEW_P03_04.md). Trace PROC-007…009 làm rõ quyền/đồng thời/bàn giao/nguồn kho-tiền từ CFX/INT/OBS có sẵn; owner ngoại lệ vẫn cùng chủ shop, không thêm người/yêu cầu hoặc thay policy.
 '''
     return text
 
@@ -150,8 +153,8 @@ def analysis(rows):
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-PROC-002 |
-| Version / ngày | 0.3 / 2026-12-19 |
-| Phần | P03-01, nguồn/trace cập nhật sau P03-03 |
+| Version / ngày | 0.4 / 2026-12-20 |
+| Phần | P03-01, nguồn/trace cập nhật sau P03-04 |
 | Trạng thái | Tài liệu tổng quan Proposed; BPMN chi tiết theo tracking register, chưa BRL baseline hoặc quan sát thật |
 
 ## Cách đọc và giới hạn
@@ -196,7 +199,7 @@ Nguồn gốc PP/giả thuyết: [Pain Point Analysis](../02-requirement-elicita
 
 Ưu tiên khép nghĩa vụ và kiểm soát nguồn: chuẩn SKU/size, một mốc cam kết, bản chốt có lịch sử, phân công/việc chờ, tách giao–thu–hủy, hậu mãi có kiểm, giá có điều kiện và báo cáo truy được. Cải tiến gồm cả quy ước/trách nhiệm/đo lường, không chỉ tự động hóa. Giữ ca quầy thuận lợi, không biến mọi sửa thông tin nhỏ thành chờ owner.
 
-Lợi ích chỉ là kỳ vọng theo BO. Khi có điều kiện thật phải kiểm tập request đầy đủ, lý do lỗi, mốc đối chứng, thời gian active/chờ và số đối soát; không dùng survey/role-play thay actual. Scope core/full và priority vẫn theo catalogue/MoSCoW; quy trình không tự đổi priority hoặc chốt policy. Ở snapshot P03-01 chưa có BPMN/XML/BPMNDI; sau P03-03 đã có chi tiết PROC-001…006 theo [tracking register](PROCESS_REGISTER.md), còn PROC-007…015 Planned. Chưa test thực thi quy trình hoặc ứng dụng.
+Lợi ích chỉ là kỳ vọng theo BO. Khi có điều kiện thật phải kiểm tập request đầy đủ, lý do lỗi, mốc đối chứng, thời gian active/chờ và số đối soát; không dùng survey/role-play thay actual. Scope core/full và priority vẫn theo catalogue/MoSCoW; quy trình không tự đổi priority hoặc chốt policy. Ở snapshot P03-01 chưa có BPMN/XML/BPMNDI; sau P03-04 đã có chi tiết PROC-001…009 theo [tracking register](PROCESS_REGISTER.md), còn PROC-010…015 Planned. Chưa test thực thi quy trình hoặc ứng dụng.
 '''
     return text
 

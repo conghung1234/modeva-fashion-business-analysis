@@ -3,7 +3,7 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Control ID | CTRL-TOOL-001 |
-| Version / ngày | 0.2 / 2026-12-19 |
+| Version / ngày | 0.3 / 2026-12-20 |
 | Mục đích | Công cụ tài liệu, không phải source ứng dụng MODEVA hoặc process engine |
 
 ## Nguồn và phạm vi kiểm
@@ -28,7 +28,7 @@ python -X utf8 scripts/check_bpmn_documents.py --process PROC-001
 
 Node script cần module Playwright và Chrome đã cài. Khi module không resolve mặc định, đặt biến môi trường `MODEVA_PLAYWRIGHT_MODULE` trỏ tới module có sẵn; `MODEVA_CHROME` đổi executable, `MODEVA_BPMN_CACHE` đổi cache. Không lưu đường dẫn máy cá nhân vào evidence public. Cache mặc định nằm trong local app data; Python có `--cache`, PowerShell có `-Cache`. Không tự cài/chốt thư viện ứng dụng từ các công cụ này.
 
-Sau P03-03, bỏ `--process` để kiểm/tạo preview cho các cặp đã có trong PROC-001…006 (hiện12 XML); `--check` của Node mở/kiểm lại mà không thay source/preview. Evidence hiện hành nằm trong `editor-validation.json` từng quy trình, ghi SHA-256 file nguồn cho kiểm tính còn khớp, tool/browser version và kết quả probe. Script Python kiểm source hash trước chấp nhận evidence cũ; khi `.bpmn` đổi, phải chạy lại `--write` để cập nhật.
+Sau P03-04, bỏ `--process` để kiểm/tạo preview cho các cặp đã có trong PROC-001…009 (hiện18 XML); `--check` của Node mở/kiểm lại mà không thay source/preview. Evidence hiện hành nằm trong `editor-validation.json` từng quy trình, ghi SHA-256 file nguồn cho kiểm tính còn khớp, tool/browser version và kết quả probe. Script Python kiểm source hash trước chấp nhận evidence cũ; khi `.bpmn` đổi, phải chạy lại `--write` để cập nhật.
 
 ## Ý nghĩa Passed và giới hạn
 
@@ -49,4 +49,4 @@ Các nguồn và giới hạn phiên bản/cache giữ nguyên P03-02; P03-03 b�
 
 ## Mở rộng P03-04
 
-[Bootstrap P03-04](../../scripts/build_bpmn_p03_04.py) chỉ tạo các quy trình007…009 được bổ sung theo từng nhóm, giữ file có sẵn trừ khi dùng --force rõ ràng. Chạy tương tự với `--process PROC-007`. Modeler/checker nhận001…009 và kiểm các cặp đã có; chưa coi Planned là hiện vật hoàn thành. Không rebuild các cặp001…006 để kiểm. Dùng cùng cache/pin/provenance và giới hạn XSD ở trên; chưa chọn thư viện/runtime ứng dụng.
+[Bootstrap P03-04](../../scripts/build_bpmn_p03_04.py) chỉ tạo các quy trình007…009, giữ file có sẵn trừ khi dùng --force rõ ràng. Chạy tương tự với `--process PROC-007`. Modeler/checker nhận001…009 và kiểm các cặp đã có; chưa coi Planned là hiện vật hoàn thành. Không rebuild các cặp001…006 để kiểm. Dùng cùng cache/pin/provenance và giới hạn XSD ở trên; chưa chọn thư viện/runtime ứng dụng.
