@@ -53,6 +53,12 @@ Yêu cầu còn Proposed/Needs clarification, 24 OQ chưa đóng. Ngưỡng hi�
 
 Bổ sung UML theo mẫu người dùng sau P04-03: [Activity checkout](diagrams/uml/activity/README.md) gồm hai swimlane và toàn bộ nút dừng/kết thúc ở System; [Sequence lịch sử nhập](diagrams/uml/sequence/README.md) gồm một Quản lý + hai Boundary + một Control + một Entity. Use Case chính chuyển thành tổng quan toàn phạm vi có nhãn Planned, vẫn giữ [bản chi tiết13 UC](diagrams/uml/use-cases-details.svg). [Review và giới hạn](docs/project-control/REVIEW_UML_STYLES.md). UC vận hành đã bổ sung ở P04-04; các ví dụ UML chưa hoàn tất toàn Phase6.
 
+## Xem trước Design System
+
+![MODEVA Design System](designs/design-system/previews/overview-desktop.png)
+
+Nhóm đầu P07-01 đã kiểm: logo SVG riêng, token trắng/đen/kem, typography tiếng Việt và18 nhóm thành phần. [Hướng dẫn thiết kế](designs/design-system/DESIGN_SYSTEM.md) · [Nguồn gallery HTML](designs/design-system/index.html) · [Bản xem mobile](designs/design-system/previews/style-guide-mobile.png) · [Nguồn asset](designs/design-system/ASSET_CREDITS.md). Clone rồi mở `designs/design-system/index.html` để xem, không cần cài đặt, font đã lưu kèm. Gallery chỉ minh họa thành phần, chưa ứng dụng MODEVA hoặc cửa hàng đã deploy.
+
 ## Database diagram
 
 ![MODEVA MongoDB database diagram](diagrams/erd/database-overview.png)

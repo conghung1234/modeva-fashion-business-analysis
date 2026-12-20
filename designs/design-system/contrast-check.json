@@ -1,0 +1,117 @@
+{
+  "scope": "Token pairs only; not full WCAG conformance",
+  "pairs": [
+    {
+      "foreground": "ink",
+      "background": "canvas",
+      "minimum": 4.5,
+      "use": "Body/canvas",
+      "ratio": 14.713,
+      "result": "Passed"
+    },
+    {
+      "foreground": "ink",
+      "background": "surface",
+      "minimum": 4.5,
+      "use": "Body/surface",
+      "ratio": 16.03,
+      "result": "Passed"
+    },
+    {
+      "foreground": "muted",
+      "background": "surface",
+      "minimum": 4.5,
+      "use": "Secondary text",
+      "ratio": 5.678,
+      "result": "Passed"
+    },
+    {
+      "foreground": "muted",
+      "background": "canvas",
+      "minimum": 4.5,
+      "use": "Secondary text/canvas",
+      "ratio": 5.211,
+      "result": "Passed"
+    },
+    {
+      "foreground": "on_primary",
+      "background": "primary",
+      "minimum": 4.5,
+      "use": "Primary button",
+      "ratio": 16.03,
+      "result": "Passed"
+    },
+    {
+      "foreground": "on_primary",
+      "background": "primary_hover",
+      "minimum": 4.5,
+      "use": "Primary hover",
+      "ratio": 11.266,
+      "result": "Passed"
+    },
+    {
+      "foreground": "sand_ink",
+      "background": "sand",
+      "minimum": 4.5,
+      "use": "Warm badge",
+      "ratio": 7.028,
+      "result": "Passed"
+    },
+    {
+      "foreground": "success",
+      "background": "success_bg",
+      "minimum": 4.5,
+      "use": "Success text",
+      "ratio": 6.597,
+      "result": "Passed"
+    },
+    {
+      "foreground": "warning",
+      "background": "warning_bg",
+      "minimum": 4.5,
+      "use": "Pending text",
+      "ratio": 6.517,
+      "result": "Passed"
+    },
+    {
+      "foreground": "danger",
+      "background": "danger_bg",
+      "minimum": 4.5,
+      "use": "Error text",
+      "ratio": 6.251,
+      "result": "Passed"
+    },
+    {
+      "foreground": "info",
+      "background": "info_bg",
+      "minimum": 4.5,
+      "use": "Information text",
+      "ratio": 7.261,
+      "result": "Passed"
+    },
+    {
+      "foreground": "focus",
+      "background": "surface",
+      "minimum": 3,
+      "use": "Focus ring / white",
+      "ratio": 6.914,
+      "result": "Passed"
+    },
+    {
+      "foreground": "focus",
+      "background": "canvas",
+      "minimum": 3,
+      "use": "Focus ring / cream",
+      "ratio": 6.346,
+      "result": "Passed"
+    },
+    {
+      "foreground": "border_strong",
+      "background": "surface",
+      "minimum": 3,
+      "use": "Input boundary",
+      "ratio": 4.178,
+      "result": "Passed"
+    }
+  ]
+}

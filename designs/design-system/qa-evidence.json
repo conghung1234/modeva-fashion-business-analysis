@@ -1,0 +1,50 @@
+{
+  "scope": "Local design component gallery only. No product/DB/permission/UAT or full WCAG conformance claim.",
+  "result": "Passed",
+  "browser": "159.0.8154.110",
+  "viewports": [
+    {
+      "viewport_css_width": 320,
+      "horizontal_overflow": false,
+      "primary_targets_44px": true
+    },
+    {
+      "viewport_css_width": 390,
+      "horizontal_overflow": false,
+      "primary_targets_44px": true
+    },
+    {
+      "viewport_css_width": 768,
+      "horizontal_overflow": false,
+      "primary_targets_44px": true
+    },
+    {
+      "viewport_css_width": 1024,
+      "horizontal_overflow": false,
+      "primary_targets_44px": true
+    },
+    {
+      "viewport_css_width": 1440,
+      "horizontal_overflow": false,
+      "primary_targets_44px": true
+    }
+  ],
+  "local_fonts_and_vietnamese_specimen": "Passed",
+  "vnd_format": "Passed",
+  "invalid_field_and_recovery": "Passed",
+  "quantity_bounds": "Passed",
+  "keyboard_tabs": "Passed",
+  "native_dialog_focus_escape_return": "Passed",
+  "reduced_motion": "Passed",
+  "skip_link_and_visible_focus": "Passed",
+  "keyboard_focus_not_fully_obscured_32_stops": "Passed",
+  "page_errors": [],
+  "external_requests": [],
+  "failed_requests": [],
+  "source_sha256": {
+    "index.html": "d170b76e84e22ae9d2ec5cc034d1f1baef0301488cbb858e5559ebb1bc9f29ad",
+    "gallery.css": "a6a10e1316b90d7f8312cfcbb8984ca62ebb748ae4c3d03bf6fe1cc96e8d09c4",
+    "gallery.js": "20737789388e06bf85fe86b1da3d052b74a4e683f8df8c4fba17aa0116be438b",
+    "tokens.css": "e1b116c0d011c41d88122d3d1d22631e27c0aeb0e9863664dd6a34a91bd8f99a"
+  }
+}

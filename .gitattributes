@@ -5,6 +5,9 @@
 *.py text eol=lf
 *.svg text eol=lf
 *.puml text eol=lf
+
+# Preserve third-party license bytes, including upstream trailing spaces.
+designs/design-system/assets/fonts/*-OFL.txt -text whitespace=-blank-at-eol
 *.drawio text eol=lf
 *.bpmn text eol=lf
 *.docx binary

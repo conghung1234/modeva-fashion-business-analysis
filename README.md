@@ -53,6 +53,12 @@ The [core UI handoff](docs/04-requirements-specification/REQUIREMENT_VALIDATION.
 
 Additional UML examples requested after P04-03: [checkout activity](diagrams/uml/activity/README.md) with two swimlanes and every stop/final in System, and [receipt-history sequence](diagrams/uml/sequence/README.md) with one Manager actor plus two Boundary, one Control and one Entity. The main Use Case Diagram is now a full-scope overview with Planned goals; [the original13-UC detail](diagrams/uml/use-cases-details.svg) remains available. [Diagram review and limits](docs/project-control/REVIEW_UML_STYLES.md). The operational UC specifications were added in P04-04; Phase6 is not complete.
 
+## Design System preview
+
+![MODEVA Design System preview](designs/design-system/previews/overview-desktop.png)
+
+P07-01 first checked delivery: original SVG identity, white/black/cream tokens, Vietnamese typography and18 component families. [Design guide](designs/design-system/DESIGN_SYSTEM.md) · [HTML gallery source](designs/design-system/index.html) · [Mobile preview](designs/design-system/previews/style-guide-mobile.png) · [Asset credits](designs/design-system/ASSET_CREDITS.md). Clone and open `designs/design-system/index.html` locally; fonts are included and no setup is needed. The gallery demonstrates components only; it is not the MODEVA application or a deployed store.
+
 ## Database diagram
 
 ![MODEVA MongoDB database diagram](diagrams/erd/database-overview.png)
