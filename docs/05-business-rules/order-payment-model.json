@@ -176,5 +176,596 @@
         "conditional_policy": true
       }
     ]
-  }
+  },
+  "payment": {
+    "states": [
+      "NotStarted",
+      "Pending",
+      "Unknown",
+      "SourceConfirmed",
+      "FailedConfirmed",
+      "CancelledConfirmed"
+    ],
+    "transitions": [
+      {
+        "id": "P01",
+        "source": "NotStarted",
+        "target": "Pending",
+        "guard": "Khởi tạo/tra mock đúng quyền và intent"
+      },
+      {
+        "id": "P02",
+        "source": "Pending",
+        "target": "Unknown",
+        "guard": "Timeout/nguồn chưa rõ, không tự gửi lại"
+      },
+      {
+        "id": "P03",
+        "source": "Pending",
+        "target": "SourceConfirmed",
+        "guard": "Nguồn đúng intent/amount/event xác nhận thu"
+      },
+      {
+        "id": "P04",
+        "source": "Pending",
+        "target": "FailedConfirmed",
+        "guard": "Nguồn xác nhận thất bại của attempt"
+      },
+      {
+        "id": "P05",
+        "source": "Pending",
+        "target": "CancelledConfirmed",
+        "guard": "Nguồn/policy xác nhận hủy attempt"
+      },
+      {
+        "id": "P06",
+        "source": "Unknown",
+        "target": "SourceConfirmed",
+        "guard": "Đối soát nguồn cũ xác nhận thu"
+      },
+      {
+        "id": "P07",
+        "source": "Unknown",
+        "target": "FailedConfirmed",
+        "guard": "Đối soát xác nhận không thu"
+      },
+      {
+        "id": "P08",
+        "source": "Unknown",
+        "target": "CancelledConfirmed",
+        "guard": "Đối soát xác nhận hủy attempt"
+      }
+    ]
+  },
+  "posting": {
+    "states": [
+      "NotPosted",
+      "PostingUnknown",
+      "Posted"
+    ],
+    "transitions": [
+      {
+        "source": "NotPosted",
+        "target": "PostingUnknown"
+      },
+      {
+        "source": "NotPosted",
+        "target": "Posted"
+      },
+      {
+        "source": "PostingUnknown",
+        "target": "Posted"
+      }
+    ]
+  },
+  "decision_tables": [
+    {
+      "id": "OP-DT01",
+      "title": "Nhận nguồn tiền mock và event lặp",
+      "conditions": [
+        "Nguồn/scope/intent/amount đủ tin?",
+        "Event identity/nội dung",
+        "Kết quả nguồn"
+      ],
+      "domains": [
+        [
+          "Valid",
+          "Invalid",
+          "Unknown"
+        ],
+        [
+          "New",
+          "Same",
+          "Conflict"
+        ],
+        [
+          "Success",
+          "Failure",
+          "Unknown"
+        ]
+      ],
+      "rows": [
+        {
+          "when": [
+            "Invalid",
+            "-",
+            "-"
+          ],
+          "outcome": "RejectSource",
+          "result": "Không xác nhận thu/hoàn từ nguồn không hợp lệ; không ghi effect tiền hoặc đổi đơn/tồn."
+        },
+        {
+          "when": [
+            "Unknown",
+            "-",
+            "-"
+          ],
+          "outcome": "Reconcile",
+          "result": "Giữ evidence/việc tra, không gán chưa rõ thành0 hoặc success."
+        },
+        {
+          "when": [
+            "Valid",
+            "Conflict",
+            "-"
+          ],
+          "outcome": "Reconcile",
+          "result": "Giữ cả nguồn/nội dung xung đột, không overwrite hoặc event đến cuối thắng."
+        },
+        {
+          "when": [
+            "Valid",
+            "Same",
+            "-"
+          ],
+          "outcome": "ReturnExisting",
+          "result": "Tra kết quả cũ/hoàn tất posting cùng event, không gửi thu/hoàn hoặc thêm effect mới."
+        },
+        {
+          "when": [
+            "Valid",
+            "New",
+            "Success"
+          ],
+          "outcome": "ConfirmOnce",
+          "result": "Ghi nguồn xác nhận đúng khoản một lần; thu muộn vẫn giữ nghĩa vụ, không hồi đơn/SKU hoặc tự refund."
+        },
+        {
+          "when": [
+            "Valid",
+            "New",
+            "Failure"
+          ],
+          "outcome": "RecordFailure",
+          "result": "Ghi kết luận attempt có nguồn, không xóa capture hợp lệ hoặc tự nhả kho."
+        },
+        {
+          "when": [
+            "Valid",
+            "New",
+            "Unknown"
+          ],
+          "outcome": "Reconcile",
+          "result": "Tra cùng intent/source, giữ nghĩa vụ đang xử lý và mức chưa rõ."
+        }
+      ]
+    },
+    {
+      "id": "OP-DT02",
+      "title": "Kết thúc nghĩa vụ hoàn đã nhận thực hiện",
+      "conditions": [
+        "Operation gốc",
+        "Kết quả hoàn có nguồn",
+        "Posting kết quả"
+      ],
+      "domains": [
+        [
+          "Pending",
+          "Settled",
+          "Unknown"
+        ],
+        [
+          "Confirmed",
+          "FailedSafeToRelease",
+          "Unknown"
+        ],
+        [
+          "Posted",
+          "NotPosted",
+          "Unknown"
+        ]
+      ],
+      "rows": [
+        {
+          "when": [
+            "Unknown",
+            "-",
+            "-"
+          ],
+          "outcome": "Reconcile",
+          "result": "Tra định danh/khoản gốc/nội dung; chưa phân bổ hoặc giải phóng trần từ event chưa map chắc."
+        },
+        {
+          "when": [
+            "Settled",
+            "-",
+            "-"
+          ],
+          "outcome": "ReturnExisting",
+          "result": "Cùng nguồn/kết quả đã xử lý trả trạng thái cũ, không hoàn/giải phóng nghĩa vụ lần nữa."
+        },
+        {
+          "when": [
+            "Pending",
+            "Confirmed",
+            "Posted"
+          ],
+          "outcome": "ConfirmOnce",
+          "result": "Chuyển đúng nghĩa vụ P sang Rf một lần; không giải phóng trần để hoàn lại."
+        },
+        {
+          "when": [
+            "Pending",
+            "Confirmed",
+            "NotPosted"
+          ],
+          "outcome": "ReconcilePosting",
+          "result": "Nguồn đã hoàn: vẫn chiếm trần, tra/hoàn tất posting cũ; không gửi khoản hoàn mới."
+        },
+        {
+          "when": [
+            "Pending",
+            "Confirmed",
+            "Unknown"
+          ],
+          "outcome": "ReconcilePosting",
+          "result": "Giữ nguồn và nghĩa vụ/trần an toàn, không trừ trùng Rf/P hoặc gửi lại vì mất phản hồi."
+        },
+        {
+          "when": [
+            "Pending",
+            "FailedSafeToRelease",
+            "-"
+          ],
+          "outcome": "ReleasePendingOnce",
+          "result": "Chỉ giải phóng đúng nghĩa vụ khi nguồn không hoàn chắc và policy cho phép; không tạo khoản thu mới."
+        },
+        {
+          "when": [
+            "Pending",
+            "Unknown",
+            "-"
+          ],
+          "outcome": "HoldPending",
+          "result": "Giữ P/việc tra, ACK/timeout không đủ giải phóng nghĩa vụ."
+        }
+      ]
+    }
+  ],
+  "fixtures": [
+    {
+      "id": "OP-F01",
+      "title": "Cash nhận300k/trả50k áp250k",
+      "kind": "cash",
+      "received": 300000,
+      "change": 50000,
+      "applied": 250000
+    },
+    {
+      "id": "OP-F02",
+      "title": "Tiền trả lớn hơn tiền nhận bị chặn",
+      "kind": "cash",
+      "received": 30000,
+      "change": 50000,
+      "applied": null
+    },
+    {
+      "id": "OP-F03",
+      "title": "COD gross350k/phí25k/net325k",
+      "kind": "cod",
+      "gross": 350000,
+      "fee": 25000,
+      "net": 325000
+    },
+    {
+      "id": "OP-F04",
+      "title": "Nhận hoàn toàn phần350k",
+      "kind": "accept",
+      "before": {
+        "capture": 350000,
+        "refunded": 0,
+        "pending": 0
+      },
+      "q": 350000,
+      "after": {
+        "capture": 350000,
+        "refunded": 0,
+        "pending": 350000
+      },
+      "remaining": 0
+    },
+    {
+      "id": "OP-F05",
+      "title": "Nguồn hoàn toàn phần xác nhận",
+      "kind": "success",
+      "before": {
+        "capture": 350000,
+        "refunded": 0,
+        "pending": 350000
+      },
+      "q": 350000,
+      "after": {
+        "capture": 350000,
+        "refunded": 350000,
+        "pending": 0
+      },
+      "remaining": 0,
+      "posting": "Posted"
+    },
+    {
+      "id": "OP-F06",
+      "title": "Nhận hoàn một phần100k",
+      "kind": "accept",
+      "before": {
+        "capture": 350000,
+        "refunded": 0,
+        "pending": 0
+      },
+      "q": 100000,
+      "after": {
+        "capture": 350000,
+        "refunded": 0,
+        "pending": 100000
+      },
+      "remaining": 250000
+    },
+    {
+      "id": "OP-F07",
+      "title": "Nguồn hoàn100k thành công/posting chưa rõ",
+      "kind": "success",
+      "before": {
+        "capture": 350000,
+        "refunded": 0,
+        "pending": 100000
+      },
+      "q": 100000,
+      "after": {
+        "capture": 350000,
+        "refunded": 100000,
+        "pending": 0
+      },
+      "remaining": 250000,
+      "posting": "Unknown"
+    },
+    {
+      "id": "OP-F08",
+      "title": "Đúng biên trần190k được xét",
+      "kind": "accept",
+      "before": {
+        "capture": 350000,
+        "refunded": 100000,
+        "pending": 60000
+      },
+      "q": 190000,
+      "after": {
+        "capture": 350000,
+        "refunded": 100000,
+        "pending": 250000
+      },
+      "remaining": 0
+    },
+    {
+      "id": "OP-F09",
+      "title": "Vượt trần1 VND bị chặn",
+      "kind": "reject",
+      "before": {
+        "capture": 350000,
+        "refunded": 100000,
+        "pending": 60000
+      },
+      "q": 190001,
+      "after": {
+        "capture": 350000,
+        "refunded": 100000,
+        "pending": 60000
+      },
+      "remaining": 190000
+    },
+    {
+      "id": "OP-F10",
+      "title": "Đề nghị0 VND bị chặn",
+      "kind": "reject",
+      "before": {
+        "capture": 350000,
+        "refunded": 0,
+        "pending": 0
+      },
+      "q": 0,
+      "after": {
+        "capture": 350000,
+        "refunded": 0,
+        "pending": 0
+      },
+      "remaining": 350000
+    },
+    {
+      "id": "OP-F11",
+      "title": "COD xác minh chưa thu không có capture để hoàn",
+      "kind": "reject",
+      "before": {
+        "capture": 0,
+        "refunded": 0,
+        "pending": 0
+      },
+      "q": 1,
+      "after": {
+        "capture": 0,
+        "refunded": 0,
+        "pending": 0
+      },
+      "remaining": 0
+    },
+    {
+      "id": "OP-F12",
+      "title": "Chưa rõ capture không tự coi0",
+      "kind": "unavailable",
+      "before": {
+        "capture": null,
+        "refunded": 0,
+        "pending": 0
+      },
+      "q": 100000,
+      "after": {
+        "capture": null,
+        "refunded": 0,
+        "pending": 0
+      },
+      "remaining": null
+    },
+    {
+      "id": "OP-F13",
+      "title": "Timeout hoàn vẫn giữ pending100k",
+      "kind": "hold",
+      "before": {
+        "capture": 350000,
+        "refunded": 0,
+        "pending": 100000
+      },
+      "q": 100000,
+      "after": {
+        "capture": 350000,
+        "refunded": 0,
+        "pending": 100000
+      },
+      "remaining": 250000
+    },
+    {
+      "id": "OP-F14",
+      "title": "Thất bại chắc/policy đủ mới giải phóng100k",
+      "kind": "release",
+      "before": {
+        "capture": 350000,
+        "refunded": 0,
+        "pending": 100000
+      },
+      "q": 100000,
+      "after": {
+        "capture": 350000,
+        "refunded": 0,
+        "pending": 0
+      },
+      "remaining": 350000,
+      "failed_safe_to_release": true
+    },
+    {
+      "id": "OP-F15",
+      "title": "Replay khoản đã hoàn100k không hoàn lần hai",
+      "kind": "replay",
+      "before": {
+        "capture": 350000,
+        "refunded": 100000,
+        "pending": 0
+      },
+      "q": 100000,
+      "after": {
+        "capture": 350000,
+        "refunded": 100000,
+        "pending": 0
+      },
+      "remaining": 250000
+    },
+    {
+      "id": "OP-F16",
+      "title": "Rf+P vượt capture phải đối soát",
+      "kind": "unavailable",
+      "before": {
+        "capture": 100000,
+        "refunded": 80000,
+        "pending": 30000
+      },
+      "q": 10000,
+      "after": {
+        "capture": 100000,
+        "refunded": 80000,
+        "pending": 30000
+      },
+      "remaining": null
+    },
+    {
+      "id": "OP-F17",
+      "title": "Thu350k muộn sau hủy không hồi đơn/tồn",
+      "kind": "late_capture",
+      "capture_before": 0,
+      "amount": 350000,
+      "capture_after": 350000,
+      "order_before": "Cancelled",
+      "order_after": "Cancelled",
+      "stock_before": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "stock_after": [
+        1,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "OP-F18",
+      "title": "Hai khoản có nguồn khác nhau cùng350k không auto-merge",
+      "kind": "distinct_events",
+      "identities": [
+        "SIM-PAY-A",
+        "SIM-PAY-B"
+      ],
+      "amounts": [
+        350000,
+        350000
+      ],
+      "total": 700000
+    }
+  ],
+  "refund_races": [
+    {
+      "id": "OP-H01",
+      "order": [
+        "SIM-REFUND-A",
+        "SIM-REFUND-B"
+      ],
+      "before": {
+        "capture": 350000,
+        "refunded": 100000,
+        "pending": 60000
+      },
+      "q": 150000,
+      "winner": "SIM-REFUND-A",
+      "after": {
+        "capture": 350000,
+        "refunded": 100000,
+        "pending": 210000
+      }
+    },
+    {
+      "id": "OP-H02",
+      "order": [
+        "SIM-REFUND-B",
+        "SIM-REFUND-A"
+      ],
+      "before": {
+        "capture": 350000,
+        "refunded": 100000,
+        "pending": 60000
+      },
+      "q": 150000,
+      "winner": "SIM-REFUND-B",
+      "after": {
+        "capture": 350000,
+        "refunded": 100000,
+        "pending": 210000
+      }
+    }
+  ]
 }

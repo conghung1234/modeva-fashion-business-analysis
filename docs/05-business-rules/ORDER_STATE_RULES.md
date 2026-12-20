@@ -76,3 +76,5 @@ Tái kiểm quyền/bản/mốc và hủy–handoff tại ghi. Cùng source/ý �
 Timeline ngắn dùng8 nhãn đơn, bên cạnh có trạng thái tiền/giao và việc còn. “Đã gửi yêu cầu hủy”, “Chờ xác minh giao” là thông tin case, không state đơn mới. Hiện rõ lý do thao tác chưa đủ điều kiện, giữ nội dung form khi lỗi và đường tra tham chiếu cũ khi kết quả chưa rõ. Nút nghiệp vụ theo capability/object/field/mốc; ẩn nút chưa thay kiểm server. Tái dùng [UI direction core](../04-requirements-specification/REQUIREMENT_VALIDATION.md#web-design-handoff).
 
 **Cần chốt trước code:** mốc Pending/Confirmed, điều kiện Completed, Returned toàn/phần/giao thất bại/sau Completed, mapping POS và authority từng mốc theo OQ-001/003/006/010. Không tự thêm thời hạn tự hoàn tất hoặc timeout giữ hàng. Xem [inventory core](INVENTORY_RULES.md) cho Q/R/A/H/I; chưa Screen/API/TC hoặc app chạy.
+
+[Sơ đồ đơn/nguồn tiền/posting](../../diagrams/uml/order-payment-states.md) · [Payment Rules](PAYMENT_RULES.md) · [Decision Tables/fixture](ORDER_PAYMENT_DECISION_TABLES.md).

@@ -1,0 +1,54 @@
+@startuml
+title MODEVA — Order / mock source / posting (simulated, Draft-Proposed)
+skinparam backgroundColor white
+state "Order" as O {
+  state "Pending" as O_Pending
+  state "Confirmed" as O_Confirmed
+  state "Processing" as O_Processing
+  state "Shipping" as O_Shipping
+  state "Delivered" as O_Delivered
+  state "Completed" as O_Completed
+  state "Cancelled" as O_Cancelled
+  state "Returned" as O_Returned
+  O_Pending --> O_Confirmed : T01
+  O_Confirmed --> O_Processing : T02
+  O_Processing --> O_Shipping : T03
+  O_Shipping --> O_Delivered : T04
+  O_Delivered --> O_Completed : T05
+  O_Pending --> O_Cancelled : T06
+  O_Confirmed --> O_Cancelled : T07
+  O_Processing --> O_Cancelled : T08
+  O_Delivered --> O_Returned : T09
+  O_Completed --> O_Returned : T10
+  O_Shipping --> O_Returned : T11
+  O_Processing --> O_Delivered : T12
+}
+state "Payment source" as P {
+  state "NotStarted" as P_NotStarted
+  state "Pending" as P_Pending
+  state "Unknown" as P_Unknown
+  state "SourceConfirmed" as P_SourceConfirmed
+  state "FailedConfirmed" as P_FailedConfirmed
+  state "CancelledConfirmed" as P_CancelledConfirmed
+  P_NotStarted --> P_Pending : P01
+  P_Pending --> P_Unknown : P02
+  P_Pending --> P_SourceConfirmed : P03
+  P_Pending --> P_FailedConfirmed : P04
+  P_Pending --> P_CancelledConfirmed : P05
+  P_Unknown --> P_SourceConfirmed : P06
+  P_Unknown --> P_FailedConfirmed : P07
+  P_Unknown --> P_CancelledConfirmed : P08
+}
+state "Internal posting" as G {
+  state "NotPosted" as G_NotPosted
+  state "PostingUnknown" as G_PostingUnknown
+  state "Posted" as G_Posted
+  G_NotPosted --> G_PostingUnknown : same event
+  G_NotPosted --> G_Posted : same event
+  G_PostingUnknown --> G_Posted : same event
+}
+P_SourceConfirmed ..> G_NotPosted : evidence link, not a new charge
+note right of O_Returned
+Conditional policy; receipt and refund separate
+end note
+@enduml
