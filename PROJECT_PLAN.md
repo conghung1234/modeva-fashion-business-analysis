@@ -62,3 +62,6 @@ P04-03 đủ đầu ra/review nội bộ sau các snapshot trên: [13 UC và reg
 
 
 Bổ sung theo yêu cầu người dùng sau P04-03: [Use Case tổng quan](diagrams/uml/README.md), [Activity checkout](diagrams/uml/activity/README.md), [Sequence lịch sử nhập](diagrams/uml/sequence/README.md), [review](docs/project-control/REVIEW_UML_STYLES.md). Đây là3 ví dụ/chỉnh bố cục được yêu cầu riêng; P04-04 và bộ Phase6 đầy đủ chưa thực hiện. Giữ13 UC definitions, nguồn nghiệp vụ và policy/OQ. Quy ước mẫu: Use Case một boundary/actor hai bên; Activity toàn bộ stop/final ở System; Sequence một actor chính+hai Boundary+một Control+một Entity. Các nhóm đã kiểm/push riêng, không code trước gate8.
+
+
+P04-04 đủ đầu ra nội bộ theo yêu cầu ưu tiên core mới: [27 UC/register](docs/04-requirements-specification/use-cases/README.md), [diagram27 mappings](diagrams/uml/README.md), [review](docs/project-control/REVIEW_P04_04.md).14 UC mới, bao phủ31 core FR và36 FR tổng; UC chi tiết034/035/036/038/039 hoãn rõ để tới thiết kế web, source/full scope giữ nguyên. Đã kiểm/push A/B/C riêng; nhóm UML/README/review/handoff cuối sau kiểm. Lược Activity/Sequence mới và rerun Modeler/XSD không cần thiết, giữ đúng các mẫu user. Phần tiếp P04-05 core User Stories/AC khi được giao, chưa code hoặc Phase4/gate8 hoàn tất.

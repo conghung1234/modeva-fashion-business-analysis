@@ -71,6 +71,6 @@ note bottom
 Association là tham gia, không phải grant hoặc thứ tự.
 Guest checkout/quote/payment/tra đơn: conditional, thiếu policy thì deny/chờ.
 Payment mock không là app role. System handler nằm trong MODEVA.
-Vận hành/POS/fullscope UC tiếp theo: Planned P04-04, chưa đặc tả ở đây.
+UC-014…027: đặc tả vận hành trong register;5 FR ngoài core hoãn UC chi tiết.
 end note
 @enduml

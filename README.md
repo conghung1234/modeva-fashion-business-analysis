@@ -15,14 +15,14 @@ These are proposed outcomes, **not measured business improvements**. MODEVA, sta
 
 ## Current delivery
 
-**Completed internal documentation: Phase 1–3 and P04-01…03. Application implementation has not started. There is no deployed website yet.**
+**Completed internal documentation: Phase 1–3 and P04-01…04. Application implementation has not started. There is no deployed website yet.**
 
 | Area | Available evidence |
 |---|---|
 | Business and requirements | Business objectives, stakeholder analysis, elicitation, 80 canonical requirements, BRD and proposed MVP |
 | Process analysis | 15 processes, 30 editable AS-IS/TO-BE BPMN models, previews, gap analysis and proposed improvements |
 | Specification | SRS/FRD covering 41 FR and 15 NFR; logical data dictionary, CRUD and six-role permission matrix |
-| Customer use cases | 13 specifications: account/session/profile, discovery/search/variants/cart, price preview, checkout, mock payment and order history/tracking |
+| Use cases | 27 specifications:13 customer +14 operations, covering all31 core FR;36 FR total mapped,5 non-core UC details deferred |
 | Review evidence | Source/coverage/link checks and internal review reports; product tests and UAT remain Not Run |
 
 Requirements remain Proposed/Needs clarification; 24 open questions are tracked. Quantitative performance/recovery targets and several business policies are not baselined. A completed document does not mean the functionality works in an application.
@@ -33,13 +33,13 @@ Requirements remain Proposed/Needs clarification; 24 open questions are tracked.
 2. [Process register](docs/03-business-process-analysis/PROCESS_REGISTER.md): the 15 workflows and their detailed models.
 3. [Proposed MVP and retained full scope](docs/04-requirements-specification/MVP_SCOPE.md): release boundaries and trade-offs.
 4. [SRS](docs/04-requirements-specification/SRS.md), [FRD](docs/04-requirements-specification/FRD.md) and [data dictionary](docs/04-requirements-specification/DATA_DICTIONARY.md): expected behavior and logical data.
-5. [13 use cases](docs/04-requirements-specification/use-cases/README.md), [editable diagram source](diagrams/uml/use-cases.puml) and [diagram notes](diagrams/uml/README.md): actors, main/alternative/exception flows and draft Gherkin criteria.
-6. [Permission matrix](docs/04-requirements-specification/ROLE_PERMISSION_MATRIX.md) and [P04-03 review](docs/project-control/REVIEW_P04_03.md): scope, limitations and checks actually run.
+5. [27 use cases](docs/04-requirements-specification/use-cases/README.md), [editable diagram source](diagrams/uml/use-cases.puml) and [diagram notes](diagrams/uml/README.md): actors, main/alternative/exception flows and draft Gherkin criteria.
+6. [Permission matrix](docs/04-requirements-specification/ROLE_PERMISSION_MATRIX.md) and [P04-04 review](docs/project-control/REVIEW_P04_04.md): scope, limitations and checks actually run.
 
 [View the Use Case Diagram](diagrams/uml/use-cases.svg) · [PNG](diagrams/uml/use-cases.png)
 
 
-Additional UML examples requested after P04-03: [checkout activity](diagrams/uml/activity/README.md) with two swimlanes and every stop/final in System, and [receipt-history sequence](diagrams/uml/sequence/README.md) with one Manager actor plus two Boundary, one Control and one Entity. The main Use Case Diagram is now a full-scope overview with Planned goals; [the original13-UC detail](diagrams/uml/use-cases-details.svg) remains available. [Diagram review and limits](docs/project-control/REVIEW_UML_STYLES.md). These examples do not mean Phase6 or the operational UC specifications are complete.
+Additional UML examples requested after P04-03: [checkout activity](diagrams/uml/activity/README.md) with two swimlanes and every stop/final in System, and [receipt-history sequence](diagrams/uml/sequence/README.md) with one Manager actor plus two Boundary, one Control and one Entity. The main Use Case Diagram is now a full-scope overview with Planned goals; [the original13-UC detail](diagrams/uml/use-cases-details.svg) remains available. [Diagram review and limits](docs/project-control/REVIEW_UML_STYLES.md). The operational UC specifications were added in P04-04; Phase6 is not complete.
 
 ## Roles and access boundaries
 
@@ -72,4 +72,6 @@ This is an implementation direction, not an installed stack or deployment claim.
 
 `docs/` holds business/specification/review materials; `diagrams/` holds editable models and previews; `scripts/` contains documentation generation/validation tools, **not the MODEVA application**. Edit source CSV/JSON and regenerate views; instructions are linked from each register/review. All previous source/interview content remains available in Git.
 
-Next requested part: **P04-04**, operational use cases for inventory, products, order handling, cancellation, returns, promotions, reporting, permissions and POS. Later design/review work remains planned; application coding starts after the Phase 8 requirement review gate in the original sequence. Completed, checked groups are committed and pushed separately.
+Next requested part: **P04-05**, customer user stories and Gherkin criteria focused on the core web journey. Later design/review work remains planned; application coding starts after the Phase 8 requirement review gate in the original sequence. Completed, checked groups are committed and pushed separately.
+
+To reach core web design sooner, detailed UCs for wishlist, supplier/purchasing, stock alerts, product reviews and automatic notifications are deferred explicitly. Their five source requirements remain in the catalogue/SRS/FRD; no feature or release decision was deleted. P04-04 adds42 draft Gherkin scenarios (81 total), not executed product tests.

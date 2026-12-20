@@ -19,7 +19,12 @@
         "auth.start",
         "auth.end_own_session"
       ],
-      "status": "Refined"
+      "status": "Refined",
+      "use_cases": [
+        "UC-001",
+        "UC-002",
+        "UC-003"
+      ]
     },
     {
       "id": "G02",
@@ -37,7 +42,11 @@
         "profile.read_scope",
         "profile.update_current"
       ],
-      "status": "Mixed"
+      "status": "Refined",
+      "use_cases": [
+        "UC-004",
+        "UC-015"
+      ]
     },
     {
       "id": "G03",
@@ -61,7 +70,13 @@
         "collection.read_public",
         "review.read_public"
       ],
-      "status": "Mixed"
+      "status": "Mixed",
+      "use_cases": [
+        "UC-005",
+        "UC-006",
+        "UC-007",
+        "UC-014"
+      ]
     },
     {
       "id": "G04",
@@ -78,7 +93,10 @@
       "actions": [
         "cart.edit_own"
       ],
-      "status": "Refined"
+      "status": "Refined",
+      "use_cases": [
+        "UC-008"
+      ]
     },
     {
       "id": "G05",
@@ -98,7 +116,11 @@
         "price.preview",
         "price.stack_preview"
       ],
-      "status": "Mixed"
+      "status": "Mixed",
+      "use_cases": [
+        "UC-009",
+        "UC-022"
+      ]
     },
     {
       "id": "G06",
@@ -120,7 +142,12 @@
         "checkout.submit",
         "order.create"
       ],
-      "status": "Mixed"
+      "status": "Refined",
+      "use_cases": [
+        "UC-010",
+        "UC-015",
+        "UC-026"
+      ]
     },
     {
       "id": "G07",
@@ -139,7 +166,10 @@
         "payment.start_online_mock",
         "payment.ingest_mock"
       ],
-      "status": "Mixed"
+      "status": "Refined",
+      "use_cases": [
+        "UC-011"
+      ]
     },
     {
       "id": "G08",
@@ -159,7 +189,13 @@
       "actions": [
         "order.read_scope"
       ],
-      "status": "Mixed"
+      "status": "Refined",
+      "use_cases": [
+        "UC-012",
+        "UC-013",
+        "UC-015",
+        "UC-016"
+      ]
     },
     {
       "id": "G09",
@@ -185,7 +221,13 @@
         "refund.request",
         "dispute.request"
       ],
-      "status": "Planned"
+      "status": "Refined",
+      "use_cases": [
+        "UC-017",
+        "UC-018",
+        "UC-019",
+        "UC-027"
+      ]
     },
     {
       "id": "G10",
@@ -202,7 +244,8 @@
       "actions": [
         "wishlist.manage_own"
       ],
-      "status": "Planned"
+      "status": "Planned",
+      "use_cases": []
     },
     {
       "id": "G11",
@@ -218,7 +261,8 @@
       "actions": [
         "review.write_purchased_own"
       ],
-      "status": "Planned"
+      "status": "Planned",
+      "use_cases": []
     },
     {
       "id": "G12",
@@ -237,7 +281,10 @@
         "cash.record_mock",
         "fulfillment.handoff"
       ],
-      "status": "Planned"
+      "status": "Refined",
+      "use_cases": [
+        "UC-026"
+      ]
     },
     {
       "id": "G13",
@@ -257,7 +304,10 @@
         "request.update_assigned",
         "work.read_handoff"
       ],
-      "status": "Planned"
+      "status": "Refined",
+      "use_cases": [
+        "UC-015"
+      ]
     },
     {
       "id": "G14",
@@ -277,7 +327,10 @@
         "catalogue.write_master",
         "collection.manage"
       ],
-      "status": "Planned"
+      "status": "Refined",
+      "use_cases": [
+        "UC-014"
+      ]
     },
     {
       "id": "G15",
@@ -298,7 +351,11 @@
         "receipt.record_count",
         "receipt.accept_qualified"
       ],
-      "status": "Planned"
+      "status": "Refined",
+      "use_cases": [
+        "UC-018",
+        "UC-020"
+      ]
     },
     {
       "id": "G16",
@@ -317,7 +374,10 @@
         "inventory.record_count",
         "inventory.adjust_request"
       ],
-      "status": "Planned"
+      "status": "Refined",
+      "use_cases": [
+        "UC-021"
+      ]
     },
     {
       "id": "G17",
@@ -339,7 +399,11 @@
         "fulfillment.handoff",
         "event.record_fact"
       ],
-      "status": "Planned"
+      "status": "Refined",
+      "use_cases": [
+        "UC-016",
+        "UC-026"
+      ]
     },
     {
       "id": "G18",
@@ -359,7 +423,10 @@
         "promotion.configure",
         "promotion.restore_assess"
       ],
-      "status": "Planned"
+      "status": "Refined",
+      "use_cases": [
+        "UC-022"
+      ]
     },
     {
       "id": "G19",
@@ -377,7 +444,11 @@
         "refund.approve",
         "inventory.adjust_approve"
       ],
-      "status": "Planned"
+      "status": "Refined",
+      "use_cases": [
+        "UC-019",
+        "UC-021"
+      ]
     },
     {
       "id": "G20",
@@ -398,7 +469,11 @@
         "refund.request",
         "refund.execute_mock"
       ],
-      "status": "Planned"
+      "status": "Refined",
+      "use_cases": [
+        "UC-019",
+        "UC-023"
+      ]
     },
     {
       "id": "G21",
@@ -417,7 +492,8 @@
         "purchase.manage",
         "purchase.read_receipts"
       ],
-      "status": "Planned"
+      "status": "Planned",
+      "use_cases": []
     },
     {
       "id": "G22",
@@ -437,7 +513,10 @@
         "dashboard.view",
         "export.request_download"
       ],
-      "status": "Planned"
+      "status": "Refined",
+      "use_cases": [
+        "UC-024"
+      ]
     },
     {
       "id": "G23",
@@ -455,7 +534,10 @@
         "staff.manage_identity",
         "role.manage_grant"
       ],
-      "status": "Planned"
+      "status": "Refined",
+      "use_cases": [
+        "UC-025"
+      ]
     },
     {
       "id": "G24",
@@ -474,7 +556,13 @@
       "actions": [
         "audit.read_scope"
       ],
-      "status": "Planned"
+      "status": "Refined",
+      "use_cases": [
+        "UC-020",
+        "UC-021",
+        "UC-023",
+        "UC-025"
+      ]
     },
     {
       "id": "G25",
@@ -492,7 +580,8 @@
         "stock.alert_read",
         "stock.alert_configure"
       ],
-      "status": "Planned"
+      "status": "Planned",
+      "use_cases": []
     },
     {
       "id": "G26",
@@ -515,7 +604,10 @@
         "review.moderate",
         "notification.configure"
       ],
-      "status": "Conditional"
+      "status": "Mixed",
+      "use_cases": [
+        "UC-014"
+      ]
     }
   ]
 }

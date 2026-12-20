@@ -150,133 +150,133 @@
 <g id="goal-G01" data-goal="G01">
 <ellipse cx="650" cy="310" rx="240.0" ry="56.0" fill="white" stroke="black" stroke-width="2"/>
 <text x="650" y="301.0" font-family="Segoe UI,sans-serif" font-size="21" font-weight="400" text-anchor="middle" dominant-baseline="central">Xác thực và quản lý phiên</text>
-<text x="650" y="346.0" font-family="Segoe UI,sans-serif" font-size="15" font-weight="400" text-anchor="middle" dominant-baseline="central">Đã có UC chi tiết</text>
+<text x="650" y="346.0" font-family="Segoe UI,sans-serif" font-size="15" font-weight="400" text-anchor="middle" dominant-baseline="central">UC-001,002,003</text>
 </g>
 <g id="goal-G02" data-goal="G02">
 <ellipse cx="650" cy="488" rx="240.0" ry="56.0" fill="white" stroke="black" stroke-width="2"/>
 <text x="650" y="479.0" font-family="Segoe UI,sans-serif" font-size="21" font-weight="400" text-anchor="middle" dominant-baseline="central">Quản lý hồ sơ khách</text>
-<text x="650" y="524.0" font-family="Segoe UI,sans-serif" font-size="15" font-weight="400" text-anchor="middle" dominant-baseline="central">Một phần có UC · còn Planned</text>
+<text x="650" y="524.0" font-family="Segoe UI,sans-serif" font-size="15" font-weight="400" text-anchor="middle" dominant-baseline="central">UC-004,015</text>
 </g>
 <g id="goal-G03" data-goal="G03">
 <ellipse cx="650" cy="666" rx="240.0" ry="56.0" fill="white" stroke="black" stroke-width="2"/>
 <text x="650" y="657.0" font-family="Segoe UI,sans-serif" font-size="21" font-weight="400" text-anchor="middle" dominant-baseline="central">Tra cứu và chọn sản phẩm</text>
-<text x="650" y="702.0" font-family="Segoe UI,sans-serif" font-size="15" font-weight="400" text-anchor="middle" dominant-baseline="central">Một phần có UC · còn Planned</text>
+<text x="650" y="702.0" font-family="Segoe UI,sans-serif" font-size="15" font-weight="400" text-anchor="middle" dominant-baseline="central">UC-005,006,007,014 · hoãn FR-038</text>
 </g>
 <g id="goal-G04" data-goal="G04">
 <ellipse cx="650" cy="844" rx="240.0" ry="56.0" fill="white" stroke="black" stroke-width="2"/>
 <text x="650" y="835.0" font-family="Segoe UI,sans-serif" font-size="21" font-weight="400" text-anchor="middle" dominant-baseline="central">Quản lý giỏ theo SKU</text>
-<text x="650" y="880.0" font-family="Segoe UI,sans-serif" font-size="15" font-weight="400" text-anchor="middle" dominant-baseline="central">Đã có UC chi tiết</text>
+<text x="650" y="880.0" font-family="Segoe UI,sans-serif" font-size="15" font-weight="400" text-anchor="middle" dominant-baseline="central">UC-008</text>
 </g>
 <g id="goal-G05" data-goal="G05">
 <ellipse cx="650" cy="1022" rx="240.0" ry="56.0" fill="white" stroke="black" stroke-width="2"/>
 <text x="650" y="1013.0" font-family="Segoe UI,sans-serif" font-size="21" font-weight="400" text-anchor="middle" dominant-baseline="central">Xem giá và xét ưu đãi</text>
-<text x="650" y="1058.0" font-family="Segoe UI,sans-serif" font-size="15" font-weight="400" text-anchor="middle" dominant-baseline="central">Một phần có UC · còn Planned</text>
+<text x="650" y="1058.0" font-family="Segoe UI,sans-serif" font-size="15" font-weight="400" text-anchor="middle" dominant-baseline="central">UC-009,022</text>
 </g>
 <g id="goal-G06" data-goal="G06">
 <ellipse cx="650" cy="1200" rx="240.0" ry="56.0" fill="white" stroke="black" stroke-width="2"/>
 <text x="650" y="1191.0" font-family="Segoe UI,sans-serif" font-size="21" font-weight="400" text-anchor="middle" dominant-baseline="central">Checkout và tạo đơn</text>
-<text x="650" y="1236.0" font-family="Segoe UI,sans-serif" font-size="15" font-weight="400" text-anchor="middle" dominant-baseline="central">Một phần có UC · còn Planned</text>
+<text x="650" y="1236.0" font-family="Segoe UI,sans-serif" font-size="15" font-weight="400" text-anchor="middle" dominant-baseline="central">UC-010,015,026</text>
 </g>
 <g id="goal-G07" data-goal="G07">
 <ellipse cx="650" cy="1378" rx="240.0" ry="56.0" fill="white" stroke="black" stroke-width="2"/>
 <text x="650" y="1369.0" font-family="Segoe UI,sans-serif" font-size="21" font-weight="400" text-anchor="middle" dominant-baseline="central">Thanh toán online mock</text>
-<text x="650" y="1414.0" font-family="Segoe UI,sans-serif" font-size="15" font-weight="400" text-anchor="middle" dominant-baseline="central">Một phần có UC · còn Planned</text>
+<text x="650" y="1414.0" font-family="Segoe UI,sans-serif" font-size="15" font-weight="400" text-anchor="middle" dominant-baseline="central">UC-011</text>
 </g>
 <g id="goal-G08" data-goal="G08">
 <ellipse cx="650" cy="1556" rx="240.0" ry="56.0" fill="white" stroke="black" stroke-width="2"/>
 <text x="650" y="1547.0" font-family="Segoe UI,sans-serif" font-size="21" font-weight="400" text-anchor="middle" dominant-baseline="central">Xem và theo dõi đơn</text>
-<text x="650" y="1592.0" font-family="Segoe UI,sans-serif" font-size="15" font-weight="400" text-anchor="middle" dominant-baseline="central">Một phần có UC · còn Planned</text>
+<text x="650" y="1592.0" font-family="Segoe UI,sans-serif" font-size="15" font-weight="400" text-anchor="middle" dominant-baseline="central">UC-012,013,015,016</text>
 </g>
 <g id="goal-G09" data-goal="G09">
 <ellipse cx="650" cy="1734" rx="240.0" ry="56.0" fill="white" stroke="black" stroke-width="2"/>
 <text x="650" y="1725.0" font-family="Segoe UI,sans-serif" font-size="21" font-weight="400" text-anchor="middle" dominant-baseline="central">Yêu cầu hỗ trợ đơn hàng</text>
-<text x="650" y="1770.0" font-family="Segoe UI,sans-serif" font-size="15" font-weight="400" text-anchor="middle" dominant-baseline="central">Planned: chưa có UC chi tiết</text>
+<text x="650" y="1770.0" font-family="Segoe UI,sans-serif" font-size="15" font-weight="400" text-anchor="middle" dominant-baseline="central">UC-017,018,019,027</text>
 </g>
 <g id="goal-G10" data-goal="G10">
 <ellipse cx="650" cy="1912" rx="240.0" ry="56.0" fill="white" stroke="black" stroke-width="2"/>
 <text x="650" y="1903.0" font-family="Segoe UI,sans-serif" font-size="21" font-weight="400" text-anchor="middle" dominant-baseline="central">Quản lý yêu thích</text>
-<text x="650" y="1948.0" font-family="Segoe UI,sans-serif" font-size="15" font-weight="400" text-anchor="middle" dominant-baseline="central">Planned: chưa có UC chi tiết</text>
+<text x="650" y="1948.0" font-family="Segoe UI,sans-serif" font-size="15" font-weight="400" text-anchor="middle" dominant-baseline="central">Hoãn UC chi tiết theo ưu tiên core</text>
 </g>
 <g id="goal-G11" data-goal="G11">
 <ellipse cx="650" cy="2090" rx="240.0" ry="56.0" fill="white" stroke="black" stroke-width="2"/>
 <text x="650" y="2081.0" font-family="Segoe UI,sans-serif" font-size="21" font-weight="400" text-anchor="middle" dominant-baseline="central">Đánh giá sản phẩm đã mua</text>
-<text x="650" y="2126.0" font-family="Segoe UI,sans-serif" font-size="15" font-weight="400" text-anchor="middle" dominant-baseline="central">Planned: chưa có UC chi tiết</text>
+<text x="650" y="2126.0" font-family="Segoe UI,sans-serif" font-size="15" font-weight="400" text-anchor="middle" dominant-baseline="central">Hoãn UC chi tiết theo ưu tiên core</text>
 </g>
 <g id="goal-G12" data-goal="G12">
 <ellipse cx="650" cy="2268" rx="240.0" ry="56.0" fill="white" stroke="black" stroke-width="2"/>
 <text x="650" y="2259.0" font-family="Segoe UI,sans-serif" font-size="21" font-weight="400" text-anchor="middle" dominant-baseline="central">Bán hàng tại quầy (POS)</text>
-<text x="650" y="2304.0" font-family="Segoe UI,sans-serif" font-size="15" font-weight="400" text-anchor="middle" dominant-baseline="central">Planned: chưa có UC chi tiết</text>
+<text x="650" y="2304.0" font-family="Segoe UI,sans-serif" font-size="15" font-weight="400" text-anchor="middle" dominant-baseline="central">UC-026</text>
 </g>
 <g id="goal-G13" data-goal="G13">
 <ellipse cx="650" cy="2446" rx="240.0" ry="56.0" fill="white" stroke="black" stroke-width="2"/>
 <text x="650" y="2437.0" font-family="Segoe UI,sans-serif" font-size="21" font-weight="400" text-anchor="middle" dominant-baseline="central">Tiếp nhận và xử lý đơn</text>
-<text x="650" y="2482.0" font-family="Segoe UI,sans-serif" font-size="15" font-weight="400" text-anchor="middle" dominant-baseline="central">Planned: chưa có UC chi tiết</text>
+<text x="650" y="2482.0" font-family="Segoe UI,sans-serif" font-size="15" font-weight="400" text-anchor="middle" dominant-baseline="central">UC-015</text>
 </g>
 <g id="goal-G14" data-goal="G14">
 <ellipse cx="1250" cy="310" rx="240.0" ry="56.0" fill="white" stroke="black" stroke-width="2"/>
 <text x="1250" y="301.0" font-family="Segoe UI,sans-serif" font-size="21" font-weight="400" text-anchor="middle" dominant-baseline="central">Quản lý sản phẩm, media</text>
-<text x="1250" y="346.0" font-family="Segoe UI,sans-serif" font-size="15" font-weight="400" text-anchor="middle" dominant-baseline="central">Planned: chưa có UC chi tiết</text>
+<text x="1250" y="346.0" font-family="Segoe UI,sans-serif" font-size="15" font-weight="400" text-anchor="middle" dominant-baseline="central">UC-014</text>
 </g>
 <g id="goal-G15" data-goal="G15">
 <ellipse cx="1250" cy="488" rx="240.0" ry="56.0" fill="white" stroke="black" stroke-width="2"/>
 <text x="1250" y="479.0" font-family="Segoe UI,sans-serif" font-size="21" font-weight="400" text-anchor="middle" dominant-baseline="central">Nhận và kiểm hàng</text>
-<text x="1250" y="524.0" font-family="Segoe UI,sans-serif" font-size="15" font-weight="400" text-anchor="middle" dominant-baseline="central">Planned: chưa có UC chi tiết</text>
+<text x="1250" y="524.0" font-family="Segoe UI,sans-serif" font-size="15" font-weight="400" text-anchor="middle" dominant-baseline="central">UC-018,020</text>
 </g>
 <g id="goal-G16" data-goal="G16">
 <ellipse cx="1250" cy="666" rx="240.0" ry="56.0" fill="white" stroke="black" stroke-width="2"/>
 <text x="1250" y="657.0" font-family="Segoe UI,sans-serif" font-size="21" font-weight="400" text-anchor="middle" dominant-baseline="central">Kiểm kê, đề nghị điều chỉnh</text>
-<text x="1250" y="702.0" font-family="Segoe UI,sans-serif" font-size="15" font-weight="400" text-anchor="middle" dominant-baseline="central">Planned: chưa có UC chi tiết</text>
+<text x="1250" y="702.0" font-family="Segoe UI,sans-serif" font-size="15" font-weight="400" text-anchor="middle" dominant-baseline="central">UC-021</text>
 </g>
 <g id="goal-G17" data-goal="G17">
 <ellipse cx="1250" cy="844" rx="240.0" ry="56.0" fill="white" stroke="black" stroke-width="2"/>
 <text x="1250" y="835.0" font-family="Segoe UI,sans-serif" font-size="21" font-weight="400" text-anchor="middle" dominant-baseline="central">Chuẩn bị và bàn giao hàng</text>
-<text x="1250" y="880.0" font-family="Segoe UI,sans-serif" font-size="15" font-weight="400" text-anchor="middle" dominant-baseline="central">Planned: chưa có UC chi tiết</text>
+<text x="1250" y="880.0" font-family="Segoe UI,sans-serif" font-size="15" font-weight="400" text-anchor="middle" dominant-baseline="central">UC-016,026</text>
 </g>
 <g id="goal-G18" data-goal="G18">
 <ellipse cx="1250" cy="1022" rx="240.0" ry="56.0" fill="white" stroke="black" stroke-width="2"/>
 <text x="1250" y="1013.0" font-family="Segoe UI,sans-serif" font-size="21" font-weight="400" text-anchor="middle" dominant-baseline="central">Quản lý chương trình ưu đãi</text>
-<text x="1250" y="1058.0" font-family="Segoe UI,sans-serif" font-size="15" font-weight="400" text-anchor="middle" dominant-baseline="central">Planned: chưa có UC chi tiết</text>
+<text x="1250" y="1058.0" font-family="Segoe UI,sans-serif" font-size="15" font-weight="400" text-anchor="middle" dominant-baseline="central">UC-022</text>
 </g>
 <g id="goal-G19" data-goal="G19">
 <ellipse cx="1250" cy="1200" rx="240.0" ry="56.0" fill="white" stroke="black" stroke-width="2"/>
 <text x="1250" y="1191.0" font-family="Segoe UI,sans-serif" font-size="21" font-weight="400" text-anchor="middle" dominant-baseline="central">Duyệt hoàn / điều chỉnh tồn</text>
-<text x="1250" y="1236.0" font-family="Segoe UI,sans-serif" font-size="15" font-weight="400" text-anchor="middle" dominant-baseline="central">Planned: chưa có UC chi tiết</text>
+<text x="1250" y="1236.0" font-family="Segoe UI,sans-serif" font-size="15" font-weight="400" text-anchor="middle" dominant-baseline="central">UC-019,021</text>
 </g>
 <g id="goal-G20" data-goal="G20">
 <ellipse cx="1250" cy="1378" rx="240.0" ry="56.0" fill="white" stroke="black" stroke-width="2"/>
 <text x="1250" y="1369.0" font-family="Segoe UI,sans-serif" font-size="21" font-weight="400" text-anchor="middle" dominant-baseline="central">Đối soát tiền, COD và hoàn</text>
-<text x="1250" y="1414.0" font-family="Segoe UI,sans-serif" font-size="15" font-weight="400" text-anchor="middle" dominant-baseline="central">Planned: chưa có UC chi tiết</text>
+<text x="1250" y="1414.0" font-family="Segoe UI,sans-serif" font-size="15" font-weight="400" text-anchor="middle" dominant-baseline="central">UC-019,023</text>
 </g>
 <g id="goal-G21" data-goal="G21">
 <ellipse cx="1250" cy="1556" rx="240.0" ry="56.0" fill="white" stroke="black" stroke-width="2"/>
 <text x="1250" y="1547.0" font-family="Segoe UI,sans-serif" font-size="21" font-weight="400" text-anchor="middle" dominant-baseline="central">Quản lý NCC và đơn mua</text>
-<text x="1250" y="1592.0" font-family="Segoe UI,sans-serif" font-size="15" font-weight="400" text-anchor="middle" dominant-baseline="central">Planned: chưa có UC chi tiết</text>
+<text x="1250" y="1592.0" font-family="Segoe UI,sans-serif" font-size="15" font-weight="400" text-anchor="middle" dominant-baseline="central">Hoãn UC chi tiết theo ưu tiên core</text>
 </g>
 <g id="goal-G22" data-goal="G22">
 <ellipse cx="1250" cy="1734" rx="240.0" ry="56.0" fill="white" stroke="black" stroke-width="2"/>
 <text x="1250" y="1725.0" font-family="Segoe UI,sans-serif" font-size="21" font-weight="400" text-anchor="middle" dominant-baseline="central">Báo cáo, dashboard, xuất file</text>
-<text x="1250" y="1770.0" font-family="Segoe UI,sans-serif" font-size="15" font-weight="400" text-anchor="middle" dominant-baseline="central">Planned: chưa có UC chi tiết</text>
+<text x="1250" y="1770.0" font-family="Segoe UI,sans-serif" font-size="15" font-weight="400" text-anchor="middle" dominant-baseline="central">UC-024</text>
 </g>
 <g id="goal-G23" data-goal="G23">
 <ellipse cx="1250" cy="1912" rx="240.0" ry="56.0" fill="white" stroke="black" stroke-width="2"/>
 <text x="1250" y="1903.0" font-family="Segoe UI,sans-serif" font-size="21" font-weight="400" text-anchor="middle" dominant-baseline="central">Quản trị tài khoản, tập quyền</text>
-<text x="1250" y="1948.0" font-family="Segoe UI,sans-serif" font-size="15" font-weight="400" text-anchor="middle" dominant-baseline="central">Planned: chưa có UC chi tiết</text>
+<text x="1250" y="1948.0" font-family="Segoe UI,sans-serif" font-size="15" font-weight="400" text-anchor="middle" dominant-baseline="central">UC-025</text>
 </g>
 <g id="goal-G24" data-goal="G24">
 <ellipse cx="1250" cy="2090" rx="240.0" ry="56.0" fill="white" stroke="black" stroke-width="2"/>
 <text x="1250" y="2081.0" font-family="Segoe UI,sans-serif" font-size="21" font-weight="400" text-anchor="middle" dominant-baseline="central">Tra audit và lịch sử nguồn</text>
-<text x="1250" y="2126.0" font-family="Segoe UI,sans-serif" font-size="15" font-weight="400" text-anchor="middle" dominant-baseline="central">Planned: chưa có UC chi tiết</text>
+<text x="1250" y="2126.0" font-family="Segoe UI,sans-serif" font-size="15" font-weight="400" text-anchor="middle" dominant-baseline="central">UC-020,021,023,025</text>
 </g>
 <g id="goal-G25" data-goal="G25">
 <ellipse cx="1250" cy="2268" rx="240.0" ry="56.0" fill="white" stroke="black" stroke-width="2"/>
 <text x="1250" y="2259.0" font-family="Segoe UI,sans-serif" font-size="21" font-weight="400" text-anchor="middle" dominant-baseline="central">Theo dõi cảnh báo tồn thấp</text>
-<text x="1250" y="2304.0" font-family="Segoe UI,sans-serif" font-size="15" font-weight="400" text-anchor="middle" dominant-baseline="central">Planned: chưa có UC chi tiết</text>
+<text x="1250" y="2304.0" font-family="Segoe UI,sans-serif" font-size="15" font-weight="400" text-anchor="middle" dominant-baseline="central">Hoãn UC chi tiết theo ưu tiên core</text>
 </g>
 <g id="goal-G26" data-goal="G26">
 <ellipse cx="1250" cy="2446" rx="240.0" ry="56.0" fill="white" stroke="black" stroke-width="2"/>
 <text x="1250" y="2423.0" font-family="Segoe UI,sans-serif" font-size="21" font-weight="400" text-anchor="middle" dominant-baseline="central">Công bố, kiểm duyệt nội dung</text>
 <text x="1250" y="2451.0" font-family="Segoe UI,sans-serif" font-size="21" font-weight="400" text-anchor="middle" dominant-baseline="central">và cấu hình thông báo</text>
-<text x="1250" y="2482.0" font-family="Segoe UI,sans-serif" font-size="15" font-weight="400" text-anchor="middle" dominant-baseline="central">Conditional / Planned</text>
+<text x="1250" y="2482.0" font-family="Segoe UI,sans-serif" font-size="15" font-weight="400" text-anchor="middle" dominant-baseline="central">UC-014 · hoãn FR-038,039</text>
 </g>
 <ellipse cx="140" cy="360" rx="14.0" ry="14.0" fill="white" stroke="black" stroke-width="2"/>
 <polyline points="140,374 140,420" fill="none" stroke="black" stroke-width="2"/>
@@ -315,6 +315,6 @@
 <text x="140" y="1608.0" font-family="Segoe UI,sans-serif" font-size="21" font-weight="700" text-anchor="middle" dominant-baseline="central">Payment mock</text>
 <text x="950" y="2555.0" font-family="Segoe UI,sans-serif" font-size="21" font-weight="400" text-anchor="middle" dominant-baseline="central">Admin: quyền kỹ thuật; Manager: quyền nghiệp vụ có điều kiện theo matrix.</text>
 <text x="950" y="2590.0" font-family="Segoe UI,sans-serif" font-size="20" font-weight="400" text-anchor="middle" dominant-baseline="central">Guest/Customer chỉ dữ liệu public/own; đường nối không cấp mọi action trong một mục tiêu.</text>
-<text x="950" y="2625.0" font-family="Segoe UI,sans-serif" font-size="20" font-weight="400" text-anchor="middle" dominant-baseline="central">26 mục tiêu tổng quan ≠ 26 UC đã đặc tả. Hiện chỉ UC-001…013 có hồ sơ chi tiết.</text>
+<text x="950" y="2625.0" font-family="Segoe UI,sans-serif" font-size="20" font-weight="400" text-anchor="middle" dominant-baseline="central">27 UC đã đặc tả · bao phủ31 FR core · 5 FR ngoài core hoãn UC chi tiết theo yêu cầu.</text>
 <text x="950" y="2670.0" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">Chỉ nối actor chính; quyền public/dùng chung và actor hỗ trợ xem bản chi tiết, matrix. Nét giao không là junction.</text>
 </svg>

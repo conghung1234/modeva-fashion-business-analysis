@@ -30,7 +30,7 @@ def generate_details(model):
     puml += ['note bottom', 'Association là tham gia, không phải grant hoặc thứ tự.',
              'Guest checkout/quote/payment/tra đơn: conditional, thiếu policy thì deny/chờ.',
              'Payment mock không là app role. System handler nằm trong MODEVA.',
-             'Vận hành/POS/fullscope UC tiếp theo: Planned P04-04, chưa đặc tả ở đây.',
+             'UC-014…027: đặc tả vận hành trong register;5 FR ngoài core hoãn UC chi tiết.',
              'end note', '@enduml', '']
     width, height = 1900, 2520
     image = Image.new('RGB', (width, height), '#ffffff')
@@ -101,7 +101,7 @@ def generate_details(model):
             if a in u['primary']:edge(a,u['id'],225,ay-8,680,ygoal[u['id']])
     for u in shown:goal(u,1050,ygoal[u['id']],'staff')
     for i,a in enumerate(staff):actor(a,190,1850+i*155)
-    text(950,2450,'Quyền chi tiết theo matrix6 role; vận hành đơn/kho/POS/fullscope tiếp theo còn Planned cho P04-04.',21)
+    text(950,2450,'Quyền theo matrix6 role; UC-014…027 vận hành có trong register. Bản này chỉ chi tiết nhóm khách001…013.',21)
     text(950,2487,'System handler ở trong boundary. Không include/extend hoặc generalization được suy từ các bước tuần tự.',19)
     svg.append('</svg>')
     xml='\n'.join(svg)+'\n'
@@ -130,7 +130,7 @@ def main():
     for name,content in outputs.items():
         if a.write:(OUT/name).write_bytes(content)
         else:assert (OUT/name).read_bytes()==content,(name,'differs from model/render')
-    print('Passed: overview26 goals/41 FR/6 app roles/1 mock with known permission actions; details13 UC/43 associations. XML/IDs/labels and all6 generated files match sources. PlantUML engine and product tests Not Run.')
+    print('Passed: overview26 goals/41 FR/27 linked UC/6 app roles/1 mock, known permissions and explicit deferred scope; customer detail13 UC/43 associations. All6 outputs match. PlantUML engine/product tests Not Run.')
 
 
 if __name__=='__main__':main()

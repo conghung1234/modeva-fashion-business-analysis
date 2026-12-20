@@ -15,14 +15,14 @@ Dự án **mô phỏng phục vụ học tập và portfolio Business Analyst**,
 
 ## Đã làm đến đâu?
 
-**Đã hoàn thành đầu ra và review nội bộ Phase 1–3, P04-01…03. Chưa lập trình ứng dụng, chưa có website được deploy.**
+**Đã hoàn thành đầu ra và review nội bộ Phase 1–3, P04-01…04. Chưa lập trình ứng dụng, chưa có website được deploy.**
 
 | Nhóm | Đầu ra hiện có |
 |---|---|
 | Nghiệp vụ/yêu cầu | Mục tiêu, stakeholder, elicitation, 80 yêu cầu canonical, BRD và MVP đề xuất |
 | Quy trình | 15 quy trình, 30 BPMN AS-IS/TO-BE chỉnh sửa được, hình xem, GAP và đề xuất cải tiến |
 | Đặc tả | SRS/FRD cho 41 FR, 15 NFR; từ điển dữ liệu logic, CRUD và quyền 6 vai trò |
-| Use case khách mua | 13 UC: tài khoản/phiên/hồ sơ, khám phá/tìm/chọn hàng/giỏ, báo giá, checkout, thanh toán mock, lịch sử/theo dõi đơn |
+| Use Case | 27 UC:13 khách +14 vận hành, bao phủ31/31 FR core;36 FR có trace,5 UC ngoài core hoãn chi tiết |
 | Bằng chứng review | Kiểm nguồn, coverage, liên kết và biên bản nội bộ; test sản phẩm/UAT vẫn Not Run |
 
 Yêu cầu còn Proposed/Needs clarification, 24 OQ chưa đóng. Ngưỡng hiệu năng/khôi phục và một số policy chưa baseline; tài liệu hoàn thành không đồng nghĩa chức năng đã hoạt động.
@@ -33,13 +33,13 @@ Yêu cầu còn Proposed/Needs clarification, 24 OQ chưa đóng. Ngưỡng hi�
 2. [Process Register](docs/03-business-process-analysis/PROCESS_REGISTER.md): 15 quy trình và mô hình chi tiết.
 3. [MVP và phạm vi đầy đủ được giữ lại](docs/04-requirements-specification/MVP_SCOPE.md): ranh giới phát hành, lý do và trade-off.
 4. [SRS](docs/04-requirements-specification/SRS.md), [FRD](docs/04-requirements-specification/FRD.md), [Data Dictionary](docs/04-requirements-specification/DATA_DICTIONARY.md): hành vi mong đợi và dữ liệu logic.
-5. [13 Use Case Specifications](docs/04-requirements-specification/use-cases/README.md), [nguồn UML chỉnh sửa](diagrams/uml/use-cases.puml), [hướng dẫn sơ đồ](diagrams/uml/README.md): actor, luồng chính/thay thế/ngoại lệ và Gherkin dự thảo.
-6. [Role & Permission Matrix](docs/04-requirements-specification/ROLE_PERMISSION_MATRIX.md), [Review P04-03](docs/project-control/REVIEW_P04_03.md): phạm vi quyền, kiểm đã chạy và giới hạn.
+5. [27 Use Case Specifications](docs/04-requirements-specification/use-cases/README.md), [nguồn UML chỉnh sửa](diagrams/uml/use-cases.puml), [hướng dẫn sơ đồ](diagrams/uml/README.md): actor, luồng chính/thay thế/ngoại lệ và Gherkin dự thảo.
+6. [Role & Permission Matrix](docs/04-requirements-specification/ROLE_PERMISSION_MATRIX.md), [Review P04-04](docs/project-control/REVIEW_P04_04.md): phạm vi quyền, kiểm đã chạy và giới hạn.
 
 [Xem Use Case Diagram SVG](diagrams/uml/use-cases.svg) · [PNG](diagrams/uml/use-cases.png)
 
 
-Bổ sung UML theo mẫu người dùng sau P04-03: [Activity checkout](diagrams/uml/activity/README.md) gồm hai swimlane và toàn bộ nút dừng/kết thúc ở System; [Sequence lịch sử nhập](diagrams/uml/sequence/README.md) gồm một Quản lý + hai Boundary + một Control + một Entity. Use Case chính chuyển thành tổng quan toàn phạm vi có nhãn Planned, vẫn giữ [bản chi tiết13 UC](diagrams/uml/use-cases-details.svg). [Review và giới hạn](docs/project-control/REVIEW_UML_STYLES.md). Các ví dụ này chưa hoàn tất Phase6 hoặc đặc tả UC vận hành.
+Bổ sung UML theo mẫu người dùng sau P04-03: [Activity checkout](diagrams/uml/activity/README.md) gồm hai swimlane và toàn bộ nút dừng/kết thúc ở System; [Sequence lịch sử nhập](diagrams/uml/sequence/README.md) gồm một Quản lý + hai Boundary + một Control + một Entity. Use Case chính chuyển thành tổng quan toàn phạm vi có nhãn Planned, vẫn giữ [bản chi tiết13 UC](diagrams/uml/use-cases-details.svg). [Review và giới hạn](docs/project-control/REVIEW_UML_STYLES.md). UC vận hành đã bổ sung ở P04-04; các ví dụ UML chưa hoàn tất toàn Phase6.
 
 ## Phân quyền tách biệt với Admin
 
@@ -72,4 +72,6 @@ Server phải kiểm role/capability, ownership/phân công, field, mốc, bản
 
 `docs/` chứa hồ sơ nghiệp vụ/đặc tả/review; `diagrams/` chứa nguồn sơ đồ và hình xem; `scripts/` là công cụ tạo/kiểm tài liệu, **chưa phải ứng dụng MODEVA**. Chỉnh CSV/JSON nguồn rồi sinh lại view theo hướng dẫn trong register/review. Toàn bộ nguồn/phỏng vấn cũ được giữ trong Git.
 
-Phần tiếp theo khi được giao là **P04-04**: các UC kho, sản phẩm, vận hành đơn, hủy, đổi trả, khuyến mãi, báo cáo, phân quyền và POS. Những phần thiết kế/review sau còn Planned; code ứng dụng bắt đầu sau Requirement Review Gate Phase 8 theo trình tự gốc. Mỗi nhóm hoàn thành đã kiểm được commit/push riêng.
+Phần tiếp theo khi được giao là **P04-05**: User Stories khách hàng và Gherkin tập trung hành trình web core. Những phần thiết kế/review sau còn Planned; code ứng dụng bắt đầu sau Requirement Review Gate Phase 8 theo trình tự gốc. Mỗi nhóm hoàn thành đã kiểm được commit/push riêng.
+
+Để sớm tới thiết kế web core, hoãn UC chi tiết cho wishlist, NCC/đơn mua, cảnh báo tồn, review và thông báo tự động.5 FR nguồn vẫn trong catalogue/SRS/FRD, không xóa chức năng hoặc đổi release. P04-04 thêm42 scenario Gherkin dự thảo (lũy kế81), chưa phải test sản phẩm đã chạy.

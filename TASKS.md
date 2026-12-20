@@ -168,7 +168,7 @@ Bản ghi review/README/trạng thái là nhóm riêng sau hai nhóm nghiệp v�
 
 ## Phần sau P04-03
 
-- [ ] P04-04 khi được giao: ít nhất12 UC vận hành tiếp theo từUC-014, bao phủ kho/sản phẩm/đơn/hủy/đổi trả/khuyến mãi/báo cáo/phân quyền/POS và thêm nếu25 chưa đủ coverage; cập nhật diagram theo prompt18.
+- [x] P04-04 hoàn thành theo phạm vi ưu tiên user điều chỉnh:14 UC mới/27 tổng,31 core FR có trace,5 UC ngoài core hoãn rõ; xem mục mới nhất phía dưới.
 - [ ] Các phần sau chỉ mở khi chủ dự án yêu cầu; full scope/mô phỏng và chưa code trước gate8.
 
 ## Bổ sung UML theo mẫu người dùng sau P04-03
@@ -177,4 +177,13 @@ Bản ghi review/README/trạng thái là nhóm riêng sau hai nhóm nghiệp v�
 - [x] Activity checkout hai swimlane,22 node/22 edge; push338b9ac. Chỉnh4 final sang System và guard regression theo user; push5201b1a.
 - [x] Sequence lịch sử nhập đúng1 Quản lý+4 cột BCE/25 message/guards; push49fb850. Các nhóm đã kiểm/mở PNG và đối chiếu local/remote.
 - [x] Review/README/navigation/tiến độ,3 negative guard, source preservation và source-output checks; nhóm cuối commit/push sau kiểm, mã tra Git log/remote.
-- [ ] P04-04 và phần Phase6 đầy đủ giữ Planned đến khi được giao, không tự cấp UC vận hành từ tên sơ đồ mẫu.
+- [x] P04-04 đã được giao và hoàn thành ở mục bên dưới; bộ Phase6 đầy đủ vẫn Planned.
+
+## P04-04 — Hoàn thành theo phạm vi ưu tiên thiết kế core
+
+- [x] A UC-014…017, hỗ trợ Carrier mock/27 allocation/deferred list/validators: kiểm/push66a1689, local-remote khớp.
+- [x] B UC-018…021 đổi trả/hoàn/nhận/kiểm kê: kiểm/push61def60, local-remote khớp.
+- [x] C UC-022…027 promotion/đối soát/report/quyền/POS/tranh lệch: kiểm/pushb5107ac, local-remote khớp.
+- [x] D diagram27 mapping/README/review/ID allocation/tracking; kiểm source/view/core coverage/preservation/local links, mở PNG. Commit/push riêng sau kiểm, mã tra Git log/remote.
+- [ ] UC chi tiết cho034/035/036/038/039 hoãn theo yêu cầu tốc độ; giữ FRD/SRS/catalogue/full scope, không gọi đã đặc tả.
+- [ ] P04-05 khi được giao:20 User Stories khách/AC Gherkin, tập trung core, đủ trace và không lặp. Chưa code hoặc mở phần đó.

@@ -1,6 +1,6 @@
 # Tiến độ MODEVA
 
-Ngày cập nhật: 2026-12-20. **P04-04 có27 UC, đang cập nhật diagram/review**. A66a1689/B61def60 đã push/local-remote khớp; C022…027 khuyến mãi/đối soát/report/quyền/POS/tranh lệch đã kiểm trước push. Bao phủ31 FR core,5 UC ngoài core hoãn rõ; mô phỏng/Draft, chưa code hoặc P04-05.
+Ngày cập nhật: 2026-12-20. **P04-04 hoàn thành theo phạm vi ưu tiên thiết kế core** (DEC-072/073):27 UC gồm14 mới,31/31 FR core và36/41 FR tổng được trace; hoãn UC chi tiết của5 FR ngoài core, giữ source/release. A66a1689/B61def60/Cb5107ac đã push/local-remote khớp. Nhóm cuối UML/README/review/handoff commit/push sau kiểm. Mô phỏng/Draft, chưa P04-05/code/deploy.
 
 Đã soạn Overview, Problem Statement và Business Objectives: 9 vấn đề PB liên kết 9 BO; các baseline được ghi rõ là giả định chưa đo. Đã tham khảo tài liệu chính thức Shopify về biến thể/trạng thái tồn và GHN về giao hàng–thu hộ–đối soát; không dùng các nguồn đó để chứng minh tỷ lệ lỗi hoặc hiệu quả của MODEVA.
 
@@ -197,3 +197,11 @@ UC/diagram pipelines,4 negative guards trong bộ nhớ, catalogue/5 P04-02 view
 A4ce6258/B338b9ac/sửa5201b1a/C49fb850 kiểm/push riêng và local/remote khớp; D review/README/tracking commit sau kiểm, mã tra Git log/remote tránh self-reference.3 negative guard trong bộ nhớ Passed (final sai lane, actor thứ2, actor gọi Entity); các renderer/source checks Passed. Toàn bộ nguồn ASM/Phase1/2/3/BPMN/context/master/catalogue/P04-01/02 và13 UC definitions giữ nguyên so36f6f1b. Không công bố ảnh/PDF mẫu người dùng; chỉ áp dụng phong cách vào nội dung MODEVA mô phỏng.
 
 Kiểm Markdown/local links/anchors/UTF-8/unique business IDs/limited secret patterns: Passed113 Markdown/73 business Document ID duy nhất/6816 local links và explicit anchors. PlantUML compile/Draw.io editor/product/permission/UAT/gate8 Not Run; Activity/Sequence là ví dụ người dùng yêu cầu riêng, không toàn Phase6 hoặc P04-04.80 yêu cầu/24 OQ8 partial/16 Open không đổi; chưa code/deploy, policy/threshold chưa tự baseline.
+
+## P04-04 — Đủ đầu ra theo phạm vi ưu tiên điều chỉnh
+
+User yêu cầu đẩy nhanh và bỏ qua phần chưa cần để tới thiết kế web. Đã giữ toàn bộ UC core/quyền/ngoại lệ và hoãn riêng5 UC chi tiết ngoài core034/035/036/038/039, không xóa FR/đổi release. A66a1689 thêm014…017, B61def60 thêm018…021, Cb5107ac thêm022…027; mỗi nhóm kiểm/push và đối chiếu main.14 UC mới đủ16 trường/56 main steps/28 alternative/28 exception/42 rule cục bộ/42 Gherkin; lũy kế27 UC/120 main/54 alternative/54 exception/81 rule/81 Gherkin, không số feature hoặc test Passed.
+
+[Review P04-04](docs/project-control/REVIEW_P04_04.md) ghi31/31 core FR,36/41 FR tổng và5 hoãn đúng ngoài core.13 UC đầu giữ nguyên record/file; ASM/Phase1/2/3/BPMN/context/Activity/Sequence/catalogue/BRD/MVP/SRS/FRD/data/CRUD/permission và JSON cũ không đổi so0d92e2f. ID_CONVENTIONS cập nhật phân bổ001…027; register và diagram có mapping/phần hoãn. UML giữ mẫu một boundary/actor hai bên/Admin technical riêng; bản13 UC khách chỉ sửa caption chuyển phần. Không vẽ lại Activity/Sequence hoặc chạy Modeler/XSD khi không thay nguồn.
+
+D diagram/README/review/tracking/handoff được commit/push sau source/view/link/diff check và mở PNG. Kiểm cuối Passed128 Markdown/87 business Document ID duy nhất/7994 local links và explicit anchors. Product/permission/race/idempotency/exporter/restore/UAT/gate8 và PlantUML/Draw.io engines Not Run; nguồn chính sách/80 yêu cầu/24 OQ không tự Approved hoặc đóng. NFR010/011 quantitative acceptance giữ Blocked. Dừng sau P04-04 theo ưu tiên mới; tiếp P04-05 core User Stories/AC khi được giao để tiến tới thiết kế web, chưa làm phần đó.

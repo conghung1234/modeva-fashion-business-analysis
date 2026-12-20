@@ -290,6 +290,6 @@
 <line x1="190" y1="2335" x2="218" y2="2367" stroke="#142d43" stroke-width="2"/>
 <text x="190" y="2393" font-family="Segoe UI, sans-serif" font-size="22" font-weight="700" text-anchor="middle" dominant-baseline="central" fill="#142d43">Warehouse Staff</text>
 </g>
-<text x="950" y="2450" font-family="Segoe UI, sans-serif" font-size="21" font-weight="400" text-anchor="middle" dominant-baseline="central" fill="#142d43">Quyền chi tiết theo matrix6 role; vận hành đơn/kho/POS/fullscope tiếp theo còn Planned cho P04-04.</text>
+<text x="950" y="2450" font-family="Segoe UI, sans-serif" font-size="21" font-weight="400" text-anchor="middle" dominant-baseline="central" fill="#142d43">Quyền theo matrix6 role; UC-014…027 vận hành có trong register. Bản này chỉ chi tiết nhóm khách001…013.</text>
 <text x="950" y="2487" font-family="Segoe UI, sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central" fill="#142d43">System handler ở trong boundary. Không include/extend hoặc generalization được suy từ các bước tuần tự.</text>
 </svg>

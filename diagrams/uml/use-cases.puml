@@ -11,32 +11,32 @@ actor "Store Manager" as a4
 actor "Admin" as a5
 actor "Payment mock" as a6
 rectangle "Hệ thống MODEVA" {
-usecase "Xác thực và quản lý phiên" as G01
-usecase "Quản lý hồ sơ khách" as G02
-usecase "Tra cứu và chọn sản phẩm" as G03
-usecase "Quản lý giỏ theo SKU" as G04
-usecase "Xem giá và xét ưu đãi" as G05
-usecase "Checkout và tạo đơn" as G06
-usecase "Thanh toán online mock" as G07
-usecase "Xem và theo dõi đơn" as G08
-usecase "Yêu cầu hỗ trợ đơn hàng" as G09
-usecase "Quản lý yêu thích" as G10
-usecase "Đánh giá sản phẩm đã mua" as G11
-usecase "Bán hàng tại quầy (POS)" as G12
-usecase "Tiếp nhận và xử lý đơn" as G13
-usecase "Quản lý sản phẩm, media" as G14
-usecase "Nhận và kiểm hàng" as G15
-usecase "Kiểm kê, đề nghị điều chỉnh" as G16
-usecase "Chuẩn bị và bàn giao hàng" as G17
-usecase "Quản lý chương trình ưu đãi" as G18
-usecase "Duyệt hoàn / điều chỉnh tồn" as G19
-usecase "Đối soát tiền, COD và hoàn" as G20
-usecase "Quản lý NCC và đơn mua" as G21
-usecase "Báo cáo, dashboard, xuất file" as G22
-usecase "Quản trị tài khoản, tập quyền" as G23
-usecase "Tra audit và lịch sử nguồn" as G24
-usecase "Theo dõi cảnh báo tồn thấp" as G25
-usecase "Công bố, kiểm duyệt nội dung\nvà cấu hình thông báo" as G26
+usecase "Xác thực và quản lý phiên\nUC-001,002,003" as G01
+usecase "Quản lý hồ sơ khách\nUC-004,015" as G02
+usecase "Tra cứu và chọn sản phẩm\nUC-005,006,007,014 · hoãn FR-038" as G03
+usecase "Quản lý giỏ theo SKU\nUC-008" as G04
+usecase "Xem giá và xét ưu đãi\nUC-009,022" as G05
+usecase "Checkout và tạo đơn\nUC-010,015,026" as G06
+usecase "Thanh toán online mock\nUC-011" as G07
+usecase "Xem và theo dõi đơn\nUC-012,013,015,016" as G08
+usecase "Yêu cầu hỗ trợ đơn hàng\nUC-017,018,019,027" as G09
+usecase "Quản lý yêu thích\nHoãn UC chi tiết theo ưu tiên core" as G10
+usecase "Đánh giá sản phẩm đã mua\nHoãn UC chi tiết theo ưu tiên core" as G11
+usecase "Bán hàng tại quầy (POS)\nUC-026" as G12
+usecase "Tiếp nhận và xử lý đơn\nUC-015" as G13
+usecase "Quản lý sản phẩm, media\nUC-014" as G14
+usecase "Nhận và kiểm hàng\nUC-018,020" as G15
+usecase "Kiểm kê, đề nghị điều chỉnh\nUC-021" as G16
+usecase "Chuẩn bị và bàn giao hàng\nUC-016,026" as G17
+usecase "Quản lý chương trình ưu đãi\nUC-022" as G18
+usecase "Duyệt hoàn / điều chỉnh tồn\nUC-019,021" as G19
+usecase "Đối soát tiền, COD và hoàn\nUC-019,023" as G20
+usecase "Quản lý NCC và đơn mua\nHoãn UC chi tiết theo ưu tiên core" as G21
+usecase "Báo cáo, dashboard, xuất file\nUC-024" as G22
+usecase "Quản trị tài khoản, tập quyền\nUC-025" as G23
+usecase "Tra audit và lịch sử nguồn\nUC-020,021,023,025" as G24
+usecase "Theo dõi cảnh báo tồn thấp\nHoãn UC chi tiết theo ưu tiên core" as G25
+usecase "Công bố, kiểm duyệt nội dung\nvà cấu hình thông báo\nUC-014 · hoãn FR-038,039" as G26
 }
 a0 -- G01
 a1 -- G01
