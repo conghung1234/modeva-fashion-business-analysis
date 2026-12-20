@@ -46,3 +46,7 @@ Checker mặc định yêu cầu evidence editor còn khớp và đủ SVG/PNG. 
 [Bootstrap P03-03](../../scripts/build_bpmn_p03_03.py) dùng lại Model tài liệu P03-02, chỉ tạo PROC-004…006; dùng `--process PROC-004` tương tự các lệnh trên. Không rebuild PROC-001…003. Modeler/checker đã nhận ID001…006; khi không truyền process sẽ kiểm các cặp đã tồn tại trong phạm vi đó, chưa giả các file Planned. PowerShell schema kiểm mọi file khớp đường dẫn. Để kiểm toàn lượt P03-03, dùng lần lượt004/005/006 sau khi đủ ba cặp. Quy trình thanh toán có thể có thêm pool nguồn thu mock; checker yêu cầu đúng một process nội bộ, các pool khác black-box và message khác pool.
 
 Các nguồn và giới hạn phiên bản/cache giữ nguyên P03-02; P03-03 bổ sung ba cặp và kiểm participant ngoài shop, không tải mới/chọn thư viện ứng dụng. Sau khi chỉnh file XML, chạy lại schema/editor export/checker và review hình cho đúng cặp; không sửa báo cáo evidence bằng tay.
+
+## Mở rộng P03-04
+
+[Bootstrap P03-04](../../scripts/build_bpmn_p03_04.py) chỉ tạo các quy trình007…009 được bổ sung theo từng nhóm, giữ file có sẵn trừ khi dùng --force rõ ràng. Chạy tương tự với `--process PROC-007`. Modeler/checker nhận001…009 và kiểm các cặp đã có; chưa coi Planned là hiện vật hoàn thành. Không rebuild các cặp001…006 để kiểm. Dùng cùng cache/pin/provenance và giới hạn XSD ở trên; chưa chọn thư viện/runtime ứng dụng.

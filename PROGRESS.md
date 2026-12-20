@@ -1,6 +1,6 @@
 # Tiến độ MODEVA
 
-Ngày cập nhật: 2026-12-19. **Phase 1, Phase 2, P03-01…03 đủ đầu ra/review nội bộ; P03-04 chưa bắt đầu.** Tiếp tục công bố đầy đủ theo prompt ban đầu, ghi rõ dữ liệu mô phỏng. Đây không phải phê duyệt khách hàng thật hoặc đủ điều kiện code trước gate Phase 8.
+Ngày cập nhật: 2026-12-20. **Phase 1, Phase 2, P03-01…03 đủ đầu ra/review nội bộ; P03-04 đang thực hiện.** Tiếp tục công bố đầy đủ theo prompt ban đầu, ghi rõ dữ liệu mô phỏng. Đây không phải phê duyệt khách hàng thật hoặc đủ điều kiện code trước gate Phase 8.
 
 Đã soạn Overview, Problem Statement và Business Objectives: 9 vấn đề PB liên kết 9 BO; các baseline được ghi rõ là giả định chưa đo. Đã tham khảo tài liệu chính thức Shopify về biến thể/trạng thái tồn và GHN về giao hàng–thu hộ–đối soát; không dùng các nguồn đó để chứng minh tỷ lệ lỗi hoặc hiệu quả của MODEVA.
 
@@ -129,3 +129,9 @@ Nhóm C: PROC-006 có AS-IS/TO-BE,14 nhóm trường và12 tình huống về qu
 Nhóm D: [Review P03-03](docs/project-control/REVIEW_P03_03.md) đối chiếu6 XML/12 preview/3 mô tả/34 tình huống,14 nhóm trường, trace/ngữ nghĩa/kiểm tồn và sáu negative guard trong bộ nhớ. Modeler --check/checker tái kiểm toàn12 XML đã có; register/analysis được sinh/kiểm từ JSON0.3, bổ sung actor/trace004…006 từ nguồn có sẵn, không đổi yêu cầu/giả định/BO/OQ. Đồng bộ README/Plan/TASKS/NEXT_STEPS và tooling; nhóm D commit riêng sau kiểm, mã cuối tra Git log/remote sau push để tránh tự tham chiếu.
 
 P03-03 đủ đầu ra/review nội bộ, lũy kế12/30 BPMN và6/15 mô tả chi tiết,24 preview (SVG/PNG),55 scenario của hai lượt. Phần còn lại PROC-007…015 Planned; P03-04 khi được giao chỉ giữ tồn/đóng gói-giao/hủy. Không có blocker tài liệu để đề xuất phần đó, nhưng TTL/quyền/state matrix/nguồn payment/công thức/24 OQ chưa baseline. Không bắt đầu P03-04, app/workflow execution/UAT/pilot hoặc gate Phase8; các kiểm sản phẩm này Not Run.
+
+## P03-04 — Đang thực hiện
+
+Đầu phiên Git sạch, main local/remote cùng `00c84b43a7d2313d69f22d54dc2ffde44bc98d30`. Đã đọc prompt12/nguồn/giả định/điểm bàn giao; người dùng giao đúng PROC-007…009 và cho phép push từng nhóm đã kiểm. Không thấy AGENTS.md áp dụng qua kiểm đường dẫn tổ tiên và workspace. Chưa P03-05 hoặc code ứng dụng.
+
+Nhóm A: PROC-007 AS-IS/TO-BE, XML/BPMNDI/SVG/PNG/editor evidence và mô tả14 nhóm trường/12 tình huống. Tách tra/giữ/nhả, tranh SKU cuối, từ chối/chưa rõ/gửi lại; mô hình Q/R/A minh họa phân biệt hàng chưa xuất, đã xuất và về chờ kiểm, không nhả rồi nhập hai lần. Chưa đặt TTL/policy hoặc báo transaction test thật. XSD cache, Modeler import-edit-save-reimport/move-undo/roundtrip0 warning và checker đã chạy; mở PNG rà và sửa route xuyên end event trước công bố. Mã nhóm A tra Git sau push; còn008/009 và review.

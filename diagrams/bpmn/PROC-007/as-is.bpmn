@@ -1,0 +1,509 @@
+<?xml version='1.0' encoding='utf-8'?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="PROC007_ASIS_Definitions" targetNamespace="urn:modeva:simulated:processes" exporter="MODEVA document bootstrap" exporterVersion="P03-04 0.1">
+  <bpmn:message id="PROC007_ASIS_Message_Request" name="Yêu cầu / thông tin bổ sung mô phỏng" />
+  <bpmn:message id="PROC007_ASIS_Message_Reply" name="Thông tin / kết quả phù hợp" />
+  <bpmn:process id="PROC007_ASIS_Process" name="PROC-007 AS-IS — Tra / dành / nhả hàng thủ công" isExecutable="false">
+    <bpmn:documentation>MÔ PHỎNG HỌC TẬP. PROC-007 AS-IS — Tra / dành / nhả hàng thủ công. MÔ PHỎNG: bảng/phiếu và hỏi người, chưa khóa tồn số. Tra chưa giữ; ghi dành rời thời điểm đọc có rủi ro hai lời hứa. Nhả chỉ phần chưa xuất có căn cứ; hàng đã xuất cần nhận/kiểm riêng, không cộng lại vì tin hủy. Không chốt TTL hoặc ưu tiên quầy. Không phải ứng dụng hoặc quy trình thực thi; chưa baseline policy/OQ.</bpmn:documentation>
+    <bpmn:laneSet id="PROC007_ASIS_LaneSet">
+      <bpmn:lane id="PROC007_ASIS_Lane_Sales" name="Bán hàng / tư vấn — SH-003">
+        <bpmn:flowNodeRef>PROC007_ASIS_Start</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>PROC007_ASIS_Read</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>PROC007_ASIS_Lookup</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>PROC007_ASIS_Action</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>PROC007_ASIS_Query</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>PROC007_ASIS_Known</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>PROC007_ASIS_View</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>PROC007_ASIS_ViewEnd</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>PROC007_ASIS_Ask</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>PROC007_ASIS_AskEnd</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="PROC007_ASIS_Lane_Warehouse" name="Kho — SH-004">
+        <bpmn:flowNodeRef>PROC007_ASIS_Check</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>PROC007_ASIS_Enough</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>PROC007_ASIS_Mark</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>PROC007_ASIS_Reply</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>PROC007_ASIS_End</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>PROC007_ASIS_Short</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>PROC007_ASIS_ShortEnd</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="PROC007_ASIS_Lane_Ops" name="Kho / ORD đối chiếu — SH-004 / SH-005">
+        <bpmn:flowNodeRef>PROC007_ASIS_Review</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>PROC007_ASIS_ReleaseOK</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>PROC007_ASIS_Release</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>PROC007_ASIS_RelReply</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>PROC007_ASIS_RelEnd</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>PROC007_ASIS_Hold</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>PROC007_ASIS_HoldEnd</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>PROC007_ASIS_Bad</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>PROC007_ASIS_BadEnd</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="PROC007_ASIS_Start" name="Có yêu cầu SKU / giữ / nhả">
+      <bpmn:documentation>PROC-007 as-is; mô phỏng. Tác vụ/điều kiện nghiệp vụ Proposed khi TO-BE, không phải bằng chứng thực thi.</bpmn:documentation>
+      <bpmn:outgoing>PROC007_ASIS_Flow_01</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="PROC007_ASIS_Start_Message" messageRef="PROC007_ASIS_Message_Request" />
+    </bpmn:startEvent>
+    <bpmn:manualTask id="PROC007_ASIS_Read" name="Đọc SKU / lượng / phiếu nguồn">
+      <bpmn:documentation>PROC-007 as-is; mô phỏng. Tác vụ/điều kiện nghiệp vụ Proposed khi TO-BE, không phải bằng chứng thực thi.</bpmn:documentation>
+      <bpmn:incoming>PROC007_ASIS_Flow_01</bpmn:incoming>
+      <bpmn:outgoing>PROC007_ASIS_Flow_02</bpmn:outgoing>
+    </bpmn:manualTask>
+    <bpmn:manualTask id="PROC007_ASIS_Lookup" name="Đối chiếu phiếu và tác động đã ghi">
+      <bpmn:documentation>PROC-007 as-is; mô phỏng. Tác vụ/điều kiện nghiệp vụ Proposed khi TO-BE, không phải bằng chứng thực thi.</bpmn:documentation>
+      <bpmn:incoming>PROC007_ASIS_Flow_02</bpmn:incoming>
+      <bpmn:outgoing>PROC007_ASIS_Flow_03</bpmn:outgoing>
+    </bpmn:manualTask>
+    <bpmn:exclusiveGateway id="PROC007_ASIS_Action" name="Loại việc đủ thông tin?" default="PROC007_ASIS_Flow_19" gatewayDirection="Diverging">
+      <bpmn:documentation>PROC-007 as-is; mô phỏng. Tác vụ/điều kiện nghiệp vụ Proposed khi TO-BE, không phải bằng chứng thực thi.</bpmn:documentation>
+      <bpmn:incoming>PROC007_ASIS_Flow_03</bpmn:incoming>
+      <bpmn:outgoing>PROC007_ASIS_Flow_16</bpmn:outgoing>
+      <bpmn:outgoing>PROC007_ASIS_Flow_17</bpmn:outgoing>
+      <bpmn:outgoing>PROC007_ASIS_Flow_18</bpmn:outgoing>
+      <bpmn:outgoing>PROC007_ASIS_Flow_19</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:manualTask id="PROC007_ASIS_Query" name="Tra bảng / hỏi đúng loại lượng">
+      <bpmn:documentation>PROC-007 as-is; mô phỏng. Tác vụ/điều kiện nghiệp vụ Proposed khi TO-BE, không phải bằng chứng thực thi.</bpmn:documentation>
+      <bpmn:incoming>PROC007_ASIS_Flow_16</bpmn:incoming>
+      <bpmn:outgoing>PROC007_ASIS_Flow_04</bpmn:outgoing>
+    </bpmn:manualTask>
+    <bpmn:exclusiveGateway id="PROC007_ASIS_Known" name="Nguồn đã rõ?" default="PROC007_ASIS_Flow_21" gatewayDirection="Diverging">
+      <bpmn:documentation>PROC-007 as-is; mô phỏng. Tác vụ/điều kiện nghiệp vụ Proposed khi TO-BE, không phải bằng chứng thực thi.</bpmn:documentation>
+      <bpmn:incoming>PROC007_ASIS_Flow_04</bpmn:incoming>
+      <bpmn:outgoing>PROC007_ASIS_Flow_20</bpmn:outgoing>
+      <bpmn:outgoing>PROC007_ASIS_Flow_21</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:sendTask id="PROC007_ASIS_View" name="Báo lượng dự kiến, chưa hứa giữ">
+      <bpmn:documentation>PROC-007 as-is; mô phỏng. Tác vụ/điều kiện nghiệp vụ Proposed khi TO-BE, không phải bằng chứng thực thi.</bpmn:documentation>
+      <bpmn:incoming>PROC007_ASIS_Flow_20</bpmn:incoming>
+      <bpmn:outgoing>PROC007_ASIS_Flow_05</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:endEvent id="PROC007_ASIS_ViewEnd" name="Chỉ tra thông tin">
+      <bpmn:documentation>PROC-007 as-is; mô phỏng. Tác vụ/điều kiện nghiệp vụ Proposed khi TO-BE, không phải bằng chứng thực thi.</bpmn:documentation>
+      <bpmn:incoming>PROC007_ASIS_Flow_05</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sendTask id="PROC007_ASIS_Ask" name="Hỏi / kiểm thêm, chưa kết luận">
+      <bpmn:documentation>PROC-007 as-is; mô phỏng. Tác vụ/điều kiện nghiệp vụ Proposed khi TO-BE, không phải bằng chứng thực thi.</bpmn:documentation>
+      <bpmn:incoming>PROC007_ASIS_Flow_21</bpmn:incoming>
+      <bpmn:outgoing>PROC007_ASIS_Flow_06</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:endEvent id="PROC007_ASIS_AskEnd" name="Chưa rõ lượng">
+      <bpmn:documentation>PROC-007 as-is; mô phỏng. Tác vụ/điều kiện nghiệp vụ Proposed khi TO-BE, không phải bằng chứng thực thi.</bpmn:documentation>
+      <bpmn:incoming>PROC007_ASIS_Flow_06</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:manualTask id="PROC007_ASIS_Check" name="Kiểm đúng SKU / phần đã dành">
+      <bpmn:documentation>PROC-007 as-is; mô phỏng. Tác vụ/điều kiện nghiệp vụ Proposed khi TO-BE, không phải bằng chứng thực thi.</bpmn:documentation>
+      <bpmn:incoming>PROC007_ASIS_Flow_17</bpmn:incoming>
+      <bpmn:outgoing>PROC007_ASIS_Flow_07</bpmn:outgoing>
+    </bpmn:manualTask>
+    <bpmn:exclusiveGateway id="PROC007_ASIS_Enough" name="Đủ và chưa ghi giữ cùng việc?" default="PROC007_ASIS_Flow_23" gatewayDirection="Diverging">
+      <bpmn:documentation>PROC-007 as-is; mô phỏng. Tác vụ/điều kiện nghiệp vụ Proposed khi TO-BE, không phải bằng chứng thực thi.</bpmn:documentation>
+      <bpmn:incoming>PROC007_ASIS_Flow_07</bpmn:incoming>
+      <bpmn:outgoing>PROC007_ASIS_Flow_22</bpmn:outgoing>
+      <bpmn:outgoing>PROC007_ASIS_Flow_23</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:manualTask id="PROC007_ASIS_Mark" name="Ghi phần dành theo phiếu / đơn">
+      <bpmn:documentation>PROC-007 as-is; mô phỏng. Tác vụ/điều kiện nghiệp vụ Proposed khi TO-BE, không phải bằng chứng thực thi.</bpmn:documentation>
+      <bpmn:incoming>PROC007_ASIS_Flow_22</bpmn:incoming>
+      <bpmn:outgoing>PROC007_ASIS_Flow_08</bpmn:outgoing>
+    </bpmn:manualTask>
+    <bpmn:sendTask id="PROC007_ASIS_Reply" name="Báo kết quả ghi thủ công">
+      <bpmn:documentation>PROC-007 as-is; mô phỏng. Tác vụ/điều kiện nghiệp vụ Proposed khi TO-BE, không phải bằng chứng thực thi.</bpmn:documentation>
+      <bpmn:incoming>PROC007_ASIS_Flow_08</bpmn:incoming>
+      <bpmn:outgoing>PROC007_ASIS_Flow_09</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:endEvent id="PROC007_ASIS_End" name="Đã ghi phần dành">
+      <bpmn:documentation>PROC-007 as-is; mô phỏng. Tác vụ/điều kiện nghiệp vụ Proposed khi TO-BE, không phải bằng chứng thực thi.</bpmn:documentation>
+      <bpmn:incoming>PROC007_ASIS_Flow_09</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sendTask id="PROC007_ASIS_Short" name="Báo kết quả cũ / thiếu / chưa rõ">
+      <bpmn:documentation>PROC-007 as-is; mô phỏng. Tác vụ/điều kiện nghiệp vụ Proposed khi TO-BE, không phải bằng chứng thực thi.</bpmn:documentation>
+      <bpmn:incoming>PROC007_ASIS_Flow_23</bpmn:incoming>
+      <bpmn:outgoing>PROC007_ASIS_Flow_10</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:endEvent id="PROC007_ASIS_ShortEnd" name="Không ghi giữ thêm">
+      <bpmn:documentation>PROC-007 as-is; mô phỏng. Tác vụ/điều kiện nghiệp vụ Proposed khi TO-BE, không phải bằng chứng thực thi.</bpmn:documentation>
+      <bpmn:incoming>PROC007_ASIS_Flow_10</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:manualTask id="PROC007_ASIS_Review" name="Đối chiếu căn cứ nhả và vị trí hàng">
+      <bpmn:documentation>PROC-007 as-is; mô phỏng. Tác vụ/điều kiện nghiệp vụ Proposed khi TO-BE, không phải bằng chứng thực thi.</bpmn:documentation>
+      <bpmn:incoming>PROC007_ASIS_Flow_18</bpmn:incoming>
+      <bpmn:outgoing>PROC007_ASIS_Flow_11</bpmn:outgoing>
+    </bpmn:manualTask>
+    <bpmn:exclusiveGateway id="PROC007_ASIS_ReleaseOK" name="Đúng phần chưa xuất, chưa nhả?" default="PROC007_ASIS_Flow_25" gatewayDirection="Diverging">
+      <bpmn:documentation>PROC-007 as-is; mô phỏng. Tác vụ/điều kiện nghiệp vụ Proposed khi TO-BE, không phải bằng chứng thực thi.</bpmn:documentation>
+      <bpmn:incoming>PROC007_ASIS_Flow_11</bpmn:incoming>
+      <bpmn:outgoing>PROC007_ASIS_Flow_24</bpmn:outgoing>
+      <bpmn:outgoing>PROC007_ASIS_Flow_25</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:manualTask id="PROC007_ASIS_Release" name="Ghi nhả phần dành có căn cứ">
+      <bpmn:documentation>PROC-007 as-is; mô phỏng. Tác vụ/điều kiện nghiệp vụ Proposed khi TO-BE, không phải bằng chứng thực thi.</bpmn:documentation>
+      <bpmn:incoming>PROC007_ASIS_Flow_24</bpmn:incoming>
+      <bpmn:outgoing>PROC007_ASIS_Flow_12</bpmn:outgoing>
+    </bpmn:manualTask>
+    <bpmn:sendTask id="PROC007_ASIS_RelReply" name="Báo nhả theo phiếu, không nhập hàng">
+      <bpmn:documentation>PROC-007 as-is; mô phỏng. Tác vụ/điều kiện nghiệp vụ Proposed khi TO-BE, không phải bằng chứng thực thi.</bpmn:documentation>
+      <bpmn:incoming>PROC007_ASIS_Flow_12</bpmn:incoming>
+      <bpmn:outgoing>PROC007_ASIS_Flow_13</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:endEvent id="PROC007_ASIS_RelEnd" name="Nhả giữ thủ công">
+      <bpmn:documentation>PROC-007 as-is; mô phỏng. Tác vụ/điều kiện nghiệp vụ Proposed khi TO-BE, không phải bằng chứng thực thi.</bpmn:documentation>
+      <bpmn:incoming>PROC007_ASIS_Flow_13</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:manualTask id="PROC007_ASIS_Hold" name="Tra việc cũ / chờ kiểm nhận riêng">
+      <bpmn:documentation>PROC-007 as-is; mô phỏng. Tác vụ/điều kiện nghiệp vụ Proposed khi TO-BE, không phải bằng chứng thực thi.</bpmn:documentation>
+      <bpmn:incoming>PROC007_ASIS_Flow_25</bpmn:incoming>
+      <bpmn:outgoing>PROC007_ASIS_Flow_14</bpmn:outgoing>
+    </bpmn:manualTask>
+    <bpmn:endEvent id="PROC007_ASIS_HoldEnd" name="Không cộng lượng tùy ý">
+      <bpmn:documentation>PROC-007 as-is; mô phỏng. Tác vụ/điều kiện nghiệp vụ Proposed khi TO-BE, không phải bằng chứng thực thi.</bpmn:documentation>
+      <bpmn:incoming>PROC007_ASIS_Flow_14</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:manualTask id="PROC007_ASIS_Bad" name="Ghi thiếu thông tin / việc cần kiểm">
+      <bpmn:documentation>PROC-007 as-is; mô phỏng. Tác vụ/điều kiện nghiệp vụ Proposed khi TO-BE, không phải bằng chứng thực thi.</bpmn:documentation>
+      <bpmn:incoming>PROC007_ASIS_Flow_19</bpmn:incoming>
+      <bpmn:outgoing>PROC007_ASIS_Flow_15</bpmn:outgoing>
+    </bpmn:manualTask>
+    <bpmn:endEvent id="PROC007_ASIS_BadEnd" name="Chưa áp tác động">
+      <bpmn:documentation>PROC-007 as-is; mô phỏng. Tác vụ/điều kiện nghiệp vụ Proposed khi TO-BE, không phải bằng chứng thực thi.</bpmn:documentation>
+      <bpmn:incoming>PROC007_ASIS_Flow_15</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="PROC007_ASIS_Flow_01" sourceRef="PROC007_ASIS_Start" targetRef="PROC007_ASIS_Read" />
+    <bpmn:sequenceFlow id="PROC007_ASIS_Flow_02" sourceRef="PROC007_ASIS_Read" targetRef="PROC007_ASIS_Lookup" />
+    <bpmn:sequenceFlow id="PROC007_ASIS_Flow_03" sourceRef="PROC007_ASIS_Lookup" targetRef="PROC007_ASIS_Action" />
+    <bpmn:sequenceFlow id="PROC007_ASIS_Flow_04" sourceRef="PROC007_ASIS_Query" targetRef="PROC007_ASIS_Known" />
+    <bpmn:sequenceFlow id="PROC007_ASIS_Flow_05" sourceRef="PROC007_ASIS_View" targetRef="PROC007_ASIS_ViewEnd" />
+    <bpmn:sequenceFlow id="PROC007_ASIS_Flow_06" sourceRef="PROC007_ASIS_Ask" targetRef="PROC007_ASIS_AskEnd" />
+    <bpmn:sequenceFlow id="PROC007_ASIS_Flow_07" sourceRef="PROC007_ASIS_Check" targetRef="PROC007_ASIS_Enough" />
+    <bpmn:sequenceFlow id="PROC007_ASIS_Flow_08" sourceRef="PROC007_ASIS_Mark" targetRef="PROC007_ASIS_Reply" />
+    <bpmn:sequenceFlow id="PROC007_ASIS_Flow_09" sourceRef="PROC007_ASIS_Reply" targetRef="PROC007_ASIS_End" />
+    <bpmn:sequenceFlow id="PROC007_ASIS_Flow_10" sourceRef="PROC007_ASIS_Short" targetRef="PROC007_ASIS_ShortEnd" />
+    <bpmn:sequenceFlow id="PROC007_ASIS_Flow_11" sourceRef="PROC007_ASIS_Review" targetRef="PROC007_ASIS_ReleaseOK" />
+    <bpmn:sequenceFlow id="PROC007_ASIS_Flow_12" sourceRef="PROC007_ASIS_Release" targetRef="PROC007_ASIS_RelReply" />
+    <bpmn:sequenceFlow id="PROC007_ASIS_Flow_13" sourceRef="PROC007_ASIS_RelReply" targetRef="PROC007_ASIS_RelEnd" />
+    <bpmn:sequenceFlow id="PROC007_ASIS_Flow_14" sourceRef="PROC007_ASIS_Hold" targetRef="PROC007_ASIS_HoldEnd" />
+    <bpmn:sequenceFlow id="PROC007_ASIS_Flow_15" sourceRef="PROC007_ASIS_Bad" targetRef="PROC007_ASIS_BadEnd" />
+    <bpmn:sequenceFlow id="PROC007_ASIS_Flow_16" sourceRef="PROC007_ASIS_Action" targetRef="PROC007_ASIS_Query" name="Tra">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression" language="urn:modeva:proposed-business-condition">Tra</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="PROC007_ASIS_Flow_17" sourceRef="PROC007_ASIS_Action" targetRef="PROC007_ASIS_Check" name="Giữ">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression" language="urn:modeva:proposed-business-condition">Giữ</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="PROC007_ASIS_Flow_18" sourceRef="PROC007_ASIS_Action" targetRef="PROC007_ASIS_Review" name="Nhả">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression" language="urn:modeva:proposed-business-condition">Nhả</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="PROC007_ASIS_Flow_19" sourceRef="PROC007_ASIS_Action" targetRef="PROC007_ASIS_Bad" name="Khác / thiếu" />
+    <bpmn:sequenceFlow id="PROC007_ASIS_Flow_20" sourceRef="PROC007_ASIS_Known" targetRef="PROC007_ASIS_View" name="Đã rõ">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression" language="urn:modeva:proposed-business-condition">Đã rõ</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="PROC007_ASIS_Flow_21" sourceRef="PROC007_ASIS_Known" targetRef="PROC007_ASIS_Ask" name="Chưa rõ" />
+    <bpmn:sequenceFlow id="PROC007_ASIS_Flow_22" sourceRef="PROC007_ASIS_Enough" targetRef="PROC007_ASIS_Mark" name="Đủ căn cứ">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression" language="urn:modeva:proposed-business-condition">Đủ căn cứ</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="PROC007_ASIS_Flow_23" sourceRef="PROC007_ASIS_Enough" targetRef="PROC007_ASIS_Short" name="Cũ / thiếu / chưa rõ" />
+    <bpmn:sequenceFlow id="PROC007_ASIS_Flow_24" sourceRef="PROC007_ASIS_ReleaseOK" targetRef="PROC007_ASIS_Release" name="Đủ căn cứ">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression" language="urn:modeva:proposed-business-condition">Đủ căn cứ</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="PROC007_ASIS_Flow_25" sourceRef="PROC007_ASIS_ReleaseOK" targetRef="PROC007_ASIS_Hold" name="Cũ / đã xuất / chưa rõ" />
+    <bpmn:textAnnotation id="PROC007_ASIS_Note_ScopeNote">
+      <bpmn:text>MÔ PHỎNG: bảng/phiếu và hỏi người, chưa khóa tồn số. Tra chưa giữ; ghi dành rời thời điểm đọc có rủi ro hai lời hứa. Nhả chỉ phần chưa xuất có căn cứ; hàng đã xuất cần nhận/kiểm riêng, không cộng lại vì tin hủy. Không chốt TTL hoặc ưu tiên quầy.</bpmn:text>
+    </bpmn:textAnnotation>
+  </bpmn:process>
+  <bpmn:collaboration id="PROC007_ASIS_Collaboration" name="MODEVA — mô phỏng">
+    <bpmn:participant id="PROC007_ASIS_Pool_Customer" name="Khách / bên gửi yêu cầu — black-box mô phỏng" />
+    <bpmn:participant id="PROC007_ASIS_Pool_Shop" name="Shop thủ công — mô phỏng" processRef="PROC007_ASIS_Process" />
+    <bpmn:messageFlow id="PROC007_ASIS_MessageFlow_Request" name="Yêu cầu / dữ liệu bổ sung" sourceRef="PROC007_ASIS_Pool_Customer" targetRef="PROC007_ASIS_Pool_Shop" />
+    <bpmn:messageFlow id="PROC007_ASIS_MessageFlow_Reply" name="Thông tin / kết quả phù hợp" sourceRef="PROC007_ASIS_Pool_Shop" targetRef="PROC007_ASIS_Pool_Customer" />
+    <bpmn:textAnnotation id="PROC007_ASIS_Note_Title">
+      <bpmn:text>PROC-007 AS-IS — Tra / dành / nhả hàng thủ công
+MÔ PHỎNG HỌC TẬP · AS-IS dựng từ nguồn, không thực địa</bpmn:text>
+    </bpmn:textAnnotation>
+  </bpmn:collaboration>
+  <bpmndi:BPMNDiagram id="PROC007_ASIS_Diagram">
+    <bpmndi:BPMNPlane id="PROC007_ASIS_Plane" bpmnElement="PROC007_ASIS_Collaboration">
+      <bpmndi:BPMNShape id="PROC007_ASIS_Pool_Customer_di" bpmnElement="PROC007_ASIS_Pool_Customer" isHorizontal="true">
+        <dc:Bounds x="40" y="100" width="2620" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PROC007_ASIS_Pool_Shop_di" bpmnElement="PROC007_ASIS_Pool_Shop" isHorizontal="true">
+        <dc:Bounds x="40" y="250" width="2620" height="1650" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PROC007_ASIS_Lane_Sales_di" bpmnElement="PROC007_ASIS_Lane_Sales" isHorizontal="true">
+        <dc:Bounds x="70" y="250" width="2590" height="510" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PROC007_ASIS_Lane_Warehouse_di" bpmnElement="PROC007_ASIS_Lane_Warehouse" isHorizontal="true">
+        <dc:Bounds x="70" y="760" width="2590" height="410" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PROC007_ASIS_Lane_Ops_di" bpmnElement="PROC007_ASIS_Lane_Ops" isHorizontal="true">
+        <dc:Bounds x="70" y="1170" width="2590" height="730" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PROC007_ASIS_Note_Title_di" bpmnElement="PROC007_ASIS_Note_Title">
+        <dc:Bounds x="45" y="5" width="2600" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PROC007_ASIS_Note_ScopeNote_di" bpmnElement="PROC007_ASIS_Note_ScopeNote">
+        <dc:Bounds x="180" y="1800" width="2300" height="75" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="PROC007_ASIS_MessageFlow_Request_di" bpmnElement="PROC007_ASIS_MessageFlow_Request">
+        <di:waypoint x="300" y="180" />
+        <di:waypoint x="300" y="250" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="312" y="197" width="170" height="36" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PROC007_ASIS_MessageFlow_Reply_di" bpmnElement="PROC007_ASIS_MessageFlow_Reply">
+        <di:waypoint x="2400" y="250" />
+        <di:waypoint x="2400" y="180" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2412" y="197" width="170" height="36" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="PROC007_ASIS_Start_di" bpmnElement="PROC007_ASIS_Start">
+        <dc:Bounds x="142.0" y="412.0" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="68" y="455" width="184" height="42" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PROC007_ASIS_Read_di" bpmnElement="PROC007_ASIS_Read">
+        <dc:Bounds x="315.0" y="388.0" width="170" height="84" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PROC007_ASIS_Lookup_di" bpmnElement="PROC007_ASIS_Lookup">
+        <dc:Bounds x="565.0" y="388.0" width="170" height="84" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PROC007_ASIS_Action_di" bpmnElement="PROC007_ASIS_Action">
+        <dc:Bounds x="875.0" y="405.0" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="808" y="365" width="184" height="35" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PROC007_ASIS_Query_di" bpmnElement="PROC007_ASIS_Query">
+        <dc:Bounds x="1065.0" y="388.0" width="170" height="84" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PROC007_ASIS_Known_di" bpmnElement="PROC007_ASIS_Known">
+        <dc:Bounds x="1375.0" y="405.0" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1308" y="365" width="184" height="35" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PROC007_ASIS_View_di" bpmnElement="PROC007_ASIS_View">
+        <dc:Bounds x="1565.0" y="388.0" width="170" height="84" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PROC007_ASIS_ViewEnd_di" bpmnElement="PROC007_ASIS_ViewEnd">
+        <dc:Bounds x="1882.0" y="412.0" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1808" y="455" width="184" height="42" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PROC007_ASIS_Ask_di" bpmnElement="PROC007_ASIS_Ask">
+        <dc:Bounds x="1315.0" y="608.0" width="170" height="84" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PROC007_ASIS_AskEnd_di" bpmnElement="PROC007_ASIS_AskEnd">
+        <dc:Bounds x="1632.0" y="632.0" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1558" y="675" width="184" height="42" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PROC007_ASIS_Check_di" bpmnElement="PROC007_ASIS_Check">
+        <dc:Bounds x="1065.0" y="828.0" width="170" height="84" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PROC007_ASIS_Enough_di" bpmnElement="PROC007_ASIS_Enough">
+        <dc:Bounds x="1375.0" y="845.0" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1308" y="805" width="184" height="35" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PROC007_ASIS_Mark_di" bpmnElement="PROC007_ASIS_Mark">
+        <dc:Bounds x="1565.0" y="828.0" width="170" height="84" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PROC007_ASIS_Reply_di" bpmnElement="PROC007_ASIS_Reply">
+        <dc:Bounds x="1815.0" y="828.0" width="170" height="84" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PROC007_ASIS_End_di" bpmnElement="PROC007_ASIS_End">
+        <dc:Bounds x="2132.0" y="852.0" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2058" y="895" width="184" height="42" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PROC007_ASIS_Short_di" bpmnElement="PROC007_ASIS_Short">
+        <dc:Bounds x="1315.0" y="1028.0" width="170" height="84" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PROC007_ASIS_ShortEnd_di" bpmnElement="PROC007_ASIS_ShortEnd">
+        <dc:Bounds x="1632.0" y="1052.0" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1558" y="1095" width="184" height="42" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PROC007_ASIS_Review_di" bpmnElement="PROC007_ASIS_Review">
+        <dc:Bounds x="1065.0" y="1248.0" width="170" height="84" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PROC007_ASIS_ReleaseOK_di" bpmnElement="PROC007_ASIS_ReleaseOK">
+        <dc:Bounds x="1375.0" y="1265.0" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1308" y="1225" width="184" height="35" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PROC007_ASIS_Release_di" bpmnElement="PROC007_ASIS_Release">
+        <dc:Bounds x="1565.0" y="1248.0" width="170" height="84" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PROC007_ASIS_RelReply_di" bpmnElement="PROC007_ASIS_RelReply">
+        <dc:Bounds x="1815.0" y="1248.0" width="170" height="84" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PROC007_ASIS_RelEnd_di" bpmnElement="PROC007_ASIS_RelEnd">
+        <dc:Bounds x="2132.0" y="1272.0" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2058" y="1315" width="184" height="42" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PROC007_ASIS_Hold_di" bpmnElement="PROC007_ASIS_Hold">
+        <dc:Bounds x="1315.0" y="1458.0" width="170" height="84" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PROC007_ASIS_HoldEnd_di" bpmnElement="PROC007_ASIS_HoldEnd">
+        <dc:Bounds x="1632.0" y="1482.0" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1558" y="1525" width="184" height="42" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PROC007_ASIS_Bad_di" bpmnElement="PROC007_ASIS_Bad">
+        <dc:Bounds x="815.0" y="1638.0" width="170" height="84" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PROC007_ASIS_BadEnd_di" bpmnElement="PROC007_ASIS_BadEnd">
+        <dc:Bounds x="1132.0" y="1662.0" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1058" y="1705" width="184" height="42" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="PROC007_ASIS_Flow_01_di" bpmnElement="PROC007_ASIS_Flow_01">
+        <di:waypoint x="178.0" y="430" />
+        <di:waypoint x="315.0" y="430" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PROC007_ASIS_Flow_02_di" bpmnElement="PROC007_ASIS_Flow_02">
+        <di:waypoint x="485.0" y="430" />
+        <di:waypoint x="565.0" y="430" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PROC007_ASIS_Flow_03_di" bpmnElement="PROC007_ASIS_Flow_03">
+        <di:waypoint x="735.0" y="430" />
+        <di:waypoint x="875.0" y="430" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PROC007_ASIS_Flow_04_di" bpmnElement="PROC007_ASIS_Flow_04">
+        <di:waypoint x="1235.0" y="430" />
+        <di:waypoint x="1375.0" y="430" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PROC007_ASIS_Flow_05_di" bpmnElement="PROC007_ASIS_Flow_05">
+        <di:waypoint x="1735.0" y="430" />
+        <di:waypoint x="1882.0" y="430" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PROC007_ASIS_Flow_06_di" bpmnElement="PROC007_ASIS_Flow_06">
+        <di:waypoint x="1485.0" y="650" />
+        <di:waypoint x="1632.0" y="650" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PROC007_ASIS_Flow_07_di" bpmnElement="PROC007_ASIS_Flow_07">
+        <di:waypoint x="1235.0" y="870" />
+        <di:waypoint x="1375.0" y="870" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PROC007_ASIS_Flow_08_di" bpmnElement="PROC007_ASIS_Flow_08">
+        <di:waypoint x="1735.0" y="870" />
+        <di:waypoint x="1815.0" y="870" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PROC007_ASIS_Flow_09_di" bpmnElement="PROC007_ASIS_Flow_09">
+        <di:waypoint x="1985.0" y="870" />
+        <di:waypoint x="2132.0" y="870" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PROC007_ASIS_Flow_10_di" bpmnElement="PROC007_ASIS_Flow_10">
+        <di:waypoint x="1485.0" y="1070" />
+        <di:waypoint x="1632.0" y="1070" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PROC007_ASIS_Flow_11_di" bpmnElement="PROC007_ASIS_Flow_11">
+        <di:waypoint x="1235.0" y="1290" />
+        <di:waypoint x="1375.0" y="1290" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PROC007_ASIS_Flow_12_di" bpmnElement="PROC007_ASIS_Flow_12">
+        <di:waypoint x="1735.0" y="1290" />
+        <di:waypoint x="1815.0" y="1290" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PROC007_ASIS_Flow_13_di" bpmnElement="PROC007_ASIS_Flow_13">
+        <di:waypoint x="1985.0" y="1290" />
+        <di:waypoint x="2132.0" y="1290" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PROC007_ASIS_Flow_14_di" bpmnElement="PROC007_ASIS_Flow_14">
+        <di:waypoint x="1485.0" y="1500" />
+        <di:waypoint x="1632.0" y="1500" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PROC007_ASIS_Flow_15_di" bpmnElement="PROC007_ASIS_Flow_15">
+        <di:waypoint x="985.0" y="1680" />
+        <di:waypoint x="1132.0" y="1680" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PROC007_ASIS_Flow_16_di" bpmnElement="PROC007_ASIS_Flow_16">
+        <di:waypoint x="925.0" y="430" />
+        <di:waypoint x="1065.0" y="430" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="930.0" y="405.0" width="130" height="38" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PROC007_ASIS_Flow_17_di" bpmnElement="PROC007_ASIS_Flow_17">
+        <di:waypoint x="900" y="455.0" />
+        <di:waypoint x="900" y="870" />
+        <di:waypoint x="1065.0" y="870" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="915" y="650" width="110" height="35" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PROC007_ASIS_Flow_18_di" bpmnElement="PROC007_ASIS_Flow_18">
+        <di:waypoint x="888" y="443" />
+        <di:waypoint x="820" y="443" />
+        <di:waypoint x="820" y="1290" />
+        <di:waypoint x="1065.0" y="1290" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="835" y="1130" width="110" height="35" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PROC007_ASIS_Flow_19_di" bpmnElement="PROC007_ASIS_Flow_19">
+        <di:waypoint x="887" y="417" />
+        <di:waypoint x="770" y="417" />
+        <di:waypoint x="770" y="1680" />
+        <di:waypoint x="815.0" y="1680" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="600" y="1550" width="150" height="35" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PROC007_ASIS_Flow_20_di" bpmnElement="PROC007_ASIS_Flow_20">
+        <di:waypoint x="1425.0" y="430" />
+        <di:waypoint x="1565.0" y="430" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1430.0" y="405.0" width="130" height="38" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PROC007_ASIS_Flow_21_di" bpmnElement="PROC007_ASIS_Flow_21">
+        <di:waypoint x="1400" y="455.0" />
+        <di:waypoint x="1400" y="608.0" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1420" y="540" width="130" height="35" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PROC007_ASIS_Flow_22_di" bpmnElement="PROC007_ASIS_Flow_22">
+        <di:waypoint x="1425.0" y="870" />
+        <di:waypoint x="1565.0" y="870" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1430.0" y="845.0" width="130" height="38" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PROC007_ASIS_Flow_23_di" bpmnElement="PROC007_ASIS_Flow_23">
+        <di:waypoint x="1400" y="895.0" />
+        <di:waypoint x="1400" y="1028.0" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1420" y="960" width="165" height="35" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PROC007_ASIS_Flow_24_di" bpmnElement="PROC007_ASIS_Flow_24">
+        <di:waypoint x="1425.0" y="1290" />
+        <di:waypoint x="1565.0" y="1290" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1430.0" y="1265.0" width="130" height="38" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PROC007_ASIS_Flow_25_di" bpmnElement="PROC007_ASIS_Flow_25">
+        <di:waypoint x="1400" y="1315.0" />
+        <di:waypoint x="1400" y="1458.0" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1420" y="1390" width="175" height="35" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

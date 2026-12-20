@@ -1,6 +1,6 @@
 # Kế hoạch thực hiện MODEVA
 
-Ngày cập nhật: 2026-12-19. Thực hiện theo bộ 76 phần đã chia; mỗi yêu cầu tiếp tục chỉ mở một phần. Phase 1 đủ hồ sơ/review nội bộ. [WBS](docs/01-project-initiation/WBS.md) và [Timeline](docs/01-project-initiation/PROJECT_TIMELINE.md): 976–1.580 giờ quy đổi trước dự phòng, cộng một lần 20%; không phải actual hoặc lịch người dùng đã cam kết. Ở công suất giả định 20 giờ hữu ích/tuần, toàn lịch tương đối 59–95 tuần gồm cả Phase 1; không coi đó là remaining kể từ hôm nay.
+Ngày cập nhật: 2026-12-20. Thực hiện theo bộ 76 phần đã chia; mỗi yêu cầu tiếp tục chỉ mở một phần. Phase 1 đủ hồ sơ/review nội bộ. [WBS](docs/01-project-initiation/WBS.md) và [Timeline](docs/01-project-initiation/PROJECT_TIMELINE.md): 976–1.580 giờ quy đổi trước dự phòng, cộng một lần 20%; không phải actual hoặc lịch người dùng đã cam kết. Ở công suất giả định 20 giờ hữu ích/tuần, toàn lịch tương đối 59–95 tuần gồm cả Phase 1; không coi đó là remaining kể từ hôm nay.
 
 | Mốc | Phạm vi | Điều kiện chuyển |
 |---|---|---|
@@ -42,3 +42,5 @@ P03-01 đã hoàn thành theo yêu cầu sau snapshot trên: nhóm A danh mục1
 P03-02 đã hoàn thành theo yêu cầu sau snapshot trên: A PROC-001 và tooling, B PROC-002, C PROC-003, D review/handoff. Mỗi nhóm quy trình có cặp XML/BPMNDI, mô tả, SVG/PNG và bằng chứng kiểm bằng BPMN Modeler. [Review P03-02](docs/project-control/REVIEW_P03_02.md) ghi đủ6/6 file của lượt, lũy kế6/30 BPMN và3/15 mô tả chi tiết Phase3, kiểm schema/Modeler/link/trace và giới hạn nguồn XSD. Chưa mở P03-03 hoặc ứng dụng; flow non-executable và Proposed không chốt policy/BO/OQ. Bước tiếp theo khi được giao: PROC-004 đặt hàng, PROC-005 thanh toán, PROC-006 xác nhận đơn hàng.
 
 P03-03 đã hoàn thành theo yêu cầu: A đặt hàng PROC-004, B thanh toán PROC-005, C xác nhận PROC-006, D review/handoff. [Review P03-03](docs/project-control/REVIEW_P03_03.md) đối chiếu6 BPMN/3 mô tả/34 tình huống, phân biệt đơn/tiền/tồn/việc chờ và gửi lại an toàn. Lũy kế12/30 BPMN và6/15 mô tả chi tiết Phase3; các nhóm kiểm rồi push riêng. PROC-007…015 còn Planned; P03-04 khi được giao chỉ007/008/009. Chưa code, chưa chốt policy/OQ hoặc qua gate Phase8.
+
+P03-04 đang thực hiện theo yêu cầu: A PROC-007 kiểm/giữ/nhả, B PROC-008 đóng gói/giao, C PROC-009 hủy, D review/handoff. Dùng interface đã mô hình hóa P03-03; mỗi nhóm được kiểm và push riêng, chưa P03-05 hoặc code.
