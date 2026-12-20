@@ -1,0 +1,69 @@
+@startuml
+hide footbox
+skinparam monochrome true
+skinparam shadowing false
+title MODEVA — Xét hủy và phân xử bàn giao / SIMULATED-Proposed
+actor "Nhân viên đơn" as A
+boundary "DonHangView" as H
+boundary "XetHuyView" as F
+control "CancellationController" as C
+entity "OrderCancellation" as E
+A -> H: 1. Mở yêu cầu hủy được phân công
+activate H
+deactivate H
+H -> C: 2. openAuthorizedContext()
+activate C
+deactivate C
+C -> E: 3. readAssignedOrderAndHandoffEvidence()\nKiểm quyền trước trả DTO
+activate E
+deactivate E
+E --> C: 4. context / version hoặc read_error
+break [Không đọc được nguồn / không đủ quyền đối tượng]
+C -> F: 5. showSafeReadError()
+activate F
+deactivate F
+F --> A: 6. Không tiếp tục bằng dữ liệu giả
+end
+C -> F: 7. showScopedForm(minimalDto)
+activate F
+deactivate F
+F --> A: 8. Nội dung / bản / việc còn chờ
+A -> F: 9. Xét căn cứ và gửi quyết định hủy
+activate F
+deactivate F
+F -> C: 10. assessCancellation(intent, version)
+activate C
+deactivate C
+break [Thiếu authority/policy hoặc hàng đã ra shop / handoff chưa rõ]
+C -> F: 11. keepRequestPendingOrAfterSales()\nChưa chứng minh trước xuất: không nhả
+activate F
+deactivate F
+F --> A: 12. Tra nguồn/chặn giao theo ca\nKhông coi ACK là hủy thành công
+end
+group [Transaction + fence/order version: tái kiểm handoff, quyền và phần giữ còn lại]
+C -> E: 13. cancelAndReleaseRemainingOnce()\nT06/T07/T08; ΔR=−q, ΔQ=0
+activate E
+deactivate E
+E --> C: 14. cancelled / handoffConflict / unknown
+end
+alt [Hủy trước xuất đã commit hoặc replay cùng ý định]
+C -> F: 15. showCancellationAndMoneyWork()\nCoupon chỉ khôi phục khi policy đủ
+activate F
+deactivate F
+F --> A: 16. Đã hủy; khoản tiền còn xử lý riêng\nKhông tự refund / cộng Q
+else [Handoff thắng / bản đổi]
+C -> F: 17. showConflictWithCurrentEvidence()
+activate F
+deactivate F
+F --> A: 18. Không nhả R đã xuất; chuyển việc
+else [Mất ACK / chưa rõ commit]
+C -> E: 19. lookupSameIntentInCurrentScope()
+activate E
+deactivate E
+E --> C: 20. knownOriginal / stillUnknown
+C -> F: 21. showKnownResultOrPending()
+activate F
+deactivate F
+F --> A: 22. Giữ tham chiếu, tra trước retry\nKhông giả rollback hoặc tác động mới
+end
+@enduml

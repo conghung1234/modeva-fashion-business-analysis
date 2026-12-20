@@ -1,0 +1,69 @@
+@startuml
+hide footbox
+skinparam monochrome true
+skinparam shadowing false
+title MODEVA — Nhập kho theo lần nhận thực / SIMULATED-Proposed
+actor "Nhân viên kho" as A
+boundary "NhapKhoView" as H
+boundary "KiemNhanView" as F
+control "ReceivingController" as C
+entity "StockReceipt" as E
+A -> H: 1. Mở nguồn/chứng từ nhận kho
+activate H
+deactivate H
+H -> C: 2. openAuthorizedContext()
+activate C
+deactivate C
+C -> E: 3. readSourceReceiptAndAppliedParts()\nKiểm quyền trước trả DTO
+activate E
+deactivate E
+E --> C: 4. context / version hoặc read_error
+break [Không đọc được nguồn / không đủ quyền đối tượng]
+C -> F: 5. showSafeReadError()
+activate F
+deactivate F
+F --> A: 6. Không tiếp tục bằng dữ liệu giả
+end
+C -> F: 7. showScopedForm(minimalDto)
+activate F
+deactivate F
+F --> A: 8. Nội dung / bản / việc còn chờ
+A -> F: 9. Đếm thực nhận từng SKU/phần\nGhi đạt/lỗi/chờ/thiếu/thừa và mốc
+activate F
+deactivate F
+F -> C: 10. submitCountWithSourceAndVersion()
+activate C
+deactivate C
+break [SKU/nguồn chưa rõ, vượt authority hoặc thiếu policy nhận]
+C -> F: 11. holdUnidentifiedOrExcessPart()
+activate F
+deactivate F
+F --> A: 12. Giữ hồ sơ cách ly/chờ xử lý\nKhông copy expected thành actual
+end
+group [Transaction + fence: quyền nhận, sourceReceiptKey, lượng/bản, chứng từ-journal-balance]
+C -> E: 13. applyAuthorizedReceiptPartsOnce()\nĐạt→Q; lỗi/chờ→H; không đổi R
+activate E
+deactivate E
+E --> C: 14. applied / conflict / unknown\nΔI=−u chỉ đúng nguồn, 0≤u≤q
+end
+alt [Đã ghi lần nhận hoặc replay cùng nguồn]
+C -> F: 15. showReceiptAndRemainingWork()
+activate F
+deactivate F
+F --> A: 16. Đợt 9=8 đạt+1 lỗi từ I10\nQ8/H1/I1; claim lỗi vẫn còn
+else [Nguồn/lượng/bản xung đột]
+C -> F: 17. showConflictAndOriginalReceipt()
+activate F
+deactivate F
+F --> A: 18. Đợt mới có key riêng; không sửa sổ
+else [Mất ACK / chưa rõ commit]
+C -> E: 19. lookupSameIntentInCurrentScope()
+activate E
+deactivate E
+E --> C: 20. knownOriginal / stillUnknown
+C -> F: 21. showKnownResultOrPending()
+activate F
+deactivate F
+F --> A: 22. Giữ tham chiếu, tra trước retry\nKhông giả rollback hoặc tác động mới
+end
+@enduml

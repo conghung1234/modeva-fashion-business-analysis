@@ -1,0 +1,93 @@
+@startuml
+hide footbox
+skinparam monochrome true
+skinparam shadowing false
+title MODEVA — Duyệt và thực hiện hoàn tiền MOCK / SIMULATED-Proposed
+actor "Quản lý" as A
+boundary "HoanTienView" as H
+boundary "XetHoanView" as F
+control "RefundController" as C
+entity "RefundObligation" as E
+A -> H: 1. Mở đề nghị hoàn đúng phạm vi
+activate H
+deactivate H
+H -> C: 2. openAuthorizedContext()
+activate C
+deactivate C
+C -> E: 3. readCaptureCaseAndRefundBudget()\nKiểm quyền trước trả DTO
+activate E
+deactivate E
+E --> C: 4. context / version hoặc read_error
+break [Không đọc được nguồn / không đủ quyền đối tượng]
+C -> F: 5. showSafeReadError()
+activate F
+deactivate F
+F --> A: 6. Không tiếp tục bằng dữ liệu giả
+end
+C -> F: 7. showScopedForm(minimalDto)
+activate F
+deactivate F
+F --> A: 8. Nội dung / bản / việc còn chờ
+A -> F: 9. Xét số tiền/phần/lý do theo nguồn
+activate F
+deactivate F
+F -> C: 10. approveRefund(proposalVersion)
+activate C
+deactivate C
+break [Thiếu capture/policy/authority/reviewer độc lập hoặc phân bổ amount]
+C -> F: 11. holdOrRejectWithReason()\nCOD chưa thu khác nguồn chưa rõ
+activate F
+deactivate F
+F --> A: 12. Không tự nâng quyền hoặc điền tiền
+end
+group [Transaction quyết định: guard bản/quyền/căn cứ, chưa dispatch/ghi đã hoàn]
+C -> E: 13. recordApprovalOnce()
+activate E
+deactivate E
+E --> C: 14. approved / rejected / unknown
+end
+C -> F: 15. showKnownDecisionOrLookup()
+activate F
+deactivate F
+break [Quyết định chưa xác minh / bị từ chối / đã lỗi thời]
+F --> A: 16. Tra quyết định; không nhận thực hiện
+end
+A -> F: 17. Chọn thực hiện hoặc tra ý định cũ
+activate F
+deactivate F
+F -> C: 18. executeOrQuerySameRefundIntent()
+activate C
+deactivate C
+group [Transaction + fence: tái kiểm approval/quyền/reviewer/capture/bản/trần trên payment]
+C -> E: 19. reserveRefundBudgetAndIntentOnce()\namount≤C−Rf−P; ghi P cùng nghĩa vụ
+activate E
+deactivate E
+E --> C: 20. newPersisted / existing / denied / unknown
+end
+alt [Nghĩa vụ mới đã lưu chắc chắn, đủ quyền và chưa dispatch]
+C -> C: 21. dispatchTrustedMockAfterCommit()\nServer scenario, không tiền thật
+else [Đã có ý định hoặc commit chưa rõ]
+C -> C: 22. queryTrustedMockBySameIntent()\nKhông tạo ý định hoàn mới
+opt [Đã tra intent lưu; chứng minh chưa dispatch và quyền/policy/dedup đủ]
+C -> C: 23. resumeSameIntentAfterProof()
+end
+else [Chắc chắn từ chối trước nhận nghĩa vụ]
+C -> F: 24. showDeniedWithoutDispatch()
+activate F
+deactivate F
+F --> A: 25. Không hoàn mới / không chiếm thêm P
+end
+opt [Có nghĩa vụ gốc và nguồn mock đủ tin cậy hoặc kết quả cần tra]
+C -> C: 26. validateSourceEffectAmountAndIntent()\nReturn browser không là nguồn hoàn
+group [Transaction receipt/posting: unique source/economic key + payment budget + audit]
+C -> E: 27. reconcileRefundSourceAndPostingOnce()\nConfirmed posting: chuyển P→Rf
+activate E
+deactivate E
+E --> C: 28. posted / sourceKnownPostingUnknown\nfailureProven / conflicting / unknown
+end
+C -> F: 29. showSourceAndPostingSeparately()
+activate F
+deactivate F
+F --> A: 30. Chỉ báo hoàn khi đủ nguồn/ghi\nChưa rõ vẫn P, tra cùng ý định
+end
+@enduml

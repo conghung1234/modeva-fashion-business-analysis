@@ -1,0 +1,69 @@
+@startuml
+hide footbox
+skinparam monochrome true
+skinparam shadowing false
+title MODEVA — Giữ SKU trong cam kết đặt hàng / SIMULATED-Proposed
+actor "Khách hàng" as A
+boundary "CheckoutView" as H
+boundary "XacNhanDonView" as F
+control "CheckoutController" as C
+entity "OrderCommit" as E
+A -> H: 1. Đọc lại nội dung đặt hàng
+activate H
+deactivate H
+H -> C: 2. openAuthorizedContext()
+activate C
+deactivate C
+C -> E: 3. readOwnQuoteAndConsentContext()\nKiểm quyền trước trả DTO
+activate E
+deactivate E
+E --> C: 4. context / version hoặc read_error
+break [Không đọc được nguồn / không đủ quyền đối tượng]
+C -> F: 5. showSafeReadError()
+activate F
+deactivate F
+F --> A: 6. Không tiếp tục bằng dữ liệu giả
+end
+C -> F: 7. showScopedForm(minimalDto)
+activate F
+deactivate F
+F --> A: 8. Nội dung / bản / việc còn chờ
+A -> F: 9. Gửi cùng ý định mua / bản báo giá
+activate F
+deactivate F
+F -> C: 10. commitCheckout(intent, consent, version)
+activate C
+deactivate C
+break [Thiếu proof/policy/consent hoặc input không hợp lệ]
+C -> F: 11. requireValidContextWithoutCommit()
+activate F
+deactivate F
+F --> A: 12. Chưa giữ bất kỳ dòng SKU nào
+end
+group [Transaction ngắn + fence: quyền/bản/giá/tất cả SKU/quota và kết quả cùng nhau]
+C -> E: 13. commitOrderAndReserveAllOnce()\nq≤A; Q giữ nguyên, R tăng q
+activate E
+deactivate E
+E --> C: 14. committed / rejected / unknown
+end
+alt [Commit hoặc replay đã xác minh]
+C -> F: 15. showExistingOrderAndAllocations()
+activate F
+deactivate F
+F --> A: 16. Đơn gốc / cam kết theo policy\nKhông giữ thêm lần hai
+else [Không đủ một SKU / quota / bản-giá đổi, chắc chắn chưa commit]
+C -> F: 17. showWholeCommitRejectedOrNewQuote()
+activate F
+deactivate F
+F --> A: 18. Không giữ dở; xem lại và consent mới
+else [Mất ACK / chưa rõ commit]
+C -> E: 19. lookupSameIntentInCurrentScope()
+activate E
+deactivate E
+E --> C: 20. knownOriginal / stillUnknown
+C -> F: 21. showKnownResultOrPending()
+activate F
+deactivate F
+F --> A: 22. Giữ tham chiếu, tra trước retry\nKhông giả rollback hoặc tác động mới
+end
+@enduml

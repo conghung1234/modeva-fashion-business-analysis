@@ -1,0 +1,77 @@
+@startuml
+hide footbox
+skinparam monochrome true
+skinparam shadowing false
+title MODEVA — Nhận và kiểm hàng trả core / SIMULATED-Proposed
+actor "Nhân viên kho" as A
+boundary "HangTraView" as H
+boundary "KiemNhanTraView" as F
+control "ReturnController" as C
+entity "ReturnReceipt" as E
+A -> H: 1. Mở case trả được giao kiểm
+activate H
+deactivate H
+H -> C: 2. openAuthorizedContext()
+activate C
+deactivate C
+C -> E: 3. readAssignedCaseAndReceivedParts()\nKiểm quyền trước trả DTO
+activate E
+deactivate E
+E --> C: 4. context / version hoặc read_error
+break [Không đọc được nguồn / không đủ quyền đối tượng]
+C -> F: 5. showSafeReadError()
+activate F
+deactivate F
+F --> A: 6. Không tiếp tục bằng dữ liệu giả
+end
+C -> F: 7. showScopedForm(minimalDto)
+activate F
+deactivate F
+F --> A: 8. Nội dung / bản / việc còn chờ
+A -> F: 9. Ghi lần thực nhận / SKU / lượng\nĐạt-lỗi-chờ và bằng chứng thực tế
+activate F
+deactivate F
+F -> C: 10. recordReturnInspection(intent, source)
+activate C
+deactivate C
+break [Thiếu nguồn/quyền nhận; sai SKU hoặc vượt phần đã giao/còn có thể nhận]
+C -> F: 11. holdUnidentifiedOrDisputedPart()
+activate F
+deactivate F
+F --> A: 12. Cách ly/việc xác minh theo nguồn\nKhông gán SKU gần giống
+end
+group [Transaction + fence: sourceReceiptKey/phần lượng/bản, ghi case-chứng từ-journal]
+C -> E: 13. receiveToQuarantineOnce()\nΔH=+q; ΔQ=ΔR=ΔI=0
+activate E
+deactivate E
+E --> C: 14. received / duplicate / conflict / unknown
+end
+alt [Lần nhận đã commit hoặc replay có nguồn]
+opt [Phần H đã kiểm đạt, có receipt.accept_qualified và policy/authority hợp lệ]
+group [Transaction riêng: đúng nguồn/phần H, effect phân loại không phải nhận mới]
+C -> E: 15. acceptInspectedPartOnce()\nq≤H nguồn; H−q, Q+q; R/I giữ
+activate E
+deactivate E
+E --> C: 16. classified / pending / unknown
+end
+end
+C -> F: 17. showReceiptAndClassificationSeparately()
+activate F
+deactivate F
+F --> A: 18. Phần lỗi/chờ vẫn H; nguồn chưa rõ\nChờ Manager xét; chưa hoàn tiền
+else [Tranh lượng/bản/nguồn]
+C -> F: 19. showConflictWithoutAnotherReceipt()
+activate F
+deactivate F
+F --> A: 20. Đối chiếu case/lần nhận gốc
+else [Mất ACK / chưa rõ commit]
+C -> E: 21. lookupSameIntentInCurrentScope()
+activate E
+deactivate E
+E --> C: 22. knownOriginal / stillUnknown
+C -> F: 23. showKnownResultOrPending()
+activate F
+deactivate F
+F --> A: 24. Giữ tham chiếu, tra trước retry\nKhông giả rollback hoặc tác động mới
+end
+@enduml

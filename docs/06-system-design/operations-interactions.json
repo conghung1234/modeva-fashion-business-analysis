@@ -1,0 +1,1733 @@
+{
+  "version": "0.1",
+  "evidence_type": "Simulated",
+  "status": "Draft-Proposed",
+  "flows": [
+    {
+      "id": "reservation",
+      "title": "Giữ SKU trong cam kết đặt hàng",
+      "evidence_type": "Simulated",
+      "role": "Customer",
+      "participants": [
+        {
+          "id": "A",
+          "kind": "actor",
+          "label": "Khách hàng"
+        },
+        {
+          "id": "H",
+          "kind": "boundary",
+          "label": "CheckoutView"
+        },
+        {
+          "id": "F",
+          "kind": "boundary",
+          "label": "XacNhanDonView"
+        },
+        {
+          "id": "C",
+          "kind": "control",
+          "label": "CheckoutController"
+        },
+        {
+          "id": "E",
+          "kind": "entity",
+          "label": "OrderCommit"
+        }
+      ],
+      "uc": [
+        "UC-010"
+      ],
+      "stories": [
+        "US-011"
+      ],
+      "actions": [
+        "checkout.submit",
+        "order.create"
+      ],
+      "collections": [
+        "users",
+        "sessions",
+        "orders",
+        "inventory",
+        "stockReservations",
+        "stockMovements",
+        "promotions",
+        "couponUsages",
+        "operations",
+        "auditLogs",
+        "storeConfig",
+        "policies",
+        "carts",
+        "skus",
+        "products",
+        "purchaseRequests"
+      ],
+      "operation_kind": "checkout",
+      "notes": [
+        "Lát cắt commit UC-010, không endpoint/nút giữ tồn độc lập sau checkout.",
+        "Mọi dòng + đơn/snapshot/quota/intent/audit cùng transaction/fence; query/giỏ không giữ."
+      ],
+      "events": [
+        {
+          "kind": "message",
+          "source": "A",
+          "target": "H",
+          "label": [
+            "Đọc lại nội dung đặt hàng"
+          ],
+          "returning": false
+        },
+        {
+          "kind": "message",
+          "source": "H",
+          "target": "C",
+          "label": [
+            "openAuthorizedContext()"
+          ],
+          "returning": false
+        },
+        {
+          "kind": "message",
+          "source": "C",
+          "target": "E",
+          "label": [
+            "readOwnQuoteAndConsentContext()",
+            "Kiểm quyền trước trả DTO"
+          ],
+          "returning": false,
+          "tag": "own_scope"
+        },
+        {
+          "kind": "message",
+          "source": "E",
+          "target": "C",
+          "label": [
+            "context / version hoặc read_error"
+          ],
+          "returning": true
+        },
+        {
+          "kind": "fragment",
+          "type": "break",
+          "guard": "Không đọc được nguồn / không đủ quyền đối tượng"
+        },
+        {
+          "kind": "message",
+          "source": "C",
+          "target": "F",
+          "label": [
+            "showSafeReadError()"
+          ],
+          "returning": false
+        },
+        {
+          "kind": "message",
+          "source": "F",
+          "target": "A",
+          "label": [
+            "Không tiếp tục bằng dữ liệu giả"
+          ],
+          "returning": true
+        },
+        {
+          "kind": "end"
+        },
+        {
+          "kind": "message",
+          "source": "C",
+          "target": "F",
+          "label": [
+            "showScopedForm(minimalDto)"
+          ],
+          "returning": false
+        },
+        {
+          "kind": "message",
+          "source": "F",
+          "target": "A",
+          "label": [
+            "Nội dung / bản / việc còn chờ"
+          ],
+          "returning": true
+        },
+        {
+          "kind": "message",
+          "source": "A",
+          "target": "F",
+          "label": [
+            "Gửi cùng ý định mua / bản báo giá"
+          ],
+          "returning": false
+        },
+        {
+          "kind": "message",
+          "source": "F",
+          "target": "C",
+          "label": [
+            "commitCheckout(intent, consent, version)"
+          ],
+          "returning": false
+        },
+        {
+          "kind": "fragment",
+          "type": "break",
+          "guard": "Thiếu proof/policy/consent hoặc input không hợp lệ"
+        },
+        {
+          "kind": "message",
+          "source": "C",
+          "target": "F",
+          "label": [
+            "requireValidContextWithoutCommit()"
+          ],
+          "returning": false
+        },
+        {
+          "kind": "message",
+          "source": "F",
+          "target": "A",
+          "label": [
+            "Chưa giữ bất kỳ dòng SKU nào"
+          ],
+          "returning": true
+        },
+        {
+          "kind": "end"
+        },
+        {
+          "kind": "fragment",
+          "type": "group",
+          "guard": "Transaction ngắn + fence: quyền/bản/giá/tất cả SKU/quota và kết quả cùng nhau"
+        },
+        {
+          "kind": "message",
+          "source": "C",
+          "target": "E",
+          "label": [
+            "commitOrderAndReserveAllOnce()",
+            "q≤A; Q giữ nguyên, R tăng q"
+          ],
+          "returning": false,
+          "tag": "atomic_commit"
+        },
+        {
+          "kind": "message",
+          "source": "E",
+          "target": "C",
+          "label": [
+            "committed / rejected / unknown"
+          ],
+          "returning": true
+        },
+        {
+          "kind": "end"
+        },
+        {
+          "kind": "fragment",
+          "type": "alt",
+          "guard": "Commit hoặc replay đã xác minh"
+        },
+        {
+          "kind": "message",
+          "source": "C",
+          "target": "F",
+          "label": [
+            "showExistingOrderAndAllocations()"
+          ],
+          "returning": false
+        },
+        {
+          "kind": "message",
+          "source": "F",
+          "target": "A",
+          "label": [
+            "Đơn gốc / cam kết theo policy",
+            "Không giữ thêm lần hai"
+          ],
+          "returning": true,
+          "tag": "no_double_reserve"
+        },
+        {
+          "kind": "else",
+          "guard": "Không đủ một SKU / quota / bản-giá đổi, chắc chắn chưa commit"
+        },
+        {
+          "kind": "message",
+          "source": "C",
+          "target": "F",
+          "label": [
+            "showWholeCommitRejectedOrNewQuote()"
+          ],
+          "returning": false
+        },
+        {
+          "kind": "message",
+          "source": "F",
+          "target": "A",
+          "label": [
+            "Không giữ dở; xem lại và consent mới"
+          ],
+          "returning": true
+        },
+        {
+          "kind": "else",
+          "guard": "Mất ACK / chưa rõ commit"
+        },
+        {
+          "kind": "message",
+          "source": "C",
+          "target": "E",
+          "label": [
+            "lookupSameIntentInCurrentScope()"
+          ],
+          "returning": false,
+          "tag": "recover_same"
+        },
+        {
+          "kind": "message",
+          "source": "E",
+          "target": "C",
+          "label": [
+            "knownOriginal / stillUnknown"
+          ],
+          "returning": true
+        },
+        {
+          "kind": "message",
+          "source": "C",
+          "target": "F",
+          "label": [
+            "showKnownResultOrPending()"
+          ],
+          "returning": false
+        },
+        {
+          "kind": "message",
+          "source": "F",
+          "target": "A",
+          "label": [
+            "Giữ tham chiếu, tra trước retry",
+            "Không giả rollback hoặc tác động mới"
+          ],
+          "returning": true
+        },
+        {
+          "kind": "end"
+        }
+      ]
+    },
+    {
+      "id": "cancellation",
+      "title": "Xét hủy và phân xử bàn giao",
+      "evidence_type": "Simulated",
+      "role": "Sales Staff",
+      "participants": [
+        {
+          "id": "A",
+          "kind": "actor",
+          "label": "Nhân viên đơn"
+        },
+        {
+          "id": "H",
+          "kind": "boundary",
+          "label": "DonHangView"
+        },
+        {
+          "id": "F",
+          "kind": "boundary",
+          "label": "XetHuyView"
+        },
+        {
+          "id": "C",
+          "kind": "control",
+          "label": "CancellationController"
+        },
+        {
+          "id": "E",
+          "kind": "entity",
+          "label": "OrderCancellation"
+        }
+      ],
+      "uc": [
+        "UC-017"
+      ],
+      "stories": [
+        "US-029"
+      ],
+      "actions": [
+        "cancel.assess_decide"
+      ],
+      "collections": [
+        "orders",
+        "stockReservations",
+        "inventory",
+        "stockMovements",
+        "shipments",
+        "payments",
+        "operations",
+        "couponUsages",
+        "policies",
+        "auditLogs",
+        "storeConfig"
+      ],
+      "operation_kind": "cancel_order",
+      "notes": [
+        "Request đã có không là Cancelled. Ô C cần authority/policy, Admin không tự có quyền.",
+        "Nguồn handoff chưa rõ thì giữ chờ, dù state chưa Shipping; chặn giao mock/ACK không thay chứng cứ hàng chưa ra shop."
+      ],
+      "events": [
+        {
+          "kind": "message",
+          "source": "A",
+          "target": "H",
+          "label": [
+            "Mở yêu cầu hủy được phân công"
+          ],
+          "returning": false
+        },
+        {
+          "kind": "message",
+          "source": "H",
+          "target": "C",
+          "label": [
+            "openAuthorizedContext()"
+          ],
+          "returning": false
+        },
+        {
+          "kind": "message",
+          "source": "C",
+          "target": "E",
+          "label": [
+            "readAssignedOrderAndHandoffEvidence()",
+            "Kiểm quyền trước trả DTO"
+          ],
+          "returning": false,
+          "tag": "own_scope"
+        },
+        {
+          "kind": "message",
+          "source": "E",
+          "target": "C",
+          "label": [
+            "context / version hoặc read_error"
+          ],
+          "returning": true
+        },
+        {
+          "kind": "fragment",
+          "type": "break",
+          "guard": "Không đọc được nguồn / không đủ quyền đối tượng"
+        },
+        {
+          "kind": "message",
+          "source": "C",
+          "target": "F",
+          "label": [
+            "showSafeReadError()"
+          ],
+          "returning": false
+        },
+        {
+          "kind": "message",
+          "source": "F",
+          "target": "A",
+          "label": [
+            "Không tiếp tục bằng dữ liệu giả"
+          ],
+          "returning": true
+        },
+        {
+          "kind": "end"
+        },
+        {
+          "kind": "message",
+          "source": "C",
+          "target": "F",
+          "label": [
+            "showScopedForm(minimalDto)"
+          ],
+          "returning": false
+        },
+        {
+          "kind": "message",
+          "source": "F",
+          "target": "A",
+          "label": [
+            "Nội dung / bản / việc còn chờ"
+          ],
+          "returning": true
+        },
+        {
+          "kind": "message",
+          "source": "A",
+          "target": "F",
+          "label": [
+            "Xét căn cứ và gửi quyết định hủy"
+          ],
+          "returning": false
+        },
+        {
+          "kind": "message",
+          "source": "F",
+          "target": "C",
+          "label": [
+            "assessCancellation(intent, version)"
+          ],
+          "returning": false
+        },
+        {
+          "kind": "fragment",
+          "type": "break",
+          "guard": "Thiếu authority/policy hoặc hàng đã ra shop / handoff chưa rõ"
+        },
+        {
+          "kind": "message",
+          "source": "C",
+          "target": "F",
+          "label": [
+            "keepRequestPendingOrAfterSales()",
+            "Chưa chứng minh trước xuất: không nhả"
+          ],
+          "returning": false,
+          "tag": "handoff_guard"
+        },
+        {
+          "kind": "message",
+          "source": "F",
+          "target": "A",
+          "label": [
+            "Tra nguồn/chặn giao theo ca",
+            "Không coi ACK là hủy thành công"
+          ],
+          "returning": true
+        },
+        {
+          "kind": "end"
+        },
+        {
+          "kind": "fragment",
+          "type": "group",
+          "guard": "Transaction + fence/order version: tái kiểm handoff, quyền và phần giữ còn lại"
+        },
+        {
+          "kind": "message",
+          "source": "C",
+          "target": "E",
+          "label": [
+            "cancelAndReleaseRemainingOnce()",
+            "T06/T07/T08; ΔR=−q, ΔQ=0"
+          ],
+          "returning": false,
+          "tag": "release_only"
+        },
+        {
+          "kind": "message",
+          "source": "E",
+          "target": "C",
+          "label": [
+            "cancelled / handoffConflict / unknown"
+          ],
+          "returning": true
+        },
+        {
+          "kind": "end"
+        },
+        {
+          "kind": "fragment",
+          "type": "alt",
+          "guard": "Hủy trước xuất đã commit hoặc replay cùng ý định"
+        },
+        {
+          "kind": "message",
+          "source": "C",
+          "target": "F",
+          "label": [
+            "showCancellationAndMoneyWork()",
+            "Coupon chỉ khôi phục khi policy đủ"
+          ],
+          "returning": false
+        },
+        {
+          "kind": "message",
+          "source": "F",
+          "target": "A",
+          "label": [
+            "Đã hủy; khoản tiền còn xử lý riêng",
+            "Không tự refund / cộng Q"
+          ],
+          "returning": true
+        },
+        {
+          "kind": "else",
+          "guard": "Handoff thắng / bản đổi"
+        },
+        {
+          "kind": "message",
+          "source": "C",
+          "target": "F",
+          "label": [
+            "showConflictWithCurrentEvidence()"
+          ],
+          "returning": false
+        },
+        {
+          "kind": "message",
+          "source": "F",
+          "target": "A",
+          "label": [
+            "Không nhả R đã xuất; chuyển việc"
+          ],
+          "returning": true
+        },
+        {
+          "kind": "else",
+          "guard": "Mất ACK / chưa rõ commit"
+        },
+        {
+          "kind": "message",
+          "source": "C",
+          "target": "E",
+          "label": [
+            "lookupSameIntentInCurrentScope()"
+          ],
+          "returning": false,
+          "tag": "recover_same"
+        },
+        {
+          "kind": "message",
+          "source": "E",
+          "target": "C",
+          "label": [
+            "knownOriginal / stillUnknown"
+          ],
+          "returning": true
+        },
+        {
+          "kind": "message",
+          "source": "C",
+          "target": "F",
+          "label": [
+            "showKnownResultOrPending()"
+          ],
+          "returning": false
+        },
+        {
+          "kind": "message",
+          "source": "F",
+          "target": "A",
+          "label": [
+            "Giữ tham chiếu, tra trước retry",
+            "Không giả rollback hoặc tác động mới"
+          ],
+          "returning": true
+        },
+        {
+          "kind": "end"
+        }
+      ],
+      "source_actions": [
+        "cancel.stop_mock"
+      ],
+      "system_actions": [
+        "cancel.apply_effect"
+      ]
+    },
+    {
+      "id": "returns",
+      "title": "Nhận và kiểm hàng trả core",
+      "evidence_type": "Simulated",
+      "role": "Warehouse Staff",
+      "participants": [
+        {
+          "id": "A",
+          "kind": "actor",
+          "label": "Nhân viên kho"
+        },
+        {
+          "id": "H",
+          "kind": "boundary",
+          "label": "HangTraView"
+        },
+        {
+          "id": "F",
+          "kind": "boundary",
+          "label": "KiemNhanTraView"
+        },
+        {
+          "id": "C",
+          "kind": "control",
+          "label": "ReturnController"
+        },
+        {
+          "id": "E",
+          "kind": "entity",
+          "label": "ReturnReceipt"
+        }
+      ],
+      "uc": [
+        "UC-018",
+        "UC-020"
+      ],
+      "stories": [
+        "US-030"
+      ],
+      "actions": [
+        "return.inspect_goods",
+        "receipt.record_count",
+        "receipt.accept_qualified"
+      ],
+      "collections": [
+        "returnCases",
+        "stockDocuments",
+        "orders",
+        "inventory",
+        "stockMovements",
+        "operations",
+        "policies",
+        "auditLogs",
+        "storeConfig"
+      ],
+      "operation_kind": "stock_apply",
+      "notes": [
+        "Request của khách ở upstream; kho kiểm hàng thực, không tự xét eligibility hoặc duyệt/chạy hoàn.",
+        "Đổi đầy đủ FR-021 hoãn; chỉ giữ nhu cầu/lựa chọn đã có, không tự thay SKU hay thu chênh.",
+        "Nhận H và chuyển H→Q sau kiểm là hai effect riêng liên kết cùng nguồn, không nhập vật lý hai lần."
+      ],
+      "events": [
+        {
+          "kind": "message",
+          "source": "A",
+          "target": "H",
+          "label": [
+            "Mở case trả được giao kiểm"
+          ],
+          "returning": false
+        },
+        {
+          "kind": "message",
+          "source": "H",
+          "target": "C",
+          "label": [
+            "openAuthorizedContext()"
+          ],
+          "returning": false
+        },
+        {
+          "kind": "message",
+          "source": "C",
+          "target": "E",
+          "label": [
+            "readAssignedCaseAndReceivedParts()",
+            "Kiểm quyền trước trả DTO"
+          ],
+          "returning": false,
+          "tag": "own_scope"
+        },
+        {
+          "kind": "message",
+          "source": "E",
+          "target": "C",
+          "label": [
+            "context / version hoặc read_error"
+          ],
+          "returning": true
+        },
+        {
+          "kind": "fragment",
+          "type": "break",
+          "guard": "Không đọc được nguồn / không đủ quyền đối tượng"
+        },
+        {
+          "kind": "message",
+          "source": "C",
+          "target": "F",
+          "label": [
+            "showSafeReadError()"
+          ],
+          "returning": false
+        },
+        {
+          "kind": "message",
+          "source": "F",
+          "target": "A",
+          "label": [
+            "Không tiếp tục bằng dữ liệu giả"
+          ],
+          "returning": true
+        },
+        {
+          "kind": "end"
+        },
+        {
+          "kind": "message",
+          "source": "C",
+          "target": "F",
+          "label": [
+            "showScopedForm(minimalDto)"
+          ],
+          "returning": false
+        },
+        {
+          "kind": "message",
+          "source": "F",
+          "target": "A",
+          "label": [
+            "Nội dung / bản / việc còn chờ"
+          ],
+          "returning": true
+        },
+        {
+          "kind": "message",
+          "source": "A",
+          "target": "F",
+          "label": [
+            "Ghi lần thực nhận / SKU / lượng",
+            "Đạt-lỗi-chờ và bằng chứng thực tế"
+          ],
+          "returning": false
+        },
+        {
+          "kind": "message",
+          "source": "F",
+          "target": "C",
+          "label": [
+            "recordReturnInspection(intent, source)"
+          ],
+          "returning": false
+        },
+        {
+          "kind": "fragment",
+          "type": "break",
+          "guard": "Thiếu nguồn/quyền nhận; sai SKU hoặc vượt phần đã giao/còn có thể nhận"
+        },
+        {
+          "kind": "message",
+          "source": "C",
+          "target": "F",
+          "label": [
+            "holdUnidentifiedOrDisputedPart()"
+          ],
+          "returning": false
+        },
+        {
+          "kind": "message",
+          "source": "F",
+          "target": "A",
+          "label": [
+            "Cách ly/việc xác minh theo nguồn",
+            "Không gán SKU gần giống"
+          ],
+          "returning": true
+        },
+        {
+          "kind": "end"
+        },
+        {
+          "kind": "fragment",
+          "type": "group",
+          "guard": "Transaction + fence: sourceReceiptKey/phần lượng/bản, ghi case-chứng từ-journal"
+        },
+        {
+          "kind": "message",
+          "source": "C",
+          "target": "E",
+          "label": [
+            "receiveToQuarantineOnce()",
+            "ΔH=+q; ΔQ=ΔR=ΔI=0"
+          ],
+          "returning": false,
+          "tag": "physical_receipt"
+        },
+        {
+          "kind": "message",
+          "source": "E",
+          "target": "C",
+          "label": [
+            "received / duplicate / conflict / unknown"
+          ],
+          "returning": true
+        },
+        {
+          "kind": "end"
+        },
+        {
+          "kind": "fragment",
+          "type": "alt",
+          "guard": "Lần nhận đã commit hoặc replay có nguồn"
+        },
+        {
+          "kind": "fragment",
+          "type": "opt",
+          "guard": "Phần H đã kiểm đạt, có receipt.accept_qualified và policy/authority hợp lệ"
+        },
+        {
+          "kind": "fragment",
+          "type": "group",
+          "guard": "Transaction riêng: đúng nguồn/phần H, effect phân loại không phải nhận mới"
+        },
+        {
+          "kind": "message",
+          "source": "C",
+          "target": "E",
+          "label": [
+            "acceptInspectedPartOnce()",
+            "q≤H nguồn; H−q, Q+q; R/I giữ"
+          ],
+          "returning": false,
+          "tag": "reclassify_once"
+        },
+        {
+          "kind": "message",
+          "source": "E",
+          "target": "C",
+          "label": [
+            "classified / pending / unknown"
+          ],
+          "returning": true
+        },
+        {
+          "kind": "end"
+        },
+        {
+          "kind": "end"
+        },
+        {
+          "kind": "message",
+          "source": "C",
+          "target": "F",
+          "label": [
+            "showReceiptAndClassificationSeparately()"
+          ],
+          "returning": false
+        },
+        {
+          "kind": "message",
+          "source": "F",
+          "target": "A",
+          "label": [
+            "Phần lỗi/chờ vẫn H; nguồn chưa rõ",
+            "Chờ Manager xét; chưa hoàn tiền"
+          ],
+          "returning": true,
+          "tag": "no_auto_refund"
+        },
+        {
+          "kind": "else",
+          "guard": "Tranh lượng/bản/nguồn"
+        },
+        {
+          "kind": "message",
+          "source": "C",
+          "target": "F",
+          "label": [
+            "showConflictWithoutAnotherReceipt()"
+          ],
+          "returning": false
+        },
+        {
+          "kind": "message",
+          "source": "F",
+          "target": "A",
+          "label": [
+            "Đối chiếu case/lần nhận gốc"
+          ],
+          "returning": true
+        },
+        {
+          "kind": "else",
+          "guard": "Mất ACK / chưa rõ commit"
+        },
+        {
+          "kind": "message",
+          "source": "C",
+          "target": "E",
+          "label": [
+            "lookupSameIntentInCurrentScope()"
+          ],
+          "returning": false,
+          "tag": "recover_same"
+        },
+        {
+          "kind": "message",
+          "source": "E",
+          "target": "C",
+          "label": [
+            "knownOriginal / stillUnknown"
+          ],
+          "returning": true
+        },
+        {
+          "kind": "message",
+          "source": "C",
+          "target": "F",
+          "label": [
+            "showKnownResultOrPending()"
+          ],
+          "returning": false
+        },
+        {
+          "kind": "message",
+          "source": "F",
+          "target": "A",
+          "label": [
+            "Giữ tham chiếu, tra trước retry",
+            "Không giả rollback hoặc tác động mới"
+          ],
+          "returning": true
+        },
+        {
+          "kind": "end"
+        }
+      ]
+    },
+    {
+      "id": "refunds",
+      "title": "Duyệt và thực hiện hoàn tiền MOCK",
+      "evidence_type": "Simulated",
+      "role": "Store Manager",
+      "participants": [
+        {
+          "id": "A",
+          "kind": "actor",
+          "label": "Quản lý"
+        },
+        {
+          "id": "H",
+          "kind": "boundary",
+          "label": "HoanTienView"
+        },
+        {
+          "id": "F",
+          "kind": "boundary",
+          "label": "XetHoanView"
+        },
+        {
+          "id": "C",
+          "kind": "control",
+          "label": "RefundController"
+        },
+        {
+          "id": "E",
+          "kind": "entity",
+          "label": "RefundObligation"
+        }
+      ],
+      "uc": [
+        "UC-019"
+      ],
+      "stories": [
+        "US-031",
+        "US-032"
+      ],
+      "actions": [
+        "refund.approve",
+        "refund.execute_mock"
+      ],
+      "collections": [
+        "refunds",
+        "payments",
+        "moneyEvents",
+        "orders",
+        "returnCases",
+        "operations",
+        "policies",
+        "auditLogs",
+        "storeConfig",
+        "users",
+        "sessions"
+      ],
+      "operation_kind": "refund",
+      "notes": [
+        "Hai capability approve/execute khác nhau; reviewer độc lập đã có bằng chứng khi policy yêu cầu, không thêm account giả.",
+        "Intent/nghĩa vụ P trước dispatch; source confirmed nhưng posting chưa rõ vẫn nằm P.",
+        "Refund không sửa kho, state đơn hoặc quota; khoản/amount phân bổ có nguồn, không suy từ số món."
+      ],
+      "events": [
+        {
+          "kind": "message",
+          "source": "A",
+          "target": "H",
+          "label": [
+            "Mở đề nghị hoàn đúng phạm vi"
+          ],
+          "returning": false
+        },
+        {
+          "kind": "message",
+          "source": "H",
+          "target": "C",
+          "label": [
+            "openAuthorizedContext()"
+          ],
+          "returning": false
+        },
+        {
+          "kind": "message",
+          "source": "C",
+          "target": "E",
+          "label": [
+            "readCaptureCaseAndRefundBudget()",
+            "Kiểm quyền trước trả DTO"
+          ],
+          "returning": false,
+          "tag": "own_scope"
+        },
+        {
+          "kind": "message",
+          "source": "E",
+          "target": "C",
+          "label": [
+            "context / version hoặc read_error"
+          ],
+          "returning": true
+        },
+        {
+          "kind": "fragment",
+          "type": "break",
+          "guard": "Không đọc được nguồn / không đủ quyền đối tượng"
+        },
+        {
+          "kind": "message",
+          "source": "C",
+          "target": "F",
+          "label": [
+            "showSafeReadError()"
+          ],
+          "returning": false
+        },
+        {
+          "kind": "message",
+          "source": "F",
+          "target": "A",
+          "label": [
+            "Không tiếp tục bằng dữ liệu giả"
+          ],
+          "returning": true
+        },
+        {
+          "kind": "end"
+        },
+        {
+          "kind": "message",
+          "source": "C",
+          "target": "F",
+          "label": [
+            "showScopedForm(minimalDto)"
+          ],
+          "returning": false
+        },
+        {
+          "kind": "message",
+          "source": "F",
+          "target": "A",
+          "label": [
+            "Nội dung / bản / việc còn chờ"
+          ],
+          "returning": true
+        },
+        {
+          "kind": "message",
+          "source": "A",
+          "target": "F",
+          "label": [
+            "Xét số tiền/phần/lý do theo nguồn"
+          ],
+          "returning": false
+        },
+        {
+          "kind": "message",
+          "source": "F",
+          "target": "C",
+          "label": [
+            "approveRefund(proposalVersion)"
+          ],
+          "returning": false
+        },
+        {
+          "kind": "fragment",
+          "type": "break",
+          "guard": "Thiếu capture/policy/authority/reviewer độc lập hoặc phân bổ amount"
+        },
+        {
+          "kind": "message",
+          "source": "C",
+          "target": "F",
+          "label": [
+            "holdOrRejectWithReason()",
+            "COD chưa thu khác nguồn chưa rõ"
+          ],
+          "returning": false,
+          "tag": "separation"
+        },
+        {
+          "kind": "message",
+          "source": "F",
+          "target": "A",
+          "label": [
+            "Không tự nâng quyền hoặc điền tiền"
+          ],
+          "returning": true
+        },
+        {
+          "kind": "end"
+        },
+        {
+          "kind": "fragment",
+          "type": "group",
+          "guard": "Transaction quyết định: guard bản/quyền/căn cứ, chưa dispatch/ghi đã hoàn"
+        },
+        {
+          "kind": "message",
+          "source": "C",
+          "target": "E",
+          "label": [
+            "recordApprovalOnce()"
+          ],
+          "returning": false
+        },
+        {
+          "kind": "message",
+          "source": "E",
+          "target": "C",
+          "label": [
+            "approved / rejected / unknown"
+          ],
+          "returning": true
+        },
+        {
+          "kind": "end"
+        },
+        {
+          "kind": "message",
+          "source": "C",
+          "target": "F",
+          "label": [
+            "showKnownDecisionOrLookup()"
+          ],
+          "returning": false
+        },
+        {
+          "kind": "fragment",
+          "type": "break",
+          "guard": "Quyết định chưa xác minh / bị từ chối / đã lỗi thời"
+        },
+        {
+          "kind": "message",
+          "source": "F",
+          "target": "A",
+          "label": [
+            "Tra quyết định; không nhận thực hiện"
+          ],
+          "returning": true
+        },
+        {
+          "kind": "end"
+        },
+        {
+          "kind": "message",
+          "source": "A",
+          "target": "F",
+          "label": [
+            "Chọn thực hiện hoặc tra ý định cũ"
+          ],
+          "returning": false
+        },
+        {
+          "kind": "message",
+          "source": "F",
+          "target": "C",
+          "label": [
+            "executeOrQuerySameRefundIntent()"
+          ],
+          "returning": false
+        },
+        {
+          "kind": "fragment",
+          "type": "group",
+          "guard": "Transaction + fence: tái kiểm approval/quyền/reviewer/capture/bản/trần trên payment"
+        },
+        {
+          "kind": "message",
+          "source": "C",
+          "target": "E",
+          "label": [
+            "reserveRefundBudgetAndIntentOnce()",
+            "amount≤C−Rf−P; ghi P cùng nghĩa vụ"
+          ],
+          "returning": false,
+          "tag": "pending_cap"
+        },
+        {
+          "kind": "message",
+          "source": "E",
+          "target": "C",
+          "label": [
+            "newPersisted / existing / denied / unknown"
+          ],
+          "returning": true
+        },
+        {
+          "kind": "end"
+        },
+        {
+          "kind": "fragment",
+          "type": "alt",
+          "guard": "Nghĩa vụ mới đã lưu chắc chắn, đủ quyền và chưa dispatch"
+        },
+        {
+          "kind": "message",
+          "source": "C",
+          "target": "C",
+          "label": [
+            "dispatchTrustedMockAfterCommit()",
+            "Server scenario, không tiền thật"
+          ],
+          "returning": false,
+          "tag": "dispatch_after_commit"
+        },
+        {
+          "kind": "else",
+          "guard": "Đã có ý định hoặc commit chưa rõ"
+        },
+        {
+          "kind": "message",
+          "source": "C",
+          "target": "C",
+          "label": [
+            "queryTrustedMockBySameIntent()",
+            "Không tạo ý định hoàn mới"
+          ],
+          "returning": false,
+          "tag": "recover_same"
+        },
+        {
+          "kind": "fragment",
+          "type": "opt",
+          "guard": "Đã tra intent lưu; chứng minh chưa dispatch và quyền/policy/dedup đủ"
+        },
+        {
+          "kind": "message",
+          "source": "C",
+          "target": "C",
+          "label": [
+            "resumeSameIntentAfterProof()"
+          ],
+          "returning": false,
+          "tag": "resume_after_proof"
+        },
+        {
+          "kind": "end"
+        },
+        {
+          "kind": "else",
+          "guard": "Chắc chắn từ chối trước nhận nghĩa vụ"
+        },
+        {
+          "kind": "message",
+          "source": "C",
+          "target": "F",
+          "label": [
+            "showDeniedWithoutDispatch()"
+          ],
+          "returning": false
+        },
+        {
+          "kind": "message",
+          "source": "F",
+          "target": "A",
+          "label": [
+            "Không hoàn mới / không chiếm thêm P"
+          ],
+          "returning": true
+        },
+        {
+          "kind": "end"
+        },
+        {
+          "kind": "fragment",
+          "type": "opt",
+          "guard": "Có nghĩa vụ gốc và nguồn mock đủ tin cậy hoặc kết quả cần tra"
+        },
+        {
+          "kind": "message",
+          "source": "C",
+          "target": "C",
+          "label": [
+            "validateSourceEffectAmountAndIntent()",
+            "Return browser không là nguồn hoàn"
+          ],
+          "returning": false,
+          "tag": "trusted_source"
+        },
+        {
+          "kind": "fragment",
+          "type": "group",
+          "guard": "Transaction receipt/posting: unique source/economic key + payment budget + audit"
+        },
+        {
+          "kind": "message",
+          "source": "C",
+          "target": "E",
+          "label": [
+            "reconcileRefundSourceAndPostingOnce()",
+            "Confirmed posting: chuyển P→Rf"
+          ],
+          "returning": false,
+          "tag": "post_once"
+        },
+        {
+          "kind": "message",
+          "source": "E",
+          "target": "C",
+          "label": [
+            "posted / sourceKnownPostingUnknown",
+            "failureProven / conflicting / unknown"
+          ],
+          "returning": true
+        },
+        {
+          "kind": "end"
+        },
+        {
+          "kind": "message",
+          "source": "C",
+          "target": "F",
+          "label": [
+            "showSourceAndPostingSeparately()"
+          ],
+          "returning": false
+        },
+        {
+          "kind": "message",
+          "source": "F",
+          "target": "A",
+          "label": [
+            "Chỉ báo hoàn khi đủ nguồn/ghi",
+            "Chưa rõ vẫn P, tra cùng ý định"
+          ],
+          "returning": true,
+          "tag": "retain_pending"
+        },
+        {
+          "kind": "end"
+        }
+      ],
+      "source_actions": [
+        "refund.ingest_mock"
+      ]
+    },
+    {
+      "id": "receiving",
+      "title": "Nhập kho theo lần nhận thực",
+      "evidence_type": "Simulated",
+      "role": "Warehouse Staff",
+      "participants": [
+        {
+          "id": "A",
+          "kind": "actor",
+          "label": "Nhân viên kho"
+        },
+        {
+          "id": "H",
+          "kind": "boundary",
+          "label": "NhapKhoView"
+        },
+        {
+          "id": "F",
+          "kind": "boundary",
+          "label": "KiemNhanView"
+        },
+        {
+          "id": "C",
+          "kind": "control",
+          "label": "ReceivingController"
+        },
+        {
+          "id": "E",
+          "kind": "entity",
+          "label": "StockReceipt"
+        }
+      ],
+      "uc": [
+        "UC-020"
+      ],
+      "stories": [
+        "US-033"
+      ],
+      "actions": [
+        "purchase.read_receipts",
+        "receipt.record_count",
+        "receipt.accept_qualified"
+      ],
+      "collections": [
+        "stockDocuments",
+        "inventory",
+        "stockMovements",
+        "operations",
+        "policies",
+        "auditLogs",
+        "storeConfig",
+        "skus"
+      ],
+      "operation_kind": "stock_apply",
+      "notes": [
+        "supplierEvidenceRef là nguồn nhận core, không module NCC/PO đã triển khai.",
+        "sourceReceiptKey nhận diện lần giao thực, không gộp hai đợt vì cùng hóa đơn/SKU/lượng.",
+        "I chỉ giảm đúng phần đối ứng cùng nguồn, đạt/lỗi/chờ không chồng nhau."
+      ],
+      "events": [
+        {
+          "kind": "message",
+          "source": "A",
+          "target": "H",
+          "label": [
+            "Mở nguồn/chứng từ nhận kho"
+          ],
+          "returning": false
+        },
+        {
+          "kind": "message",
+          "source": "H",
+          "target": "C",
+          "label": [
+            "openAuthorizedContext()"
+          ],
+          "returning": false
+        },
+        {
+          "kind": "message",
+          "source": "C",
+          "target": "E",
+          "label": [
+            "readSourceReceiptAndAppliedParts()",
+            "Kiểm quyền trước trả DTO"
+          ],
+          "returning": false,
+          "tag": "own_scope"
+        },
+        {
+          "kind": "message",
+          "source": "E",
+          "target": "C",
+          "label": [
+            "context / version hoặc read_error"
+          ],
+          "returning": true
+        },
+        {
+          "kind": "fragment",
+          "type": "break",
+          "guard": "Không đọc được nguồn / không đủ quyền đối tượng"
+        },
+        {
+          "kind": "message",
+          "source": "C",
+          "target": "F",
+          "label": [
+            "showSafeReadError()"
+          ],
+          "returning": false
+        },
+        {
+          "kind": "message",
+          "source": "F",
+          "target": "A",
+          "label": [
+            "Không tiếp tục bằng dữ liệu giả"
+          ],
+          "returning": true
+        },
+        {
+          "kind": "end"
+        },
+        {
+          "kind": "message",
+          "source": "C",
+          "target": "F",
+          "label": [
+            "showScopedForm(minimalDto)"
+          ],
+          "returning": false
+        },
+        {
+          "kind": "message",
+          "source": "F",
+          "target": "A",
+          "label": [
+            "Nội dung / bản / việc còn chờ"
+          ],
+          "returning": true
+        },
+        {
+          "kind": "message",
+          "source": "A",
+          "target": "F",
+          "label": [
+            "Đếm thực nhận từng SKU/phần",
+            "Ghi đạt/lỗi/chờ/thiếu/thừa và mốc"
+          ],
+          "returning": false
+        },
+        {
+          "kind": "message",
+          "source": "F",
+          "target": "C",
+          "label": [
+            "submitCountWithSourceAndVersion()"
+          ],
+          "returning": false
+        },
+        {
+          "kind": "fragment",
+          "type": "break",
+          "guard": "SKU/nguồn chưa rõ, vượt authority hoặc thiếu policy nhận"
+        },
+        {
+          "kind": "message",
+          "source": "C",
+          "target": "F",
+          "label": [
+            "holdUnidentifiedOrExcessPart()"
+          ],
+          "returning": false
+        },
+        {
+          "kind": "message",
+          "source": "F",
+          "target": "A",
+          "label": [
+            "Giữ hồ sơ cách ly/chờ xử lý",
+            "Không copy expected thành actual"
+          ],
+          "returning": true
+        },
+        {
+          "kind": "end"
+        },
+        {
+          "kind": "fragment",
+          "type": "group",
+          "guard": "Transaction + fence: quyền nhận, sourceReceiptKey, lượng/bản, chứng từ-journal-balance"
+        },
+        {
+          "kind": "message",
+          "source": "C",
+          "target": "E",
+          "label": [
+            "applyAuthorizedReceiptPartsOnce()",
+            "Đạt→Q; lỗi/chờ→H; không đổi R"
+          ],
+          "returning": false,
+          "tag": "receipt_once"
+        },
+        {
+          "kind": "message",
+          "source": "E",
+          "target": "C",
+          "label": [
+            "applied / conflict / unknown",
+            "ΔI=−u chỉ đúng nguồn, 0≤u≤q"
+          ],
+          "returning": true,
+          "tag": "source_i"
+        },
+        {
+          "kind": "end"
+        },
+        {
+          "kind": "fragment",
+          "type": "alt",
+          "guard": "Đã ghi lần nhận hoặc replay cùng nguồn"
+        },
+        {
+          "kind": "message",
+          "source": "C",
+          "target": "F",
+          "label": [
+            "showReceiptAndRemainingWork()"
+          ],
+          "returning": false
+        },
+        {
+          "kind": "message",
+          "source": "F",
+          "target": "A",
+          "label": [
+            "Đợt 9=8 đạt+1 lỗi từ I10",
+            "Q8/H1/I1; claim lỗi vẫn còn"
+          ],
+          "returning": true
+        },
+        {
+          "kind": "else",
+          "guard": "Nguồn/lượng/bản xung đột"
+        },
+        {
+          "kind": "message",
+          "source": "C",
+          "target": "F",
+          "label": [
+            "showConflictAndOriginalReceipt()"
+          ],
+          "returning": false
+        },
+        {
+          "kind": "message",
+          "source": "F",
+          "target": "A",
+          "label": [
+            "Đợt mới có key riêng; không sửa sổ"
+          ],
+          "returning": true
+        },
+        {
+          "kind": "else",
+          "guard": "Mất ACK / chưa rõ commit"
+        },
+        {
+          "kind": "message",
+          "source": "C",
+          "target": "E",
+          "label": [
+            "lookupSameIntentInCurrentScope()"
+          ],
+          "returning": false,
+          "tag": "recover_same"
+        },
+        {
+          "kind": "message",
+          "source": "E",
+          "target": "C",
+          "label": [
+            "knownOriginal / stillUnknown"
+          ],
+          "returning": true
+        },
+        {
+          "kind": "message",
+          "source": "C",
+          "target": "F",
+          "label": [
+            "showKnownResultOrPending()"
+          ],
+          "returning": false
+        },
+        {
+          "kind": "message",
+          "source": "F",
+          "target": "A",
+          "label": [
+            "Giữ tham chiếu, tra trước retry",
+            "Không giả rollback hoặc tác động mới"
+          ],
+          "returning": true
+        },
+        {
+          "kind": "end"
+        }
+      ]
+    }
+  ]
+}
