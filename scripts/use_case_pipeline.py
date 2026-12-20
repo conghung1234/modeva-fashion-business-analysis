@@ -107,6 +107,13 @@ def ancestors(ids, by_id):
     return sorted(found)
 
 
+def published_story_trace(uid):
+    path=SPEC/'web-core-stories.json'
+    if not path.exists():return [],[]
+    related=[s for s in json.loads(path.read_text(encoding='utf-8'))['stories'] if uid in s['uc']]
+    return [s['id'] for s in related],[a['id'] for s in related for a in s['criteria']]
+
+
 def render_uc(u, rows):
     by_id = {r['Requirement_ID']: r for r in rows}
     fr = [r for r in u['requirements'] if r.startswith('FR-')]
@@ -168,7 +175,14 @@ Nguồn nghiệp vụ và toàn bộ tình huống dưới đây **mô phỏng**
     for key, label in [('read', 'Đọc trong phạm vi'), ('write', 'Tác động dự kiến có kiểm soát')]:
         text += f'**{label}:** ' + (', '.join(f'[{n}](../DATA_DICTIONARY.md#data-{n.lower()})' for n in u['data'][key]) or 'Không ghi nghiệp vụ') + '.\n\n'
     text += '**OQ trực tiếp/bối cảnh cần giữ:** ' + ', '.join(f'[{q}](../../02-requirement-elicitation/OPEN_QUESTIONS_LOG.md#{q.lower()})' for q in u['questions']) + '. Không đóng OQ bằng luồng giả định thuận lợi.\n'
-    text += '\n## Acceptance Criteria — Gherkin dự thảo\n\n**AC canonical: Planned** ở phần được giao sau. Ba scenario dưới đây có expected behavior đầy đủ để review UC, không cấp AC-NNN/TC-NNN, không chạy test. Mapping US/Screen/API/TC/Implementation chi tiết còn Planned; không tạo hyperlink tới file chưa có.\n\n'
+    stories,criteria=published_story_trace(u['id'])
+    text += '\n## Acceptance Criteria — Gherkin dự thảo\n\n'
+    if criteria:
+        text += '**AC canonical liên quan:** '+', '.join(f'[{aid}](../ACCEPTANCE_CRITERIA.md#{aid.lower()})' for aid in criteria)+'.\n\n'
+        text += '**User Stories liên quan:** '+', '.join(f'[{sid}](../user-stories/{sid}.md)' for sid in stories)+'.\n\n'
+        text += 'Ba scenario cục bộ dưới đây giữ để đọc UC, không là AC mới hoặc kết quả test. AC ở P04-05 chỉ phần khách hàng liên quan, chưa thay toàn bộ tiêu chí vận hành. Screen/API/TC/Implementation chi tiết còn Planned.\n\n'
+    else:
+        text += '**AC canonical cho phạm vi UC này: Planned.** Ba scenario dưới đây có expected behavior để review, không cấp AC-NNN/TC-NNN hoặc ghi test Passed. US/Screen/API/TC/Implementation chi tiết còn Planned.\n\n'
     for a in u['acceptance']:
         text += f"```gherkin\nScenario: {u['id']} {a['kind']} — mô phỏng, Not Run\n  Given {a['given']}\n  When {a['when']}\n  Then {a['then']}\n```\n\n"
     return text.rstrip() + '\n'
@@ -202,12 +216,17 @@ def render_index(model):
 |---|---|---|---|
 '''
     text = text.replace('\n-6 ', '\n- 6 ')
+    if (SPEC/'web-core-stories.json').exists():
+        text=text.replace('BRL/AC toàn cục còn **Planned** ở phần sau','BRL canonical còn **Planned**; AC khách đã cấp ở [P04-05](../ACCEPTANCE_CRITERIA.md), AC vận hành còn phần sau')
+        text=text.replace('US/Screen/API/TC/RTM Excel/Implementation chi tiết Planned','US khách có ở [register P04-05](../user-stories/README.md); Screen/API/TC/RTM Excel/Implementation chi tiết Planned')
     for u in items:
         text += f"| [{u['id']} — {u['name']}]({u['id']}.md) | {', '.join(u['primary'])} | {', '.join(r for r in u['requirements'] if r.startswith('FR-'))} | Draft/Proposed; implementation Not Started; tests Not Run |\n"
     text += '\n## Phần để sau theo yêu cầu đẩy nhanh tới thiết kế web\n\nNgười dùng cho phép bỏ qua phần chưa cần ngay. Chỉ hoãn **UC chi tiết** của5 FR ngoài core dưới đây; catalogue/SRS/FRD/full scope vẫn giữ, không đổi release hoặc tuyên bố đã triển khai. Khi chọn phát hành những chức năng này phải bổ sung UC/AC/design tương ứng trước code.\n\n| FR | Lý do hoãn UC chi tiết |\n|---|---|\n'
     for deferred in model['deferred_uc_details']:
         text += f"| {req_link(deferred['fr'])} | {deferred['reason']} |\n"
     text += '\nUC-014…027 là nhóm vận hành P04-04. Các file chưa được ghi trong register vẫn chưa hoàn thành; chỉ chốt P04-04 khi đủ27. BRL/AC canonical và các phần tiếp theo vẫn Planned đúng phần. Không code trước gate Phase8.\n'
+    if (SPEC/'web-core-stories.json').exists():
+        text=text.replace('BRL/AC canonical và các phần tiếp theo vẫn Planned đúng phần.','BRL canonical vẫn Planned; AC khách đã cấp ở P04-05, AC khác giữ đúng phần.')
     if len(items) >= 13:
         text += '\n[Sơ đồ tổng quan MODEVA](../../../diagrams/uml/use-cases.svg), [bản chi tiết13 UC](../../../diagrams/uml/use-cases-details.svg), [nguồn UML chỉnh sửa](../../../diagrams/uml/use-cases.puml) và [hướng dẫn/phạm vi kiểm](../../../diagrams/uml/README.md). Bản tổng quan có mục tiêu Planned, không tăng số UC đã đặc tả. Bản chi tiết có hai view cùng hệ thống; lặp hình một UC không tạo thêm định nghĩa.\n'
     return text

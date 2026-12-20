@@ -13,8 +13,8 @@
 
 - UC là mục tiêu actor, không một UC cho mỗi nút/API/bước kỹ thuật. Khám phá danh mục/chính sách (không cần truy vấn cụ thể) khác tìm kiếm/lọc có chủ đích; cả hai tái dùng FR-002, không cộng thành2 FR. Đăng xuất có mục tiêu chấm dứt quyền phiên, không thay thu hồi mọi phiên khi chưa có policy.
 - Mỗi UC đủ16 trường Phase4, có main, alternative/exception gắn bước và điểm tiếp tục/kết thúc; postcondition tách success/minimal. Các nhánh giả định policy đã đủ không phải policy đã được duyệt.
-- Business Rules và Gherkin được viết đầy đủ tại mỗi UC. BRL/AC toàn cục còn **Planned** ở phần sau; nhãn R cục bộ/scenario UC không được tính vào30 BRL/40 US/100 TC. Khi lập catalogue chính thức phải deduplicate/cấp ID và nối lại UC, không mất mệnh đề đang có.
-- Priority lấy từ FR, không suy từ UC numbering; Parent_Requirements suy SHR/BR, BO theo CSV; giữ source gốc. US/Screen/API/TC/RTM Excel/Implementation chi tiết Planned; product Test Result Not Run.
+- Business Rules và Gherkin được viết đầy đủ tại mỗi UC. BRL canonical còn **Planned**; AC khách đã cấp ở [P04-05](../ACCEPTANCE_CRITERIA.md), AC vận hành còn phần sau; nhãn R cục bộ/scenario UC không được tính vào30 BRL/40 US/100 TC. Khi lập catalogue chính thức phải deduplicate/cấp ID và nối lại UC, không mất mệnh đề đang có.
+- Priority lấy từ FR, không suy từ UC numbering; Parent_Requirements suy SHR/BR, BO theo CSV; giữ source gốc. US khách có ở [register P04-05](../user-stories/README.md); Screen/API/TC/RTM Excel/Implementation chi tiết Planned; product Test Result Not Run.
 - 6 app role đúng nguồn, Owner/Admin cùng người; ORD subset Sales Staff, không thêm role hoặc reviewer. System handler ở trong boundary, Payment mock là external actor chứ không role thứ7. Guest khác Customer, không tự kế thừa quyền tài khoản; proof/checkout/quota/persistence/merge còn OQ, C chưa đủ điều kiện thì deny/chờ.
 - Giỏ/xem/quote chưa giữ SKU/tiền/quota. Chốt đơn chung SKU/quota/snapshot; query cũ không bảo đảm thắng. Đơn/tiền/tồn/giao/việc chờ tách nhau, không tạo trạng thái đơn thứ9. Không ghi thành công khi kết quả chưa rõ hoặc dùng return page thay nguồn thu.
 
@@ -62,6 +62,6 @@ Người dùng cho phép bỏ qua phần chưa cần ngay. Chỉ hoãn **UC chi 
 | [FR-038](../../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-038) | Review/kiểm duyệt ngoài core; chưa cần cho giao dịch đầu, không tự hứa đã xác minh người mua. |
 | [FR-039](../../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-039) | Thông báo tự động conditional; chưa chọn kênh/consent/provider, không cản trả kết quả trực tiếp trên UI. |
 
-UC-014…027 là nhóm vận hành P04-04. Các file chưa được ghi trong register vẫn chưa hoàn thành; chỉ chốt P04-04 khi đủ27. BRL/AC canonical và các phần tiếp theo vẫn Planned đúng phần. Không code trước gate Phase8.
+UC-014…027 là nhóm vận hành P04-04. Các file chưa được ghi trong register vẫn chưa hoàn thành; chỉ chốt P04-04 khi đủ27. BRL canonical vẫn Planned; AC khách đã cấp ở P04-05, AC khác giữ đúng phần. Không code trước gate Phase8.
 
 [Sơ đồ tổng quan MODEVA](../../../diagrams/uml/use-cases.svg), [bản chi tiết13 UC](../../../diagrams/uml/use-cases-details.svg), [nguồn UML chỉnh sửa](../../../diagrams/uml/use-cases.puml) và [hướng dẫn/phạm vi kiểm](../../../diagrams/uml/README.md). Bản tổng quan có mục tiêu Planned, không tăng số UC đã đặc tả. Bản chi tiết có hai view cùng hệ thống; lặp hình một UC không tạo thêm định nghĩa.

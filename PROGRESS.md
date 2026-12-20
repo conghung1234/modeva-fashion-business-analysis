@@ -1,6 +1,6 @@
 # Tiến độ MODEVA
 
-Ngày cập nhật: 2026-12-20. **P04-04 hoàn thành theo phạm vi ưu tiên thiết kế core** (DEC-072/073):27 UC gồm14 mới,31/31 FR core và36/41 FR tổng được trace; hoãn UC chi tiết của5 FR ngoài core, giữ source/release. A66a1689/B61def60/Cb5107ac đã push/local-remote khớp. Nhóm cuối UML/README/review/handoff commit/push sau kiểm. Mô phỏng/Draft, chưa P04-05/code/deploy.
+Ngày cập nhật: 2026-12-20. **P04-05 đang thực hiện**: nhóm A7/20 stories tài khoản/tìm hàng và21 AC canonical đã kiểm trước push. Còn US-008…020/AC-022…060 và bàn giao. Chỉ web core Customer/Guest, BRL Planned theo rule UC, chưa P04-06/code.
 
 Đã soạn Overview, Problem Statement và Business Objectives: 9 vấn đề PB liên kết 9 BO; các baseline được ghi rõ là giả định chưa đo. Đã tham khảo tài liệu chính thức Shopify về biến thể/trạng thái tồn và GHN về giao hàng–thu hộ–đối soát; không dùng các nguồn đó để chứng minh tỷ lệ lỗi hoặc hiệu quả của MODEVA.
 

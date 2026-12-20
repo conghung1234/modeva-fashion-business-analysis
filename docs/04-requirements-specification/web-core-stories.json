@@ -1,0 +1,466 @@
+{
+  "evidence_type": "Simulated",
+  "status": "Draft/Proposed",
+  "version": "0.1",
+  "stories": [
+    {
+      "id": "US-001",
+      "title": "Đăng ký tài khoản khách",
+      "roles": [
+        "Guest"
+      ],
+      "story": {
+        "as_a": "a guest",
+        "want": "create a customer account using the agreed identity checks",
+        "so_that": "manage my own purchases"
+      },
+      "vi": "Khách chưa có tài khoản muốn đăng ký Customer để quản lý mua hàng của mình.",
+      "fr": [
+        "FR-029"
+      ],
+      "uc": [
+        "UC-001"
+      ],
+      "local_rules": [
+        {
+          "uc": "UC-001",
+          "number": 1
+        },
+        {
+          "uc": "UC-001",
+          "number": 2
+        },
+        {
+          "uc": "UC-001",
+          "number": 3
+        }
+      ],
+      "actions": [
+        "auth.start"
+      ],
+      "entry": "Đăng ký self-service Customer; policy nhận diện/xác minh phải đủ trước chạy, không mặc định OTP/email hoặc cơ chế cụ thể.",
+      "ui_scope": "Đăng ký",
+      "questions": [
+        "OQ-018"
+      ],
+      "criteria": [
+        {
+          "id": "AC-001",
+          "kind": "positive",
+          "given": "SIM-REG-A chưa có tài khoản và đã đủ bước xác minh theo thiết kế",
+          "when": "Guest gửi đăng ký hợp lệ",
+          "then": "một tài khoản Customer được xác lập và thông báo đúng trạng thái phiên, không cấp role staff"
+        },
+        {
+          "id": "AC-002",
+          "kind": "negative",
+          "given": "Guest gửi thêm role Admin hoặc cờ tự khai verified",
+          "when": "server xử lý đăng ký",
+          "then": "không tạo quyền kỹ thuật hoặc tin cờ verified của client"
+        },
+        {
+          "id": "AC-003",
+          "kind": "boundary",
+          "given": "kết quả đăng ký bị mất sau ghi và Guest có đúng căn cứ xác minh của ý định gốc",
+          "when": "gửi lại cùng ý định",
+          "then": "tra kết quả gốc, không tạo account thứ hai hoặc tự gộp hồ sơ dùng chung số"
+        }
+      ]
+    },
+    {
+      "id": "US-002",
+      "title": "Đăng nhập đúng phạm vi",
+      "roles": [
+        "Guest",
+        "Customer"
+      ],
+      "story": {
+        "as_a": "a customer",
+        "want": "sign in to my assigned account scope",
+        "so_that": "access my own shopping space"
+      },
+      "vi": "Khách đăng nhập để vào đúng tài khoản và phạm vi hiện hành.",
+      "fr": [
+        "FR-029"
+      ],
+      "uc": [
+        "UC-002"
+      ],
+      "local_rules": [
+        {
+          "uc": "UC-002",
+          "number": 1
+        },
+        {
+          "uc": "UC-002",
+          "number": 2
+        },
+        {
+          "uc": "UC-002",
+          "number": 3
+        }
+      ],
+      "actions": [
+        "auth.start"
+      ],
+      "entry": "Có tài khoản hợp lệ theo nguồn; cơ chế xác thực được chọn ở thiết kế, role/capability lấy ở server.",
+      "ui_scope": "Đăng nhập",
+      "questions": [
+        "OQ-006",
+        "OQ-014",
+        "OQ-018"
+      ],
+      "criteria": [
+        {
+          "id": "AC-004",
+          "kind": "positive",
+          "given": "SIM-CUST-A có tài khoản Customer hợp lệ",
+          "when": "đăng nhập đúng cơ chế đã thiết kế",
+          "then": "nhận phiên gắn A và chỉ phạm vi được cấp, không tự liên kết đơn của người khác"
+        },
+        {
+          "id": "AC-005",
+          "kind": "negative",
+          "given": "client tự gửi role Admin khi danh tính chỉ Customer",
+          "when": "đăng nhập rồi mở chức năng staff",
+          "then": "không có quyền staff từ payload và không lộ dữ liệu quản trị"
+        },
+        {
+          "id": "AC-006",
+          "kind": "boundary",
+          "given": "quyền đối tượng bị thu trong khi đang đăng nhập và còn giỏ Guest",
+          "when": "tiếp tục tới đối tượng sau login",
+          "then": "server kiểm quyền hiện hành, không mở đối tượng trái quyền hoặc auto-merge giỏ chưa có policy"
+        }
+      ]
+    },
+    {
+      "id": "US-003",
+      "title": "Đăng xuất phiên hiện tại",
+      "roles": [
+        "Customer"
+      ],
+      "story": {
+        "as_a": "a signed-in customer",
+        "want": "end my current session",
+        "so_that": "leave a shared device without keeping that session authorized"
+      },
+      "vi": "Khách kết thúc phiên hiện tại khi rời thiết bị dùng chung.",
+      "fr": [
+        "FR-029"
+      ],
+      "uc": [
+        "UC-003"
+      ],
+      "local_rules": [
+        {
+          "uc": "UC-003",
+          "number": 1
+        },
+        {
+          "uc": "UC-003",
+          "number": 2
+        },
+        {
+          "uc": "UC-003",
+          "number": 3
+        }
+      ],
+      "actions": [
+        "auth.end_own_session"
+      ],
+      "entry": "Có current-session context; không mở rộng thành logout mọi thiết bị hoặc xóa dữ liệu mua hàng.",
+      "ui_scope": "Đăng xuất / trạng thái phiên",
+      "questions": [
+        "OQ-018"
+      ],
+      "criteria": [
+        {
+          "id": "AC-007",
+          "kind": "positive",
+          "given": "SIM-SESSION-A đang được xác thực",
+          "when": "server xác nhận logout phiên A",
+          "then": "yêu cầu mới bằng phiên A không đọc dữ liệu riêng, giao diện quay về public"
+        },
+        {
+          "id": "AC-008",
+          "kind": "negative",
+          "given": "payload đổi tham chiếu sang phiên người khác",
+          "when": "gửi logout",
+          "then": "không điều khiển phiên người khác hoặc lộ thông tin phiên đích"
+        },
+        {
+          "id": "AC-009",
+          "kind": "boundary",
+          "given": "phản hồi logout bị mất sau khi server có thể đã kết thúc phiên",
+          "when": "khách thử lại",
+          "then": "tra/kết thúc cùng phiên và nêu đúng kết quả biết được, không tuyên bố thu hồi mọi thiết bị"
+        }
+      ]
+    },
+    {
+      "id": "US-004",
+      "title": "Cập nhật hồ sơ và địa chỉ hiện hành",
+      "roles": [
+        "Customer"
+      ],
+      "story": {
+        "as_a": "a signed-in customer",
+        "want": "update my current profile and address",
+        "so_that": "reuse accurate details for a later purchase"
+      },
+      "vi": "Khách cập nhật hồ sơ/địa chỉ hiện hành; địa chỉ của đơn đã chốt vẫn giữ nguyên.",
+      "fr": [
+        "FR-005",
+        "FR-029"
+      ],
+      "uc": [
+        "UC-004"
+      ],
+      "local_rules": [
+        {
+          "uc": "UC-004",
+          "number": 1
+        },
+        {
+          "uc": "UC-004",
+          "number": 2
+        },
+        {
+          "uc": "UC-004",
+          "number": 3
+        }
+      ],
+      "actions": [
+        "profile.read_scope",
+        "profile.update_current"
+      ],
+      "entry": "Chỉ profile own context; field/đổi định danh cần policy và xác minh phù hợp.",
+      "ui_scope": "Hồ sơ và địa chỉ",
+      "questions": [
+        "OQ-003",
+        "OQ-014",
+        "OQ-018"
+      ],
+      "criteria": [
+        {
+          "id": "AC-010",
+          "kind": "positive",
+          "given": "SIM-CUST-A có profile A1 và đơn cũ snapshot A0",
+          "when": "lưu địa chỉ hiện hành A2 hợp lệ",
+          "then": "profile là A2, đơn cũ vẫn A0; checkout mới còn cần xác nhận"
+        },
+        {
+          "id": "AC-011",
+          "kind": "negative",
+          "given": "Customer A đổi profile ID sang B",
+          "when": "đọc hoặc cập nhật",
+          "then": "server từ chối mà không trả/sửa dữ liệu B"
+        },
+        {
+          "id": "AC-012",
+          "kind": "boundary",
+          "given": "hai tab cùng mở bản profile v1 và tab đầu đã ghi v2",
+          "when": "tab sau gửi v1",
+          "then": "không overwrite im lặng; yêu cầu đọc/đối chiếu bản hiện hành"
+        }
+      ]
+    },
+    {
+      "id": "US-005",
+      "title": "Khám phá danh mục công khai",
+      "roles": [
+        "Guest",
+        "Customer"
+      ],
+      "story": {
+        "as_a": "a shopper",
+        "want": "browse the published catalogue",
+        "so_that": "discover products before choosing what to buy"
+      },
+      "vi": "Người mua duyệt trang chủ/danh mục để tìm mẫu phù hợp.",
+      "fr": [
+        "FR-002"
+      ],
+      "uc": [
+        "UC-005"
+      ],
+      "local_rules": [
+        {
+          "uc": "UC-005",
+          "number": 1
+        },
+        {
+          "uc": "UC-005",
+          "number": 3
+        }
+      ],
+      "actions": [
+        "catalogue.read_public"
+      ],
+      "entry": "Public chỉ bản/field được công bố; ảnh có nguồn/quyền dùng và không có cam kết tồn từ duyệt.",
+      "ui_scope": "Trang chủ / danh mục",
+      "questions": [
+        "OQ-017"
+      ],
+      "criteria": [
+        {
+          "id": "AC-013",
+          "kind": "positive",
+          "given": "SIM-CAT có ba mẫu công bố và một mẫu nháp",
+          "when": "mở danh mục",
+          "then": "chỉ ba mẫu công bố xuất hiện, có đường mở chi tiết và không tạo reservation"
+        },
+        {
+          "id": "AC-014",
+          "kind": "negative",
+          "given": "URL đoán trỏ mẫu/media chưa công bố",
+          "when": "Guest mở trực tiếp",
+          "then": "không lộ bản nháp/nội dung nội bộ qua URL hoặc thông báo lỗi"
+        },
+        {
+          "id": "AC-015",
+          "kind": "boundary",
+          "given": "nguồn xác minh danh mục hiện không còn mẫu công bố",
+          "when": "mở trang danh mục",
+          "then": "hiển thị rỗng có căn cứ và đường đổi danh mục, khác lỗi truy vấn"
+        }
+      ]
+    },
+    {
+      "id": "US-006",
+      "title": "Tìm kiếm và lọc sản phẩm",
+      "roles": [
+        "Guest",
+        "Customer"
+      ],
+      "story": {
+        "as_a": "a shopper",
+        "want": "search and filter products by my criteria",
+        "so_that": "narrow down suitable items"
+      },
+      "vi": "Người mua tìm theo từ khóa, lọc giá/size/màu/danh mục, sắp xếp và chuyển trang.",
+      "fr": [
+        "FR-002"
+      ],
+      "uc": [
+        "UC-006"
+      ],
+      "local_rules": [
+        {
+          "uc": "UC-006",
+          "number": 1
+        },
+        {
+          "uc": "UC-006",
+          "number": 2
+        },
+        {
+          "uc": "UC-006",
+          "number": 3
+        }
+      ],
+      "actions": [
+        "catalogue.read_public"
+      ],
+      "entry": "Normalization/thứ tự/giới hạn input theo thiết kế; không tự đặt benchmark khi OQ-021 chưa có ngưỡng.",
+      "ui_scope": "Tìm kiếm / bộ lọc / danh sách",
+      "questions": [
+        "OQ-017",
+        "OQ-021"
+      ],
+      "criteria": [
+        {
+          "id": "AC-016",
+          "kind": "positive",
+          "given": "SIM-P có đen-M và trắng-L được công bố",
+          "when": "lọc đen cùng size M rồi chuyển trang/sắp xếp",
+          "then": "kết quả đúng tổ hợp thực bán, giữ bộ lọc và thứ tự theo thiết kế"
+        },
+        {
+          "id": "AC-017",
+          "kind": "negative",
+          "given": "khoảng giá gửi500k đến300k hoặc filter bị sửa sai",
+          "when": "server nhận truy vấn",
+          "then": "báo tiêu chí sai, không bỏ filter im lặng hoặc tìm trong draft"
+        },
+        {
+          "id": "AC-018",
+          "kind": "boundary",
+          "given": "bộ lọc không có kết quả hoặc nguồn truy vấn đang lỗi",
+          "when": "xem kết quả",
+          "then": "phân biệt empty đã xác minh với lỗi/chờ; không giả kết quả lỗi là hết hàng"
+        }
+      ]
+    },
+    {
+      "id": "US-007",
+      "title": "Xem chi tiết và chọn đúng biến thể",
+      "roles": [
+        "Guest",
+        "Customer"
+      ],
+      "story": {
+        "as_a": "a shopper",
+        "want": "inspect product details and select a real size-color variant",
+        "so_that": "know which SKU I am considering"
+      },
+      "vi": "Người mua xem ảnh/bảng đo đúng mẫu và chọn SKU size-màu thực bán.",
+      "fr": [
+        "FR-002",
+        "FR-003"
+      ],
+      "uc": [
+        "UC-007"
+      ],
+      "local_rules": [
+        {
+          "uc": "UC-007",
+          "number": 1
+        },
+        {
+          "uc": "UC-007",
+          "number": 2
+        },
+        {
+          "uc": "UC-007",
+          "number": 3
+        }
+      ],
+      "actions": [
+        "catalogue.read_public",
+        "stock.query_public"
+      ],
+      "entry": "Khách đọc availability public theo thiết kế, không raw Q/R/H/I hoặc đơn đang dành; xem chưa giữ.",
+      "ui_scope": "Chi tiết sản phẩm / chọn size-màu",
+      "questions": [
+        "OQ-001",
+        "OQ-010",
+        "OQ-017"
+      ],
+      "criteria": [
+        {
+          "id": "AC-019",
+          "kind": "positive",
+          "given": "SIM-SKU đen-M có Q2/R1/H1/I3 và nguồn rõ",
+          "when": "khách chọn đen-M và xem bảng đo",
+          "then": "chỉ đúng SKU/bảng đo, availability phản ánh A1 theo mức public, không cộng H/I"
+        },
+        {
+          "id": "AC-020",
+          "kind": "negative",
+          "given": "Guest yêu cầu reservation/đơn nội bộ hoặc tổ hợp không kinh doanh",
+          "when": "mở chi tiết/đổi lựa chọn",
+          "then": "không lộ dữ liệu vận hành hoặc tự thay bằng SKU gần giống"
+        },
+        {
+          "id": "AC-021",
+          "kind": "boundary",
+          "given": "lúc xem còn SKU cuối nhưng kênh khác chốt trước",
+          "when": "khách tiếp tục mua",
+          "then": "query cũ không là reservation; lần chốt sau phải kiểm lại nguồn chung"
+        }
+      ]
+    }
+  ]
+}
