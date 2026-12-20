@@ -1,5 +1,15 @@
 # Tiến độ MODEVA
 
+Ngày cập nhật: 2026-12-20. **P07-01 đủ đầu ra/review nội bộ ở mức thiết kế Draft-Proposed.** [Mở gallery HTML cục bộ](designs/design-system/index.html), [preview](designs/design-system/previews/overview-desktop.png), [Design System](designs/design-system/DESIGN_SYSTEM.md), [UX Foundation](docs/07-ui-ux-design/UX_FOUNDATION.md), [Screen Register](docs/07-ui-ux-design/SCREEN_REGISTER.md), [review](docs/project-control/REVIEW_P07_01.md).
+
+Logo SVG/tọa độ gốc, token trắng-đen-kem, Be Vietnam Pro/Lora self-host với4 font file/2 OFL,18 nhóm component và14 cặp contrast đã kiểm. Gallery có form/select/SKU/quantity/pricing/table/badge/timeline/tabs/dialog/drawer và các trạng thái rõ; chỉ đổi mẫu cục bộ, không thực hiện đơn/tiền/kho. Chrome thực kiểm320/390/768/1024/1440 CSS px, control chính44px, font/VNĐ, form lỗi, quantity, tab bàn phím, modal focus/Escape/return, reduced-motion/skip/focus và không request ngoài. Đây không full WCAG hoặc product UX/UAT.
+
+DOC-SPEC-104…107;44 Screen ID SCR-001…044 (page/dialog/drawer/state page) phân bổ Proposed cho27 UC/31 core FR. Giữ6 persona/3 journey nguồn, append refinement UI, không giả nghiên cứu mới. Thêm IA/Sitemap/Screen Flow/Navigation Flow gắn Screen ID; source JSON/CSV và SVG/PNG/Mermaid. Wireframe/mockup/Screen Specification chi tiết và exact AC→Screen validation vẫn Planned, không44 màn đã dựng. RTM/Excel detailed Screen layer giữ Planned.
+
+A [bb9e5f6](https://github.com/conghung1234/modeva-fashion-commerce/commit/bb9e5f687ae6584da90895a1d1a1558204e7922b) nhận diện/tokens/gallery và B [30436ef](https://github.com/conghung1234/modeva-fashion-commerce/commit/30436ef5ab6759fa822ff2d220ec28988762504a) UX/screens/flow đã push riêng/main khớp. C README/review/tracking sau kiểm; hash cuối tra Git log/remote. Nguồn nghiệp vụ/quyền/schema/diagram cũ giữ nguyên, mỗi Activity vẫn1 final System.24 OQ/gap/NFR Blocked còn mở. Tiếp P07-02 khi được giao; API P06-05/06 còn Planned, cần làm trước gate/code. Chưa app/API/DB/seed/report query/UAT/deploy. Các phần sau là snapshot lịch sử.
+
+## Lịch sử tại P06-04
+
 Ngày cập nhật: 2026-12-20. **P06-04 đã hoàn thành đầu ra và review nội bộ theo phạm vi mở rộng.** [27 cặp Activity–Sequence](diagrams/uml/functions/README.md), [10 Sequence chi tiết](diagrams/uml/sequences/README.md), [State](docs/06-system-design/STATE_DESIGN.md), [điều hướng](docs/06-system-design/NAVIGATION_DESIGN.md), [review](docs/project-control/REVIEW_P06_04.md). Có đầy đủ thanh toán/thống kê/nhập hàng. Mỗi Activity đúng1 final ở System; mỗi Sequence1 actor+4 BCE.
 
 Nhận diện hiện hành **MODEVA — Fashion Commerce & Store Operations**, hướng Developer Intern +BA Intern. [GitHub mới](https://github.com/conghung1234/modeva-fashion-commerce), cùng repository/lịch sử/main; `origin` và thư mục local `D:\web\modeva-fashion-commerce` đã đổi. [Database diagram mới](diagrams/erd/database-overview.svg) chọn12 collection/10 quan hệ, gắn README Anh-Việt;4 view chi tiết vẫn phủ24 collection/79 Ref path, schema MongoDB không đổi.

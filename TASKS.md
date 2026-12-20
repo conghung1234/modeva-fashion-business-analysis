@@ -275,4 +275,13 @@ Bản ghi review/README/trạng thái là nhóm riêng sau hai nhóm nghiệp v�
 - [x] D State8/12 cạnh +Sitemap/Screen Flow/Navigation Flow cho27 UC/6 role; sửa input trước validation, nhãn Draw.io và căn lề; commit/push0fba053, main khớp.
 - [x] Kiểm toàn29 Activity models chỉ1 final System, source-view/trace/quyền/core coverage/negative guards/PNG/regression/preservation và links; [review](docs/project-control/REVIEW_P06_04.md).
 - [x] E review/README/ID/tiến độ/bàn giao đồng bộ và commit/push sau kiểm; hash cuối tra Git log/remote.
-- [ ] Ưu tiên P07-01 UI/UX foundation khi được giao; chưa thực hiện. P06-05/06 API contracts vẫn Planned, cần hoàn thành trước gate/code, không coi toàn Phase6 Done.
+- [x] P07-01 nền tảng UI/UX hoàn thành ở mức Draft-Proposed, xem bàn giao dưới; API P06-05/06 vẫn Planned trước gate/code.
+
+## P07-01 — Hoàn thành nền tảng UI/UX và Design System
+
+- [x] A logo SVG gốc, token14 cặp contrast,18 nhóm component,4 font file/OFL/glyph Việt/VNĐ, gallery HTML/CSS/JS và Chrome evidence/desktop-mobile PNG; pushbb9e5f6, main khớp.
+- [x] B DOC-SPEC-104/105,44 Screen ID Proposed,6 persona/3 journey refinement/IA và3 flow views gắn ID; namespace SCR và CSV candidate trace; push30436ef, main khớp.
+- [x] Kiểm source-view/grant/coverage/negative guards, gallery browser keyboard/modal/responsive/links, bảo toàn nguồn và regression phù hợp; xem review, không product Passed.
+- [x] C README/review/tiến độ/handoff đồng bộ và commit/push sau kiểm, hash cuối tra Git log/remote.
+- [ ] P07-02 khi được giao: wireframe/mockup khám phá/tài khoản theo core, Screen Specification/exact AC mapping và viewport/states; chưa thực hiện.
+- [ ] API contracts P06-05/06 vẫn Planned; chưa gate8/code/app/DB hoặc deploy.

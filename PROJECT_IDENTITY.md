@@ -6,8 +6,8 @@ MODEVA mô phỏng một shop thời trang bán web/quầy với nguồn tồn S
 
 | Góc nhìn | Bằng chứng hiện có | Mốc tiếp theo |
 |---|---|---|
-| Business Analyst | Bối cảnh, elicitation mô phỏng, BPMN, yêu cầu, UC/stories/AC, business rules/quyền và trace | UI/UX, kiểm yêu cầu và quản lý thay đổi theo tiến trình |
-| Developer | Kiến trúc Next.js/Node.js/MongoDB dự kiến; schema/index/transaction contracts; Sequence, State, công cụ sinh/kiểm tài liệu | API contracts, UI, ứng dụng UI–API–MongoDB sau gate, kiểm thử và deploy |
+| Business Analyst | Bối cảnh, elicitation mô phỏng, BPMN, UC/stories/AC/rules/quyền/trace; UX Foundation và44 Screen ID Proposed | Wireframe/mockup, exact AC→Screen validation và quản lý thay đổi theo tiến trình |
+| Developer | Kiến trúc/schema/transaction contracts; Sequence/State; Design System/token/logo và component gallery HTML có browser QA | API contracts, UI nghiệp vụ, ứng dụng UI–API–MongoDB sau gate, kiểm thử và deploy |
 
 [Database diagram và4 view chi tiết](diagrams/erd/README.md), [10 Sequence](diagrams/uml/sequences/README.md) và [tiến độ thực tế](PROGRESS.md) giúp người xem phân biệt thiết kế với phần đã thực thi. Chưa có ứng dụng chạy hoặc website deploy; không tự gọi thiết kế là kinh nghiệm triển khai thực tế.
 
