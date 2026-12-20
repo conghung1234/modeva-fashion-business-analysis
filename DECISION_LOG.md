@@ -65,3 +65,5 @@ Sổ gồm quyết định quản lý thực thi và đề xuất nghiệp vụ 
 | DEC-057 | 2026-12-20 | Đủ đầu ra/review nội bộ P03-05:6 XML/BPMNDI,12 preview,3 mô tả/39 tình huống mô phỏng; từng nhóm kiểm rồi push riêng. | Lũy kế24/30 BPMN,48 preview,12/15 mô tả/132 scenario; đề xuất P03-06 khi được giao, chưa toàn Phase3/code. Hàng/tiền/lifecycle có nguồn riêng, end chờ không case hoàn tất; app/workflow/UAT/gate Phase8 Not Run. |
 
 | DEC-058 | 2026-12-20 | Thực hiện đúng P03-06/PROC-013…015 và hoàn thiện GAP/cải tiến trên15 quy trình theo yêu cầu; ghi rõ mô phỏng, giữ đầy đủ nội dung và push từng nhóm đã kiểm. | Giữ DEC-027/043 và gate Phase8; không P04-01/code hoặc tự chốt policy/OQ. |
+
+| DEC-059 | 2026-12-20 | Rà đủ15 quy trình với12 GAP/BPI canonical và bổ sung PROCESS_IMPROVEMENTS thành kế hoạch owner/phụ thuộc/trade-off/evidence theo cùng ID. | Coverage thiết kế không là đóng GAP/triển khai/đo lợi ích; không đổi ưu tiên/effort/80 yêu cầu/24 OQ hoặc tự thêm nhân viên. |

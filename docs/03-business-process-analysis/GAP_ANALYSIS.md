@@ -1,11 +1,11 @@
-# MODEVA — GAP Analysis và cải tiến ban đầu (mô phỏng)
+# MODEVA — GAP Analysis đối chiếu đủ15 quy trình (mô phỏng)
 
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-PROC-003 |
-| Version / ngày | 0.1 / 2026-12-19 |
-| Phần | P03-01 |
-| Trạng thái | 12 GAP và 12 BPI Proposed; chưa xác thực hiệu quả hoặc baseline quy trình |
+| Version / ngày | 0.2 / 2026-12-20 |
+| Phần | P03-01, hoàn thiện sau P03-06 |
+| Trạng thái | 12 GAP/12 BPI Proposed đã rà với15 mô tả/30 BPMN; chưa triển khai hoặc xác thực hiệu quả |
 
 ## Phương pháp
 
@@ -137,4 +137,41 @@ Nguyên nhân là giả thuyết RCA cần đối chứng. “Kiểm tiếp” l
 
 Mỗi BPI cần đối chiếu source/owner/quyền và chi phí tác vụ khi đặc tả; giữ tách Proposed, Implemented và Verified. Chưa tạo BRL/UC/AC/TC/CR mới tại P03-01. BO-001/002/003/005 dùng baseline giả định Phase1; BO-004/006/007/008/009 có cách đo/điều kiện riêng, không điền tỷ lệ từ survey. BPI không đủ căn cứ để hạ risk hoặc tuyên bố hoàn vốn.
 
-24 OQ vẫn8 Partially clarified — Proposed/16 Open/0 Closed; MoSCoW và core400 giờ chưa được duyệt. Để qua gate cần policy/quy trình chi tiết/tiêu chí kiểm và thiết kế đầy đủ. Bộ BPMN, app build/test/UAT/pilot vẫn Not Run ở phần này.
+24 OQ vẫn8 Partially clarified — Proposed/16 Open/0 Closed; MoSCoW và core400 giờ chưa được duyệt. Sau P03-06 đủ30 BPMN/15 mô tả và đã kiểm tài liệu; không đồng nghĩa GAP đã khép hoặc BPI đã thực hiện. Để qua gate Phase8 vẫn cần policy/đặc tả/tiêu chí kiểm/thiết kế đầy đủ. App build/test/workflow execution/UAT/pilot **Not Run**.
+
+## Đối chiếu15 quy trình sau khi đủ mô tả/BPMN
+
+Đây là coverage phân tích, không bằng chứng khoảng cách thực tế đã được đo hay khắc phục. Các nguồn INT/OBS/CFX và RCA ở12 GAP trên giữ nguyên; các mô tả dưới bổ sung chi tiết thiết kế Proposed từ cùng bộ nguồn mô phỏng, không là nguồn nghiên cứu độc lập. Mỗi link quy trình có cặp AS-IS/TO-BE và preview.
+
+| Quy trình chi tiết | GAP chính / BPI cùng số | Kết quả rà thiết kế và phần còn phải kiểm |
+|---|---|---|
+| [PROC-001](processes/PROC-001.md) đăng nhập/nhận diện | GAP-002/009/010/012 | AS-IS chưa tài khoản MODEVA, không tự gộp hồ sơ; quyền/session/đối tượng cần đặc tả, chưa security test |
+| [PROC-002](processes/PROC-002.md) tra/chọn | GAP-001/010/012 | SKU/size/giá có nguồn, query rỗng khác chưa rõ; xem không giữ, wishlist/review full scope còn điều kiện |
+| [PROC-003](processes/PROC-003.md) giỏ | GAP-004/006/010 | Giỏ/tổng dự kiến chưa R/quota; kiểm lại tại chốt, không giữ theo việc xem/thêm |
+| [PROC-004](processes/PROC-004.md) đặt | GAP-002/003/004/006/012 | Valid request/consent/bản/đúng SKU và quota cùng mốc; retry không tạo mới, TTL/nguồn khách còn mở |
+| [PROC-005](processes/PROC-005.md) tiền | GAP-005/008/009/012 | Thu quầy/COD/online mock và ghi nội bộ riêng; tiền đến muộn/nguồn bất định có đường tra, chưa thanh toán thật |
+| [PROC-006](processes/PROC-006.md) xác nhận/sửa | GAP-002/003/009 | Field×mốc×impact và snapshot, chờ reviewer hợp lệ; không giả owner/Admin thành hai người |
+| [PROC-007](processes/PROC-007.md) tra/giữ/nhả | GAP-004/012 | Q/R/A/H/I phân biệt, cam kết/nhả đúng loại một lần; cơ chế transaction/TTL còn cần thiết kế/kiểm |
+| [PROC-008](processes/PROC-008.md) giao | GAP-003/005/012 | Soạn chưa giao; quyền bàn giao/hủy loại trừ, giao bất định có thể hàng đã ra shop; tranh lệch giữ cả nguồn |
+| [PROC-009](processes/PROC-009.md) hủy | GAP-004/005/007 | Request/ACK khác kết quả; trước giao nhả R, sau xuất nhận/kiểm riêng, không tự hoàn hoặc cộng Q |
+| [PROC-010](processes/PROC-010.md) đổi/hoàn | GAP-007/009 | Hàng lỗi khác không đủ điều kiện hoàn; hết size có consent/cam kết mới, trần hoàn tính cả nghĩa vụ pending |
+| [PROC-011](processes/PROC-011.md) nhận kho | GAP-004/007/009 |10 dự kiến/9 nhận/8 đạt/1 lỗi/1 thiếu; đợt mới khác retry, H→Q không nhận/cộng lần hai |
+| [PROC-012](processes/PROC-012.md) catalogue | GAP-001/006/009 | SKU trùng/normalization và quyền nội dung còn cần chốt; giá/size mới không đè đơn cũ, ngừng bán giữ nghĩa vụ |
+| [PROC-013](processes/PROC-013.md) ưu đãi | GAP-006/009/012 | Báo giá không quota; core một mã có tương thích, full stacking chưa rule không áp; hủy/hoàn không tự khôi phục lượt |
+| [PROC-014](processes/PROC-014.md) báo cáo | GAP-008/011/012 | Công thức/grain/kỳ/as-of/coverage, COD gross/phí/net riêng, pending khác0; export dùng cùng số/quyền |
+| [PROC-015](processes/PROC-015.md) quầy | GAP-002/003/004/006/011/012 | Giữ ca thuận lợi ngắn, ẩn danh hợp lệ, cùng tồn/giá/quota; tiền/giao bất định tra gốc, không hứa offline |
+
+GAP-011/012 xuyên cả15 quy trình dù bảng chỉ nêu nơi thể hiện rõ; không tạo quy trình thứ16. Kế hoạch xử lý12 BPI với owner/phụ thuộc/trade-off/phép đo nằm ở [PROCESS_IMPROVEMENTS](PROCESS_IMPROVEMENTS.md), không nhân đôi ID cải tiến.
+
+## Kết luận refinement và quyết định còn thiếu
+
+| Nhóm | Điều đã làm rõ trong thiết kế | Rủi ro dư / quyết định cần trước baseline |
+|---|---|---|
+| GAP-001/002 | Định danh/SKU/snapshot và nguồn nội dung có lifecycle, khách ẩn danh không bị mất tổng kiểm soát | OQ-002/003/017/018: valid request, merge/normalization/alias, dữ liệu tối thiểu, credit/size guide |
+| GAP-003/009 | Người nhận việc và điểm dừng, quyền theo tác động/mốc; không giả maker-checker từ hai account | OQ-003/006/007/015: matrix/ủy quyền/hạn mức/capacity; chưa thêm reviewer hoặc SLA |
+| GAP-004/005 | Cam kết dùng chung, nhả/xuất/nhận riêng; hủy/giao/thu có nguồn, kết quả bất định không áp lại mù | OQ-001/010/013/014/019/020: TTL/state/handoff/nguồn carrier-mock và recovery; chưa race test |
+| GAP-006/007 | Một quyết định giá có snapshot; đổi size và hoàn có consent/nguồn/quyền, quota không tự khôi phục | OQ-004/007/010/019: compatibility/stacking/phân bổ/phí/rounding/trần và sự kiện nào khôi phục |
+| GAP-008 | Tách giá trị hàng/gross/phí/net, grain chống nhân dòng, mốc xảy ra/ghi/as-of và coverage | OQ-005/011/012/021: công thức/cut-off/nguồn/khối lượng; chưa báo cáo pháp định hay exporter chạy |
+| GAP-010/011/012 | Năng lực mới phân biệt AS-IS chưa có, full scope và kế hoạch đo/test không bị bỏ | OQ-008/009/016/021/022/023/024: phép đo/effort/tải/restore/notification/review; chưa actual/effort fit/code |
+
+Không tự loại OQ còn lại: [sổ đủ24 OQ](../02-requirement-elicitation/OPEN_QUESTIONS_LOG.md) là nguồn chuẩn. Ưu tiên/catalogue80 yêu cầu giữ nguyên. Phạm vi full scope wishlist/review/collection/NCC/dashboard/export/stacking vẫn theo yêu cầu; nhãn sau core không xóa yêu cầu gốc. Chỉ đủ đầu ra phân tích Phase3, chưa quyết định đầu tư/production/đạt KPI hoặc gate Phase8.
