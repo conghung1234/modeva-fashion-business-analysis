@@ -1,6 +1,6 @@
 # Tiến độ MODEVA
 
-Ngày cập nhật: 2026-12-20. **P04-02 đã đủ5 tài liệu, đang review cuối.** A SRSc17491c, B FRDf91b9d1, C data/CRUD1ce3c4b đã push/local-remote khớp. D permission86 action×6 role/516 ô, phủ41 FR/46 data resource và3 guard quyền đã kiểm trước commit/push; làm rõ Warehouse auth/Guest context. E review/handoff còn chờ; chưa P04-03/code.
+Ngày cập nhật: 2026-12-20. **P04-02 đủ5 tài liệu/review nội bộ**, xem [review](docs/project-control/REVIEW_P04_02.md). A c17491c, B f91b9d1, C1ce3c4b, D5a66f07 đã push/local-remote khớp; E review/README/tiến độ được commit/push riêng sau kiểm.41 FR/15 NFR giữ nguyên; data46 khái niệm/214 field+6 định nghĩa chung, quyền86 action×6 role. Dừng sau P04-02, chưa P04-03/code; ngưỡng NFR-010/011 vẫn Blocked bởi OQ-021/022.
 
 Đã soạn Overview, Problem Statement và Business Objectives: 9 vấn đề PB liên kết 9 BO; các baseline được ghi rõ là giả định chưa đo. Đã tham khảo tài liệu chính thức Shopify về biến thể/trạng thái tồn và GHN về giao hàng–thu hộ–đối soát; không dùng các nguồn đó để chứng minh tỷ lệ lỗi hoặc hiệu quả của MODEVA.
 
@@ -171,3 +171,11 @@ A [2de11f9](https://github.com/conghung1234/modeva-fashion-business-analysis/com
 D [Review P04-01](docs/project-control/REVIEW_P04_01.md), README/Plan/TASKS/NEXT_STEPS và làm rõ đầu kỳ fixture nhận kho BR-010. Pipeline catalogue/BRD/MVP Passed;6 negative source guard trong bộ nhớ từ chối BR/FR trùng, owner/OQ sai, mất stacking. Kiểm bảo toàn source và regression trace Phase3 Passed; không rerun Modeler/XSD vì không đổi sơ đồ. Link/UTF-8/Document ID/limited secret patterns và staged diff được kiểm trước commit D, mã cuối tra Git log/remote sau push để tránh tự tham chiếu.
 
 DEC-062…064 giữ đúng phạm vi/ID/rationale. BRD Draft/Proposed và MVP Proposed không là scope Approved/fit400h/khách duyệt;21 Proposed/59 Needs clarification,24 OQ8 partial/16 Open/0 Closed.30 case BRD không cộng như TC với174 scenario Phase3. ASM/Phase1/raw Phase2/Phase3/BPMN/master prompt giữ nguyên; catalogue chỉ đổi3 file được phép như review. Chưa Phase4 đầy đủ, P04-02/SRS/FRD/data/CRUD/permission matrix còn Planned; app/UI/API/DB/transaction/race/permission/recovery/exporter/restore/UAT/pilot/gate Phase8 Not Run.
+
+## P04-02 — Đủ đầu ra và review nội bộ
+
+Thực hiện đúng prompt16/DEC-065, giữ mô phỏng/đầy đủ nguồn theo DEC-027. A SRS c17491c, B FRD f91b9d1, C Data Dictionary/CRUD1ce3c4b, D Role/Permission5a66f07 đã kiểm/push riêng và đối chiếu local/remote.5 tài liệu DOC-SPEC-004…008 có41 FR/15 NFR;123 hướng kiểm kỳ vọng,46 khái niệm/214 field nghiệp vụ+6 định nghĩa chung;86 action/6 role/516 ô. Actor participation khác grant; CRUD khác quyền ghi SQL; System/mock không role thứ7. Admin kỹ thuật không tự business approval; C thiếu policy/authority/reviewer thì deny/chờ. Warehouse auth/Guest context chỉ refinement nhỏ, không thêm role/headcount hoặc đổi CSV.
+
+[Review P04-02](docs/project-control/REVIEW_P04_02.md) đối chiếu tiêu chí/flow/data/permission/fixture.5 view/source pipeline,12 negative source guards trong bộ nhớ, catalogue/BRD/MVP/process regression và artifact checker Passed. Bảo toàn ASSUMPTIONS/Phase1/2/3/diagrams/master prompt/P04-01 so bd93055; CSV80 dòng/19 trường không đổi,24 OQ8 partial/16 Open/0 Closed giữ nguyên. Không chạy lại Modeler/XSD vì XML không đổi. E review/README/handoff commit/push riêng sau kiểm; mã cuối tra Git log/remote để tránh tự tham chiếu.
+
+Kiểm Markdown/local links/anchors/Document ID/UTF-8/limited secret patterns Passed:94 Markdown/59 business Document ID duy nhất/6273 local links và explicit anchors. Acceptance định lượng performance NFR-010 và recovery NFR-011 vẫn Blocked OQ-021/022; hồ sơ Draft/Proposed không baseline/policy Approved/Phase4 hoàn tất. Product/transaction/race/idempotency/permission/UX/performance/exporter/restore/UAT/pilot/gate8 Not Run. Chưa code hoặc P04-03; phần tiếp khi được giao chỉ Use Case Diagram và13 UC đầu theo prompt17.

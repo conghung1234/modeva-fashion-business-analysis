@@ -2,7 +2,7 @@
 
 A simulated software development project for a **Business Analyst Intern portfolio**, focused on business analysis, requirements traceability, and evidence-based delivery.
 
-**Current status:** Phase 1, Phase 2, Phase 3 (P03-01…06), and P04-01 have completed internal deliverables and review. P04-01 adds ID conventions, a BRD refining the existing 10 business requirements, and a proposed MVP retaining all catalogue release decisions; the rest of Phase 4 has not started. Process analysis includes 15 simulated process overviews, 12 gaps/improvements, six proto-personas, three customer journeys, and a viewable system context. Detailed analysis now covers all 15 processes with 30 editable AS-IS/TO-BE BPMN files, 60 SVG/PNG previews, and 15 descriptions. The 12 gaps/improvements now have a complete process coverage matrix and proposed action plans. The 80-requirement catalogue remains proposed (59 need clarification), with 24 unresolved questions (8 partially clarified, 16 Open). Application development, product testing, and the Phase 8 gate have not started; there is no live demo.
+**Current status:** Phase 1, Phase 2, Phase 3 (P03-01…06), P04-01, and P04-02 have completed internal deliverables and review. P04-01 adds ID conventions, a BRD refining the existing 10 business requirements, and a proposed MVP retaining all catalogue release decisions; P04-02 adds SRS/FRD, an analysis data dictionary, CRUD and permissions for six roles. P04-03 and the rest of Phase 4 have not started. Process analysis includes 15 simulated process overviews, 12 gaps/improvements, six proto-personas, three customer journeys, and a viewable system context. Detailed analysis now covers all 15 processes with 30 editable AS-IS/TO-BE BPMN files, 60 SVG/PNG previews, and 15 descriptions. The 12 gaps/improvements now have a complete process coverage matrix and proposed action plans. The 80-requirement catalogue remains proposed (59 need clarification), with 24 unresolved questions (8 partially clarified, 16 Open). Application development, product testing, and the Phase 8 gate have not started; there is no live demo.
 
 MODEVA is a fictional Vietnamese fashion store. The project will examine fragmented sales channels, inventory by size and color, order handling, promotions, returns, and management reporting. Stakeholders, survey data, and business figures will be explicitly identified as simulated.
 
@@ -67,7 +67,7 @@ From the repository root, run `python -X utf8 scripts/survey_pipeline.py --check
 - [MoSCoW decisions and deferral impacts](docs/02-requirement-elicitation/MOSCOW_PRIORITIZATION.md)
 - [P02-05 review and full Phase 2 coverage](docs/project-control/REVIEW_P02_05.md)
 
-Run `python -X utf8 scripts/requirements_pipeline.py --check` to validate the CSV, source links, dependency/parent traces, and both generated views. Edit the CSV and run `--write` to regenerate the catalogue and MoSCoW together. These are documentation checks, not implementation or product test evidence. Continue with P04-02 only when requested.
+Run `python -X utf8 scripts/requirements_pipeline.py --check` to validate the CSV, source links, dependency/parent traces, and both generated views. Edit the CSV and run `--write` to regenerate the catalogue and MoSCoW together. These are documentation checks, not implementation or product test evidence. Continue with P04-03 only when requested.
 
 ## Process analysis (simulated)
 
@@ -87,7 +87,7 @@ Each published XML/BPMNDI pair passed cached-XSD validation and local bpmn-js Mo
 - P03-03 simulated detail: [order placement](docs/03-business-process-analysis/processes/PROC-004.md), [payment/COD](docs/03-business-process-analysis/processes/PROC-005.md), [order confirmation](docs/03-business-process-analysis/processes/PROC-006.md)
 - [P03-03 review, source trace, and limitations](docs/project-control/REVIEW_P03_03.md)
 
-P03-03 adds 34 expected business scenarios covering resubmission, shared-stock commitment, late or uncertain mock payment, version changes, and pending handoffs. Order, payment, inventory, delivery, and pending-work meanings remain separate; no real money is processed. These expected scenarios are documentation, not 34 passed product tests. Next requested part: P04-02 (SRS, FRD, analysis data dictionary, CRUD and role/permission matrices).
+P03-03 adds 34 expected business scenarios covering resubmission, shared-stock commitment, late or uncertain mock payment, version changes, and pending handoffs. Order, payment, inventory, delivery, and pending-work meanings remain separate; no real money is processed. These expected scenarios are documentation, not 34 passed product tests. Next requested part: P04-03 (Use Case Diagram and the first 13 Use Case Specifications).
 
 - P03-04 simulated detail: [inventory commitment/release](docs/03-business-process-analysis/processes/PROC-007.md), [packing/delivery](docs/03-business-process-analysis/processes/PROC-008.md), [cancellation](docs/03-business-process-analysis/processes/PROC-009.md)
 - [P03-04 review, cross-process checks, and limitations](docs/project-control/REVIEW_P03_04.md)
@@ -103,7 +103,7 @@ P03-05 adds 39 expected scenarios: unavailable replacement sizes, faulty/partial
 - [Completed gap coverage](docs/03-business-process-analysis/GAP_ANALYSIS.md) and [12 proposed improvement action plans](docs/03-business-process-analysis/PROCESS_IMPROVEMENTS.md)
 - [P03-06 and Phase 3 review](docs/project-control/REVIEW_P03_06.md)
 
-P03-06 adds 42 expected scenarios, bringing the total to 174 across the five detailed-process parts. Shared SKU/voucher commitment, uncertain money/handoffs, reporting grain/period/coverage, and full-scope features remain explicit. All 30 BPMN documents passed compatible Modeler checks with zero warnings; these are documentation checks, not product tests. Improvements are proposed, implementation has not started, and policy/questions remain unresolved. P04-01 deliverables are listed below; P04-02 has not started.
+P03-06 adds 42 expected scenarios, bringing the total to 174 across the five detailed-process parts. Shared SKU/voucher commitment, uncertain money/handoffs, reporting grain/period/coverage, and full-scope features remain explicit. All 30 BPMN documents passed compatible Modeler checks with zero warnings; these are documentation checks, not product tests. Improvements are proposed, implementation has not started, and policy/questions remain unresolved. P04-01 and P04-02 deliverables are listed below; P04-03 has not started.
 
 - P04-01: [ID conventions](docs/04-requirements-specification/ID_CONVENTIONS.md), [BRD](docs/04-requirements-specification/BRD.md), [proposed MVP/full-scope plan](docs/04-requirements-specification/MVP_SCOPE.md)
 - [P04-01 review and validation limits](docs/project-control/REVIEW_P04_01.md)
@@ -111,3 +111,10 @@ P03-06 adds 42 expected scenarios, bringing the total to 174 across the five det
 The 80 catalogue IDs, original sources, parent/dependency traces, priorities, statuses and release decisions remain unchanged; only the 10 BR validation approaches were refined from Phase 3. The proposed MVP has 31 core FR in 10 capability groups, plus 11 retained after-core/conditional records with reasons, workarounds and return conditions. The BRD includes 30 illustrative business situations, not passed product tests or new stakeholder research. Neither scope approval nor a 400-hour fit is established.
 
 Edit the catalogue CSV for canonical requirement fields, `business-requirements.json` for BRD refinements, and `mvp-scope.json` for scope rationales. Run `python -X utf8 scripts/brd_pipeline.py --write` and `python -X utf8 scripts/mvp_pipeline.py --write` to regenerate their views, or `--check` to validate them. These documentation tools do not approve requirements or implement the application.
+
+- P04-02: [SRS](docs/04-requirements-specification/SRS.md), [FRD](docs/04-requirements-specification/FRD.md), [analysis data dictionary](docs/04-requirements-specification/DATA_DICTIONARY.md), [CRUD matrix](docs/04-requirements-specification/CRUD_MATRIX.md), [role/permission matrix](docs/04-requirements-specification/ROLE_PERMISSION_MATRIX.md)
+- [P04-02 review, checks and outstanding policy](docs/project-control/REVIEW_P04_02.md)
+
+P04-02 retains 41 FR and 15 NFR, with 123 expected verification directions, 46 logical data concepts (214 business fields plus six shared field definitions), and 86 actions across six roles. These are simulated Draft/Proposed specifications, not product test results or approved access grants. Quantitative performance and recovery acceptance remains blocked by OQ-021/022; no SLA/RPO/RTO is invented. All original catalogue/Phase 1–3 and P04-01 sources remain unchanged this turn.
+
+Edit `system-requirements.json`, `functional-details.json`, `analysis-data-model.json`, or `access-policy.json` in `docs/04-requirements-specification/`. Regenerate with `python -X utf8 scripts/specification_pipeline.py --document srs --write`, replacing `srs` with `frd`, `data`, `crud`, or `permissions` as appropriate; use `--check` to validate each view. No application code has been started.

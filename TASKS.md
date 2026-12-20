@@ -148,7 +148,16 @@ Bản ghi review/README/trạng thái là nhóm riêng sau hai nhóm nghiệp v�
 - [x] C MVP31 FR/10 nhóm và11 hồ sơ ngoài core/conditional, workaround/dependency/điều kiện/owner và links/pipeline, kiểm/pushaccce61, local-remote khớp.
 - [x] D review nội dung/nguồn/6 source guards/CSV-preservation/regression Phase3/links, đồng bộ README/Plan/PROGRESS/NEXT_STEPS, làm rõ giả sử đầu kỳ fixture BR-010. Commit/push D riêng sau kiểm, mã cuối tra Git log/remote.
 
-## Phần sau P04-01
+## P04-02 — Hoàn thành đầu ra/review nội bộ
 
-- [ ] P04-02: A c17491c, B f91b9d1, C1ce3c4b đã push; D permission86 action/6 role/516 ô và guard đã kiểm, push trước E review/handoff.
+- [x] Đọc prompt16/nguồn/handoff/Git, giữ mô phỏng/full scope/DEC-027/065.
+- [x] A SRS41 FR/15 NFR, giao diện ngoài/constraints/lỗi/cách đo, kiểm/push c17491c và local-remote khớp.
+- [x] B FRD41 hồ sơ/123 hướng kiểm kỳ vọng/data effects/trace, kiểm/push f91b9d1 và local-remote khớp.
+- [x] C data46 khái niệm/214 field+6 định nghĩa chung và CRUD41 FR, kiểm/push1ce3c4b và local-remote khớp.
+- [x] D86 action/6 role/516 ô, scope/field/mốc/condition/guards, auth Warehouse/Guest context refinement; kiểm/push5a66f07 và local-remote khớp.
+- [x] E review/README/tiến độ/handoff;5 source-view checks/12 negative source guards/source preservation/regression/links. Commit/push E riêng sau kiểm, mã cuối tra Git log/remote. NFR-010/011 quantitative acceptance còn Blocked OQ-021/022, không claim product tests.
+
+## Phần sau P04-02
+
+- [ ] P04-03 khi được giao: Use Case Diagram và13 UC-001…013 đầu theo prompt17, đầy đủ trường và trace nguồn/FR/BRL/AC đúng trạng thái; chưa thực hiện.
 - [ ] Các phần sau chỉ mở khi chủ dự án yêu cầu. Giữ full scope/mô phỏng; chưa code trước gate Phase8.
