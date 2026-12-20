@@ -1,0 +1,360 @@
+{
+  "evidence_type": "Simulated",
+  "version": "0.1",
+  "authored_date": "2026-12-20",
+  "purpose": "Refinement10 BR hiện có từ catalogue/Phase3; không nguồn độc lập hoặc business approval",
+  "requirements": [
+    {
+      "id": "BR-001",
+      "owner": "SH-001",
+      "goal": "Giữ lời hứa đúng mẫu/màu/size và giảm request đã nhận rồi thất bại vì thiếu SKU.",
+      "boundary": "Một nguồn SKU cho quầy/từ xa; xem/giỏ chưa giữ, cam kết tại lúc tạo đơn và tái kiểm bản/quota; H/I không thành A. Không chốt TTL hoặc mặc định quầy thắng.",
+      "scenarios": [
+        {
+          "situation": "Quầy và social cùng chọn chiếc M cuối A1",
+          "expected": "Chỉ cam kết hợp lệ được hứa; bên còn lại được báo thiếu/phương án, không âm hoặc hai lời hứa."
+        },
+        {
+          "situation": "M có mặt nhưng đang kiểm H1, L chỉ đang về I1",
+          "expected": "Không hứa chúng như A; giữ nguồn và thông tin đang chờ."
+        },
+        {
+          "situation": "Chốt đã gửi nhưng mất kết quả, khách nhắn lại",
+          "expected": "Tra cùng ý định; chưa biết thì giữ việc kiểm, không tạo thêm đơn/R."
+        }
+      ],
+      "measurement": "KPI-001: request đã tiếp nhận rồi từ chối/hủy vì thiếu đúng SKU trên toàn valid request kỳ, mỗi request một lần;4%→1% còn giả định, cần coverage/lý do có nguồn.",
+      "processes": [
+        "PROC-004",
+        "PROC-007",
+        "PROC-011",
+        "PROC-015"
+      ],
+      "questions": [
+        "OQ-001",
+        "OQ-010",
+        "OQ-014",
+        "OQ-017",
+        "OQ-019"
+      ],
+      "priority_reason": "Không thể khép bán hàng đáng tin nếu lời hứa vượt nguồn tồn; không bỏ kiểm soát này để fit lịch. FR con full scope vẫn giữ trình tự riêng."
+    },
+    {
+      "id": "BR-002",
+      "owner": "SH-002",
+      "goal": "Giữ nội dung khách đã đồng ý và phân biệt sửa lỗi nhập với thay đổi ý định mua.",
+      "boundary": "Kiểm SKU/lượng/liên hệ/địa chỉ/tổng theo mốc và quyền. Giá/size catalogue hiện tại không ghi đè snapshot đơn cũ; không ép mọi sửa thường lệ qua owner.",
+      "scenarios": [
+        {
+          "situation": "Đơn chốt áo M450k, catalogue đổi470k",
+          "expected": "Giữ snapshot450k; sửa đơn riêng theo quyền/bản/lý do, không đổi tổng im lặng."
+        },
+        {
+          "situation": "Khách đổi địa chỉ sau xác nhận",
+          "expected": "Rà mốc/impact/điều kiện giao, lấy xác nhận phù hợp và giữ trước-sau, chưa tự hứa sửa được ở mọi mốc."
+        },
+        {
+          "situation": "Nhân viên gõ sai size rồi sửa, ca khác khách đổi ý",
+          "expected": "Ghi lý do khác nhau để rà KPI lỗi nhập, không gom mọi sửa thành lỗi nhân viên."
+        }
+      ],
+      "measurement": "KPI-002 tính request có ít nhất một lỗi nhập trên valid request, không cộng số lần sửa;8%→2% chưa actual. Rà theo nguồn bản/consent/lý do và dữ liệu mốc.",
+      "processes": [
+        "PROC-004",
+        "PROC-006",
+        "PROC-012",
+        "PROC-015"
+      ],
+      "questions": [
+        "OQ-002",
+        "OQ-003",
+        "OQ-004",
+        "OQ-006"
+      ],
+      "priority_reason": "Nội dung mua sai lan sang soạn/giao/tiền và làm phép đo sai; cần ở core cùng validation/audit, không tự gộp thành ưu tiên của mọi tính năng con."
+    },
+    {
+      "id": "BR-003",
+      "owner": "SH-002",
+      "goal": "Giữ một ý định mua và trách nhiệm liên tục qua ca/kênh kể cả request chưa tạo đơn.",
+      "boundary": "Valid request và nhận diện cùng ý định cần chốt; không gộp chỉ theo số liên hệ. FR-007 Should/Core có thể giản lược bằng sổ bàn giao kiểm soát, vẫn phải có người nhận việc.",
+      "scenarios": [
+        {
+          "situation": "Khách gửi lại yêu cầu vì chưa thấy kết quả",
+          "expected": "Liên kết/tra cùng ý định thay vì tạo bản bán mới hoặc đếm thêm công việc đã xử lý."
+        },
+        {
+          "situation": "Đổi ca khi chờ kho/khách/duyệt",
+          "expected": "Người nhận biết nguồn, phần thiếu và bước tiếp; không lấy tên người tạo làm người đang xử lý."
+        },
+        {
+          "situation": "Ca mua quầy thuận lợi250k đủ nguồn",
+          "expected": "Giữ luồng gọn, không tự thêm phê duyệt nhiều tầng hoặc gọi thời gian dựng cảnh là benchmark."
+        }
+      ],
+      "measurement": "KPI-003 đo phút thao tác chủ động trên mẫu valid request đầy đủ, tách wait/elapsed;12→8 phút chưa actual. Coverage cần cả request thất bại/chưa thành đơn.",
+      "processes": [
+        "PROC-004",
+        "PROC-006",
+        "PROC-008",
+        "PROC-015"
+      ],
+      "questions": [
+        "OQ-002",
+        "OQ-003",
+        "OQ-006",
+        "OQ-012",
+        "OQ-015"
+      ],
+      "priority_reason": "Bỏ tiếp nhận/nguồn việc khiến không biết giao dịch đang ở đâu hoặc mất mẫu đo; core giữ năng lực tối thiểu, hàng đợi nâng cao có workaround đã nêu."
+    },
+    {
+      "id": "BR-004",
+      "owner": "SH-005",
+      "goal": "Thông tin đơn/giao/hủy/thu không gây hiểu nhầm mọi nghĩa vụ đã hoàn tất.",
+      "boundary": "Giữ8 trạng thái đơn gốc, mapping còn Proposed; request/ACK/nguồn vận chuyển/nghĩa vụ tiền/việc chờ tách riêng. Carrier/payment mock, không tiền/giao thật.",
+      "scenarios": [
+        {
+          "situation": "Đã bàn giao, carrier chỉ ACK đề nghị chặn",
+          "expected": "Ghi request/việc kiểm, không tự Cancelled/nhả hàng đã xuất hoặc hoàn tiền."
+        },
+        {
+          "situation": "Carrier báo giao nhưng khách chưa nhận",
+          "expected": "Giữ cả hai nguồn/người tra; không xóa bằng chứng hoặc refund tự động để đóng case."
+        },
+        {
+          "situation": "Tiền mock đến muộn sau hủy/hết giữ",
+          "expected": "Giữ khoản thu và nghĩa vụ có nguồn, không phục hồi đơn/giành SKU hoặc thu/hoàn lặp."
+        }
+      ],
+      "measurement": "KPI-004 theo mốc nội bộ bắt buộc gồm occurred/recorded có nguồn và coverage; chưa xác minh mục tiêu95% trong15 phút từ log thật. Không hứa carrier real-time.",
+      "processes": [
+        "PROC-005",
+        "PROC-008",
+        "PROC-009",
+        "PROC-010",
+        "PROC-015"
+      ],
+      "questions": [
+        "OQ-011",
+        "OQ-013",
+        "OQ-014",
+        "OQ-019",
+        "OQ-020"
+      ],
+      "priority_reason": "Tình trạng sai dẫn tới tác động kho/tiền và phản hồi sai; core phải phân biệt nghĩa vụ và đường tra, không chỉ thêm trạng thái."
+    },
+    {
+      "id": "BR-005",
+      "owner": "SH-002",
+      "goal": "Giúp owner/quản lý quyết định từ số quản trị giải thích được theo nguồn/công thức/kỳ.",
+      "boundary": "Không lấy tiền COD về làm doanh thu mặc định; grain/filter/cut-off/as-of và coverage phải rõ. Core có đối chiếu/drill-down nền, dashboard đầy đủ/export full scope vẫn giữ.",
+      "scenarios": [
+        {
+          "situation": "Giao D1, COD gross350k/phí25k/net325k về D3",
+          "expected": "Giữ khái niệm/kỳ riêng, không cộng gross+net thành675k thu hoặc dời ngày giao."
+        },
+        {
+          "situation": "Đơn2 dòng hàng/2 khoản thu, thêm refund khác kỳ",
+          "expected": "Aggregate đúng grain/nguồn, không nhân tổng; refund/thu/case pending tách theo định nghĩa."
+        },
+        {
+          "situation": "Query lỗi hoặc online450k chưa rõ ở as-of D3",
+          "expected": "Giữ missing/pending/coverage, không hiện0 như số xác nhận hoặc dùng nguồn tương lai."
+        }
+      ],
+      "measurement": "KPI-005 đo tổng công chủ động tổng hợp và đối chiếu đúng theo kỳ, gồm nhiều người;6h→1h còn giả định. Không báo KPI đạt/ROI từ fixture hoặc chart đẹp.",
+      "processes": [
+        "PROC-005",
+        "PROC-010",
+        "PROC-013",
+        "PROC-014",
+        "PROC-015"
+      ],
+      "questions": [
+        "OQ-005",
+        "OQ-008",
+        "OQ-009",
+        "OQ-011",
+        "OQ-012",
+        "OQ-021"
+      ],
+      "priority_reason": "Thiếu số nguồn đáng tin khiến quyết định không kiểm lại được; core cần định nghĩa/đối chiếu trước khi thêm chart/export nâng cao."
+    },
+    {
+      "id": "BR-006",
+      "owner": "SH-002",
+      "goal": "Dùng lại dữ liệu khách có căn cứ mà không gán nhầm lịch sử/địa chỉ.",
+      "boundary": "Đơn mua hiện tại có xác nhận riêng; tên hoặc số liên hệ chung không đủ để tự merge. Khách quầy ẩn danh hợp lệ không bị ép định danh và vẫn có tổng kiểm soát.",
+      "scenarios": [
+        {
+          "situation": "Hai người dùng chung số liên hệ hoặc tên gần giống",
+          "expected": "Không tự gộp hồ sơ; giữ việc xác minh/điều kiện liên kết được chốt."
+        },
+        {
+          "situation": "Khách cũ mua với địa chỉ mới",
+          "expected": "Xác nhận dữ liệu lần này, snapshot đơn cũ giữ nguyên."
+        },
+        {
+          "situation": "Khách quầy không tài khoản/không đủ định danh",
+          "expected": "Cho luồng ẩn danh hợp lệ; tách mẫu số BO-006, không bỏ đơn khỏi toàn bộ tổng bán hoặc bịa ID né voucher quota."
+        }
+      ],
+      "measurement": "BO-006 dùng đơn mới đủ định danh liên kết đúng trên tổng đơn mới đủ định danh theo policy, có rà mẫu;95% là target chưa đo, không chỉ đếm link tồn tại.",
+      "processes": [
+        "PROC-001",
+        "PROC-004",
+        "PROC-006",
+        "PROC-015"
+      ],
+      "questions": [
+        "OQ-002",
+        "OQ-015",
+        "OQ-018"
+      ],
+      "priority_reason": "Liên kết sai gây giao sai/tiết lộ dữ liệu và phép đo sai; core cần xác nhận/dữ liệu tối thiểu, không ép account cho mọi khách."
+    },
+    {
+      "id": "BR-007",
+      "owner": "SH-001",
+      "goal": "Giữ quyết định giá/ưu đãi nhất quán giữa các kênh và giải thích được trước khách đồng ý.",
+      "boundary": "Core một mã cấp đơn có tương thích giảm sản phẩm; báo giá chưa quota. Full stacking FR-041 cần bảng tổ hợp/thứ tự/basis/cap/phân bổ, chưa có rule thì chưa áp, không xóa khỏi phạm vi.",
+      "scenarios": [
+        {
+          "situation": "Tiền hàng400k, A15% cap50k hoặc B30k đủ điều kiện",
+          "expected": "A cho350k hoặc B370k trước phí; core không tự cộng thành320k, khách chọn/xác nhận rõ."
+        },
+        {
+          "situation": "Hai kênh tranh lượt cuối, retry hoặc bản giá đổi",
+          "expected": "Chốt đơn/SKU/quota/snapshot cùng ranh giới nhất quán; bên thua/chưa rõ có đường giải thích/tra."
+        },
+        {
+          "situation": "Chỉ có yêu cầu hủy hoặc hoàn một phần",
+          "expected": "Không tự khôi phục đủ lượt; xét kết quả/nguồn/policy và chống lặp."
+        }
+      ],
+      "measurement": "BO-007 là bộ tình huống ưu đãi ưu tiên có expected đã thống nhất trước pilot, không actual giảm thất thoát; chưa có product test Passed hoặc bảng stacking được duyệt.",
+      "processes": [
+        "PROC-003",
+        "PROC-004",
+        "PROC-006",
+        "PROC-012",
+        "PROC-013",
+        "PROC-015"
+      ],
+      "questions": [
+        "OQ-001",
+        "OQ-003",
+        "OQ-004",
+        "OQ-006",
+        "OQ-007",
+        "OQ-019"
+      ],
+      "priority_reason": "Một lời hứa giá không thể tùy người/kênh; core cần tập rule tối thiểu/giới hạn, phần tổ hợp đầy đủ có dependency/phân bổ giữ sau core."
+    },
+    {
+      "id": "BR-008",
+      "owner": "SH-002",
+      "goal": "Hậu mãi có hồ sơ/căn cứ và lựa chọn thực hiện được, không tạo hàng hoặc tiền ảo.",
+      "boundary": "Giữ cả từ chối; hàng nhận/kiểm và tiền riêng, lỗi không mặc nhiên mất quyền hoàn hoặc được bán lại. Đổi cần consent/cam kết SKU; core020/022 kiểm soát, workflow đổi021 full scope sau core.",
+      "scenarios": [
+        {
+          "situation": "Trả M đổi L nhưng L A0, khách chưa chọn phương án",
+          "expected": "Giải thích chờ có nguồn/món khác-chênh lệch/đề nghị hoàn đủ điều kiện, không tự size gần nhất hoặc refund."
+        },
+        {
+          "situation": "Nhận2, đạt1/lỗi1; ca hủy trước giao không có hàng phải trả",
+          "expected": "Chỉ phần đạt đủ căn cứ H→Q; ca chưa giao ghi nhận/kiểm không áp dụng có nguồn, không phiếu nhận giả."
+        },
+        {
+          "situation": "Thu450k, đã hoàn100k, đang xử lý150k, hai đề nghị150k",
+          "expected": "Còn tối đa200k có thể xét mới nếu đủ điều kiện; hai người không cùng nhận vượt trần, kết quả mờ tra gốc."
+        }
+      ],
+      "measurement": "BO-008 rà tất cả yêu cầu đổi/trả đã tiếp nhận kể cả từ chối/chờ, liên kết đơn/kết quả kiểm/quyết định theo trường hợp trước tác động; target100% chưa actual.",
+      "processes": [
+        "PROC-009",
+        "PROC-010",
+        "PROC-011"
+      ],
+      "questions": [
+        "OQ-001",
+        "OQ-006",
+        "OQ-007",
+        "OQ-010",
+        "OQ-019"
+      ],
+      "priority_reason": "Bỏ tiếp nhận/kiểm/quyết định làm nghĩa vụ không kiểm soát được; giữ core tối thiểu và workaround đổi có người/quyền, không nút đổi giả."
+    },
+    {
+      "id": "BR-009",
+      "owner": "SH-001",
+      "goal": "Truy được người/quyền/nguồn và giới hạn kiêm nhiệm trên thao tác nhạy cảm.",
+      "boundary": "Permission ở server theo vai trò/đối tượng/tác động/mốc, ghi audit phù hợp cả từ chối; không coi ẩn nút là bảo vệ. Owner/Admin cùng người, thiếu reviewer hợp lệ giữ việc hoặc quyết định kiểm soát bù có căn cứ.",
+      "scenarios": [
+        {
+          "situation": "Sales thử duyệt hoàn/sửa tồn vượt tập quyền",
+          "expected": "Từ chối theo quyền/đối tượng, giữ lý do/evidence phù hợp, không cấp rộng để bỏ nghẽn."
+        },
+        {
+          "situation": "Owner tự tạo account Admin thứ hai hoặc reviewer vắng",
+          "expected": "Không giả hai người độc lập, giữ giới hạn/người xử lý chờ; chưa chốt matrix/hạn mức bằng ví dụ."
+        },
+        {
+          "situation": "Giá/đơn/biến động đã có lịch sử, quyền vừa bị thu",
+          "expected": "Rà quyền/bản tại lúc ghi, giữ trước-sau/nguồn/lý do, không overwrite hoặc xóa lịch sử."
+        }
+      ],
+      "measurement": "BO-009 cần đủ nhóm nhạy cảm có matrix/negative tests/log theo nguồn; chưa security/permission test Passed, không đưa password/token/PII thật vào log.",
+      "processes": [
+        "PROC-001",
+        "PROC-006",
+        "PROC-010",
+        "PROC-011",
+        "PROC-012",
+        "PROC-013",
+        "PROC-014",
+        "PROC-015"
+      ],
+      "questions": [
+        "OQ-003",
+        "OQ-006",
+        "OQ-007"
+      ],
+      "priority_reason": "Quyền/toàn vẹn là điều kiện của core, không phải phần tùy chọn để giảm giờ; mức chi tiết/ủy quyền chưa đủ thì chưa baseline triển khai."
+    },
+    {
+      "id": "BR-010",
+      "owner": "SH-004",
+      "goal": "Giữ nguồn hình thành và nhu cầu bổ sung tồn theo SKU để quyết định nhập có căn cứ.",
+      "boundary": "Dự kiến/thực nhận/đạt/cách ly/thiếu khác nhau; nhập phần đủ quyền, điều chỉnh có chứng cứ. NCC/PO/cảnh báo đầy đủ sau core, core không sửa tổng để khớp phiếu hoặc tự dự báo/mua.",
+      "scenarios": [
+        {
+          "situation": "Dự kiến10, nhận9 gồm8 đạt1 lỗi, thiếu1",
+          "expected": "Ghi Q/A8,H1,I1 nếu đủ căn cứ; nguồn chênh lệch còn riêng, không ghi A10 hoặc A9."
+        },
+        {
+          "situation": "Cùng phiếu gửi lại so với đợt mới nhận nốt1 đạt",
+          "expected": "Retry không nhân nhập; đợt mới hợp lệ Q/A9,H1,I0, không tự đóng hồ sơ lỗi1."
+        },
+        {
+          "situation": "H2 đã nhận, kiểm sau1 đạt1 chờ hoặc PO chưa nhận",
+          "expected": "Chuyển đúng H→Q1 cho Q1/H1; PO/cảnh báo chưa có hàng không tạo A, không nhận vật lý thêm lần nữa."
+        }
+      ],
+      "measurement": "Đối chiếu phiếu/lần nhận/loại tác động với ledger và việc lệch theo BO-001/005/009; đây là phép rà nguồn/độ đúng, không thêm KPI/target mới hoặc tuyên bố tối ưu mua.",
+      "processes": [
+        "PROC-007",
+        "PROC-010",
+        "PROC-011",
+        "PROC-014"
+      ],
+      "questions": [
+        "OQ-006",
+        "OQ-010",
+        "OQ-017"
+      ],
+      "priority_reason": "Không có nguồn nhận/điều chỉnh thì tồn không giải thích được; core giữ chứng từ/ledger, nhà cung cấp/đặt mua/cảnh báo đầy đủ có trình tự sau core."
+    }
+  ]
+}
