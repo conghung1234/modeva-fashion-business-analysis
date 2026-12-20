@@ -75,6 +75,7 @@ def validate(d):
             actual.update((source, target, item) for item in e['items'])
         require(actual == expected, 'Parent port imbalance: ' + p['id'])
     for e in child_flows.values():
+        require(e['items'] and e['label'] and e['source'] != e['target'], 'Empty/self child flow')
         require(e['source'] in nodes or e['source'] in children, 'Unknown child source')
         require(e['target'] in nodes or e['target'] in children, 'Unknown child target')
         crossing = (e['source'] in children) != (e['target'] in children)
@@ -148,7 +149,7 @@ def fan_view(title, subtitle, process_rows, nodes, flows, internal=False):
                 node = nodes[other]
                 view['nodes'].append({'id':oid,'kind':node['kind'],'box':[xx,yy,480,84],'lines':node['lines'],'font':19})
                 points = [[520,yy],[1000,yy]] if side == 'in' else [[1400,yy],[1880,yy]]
-                view['edges'].append({'source':oid if side=='in' else pid,'target':pid if side=='in' else oid,'points':points,'label':[e['id'],e['label']],'at':[760 if side=='in' else 1640,yy-24],'font':18,'label_width':460})
+                view['edges'].append({'flow_id':e['id'],'source':oid if side=='in' else pid,'target':pid if side=='in' else oid,'points':points,'label':[e['id'],e['label']],'at':[760 if side=='in' else 1640,yy-24],'font':18,'label_width':460})
         y += height+70
     if internal:
         for e in flows:
@@ -156,9 +157,9 @@ def fan_view(title, subtitle, process_rows, nodes, flows, internal=False):
                 a, b = p_boxes[e['source']], p_boxes[e['target']]
                 require(a[1] < b[1], 'Fan internal flow must point down')
                 points = [[1200,a[1]+a[3]/2],[1200,b[1]-b[3]/2]]
-                view['edges'].append({'source':e['source'],'target':e['target'],'points':points,'label':e['label'],'at':[1510,(points[0][1]+points[1][1])/2],'font':17,'label_width':580})
+                view['edges'].append({'flow_id':e['id'],'source':e['source'],'target':e['target'],'points':points,'label':[e['id'],e['label']],'at':[1510,(points[0][1]+points[1][1])/2],'font':17,'label_width':580})
     view['size'][1] = y+60
-    view['notes'] = [{'at':[1200,y+12],'lines':['Ký hiệu ngoài/khó dữ liệu được lặp theo ID để đọc rõ; không phải đối tượng mới.'.replace('khó dữ liệu','kho dữ liệu')]}]
+    view['notes'] = [{'at':[1200,y+12],'lines':['Ký hiệu ngoài/kho dữ liệu được lặp theo ID để đọc rõ; không phải đối tượng mới.','MÔ PHỎNG · Proposed · Chưa triển khai hoặc chạy database.']}]
     return view
 
 
@@ -169,23 +170,27 @@ def dfd_views(d, nodes, flows, children, child_flows):
     internal = [e for e in flows.values() if all(nodes[e[k]]['kind']=='process' for k in ('source','target'))]
     v1 = fan_view('DFD Level 0 · 1/3 · Cổng bên ngoài', 'Cùng một Level 0 với hai trang tiếp · DF-001…012 phân rã theo dữ liệu', pids, nodes, external)
     v2 = fan_view('DFD Level 0 · 2/3 · Kho dữ liệu logic', 'D1…D5 là kho logic, chưa phải collection/schema MongoDB · Xem trang 3 cho luồng nội bộ', pids, nodes, stores)
-    v3 = {'title':'DFD Level 0 · 3/3 · Giữa các tiến trình','subtitle':'Mũi tên mang dữ liệu, không phải lời gọi mạng · Các module cùng một ứng dụng','size':[1800,1150],'nodes':[], 'edges':[]}
+    v3 = {'title':'DFD Level 0 · 3/3 · Giữa các tiến trình','subtitle':'Mũi tên mang dữ liệu, không phải lời gọi mạng · Các module cùng một ứng dụng','size':[1800,1300],'nodes':[], 'edges':[]}
     positions={'P1':[380,250],'P5':[1420,250],'P2':[900,510],'P3':[380,880],'P4':[1420,880]}
     for pid in pids:
         v3['nodes'].append({'id':pid,'box':[*positions[pid],400,140],'kind':'process','lines':nodes[pid]['lines']})
     routes = {
-        'I01':([[720,580],[380,580],[380,810]],[420,620]),
-        'I02':([[580,880],[680,880],[680,640],[820,640],[820,580]],[760,760]),
-        'I03':([[1080,580],[1420,580],[1420,810]],[1380,620]),
-        'I04':([[1220,880],[1120,880],[1120,640],[980,640],[980,580]],[1040,760]),
+        'I01':([[780,580],[780,600],[380,600],[380,810]],[420,640]),
+        'I02':([[580,880],[680,880],[680,640],[820,640],[820,580]],[800,730]),
+        'I03':([[1020,580],[1020,600],[1420,600],[1420,810]],[1380,640]),
+        'I04':([[1220,880],[1120,880],[1120,640],[980,640],[980,580]],[1000,785]),
         'I05':([[580,250],[1220,250]],[900,218]),
-        'I06':([[580,940],[1220,940]],[900,985])}
+        'I06':([[580,940],[1220,940]],[900,985]),
+        'I07':([[1420,950],[1420,1110],[380,1110],[380,950]],[900,1150])}
     for e in internal:
         points, at = routes[e['id']]
-        v3['edges'].append({**e,'points':points,'at':at,'label':[e['id'],e['label']],'font':18,'label_width':620})
-    v3['notes']=[{'at':[900,1080],'lines':['Đọc đủ ba trang + từ điển JSON/README để có toàn bộ Level 0.']}]
+        label = {'I02':['I02 · Kết quả kho','Nguồn / bản hiện hành'],'I04':['I04 · Nguồn thu-giao','Posting / việc chờ']}.get(e['id'],[e['id'],e['label']])
+        v3['edges'].append({**e,'flow_id':e['id'],'points':points,'at':at,'label':label,'font':18,'label_width':620})
+    v3['notes']=[{'at':[900,1240],'lines':['Đọc đủ ba trang + từ điển JSON/README để có toàn bộ Level 0.','MÔ PHỎNG · Proposed · Chưa triển khai hoặc chạy database.']}]
     all_nodes = {**nodes, **children}
     v4 = fan_view('DFD Level 1 · Phân rã 2.0 Đơn hàng', 'Chỉ mở tiến trình 2.0 · Cân bằng từng cổng + chiều + payload với cả ba trang Level 0', list(children), all_nodes, list(child_flows.values()), internal=True)
+    require(Counter(e['flow_id'] for v in (v1,v2,v3) for e in v['edges']) == Counter(flows.keys()), 'Level 0 view lost/duplicated flow')
+    require(Counter(e['flow_id'] for e in v4['edges']) == Counter(child_flows.keys()), 'Level 1 view lost/duplicated flow')
     return {'level0-external':v1,'level0-stores':v2,'level0-internal':v3,'level1-orders':v4}
 
 

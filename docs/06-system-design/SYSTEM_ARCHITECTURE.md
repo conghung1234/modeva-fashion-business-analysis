@@ -84,7 +84,19 @@ Các invariant tiếp tục theo nguồn: [SKU/tồn](../05-business-rules/INVEN
 <a id="dfd"></a>
 ## DFD và giới hạn bàn giao
 
-**DFD Level 0** là phân rã MODEVA thành năm tiến trình, khác System Context. **Level 1** chỉ mở 2.0 Đơn hàng thành 2.1 tiếp nhận/kiểm quyền, 2.2 xử lý/cam kết và 2.3 trả kết quả. Không gọi một sơ đồ context là Level 0 rồi gọi lại cùng năm tiến trình là Level 1. Cổng ngoài và payload phải cân bằng, kể cả kho logic/tiến trình khác đi qua ranh giới 2.0. Bộ DFD sẽ liên kết ở đây trong nhóm bàn giao riêng của P06-01.
+**DFD Level 0** là phân rã MODEVA thành năm tiến trình, khác System Context. **Level 1** chỉ mở 2.0 Đơn hàng thành 2.1 tiếp nhận/kiểm quyền, 2.2 xử lý/cam kết và 2.3 trả kết quả. Cổng ngoài và payload phải cân bằng, kể cả kho logic/tiến trình khác đi qua ranh giới 2.0. Luồng lỗi tiếp nhận được chuyển như kết quả từ chối; 2.2 không tác động dữ liệu nghiệp vụ khi quyền/input không hợp lệ.
+
+| Bộ DFD | Hình / nguồn |
+|---|---|
+| Level 0, cổng ngoài | [SVG](../../diagrams/dfd/level0-external.svg) · [PNG](../../diagrams/dfd/level0-external.png) |
+| Level 0, kho logic | [SVG](../../diagrams/dfd/level0-stores.svg) · [PNG](../../diagrams/dfd/level0-stores.png) |
+| Level 0, giữa tiến trình | [SVG](../../diagrams/dfd/level0-internal.svg) · [PNG](../../diagrams/dfd/level0-internal.png) |
+| Level 1 của 2.0 | [SVG](../../diagrams/dfd/level1-orders.svg) · [PNG](../../diagrams/dfd/level1-orders.png) |
+| Nguồn và cân bằng | [JSON](../../diagrams/dfd/core-flows.json) · [từ điển/ma trận cổng](../../diagrams/dfd/README.md) |
+
+Ba trang Level 0 là ba lớp nhìn bổ sung của cùng đồ thị:23 luồng ngoài phân hoạch12 cổng,7 luồng giữa tiến trình,21 luồng kho logic. Nguồn có5 tiến trình/5 kho/6 nhóm ngoài; ký hiệu được lặp theo ID để đọc rõ. Level 1 có3 tiến trình con,16 luồng qua15 cổng cha (S04 tách quyền và rule giá/SKU) và2 luồng nội bộ. Đây là cân bằng dữ liệu thiết kế, không mô phỏng transaction đang chạy.
+
+Sinh/kiểm mọi view: `python -X utf8 scripts/design_diagrams.py --write` / `--check`. SVG/PNG vẽ trực tiếp từ nguồn JSON bằng renderer của repo; Mermaid là nguồn trao đổi được sinh cùng nội dung, chưa tuyên bố chạy Mermaid engine. Checker đối chiếu chiều/endpoint/phân hoạch payload/cổng cha-con, mọi luồng có mặt đúng một lần trên bộ view từng mức, XML SVG, độ rộng nhãn và source-view.
 
 P06-01 chưa thiết kế collection/field/index hoàn chỉnh hoặc OpenAPI (P06-02), chưa thay đổi UML theo mẫu người dùng. Use Case giữ boundary/actor; Activity mọi final/stop ở System; Sequence giữ1 actor+2 Boundary+1 Control+1 Entity. Không áp ký pháp BCE/swimlane cho DFD.
 

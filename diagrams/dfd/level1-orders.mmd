@@ -1,0 +1,39 @@
+%% Generated from JSON; preview renderer uses JSON coordinates, not Mermaid.
+flowchart TB
+  P21["2.1<br/>Tiếp nhận &amp; kiểm quyền"]
+  CUSTOMER_C_DF_001_b_in["Khách hàng<br/>CUSTOMER"]
+  SALES_OPS_C_DF_003_a_in["Bán hàng &amp; xử lý đơn<br/>SALES_OPS"]
+  MANAGEMENT_C_DF_007_b_in["Owner · Quản lý · Admin<br/>MANAGEMENT"]
+  D1_C_S04_a_in["D1 · Danh tính / danh mục<br/>Policy / giá / ưu đãi / quota"]
+  P22["2.2<br/>Xử lý / cam kết / đối soát"]
+  P3_C_I02_in["3.0<br/>Kho &amp; trả hàng"]
+  P4_C_I04_in["4.0<br/>Tiền &amp; giao nhận mock"]
+  D1_C_S04_b_in["D1 · Danh tính / danh mục<br/>Policy / giá / ưu đãi / quota"]
+  D2_C_S06_in["D2 · Giỏ / yêu cầu / đơn<br/>Snapshot / ý định thao tác"]
+  P3_C_I01_out["3.0<br/>Kho &amp; trả hàng"]
+  P4_C_I03_out["4.0<br/>Tiền &amp; giao nhận mock"]
+  D1_C_S05_out["D1 · Danh tính / danh mục<br/>Policy / giá / ưu đãi / quota"]
+  D2_C_S07_out["D2 · Giỏ / yêu cầu / đơn<br/>Snapshot / ý định thao tác"]
+  D5_C_S08_out["D5 · Audit<br/>Dấu vết có scope / bản / nguồn"]
+  P23["2.3<br/>Trả kết quả có scope"]
+  CUSTOMER_C_DF_002_b_out["Khách hàng<br/>CUSTOMER"]
+  SALES_OPS_C_DF_004_a_out["Bán hàng &amp; xử lý đơn<br/>SALES_OPS"]
+  MANAGEMENT_C_DF_008_b_out["Owner · Quản lý · Admin<br/>MANAGEMENT"]
+  CUSTOMER_C_DF_001_b_in -->|"C_DF-001.b / Giỏ / đặt / sửa / hủy / tra đơn"| P21
+  SALES_OPS_C_DF_003_a_in -->|"C_DF-003.a / Đơn quầy-social / sửa / bàn giao"| P21
+  MANAGEMENT_C_DF_007_b_in -->|"C_DF-007.b / Quyết định sửa-hủy đơn có quyền"| P21
+  D1_C_S04_a_in -->|"C_S04.a / Danh tính / scope / policy hiện hành"| P21
+  P3_C_I02_in -->|"C_I02 / Kết quả kho / nguồn / bản hiện hành"| P22
+  P4_C_I04_in -->|"C_I04 / Nguồn thu-giao / posting / việc chờ"| P22
+  D1_C_S04_b_in -->|"C_S04.b / SKU / giá-quota / bản rule"| P22
+  D2_C_S06_in -->|"C_S06 / Giỏ / đơn / intent / bản hiện hành"| P22
+  P22 -->|"C_I01 / Ý định giữ / nhả / xuất theo bản"| P3_C_I01_out
+  P22 -->|"C_I03 / Ý định thu-giao / đơn / snapshot"| P4_C_I03_out
+  P22 -->|"C_S05 / Quota cam kết / nhả theo nguồn"| D1_C_S05_out
+  P22 -->|"C_S07 / Giỏ / đơn snapshot / intent kết quả"| D2_C_S07_out
+  P22 -->|"C_S08 / Audit đơn / quyết định / nguồn"| D5_C_S08_out
+  P23 -->|"C_DF-002.b / Tổng / đơn / trạng thái của mình"| CUSTOMER_C_DF_002_b_out
+  P23 -->|"C_DF-004.a / Đơn hiện hành / lượng / việc chờ"| SALES_OPS_C_DF_004_a_out
+  P23 -->|"C_DF-008.b / Đơn / đề nghị chờ thẩm quyền"| MANAGEMENT_C_DF_008_b_out
+  P21 -->|"L01 / Yêu cầu / scope / intent hoặc lỗi tiếp nhận"| P22
+  P22 -->|"L02 / Kết quả biết được / lỗi / unknown có nguồn"| P23

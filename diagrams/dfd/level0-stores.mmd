@@ -1,0 +1,49 @@
+%% Generated from JSON; preview renderer uses JSON coordinates, not Mermaid.
+flowchart TB
+  P1["1.0<br/>Truy cập &amp; danh mục"]
+  D1_S01_in["D1 · Danh tính / danh mục<br/>Policy / giá / ưu đãi / quota"]
+  D1_S02_out["D1 · Danh tính / danh mục<br/>Policy / giá / ưu đãi / quota"]
+  D5_S03_out["D5 · Audit<br/>Dấu vết có scope / bản / nguồn"]
+  P2["2.0<br/>Xử lý đơn hàng"]
+  D1_S04_in["D1 · Danh tính / danh mục<br/>Policy / giá / ưu đãi / quota"]
+  D2_S06_in["D2 · Giỏ / yêu cầu / đơn<br/>Snapshot / ý định thao tác"]
+  D1_S05_out["D1 · Danh tính / danh mục<br/>Policy / giá / ưu đãi / quota"]
+  D2_S07_out["D2 · Giỏ / yêu cầu / đơn<br/>Snapshot / ý định thao tác"]
+  D5_S08_out["D5 · Audit<br/>Dấu vết có scope / bản / nguồn"]
+  P3["3.0<br/>Kho &amp; trả hàng"]
+  D1_S09_in["D1 · Danh tính / danh mục<br/>Policy / giá / ưu đãi / quota"]
+  D3_S10_in["D3 · Kho / giữ / hàng trả<br/>Chứng từ / lượng / lịch sử"]
+  D3_S11_out["D3 · Kho / giữ / hàng trả<br/>Chứng từ / lượng / lịch sử"]
+  D5_S12_out["D5 · Audit<br/>Dấu vết có scope / bản / nguồn"]
+  P4["4.0<br/>Tiền &amp; giao nhận mock"]
+  D1_S13_in["D1 · Danh tính / danh mục<br/>Policy / giá / ưu đãi / quota"]
+  D4_S14_in["D4 · Tiền / giao / nguồn<br/>Intent / receipt / posting / việc chờ"]
+  D4_S15_out["D4 · Tiền / giao / nguồn<br/>Intent / receipt / posting / việc chờ"]
+  D5_S16_out["D5 · Audit<br/>Dấu vết có scope / bản / nguồn"]
+  P5["5.0<br/>Báo cáo &amp; audit"]
+  D1_S17_in["D1 · Danh tính / danh mục<br/>Policy / giá / ưu đãi / quota"]
+  D2_S18_in["D2 · Giỏ / yêu cầu / đơn<br/>Snapshot / ý định thao tác"]
+  D3_S19_in["D3 · Kho / giữ / hàng trả<br/>Chứng từ / lượng / lịch sử"]
+  D4_S20_in["D4 · Tiền / giao / nguồn<br/>Intent / receipt / posting / việc chờ"]
+  D5_S21_in["D5 · Audit<br/>Dấu vết có scope / bản / nguồn"]
+  D1_S01_in -->|"S01 / Danh tính / hàng / giá / policy"| P1
+  P1 -->|"S02 / Danh tính / danh mục / policy có bản"| D1_S02_out
+  P1 -->|"S03 / Audit truy cập / danh mục / quyền"| D5_S03_out
+  D1_S04_in -->|"S04 / Scope / SKU / rule giá-quota / bản"| P2
+  D2_S06_in -->|"S06 / Giỏ / đơn / intent / bản hiện hành"| P2
+  P2 -->|"S05 / Quota cam kết / nhả theo nguồn"| D1_S05_out
+  P2 -->|"S07 / Giỏ / đơn snapshot / intent kết quả"| D2_S07_out
+  P2 -->|"S08 / Audit đơn / quyết định / nguồn"| D5_S08_out
+  D1_S09_in -->|"S09 / SKU / policy / thẩm quyền"| P3
+  D3_S10_in -->|"S10 / Tồn / giữ / chứng từ / hồ sơ trả"| P3
+  P3 -->|"S11 / Tác động kho / hồ sơ trả có nguồn"| D3_S11_out
+  P3 -->|"S12 / Audit kho / kiểm / duyệt trả"| D5_S12_out
+  D1_S13_in -->|"S13 / Policy tiền / quyền / scope"| P4
+  D4_S14_in -->|"S14 / Intent / receipt / trần / việc chờ"| P4
+  P4 -->|"S15 / Nguồn / posting / intent kết quả"| D4_S15_out
+  P4 -->|"S16 / Audit tiền / giao / đối soát"| D5_S16_out
+  D1_S17_in -->|"S17 / Định nghĩa / sản phẩm / scope"| P5
+  D2_S18_in -->|"S18 / Đơn / snapshot / mốc có nguồn"| P5
+  D3_S19_in -->|"S19 / Tồn / chứng từ / nhận-kiểm trả"| P5
+  D4_S20_in -->|"S20 / Thu / hoàn / giao / coverage"| P5
+  D5_S21_in -->|"S21 / Audit đã lọc theo quyền"| P5

@@ -1,0 +1,938 @@
+{
+  "version": "0.1",
+  "evidence_type": "Simulated",
+  "convention": "Context separate; Level0 five processes; Level1 expands P2 only",
+  "nodes": [
+    {
+      "id": "CUSTOMER",
+      "kind": "external",
+      "lines": [
+        "Khách hàng",
+        "CUSTOMER"
+      ]
+    },
+    {
+      "id": "SALES_OPS",
+      "kind": "external",
+      "lines": [
+        "Bán hàng & xử lý đơn",
+        "SALES_OPS"
+      ]
+    },
+    {
+      "id": "WAREHOUSE",
+      "kind": "external",
+      "lines": [
+        "Nhân viên kho",
+        "WAREHOUSE"
+      ]
+    },
+    {
+      "id": "MANAGEMENT",
+      "kind": "external",
+      "lines": [
+        "Owner · Quản lý · Admin",
+        "MANAGEMENT"
+      ]
+    },
+    {
+      "id": "CARRIER_MOCK",
+      "kind": "external",
+      "lines": [
+        "Nguồn vận chuyển MOCK",
+        "CARRIER_MOCK"
+      ]
+    },
+    {
+      "id": "PAYMENT_MOCK",
+      "kind": "external",
+      "lines": [
+        "Nguồn thanh toán MOCK",
+        "PAYMENT_MOCK"
+      ]
+    },
+    {
+      "id": "P1",
+      "kind": "process",
+      "lines": [
+        "1.0",
+        "Truy cập & danh mục"
+      ]
+    },
+    {
+      "id": "P2",
+      "kind": "process",
+      "lines": [
+        "2.0",
+        "Xử lý đơn hàng"
+      ]
+    },
+    {
+      "id": "P3",
+      "kind": "process",
+      "lines": [
+        "3.0",
+        "Kho & trả hàng"
+      ]
+    },
+    {
+      "id": "P4",
+      "kind": "process",
+      "lines": [
+        "4.0",
+        "Tiền & giao nhận mock"
+      ]
+    },
+    {
+      "id": "P5",
+      "kind": "process",
+      "lines": [
+        "5.0",
+        "Báo cáo & audit"
+      ]
+    },
+    {
+      "id": "D1",
+      "kind": "store",
+      "lines": [
+        "D1 · Danh tính / danh mục",
+        "Policy / giá / ưu đãi / quota"
+      ]
+    },
+    {
+      "id": "D2",
+      "kind": "store",
+      "lines": [
+        "D2 · Giỏ / yêu cầu / đơn",
+        "Snapshot / ý định thao tác"
+      ]
+    },
+    {
+      "id": "D3",
+      "kind": "store",
+      "lines": [
+        "D3 · Kho / giữ / hàng trả",
+        "Chứng từ / lượng / lịch sử"
+      ]
+    },
+    {
+      "id": "D4",
+      "kind": "store",
+      "lines": [
+        "D4 · Tiền / giao / nguồn",
+        "Intent / receipt / posting / việc chờ"
+      ]
+    },
+    {
+      "id": "D5",
+      "kind": "store",
+      "lines": [
+        "D5 · Audit",
+        "Dấu vết có scope / bản / nguồn"
+      ]
+    }
+  ],
+  "boundary": [
+    {
+      "id": "DF-001",
+      "source": "CUSTOMER",
+      "target": "MODEVA",
+      "items": [
+        "access-and-catalogue-query",
+        "customer-order-intent",
+        "customer-return-request"
+      ]
+    },
+    {
+      "id": "DF-002",
+      "source": "MODEVA",
+      "target": "CUSTOMER",
+      "items": [
+        "catalogue-policy-access-result",
+        "customer-order-result",
+        "customer-return-result"
+      ]
+    },
+    {
+      "id": "DF-003",
+      "source": "SALES_OPS",
+      "target": "MODEVA",
+      "items": [
+        "staff-order-intent",
+        "staff-source-evidence"
+      ]
+    },
+    {
+      "id": "DF-004",
+      "source": "MODEVA",
+      "target": "SALES_OPS",
+      "items": [
+        "staff-order-result",
+        "staff-source-result"
+      ]
+    },
+    {
+      "id": "DF-005",
+      "source": "WAREHOUSE",
+      "target": "MODEVA",
+      "items": [
+        "warehouse-source-evidence"
+      ]
+    },
+    {
+      "id": "DF-006",
+      "source": "MODEVA",
+      "target": "WAREHOUSE",
+      "items": [
+        "warehouse-work-result"
+      ]
+    },
+    {
+      "id": "DF-007",
+      "source": "MANAGEMENT",
+      "target": "MODEVA",
+      "items": [
+        "management-policy-and-view-intent",
+        "management-order-decision",
+        "management-stock-return-decision"
+      ]
+    },
+    {
+      "id": "DF-008",
+      "source": "MODEVA",
+      "target": "MANAGEMENT",
+      "items": [
+        "management-policy-work",
+        "management-order-work",
+        "management-stock-return-work",
+        "management-core-report-audit"
+      ]
+    },
+    {
+      "id": "DF-009",
+      "source": "MODEVA",
+      "target": "CARRIER_MOCK",
+      "items": [
+        "carrier-intent"
+      ]
+    },
+    {
+      "id": "DF-010",
+      "source": "CARRIER_MOCK",
+      "target": "MODEVA",
+      "items": [
+        "carrier-source-result"
+      ]
+    },
+    {
+      "id": "DF-011",
+      "source": "MODEVA",
+      "target": "PAYMENT_MOCK",
+      "items": [
+        "payment-intent"
+      ]
+    },
+    {
+      "id": "DF-012",
+      "source": "PAYMENT_MOCK",
+      "target": "MODEVA",
+      "items": [
+        "payment-source-result"
+      ]
+    }
+  ],
+  "level0": [
+    {
+      "id": "DF-001.a",
+      "source": "CUSTOMER",
+      "target": "P1",
+      "label": "Tiêu chí hàng / dữ liệu phiên",
+      "items": [
+        "access-and-catalogue-query"
+      ],
+      "context": "DF-001"
+    },
+    {
+      "id": "DF-001.b",
+      "source": "CUSTOMER",
+      "target": "P2",
+      "label": "Giỏ / đặt / sửa / hủy / tra đơn",
+      "items": [
+        "customer-order-intent"
+      ],
+      "context": "DF-001"
+    },
+    {
+      "id": "DF-001.c",
+      "source": "CUSTOMER",
+      "target": "P3",
+      "label": "Đề nghị trả / bằng chứng core",
+      "items": [
+        "customer-return-request"
+      ],
+      "context": "DF-001"
+    },
+    {
+      "id": "DF-002.a",
+      "source": "P1",
+      "target": "CUSTOMER",
+      "label": "Hàng / giá / policy / phiên đúng scope",
+      "items": [
+        "catalogue-policy-access-result"
+      ],
+      "context": "DF-002"
+    },
+    {
+      "id": "DF-002.b",
+      "source": "P2",
+      "target": "CUSTOMER",
+      "label": "Tổng / đơn / trạng thái của mình",
+      "items": [
+        "customer-order-result"
+      ],
+      "context": "DF-002"
+    },
+    {
+      "id": "DF-002.c",
+      "source": "P3",
+      "target": "CUSTOMER",
+      "label": "Tình trạng / việc chờ hàng trả",
+      "items": [
+        "customer-return-result"
+      ],
+      "context": "DF-002"
+    },
+    {
+      "id": "DF-003.a",
+      "source": "SALES_OPS",
+      "target": "P2",
+      "label": "Đơn quầy-social / sửa / bàn giao",
+      "items": [
+        "staff-order-intent"
+      ],
+      "context": "DF-003"
+    },
+    {
+      "id": "DF-003.b",
+      "source": "SALES_OPS",
+      "target": "P4",
+      "label": "Nguồn thu-giao / yêu cầu đối soát",
+      "items": [
+        "staff-source-evidence"
+      ],
+      "context": "DF-003"
+    },
+    {
+      "id": "DF-004.a",
+      "source": "P2",
+      "target": "SALES_OPS",
+      "label": "Đơn hiện hành / lượng / việc chờ",
+      "items": [
+        "staff-order-result"
+      ],
+      "context": "DF-004"
+    },
+    {
+      "id": "DF-004.b",
+      "source": "P4",
+      "target": "SALES_OPS",
+      "label": "Thu-giao / posting / đối soát",
+      "items": [
+        "staff-source-result"
+      ],
+      "context": "DF-004"
+    },
+    {
+      "id": "DF-005",
+      "source": "WAREHOUSE",
+      "target": "P3",
+      "label": "Thực nhận / kiểm / đề nghị điều chỉnh",
+      "items": [
+        "warehouse-source-evidence"
+      ],
+      "context": "DF-005"
+    },
+    {
+      "id": "DF-006",
+      "source": "P3",
+      "target": "WAREHOUSE",
+      "label": "Phiếu soạn / lượng / chênh lệch",
+      "items": [
+        "warehouse-work-result"
+      ],
+      "context": "DF-006"
+    },
+    {
+      "id": "DF-007.a",
+      "source": "MANAGEMENT",
+      "target": "P1",
+      "label": "Danh mục / quyền / tiêu chí quản lý",
+      "items": [
+        "management-policy-and-view-intent"
+      ],
+      "context": "DF-007"
+    },
+    {
+      "id": "DF-007.b",
+      "source": "MANAGEMENT",
+      "target": "P2",
+      "label": "Quyết định sửa-hủy đơn có quyền",
+      "items": [
+        "management-order-decision"
+      ],
+      "context": "DF-007"
+    },
+    {
+      "id": "DF-007.c",
+      "source": "MANAGEMENT",
+      "target": "P3",
+      "label": "Quyết định kho / trả / hoàn có quyền",
+      "items": [
+        "management-stock-return-decision"
+      ],
+      "context": "DF-007"
+    },
+    {
+      "id": "DF-008.a",
+      "source": "P1",
+      "target": "MANAGEMENT",
+      "label": "Kết quả / việc chờ danh mục-policy",
+      "items": [
+        "management-policy-work"
+      ],
+      "context": "DF-008"
+    },
+    {
+      "id": "DF-008.b",
+      "source": "P2",
+      "target": "MANAGEMENT",
+      "label": "Đơn / đề nghị chờ thẩm quyền",
+      "items": [
+        "management-order-work"
+      ],
+      "context": "DF-008"
+    },
+    {
+      "id": "DF-008.c",
+      "source": "P3",
+      "target": "MANAGEMENT",
+      "label": "Kho / hàng trả / chênh lệch chờ xử lý",
+      "items": [
+        "management-stock-return-work"
+      ],
+      "context": "DF-008"
+    },
+    {
+      "id": "DF-008.d",
+      "source": "P5",
+      "target": "MANAGEMENT",
+      "label": "Báo cáo core / nguồn / audit theo quyền",
+      "items": [
+        "management-core-report-audit"
+      ],
+      "context": "DF-008"
+    },
+    {
+      "id": "DF-009",
+      "source": "P4",
+      "target": "CARRIER_MOCK",
+      "label": "Dữ liệu giao / chặn / tra nguồn mock",
+      "items": [
+        "carrier-intent"
+      ],
+      "context": "DF-009"
+    },
+    {
+      "id": "DF-010",
+      "source": "CARRIER_MOCK",
+      "target": "P4",
+      "label": "Giao / chặn / COD có nguồn mock",
+      "items": [
+        "carrier-source-result"
+      ],
+      "context": "DF-010"
+    },
+    {
+      "id": "DF-011",
+      "source": "P4",
+      "target": "PAYMENT_MOCK",
+      "label": "Ý định thu / hoàn có ref mock",
+      "items": [
+        "payment-intent"
+      ],
+      "context": "DF-011"
+    },
+    {
+      "id": "DF-012",
+      "source": "PAYMENT_MOCK",
+      "target": "P4",
+      "label": "Kết quả thu / hoàn có nguồn mock",
+      "items": [
+        "payment-source-result"
+      ],
+      "context": "DF-012"
+    },
+    {
+      "id": "I01",
+      "source": "P2",
+      "target": "P3",
+      "label": "Ý định giữ / nhả / xuất theo bản",
+      "items": [
+        "stock-order-effect-intent"
+      ]
+    },
+    {
+      "id": "I02",
+      "source": "P3",
+      "target": "P2",
+      "label": "Kết quả kho / nguồn / bản hiện hành",
+      "items": [
+        "stock-order-effect-result"
+      ]
+    },
+    {
+      "id": "I03",
+      "source": "P2",
+      "target": "P4",
+      "label": "Ý định thu-giao / đơn / snapshot",
+      "items": [
+        "order-money-delivery-intent"
+      ]
+    },
+    {
+      "id": "I04",
+      "source": "P4",
+      "target": "P2",
+      "label": "Nguồn thu-giao / posting / việc chờ",
+      "items": [
+        "order-money-delivery-result"
+      ]
+    },
+    {
+      "id": "I05",
+      "source": "P1",
+      "target": "P5",
+      "label": "Tiêu chí báo cáo / scope đã kiểm",
+      "items": [
+        "scoped-report-audit-query"
+      ]
+    },
+    {
+      "id": "I06",
+      "source": "P3",
+      "target": "P4",
+      "label": "Hồ sơ trả / duyệt / đề nghị hoàn",
+      "items": [
+        "approved-return-refund-evidence"
+      ]
+    },
+    {
+      "id": "I07",
+      "source": "P4",
+      "target": "P3",
+      "label": "Kết quả hoàn / posting / việc chờ",
+      "items": [
+        "return-refund-result"
+      ]
+    },
+    {
+      "id": "S01",
+      "source": "D1",
+      "target": "P1",
+      "label": "Danh tính / hàng / giá / policy",
+      "items": [
+        "Danh tính / hàng / giá / policy"
+      ]
+    },
+    {
+      "id": "S02",
+      "source": "P1",
+      "target": "D1",
+      "label": "Danh tính / danh mục / policy có bản",
+      "items": [
+        "Danh tính / danh mục / policy có bản"
+      ]
+    },
+    {
+      "id": "S03",
+      "source": "P1",
+      "target": "D5",
+      "label": "Audit truy cập / danh mục / quyền",
+      "items": [
+        "Audit truy cập / danh mục / quyền"
+      ]
+    },
+    {
+      "id": "S04",
+      "source": "D1",
+      "target": "P2",
+      "label": "Scope / SKU / rule giá-quota / bản",
+      "items": [
+        "access-policy-context",
+        "sku-price-quota-rules"
+      ]
+    },
+    {
+      "id": "S05",
+      "source": "P2",
+      "target": "D1",
+      "label": "Quota cam kết / nhả theo nguồn",
+      "items": [
+        "Quota cam kết / nhả theo nguồn"
+      ]
+    },
+    {
+      "id": "S06",
+      "source": "D2",
+      "target": "P2",
+      "label": "Giỏ / đơn / intent / bản hiện hành",
+      "items": [
+        "Giỏ / đơn / intent / bản hiện hành"
+      ]
+    },
+    {
+      "id": "S07",
+      "source": "P2",
+      "target": "D2",
+      "label": "Giỏ / đơn snapshot / intent kết quả",
+      "items": [
+        "Giỏ / đơn snapshot / intent kết quả"
+      ]
+    },
+    {
+      "id": "S08",
+      "source": "P2",
+      "target": "D5",
+      "label": "Audit đơn / quyết định / nguồn",
+      "items": [
+        "Audit đơn / quyết định / nguồn"
+      ]
+    },
+    {
+      "id": "S09",
+      "source": "D1",
+      "target": "P3",
+      "label": "SKU / policy / thẩm quyền",
+      "items": [
+        "SKU / policy / thẩm quyền"
+      ]
+    },
+    {
+      "id": "S10",
+      "source": "D3",
+      "target": "P3",
+      "label": "Tồn / giữ / chứng từ / hồ sơ trả",
+      "items": [
+        "Tồn / giữ / chứng từ / hồ sơ trả"
+      ]
+    },
+    {
+      "id": "S11",
+      "source": "P3",
+      "target": "D3",
+      "label": "Tác động kho / hồ sơ trả có nguồn",
+      "items": [
+        "Tác động kho / hồ sơ trả có nguồn"
+      ]
+    },
+    {
+      "id": "S12",
+      "source": "P3",
+      "target": "D5",
+      "label": "Audit kho / kiểm / duyệt trả",
+      "items": [
+        "Audit kho / kiểm / duyệt trả"
+      ]
+    },
+    {
+      "id": "S13",
+      "source": "D1",
+      "target": "P4",
+      "label": "Policy tiền / quyền / scope",
+      "items": [
+        "Policy tiền / quyền / scope"
+      ]
+    },
+    {
+      "id": "S14",
+      "source": "D4",
+      "target": "P4",
+      "label": "Intent / receipt / trần / việc chờ",
+      "items": [
+        "Intent / receipt / trần / việc chờ"
+      ]
+    },
+    {
+      "id": "S15",
+      "source": "P4",
+      "target": "D4",
+      "label": "Nguồn / posting / intent kết quả",
+      "items": [
+        "Nguồn / posting / intent kết quả"
+      ]
+    },
+    {
+      "id": "S16",
+      "source": "P4",
+      "target": "D5",
+      "label": "Audit tiền / giao / đối soát",
+      "items": [
+        "Audit tiền / giao / đối soát"
+      ]
+    },
+    {
+      "id": "S17",
+      "source": "D1",
+      "target": "P5",
+      "label": "Định nghĩa / sản phẩm / scope",
+      "items": [
+        "Định nghĩa / sản phẩm / scope"
+      ]
+    },
+    {
+      "id": "S18",
+      "source": "D2",
+      "target": "P5",
+      "label": "Đơn / snapshot / mốc có nguồn",
+      "items": [
+        "Đơn / snapshot / mốc có nguồn"
+      ]
+    },
+    {
+      "id": "S19",
+      "source": "D3",
+      "target": "P5",
+      "label": "Tồn / chứng từ / nhận-kiểm trả",
+      "items": [
+        "Tồn / chứng từ / nhận-kiểm trả"
+      ]
+    },
+    {
+      "id": "S20",
+      "source": "D4",
+      "target": "P5",
+      "label": "Thu / hoàn / giao / coverage",
+      "items": [
+        "Thu / hoàn / giao / coverage"
+      ]
+    },
+    {
+      "id": "S21",
+      "source": "D5",
+      "target": "P5",
+      "label": "Audit đã lọc theo quyền",
+      "items": [
+        "Audit đã lọc theo quyền"
+      ]
+    }
+  ],
+  "level1": {
+    "parent": "P2",
+    "nodes": [
+      {
+        "id": "P21",
+        "kind": "process",
+        "lines": [
+          "2.1",
+          "Tiếp nhận & kiểm quyền"
+        ]
+      },
+      {
+        "id": "P22",
+        "kind": "process",
+        "lines": [
+          "2.2",
+          "Xử lý / cam kết / đối soát"
+        ]
+      },
+      {
+        "id": "P23",
+        "kind": "process",
+        "lines": [
+          "2.3",
+          "Trả kết quả có scope"
+        ]
+      }
+    ],
+    "flows": [
+      {
+        "id": "C_DF-001.b",
+        "source": "CUSTOMER",
+        "target": "P21",
+        "label": "Giỏ / đặt / sửa / hủy / tra đơn",
+        "items": [
+          "customer-order-intent"
+        ],
+        "parent_flow": "DF-001.b"
+      },
+      {
+        "id": "C_DF-002.b",
+        "source": "P23",
+        "target": "CUSTOMER",
+        "label": "Tổng / đơn / trạng thái của mình",
+        "items": [
+          "customer-order-result"
+        ],
+        "parent_flow": "DF-002.b"
+      },
+      {
+        "id": "C_DF-003.a",
+        "source": "SALES_OPS",
+        "target": "P21",
+        "label": "Đơn quầy-social / sửa / bàn giao",
+        "items": [
+          "staff-order-intent"
+        ],
+        "parent_flow": "DF-003.a"
+      },
+      {
+        "id": "C_DF-004.a",
+        "source": "P23",
+        "target": "SALES_OPS",
+        "label": "Đơn hiện hành / lượng / việc chờ",
+        "items": [
+          "staff-order-result"
+        ],
+        "parent_flow": "DF-004.a"
+      },
+      {
+        "id": "C_DF-007.b",
+        "source": "MANAGEMENT",
+        "target": "P21",
+        "label": "Quyết định sửa-hủy đơn có quyền",
+        "items": [
+          "management-order-decision"
+        ],
+        "parent_flow": "DF-007.b"
+      },
+      {
+        "id": "C_DF-008.b",
+        "source": "P23",
+        "target": "MANAGEMENT",
+        "label": "Đơn / đề nghị chờ thẩm quyền",
+        "items": [
+          "management-order-work"
+        ],
+        "parent_flow": "DF-008.b"
+      },
+      {
+        "id": "C_I01",
+        "source": "P22",
+        "target": "P3",
+        "label": "Ý định giữ / nhả / xuất theo bản",
+        "items": [
+          "stock-order-effect-intent"
+        ],
+        "parent_flow": "I01"
+      },
+      {
+        "id": "C_I02",
+        "source": "P3",
+        "target": "P22",
+        "label": "Kết quả kho / nguồn / bản hiện hành",
+        "items": [
+          "stock-order-effect-result"
+        ],
+        "parent_flow": "I02"
+      },
+      {
+        "id": "C_I03",
+        "source": "P22",
+        "target": "P4",
+        "label": "Ý định thu-giao / đơn / snapshot",
+        "items": [
+          "order-money-delivery-intent"
+        ],
+        "parent_flow": "I03"
+      },
+      {
+        "id": "C_I04",
+        "source": "P4",
+        "target": "P22",
+        "label": "Nguồn thu-giao / posting / việc chờ",
+        "items": [
+          "order-money-delivery-result"
+        ],
+        "parent_flow": "I04"
+      },
+      {
+        "id": "C_S04.a",
+        "source": "D1",
+        "target": "P21",
+        "label": "Danh tính / scope / policy hiện hành",
+        "items": [
+          "access-policy-context"
+        ],
+        "parent_flow": "S04"
+      },
+      {
+        "id": "C_S04.b",
+        "source": "D1",
+        "target": "P22",
+        "label": "SKU / giá-quota / bản rule",
+        "items": [
+          "sku-price-quota-rules"
+        ],
+        "parent_flow": "S04"
+      },
+      {
+        "id": "C_S05",
+        "source": "P22",
+        "target": "D1",
+        "label": "Quota cam kết / nhả theo nguồn",
+        "items": [
+          "Quota cam kết / nhả theo nguồn"
+        ],
+        "parent_flow": "S05"
+      },
+      {
+        "id": "C_S06",
+        "source": "D2",
+        "target": "P22",
+        "label": "Giỏ / đơn / intent / bản hiện hành",
+        "items": [
+          "Giỏ / đơn / intent / bản hiện hành"
+        ],
+        "parent_flow": "S06"
+      },
+      {
+        "id": "C_S07",
+        "source": "P22",
+        "target": "D2",
+        "label": "Giỏ / đơn snapshot / intent kết quả",
+        "items": [
+          "Giỏ / đơn snapshot / intent kết quả"
+        ],
+        "parent_flow": "S07"
+      },
+      {
+        "id": "C_S08",
+        "source": "P22",
+        "target": "D5",
+        "label": "Audit đơn / quyết định / nguồn",
+        "items": [
+          "Audit đơn / quyết định / nguồn"
+        ],
+        "parent_flow": "S08"
+      },
+      {
+        "id": "L01",
+        "source": "P21",
+        "target": "P22",
+        "label": "Yêu cầu / scope / intent hoặc lỗi tiếp nhận",
+        "items": [
+          "validated-or-rejected-request-envelope"
+        ]
+      },
+      {
+        "id": "L02",
+        "source": "P22",
+        "target": "P23",
+        "label": "Kết quả biết được / lỗi / unknown có nguồn",
+        "items": [
+          "scoped-result-envelope"
+        ]
+      }
+    ]
+  }
+}

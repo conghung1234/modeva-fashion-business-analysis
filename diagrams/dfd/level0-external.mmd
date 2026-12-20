@@ -1,0 +1,53 @@
+%% Generated from JSON; preview renderer uses JSON coordinates, not Mermaid.
+flowchart TB
+  P1["1.0<br/>Truy cập &amp; danh mục"]
+  CUSTOMER_DF_001_a_in["Khách hàng<br/>CUSTOMER"]
+  MANAGEMENT_DF_007_a_in["Owner · Quản lý · Admin<br/>MANAGEMENT"]
+  CUSTOMER_DF_002_a_out["Khách hàng<br/>CUSTOMER"]
+  MANAGEMENT_DF_008_a_out["Owner · Quản lý · Admin<br/>MANAGEMENT"]
+  P2["2.0<br/>Xử lý đơn hàng"]
+  CUSTOMER_DF_001_b_in["Khách hàng<br/>CUSTOMER"]
+  SALES_OPS_DF_003_a_in["Bán hàng &amp; xử lý đơn<br/>SALES_OPS"]
+  MANAGEMENT_DF_007_b_in["Owner · Quản lý · Admin<br/>MANAGEMENT"]
+  CUSTOMER_DF_002_b_out["Khách hàng<br/>CUSTOMER"]
+  SALES_OPS_DF_004_a_out["Bán hàng &amp; xử lý đơn<br/>SALES_OPS"]
+  MANAGEMENT_DF_008_b_out["Owner · Quản lý · Admin<br/>MANAGEMENT"]
+  P3["3.0<br/>Kho &amp; trả hàng"]
+  CUSTOMER_DF_001_c_in["Khách hàng<br/>CUSTOMER"]
+  WAREHOUSE_DF_005_in["Nhân viên kho<br/>WAREHOUSE"]
+  MANAGEMENT_DF_007_c_in["Owner · Quản lý · Admin<br/>MANAGEMENT"]
+  CUSTOMER_DF_002_c_out["Khách hàng<br/>CUSTOMER"]
+  WAREHOUSE_DF_006_out["Nhân viên kho<br/>WAREHOUSE"]
+  MANAGEMENT_DF_008_c_out["Owner · Quản lý · Admin<br/>MANAGEMENT"]
+  P4["4.0<br/>Tiền &amp; giao nhận mock"]
+  SALES_OPS_DF_003_b_in["Bán hàng &amp; xử lý đơn<br/>SALES_OPS"]
+  CARRIER_MOCK_DF_010_in["Nguồn vận chuyển MOCK<br/>CARRIER_MOCK"]
+  PAYMENT_MOCK_DF_012_in["Nguồn thanh toán MOCK<br/>PAYMENT_MOCK"]
+  SALES_OPS_DF_004_b_out["Bán hàng &amp; xử lý đơn<br/>SALES_OPS"]
+  CARRIER_MOCK_DF_009_out["Nguồn vận chuyển MOCK<br/>CARRIER_MOCK"]
+  PAYMENT_MOCK_DF_011_out["Nguồn thanh toán MOCK<br/>PAYMENT_MOCK"]
+  P5["5.0<br/>Báo cáo &amp; audit"]
+  MANAGEMENT_DF_008_d_out["Owner · Quản lý · Admin<br/>MANAGEMENT"]
+  CUSTOMER_DF_001_a_in -->|"DF-001.a / Tiêu chí hàng / dữ liệu phiên"| P1
+  MANAGEMENT_DF_007_a_in -->|"DF-007.a / Danh mục / quyền / tiêu chí quản lý"| P1
+  P1 -->|"DF-002.a / Hàng / giá / policy / phiên đúng scope"| CUSTOMER_DF_002_a_out
+  P1 -->|"DF-008.a / Kết quả / việc chờ danh mục-policy"| MANAGEMENT_DF_008_a_out
+  CUSTOMER_DF_001_b_in -->|"DF-001.b / Giỏ / đặt / sửa / hủy / tra đơn"| P2
+  SALES_OPS_DF_003_a_in -->|"DF-003.a / Đơn quầy-social / sửa / bàn giao"| P2
+  MANAGEMENT_DF_007_b_in -->|"DF-007.b / Quyết định sửa-hủy đơn có quyền"| P2
+  P2 -->|"DF-002.b / Tổng / đơn / trạng thái của mình"| CUSTOMER_DF_002_b_out
+  P2 -->|"DF-004.a / Đơn hiện hành / lượng / việc chờ"| SALES_OPS_DF_004_a_out
+  P2 -->|"DF-008.b / Đơn / đề nghị chờ thẩm quyền"| MANAGEMENT_DF_008_b_out
+  CUSTOMER_DF_001_c_in -->|"DF-001.c / Đề nghị trả / bằng chứng core"| P3
+  WAREHOUSE_DF_005_in -->|"DF-005 / Thực nhận / kiểm / đề nghị điều chỉnh"| P3
+  MANAGEMENT_DF_007_c_in -->|"DF-007.c / Quyết định kho / trả / hoàn có quyền"| P3
+  P3 -->|"DF-002.c / Tình trạng / việc chờ hàng trả"| CUSTOMER_DF_002_c_out
+  P3 -->|"DF-006 / Phiếu soạn / lượng / chênh lệch"| WAREHOUSE_DF_006_out
+  P3 -->|"DF-008.c / Kho / hàng trả / chênh lệch chờ xử lý"| MANAGEMENT_DF_008_c_out
+  SALES_OPS_DF_003_b_in -->|"DF-003.b / Nguồn thu-giao / yêu cầu đối soát"| P4
+  CARRIER_MOCK_DF_010_in -->|"DF-010 / Giao / chặn / COD có nguồn mock"| P4
+  PAYMENT_MOCK_DF_012_in -->|"DF-012 / Kết quả thu / hoàn có nguồn mock"| P4
+  P4 -->|"DF-004.b / Thu-giao / posting / đối soát"| SALES_OPS_DF_004_b_out
+  P4 -->|"DF-009 / Dữ liệu giao / chặn / tra nguồn mock"| CARRIER_MOCK_DF_009_out
+  P4 -->|"DF-011 / Ý định thu / hoàn có ref mock"| PAYMENT_MOCK_DF_011_out
+  P5 -->|"DF-008.d / Báo cáo core / nguồn / audit theo quyền"| MANAGEMENT_DF_008_d_out

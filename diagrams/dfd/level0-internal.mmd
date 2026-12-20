@@ -1,0 +1,14 @@
+%% Generated from JSON; preview renderer uses JSON coordinates, not Mermaid.
+flowchart TB
+  P1["1.0<br/>Truy cập &amp; danh mục"]
+  P2["2.0<br/>Xử lý đơn hàng"]
+  P3["3.0<br/>Kho &amp; trả hàng"]
+  P4["4.0<br/>Tiền &amp; giao nhận mock"]
+  P5["5.0<br/>Báo cáo &amp; audit"]
+  P2 -->|"I01 / Ý định giữ / nhả / xuất theo bản"| P3
+  P3 -->|"I02 · Kết quả kho / Nguồn / bản hiện hành"| P2
+  P2 -->|"I03 / Ý định thu-giao / đơn / snapshot"| P4
+  P4 -->|"I04 · Nguồn thu-giao / Posting / việc chờ"| P2
+  P1 -->|"I05 / Tiêu chí báo cáo / scope đã kiểm"| P5
+  P3 -->|"I06 / Hồ sơ trả / duyệt / đề nghị hoàn"| P4
+  P4 -->|"I07 / Kết quả hoàn / posting / việc chờ"| P3
