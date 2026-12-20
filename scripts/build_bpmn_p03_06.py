@@ -70,8 +70,32 @@ def reporting(variant):
     return m
 
 
+def store_sales(variant):
+    manual=variant=='as-is';k='manualTask' if manual else 'userTask';s='manualTask' if manual else 'serviceTask'
+    m=model(15,variant,'PROC-015 '+variant.upper()+' — Bán quầy, cùng nguồn đơn / tồn / giá',2650,
+            'MÔ PHỎNG. Ca quầy thường lệ ngắn, không bắt duyệt mọi đơn/account khách. Cùng điểm chốt004/007/013, không kho/quota ưu tiên riêng. Thu mock có nguồn, trước giao rà bản/hủy/quyền. Giao bất định có thể hàng đã ra shop, không nhả/giao/thu lại mù. Không hứa offline hoặc tạo chuyến carrier cho giao quầy.',width=1850)
+    m.node('Start','startEvent','Khách chọn mua tại quầy',250,430)
+    stage(m,'Select','SAL: đúng SKU / lượng, dữ liệu tối thiểu, báo tổng','Khách xác nhận và đủ quyền?','SAL: ghi chưa mua / cần hỏi lại, chưa chốt',430,manual=manual)
+    m.flow('Start','Select')
+    stage(m,'Commit','SAL: dò / ghi đơn và phần dành theo phiếu' if manual else 'Ứng dụng: chốt đơn / SKU / quota / snapshot chung','Chốt đủ tác động đã rõ?','SAL: báo thiếu / tra chốt gốc, chưa hứa hàng',730,manual=manual,kind=s)
+    advance(m,'SelectOK','Commit')
+    stage(m,'Payment','SAL: ghi phương thức / nguồn thu mô phỏng','Đủ căn cứ điều kiện tiền?','SAL / QL: tra tiền / nghĩa vụ, không thu lại mù',1030,manual=manual)
+    advance(m,'CommitOK','Payment')
+    stage(m,'Ready','SAL: rà bản / hủy / phần dành / tiền' if manual else 'Ứng dụng: rà lại bản / hủy, chốt quyền giao','Được bàn giao quầy lúc này?','SAL / QL: dừng giao mới, giải quyết xung đột',1330,manual=manual,kind=s)
+    advance(m,'PaymentOK','Ready')
+    stage(m,'Handoff','SAL: đối chiếu đúng món / lượng, giao quầy','Giao thực có nguồn đủ rõ?','SAL / QL: tra giao gốc, có thể hàng đã ra shop',1630,manual=manual)
+    advance(m,'ReadyOK','Handoff')
+    stage(m,'Record','SAL: ghi phiếu giao / xuất theo nguồn' if manual else 'Ứng dụng: ghi giao / xuất / kết thúc giữ một lần','Tác động ghi nhận đã rõ?','SAL / QL: tra ghi gốc, không xuất / nhả lần nữa',1930,manual=manual,kind=s)
+    advance(m,'HandoffOK','Record')
+    m.node('Close',k,'SAL: báo kết quả / phiếu mô phỏng / việc còn',500,2230)
+    m.node('End','endEvent','Giao quầy có căn cứ, còn việc theo nguồn',800,2230)
+    advance(m,'RecordOK','Close');m.flow('Close','End')
+    return m
+
+
 BUILDERS={'PROC-013':[lambda:promotions('as-is'),lambda:promotions('to-be')],
-          'PROC-014':[lambda:reporting('as-is'),lambda:reporting('to-be')]}
+          'PROC-014':[lambda:reporting('as-is'),lambda:reporting('to-be')],
+          'PROC-015':[lambda:store_sales('as-is'),lambda:store_sales('to-be')]}
 
 
 def main():

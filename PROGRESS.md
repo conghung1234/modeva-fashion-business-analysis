@@ -1,6 +1,6 @@
 # Tiến độ MODEVA
 
-Ngày cập nhật: 2026-12-20. **P03-06 đang thực hiện theo DEC-058.** A PROC-013 đã kiểm/pushfed4791, local/remote khớp. B PROC-014 đủ2 BPMN/4 preview/mô tả14 trường/14 tình huống, XSD/Modeler0 warning/checker và xem hình trước commit/push; phân biệt giá trị bán/gross/phí/net, missing, grain và as-of.015/GAP-cải tiến/review còn chờ; chưa P04-01/code.
+Ngày cập nhật: 2026-12-20. **P03-06 đang thực hiện.** A013 đã kiểm/pushfed4791; B014 đã kiểm/push89e2750, local/remote khớp. C015 đủ2 BPMN/4 preview/mô tả14 trường/14 tình huống, XSD/Modeler0 warning/checker và xem hình trước commit/push. Tổng hiện vật30 BPMN/60 preview/15 mô tả; chưa đóng lượt vì GAP-cải tiến/review còn chờ, chưa P04-01/code.
 
 Đã soạn Overview, Problem Statement và Business Objectives: 9 vấn đề PB liên kết 9 BO; các baseline được ghi rõ là giả định chưa đo. Đã tham khảo tài liệu chính thức Shopify về biến thể/trạng thái tồn và GHN về giao hàng–thu hộ–đối soát; không dùng các nguồn đó để chứng minh tỷ lệ lỗi hoặc hiệu quả của MODEVA.
 
