@@ -1,0 +1,2356 @@
+{
+  "evidence_type": "Simulated",
+  "version": "0.1",
+  "common_fields": [
+    {
+      "name": "record_ref",
+      "type": "ID",
+      "presence": "R",
+      "privacy": "internal",
+      "rule": "Định danh/correlation logic duy nhất trong nguồn/loại; biết ID không chứng minh quyền sở hữu.",
+      "example": "SIM-REC-01",
+      "reference": null
+    },
+    {
+      "name": "version_ref",
+      "type": "Version",
+      "presence": "C",
+      "privacy": "internal",
+      "rule": "Có khi kiểm bản hoặc snapshot; không overwrite mới bằng bản cũ.",
+      "example": "SIM-V2",
+      "reference": null
+    },
+    {
+      "name": "source_ref",
+      "type": "EvidenceRef",
+      "presence": "R",
+      "privacy": "internal",
+      "rule": "Nguồn tạo/ý định/event/chứng từ có thể tra; không chỉ ảnh minh họa không căn cứ.",
+      "example": "SIM-SRC-01",
+      "reference": null
+    },
+    {
+      "name": "actor_ref",
+      "type": "Ref",
+      "presence": "C",
+      "privacy": "internal",
+      "rule": "Có khi actor là tài khoản xác định; System/mock giữ context loại nguồn riêng, không user giả.",
+      "example": "SIM-USR-01",
+      "reference": "UserAccount"
+    },
+    {
+      "name": "occurred_at",
+      "type": "Instant",
+      "presence": "N",
+      "privacy": "internal",
+      "rule": "Mốc thực nếu có nguồn, không thay bằng giờ nhập; thiếu giữ null/missing.",
+      "example": "Ngày logic D1; zone chưa chốt",
+      "reference": null
+    },
+    {
+      "name": "recorded_at",
+      "type": "Instant",
+      "presence": "R",
+      "privacy": "internal",
+      "rule": "Mốc ghi hệ thống có nguồn khi record được lưu; khác occurred.",
+      "example": "Ngày logic D3; zone chưa chốt",
+      "reference": null
+    }
+  ],
+  "entities": [
+    {
+      "name": "Category",
+      "kind": "master",
+      "meaning": "Danh mục hàng công bố",
+      "rule": "Ngừng hiển thị giữ quan hệ Product; cardinality/taxonomy chốt OQ-017, không cascade xóa đơn.",
+      "fields": [
+        {
+          "name": "display_name",
+          "type": "Text",
+          "presence": "R",
+          "privacy": "public",
+          "rule": "Tên Unicode, public chỉ bản đã công bố.",
+          "example": "Danh mục SIM",
+          "reference": null
+        },
+        {
+          "name": "parent_ref",
+          "type": "Ref",
+          "presence": "N",
+          "privacy": "internal",
+          "rule": "Quan hệ danh mục nếu có theo chuẩn sẽ chốt; không tự cây phân cấp thực.",
+          "example": "SIM-CAT-ROOT",
+          "reference": "Category"
+        },
+        {
+          "name": "publication_condition",
+          "type": "Choice Proposed",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Nháp/công bố/ngừng là ý nghĩa logic, chưa DB enum.",
+          "example": "Đã công bố trong kịch bản",
+          "reference": null
+        },
+        {
+          "name": "source_note",
+          "type": "Text",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Căn cứ phân loại và lịch sử chỉnh theo quyền.",
+          "example": "Nguồn catalogue mô phỏng",
+          "reference": null
+        }
+      ]
+    },
+    {
+      "name": "Product",
+      "kind": "master",
+      "meaning": "Mẫu sản phẩm",
+      "rule": "Không tự tạo mọi màu×size; thay nội dung không sửa snapshot đơn.",
+      "fields": [
+        {
+          "name": "display_name",
+          "type": "Text",
+          "presence": "R",
+          "privacy": "public",
+          "rule": "Tên/mô tả đúng mẫu được công bố.",
+          "example": "Áo SIM",
+          "reference": null
+        },
+        {
+          "name": "category_refs",
+          "type": "List Ref",
+          "presence": "C",
+          "privacy": "internal",
+          "rule": "Quan hệ danh mục có nguồn; cardinality thiết kế sau.",
+          "example": "SIM-CAT-01",
+          "reference": "Category"
+        },
+        {
+          "name": "lifecycle",
+          "type": "Choice Proposed",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Đang bán/ngừng hiển thị không xóa dòng đơn/ledger.",
+          "example": "Ngừng bán mới",
+          "reference": null
+        },
+        {
+          "name": "content_note",
+          "type": "Text",
+          "presence": "C",
+          "privacy": "public",
+          "rule": "Mô tả có nguồn và khác thông tin đã chốt tại OrderLine.",
+          "example": "Chất liệu mô phỏng",
+          "reference": null
+        }
+      ]
+    },
+    {
+      "name": "SKU",
+      "kind": "master",
+      "meaning": "Biến thể thực kinh doanh",
+      "rule": "Mã/tổ hợp không trùng theo chuẩn cần chốt OQ-017; không form set tồn.",
+      "fields": [
+        {
+          "name": "product_ref",
+          "type": "Ref",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Mẫu gốc đúng nguồn, không ghép mẫu gần giống.",
+          "example": "SIM-PROD-01",
+          "reference": "Product"
+        },
+        {
+          "name": "attributes",
+          "type": "Record",
+          "presence": "R",
+          "privacy": "public",
+          "rule": "Màu/size và thuộc tính thực bán; M không mặc định cùng số đo mọi mẫu.",
+          "example": "Đen/M",
+          "reference": null
+        },
+        {
+          "name": "business_code",
+          "type": "Text",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Mã kinh doanh/normalization/alias phải chốt, không tự casefold để merge lịch sử.",
+          "example": "SIM-TEE-BLK-M",
+          "reference": null
+        },
+        {
+          "name": "current_price",
+          "type": "MoneyVND",
+          "presence": "C",
+          "privacy": "public",
+          "rule": "Giá hiện hành theo quyền/rule, không đè snapshot đơn; không số âm tùy ý.",
+          "example": "250000 VND mô phỏng",
+          "reference": null
+        },
+        {
+          "name": "sale_condition",
+          "type": "Choice Proposed",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Điều kiện nhận bán mới, nghĩa vụ cũ vẫn truy được.",
+          "example": "Không bán mới",
+          "reference": null
+        }
+      ]
+    },
+    {
+      "name": "MediaAsset",
+      "kind": "master",
+      "meaning": "Nguồn ảnh/media và quyền sử dụng",
+      "rule": "Không có evidence quyền thì không công bố; ngừng public vẫn giữ trace nội bộ.",
+      "fields": [
+        {
+          "name": "subject_ref",
+          "type": "Ref",
+          "presence": "C",
+          "privacy": "internal",
+          "rule": "Đối tượng mẫu khi áp dụng, asset policy/collection có liên kết riêng ở thiết kế.",
+          "example": "SIM-PROD-01",
+          "reference": "Product"
+        },
+        {
+          "name": "origin_credit",
+          "type": "Text",
+          "presence": "R",
+          "privacy": "public",
+          "rule": "Nguồn/credit và loại placeholder/tự tạo ghi đúng.",
+          "example": "Placeholder do người soạn tạo",
+          "reference": null
+        },
+        {
+          "name": "usage_rights",
+          "type": "Evidence",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Căn cứ quyền sử dụng, chưa mạo nhận ảnh hãng có license.",
+          "example": "SIM-RIGHTS-01",
+          "reference": null
+        },
+        {
+          "name": "resource_ref",
+          "type": "ResourceRef",
+          "presence": "C",
+          "privacy": "internal",
+          "rule": "Tham chiếu asset hợp lệ khi có file, không URL website giả.",
+          "example": "SIM-ASSET-01",
+          "reference": null
+        },
+        {
+          "name": "publication_condition",
+          "type": "Choice Proposed",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Chỉ public khi nguồn/quyền/đúng mẫu đủ.",
+          "example": "Chờ kiểm quyền",
+          "reference": null
+        }
+      ]
+    },
+    {
+      "name": "SizeGuide",
+      "kind": "master",
+      "meaning": "Bảng đo gắn mẫu/nguồn",
+      "rule": "Không gán bảng M chung cho mọi mẫu hoặc nhận là dữ liệu hãng thật.",
+      "fields": [
+        {
+          "name": "product_ref",
+          "type": "Ref",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Mẫu được đo/tham chiếu đúng nguồn.",
+          "example": "SIM-PROD-01",
+          "reference": "Product"
+        },
+        {
+          "name": "measurement_rows",
+          "type": "Record list",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Size/thông số/giá trị có đơn vị, không tự làm tròn chưa policy.",
+          "example": "M/ngực96; số giả định",
+          "reference": null
+        },
+        {
+          "name": "unit_note",
+          "type": "Text",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Đơn vị/phương pháp/nguồn theo bảng.",
+          "example": "cm, bảng đo mô phỏng",
+          "reference": null
+        },
+        {
+          "name": "credit_ref",
+          "type": "EvidenceRef",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Nguồn/bản của số đo, giữ lịch sử.",
+          "example": "SIM-SIZE-SOURCE-01",
+          "reference": null
+        }
+      ]
+    },
+    {
+      "name": "Collection",
+      "kind": "master",
+      "meaning": "Bộ sưu tập và thứ tự hiển thị",
+      "rule": "Full scope; thay membership không xóa Product/SKU hoặc ảnh lịch sử.",
+      "fields": [
+        {
+          "name": "display_name",
+          "type": "Text",
+          "presence": "R",
+          "privacy": "public",
+          "rule": "Tên/nội dung bộ sưu tập theo quyền.",
+          "example": "Bộ SIM",
+          "reference": null
+        },
+        {
+          "name": "product_members",
+          "type": "List Ref",
+          "presence": "C",
+          "privacy": "internal",
+          "rule": "Mẫu và thứ tự/hiệu lực membership theo thiết kế.",
+          "example": "SIM-PROD-01",
+          "reference": "Product"
+        },
+        {
+          "name": "sku_members",
+          "type": "List Ref",
+          "presence": "C",
+          "privacy": "internal",
+          "rule": "Nếu chọn mô hình theo SKU phải giữ định danh đúng, chưa chốt bắt buộc cả hai loại.",
+          "example": "SIM-SKU-01",
+          "reference": "SKU"
+        },
+        {
+          "name": "publication_condition",
+          "type": "Choice Proposed",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Chỉ bản được quyền công bố hiển thị public.",
+          "example": "Nháp",
+          "reference": null
+        }
+      ]
+    },
+    {
+      "name": "UserAccount",
+      "kind": "master",
+      "meaning": "Danh tính và trạng thái tài khoản",
+      "rule": "Sáu role gốc; role không người/headcount; credential không lộ qua API/log/export.",
+      "fields": [
+        {
+          "name": "login_identity",
+          "type": "Text",
+          "presence": "R",
+          "privacy": "personal",
+          "rule": "Định danh xác thực theo thiết kế/ownership, không PII thật trong demo.",
+          "example": "SIM-LOGIN-01",
+          "reference": null
+        },
+        {
+          "name": "credential_verifier",
+          "type": "Secret",
+          "presence": "C",
+          "privacy": "secret",
+          "rule": "Do thư viện xác thực/băm phù hợp quản lý, không plaintext/trả/log; đây không chọn thuật toán/SQL type.",
+          "example": "KHÔNG XUẤT",
+          "reference": null
+        },
+        {
+          "name": "account_condition",
+          "type": "Choice Proposed",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Khóa/ngừng/được dùng theo nguồn quyền và phiên, không role client tự gửi.",
+          "example": "Quyền đang bị thu",
+          "reference": null
+        },
+        {
+          "name": "customer_ref",
+          "type": "Ref",
+          "presence": "N",
+          "privacy": "personal",
+          "rule": "Liên kết hồ sơ khách nếu đủ căn cứ, không ép mọi Guest có account.",
+          "example": "SIM-CUS-01",
+          "reference": "CustomerProfile"
+        },
+        {
+          "name": "session_revocation_evidence",
+          "type": "EvidenceRef",
+          "presence": "C",
+          "privacy": "internal",
+          "rule": "Căn cứ kết thúc/thu quyền phiên nếu áp dụng, cơ chế Phase6.",
+          "example": "SIM-SESSION-END-01",
+          "reference": null
+        }
+      ]
+    },
+    {
+      "name": "RoleGrant",
+      "kind": "operational",
+      "meaning": "Cấp/thu role-capability theo phạm vi",
+      "rule": "Grant cần đúng thẩm quyền và audit; không self-elevate, owner hai account vẫn một người.",
+      "fields": [
+        {
+          "name": "account_ref",
+          "type": "Ref",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Đối tượng nhận grant được xác định, giữ actor cũ khi bị thu quyền.",
+          "example": "SIM-USR-01",
+          "reference": "UserAccount"
+        },
+        {
+          "name": "role_name",
+          "type": "Choice",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Chỉ Admin/Store Manager/Sales Staff/Warehouse Staff/Customer/Guest, không thêm ORD role.",
+          "example": "Sales Staff",
+          "reference": null
+        },
+        {
+          "name": "capability_scope",
+          "type": "Record",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Action/đối tượng/phân công/field/mốc được phép theo policy, role riêng chưa đủ.",
+          "example": "Chỉ nhận request được giao",
+          "reference": null
+        },
+        {
+          "name": "grant_condition",
+          "type": "Choice Proposed",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Hiệu lực/thu hồi theo nguồn/mốc, không xóa history.",
+          "example": "Đã thu hồi",
+          "reference": null
+        },
+        {
+          "name": "authority_ref",
+          "type": "EvidenceRef",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Căn cứ ủy quyền/người đủ quyền OQ-006 chưa baseline.",
+          "example": "SIM-GRANT-DEC-01",
+          "reference": null
+        }
+      ]
+    },
+    {
+      "name": "CustomerProfile",
+      "kind": "master",
+      "meaning": "Hồ sơ khách có căn cứ liên kết",
+      "rule": "Tên/số dùng chung không auto-merge; khách quầy ẩn danh không phải hồ sơ giả.",
+      "fields": [
+        {
+          "name": "display_name",
+          "type": "Text",
+          "presence": "R",
+          "privacy": "personal",
+          "rule": "Tên nhận diện theo nguồn/phạm vi; không tự unique theo tên.",
+          "example": "Khách SIM",
+          "reference": null
+        },
+        {
+          "name": "contact_evidence",
+          "type": "Record",
+          "presence": "C",
+          "privacy": "personal",
+          "rule": "Thông tin liên hệ/định danh có nguồn, giới hạn purpose/field và không PII thật.",
+          "example": "SIM-CONTACT-01",
+          "reference": null
+        },
+        {
+          "name": "identity_confidence",
+          "type": "Choice Proposed",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Đủ/thiếu căn cứ liên kết, không coi có số là chắc một người.",
+          "example": "Chưa đủ căn cứ",
+          "reference": null
+        },
+        {
+          "name": "account_ref",
+          "type": "Ref",
+          "presence": "N",
+          "privacy": "personal",
+          "rule": "Account nếu đã liên kết đúng, không bắt mọi profile có tài khoản.",
+          "example": "SIM-USR-01",
+          "reference": "UserAccount"
+        }
+      ]
+    },
+    {
+      "name": "AddressSnapshot",
+      "kind": "operational",
+      "meaning": "Địa chỉ/nội dung nhận tại mốc xác nhận",
+      "rule": "Bản đơn đã chốt bất biến theo mốc, profile mới không đè; giao quầy có thể không áp dụng.",
+      "fields": [
+        {
+          "name": "order_ref",
+          "type": "Ref",
+          "presence": "C",
+          "privacy": "internal",
+          "rule": "Đơn nhận snapshot khi áp dụng; bản dữ liệu địa chỉ hiện tại chưa gắn đơn có context riêng.",
+          "example": "SIM-ORD-01",
+          "reference": "Order"
+        },
+        {
+          "name": "customer_ref",
+          "type": "Ref",
+          "presence": "N",
+          "privacy": "personal",
+          "rule": "Hồ sơ nếu đủ căn cứ, không bịa cho ca ẩn danh.",
+          "example": "SIM-CUS-01",
+          "reference": "CustomerProfile"
+        },
+        {
+          "name": "recipient_data",
+          "type": "Record",
+          "presence": "C",
+          "privacy": "personal",
+          "rule": "Người nhận/liên hệ/địa chỉ đủ cho hình thức giao, không dữ liệu thật.",
+          "example": "Người nhận SIM/địa chỉ SIM",
+          "reference": null
+        },
+        {
+          "name": "confirmation_evidence",
+          "type": "EvidenceRef",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Nguồn/bản/consent tại mốc mua, không overwrite cũ.",
+          "example": "SIM-CONSENT-01",
+          "reference": null
+        }
+      ]
+    },
+    {
+      "name": "PurchaseRequest",
+      "kind": "operational",
+      "meaning": "Ý định mua được tiếp nhận",
+      "rule": "Một request có thể chưa thành đơn; không mỗi tin nhắn là một request hoặc gộp chỉ theo số liên hệ.",
+      "fields": [
+        {
+          "name": "origin_channel",
+          "type": "Choice Proposed",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Quầy/social/web theo nguồn, không auto integration social.",
+          "example": "Social qua nhân viên",
+          "reference": null
+        },
+        {
+          "name": "customer_ref",
+          "type": "Ref",
+          "presence": "N",
+          "privacy": "personal",
+          "rule": "Chỉ khi đủ căn cứ, giữ ca ẩn danh/chưa rõ.",
+          "example": "SIM-CUS-01",
+          "reference": "CustomerProfile"
+        },
+        {
+          "name": "requested_items",
+          "type": "Record list",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "SKU/lượng/nội dung đã nhận và phần thiếu, chưa là giữ.",
+          "example": "SKU-M/1/thiếu địa chỉ",
+          "reference": null
+        },
+        {
+          "name": "outcome_note",
+          "type": "Text",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Không thành/chờ/đã liên kết với lý do/coverage, không xóa ca thất bại.",
+          "example": "Chờ khách xác nhận",
+          "reference": null
+        },
+        {
+          "name": "order_ref",
+          "type": "Ref",
+          "presence": "N",
+          "privacy": "internal",
+          "rule": "Đơn nếu được tạo có nguồn cùng ý định.",
+          "example": "SIM-ORD-01",
+          "reference": "Order"
+        }
+      ]
+    },
+    {
+      "name": "WorkItem",
+      "kind": "operational",
+      "meaning": "Việc chờ/phân công/bàn giao",
+      "rule": "Người tạo khác người phụ trách; thiếu reviewer giữ chờ thay thêm người giả.",
+      "fields": [
+        {
+          "name": "subject_ref",
+          "type": "Ref",
+          "presence": "C",
+          "privacy": "internal",
+          "rule": "Nguồn request trong ca áp dụng; đơn/case khác dùng link context có quyền.",
+          "example": "SIM-REQ-01",
+          "reference": "PurchaseRequest"
+        },
+        {
+          "name": "assignee_ref",
+          "type": "Ref",
+          "presence": "N",
+          "privacy": "internal",
+          "rule": "Người nhận việc hiện hành đúng capability, không tự grant quyền tiền.",
+          "example": "SIM-USR-01",
+          "reference": "UserAccount"
+        },
+        {
+          "name": "reason_next_step",
+          "type": "Text",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Thiếu gì/căn cứ/bước tiếp đủ để đổi ca, không secret.",
+          "example": "Tra nguồn bàn giao",
+          "reference": null
+        },
+        {
+          "name": "work_condition",
+          "type": "Choice Proposed",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Việc chờ/đã nhận/đang tra theo action, không state đơn thứ chín.",
+          "example": "Cần xác minh",
+          "reference": null
+        }
+      ]
+    },
+    {
+      "name": "Cart",
+      "kind": "draft",
+      "meaning": "Giỏ và dòng chọn chưa cam kết",
+      "rule": "Own account/session; D chỉ dòng giỏ nháp, không cascade đơn/ledger; merge Guest cần policy.",
+      "fields": [
+        {
+          "name": "owner_context",
+          "type": "EvidenceRef",
+          "presence": "R",
+          "privacy": "personal",
+          "rule": "Phạm vi phiên/account hợp lệ, không quyền từ ID giỏ đoán được.",
+          "example": "SIM-CART-CONTEXT-01",
+          "reference": null
+        },
+        {
+          "name": "items",
+          "type": "List CartItem",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "SKU/qty dương và tùy chọn quote, cấu trúc con không phải OrderLine.",
+          "example": "SIM-SKU-01/1",
+          "reference": null
+        },
+        {
+          "name": "quote_note",
+          "type": "Record",
+          "presence": "C",
+          "privacy": "internal",
+          "rule": "Tổng dự kiến/bản/nguồn/missing, chưa SKU R/quota.",
+          "example": "Dự kiến250000 VND",
+          "reference": null
+        },
+        {
+          "name": "draft_condition",
+          "type": "Choice Proposed",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Còn nháp/đã chuyển nội dung theo intent, không xóa lịch sử đơn đã chốt.",
+          "example": "Đang chọn",
+          "reference": null
+        }
+      ]
+    },
+    {
+      "name": "Order",
+      "kind": "operational",
+      "meaning": "Đơn và mốc nghiệp vụ có nguồn",
+      "rule": "Tám state gốc, money/shipment/work khác; field thay đổi phải theo bản/mốc/impact/quyền.",
+      "fields": [
+        {
+          "name": "request_ref",
+          "type": "Ref",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Nguồn request/ý định gốc để chống đơn lặp.",
+          "example": "SIM-REQ-01",
+          "reference": "PurchaseRequest"
+        },
+        {
+          "name": "customer_ref",
+          "type": "Ref",
+          "presence": "N",
+          "privacy": "personal",
+          "rule": "Có thể null với quầy ẩn danh, quyền truy đơn vẫn cần chứng minh.",
+          "example": "SIM-CUS-01",
+          "reference": "CustomerProfile"
+        },
+        {
+          "name": "state",
+          "type": "Eight original states",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Pending/Confirmed/Processing/Shipping/Delivered/Completed/Cancelled/Returned; transitions chưa baseline.",
+          "example": "Processing",
+          "reference": null
+        },
+        {
+          "name": "decision_ref",
+          "type": "Ref",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Snapshot quyết định tổng/giảm/phí tại mốc, không đọc catalogue hiện tại để đè.",
+          "example": "SIM-PRICE-01",
+          "reference": "PriceDecision"
+        },
+        {
+          "name": "address_ref",
+          "type": "Ref",
+          "presence": "C",
+          "privacy": "personal",
+          "rule": "Có khi hình thức giao cần địa chỉ, giữ bản nhận đã xác nhận.",
+          "example": "SIM-ADDR-01",
+          "reference": "AddressSnapshot"
+        },
+        {
+          "name": "fulfillment_obligation",
+          "type": "Record",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Nguồn giao/hủy/tiền/việc còn, chưa Completed mặc định.",
+          "example": "Giao đang bất định",
+          "reference": null
+        }
+      ]
+    },
+    {
+      "name": "OrderLine",
+      "kind": "operational",
+      "meaning": "Dòng hàng đã chốt",
+      "rule": "Snapshot SKU/thuộc tính/đơn giá/giảm không đổi chỉ vì catalogue sửa; điều chỉnh có bản/nguồn riêng.",
+      "fields": [
+        {
+          "name": "order_ref",
+          "type": "Ref",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Đơn cha và phạm vi quyền theo đơn.",
+          "example": "SIM-ORD-01",
+          "reference": "Order"
+        },
+        {
+          "name": "sku_ref",
+          "type": "Ref",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "SKU thực đã xác nhận, ngừng bán không mất trace.",
+          "example": "SIM-SKU-01",
+          "reference": "SKU"
+        },
+        {
+          "name": "confirmed_qty",
+          "type": "Qty",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Lượng dương theo ca chốt, trả/xuất là tác động riêng không overwrite để giấu.",
+          "example": "1",
+          "reference": null
+        },
+        {
+          "name": "commercial_snapshot",
+          "type": "Record MoneyVND",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "SKU attributes/giá/giảm/phí phân bổ/đơn vị và rule version có nguồn.",
+          "example": "Đen/M/250000 VND",
+          "reference": null
+        }
+      ]
+    },
+    {
+      "name": "PriceDecision",
+      "kind": "operational",
+      "meaning": "Căn cứ báo/chốt giá và phân bổ",
+      "rule": "Quote chưa quota; snapshot đã chốt giữ phiên bản, sửa bằng quyết định mới đủ quyền.",
+      "fields": [
+        {
+          "name": "order_ref",
+          "type": "Ref",
+          "presence": "C",
+          "privacy": "internal",
+          "rule": "Có nếu quyết định đã gắn đơn, quote có thể chưa đơn.",
+          "example": "SIM-ORD-01",
+          "reference": "Order"
+        },
+        {
+          "name": "rule_snapshot",
+          "type": "Record",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Basis/tương thích/thứ tự/cap/minimum/hiệu lực/phân bổ đã đủ cho ca.",
+          "example": "A15% cap50000, fixture",
+          "reference": null
+        },
+        {
+          "name": "amount_breakdown",
+          "type": "Record MoneyVND",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Tiền hàng/giảm/phí/tổng tách, không âm/vượt quyền; fees/rounding cần policy.",
+          "example": "400000-50000=350000 trước phí",
+          "reference": null
+        },
+        {
+          "name": "customer_confirmation",
+          "type": "EvidenceRef",
+          "presence": "C",
+          "privacy": "internal",
+          "rule": "Consent/bản nội dung tại chốt, chưa có không hứa tổng mới.",
+          "example": "SIM-CONSENT-01",
+          "reference": null
+        }
+      ]
+    },
+    {
+      "name": "Promotion",
+      "kind": "master",
+      "meaning": "Chương trình ưu đãi theo phiên bản",
+      "rule": "Chưa policy tổ hợp/thứ tự/cap/eligibility không tự bật; không hồi tố snapshot.",
+      "fields": [
+        {
+          "name": "name",
+          "type": "Text",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Tên chương trình có nguồn, không campaign thật.",
+          "example": "Ưu đãi SIM",
+          "reference": null
+        },
+        {
+          "name": "conditions",
+          "type": "Record",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Hiệu lực/basis/minimum/cap/tương thích/thứ tự theo rule chốt.",
+          "example": "15%, cap50000; fixture",
+          "reference": null
+        },
+        {
+          "name": "effective_evidence",
+          "type": "Record",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Mốc/quyền/phạm vi được áp, timezone/rounding còn policy.",
+          "example": "SIM-PROMO-V1",
+          "reference": null
+        },
+        {
+          "name": "lifecycle",
+          "type": "Choice Proposed",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Nháp/hiệu lực/ngừng theo quyền, giữ lịch sử usage.",
+          "example": "Chờ rule",
+          "reference": null
+        },
+        {
+          "name": "quota_policy",
+          "type": "Record",
+          "presence": "C",
+          "privacy": "internal",
+          "rule": "Giới hạn tổng/theo khách và khôi phục chưa tự chọn số.",
+          "example": "SIM-QUOTA-RULE-01",
+          "reference": null
+        }
+      ]
+    },
+    {
+      "name": "Coupon",
+      "kind": "master",
+      "meaning": "Mã gắn chương trình/điều kiện",
+      "rule": "Core một mã cấp đơn nhưng vẫn cần tương thích giảm sản phẩm, không tự stacking.",
+      "fields": [
+        {
+          "name": "promotion_ref",
+          "type": "Ref",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Chương trình gốc/phiên bản có nguồn.",
+          "example": "SIM-PROMO-01",
+          "reference": "Promotion"
+        },
+        {
+          "name": "business_code",
+          "type": "Text",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Mã/normalization theo thiết kế, không giả code thực.",
+          "example": "SIM-A",
+          "reference": null
+        },
+        {
+          "name": "eligibility_rule",
+          "type": "Record",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Điều kiện khách/SKU/minimum/hiệu lực/cap có căn cứ.",
+          "example": "400000 đủ điều kiện ví dụ",
+          "reference": null
+        },
+        {
+          "name": "usage_policy",
+          "type": "Record",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Quota/restoration gắn rule version, không mất lượt hay tự cộng vì request hủy.",
+          "example": "SIM-USE-RULE-01",
+          "reference": null
+        }
+      ]
+    },
+    {
+      "name": "VoucherUsage",
+      "kind": "operational",
+      "meaning": "Cam kết/sử dụng/khôi phục lượt dùng",
+      "rule": "Một phần chốt chung với đơn/SKU; counter là projection theo nguồn, không khách tự sửa.",
+      "fields": [
+        {
+          "name": "coupon_ref",
+          "type": "Ref",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Mã/chương trình nguồn đủ rule.",
+          "example": "SIM-COUPON-A",
+          "reference": "Coupon"
+        },
+        {
+          "name": "order_ref",
+          "type": "Ref",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Đơn/ý định cam kết lượt, quote không tự tạo use.",
+          "example": "SIM-ORD-01",
+          "reference": "Order"
+        },
+        {
+          "name": "customer_eligibility",
+          "type": "EvidenceRef",
+          "presence": "C",
+          "privacy": "personal",
+          "rule": "Định danh/quy tắc quota theo khách nếu áp dụng, không bịa GuestID.",
+          "example": "SIM-ELIG-01",
+          "reference": null
+        },
+        {
+          "name": "usage_condition",
+          "type": "Choice Proposed",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Phần đang giữ/đã dùng/khôi phục có nguồn; không enum đã baseline.",
+          "example": "Đang xác minh",
+          "reference": null
+        },
+        {
+          "name": "restoration_evidence",
+          "type": "EvidenceRef",
+          "presence": "N",
+          "privacy": "internal",
+          "rule": "Kết quả hủy/hoàn và quyết định policy, không chỉ ACK.",
+          "example": "SIM-RESTORE-01",
+          "reference": null
+        }
+      ]
+    },
+    {
+      "name": "StockReservation",
+      "kind": "operational",
+      "meaning": "Phần dành SKU theo đơn/ý định",
+      "rule": "Không tạo từ giỏ/quote; nhả chỉ R còn giữ/chưa xuất, journal một lần.",
+      "fields": [
+        {
+          "name": "order_line_ref",
+          "type": "Ref",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Dòng gốc đủ điều kiện cam kết.",
+          "example": "SIM-LINE-01",
+          "reference": "OrderLine"
+        },
+        {
+          "name": "sku_ref",
+          "type": "Ref",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Đúng biến thể và nguồn chung.",
+          "example": "SIM-SKU-01",
+          "reference": "SKU"
+        },
+        {
+          "name": "committed_qty",
+          "type": "Qty",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Lượng dương cam kết tại mốc hợp lệ.",
+          "example": "1",
+          "reference": null
+        },
+        {
+          "name": "remaining_held_qty",
+          "type": "Qty",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Phần còn R chưa xuất/nhả, không âm hay vượt committed.",
+          "example": "1 đang giữ",
+          "reference": null
+        },
+        {
+          "name": "release_or_issue_evidence",
+          "type": "EvidenceRef",
+          "presence": "C",
+          "privacy": "internal",
+          "rule": "Nguồn nhả/xuất đúng loại, không đoán từ state.",
+          "example": "SIM-HANDOFF-01",
+          "reference": null
+        },
+        {
+          "name": "expiry_rule_ref",
+          "type": "EvidenceRef",
+          "presence": "N",
+          "privacy": "internal",
+          "rule": "TTL/mốc theo phương thức chưa chốt, không số phút default.",
+          "example": "SIM-TTL-POLICY",
+          "reference": null
+        }
+      ]
+    },
+    {
+      "name": "StockBalance",
+      "kind": "projection",
+      "meaning": "Q/R/A/H/I theo SKU và nguồn",
+      "rule": "Không field set tồn cho người;0≤R≤Q khi đã xác minh, nguồn bất định giữ coverage thay0 giả.",
+      "fields": [
+        {
+          "name": "sku_ref",
+          "type": "Ref",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Một nguồn nghĩa lượng theo SKU, không tổng mẫu.",
+          "example": "SIM-SKU-01",
+          "reference": "SKU"
+        },
+        {
+          "name": "good_in_shop_q",
+          "type": "Qty",
+          "presence": "N",
+          "privacy": "internal",
+          "rule": "Q đủ điều kiện còn shop gồm R, không gồm H/I; null nếu chưa rõ.",
+          "example": "8 đã xác minh",
+          "reference": null
+        },
+        {
+          "name": "held_r",
+          "type": "Qty",
+          "presence": "N",
+          "privacy": "internal",
+          "rule": "R còn giữ, không phần đã xuất/kết thúc.",
+          "example": "0 đã xác minh",
+          "reference": null
+        },
+        {
+          "name": "available_a",
+          "type": "Derived Qty",
+          "presence": "N",
+          "privacy": "internal",
+          "rule": "Q−R khi cả hai rõ, không hứa H/I hoặc projection chưa đủ nguồn.",
+          "example": "8 suy từQ8/R0",
+          "reference": null
+        },
+        {
+          "name": "quarantine_h",
+          "type": "Qty",
+          "presence": "N",
+          "privacy": "internal",
+          "rule": "Hàng cách ly/chờ kiểm có nguồn, chưa vàoQ.",
+          "example": "1 lỗi/chờ kiểm",
+          "reference": null
+        },
+        {
+          "name": "incoming_i",
+          "type": "Qty",
+          "presence": "N",
+          "privacy": "internal",
+          "rule": "Lượng đang về/dự kiến có nguồn, chưa nhận không làA.",
+          "example": "1 còn dự kiến",
+          "reference": null
+        },
+        {
+          "name": "coverage_note",
+          "type": "Record",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Mốc/as-of/loại nguồn/độ rõ của projection; không xác nhận thực tế chỉ bằng current state.",
+          "example": "Thiếu nguồn bàn giao",
+          "reference": null
+        }
+      ]
+    },
+    {
+      "name": "StockMovement",
+      "kind": "journal",
+      "meaning": "Biến động kho bất biến có nguồn",
+      "rule": "Chỉ append theo handler hợp lệ; không U/D, correction/tác động bù có tham chiếu mới và lý do.",
+      "fields": [
+        {
+          "name": "sku_ref",
+          "type": "Ref",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Biến thể chịu tác động đúng nguồn.",
+          "example": "SIM-SKU-01",
+          "reference": "SKU"
+        },
+        {
+          "name": "operation_identity",
+          "type": "EvidenceRef",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Ý định+source+loại tác động phân biệt retry với kiểm tiếp/đợt mới.",
+          "example": "SIM-RCV-A/inspect-1",
+          "reference": null
+        },
+        {
+          "name": "movement_type_qty",
+          "type": "Record",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Dành/nhả/xuất/nhận/chuyển loại/điều chỉnh và lượng/chiều có định nghĩa.",
+          "example": "H→Q1",
+          "reference": null
+        },
+        {
+          "name": "before_after",
+          "type": "Record",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Đối chiếu lượng trước-sau và nguồn, không nhảR đã xuất rồi nhập lại hai lần.",
+          "example": "Q0/H2→Q1/H1",
+          "reference": null
+        },
+        {
+          "name": "correction_of",
+          "type": "Ref",
+          "presence": "N",
+          "privacy": "internal",
+          "rule": "Nếu bù/sửa, trỏ tác động gốc và quyết định đủ quyền, không overwrite.",
+          "example": "SIM-MOVE-01",
+          "reference": "StockMovement"
+        }
+      ]
+    },
+    {
+      "name": "Receipt",
+      "kind": "operational",
+      "meaning": "Lần nhận vật lý/chứng từ",
+      "rule": "Một PO nhiều lần nhận khác retry; phiếu khách trả dùng cùng source case, không nhập hai lần.",
+      "fields": [
+        {
+          "name": "physical_receipt_evidence",
+          "type": "EvidenceRef",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Có mặt thực tế theo nguồn, callback quay về chưa chứng minh nhận.",
+          "example": "SIM-RCV-01",
+          "reference": null
+        },
+        {
+          "name": "purchase_order_ref",
+          "type": "Ref",
+          "presence": "N",
+          "privacy": "internal",
+          "rule": "Nếu là nhận từPO, không bắt mọi core receipt phải PO số.",
+          "example": "SIM-PO-01",
+          "reference": "PurchaseOrder"
+        },
+        {
+          "name": "return_case_ref",
+          "type": "Ref",
+          "presence": "N",
+          "privacy": "internal",
+          "rule": "Nếu nhận hàng khách trả liên kết case gốc.",
+          "example": "SIM-RET-01",
+          "reference": "ReturnCase"
+        },
+        {
+          "name": "receipt_condition",
+          "type": "Choice Proposed",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Đang kiểm/đủ phần chấp nhận/chênh lệch theo nguồn, không đóng tranh lệch vì đủ số vật lý.",
+          "example": "Nhận9, thiếu1",
+          "reference": null
+        }
+      ]
+    },
+    {
+      "name": "ReceiptLine",
+      "kind": "operational",
+      "meaning": "Số đếm/phân loại theo dòng lần nhận",
+      "rule": "Thực nhận khác đạt; chưa định danh giữ vùng cách ly chưa gán, không bịa SKU để lấp field.",
+      "fields": [
+        {
+          "name": "receipt_ref",
+          "type": "Ref",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Lần nhận vật lý gốc.",
+          "example": "SIM-RCV-01",
+          "reference": "Receipt"
+        },
+        {
+          "name": "sku_ref",
+          "type": "Ref",
+          "presence": "C",
+          "privacy": "internal",
+          "rule": "Có khi định danh đã rõ, phần không rõ giữ cách ly ngoài ledgerSKU.",
+          "example": "SIM-SKU-01",
+          "reference": "SKU"
+        },
+        {
+          "name": "expected_received",
+          "type": "Record Qty",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Dự kiến/thực nhận/thiếu/thừa theo nguồn/đợt, không copy phiếu.",
+          "example": "10 dự kiến/9 nhận/1 thiếu",
+          "reference": null
+        },
+        {
+          "name": "inspection_split",
+          "type": "Record Qty",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Đạt/lỗi/chờ kiểm có lượng/nguồn, chỉ phần đủ điều kiện vàoQ.",
+          "example": "8 đạt/1 lỗi",
+          "reference": null
+        },
+        {
+          "name": "inspection_effect_ref",
+          "type": "Ref",
+          "presence": "C",
+          "privacy": "internal",
+          "rule": "Chuyển loại sau nhận là tác động mới có nguồn, không nhận vật lý mới.",
+          "example": "SIM-MOVE-INSPECT-01",
+          "reference": "StockMovement"
+        }
+      ]
+    },
+    {
+      "name": "StockCount",
+      "kind": "operational",
+      "meaning": "Kết quả kiểm đếm có mốc/phạm vi",
+      "rule": "Số kiểm không tự ghi đè sổ; cần đề nghị/duyệt điều chỉnh đủ quyền nếu có lệch.",
+      "fields": [
+        {
+          "name": "sku_ref",
+          "type": "Ref",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "SKU/phần lượng được kiểm đúng nguồn.",
+          "example": "SIM-SKU-01",
+          "reference": "SKU"
+        },
+        {
+          "name": "observed_qty",
+          "type": "Qty",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Lượng đếm thực có căn cứ theo loại Q/H, không0 khi thiếu nguồn.",
+          "example": "9 vật lý trong ca",
+          "reference": null
+        },
+        {
+          "name": "comparison_snapshot",
+          "type": "Record",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Loại lượng/mốc/bản sổ dùng so, tránh so khác kỳ/nghĩa.",
+          "example": "Sổ Q8/H1 tạiD1",
+          "reference": null
+        },
+        {
+          "name": "adjustment_ref",
+          "type": "Ref",
+          "presence": "N",
+          "privacy": "internal",
+          "rule": "Nếu cần xử lý lệch liên kết đề nghị, không tự action approve.",
+          "example": "SIM-ADJ-01",
+          "reference": "Adjustment"
+        }
+      ]
+    },
+    {
+      "name": "Adjustment",
+      "kind": "operational",
+      "meaning": "Đề nghị/quyết định điều chỉnh tồn",
+      "rule": "Request/approve/apply tách, thiếu reviewer không mượn account, projection qua handler.",
+      "fields": [
+        {
+          "name": "count_ref",
+          "type": "Ref",
+          "presence": "C",
+          "privacy": "internal",
+          "rule": "Kết quả kiểm/nguồn lệch gốc khi áp dụng.",
+          "example": "SIM-COUNT-01",
+          "reference": "StockCount"
+        },
+        {
+          "name": "proposed_effect",
+          "type": "Record",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "SKU/loại lượng/chiều/lượng/lý do và chứng cứ, không set tổng tùy ý.",
+          "example": "SIM-SKU-01/chênh1",
+          "reference": null
+        },
+        {
+          "name": "decision_evidence",
+          "type": "EvidenceRef",
+          "presence": "C",
+          "privacy": "internal",
+          "rule": "Người đủ quyền/ủy quyền/policy/maker-checker nếu cần OQ-006.",
+          "example": "SIM-APPROVAL-01",
+          "reference": null
+        },
+        {
+          "name": "application_evidence",
+          "type": "Ref",
+          "presence": "N",
+          "privacy": "internal",
+          "rule": "Biến động đã áp/unknown phải tra gốc.",
+          "example": "SIM-MOVE-ADJ-01",
+          "reference": "StockMovement"
+        }
+      ]
+    },
+    {
+      "name": "Payment",
+      "kind": "operational",
+      "meaning": "Ý định/nghĩa vụ thu và kết quả ghi nội bộ",
+      "rule": "Không tiền thật; source và posting riêng, thu muộn không hồi phục đơn/SKU tự động.",
+      "fields": [
+        {
+          "name": "order_ref",
+          "type": "Ref",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Đơn/nghĩa vụ gốc có quyền.",
+          "example": "SIM-ORD-01",
+          "reference": "Order"
+        },
+        {
+          "name": "method_obligation",
+          "type": "Record",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Cash/COD/online mock và số phải thu/chiều, không giao=shop nhận tiền.",
+          "example": "COD350000 VND",
+          "reference": null
+        },
+        {
+          "name": "confirmed_source_refs",
+          "type": "List Ref",
+          "presence": "C",
+          "privacy": "internal",
+          "rule": "Chỉ nguồn đủ căn cứ; unknown không biến thành confirmed/0 chắc.",
+          "example": "SIM-PAY-EVENT-01",
+          "reference": "MoneyEvent"
+        },
+        {
+          "name": "internal_result",
+          "type": "Choice Proposed",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Kết quả ghi nhận nội bộ khác nguồn thành công; chưa state machine DB.",
+          "example": "Chưa rõ ghi nội bộ",
+          "reference": null
+        },
+        {
+          "name": "cash_received_change",
+          "type": "Record MoneyVND",
+          "presence": "C",
+          "privacy": "internal",
+          "rule": "Nếu cash mock, nhận-trả=áp đơn; không doanh số theo số khách đưa.",
+          "example": "300000-50000=250000",
+          "reference": null
+        }
+      ]
+    },
+    {
+      "name": "MoneyEvent",
+      "kind": "journal",
+      "meaning": "Sự kiện nguồn tiền bất biến",
+      "rule": "Event ID có scope nguồn, duplicate khác hai khoản thật cùng amount; không U/D để cân số.",
+      "fields": [
+        {
+          "name": "payment_ref",
+          "type": "Ref",
+          "presence": "C",
+          "privacy": "internal",
+          "rule": "Khoản thu/nghĩa vụ nguồn liên quan.",
+          "example": "SIM-PAY-01",
+          "reference": "Payment"
+        },
+        {
+          "name": "refund_ref",
+          "type": "Ref",
+          "presence": "C",
+          "privacy": "internal",
+          "rule": "Nếu là hoàn liên kết intent gốc riêng, không suy từ hàng trả.",
+          "example": "SIM-RF-01",
+          "reference": "Refund"
+        },
+        {
+          "name": "external_event_identity",
+          "type": "EvidenceRef",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Nguồn+event/ref nguyên thủy, cùng key khác nội dung phải tra.",
+          "example": "SIM-SOURCE-A/EVENT-01",
+          "reference": null
+        },
+        {
+          "name": "economic_effect",
+          "type": "Record MoneyVND",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Loại thu/hoàn/phí/settlement/gross/net phải tách, không cộng gross+net thành thu.",
+          "example": "Gross350000/phí25000/net325000",
+          "reference": null
+        },
+        {
+          "name": "source_result",
+          "type": "Choice Proposed",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Nguồn xác nhận/thất bại/chưa rõ tại lúc ghi, nguồn mới làevent mới có trace.",
+          "example": "Nguồn đã xác nhận",
+          "reference": null
+        }
+      ]
+    },
+    {
+      "name": "Refund",
+      "kind": "operational",
+      "meaning": "Đề nghị/duyệt/nghĩa vụ/kết quả hoàn",
+      "rule": "Mock only; trần xét confirmed thu−đã hoàn−nghĩa vụ đang xử lý, không auto stock.",
+      "fields": [
+        {
+          "name": "original_payment_ref",
+          "type": "Ref",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Khoản thu gốc đủ căn cứ, chưa thu thật thì không có khoản thu để hoàn.",
+          "example": "SIM-PAY-01",
+          "reference": "Payment"
+        },
+        {
+          "name": "amount_requested",
+          "type": "MoneyVND",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Số đề nghị dương/phần cho phép theo policy; không tự trần từ số hàng.",
+          "example": "150000 VND",
+          "reference": null
+        },
+        {
+          "name": "pending_obligation",
+          "type": "MoneyVND",
+          "presence": "C",
+          "privacy": "internal",
+          "rule": "Phần nhận xử lý/chưa rõ vẫn chiếm trần, thất bại chắc mới xét giải phóng theo rule.",
+          "example": "150000 VND đang xử lý",
+          "reference": null
+        },
+        {
+          "name": "authority_and_case",
+          "type": "Record",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Case/quyết định/quyền/consent/nguồn gốc và liên kết hủy/trả.",
+          "example": "SIM-RET-01/quyết định chờ",
+          "reference": null
+        },
+        {
+          "name": "confirmed_event_ref",
+          "type": "Ref",
+          "presence": "N",
+          "privacy": "internal",
+          "rule": "Nguồn hoàn nếu có, ghi nội bộ chưa rõ không gửi lại khoản mới.",
+          "example": "SIM-RF-EVENT-01",
+          "reference": "MoneyEvent"
+        }
+      ]
+    },
+    {
+      "name": "Reconciliation",
+      "kind": "operational",
+      "meaning": "Đối chiếu khoản/settlement/chênh lệch",
+      "rule": "Không sửa nguồn giao/thu để khớp tổng; nguồn/tranh lệch/pending còn truy được.",
+      "fields": [
+        {
+          "name": "source_events",
+          "type": "List Ref",
+          "presence": "C",
+          "privacy": "internal",
+          "rule": "Các khoản thật/event đủ nguồn, không nhân do replay.",
+          "example": "SIM-SET-A",
+          "reference": "MoneyEvent"
+        },
+        {
+          "name": "lines",
+          "type": "Record list",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Mỗi dòng có grain/nguồn/loại khoản/mốc/gross/phí/net/phần còn.",
+          "example": "350000-25000=325000",
+          "reference": null
+        },
+        {
+          "name": "unresolved_note",
+          "type": "Record",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Thiếu nguồn/trái số/chờ/coverage khác0.",
+          "example": "Chờ xác minh450000",
+          "reference": null
+        },
+        {
+          "name": "work_ref",
+          "type": "Ref",
+          "presence": "N",
+          "privacy": "internal",
+          "rule": "Người/việc tra liên quan khi còn lệch.",
+          "example": "SIM-WORK-01",
+          "reference": "WorkItem"
+        }
+      ]
+    },
+    {
+      "name": "Shipment",
+      "kind": "operational",
+      "meaning": "Kiện/giao và nguồn bàn giao",
+      "rule": "Quầy không ép carrier; giao bất định có thể hàng đã ra shop dù state chưa ghi; không tự thu COD.",
+      "fields": [
+        {
+          "name": "order_ref",
+          "type": "Ref",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Đơn/bản gốc; split/merge kiện phải đặc tả theo nguồn OQ-020.",
+          "example": "SIM-ORD-01",
+          "reference": "Order"
+        },
+        {
+          "name": "parcel_context",
+          "type": "Record",
+          "presence": "C",
+          "privacy": "internal",
+          "rule": "Tham chiếu kiện/nguồn carrier mock/hình thức giao, không vận đơn thật.",
+          "example": "SIM-PARCEL-01",
+          "reference": null
+        },
+        {
+          "name": "handoff_evidence",
+          "type": "Record",
+          "presence": "C",
+          "privacy": "internal",
+          "rule": "Ý định/quyền giao/bản/mốc/kết quả thực đã biết; hủy phải loại trừ tác động trái nhau.",
+          "example": "Có thể đã bàn giao",
+          "reference": null
+        },
+        {
+          "name": "carrier_events",
+          "type": "Record list",
+          "presence": "C",
+          "privacy": "internal",
+          "rule": "Append nguồn/mốc/lý do, giữ cả nguồn trái khách; projection hiện hành khác lịch sử.",
+          "example": "Carrier báo giaoD1",
+          "reference": null
+        },
+        {
+          "name": "cod_payment_ref",
+          "type": "Ref",
+          "presence": "N",
+          "privacy": "internal",
+          "rule": "Nghĩa vụ COD nếu có, giao không tự tiền về.",
+          "example": "SIM-PAY-01",
+          "reference": "Payment"
+        }
+      ]
+    },
+    {
+      "name": "Cancellation",
+      "kind": "operational",
+      "meaning": "Yêu cầu hủy/rút và kết quả xét",
+      "rule": "Request/ACK không là hủy; trước/sau/bàn giao bất định dùng nguồn khác, rút không xóa tác động.",
+      "fields": [
+        {
+          "name": "order_ref",
+          "type": "Ref",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Đơn/bản thuộc phạm vi quyền người yêu cầu.",
+          "example": "SIM-ORD-01",
+          "reference": "Order"
+        },
+        {
+          "name": "request_reason",
+          "type": "Text",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Lý do/ý định gửi-rút và nguồn được giữ kể cả từ chối.",
+          "example": "Xin hủy mô phỏng",
+          "reference": null
+        },
+        {
+          "name": "handoff_assessment",
+          "type": "Record",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Nguồn chắc chưa giao/đã giao/bất định, không lấy thiếu Shipping làm chưa giao.",
+          "example": "Đang tra bàn giao",
+          "reference": null
+        },
+        {
+          "name": "stop_result",
+          "type": "Record",
+          "presence": "C",
+          "privacy": "internal",
+          "rule": "ACK/chặn thất bại/thành công/chưa rõ và căn cứ xét riêng.",
+          "example": "Carrier chỉ ACK",
+          "reference": null
+        },
+        {
+          "name": "decision_obligations",
+          "type": "Record",
+          "presence": "C",
+          "privacy": "internal",
+          "rule": "Quyền/kết quả/state/nhả R/nhận kiểm/tiền tách, chưa tự hoàn tất hết.",
+          "example": "Chờ nhận kiểm riêng",
+          "reference": null
+        }
+      ]
+    },
+    {
+      "name": "ReturnCase",
+      "kind": "operational",
+      "meaning": "Hồ sơ đổi/trả và lựa chọn khách",
+      "rule": "Giữ từ chối/chờ, end chờ không đóng case; nhận/kiểm/policy/tiền theo trường hợp.",
+      "fields": [
+        {
+          "name": "order_ref",
+          "type": "Ref",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Đơn gốc và ownership đã xác minh; không truy bằng số đoán.",
+          "example": "SIM-ORD-01",
+          "reference": "Order"
+        },
+        {
+          "name": "reason_eligibility",
+          "type": "Record",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Lý do/điều kiện/nguồn/policy; không tự7/30ngày.",
+          "example": "Đổi M sangL, policy cần chốt",
+          "reference": null
+        },
+        {
+          "name": "customer_choice",
+          "type": "Record",
+          "presence": "C",
+          "privacy": "personal",
+          "rule": "Consent/phương án/thông tin chênh lệch, chưa chọn giữ pending.",
+          "example": "Chờ size có nguồn",
+          "reference": null
+        },
+        {
+          "name": "decision_note",
+          "type": "Record",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Nhận/kiểm áp dụng hay không có căn cứ, người có quyền/việc tiếp.",
+          "example": "Hủy trước giao: không có hàng phải nhận lại",
+          "reference": null
+        },
+        {
+          "name": "receipt_ref",
+          "type": "Ref",
+          "presence": "N",
+          "privacy": "internal",
+          "rule": "Nhận vật lý cùng nguồn011 khi cần, không callback=nhận.",
+          "example": "SIM-RCV-01",
+          "reference": "Receipt"
+        }
+      ]
+    },
+    {
+      "name": "ReturnLine",
+      "kind": "operational",
+      "meaning": "Dòng hàng hậu mãi và kiểm nhận",
+      "rule": "Lượng đã trả/đổi/đã xử lý cần truy, không case cùng hàng được nhập hai lần.",
+      "fields": [
+        {
+          "name": "case_ref",
+          "type": "Ref",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Case gốc đúng scope.",
+          "example": "SIM-RET-01",
+          "reference": "ReturnCase"
+        },
+        {
+          "name": "original_line_ref",
+          "type": "Ref",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Dòng/SKU/snapshot gốc, không SKU hiện hành gần giống.",
+          "example": "SIM-LINE-01",
+          "reference": "OrderLine"
+        },
+        {
+          "name": "requested_received_qty",
+          "type": "Record Qty",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Yêu cầu/nhận thật/đã xử lý tách, chưa nhận không bịa số.",
+          "example": "Yêu cầu2/nhận2",
+          "reference": null
+        },
+        {
+          "name": "inspection_disposition",
+          "type": "Record",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Đạt/lỗi/chờ/thiếu và nguồnReceiptLine; lỗi không tự mất quyền hoàn hoặc thành bán được.",
+          "example": "1 đạt/1 lỗi",
+          "reference": null
+        },
+        {
+          "name": "receipt_line_ref",
+          "type": "Ref",
+          "presence": "N",
+          "privacy": "internal",
+          "rule": "Dòng nhận/kiểm dùng chung với011 và loại tác động.",
+          "example": "SIM-RCV-L1",
+          "reference": "ReceiptLine"
+        }
+      ]
+    },
+    {
+      "name": "Exchange",
+      "kind": "operational",
+      "meaning": "Liên kết đổi hàng cũ-mới/chênh lệch",
+      "rule": "Full scope; cam kết thay trước hứa, không tự đổi size gần nhất hoặc auto-refund.",
+      "fields": [
+        {
+          "name": "return_line_ref",
+          "type": "Ref",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Dòng cũ đủ điều kiện theo policy.",
+          "example": "SIM-RET-L1",
+          "reference": "ReturnLine"
+        },
+        {
+          "name": "replacement_line_ref",
+          "type": "Ref",
+          "presence": "C",
+          "privacy": "internal",
+          "rule": "Dòng hàng mới sau quyết định/chốt có nguồn.",
+          "example": "SIM-NEW-L1",
+          "reference": "OrderLine"
+        },
+        {
+          "name": "replacement_reservation",
+          "type": "Ref",
+          "presence": "C",
+          "privacy": "internal",
+          "rule": "Dành SKU thay đã rõ trước hứa, unknown cần tra.",
+          "example": "SIM-RES-NEW",
+          "reference": "StockReservation"
+        },
+        {
+          "name": "difference_decision",
+          "type": "Record MoneyVND",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Giá/chênh/phí/thu-hoàn/consent theo rule, không tự tính từ giá mới.",
+          "example": "Chênh50000 cần xác minh",
+          "reference": null
+        },
+        {
+          "name": "remaining_work",
+          "type": "Record",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Nghĩa vụ chưa xong sau một tác động, không case hoàn tất giả.",
+          "example": "Chờ nguồn tiền",
+          "reference": null
+        }
+      ]
+    },
+    {
+      "name": "DeliveryDispute",
+      "kind": "operational",
+      "meaning": "Tranh lệch giao và phản ánh khách",
+      "rule": "Giữ cả hai nguồn, kết luận có quyền/evidence; không sửa giao/hoàn để đóng nhanh.",
+      "fields": [
+        {
+          "name": "order_ref",
+          "type": "Ref",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Đơn thuộc quyền đối tượng.",
+          "example": "SIM-ORD-01",
+          "reference": "Order"
+        },
+        {
+          "name": "shipment_ref",
+          "type": "Ref",
+          "presence": "C",
+          "privacy": "internal",
+          "rule": "Kiện/nguồn giao liên quan nếu có.",
+          "example": "SIM-PARCEL-01",
+          "reference": "Shipment"
+        },
+        {
+          "name": "conflicting_evidence",
+          "type": "Record",
+          "presence": "R",
+          "privacy": "personal",
+          "rule": "Carrier báo giao và khách chưa nhận giữ nguồn/mốc riêng.",
+          "example": "NguồnA giaoD1/khách chưa nhận",
+          "reference": null
+        },
+        {
+          "name": "work_ref",
+          "type": "Ref",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Người/việc kiểm và bước tiếp.",
+          "example": "SIM-WORK-01",
+          "reference": "WorkItem"
+        },
+        {
+          "name": "conclusion_evidence",
+          "type": "EvidenceRef",
+          "presence": "N",
+          "privacy": "internal",
+          "rule": "Quyết định và nguồn của người đủ quyền, chưa có giữ chờ.",
+          "example": "SIM-CASE-DEC-01",
+          "reference": null
+        }
+      ]
+    },
+    {
+      "name": "Supplier",
+      "kind": "master",
+      "meaning": "Nguồn NCC/chứng từ mua",
+      "rule": "Full scope; không phải app role/shop staff và không integration NCC thật.",
+      "fields": [
+        {
+          "name": "display_name",
+          "type": "Text",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Tên NCC mô phỏng có nguồn.",
+          "example": "NCC SIM",
+          "reference": null
+        },
+        {
+          "name": "contact_note",
+          "type": "Record",
+          "presence": "C",
+          "privacy": "personal",
+          "rule": "Thông tin giao tiếp cần thiết theo quyền, không PII/địa chỉ thật.",
+          "example": "SIM-SUP-CONTACT",
+          "reference": null
+        },
+        {
+          "name": "source_documents",
+          "type": "EvidenceRef list",
+          "presence": "C",
+          "privacy": "internal",
+          "rule": "Nguồn/chứng từ liên quan có thể tra.",
+          "example": "SIM-NCC-DOC-01",
+          "reference": null
+        },
+        {
+          "name": "lifecycle",
+          "type": "Choice Proposed",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Nguồn đang dùng/ngừng nhưng PO/receipt lịch sử giữ.",
+          "example": "Ngừng nguồn mới",
+          "reference": null
+        }
+      ]
+    },
+    {
+      "name": "PurchaseOrder",
+      "kind": "operational",
+      "meaning": "Đơn mua và lượng đang về",
+      "rule": "Full scope; chưa nhận không tạo Q/A, nhận đủ vật lý không tự hết lỗi/claim.",
+      "fields": [
+        {
+          "name": "supplier_ref",
+          "type": "Ref",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Nguồn NCC gốc.",
+          "example": "SIM-NCC-01",
+          "reference": "Supplier"
+        },
+        {
+          "name": "lines",
+          "type": "Record list",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "SKU/lượng đặt/dự kiến/đã nhận/nguồn giá nếu đủ quyền, không tự actual.",
+          "example": "SKU-M/đặt10",
+          "reference": null
+        },
+        {
+          "name": "receipt_refs",
+          "type": "List Ref",
+          "presence": "C",
+          "privacy": "internal",
+          "rule": "Nhiều đợt thật khác retry; mỗi đợt có nguồn riêng.",
+          "example": "SIM-RCV-01/02",
+          "reference": "Receipt"
+        },
+        {
+          "name": "outstanding_note",
+          "type": "Record",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Lượng còn/thiếu/thừa/claim lỗi tách, không tự PO bù khi chưa quyết định.",
+          "example": "Còn1 đang về/lỗi1 đang tra",
+          "reference": null
+        }
+      ]
+    },
+    {
+      "name": "StockAlert",
+      "kind": "projection",
+      "meaning": "Thiết lập/cảnh báo lượng theo SKU",
+      "rule": "Full scope; ngưỡng/loại lượng/người nhận có nguồn OQ-008/017, không tự đặt mua/AI.",
+      "fields": [
+        {
+          "name": "sku_ref",
+          "type": "Ref",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "SKU cụ thể và dữ liệu được phép xem.",
+          "example": "SIM-SKU-01",
+          "reference": "SKU"
+        },
+        {
+          "name": "threshold_definition",
+          "type": "Record Qty",
+          "presence": "C",
+          "privacy": "internal",
+          "rule": "Giá trị/nghĩa lượng/bản khi đã chốt, không dùngI che thiếuA.",
+          "example": "Chưa chốt ngưỡng",
+          "reference": null
+        },
+        {
+          "name": "balance_evidence",
+          "type": "Ref",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Nguồn/as-of/coverage của lượng dùng so.",
+          "example": "SIM-BAL-01",
+          "reference": "StockBalance"
+        },
+        {
+          "name": "alert_condition",
+          "type": "Choice Proposed",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Cảnh báo/chưa đủ nguồn/đã xử lý theo rule, không0 hóa missing.",
+          "example": "Nguồn chưa đủ",
+          "reference": null
+        },
+        {
+          "name": "work_ref",
+          "type": "Ref",
+          "presence": "N",
+          "privacy": "internal",
+          "rule": "Người nhận/việc cần kiểm nếu có, không tự tạoPO.",
+          "example": "SIM-WORK-01",
+          "reference": "WorkItem"
+        }
+      ]
+    },
+    {
+      "name": "Wishlist",
+      "kind": "draft",
+      "meaning": "Danh sách yêu thích của chủ thể",
+      "rule": "Full scope; Guest persistence/merge còn thiết kế, lưu không giữ hàng/giá/quota.",
+      "fields": [
+        {
+          "name": "owner_context",
+          "type": "EvidenceRef",
+          "presence": "R",
+          "privacy": "personal",
+          "rule": "Account/phiên theo mô hình cho phép, không quyền từID list.",
+          "example": "SIM-WISH-OWNER-01",
+          "reference": null
+        },
+        {
+          "name": "product_ref",
+          "type": "Ref",
+          "presence": "C",
+          "privacy": "internal",
+          "rule": "Nếu mô hình lưu theo mẫu, không tự bắt cả2ref.",
+          "example": "SIM-PROD-01",
+          "reference": "Product"
+        },
+        {
+          "name": "sku_ref",
+          "type": "Ref",
+          "presence": "C",
+          "privacy": "internal",
+          "rule": "Nếu lưu theo SKU phải đúng biến thể, chuẩn mô hình cần chốt.",
+          "example": "SIM-SKU-01",
+          "reference": "SKU"
+        },
+        {
+          "name": "saved_context",
+          "type": "Record",
+          "presence": "C",
+          "privacy": "internal",
+          "rule": "Mốc/lựa chọn/hiện trạng, không lời hứa giá lúc mua.",
+          "example": "Mẫu đã ngừng bán mới",
+          "reference": null
+        }
+      ]
+    },
+    {
+      "name": "Review",
+      "kind": "operational",
+      "meaning": "Đánh giá đủ điều kiện mua/kiểm duyệt",
+      "rule": "Full scope; OQ-024 còn eligibility/sửa-ẩn/dữ liệu, không review giả hoặc xóa điểm xấu.",
+      "fields": [
+        {
+          "name": "author_ref",
+          "type": "Ref",
+          "presence": "R",
+          "privacy": "personal",
+          "rule": "Chủ thể đủ căn cứ và scope, không Guest đoán đơn để viết.",
+          "example": "SIM-USR-01",
+          "reference": "UserAccount"
+        },
+        {
+          "name": "purchase_evidence",
+          "type": "Ref",
+          "presence": "C",
+          "privacy": "internal",
+          "rule": "Dòng mua hợp lệ khi policy yêu cầu, chưa đủ giữ không verified.",
+          "example": "SIM-LINE-01",
+          "reference": "OrderLine"
+        },
+        {
+          "name": "content_rating",
+          "type": "Record",
+          "presence": "R",
+          "privacy": "public",
+          "rule": "Nội dung/mức đánh giá theo policy sẽ chốt, không tự định thang điểm.",
+          "example": "Review SIM",
+          "reference": null
+        },
+        {
+          "name": "moderation_history",
+          "type": "Record list",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Lý do/actor/version/ẩn-công bố có nguồn, không xóa lịch sử để đẹp điểm.",
+          "example": "Chờ kiểm duyệt",
+          "reference": null
+        },
+        {
+          "name": "subject_ref",
+          "type": "Ref",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Mẫu/SKU được đánh giá theo mô hình, cardinality thiết kế sau.",
+          "example": "SIM-PROD-01",
+          "reference": "Product"
+        }
+      ]
+    },
+    {
+      "name": "Notification",
+      "kind": "operational",
+      "meaning": "Ý định/kết quả thông báo theo lựa chọn thiết kế",
+      "rule": "Conditional FR-039, chưa chọn thì không gửi/thành công giả/dịch vụ trả phí.",
+      "fields": [
+        {
+          "name": "source_event_ref",
+          "type": "EvidenceRef",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Sự kiện gốc/loại/phạm vi, gửi không tự đổi state đơn.",
+          "example": "SIM-EVENT-01",
+          "reference": null
+        },
+        {
+          "name": "recipient_context",
+          "type": "Record",
+          "presence": "R",
+          "privacy": "personal",
+          "rule": "Đúng người/kênh/capability/consent khi cần, dữ liệu tối thiểu.",
+          "example": "SIM-RECIPIENT-01",
+          "reference": null
+        },
+        {
+          "name": "content_version",
+          "type": "EvidenceRef",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Bản nội dung/policy đã được phép.",
+          "example": "SIM-NOTICE-V1",
+          "reference": null
+        },
+        {
+          "name": "delivery_result",
+          "type": "Choice Proposed",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Gửi/chờ/lỗi/unknown theo nguồn, không chứng minh khách đọc/giao hàng/paid.",
+          "example": "Chưa rõ ACK",
+          "reference": null
+        },
+        {
+          "name": "dedup_context",
+          "type": "EvidenceRef",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Cùng ý định/event tra lại, không spam vì timeout.",
+          "example": "SIM-NOTICE-INTENT-01",
+          "reference": null
+        }
+      ]
+    },
+    {
+      "name": "Report",
+      "kind": "projection",
+      "meaning": "Định nghĩa/bản số quản trị có nguồn",
+      "rule": "Có thể là view/snapshot logic, chưa DB table; grain/filter/as-of/coverage quyết định số, chưa doanh thu pháp định.",
+      "fields": [
+        {
+          "name": "definition_version",
+          "type": "Record",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Metric/công thức/grain/timezone/cut-off/bản đủ nguồn cho ca.",
+          "example": "SIM-REPORT-DEF-V1",
+          "reference": null
+        },
+        {
+          "name": "filters_period_asof",
+          "type": "Record",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Kênh/phạm vi/kỳ/mốc biết được, không dùng nguồn tương lai.",
+          "example": "KỳD1-D3/as-ofD3",
+          "reference": null
+        },
+        {
+          "name": "metrics_source_lines",
+          "type": "Record list",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Aggregate đúng grain trước nối, tổng/drill-down dùng chung; loại gross/phí/net tách.",
+          "example": "350000 gross/25000 phí/325000 net",
+          "reference": null
+        },
+        {
+          "name": "coverage_condition",
+          "type": "Record",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Phần biết/thiếu/chờ/draft/công bố có giới hạn theo quyền, không0 giả.",
+          "example": "Online450000 pending",
+          "reference": null
+        }
+      ]
+    },
+    {
+      "name": "Export",
+      "kind": "artifact",
+      "meaning": "Bản xuất được phép và metadata",
+      "rule": "Full scope; cùng số/filter/quyền/report, text không thành công thức, quyền tạo/tải đều kiểm.",
+      "fields": [
+        {
+          "name": "report_ref",
+          "type": "Ref",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Bản/căn cứ report và nguồn đúng định nghĩa.",
+          "example": "SIM-REPORT-01",
+          "reference": "Report"
+        },
+        {
+          "name": "format_filter_snapshot",
+          "type": "Record",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Excel/CSV/filter/kỳ/as-of/coverage/grain đúng nguồn.",
+          "example": "CSV mock cùng kỳD1-D3",
+          "reference": null
+        },
+        {
+          "name": "authorized_scope",
+          "type": "Record",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Actor/capability/field/mục đích tải; không public link dữ liệu riêng.",
+          "example": "SIM-EXPORT-SCOPE",
+          "reference": null
+        },
+        {
+          "name": "artifact_result",
+          "type": "Record",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Tham chiếu file khi thật sự tạo/đọc được và trạng thái lỗi/unknown, không URL fake.",
+          "example": "Chưa tạo file ở P04-02",
+          "reference": null
+        },
+        {
+          "name": "validation_evidence",
+          "type": "EvidenceRef",
+          "presence": "N",
+          "privacy": "internal",
+          "rule": "Mở file/so tổng-dòng/text-safe khi triển khai, chưa test Passed.",
+          "example": "Not Run",
+          "reference": null
+        }
+      ]
+    },
+    {
+      "name": "Audit",
+      "kind": "journal",
+      "meaning": "Dấu vết thao tác/sự kiện nhạy cảm",
+      "rule": "Append-only, đúng nguồn/actor/context kể cả deny phù hợp; không raw secret/PII thật.",
+      "fields": [
+        {
+          "name": "action_context",
+          "type": "Record",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Loại hành động/đối tượng/bản/quyền/nguồn, không ghi toàn payload nhạy cảm.",
+          "example": "SIM-ACTION-01/order.change",
+          "reference": null
+        },
+        {
+          "name": "before_after_filtered",
+          "type": "Record",
+          "presence": "C",
+          "privacy": "internal",
+          "rule": "Trước-sau thích hợp và field che theo quyền, read/deny không bắt bịa giá trị sửa.",
+          "example": "Trước-v1/sau-v2 đã lọc",
+          "reference": null
+        },
+        {
+          "name": "reason_result",
+          "type": "Record",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Lý do/decision/kết quả đủ căn cứ hoặc chờ, không success giả.",
+          "example": "Bị từ chối do quyền",
+          "reference": null
+        },
+        {
+          "name": "correlation_ref",
+          "type": "EvidenceRef",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Gắn ý định/event gốc và chuỗi effect/recovery, không copy mật khẩu/token.",
+          "example": "SIM-INTENT-01",
+          "reference": null
+        }
+      ]
+    },
+    {
+      "name": "Policy",
+      "kind": "policy",
+      "meaning": "Nội dung chính sách/liên hệ/giới thiệu có nguồn",
+      "rule": "Chỉ bản được phép public; giữ mô phỏng/điều kiện chưa chốt, không hứa7/30ngày hoặc phí/SLA thật.",
+      "fields": [
+        {
+          "name": "content_type",
+          "type": "Choice Proposed",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Giới thiệu/liên hệ/giao/đổi-trả theo nguồn và quyền.",
+          "example": "Chính sách đổi trả SIM",
+          "reference": null
+        },
+        {
+          "name": "published_content",
+          "type": "Text",
+          "presence": "R",
+          "privacy": "public",
+          "rule": "Bản nội dung/nguồn rõ, chỉ public khi công bố; không PII thật.",
+          "example": "Nội dung mô phỏng, điều kiện chờ chốt",
+          "reference": null
+        },
+        {
+          "name": "approval_source",
+          "type": "EvidenceRef",
+          "presence": "C",
+          "privacy": "internal",
+          "rule": "Căn cứ/quyền công bố phù hợp, không phê duyệt khách thật giả.",
+          "example": "SIM-POLICY-DEC-01",
+          "reference": null
+        },
+        {
+          "name": "publication_condition",
+          "type": "Choice Proposed",
+          "presence": "R",
+          "privacy": "internal",
+          "rule": "Nháp/công bố/ngừng theo action/bản, thaypolicy không đè snapshot nghĩa vụ cũ.",
+          "example": "Nháp",
+          "reference": null
+        },
+        {
+          "name": "asset_ref",
+          "type": "Ref",
+          "presence": "N",
+          "privacy": "internal",
+          "rule": "Nếu có hình/liên hệmedia cần quyền theo NFR-014.",
+          "example": "SIM-ASSET-01",
+          "reference": "MediaAsset"
+        }
+      ]
+    }
+  ]
+}

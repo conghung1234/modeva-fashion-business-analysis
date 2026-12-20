@@ -178,7 +178,117 @@ Full scope và conditional được đặc tả dù chưa MVP, workaround không
     return text
 
 
-RENDERERS={'srs':('SRS.md',srs),'frd':('FRD.md',frd)}
+def load_data(rows):
+    functional=load_functional(rows)
+    model=json.loads((OUT/'analysis-data-model.json').read_text(encoding='utf-8'))
+    assert model['evidence_type']=='Simulated'
+    entities=model['entities'];names=[e['name'] for e in entities]
+    expected={x for f in functional['functions'] for ids in f['data'].values() for x in ids}
+    assert len(names)==len(set(names)) and set(names)==expected,'Data dictionary / FRD effect coverage differs'
+    for entity in entities:
+        assert set(entity)=={'name','kind','meaning','rule','fields'} and all(entity.values())
+        assert entity['kind'] in {'master','operational','journal','projection','draft','artifact','policy'}
+        assert len(entity['fields'])>=3
+        fs=entity['fields'];assert len({f['name'] for f in fs})==len(fs)
+        for field in fs+model['common_fields']:
+            assert set(field)=={'name','type','presence','privacy','rule','example','reference'}
+            assert field['presence'] in {'R','C','N'} and field['privacy'] in {'public','internal','personal','secret'}
+            assert all(field[k] for k in ['name','type','rule','example'])
+            assert not field['reference'] or field['reference'] in names
+    for name in ['Audit','StockMovement','MoneyEvent']:assert next(e for e in entities if e['name']==name)['kind']=='journal'
+    return model,functional
+
+
+def data_links(names):
+    return ', '.join(f'[{n}](DATA_DICTIONARY.md#data-{n.lower()})' for n in names) or '—'
+
+
+def data_dictionary(rows,system):
+    model,functional=load_data(rows)
+    text=header('Data Dictionary mức phân tích','DOC-SPEC-006')+'''## Ranh giới và quy ước
+
+**Mô phỏng phục vụ học tập.** Đây là từ điển khái niệm/field logic để thống nhất SRS/FRD/CRUD/quyền, không ERD/physical tables/SQL types/PK-index/API payload đã thiết kế.46 khái niệm bao phủ toàn bộ data effects của41 FR, gồm full scope/conditional, không46 bảng phải xây ngay. Một entity có thể thành nhiều bảng/view/value object hoặc được gộp ở Phase6 khi có lý do; không suy schema từ số mục.
+
+Nguồn canonical [catalogue](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md), [SRS](SRS.md)/[FRD](FRD.md), [MVP](MVP_SCOPE.md),15 process/CFX/ASM. analysis-data-model.json là diễn giải dẫn xuất, không dataset thật. Mỗi field có kiểu logic, điều kiện có mặt, phân loại, validation/ý nghĩa và ví dụ SIM. R=require khi đối tượng nghiệp vụ tồn tại trong ca áp dụng, C=phụ thuộc điều kiện được ghi, N=có thể chưa biết/không áp dụng. R không cho phép bịa dữ liệu để lấp; thiếu nguồn thì chưa nhận hoặc giữ việc xác minh. N khác0/chuỗi rỗng; rule chưa chốt giữ OQ, chưa chọn max length/money scale/timezone tùy ý.
+
+Các kiểu Ref/List/Record là quan hệ logic, cardinality/phân rã vật lý phải chốt theo case thiết kế; không tự chọn join hoặc ownership từ việc cùng số điện thoại. MoneyVND tính chính xác theo rule, không dùng format hiển thị làm dữ liệu gốc; dấu/amount theo loại event, không một cột tổng trộn thu/hoàn/phí. Qty phải đúng SKU/đơn vị/loại tác động, không tự lượng cấp mẫu. Instant giữ occurred khác recorded, thời điểm/zone/cut-off theo định nghĩa; thiếu occurred không dùng recorded thay.
+
+Phân loại public chỉ cho field/bản đã công bố; internal cần capability/object-scope; personal cần mục đích/ownership/che dữ liệu; secret không trả API/log/export. Customer/Guest không vì biết record_ref mà sở hữu đối tượng. Dữ liệu ví dụ không là PII/credential/seed thực. Chủ+5 nhân viên, sáu app role gốc; System/mock actor không thêm role/người.
+
+## Field chung (áp dụng theo ca, không yêu cầu public response chứa tất cả)
+
+| Field | Kiểu logic | Có mặt | Phân loại | Ý nghĩa/validation | Ví dụ SIM |
+|---|---|---|---|---|---|
+'''
+    for field in model['common_fields']:
+        text+=f'| {field["name"]} | {field["type"]} | {field["presence"]} | {field["privacy"]} | {field["rule"]} | {field["example"]} |\n'
+    text+='''
+Không mọi entity là persisted record: Report/StockBalance có thể là snapshot/projection, record_ref có thể là correlation/bản định nghĩa được chọn, chưa là DB primary key. Actor System ghi loại nguồn và context/capability, không giả user account thứ bảy. Retention/xóa/ẩn và phạm vi export còn OQ-006/018/022, không tự hứa thời gian giữ hoặc xóa lịch sử giao dịch.
+
+## Khái niệm và field nghiệp vụ
+'''
+    for entity in model['entities']:
+        name=entity['name'];text+=f'\n<a id="data-{name.lower()}"></a>\n### {name} — {entity["meaning"]}\n\n**Loại:** {entity["kind"]}. **Ràng buộc/lifecycle:** {entity["rule"]}\n\n'
+        ids=[f['id'] for f in functional['functions'] if any(name in x for x in f['data'].values())]
+        text+='**Trace FR:** '+req_links(ids)+'.\n\n'
+        text+='| Field | Kiểu logic | Có mặt | Phân loại | Ý nghĩa/validation | Ví dụ SIM | Tham chiếu logic |\n|---|---|---|---|---|---|---|\n'
+        for field in entity['fields']:
+            text+=f'| {field["name"]} | {field["type"]} | {field["presence"]} | {field["privacy"]} | {field["rule"]} | {field["example"]} | {data_links([field["reference"]]) if field["reference"] else "—"} |\n'
+    text+='''
+## Cấu trúc lồng/nhóm quan hệ
+
+Cart.items là danh sách CartItem logic: sku_ref bắt buộc tham chiếu SKU, requested_qty dương, quote_ref/bản nếu có; không reservation_ref tự tạo. Collection.members là quan hệ Product/SKU và thứ tự/hiệu lực có nguồn, không xóa đối tượng đích khi bỏ membership. PurchaseOrder.lines gồm sku_ref/ordered_qty/received_refs và phần còn theo nguồn; tiền/giá mua chỉ field đủ quyền, chưa schema mua hoàn chỉnh. Report.metrics/filters/source_lines và Reconciliation.lines phải có grain/loại khoản/mốc/coverage/reference, không join để nhân tổng.
+
+Promotion/Coupon.conditions và PriceDecision.allocations là cấu trúc rule/version/basis/eligibility/minimum/cap/thời hạn/quota/tương thích/thứ tự/phân bổ được đặc tả theo OQ-004, chưa JSON schema hay engine tự chạy. Không coi thiếu một điều kiện là mọi tổ hợp được phép. WorkItem/Refund/Exchange có trạng thái tác vụ logic Proposed riêng, **không thêm enum state đơn thứ chín**. Bản state matrix chi tiết thuộc phần được giao sau.
+
+## Ràng buộc liên đối tượng và chất lượng dữ liệu
+
+- OrderLine giữ SKU/thuộc tính/giá/giảm/phí ở snapshot đã xác nhận, không query catalogue mới rồi ghi đè. CustomerProfile/AddressSnapshot khác nhau; order/customer link có thể không áp dụng cho khách quầy ẩn danh, không auto-merge theo tên/số liên hệ.
+- StockBalance Q/R/H/I là projection có nguồn, A=Q−R khi các lượng đã xác minh;0≤R≤Q và không hứa H/I. Giao bất định giữ nguồn/việc tra, không dùng projection chưa đồng bộ để kết luận chưa xuất. StockReservation còn giữ khác phần đã xuất/kết thúc; StockMovement append-only theo loại/nguồn/tác động.
+- Receipt/ReceiptLine nhận thực/đạt/lỗi/thiếu-thừa và chuyển loại kiểm sau dùng cùng nguồn, loại operation khác; cùng operation retry không tăng lại. Hàng chưa định danh ở vùng cách ly vật lý/ghi nhận chưa gán, không bịa SKU gần giống để có field bắt buộc.
+- Payment/Refund là intent/nghĩa vụ/kết quả nội bộ, MoneyEvent là nguồn tiền bất biến. Trần hoàn dựa confirmed capture−confirmed refund−nghĩa vụ đang xử lý; hai người không cùng nhận hoàn vượt trần. Nguồn thành công/ghi nội bộ unknown giữ cả hai, không xóa event hoặc charge/refund mới mù.
+- Audit/MoneyEvent/StockMovement không CRUD U/D lịch sử. Sai sót cần case/tác động đối ứng có quyền/lý do và tham chiếu gốc; không mặc định giữ vĩnh viễn theo pháp luật, retention là quyết định còn cần chốt và không xóa âm thầm để retry.
+- Report/Export cùng definition_version/filter/cut-off/as-of/coverage/grain; missing/pending khác0, text xuất không thành công thức ngoài ý muốn. Không áp thông tin tương lai cho bản as-of cũ hoặc gọi dòng tiền gross/phí/net là doanh thu pháp định.
+
+## Điểm còn mở và trạng thái
+
+OQ-001/003/004/005/006/007/010/011/013/014/017/018/019/020/021/022/023/024 giữ theo nguồn; đặc biệt mã/normalization/cardinality/retention/Guest proof và field-level permission chưa baseline. Có từ điển không tự đóng OQ/chuẩn schema. [CRUD_MATRIX](CRUD_MATRIX.md) chỉ tác động nghiệp vụ, quyền hành động/field/object phải đọc cùng Role & Permission Matrix khi bàn giao nhóm tiếp. Chưa code/seed/migration/API hoặc test dữ liệu thật/UAT.
+'''
+    return text
+
+
+def crud(rows,system):
+    data,functional=load_data(rows)
+    text=header('CRUD Matrix mức phân tích','DOC-SPEC-007')+'''## Cách đọc
+
+**Mô phỏng phục vụ học tập.** Ma trận FR×khái niệm logic sinh cùng data effects của FRD, tham chiếu Data Dictionary. C=create intent/record/event theo ca, R=đọc dữ liệu trong phạm vi, U=đổi trạng thái hiện hành/projection qua action có quyền/version, D=loại bỏ phần chưa giao dịch theo policy. Không quyền SQL, không API endpoint, không physical table design và không grant vì actor tham gia FR. Một thao tác có thể gọi nhiều FR; mỗi effect phải có nguồn/loại/ý định, không nhân vì liệt kê ở nhiều FR.
+
+C/R/U/D của handler có thể là tác động hệ thống dưới yêu cầu được ủy quyền. Người dùng không trực tiếp ghi StockBalance/ledger hoặc tự tạo MoneyEvent thành công; six-role permission tách action đọc/gửi/duyệt/thực hiện ở nhóm tiếp. Public read là field/bản đã công bố, không toàn entity. C không bắt mọi query tạo row, Report/Balance có thể là projection/snapshot logic. U của bản hiện hành không đồng nghĩa đè lịch sử immutable.
+
+| FR | C | R | U | D | Điều kiện xuyên luồng |
+|---|---|---|---|---|---|
+'''
+    for f in functional['functions']:
+        text+=f'| {req_links([f["id"]])} | '+ ' | '.join(data_links(f['data'][k]) for k in ['C','R','U','D'])+' | Quyền/đối tượng/bản/policy, audit/nguồn; unknown tra gốc, không áp lại mù |\n'
+    text+='''
+## Kiểm soát đặc biệt
+
+| Nhóm | Hạn chế cần giữ |
+|---|---|
+| Audit, StockMovement, MoneyEvent | Append-only: chỉ C/R của handler hợp lệ, không U/D lịch sử; correction qua tác động mới/case có tham chiếu, không xóa để replay |
+| StockBalance / StockReservation / VoucherUsage | Projection/commit/release đúng action, cùng ranh giới đơn/SKU/quota khi cần. Không có capability set tồn/quota tự do, nhả R trước xuất không tăng Q |
+| Order/OrderLine/PriceDecision/AddressSnapshot | Snapshot đã chốt giữ, thay đổi theo version/mốc/impact/quyền/consent, không đè bằng catalogue hiện hành. PriceDecision sửa bằng bản/căn cứ mới, không sửa ngầm |
+| Payment/Refund/Reconciliation | Request khác approve/execute/source event; chỉ nguồn hợp lệ mới có kết quả tiền. Trần tính cả pending, cùng tiền/đơn không tự gộp distinct event |
+| Product/SKU/Media/Policy/Review | Ngừng bán/ẩn là U hoặc bản nội dung mới theo action, không D mất quan hệ lịch sử hoặc xóa review xấu làm đẹp điểm |
+| Cart/Wishlist D | Chỉ dòng giỏ/mục yêu thích riêng chưa thành lịch sử giao dịch; không cascade xóa đơn/giá/ledger/audit. D physical/retention chưa được quyết định ở ma trận này |
+| Report/Export | Chỉ snapshot/artifact được phép, cùng grain/filter/definition/as-of/coverage và field scope, không sửa nguồn để khớp tổng |
+
+Ma trận có đủ41 FR/46 khái niệm, phần fullscope/conditional vẫn được ghi chứ không đang triển khai. Ma trận không tự chứng minh có thao tác nào cho mọi người hoặc đủ recovery; phải đối chiếu FRD/các OQ và Role & Permission Matrix trước baseline. Implementation/test/UAT/gate8 Not Run.
+'''
+    return text
+
+
+RENDERERS={'srs':('SRS.md',srs),'frd':('FRD.md',frd),'data':('DATA_DICTIONARY.md',data_dictionary),'crud':('CRUD_MATRIX.md',crud)}
 
 
 def main():
