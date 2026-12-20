@@ -218,8 +218,8 @@ def render_index(model):
 '''
     text = text.replace('\n-6 ', '\n- 6 ')
     if (SPEC/'web-core-stories.json').exists():
-        text=text.replace('BRL/AC toàn cục còn **Planned** ở phần sau','BRL canonical còn **Planned**; AC khách đã cấp ở [P04-05](../ACCEPTANCE_CRITERIA.md), AC vận hành còn phần sau')
-        text=text.replace('US/Screen/API/TC/RTM Excel/Implementation chi tiết Planned','US khách có ở [register P04-05](../user-stories/README.md); Screen/API/TC/RTM Excel/Implementation chi tiết Planned')
+        text=text.replace('BRL/AC toàn cục còn **Planned** ở phần sau','BRL canonical còn **Planned**; AC đã cấp ở [P04-05/06](../ACCEPTANCE_CRITERIA.md), không tự thành test Passed')
+        text=text.replace('US/Screen/API/TC/RTM Excel/Implementation chi tiết Planned','US khách/vận hành có ở [register P04-05/06](../user-stories/README.md); Screen/API/TC/RTM Excel/Implementation chi tiết Planned')
     for u in items:
         text += f"| [{u['id']} — {u['name']}]({u['id']}.md) | {', '.join(u['primary'])} | {', '.join(r for r in u['requirements'] if r.startswith('FR-'))} | Draft/Proposed; implementation Not Started; tests Not Run |\n"
     text += '\n## Phần để sau theo yêu cầu đẩy nhanh tới thiết kế web\n\nNgười dùng cho phép bỏ qua phần chưa cần ngay. Chỉ hoãn **UC chi tiết** của5 FR ngoài core dưới đây; catalogue/SRS/FRD/full scope vẫn giữ, không đổi release hoặc tuyên bố đã triển khai. Khi chọn phát hành những chức năng này phải bổ sung UC/AC/design tương ứng trước code.\n\n| FR | Lý do hoãn UC chi tiết |\n|---|---|\n'

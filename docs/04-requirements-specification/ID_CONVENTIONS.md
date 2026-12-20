@@ -85,3 +85,5 @@ Cập nhật phân bổ P04-03: UC-001…013 đã có nội dung/nguồn/luồng
 P04-04 bổ sung UC-014…027, không đổi định nghĩa001…013. Theo yêu cầu ưu tiên thiết kế web, hoãn UC chi tiết cho FR-034/035/036/038/039 ngoài core, giữ nguyên catalogue/SRS/FRD/release. Các namespace BRL/AC/US… tiếp tục cấp khi được giao; chưa code hoặc product tests.
 
 P04-05 đã cấp US-001…020 và AC-001…060, một ID cho mỗi story/criterion; tiếp US-021/AC-061. AC lưu nguồn chung, UC thêm trace;81 scenario UC giữ cục bộ, không tự tính thành AC/TC. BRL canonical còn Planned, story dẫn UC/Rn để nối sau khi catalogue được giao. Các đoạn Planned của phần trước là snapshot lịch sử, không phủ nhận AC/US mới.
+
+P04-06 đã nối US-021…040/AC-061…120, giữ20 stories/60 AC đầu; lần cấp mới tiếp US-041/AC-121. DOC-SPEC-059…078 là20 story vận hành,079/080 là Product/Sprint Backlog. SB1-xx chỉ task cục bộ sprint candidate, không US/AC/TC mới.

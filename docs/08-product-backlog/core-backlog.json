@@ -1,0 +1,297 @@
+{
+  "evidence_type": "Simulated",
+  "status": "Proposed",
+  "dependencies": {
+    "US-001": [],
+    "US-002": [],
+    "US-003": [
+      "US-002"
+    ],
+    "US-004": [
+      "US-002"
+    ],
+    "US-005": [
+      "US-021"
+    ],
+    "US-006": [
+      "US-005"
+    ],
+    "US-007": [
+      "US-005"
+    ],
+    "US-008": [
+      "US-007"
+    ],
+    "US-009": [
+      "US-008",
+      "US-036"
+    ],
+    "US-010": [
+      "US-008"
+    ],
+    "US-011": [
+      "US-009",
+      "US-010"
+    ],
+    "US-012": [
+      "US-011"
+    ],
+    "US-013": [
+      "US-011"
+    ],
+    "US-014": [
+      "US-021"
+    ],
+    "US-015": [
+      "US-002",
+      "US-011"
+    ],
+    "US-016": [
+      "US-011",
+      "US-028"
+    ],
+    "US-017": [
+      "US-011"
+    ],
+    "US-018": [
+      "US-011",
+      "US-016"
+    ],
+    "US-019": [
+      "US-018"
+    ],
+    "US-020": [
+      "US-016"
+    ],
+    "US-021": [
+      "US-002",
+      "US-040"
+    ],
+    "US-022": [
+      "US-020"
+    ],
+    "US-023": [
+      "US-002",
+      "US-040"
+    ],
+    "US-024": [
+      "US-023"
+    ],
+    "US-025": [
+      "US-011",
+      "US-023"
+    ],
+    "US-026": [
+      "US-011",
+      "US-040"
+    ],
+    "US-027": [
+      "US-025"
+    ],
+    "US-028": [
+      "US-027",
+      "US-033"
+    ],
+    "US-029": [
+      "US-011",
+      "US-028"
+    ],
+    "US-030": [
+      "US-018",
+      "US-033"
+    ],
+    "US-031": [
+      "US-019",
+      "US-037"
+    ],
+    "US-032": [
+      "US-031"
+    ],
+    "US-033": [
+      "US-021",
+      "US-040"
+    ],
+    "US-034": [
+      "US-033"
+    ],
+    "US-035": [
+      "US-034",
+      "US-040"
+    ],
+    "US-036": [
+      "US-021",
+      "US-040"
+    ],
+    "US-037": [
+      "US-011",
+      "US-013",
+      "US-028"
+    ],
+    "US-038": [
+      "US-011",
+      "US-021",
+      "US-028",
+      "US-037"
+    ],
+    "US-039": [
+      "US-028",
+      "US-029",
+      "US-030",
+      "US-032",
+      "US-035",
+      "US-037"
+    ],
+    "US-040": [
+      "US-002"
+    ]
+  },
+  "optional_dependencies": {
+    "US-025": [
+      "US-024"
+    ]
+  },
+  "dependency_notes": {
+    "US-001": "Identity/proof contract và bootstrap chưa chọn; không cần tài khoản staff từ public.",
+    "US-002": "Xác thực chung/nguồn quyền trước mọi scope riêng; không cần đăng ký mới cho account bootstrap.",
+    "US-003": "Chấm dứt current session đã xác thực.",
+    "US-004": "Own identity trước đọc/sửa profile.",
+    "US-005": "Cần catalogue công bố có nguồn; fixture thiết kế không thay bàn giao catalogue.",
+    "US-006": "Tái dùng public catalogue, filter/sort/paging không nguồn số cạnh tranh.",
+    "US-007": "Chi tiết đúng mẫu/SKU công bố; query chưa là giữ.",
+    "US-008": "Giỏ lấy đúng SKU và own account/session context.",
+    "US-009": "Giỏ và rule core để giải thích tổng; preview chưa chiếm lượt.",
+    "US-010": "Nội dung giỏ trước xác nhận thông tin lần mua.",
+    "US-011": "Tổng/consent và thông tin cùng bản trước cam kết chung SKU/quota.",
+    "US-012": "Nghĩa vụ COD gắn đơn hợp lệ, chưa capture.",
+    "US-013": "Online mock cần đúng order/intent/amount.",
+    "US-014": "Chính sách có nguồn công bố, không tự hứa số ngày/phí.",
+    "US-015": "Own identity và đơn đã có liên kết.",
+    "US-016": "Đơn/snapshot và nguồn bàn giao, không nhầm giao với tiền.",
+    "US-017": "Tiếp nhận đề nghị gắn đơn; kết quả do xét hủy riêng, không auto-Cancelled.",
+    "US-018": "Đơn/tiến độ và proof trước mở case; nhận/kiểm do operations sau.",
+    "US-019": "Đề nghị hoàn gắn case, chưa approve hoặc execute.",
+    "US-020": "Phản ánh gắn đơn/nguồn giao, chưa kết luận hay tự hoàn.",
+    "US-021": "Contract auth chung và grant phạm vi; Warehouse đề xuất khác Manager ghi master.",
+    "US-022": "Case/nguồn phản ánh để người có authority đối chiếu.",
+    "US-023": "Identity/scope staff trước tiếp nhận request và liên kết profile.",
+    "US-024": "Request/việc đã có owner; UI queue Should có workaround bàn giao kiểm soát.",
+    "US-025": "Đơn/request đủ nguồn; queue UI024 là liên quan tùy chọn, không chặn Must.",
+    "US-026": "Đơn có bản và quyền field/mốc/impact trước sửa.",
+    "US-027": "Đơn được xử lý theo điều kiện trước soạn SKU.",
+    "US-028": "Kết quả soạn và shared receipt/ledger contract trước giao/xuất một lần.",
+    "US-029": "Đơn và trạng thái bàn giao có nguồn để xét nhả/chặn.",
+    "US-030": "Case trả và nhận kho dùng cùng nguồn kiểm vật lý.",
+    "US-031": "Đề nghị và nguồn tiền/đối soát trước xét trần, chưa thực hiện.",
+    "US-032": "Quyết định hợp lệ và capability thực hiện; kiểm trần lại tại nhận nghĩa vụ.",
+    "US-033": "SKU và scope nhận/accept; dữ liệu vật lý khác PO dự kiến.",
+    "US-034": "Nguồn lượng/ledger cùng mốc để ghi đếm và đề nghị.",
+    "US-035": "Đề nghị/bằng chứng và authority/reviewer trước approve/apply.",
+    "US-036": "SKU/giá và authority trước cấu hình core, không full stacking.",
+    "US-037": "Đơn, online mock và nguồn giao để đối chiếu tiền/khác kỳ.",
+    "US-038": "Tích hợp nguồn đơn/giá/tồn/tiền/giao đã có; không sổ POS riêng.",
+    "US-039": "Có nguồn giao/hủy/trả/hoàn/điều chỉnh/tiền để kiểm grain/kỳ/coverage; chưa dashboard/export.",
+    "US-040": "Tái dùng auth contract của002 cho staff, không cấp role Customer cho Admin; bootstrap cần thiết kế."
+  },
+  "sprint": {
+    "status": "Candidate — not committed",
+    "goal": "Khung quyền, catalogue công bố và giỏ own-context có validation/error states.",
+    "capacity": "Not estimated",
+    "stories": [
+      "US-002",
+      "US-040",
+      "US-021",
+      "US-005",
+      "US-006",
+      "US-007",
+      "US-008"
+    ],
+    "cut_if_capacity_short": [
+      "US-006"
+    ],
+    "work": [
+      {
+        "id": "SB1-01",
+        "task": "Nền identity/session và scope theo role",
+        "stories": [
+          "US-002",
+          "US-040"
+        ],
+        "expected": "Contract auth/grant/deny hiện hành và bootstrap được kiểm soát; chưa tự chọn provider/thư viện ở backlog.",
+        "status": "Planned"
+      },
+      {
+        "id": "SB1-02",
+        "task": "Catalogue core có nguồn",
+        "stories": [
+          "US-021"
+        ],
+        "expected": "Mẫu/SKU thực bán/ảnh-bảng đo có quyền, field theo capability và audit; không set tồn trực tiếp.",
+        "status": "Planned"
+      },
+      {
+        "id": "SB1-03",
+        "task": "Trang danh mục và chi tiết",
+        "stories": [
+          "US-005",
+          "US-007"
+        ],
+        "expected": "Public đúng bản/field/SKU, availability mức public, rỗng/loading/error rõ.",
+        "status": "Planned"
+      },
+      {
+        "id": "SB1-04",
+        "task": "Tìm kiếm/lọc/sắp xếp/phân trang",
+        "stories": [
+          "US-006"
+        ],
+        "expected": "Điều kiện đúng tổ hợp và trạng thái lỗi không bị giả empty.",
+        "status": "Planned"
+      },
+      {
+        "id": "SB1-05",
+        "task": "Giỏ own-context",
+        "stories": [
+          "US-008"
+        ],
+        "expected": "Thêm/đổi/bỏ nháp đúng scope, không đơn/R/usage; validation/bản/unknown theo AC.",
+        "status": "Planned"
+      },
+      {
+        "id": "SB1-06",
+        "task": "Tích hợp và evidence selected AC",
+        "stories": [
+          "US-002",
+          "US-040",
+          "US-021",
+          "US-005",
+          "US-006",
+          "US-007",
+          "US-008"
+        ],
+        "expected": "UI/API/DB thực khi được phép code; thực thi các AC được chọn và ghi build/evidence, không Passed từ tài liệu.",
+        "status": "Planned"
+      },
+      {
+        "id": "SB1-07",
+        "task": "Handoff cấu hình/dữ liệu/demo",
+        "stories": [
+          "US-002",
+          "US-040",
+          "US-021",
+          "US-005",
+          "US-006",
+          "US-007",
+          "US-008"
+        ],
+        "expected": "Hướng chạy lại và fixture/asset hợp lệ, không secret/PII hoặc nút checkout thành công giả.",
+        "status": "Planned"
+      }
+    ],
+    "blockers": [
+      "Requirement Review Gate Phase8/design/API/data và cách kiểm chưa review/qua gate; không bắt đầu code từ file sprint này.",
+      "Policy/capability/field scopes và Guest cart persistence/proof/merge còn điểm mở; phải chốt cho phạm vi hoặc ghi workaround đủ nguồn, không grant tạm.",
+      "Chưa estimate/capacity/lịch/scope commitment;7 stories là lựa chọn Proposed, không bằng chứng fit.",
+      "Cần bootstrap account/fixture SKU-stock/asset có quyền, mock/config/secret handling được thiết kế; chưa dữ liệu thật hoặc seed fullscope."
+    ]
+  }
+}

@@ -55,3 +55,5 @@ BRL canonical chưa có: từng story dẫn đúng rule UC/Rn và ghi Planned, k
 | [US-038 — Bán tại quầy bằng nguồn chung](US-038.md) | Sales Staff, Store Manager | FR-011, FR-012, FR-006, FR-010, FR-017, FR-018, FR-028 | UC-026 | POS / kết quả bán quầy |
 | [US-039 — Xem báo cáo và tra dòng nguồn](US-039.md) | Store Manager, Sales Staff | FR-027, FR-028 | UC-024, UC-023 | Báo cáo core / dòng nguồn |
 | [US-040 — Quản trị nhân viên và tập quyền](US-040.md) | Admin, Store Manager | FR-030 | UC-025 | Quản trị nhân viên / quyền |
+
+[Product Backlog/DoR/DoD](../../08-product-backlog/PRODUCT_BACKLOG.md) · [Sprint candidate](../../08-product-backlog/SPRINT_BACKLOG.md). Đây là kế hoạch Proposed, chưa sprint cam kết hoặc actual implementation.

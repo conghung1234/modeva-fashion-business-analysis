@@ -119,7 +119,7 @@ def render_ac(model,uc):
 | AC đã cấp | AC-001…{items[-1]['criteria'][-1]['id']}; {len(items)*3} tiêu chí cho {len(items)}/40 stories |
 | Implementation / Product Test Result | Not Started / Not Run |
 
-Nguồn chỉnh sửa: [web-core-stories.json](web-core-stories.json), sinh/kiểm bằng [story_pipeline.py](../../scripts/story_pipeline.py). Mỗi AC một ID duy nhất toàn dự án. Scenario trong UC là minh họa cục bộ, không tự trở thành AC khác hoặc được cộng vào số AC ở đây. Khi P04-06 thêm AC phải tiếp tục sau ID cuối hiện có, không đánh lại từ001.
+Nguồn chỉnh sửa: [web-core-stories.json](web-core-stories.json), sinh/kiểm bằng [story_pipeline.py](../../scripts/story_pipeline.py). Mỗi AC một ID duy nhất toàn dự án. Scenario UC là minh họa cục bộ, không tự thành AC khác hoặc cộng vào số AC ở đây. AC-001…060 thuộc P04-05; nhóm tiếp nối của P04-06 là061…120 khi đủ40 stories. AC mới tiếp sau ID cuối đã cấp, không reset từ001.
 
 Đầu vào: [27 UC](use-cases/README.md), [SRS](SRS.md), [FRD](FRD.md), [quyền](ROLE_PERMISSION_MATRIX.md), [catalogue](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md). US-001…020 Customer/Guest, US-021…040 vận hành với role đúng matrix; chỉ FR core, không mở wishlist/review/NCC/cảnh báo/notification tự động hoặc workflow đổi size đầy đủ. Tiền/carrier mock, không giao dịch thật. AC-001…060 giữ nguyên từ P04-05; các ID tiếp theo nối liên tục.
 
@@ -166,6 +166,8 @@ BRL canonical chưa có: từng story dẫn đúng rule UC/Rn và ghi Planned, k
 '''
     for s in items:
         text+=f'| [{s["id"]} — {s["title"]}]({s["id"]}.md) | '+', '.join(s['roles'])+' | '+', '.join(s['fr'])+' | '+', '.join(s['uc'])+' | '+s['ui_scope']+' |\n'
+    if (ROOT/'docs/08-product-backlog/core-backlog.json').exists():
+        text+='\n[Product Backlog/DoR/DoD](../../08-product-backlog/PRODUCT_BACKLOG.md) · [Sprint candidate](../../08-product-backlog/SPRINT_BACKLOG.md). Đây là kế hoạch Proposed, chưa sprint cam kết hoặc actual implementation.\n'
     return text
 
 
