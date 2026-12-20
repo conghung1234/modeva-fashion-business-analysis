@@ -1,7 +1,7 @@
 {
   "evidence_type": "Simulated",
   "status": "Draft/Proposed",
-  "version": "0.1",
+  "version": "0.2",
   "stories": [
     {
       "id": "US-001",
@@ -1342,6 +1342,484 @@
           "given": "sự kiện giao được gửi lại/trễ và giờ giao thực chưa rõ",
           "when": "bổ sung nguồn vào cùng phản ánh",
           "then": "không nhân case/tác động tiền, không xóa một phía hoặc dùng giờ nhập giả giờ giao"
+        }
+      ]
+    },
+    {
+      "id": "US-021",
+      "title": "Quản lý catalogue thực bán",
+      "roles": [
+        "Store Manager",
+        "Warehouse Staff"
+      ],
+      "story": {
+        "as_a": "a catalogue staff member",
+        "want": "maintain real SKU combinations and published product information within my authority",
+        "so_that": "provide reliable data for shoppers"
+      },
+      "vi": "Kho đề xuất SKU thực bán; Manager đủ authority ghi/công bố catalogue, ảnh core/bảng đo và chính sách có nguồn.",
+      "fr": [
+        "FR-001",
+        "FR-031"
+      ],
+      "uc": [
+        "UC-014"
+      ],
+      "local_rules": [
+        {
+          "uc": "UC-014",
+          "number": 1
+        },
+        {
+          "uc": "UC-014",
+          "number": 2
+        },
+        {
+          "uc": "UC-014",
+          "number": 3
+        }
+      ],
+      "actions": [
+        "catalogue.propose_identity",
+        "catalogue.write_master",
+        "catalogue.archive",
+        "policy.edit_publication"
+      ],
+      "entry": "Warehouse chỉ đề xuất; Manager chỉ công bố khi đủ capability. Chưa mở media/collection mở rộng FR-033 hoặc sửa tồn từ form sản phẩm.",
+      "ui_scope": "Quản trị sản phẩm / nội dung công bố",
+      "questions": [
+        "OQ-006",
+        "OQ-010",
+        "OQ-013",
+        "OQ-017"
+      ],
+      "criteria": [
+        {
+          "id": "AC-061",
+          "kind": "positive",
+          "given": "SIM-P chỉ kinh doanh đen-M/đen-L/trắng-M và nội dung có quyền sử dụng",
+          "when": "người đúng capability ghi/công bố",
+          "then": "chỉ ba SKU, ảnh/bảng đo đúng mẫu, chính sách đúng nguồn và có audit"
+        },
+        {
+          "id": "AC-062",
+          "kind": "negative",
+          "given": "Warehouse chỉ được đề xuất hoặc Manager thiếu quyền công bố",
+          "when": "gửi write master/đổi StockBalance",
+          "then": "không vượt scope hoặc sửa tồn, giữ đề xuất chờ người đúng quyền"
+        },
+        {
+          "id": "AC-063",
+          "kind": "boundary",
+          "given": "hai người tạo cùng mã hoặc ngừng mẫu đang có đơn",
+          "when": "ghi theo bản hiện hành",
+          "then": "không mã trùng/overwrite, giữ snapshot/ledger/reservation và hậu mãi"
+        }
+      ]
+    },
+    {
+      "id": "US-022",
+      "title": "Kiểm tra phản ánh giao nhận",
+      "roles": [
+        "Sales Staff",
+        "Store Manager"
+      ],
+      "story": {
+        "as_a": "a staff reviewer",
+        "want": "review a delivery discrepancy using both sources",
+        "so_that": "reach a traceable conclusion without hiding conflicting evidence"
+      },
+      "vi": "Nhân viên nhận việc kiểm phản ánh khách và nguồn giao; kết luận theo authority thay vì tự bác khách hoặc hoàn tiền.",
+      "fr": [
+        "FR-032",
+        "FR-028"
+      ],
+      "uc": [
+        "UC-027"
+      ],
+      "local_rules": [
+        {
+          "uc": "UC-027",
+          "number": 1
+        },
+        {
+          "uc": "UC-027",
+          "number": 2
+        },
+        {
+          "uc": "UC-027",
+          "number": 3
+        }
+      ],
+      "actions": [
+        "dispute.investigate",
+        "dispute.conclude",
+        "event.record_fact"
+      ],
+      "entry": "Sales kiểm theo việc được giao; kết luận C cần authority, không quyền tự hoàn/hủy.",
+      "ui_scope": "Vận hành / phản ánh giao nhận",
+      "questions": [
+        "OQ-006",
+        "OQ-011",
+        "OQ-020"
+      ],
+      "criteria": [
+        {
+          "id": "AC-064",
+          "kind": "positive",
+          "given": "SIM-CASE có lời khách chưa nhận và nguồn carrier Delivered",
+          "when": "nhân viên kiểm và người có authority lưu kết luận",
+          "then": "giữ cả hai nguồn, mốc/người/việc tiếp; hậu mãi qua action riêng"
+        },
+        {
+          "id": "AC-065",
+          "kind": "negative",
+          "given": "Sales không có conclude authority hoặc yêu cầu xóa nguồn trái kết luận",
+          "when": "gửi kết luận",
+          "then": "chặn phần sai, giữ case/nguồn và việc người đủ quyền xử lý"
+        },
+        {
+          "id": "AC-066",
+          "kind": "boundary",
+          "given": "callback lặp hoặc chỉ biết mốc nhập chưa biết giờ giao thực",
+          "when": "bổ sung nguồn vào cùng case",
+          "then": "không nhân case/tiền hoặc bịa giờ giao, còn thiếu nguồn thì pending"
+        }
+      ]
+    },
+    {
+      "id": "US-023",
+      "title": "Tiếp nhận yêu cầu mua đa kênh",
+      "roles": [
+        "Sales Staff",
+        "Store Manager"
+      ],
+      "story": {
+        "as_a": "a sales employee",
+        "want": "record a purchase request and verify any customer link",
+        "so_that": "keep the request traceable even before it becomes an order"
+      },
+      "vi": "Nhân viên ghi yêu cầu quầy/social, nguồn, thông tin thiếu và căn cứ liên kết khách; giữ cả ca không thành đơn.",
+      "fr": [
+        "FR-004",
+        "FR-005"
+      ],
+      "uc": [
+        "UC-015"
+      ],
+      "local_rules": [
+        {
+          "uc": "UC-015",
+          "number": 1
+        },
+        {
+          "uc": "UC-015",
+          "number": 2
+        },
+        {
+          "uc": "UC-015",
+          "number": 3
+        }
+      ],
+      "actions": [
+        "request.intake",
+        "profile.confirm_link"
+      ],
+      "entry": "Nguồn social nhập qua người, chưa integration tự động. Một ý định khác một tin nhắn, số dùng chung không tự gộp khách.",
+      "ui_scope": "Yêu cầu mua / hồ sơ liên quan",
+      "questions": [
+        "OQ-002",
+        "OQ-006",
+        "OQ-018"
+      ],
+      "criteria": [
+        {
+          "id": "AC-067",
+          "kind": "positive",
+          "given": "SIM-REQ mới thiếu địa chỉ nhưng có nguồn/kênh/người nhận",
+          "when": "tiếp nhận và ghi việc cần bổ sung",
+          "then": "request được giữ với phần thiếu và tham chiếu, chưa giả đã tạo đơn"
+        },
+        {
+          "id": "AC-068",
+          "kind": "negative",
+          "given": "nhân viên biết số dùng chung nhưng chưa có căn cứ liên kết",
+          "when": "gắn yêu cầu với profile khác",
+          "then": "không auto-merge hoặc mở dữ liệu ngoài scope"
+        },
+        {
+          "id": "AC-069",
+          "kind": "boundary",
+          "given": "nhiều tin nhắn cùng ý định và request gửi lại",
+          "when": "đối chiếu trước tạo mới",
+          "then": "không mặc định nhiều request hợp lệ; key khác nội dung phải giữ kiểm"
+        }
+      ]
+    },
+    {
+      "id": "US-024",
+      "title": "Bàn giao việc và người phụ trách",
+      "roles": [
+        "Sales Staff",
+        "Store Manager"
+      ],
+      "story": {
+        "as_a": "a sales employee",
+        "want": "hand over assigned work with its pending details",
+        "so_that": "let the next responsible person continue correctly"
+      },
+      "vi": "Nhân viên bàn giao việc/lý do/owner hiện hành khi đổi ca, không coi người tạo luôn là người đang xử lý.",
+      "fr": [
+        "FR-007",
+        "FR-004",
+        "FR-016"
+      ],
+      "uc": [
+        "UC-015"
+      ],
+      "local_rules": [
+        {
+          "uc": "UC-015",
+          "number": 1
+        },
+        {
+          "uc": "UC-015",
+          "number": 3
+        }
+      ],
+      "actions": [
+        "work.read_handoff",
+        "request.update_assigned"
+      ],
+      "entry": "FR-007 Should Have vẫn Core. Chỉ ghi bàn giao WorkItem thuộc request được giao qua request.update_assigned đúng field/mốc/bản; work.read_handoff chỉ đọc, không quyền tự giao/nâng authority. Có thể dùng bàn giao kiểm soát theo MVP.",
+      "ui_scope": "Hàng đợi việc / bàn giao ca",
+      "questions": [
+        "OQ-003",
+        "OQ-006"
+      ],
+      "criteria": [
+        {
+          "id": "AC-070",
+          "kind": "positive",
+          "given": "SIM-WORK do A tạo nhưng được giao hợp lệ cho B",
+          "when": "đọc và ghi nhận bàn giao theo nguồn",
+          "then": "B là người xử lý hiện hành, giữ A và phần thiếu/bước tiếp trong lịch sử"
+        },
+        {
+          "id": "AC-071",
+          "kind": "negative",
+          "given": "người không được giao việc hoặc suy quyền refund từ quyền queue",
+          "when": "yêu cầu mở việc/duyệt hoàn",
+          "then": "từ chối phạm vi sai và không tạo business authority"
+        },
+        {
+          "id": "AC-072",
+          "kind": "boundary",
+          "given": "không có người nhận/reviewer hợp lệ trong ca",
+          "when": "bàn giao",
+          "then": "giữ chờ/người chịu trách nhiệm/giới hạn, không đóng nghĩa vụ hoặc mượn account"
+        }
+      ]
+    },
+    {
+      "id": "US-025",
+      "title": "Xác nhận và xử lý đơn được giao",
+      "roles": [
+        "Sales Staff",
+        "Store Manager"
+      ],
+      "story": {
+        "as_a": "a sales operator",
+        "want": "process an assigned order using its current facts",
+        "so_that": "move it forward only when the required conditions hold"
+      },
+      "vi": "Order Ops/Sales xử lý đơn được giao theo bản/tiền/tồn/mốc giao và thẩm quyền.",
+      "fr": [
+        "FR-006",
+        "FR-014"
+      ],
+      "uc": [
+        "UC-015"
+      ],
+      "local_rules": [
+        {
+          "uc": "UC-015",
+          "number": 1
+        },
+        {
+          "uc": "UC-015",
+          "number": 2
+        },
+        {
+          "uc": "UC-015",
+          "number": 3
+        }
+      ],
+      "actions": [
+        "order.confirm_process"
+      ],
+      "entry": "ORD là subset Sales, không thêm role/headcount. Không tự đặt điều kiện chuyển state hoặc coi xử lý là paid.",
+      "ui_scope": "Danh sách đơn / xử lý đơn",
+      "questions": [
+        "OQ-002",
+        "OQ-003",
+        "OQ-004",
+        "OQ-006",
+        "OQ-013",
+        "OQ-020"
+      ],
+      "criteria": [
+        {
+          "id": "AC-073",
+          "kind": "positive",
+          "given": "SIM-ORDER có bản và nguồn tiền/tồn đủ cho hành động đã được phép",
+          "when": "người được giao xác nhận xử lý",
+          "then": "áp đúng hành động/bản, lưu lịch sử và phần việc còn trong tám state nguồn"
+        },
+        {
+          "id": "AC-074",
+          "kind": "negative",
+          "given": "khách/Sales chưa được cấp action hoặc Manager thiếu authority C",
+          "when": "gửi lệnh chuyển state",
+          "then": "server chặn phần trái quyền, không tự Completed/paid"
+        },
+        {
+          "id": "AC-075",
+          "kind": "boundary",
+          "given": "nguồn bàn giao bất định dù Shipping chưa ghi",
+          "when": "nhân viên tiếp tục xử lý",
+          "then": "giữ khả năng hàng đã ra shop, tra nguồn trước tác động nhả/giao hoặc đổi state"
+        }
+      ]
+    },
+    {
+      "id": "US-026",
+      "title": "Sửa đơn theo field và mốc",
+      "roles": [
+        "Sales Staff",
+        "Store Manager"
+      ],
+      "story": {
+        "as_a": "a sales operator",
+        "want": "correct permitted order fields with consent and version checks",
+        "so_that": "avoid changing agreed contents or downstream work silently"
+      },
+      "vi": "Nhân viên sửa đúng field/mốc/impact; phân biệt sửa lỗi thường lệ với thay SKU/giá/địa chỉ cần authority và consent.",
+      "fr": [
+        "FR-016"
+      ],
+      "uc": [
+        "UC-015"
+      ],
+      "local_rules": [
+        {
+          "uc": "UC-015",
+          "number": 2
+        },
+        {
+          "uc": "UC-015",
+          "number": 3
+        }
+      ],
+      "actions": [
+        "order.change_fields"
+      ],
+      "entry": "Field×mốc×impact phải có policy; chưa đủ quyền/reviewer thì chỉ đề nghị/chờ, không sửa lịch sử ngầm.",
+      "ui_scope": "Chi tiết đơn / sửa có kiểm soát",
+      "questions": [
+        "OQ-003",
+        "OQ-006"
+      ],
+      "criteria": [
+        {
+          "id": "AC-076",
+          "kind": "positive",
+          "given": "SIM-ORDER bảnv2 có thay đổi thường lệ được phép và consent cần thiết",
+          "when": "người được giao lưu đúng bản",
+          "then": "giữ trước/sau/lý do và cập nhật phần liên quan nhất quán, không đổi snapshot từ giá catalogue mới"
+        },
+        {
+          "id": "AC-077",
+          "kind": "negative",
+          "given": "Sales chưa có authority ngoại lệ giá hoặc sửa sau mốc được phép",
+          "when": "gửi cập nhật",
+          "then": "không áp thay đổi, giữ đề nghị/lý do đúng scope"
+        },
+        {
+          "id": "AC-078",
+          "kind": "boundary",
+          "given": "hai tab sửa hoặc đơn đang bàn giao khi bản cũ được gửi",
+          "when": "lưu",
+          "then": "không overwrite; tải/tra bản và mốc hiện hành để xét lại"
+        }
+      ]
+    },
+    {
+      "id": "US-027",
+      "title": "Soạn hàng theo đúng SKU",
+      "roles": [
+        "Warehouse Staff",
+        "Sales Staff",
+        "Store Manager"
+      ],
+      "story": {
+        "as_a": "a fulfillment employee",
+        "want": "prepare the exact SKU quantities for assigned orders",
+        "so_that": "avoid handing over a different variant"
+      },
+      "vi": "Kho/Sales soạn đúng dòng SKU và chỉ xem dữ liệu cần cho công việc; soạn xong chưa là giao.",
+      "fr": [
+        "FR-014",
+        "FR-028"
+      ],
+      "uc": [
+        "UC-016"
+      ],
+      "local_rules": [
+        {
+          "uc": "UC-016",
+          "number": 1
+        },
+        {
+          "uc": "UC-016",
+          "number": 3
+        }
+      ],
+      "actions": [
+        "fulfillment.pack",
+        "order.read_scope",
+        "event.record_fact"
+      ],
+      "entry": "Actor theo action/assignment/field, Manager C khi đủ authority; không raw profile/tài chính hoặc tự đổi mẫu thay thế.",
+      "ui_scope": "Việc soạn hàng",
+      "questions": [
+        "OQ-003",
+        "OQ-006",
+        "OQ-011",
+        "OQ-013",
+        "OQ-020"
+      ],
+      "criteria": [
+        {
+          "id": "AC-079",
+          "kind": "positive",
+          "given": "SIM-ORDER cần đen-M1 và người soạn được giao đúng phạm vi",
+          "when": "đối chiếu rồi ghi kết quả soạn",
+          "then": "ghi đúng SKU/lượng/mốc có nguồn, chưa coi là bàn giao hoặc COD về"
+        },
+        {
+          "id": "AC-080",
+          "kind": "negative",
+          "given": "Warehouse yêu cầu toàn bộ hồ sơ/tiền hoặc tự thay M bằng L",
+          "when": "gửi đọc/cập nhật",
+          "then": "không lộ field dư hay đổi SKU khi chưa consent/quyền"
+        },
+        {
+          "id": "AC-081",
+          "kind": "boundary",
+          "given": "phát hiện thiếu hàng hoặc nguồn/mốc chưa rõ",
+          "when": "soạn",
+          "then": "giữ lệch/người xử lý và chưa báo giao/xuất xong"
         }
       ]
     }

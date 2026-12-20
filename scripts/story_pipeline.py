@@ -1,4 +1,4 @@
-"""Validate/render core customer stories and canonical draft AC; documentation only."""
+"""Validate/render core customer and operational stories; documentation only."""
 import argparse
 import json
 from pathlib import Path
@@ -15,7 +15,14 @@ GOALS=['Đăng ký tài khoản khách','Đăng nhập đúng phạm vi','Đăng
        'Xác nhận thông tin cho lần mua','Đặt hàng với kết quả có thể tra','Chọn COD và hiểu nghĩa vụ tiền',
        'Thanh toán online mô phỏng','Đọc chính sách và liên hệ','Xem lịch sử đơn của mình',
        'Theo dõi một đơn đã chứng minh quyền','Gửi yêu cầu hủy và biết kết quả','Gửi và theo dõi yêu cầu trả hàng',
-       'Gửi đề nghị hoàn tiền từ case của mình','Phản ánh tranh lệch giao nhận']
+       'Gửi đề nghị hoàn tiền từ case của mình','Phản ánh tranh lệch giao nhận',
+       'Quản lý catalogue thực bán','Kiểm tra phản ánh giao nhận','Tiếp nhận yêu cầu mua đa kênh',
+       'Bàn giao việc và người phụ trách','Xác nhận và xử lý đơn được giao','Sửa đơn theo field và mốc',
+       'Soạn hàng theo đúng SKU','Bàn giao và ghi xuất một lần','Xét hủy và theo dõi chặn giao',
+       'Kiểm nhận và xét điều kiện trả','Duyệt đề nghị hoàn mô phỏng','Thực hiện và tra hoàn mô phỏng',
+       'Nhận kho và phân loại hàng','Kiểm kê và đề nghị điều chỉnh','Duyệt và áp điều chỉnh có căn cứ',
+       'Quản lý khuyến mãi và quota core','Ghi thu quầy và đối soát COD','Bán tại quầy bằng nguồn chung',
+       'Xem báo cáo và tra dòng nguồn','Quản trị nhân viên và tập quyền']
 
 
 def load_validate():
@@ -24,13 +31,14 @@ def load_validate():
     rows=requirements();by_id={r['Requirement_ID']:r for r in rows}
     uc={u['id']:u for u in json.loads((SPEC/'use-cases.json').read_text(encoding='utf-8'))['use_cases']}
     access={a['code']:a for a in load_access(rows)['actions']}
-    items=model['stories'];assert 1<=len(items)<=20
+    items=model['stories'];assert 20<=len(items)<=40
     assert [s['id'] for s in items]==[f'US-{i:03}' for i in range(1,len(items)+1)]
     all_ac=[]
     for i,s in enumerate(items):
         assert s['title']==GOALS[i]
         assert all(s[k] for k in ['roles','story','vi','fr','uc','local_rules','actions','entry','ui_scope','questions','criteria'])
-        assert set(s['roles'])<= {'Customer','Guest'} and len(set(s['roles']))==len(s['roles'])
+        allowed={'Customer','Guest'} if i<20 else {'Admin','Store Manager','Sales Staff','Warehouse Staff'}
+        assert set(s['roles'])<=allowed and len(set(s['roles']))==len(s['roles'])
         assert set(s['story'])=={'as_a','want','so_that'} and all(s['story'].values())
         assert len(set(s['fr']))==len(s['fr'])
         assert all(by_id[r]['Classification']=='FR' and by_id[r]['Release_Scope']=='Core' for r in s['fr'])
@@ -51,6 +59,8 @@ def load_validate():
             assert set(a)=={'id','kind','given','when','then'} and all(a.values())
             all_ac.append(a['id'])
     assert all_ac==[f'AC-{i:03}' for i in range(1,len(items)*3+1)]
+    if len(items)==40:
+        assert {r for s in items for r in s['fr']}=={r['Requirement_ID'] for r in rows if r['Classification']=='FR' and r['Release_Scope']=='Core'}
     return model,uc
 
 
@@ -64,14 +74,16 @@ def rule_refs(s,uc,prefix):
 
 def render_story(s,uc):
     n=int(s['id'][3:]);role=', '.join(s['roles']);statement=s['story']
+    scope='Guest conditional theo policy' if n<=20 else 'scope và ô C theo capability/policy'
+    permission_note='Chỉ own/public/đúng action; ô C thiếu điều kiện thì deny/chờ. Customer/Guest không tự quyền staff/Admin.' if n<=20 else 'Theo từng action/object/field/mốc; request khác approve/execute. Ô C thiếu authority/policy/reviewer thì deny/chờ; Admin technical không tự quyền nghiệp vụ.'
     return f'''# {s['id']} — {s['title']}
 
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-SPEC-{38+n:03} |
-| Phần / ngày | P04-05 / 2026-12-20 |
+| Phần / ngày | {'P04-05' if n<=20 else 'P04-06'} / 2026-12-20 |
 | Trạng thái | Draft/Proposed; mô phỏng phục vụ học tập |
-| Vai trò / release | {role} / Core theo FR; Guest conditional theo policy |
+| Vai trò / release | {role} / Core theo FR; {scope} |
 | Implementation / Product Test Result | Not Started / Not Run |
 
 **As a** {statement['as_a'].removeprefix('a ')}, **I want** to {statement['want']}, **so that** I can {statement['so_that']}.
@@ -88,7 +100,7 @@ def render_story(s,uc):
 
 **BRL:** Planned — chưa có catalogue BRL canonical; căn cứ hiện có: {rule_refs(s,uc,'../')}
 
-**Permission actions:** {', '.join(f'[{a}](../ROLE_PERMISSION_MATRIX.md#action-{a.replace(".","-")})' for a in s['actions'])}. Chỉ own/public/đúng action; ô C thiếu điều kiện thì deny/chờ. Customer/Guest không tự quyền staff/Admin.
+**Permission actions:** {', '.join(f'[{a}](../ROLE_PERMISSION_MATRIX.md#action-{a.replace(".","-")})' for a in s['actions'])}. {permission_note}
 
 **AC canonical:** {', '.join(f'[{a["id"]} — {a["kind"]}](../ACCEPTANCE_CRITERIA.md#{a["id"].lower()})' for a in s['criteria'])}. Gherkin đặt ở nguồn chung để tránh hai bản cạnh tranh; chưa chạy test.
 
@@ -102,14 +114,14 @@ def render_ac(model,uc):
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-SPEC-037 |
-| Phần / ngày | P04-05 / 2026-12-20 |
+| Phần / ngày | P04-05/06 / 2026-12-20 |
 | Trạng thái | Draft/Proposed; mô phỏng phục vụ học tập |
-| AC đã cấp | AC-001…{items[-1]['criteria'][-1]['id']}; {len(items)*3} tiêu chí cho {len(items)}/20 stories |
+| AC đã cấp | AC-001…{items[-1]['criteria'][-1]['id']}; {len(items)*3} tiêu chí cho {len(items)}/40 stories |
 | Implementation / Product Test Result | Not Started / Not Run |
 
 Nguồn chỉnh sửa: [web-core-stories.json](web-core-stories.json), sinh/kiểm bằng [story_pipeline.py](../../scripts/story_pipeline.py). Mỗi AC một ID duy nhất toàn dự án. Scenario trong UC là minh họa cục bộ, không tự trở thành AC khác hoặc được cộng vào số AC ở đây. Khi P04-06 thêm AC phải tiếp tục sau ID cuối hiện có, không đánh lại từ001.
 
-Đầu vào: [27 UC](use-cases/README.md), [SRS](SRS.md), [FRD](FRD.md), [quyền](ROLE_PERMISSION_MATRIX.md), [catalogue](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md). Chỉ Customer/Guest và FR core; không wishlist/review/NCC/cảnh báo/notification tự động hoặc workflow đổi size đầy đủ. Tiền/carrier mock, không giao dịch thật.
+Đầu vào: [27 UC](use-cases/README.md), [SRS](SRS.md), [FRD](FRD.md), [quyền](ROLE_PERMISSION_MATRIX.md), [catalogue](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md). US-001…020 Customer/Guest, US-021…040 vận hành với role đúng matrix; chỉ FR core, không mở wishlist/review/NCC/cảnh báo/notification tự động hoặc workflow đổi size đầy đủ. Tiền/carrier mock, không giao dịch thật. AC-001…060 giữ nguyên từ P04-05; các ID tiếp theo nối liên tục.
 
 Given có điều kiện policy/authority/proof đã chốt là điều kiện cho ca tương lai, chưa xác nhận OQ đã đóng. Thiếu điều kiện thì chờ/từ chối, không tự chọn OTP/provider/TTL/hạn mức/phí/rounding/thời hạn hoặc SLA. Các ca dưới đây là acceptance dự thảo, không kết quả test, sign-off hoặc baseline. BRL canonical vẫn Planned; căn cứ quy tắc chỉ rõ tại từng story. Screen/API/TC/RTM chi tiết còn Planned.
 
@@ -134,20 +146,20 @@ Given có điều kiện policy/authority/proof đã chốt là điều kiện c
 
 
 def render_index(model):
-    items=model['stories'];text=f'''# MODEVA — User Stories khách hàng cho web core
+    items=model['stories'];text=f'''# MODEVA — User Stories web core: khách và vận hành
 
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-SPEC-038 |
-| Phần / ngày | P04-05 / 2026-12-20 |
+| Phần / ngày | P04-05/06 / 2026-12-20 |
 | Trạng thái | Draft/Proposed; mô phỏng phục vụ học tập |
-| Hiện có | {len(items)}/20 stories, {len(items)*3} AC canonical dự thảo |
+| Hiện có | {len(items)}/40 stories, {len(items)*3} AC canonical dự thảo |
 
 [AC Gherkin chung](../ACCEPTANCE_CRITERIA.md) · [UC](../use-cases/README.md) · [Nguồn JSON](../web-core-stories.json).
 
-Tập trung hành trình khách để chuẩn bị thiết kế web: tài khoản → tìm/chọn hàng → giỏ/giá → thông tin/xác nhận đơn → tiền mock/COD → lịch sử/theo dõi → yêu cầu hậu mãi. Public/Guest không tự quyền account/đơn; action conditional thiếu proof/policy thì deny/chờ. Gợi ý điểm chạm là đầu vào thiết kế, chưa UI/code/Screen ID. Không nhận làm đủ31 FR vận hành hoặc40 stories toàn Phase4.
+Tập trung web core:20 stories khách và20 stories vận hành/quản trị, FR được nối theo nhu cầu thật. Public/Guest chỉ own/public; staff theo scope, Admin technical tách quyền kinh doanh. Gợi ý điểm chạm là đầu vào thiết kế, chưa UI/code/Screen ID hoặc scope đã duyệt. Backlog và phụ thuộc được lập riêng tại P04-06; số story không là số feature/effort.
 
-BRL canonical chưa có: từng story dẫn đúng rule cục bộ trong UC và ghi Planned, không cấp BRL giả. AC-001 trở đi là ID toàn cục có thật; scenario cũ trong UC không được đánh số lại thành AC. P04-06 tiếp tục US-021/AC sau ID cuối hiện có. Wishlist/NCC/cảnh báo/review/notification và đổi size đầy đủ sau core tiếp tục giữ ở nguồn, chưa mở trong lượt này.
+BRL canonical chưa có: từng story dẫn đúng rule UC/Rn và ghi Planned, không cấp BRL giả. AC là ID toàn cục, giữ60 AC đầu; scenario cũ UC không được đánh số lại thành AC. Chỉ cấp40 stories/120 AC khi đã đủ file; ID mới sau đó tiếp US-041/AC-121. Các FR ngoài core giữ ở nguồn, chưa triển khai trong lượt này.
 
 | Story | Vai trò | FR | UC | Điểm chạm đề xuất |
 |---|---|---|---|---|
@@ -167,7 +179,7 @@ def main():
         text=text.rstrip()+'\n'
         if a.write:path.write_text(text,encoding='utf-8')
         else:assert path.read_text(encoding='utf-8')==text,str(path)
-    print(f"Passed: {len(model['stories'])} ordered customer/core stories,{len(model['stories'])*3} unique global AC, positive/negative/boundary, FR/UC/rule/action/OQ references and matching views. Product tests Not Run.")
+    print(f"Passed: {len(model['stories'])} ordered core stories,{len(model['stories'])*3} unique global AC, scoped roles, FR/UC/rule/action/OQ and matching views. Product tests Not Run.")
 
 
 if __name__=='__main__':main()

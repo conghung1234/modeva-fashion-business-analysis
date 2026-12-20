@@ -1,6 +1,6 @@
 # Tiến độ MODEVA
 
-Ngày cập nhật: 2026-12-20. **P04-05 đủ20 stories khách core/60 AC canonical dự thảo**, xem [review](docs/project-control/REVIEW_P04_05.md). A3cf8bb7/Bfdbdcaf/Cb4ba947 đã kiểm/push, main local-remote khớp; D review/README/tracking/proofread renderer commit sau kiểm. Có trace19 FR/17 UC, BRL Planned với UC/Rn thật; chưa P04-06/code/UI triển khai.
+Ngày cập nhật: 2026-12-20. **P04-06 đang thực hiện**: nhóm A US-021…027/AC-061…081 catalogue/phản ánh/request/owner/xử lý/sửa/soạn đã kiểm trước push. Còn028…040 và backlog/bàn giao;20 stories/60 AC khách giữ nguyên, chưa P04-07/code.
 
 ## P04-05 — Điểm bàn giao mới nhất
 

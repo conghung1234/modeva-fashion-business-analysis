@@ -180,7 +180,8 @@ Nguồn nghiệp vụ và toàn bộ tình huống dưới đây **mô phỏng**
     if criteria:
         text += '**AC canonical liên quan:** '+', '.join(f'[{aid}](../ACCEPTANCE_CRITERIA.md#{aid.lower()})' for aid in criteria)+'.\n\n'
         text += '**User Stories liên quan:** '+', '.join(f'[{sid}](../user-stories/{sid}.md)' for sid in stories)+'.\n\n'
-        text += 'Ba scenario cục bộ dưới đây giữ để đọc UC, không là AC mới hoặc kết quả test. AC ở P04-05 chỉ phần khách hàng liên quan, chưa thay toàn bộ tiêu chí vận hành. Screen/API/TC/Implementation chi tiết còn Planned.\n\n'
+        scope_note='AC đã cấp gồm phần khách/vận hành liên quan, chưa là toàn bộ thiết kế TC hoặc kết quả test.' if any(int(sid[3:])>20 for sid in stories) else 'AC ở P04-05 chỉ phần khách hàng liên quan, chưa thay toàn bộ tiêu chí vận hành.'
+        text += 'Ba scenario cục bộ dưới đây giữ để đọc UC, không là AC mới hoặc kết quả test. '+scope_note+' Screen/API/TC/Implementation chi tiết còn Planned.\n\n'
     else:
         text += '**AC canonical cho phạm vi UC này: Planned.** Ba scenario dưới đây có expected behavior để review, không cấp AC-NNN/TC-NNN hoặc ghi test Passed. US/Screen/API/TC/Implementation chi tiết còn Planned.\n\n'
     for a in u['acceptance']:

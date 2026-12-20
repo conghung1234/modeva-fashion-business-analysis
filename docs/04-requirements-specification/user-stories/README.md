@@ -1,17 +1,17 @@
-# MODEVA — User Stories khách hàng cho web core
+# MODEVA — User Stories web core: khách và vận hành
 
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-SPEC-038 |
-| Phần / ngày | P04-05 / 2026-12-20 |
+| Phần / ngày | P04-05/06 / 2026-12-20 |
 | Trạng thái | Draft/Proposed; mô phỏng phục vụ học tập |
-| Hiện có | 20/20 stories, 60 AC canonical dự thảo |
+| Hiện có | 27/40 stories, 81 AC canonical dự thảo |
 
 [AC Gherkin chung](../ACCEPTANCE_CRITERIA.md) · [UC](../use-cases/README.md) · [Nguồn JSON](../web-core-stories.json).
 
-Tập trung hành trình khách để chuẩn bị thiết kế web: tài khoản → tìm/chọn hàng → giỏ/giá → thông tin/xác nhận đơn → tiền mock/COD → lịch sử/theo dõi → yêu cầu hậu mãi. Public/Guest không tự quyền account/đơn; action conditional thiếu proof/policy thì deny/chờ. Gợi ý điểm chạm là đầu vào thiết kế, chưa UI/code/Screen ID. Không nhận làm đủ31 FR vận hành hoặc40 stories toàn Phase4.
+Tập trung web core:20 stories khách và20 stories vận hành/quản trị, FR được nối theo nhu cầu thật. Public/Guest chỉ own/public; staff theo scope, Admin technical tách quyền kinh doanh. Gợi ý điểm chạm là đầu vào thiết kế, chưa UI/code/Screen ID hoặc scope đã duyệt. Backlog và phụ thuộc được lập riêng tại P04-06; số story không là số feature/effort.
 
-BRL canonical chưa có: từng story dẫn đúng rule cục bộ trong UC và ghi Planned, không cấp BRL giả. AC-001 trở đi là ID toàn cục có thật; scenario cũ trong UC không được đánh số lại thành AC. P04-06 tiếp tục US-021/AC sau ID cuối hiện có. Wishlist/NCC/cảnh báo/review/notification và đổi size đầy đủ sau core tiếp tục giữ ở nguồn, chưa mở trong lượt này.
+BRL canonical chưa có: từng story dẫn đúng rule UC/Rn và ghi Planned, không cấp BRL giả. AC là ID toàn cục, giữ60 AC đầu; scenario cũ UC không được đánh số lại thành AC. Chỉ cấp40 stories/120 AC khi đã đủ file; ID mới sau đó tiếp US-041/AC-121. Các FR ngoài core giữ ở nguồn, chưa triển khai trong lượt này.
 
 | Story | Vai trò | FR | UC | Điểm chạm đề xuất |
 |---|---|---|---|---|
@@ -35,3 +35,10 @@ BRL canonical chưa có: từng story dẫn đúng rule cục bộ trong UC và 
 | [US-018 — Gửi và theo dõi yêu cầu trả hàng](US-018.md) | Customer, Guest | FR-020 | UC-018 | Hậu mãi / case trả hàng |
 | [US-019 — Gửi đề nghị hoàn tiền từ case của mình](US-019.md) | Customer, Guest | FR-022 | UC-018, UC-019 | Hậu mãi / đề nghị hoàn |
 | [US-020 — Phản ánh tranh lệch giao nhận](US-020.md) | Customer, Guest | FR-032, FR-028 | UC-027 | Chi tiết đơn / phản ánh giao nhận |
+| [US-021 — Quản lý catalogue thực bán](US-021.md) | Store Manager, Warehouse Staff | FR-001, FR-031 | UC-014 | Quản trị sản phẩm / nội dung công bố |
+| [US-022 — Kiểm tra phản ánh giao nhận](US-022.md) | Sales Staff, Store Manager | FR-032, FR-028 | UC-027 | Vận hành / phản ánh giao nhận |
+| [US-023 — Tiếp nhận yêu cầu mua đa kênh](US-023.md) | Sales Staff, Store Manager | FR-004, FR-005 | UC-015 | Yêu cầu mua / hồ sơ liên quan |
+| [US-024 — Bàn giao việc và người phụ trách](US-024.md) | Sales Staff, Store Manager | FR-007, FR-004, FR-016 | UC-015 | Hàng đợi việc / bàn giao ca |
+| [US-025 — Xác nhận và xử lý đơn được giao](US-025.md) | Sales Staff, Store Manager | FR-006, FR-014 | UC-015 | Danh sách đơn / xử lý đơn |
+| [US-026 — Sửa đơn theo field và mốc](US-026.md) | Sales Staff, Store Manager | FR-016 | UC-015 | Chi tiết đơn / sửa có kiểm soát |
+| [US-027 — Soạn hàng theo đúng SKU](US-027.md) | Warehouse Staff, Sales Staff, Store Manager | FR-014, FR-028 | UC-016 | Việc soạn hàng |
