@@ -1,0 +1,547 @@
+{
+  "evidence_type": "Simulated",
+  "status": "Draft-Proposed",
+  "uc": "UC-007",
+  "fr": [
+    "FR-002",
+    "FR-003"
+  ],
+  "title": "MODEVA — Activity UC-007: Xem chi tiết và chọn biến thể",
+  "lanes": [
+    "Khách vãng lai",
+    "Hệ thống MODEVA"
+  ],
+  "size": [
+    1900,
+    2200
+  ],
+  "nodes": [
+    {
+      "id": "start",
+      "kind": "start",
+      "lane": 0,
+      "at": [
+        500,
+        250
+      ],
+      "label": []
+    },
+    {
+      "id": "open",
+      "kind": "action",
+      "lane": 0,
+      "at": [
+        500,
+        350
+      ],
+      "label": [
+        "Chọn Xem chi tiết và chọn biến thể"
+      ],
+      "box": [
+        600,
+        112
+      ]
+    },
+    {
+      "id": "check",
+      "kind": "action",
+      "lane": 1,
+      "at": [
+        1400,
+        350
+      ],
+      "label": [
+        "Đọc đúng nguồn/quyền/scope; SKU thực bán;",
+        "công khai đúng phạm vi"
+      ],
+      "box": [
+        600,
+        112
+      ]
+    },
+    {
+      "id": "allowed",
+      "kind": "decision",
+      "lane": 1,
+      "at": [
+        1400,
+        530
+      ],
+      "label": [
+        "Đủ điều kiện?"
+      ]
+    },
+    {
+      "id": "input",
+      "kind": "action",
+      "lane": 0,
+      "at": [
+        500,
+        750
+      ],
+      "label": [
+        "Nhập/chọn và xác nhận đúng nội dung; dữ liệu",
+        "mô phỏng"
+      ],
+      "box": [
+        600,
+        112
+      ]
+    },
+    {
+      "id": "apply",
+      "kind": "action",
+      "lane": 1,
+      "at": [
+        1400,
+        750
+      ],
+      "label": [
+        "Đọc size/màu/availability có mốc"
+      ],
+      "box": [
+        600,
+        112
+      ]
+    },
+    {
+      "id": "result",
+      "kind": "decision",
+      "lane": 1,
+      "at": [
+        1400,
+        950
+      ],
+      "label": [
+        "Kết quả thao tác?"
+      ]
+    },
+    {
+      "id": "reject_merge",
+      "kind": "merge",
+      "lane": 1,
+      "at": [
+        1040,
+        1200
+      ],
+      "label": []
+    },
+    {
+      "id": "rejected",
+      "kind": "action",
+      "lane": 1,
+      "at": [
+        1400,
+        1200
+      ],
+      "label": [
+        "Trả lý do từ chối/cần bổ sung; không tác",
+        "động mới khi chưa đủ căn cứ"
+      ],
+      "box": [
+        600,
+        112
+      ]
+    },
+    {
+      "id": "known",
+      "kind": "action",
+      "lane": 1,
+      "at": [
+        1400,
+        1450
+      ],
+      "label": [
+        "Chọn đúng SKU, chưa được giữ hàng"
+      ],
+      "box": [
+        600,
+        112
+      ]
+    },
+    {
+      "id": "pending",
+      "kind": "action",
+      "lane": 1,
+      "at": [
+        1400,
+        1700
+      ],
+      "label": [
+        "Giữ tham chiếu; tra cùng phạm vi/ý định.",
+        "Chưa rõ khác thất bại hoặc0"
+      ],
+      "box": [
+        600,
+        112
+      ]
+    },
+    {
+      "id": "finish_merge",
+      "kind": "merge",
+      "lane": 1,
+      "at": [
+        1740,
+        1970
+      ],
+      "label": []
+    },
+    {
+      "id": "finish",
+      "kind": "final",
+      "lane": 1,
+      "at": [
+        1740,
+        2090
+      ],
+      "label": []
+    }
+  ],
+  "edges": [
+    {
+      "source": "start",
+      "target": "open",
+      "points": [
+        [
+          500,
+          263
+        ],
+        [
+          500,
+          294
+        ]
+      ],
+      "guard": "",
+      "label_at": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "open",
+      "target": "check",
+      "points": [
+        [
+          800,
+          350
+        ],
+        [
+          1100,
+          350
+        ]
+      ],
+      "guard": "",
+      "label_at": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "check",
+      "target": "allowed",
+      "points": [
+        [
+          1400,
+          420
+        ],
+        [
+          1400,
+          486
+        ]
+      ],
+      "guard": "",
+      "label_at": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "allowed",
+      "target": "input",
+      "points": [
+        [
+          1400,
+          574
+        ],
+        [
+          1400,
+          600
+        ],
+        [
+          500,
+          600
+        ],
+        [
+          500,
+          694
+        ]
+      ],
+      "guard": "Có",
+      "label_at": [
+        1110,
+        570
+      ]
+    },
+    {
+      "source": "allowed",
+      "target": "reject_merge",
+      "points": [
+        [
+          1356,
+          530
+        ],
+        [
+          1020,
+          530
+        ],
+        [
+          1020,
+          1200
+        ],
+        [
+          1022,
+          1200
+        ]
+      ],
+      "guard": "Không / thiếu policy",
+      "label_at": [
+        1140,
+        495
+      ]
+    },
+    {
+      "source": "input",
+      "target": "apply",
+      "points": [
+        [
+          800,
+          750
+        ],
+        [
+          1100,
+          750
+        ]
+      ],
+      "guard": "",
+      "label_at": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "apply",
+      "target": "result",
+      "points": [
+        [
+          1400,
+          820
+        ],
+        [
+          1400,
+          906
+        ]
+      ],
+      "guard": "",
+      "label_at": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "result",
+      "target": "known",
+      "points": [
+        [
+          1444,
+          950
+        ],
+        [
+          1760,
+          950
+        ],
+        [
+          1760,
+          1450
+        ],
+        [
+          1700,
+          1450
+        ]
+      ],
+      "guard": "Đã biết",
+      "label_at": [
+        1640,
+        910
+      ]
+    },
+    {
+      "source": "result",
+      "target": "reject_merge",
+      "points": [
+        [
+          1400,
+          994
+        ],
+        [
+          1400,
+          1080
+        ],
+        [
+          1040,
+          1080
+        ],
+        [
+          1040,
+          1182
+        ]
+      ],
+      "guard": "Từ chối",
+      "label_at": [
+        1230,
+        1050
+      ]
+    },
+    {
+      "source": "result",
+      "target": "pending",
+      "points": [
+        [
+          1356,
+          950
+        ],
+        [
+          1080,
+          950
+        ],
+        [
+          1080,
+          1700
+        ],
+        [
+          1100,
+          1700
+        ]
+      ],
+      "guard": "Chưa rõ",
+      "label_at": [
+        1150,
+        915
+      ]
+    },
+    {
+      "source": "reject_merge",
+      "target": "rejected",
+      "points": [
+        [
+          1058,
+          1200
+        ],
+        [
+          1100,
+          1200
+        ]
+      ],
+      "guard": "",
+      "label_at": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "rejected",
+      "target": "finish_merge",
+      "points": [
+        [
+          1700,
+          1200
+        ],
+        [
+          1820,
+          1200
+        ],
+        [
+          1820,
+          1970
+        ],
+        [
+          1758,
+          1970
+        ]
+      ],
+      "guard": "",
+      "label_at": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "known",
+      "target": "finish_merge",
+      "points": [
+        [
+          1700,
+          1450
+        ],
+        [
+          1780,
+          1450
+        ],
+        [
+          1780,
+          1970
+        ],
+        [
+          1758,
+          1970
+        ]
+      ],
+      "guard": "",
+      "label_at": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "pending",
+      "target": "finish_merge",
+      "points": [
+        [
+          1700,
+          1700
+        ],
+        [
+          1740,
+          1700
+        ],
+        [
+          1740,
+          1952
+        ]
+      ],
+      "guard": "",
+      "label_at": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "finish_merge",
+      "target": "finish",
+      "points": [
+        [
+          1740,
+          1988
+        ],
+        [
+          1740,
+          2073
+        ]
+      ],
+      "guard": "",
+      "label_at": [
+        0,
+        0
+      ]
+    }
+  ]
+}

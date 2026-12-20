@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1900" height="2200" viewBox="0 0 1900 2200"><title>MODEVA — Activity UC-011: Thanh toán online mô phỏng</title><rect width="1900" height="2200" fill="white"/>
+<text x="950" y="40.0" font-family="Segoe UI,sans-serif" font-size="28" font-weight="700" text-anchor="middle" dominant-baseline="central">MODEVA — Activity UC-011: Thanh toán online mô phỏng</text>
+<text x="950" y="85.0" font-family="Segoe UI,sans-serif" font-size="21" font-weight="400" text-anchor="middle" dominant-baseline="central">UC-011 · MÔ PHỎNG / Proposed · đúng1 kết thúc ở System · chưa chạy web</text>
+<rect x="50.0" y="140.0" width="1800" height="2020" rx="0" fill="white" stroke="black" stroke-width="2"/>
+<polyline points="950,140 950,2160" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="50,195 1850,195" fill="none" stroke="black" stroke-width="2"/>
+<text x="500" y="167.0" font-family="Segoe UI,sans-serif" font-size="23" font-weight="700" text-anchor="middle" dominant-baseline="central">Khách hàng</text>
+<text x="1400" y="167.0" font-family="Segoe UI,sans-serif" font-size="23" font-weight="700" text-anchor="middle" dominant-baseline="central">Hệ thống MODEVA</text>
+<polyline points="500,263 500,294" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="493,280 500,294 507,280" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="800,350 1100,350" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="1086,357 1100,350 1086,343" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="1400,420 1400,486" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="1393,472 1400,486 1407,472" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="1400,574 1400,600 500,600 500,694" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="493,680 500,694 507,680" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="1356,530 1020,530 1020,1200 1022,1200" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="1008,1207 1022,1200 1008,1193" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="800,750 1100,750" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="1086,757 1100,750 1086,743" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="1400,820 1400,906" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="1393,892 1400,906 1407,892" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="1444,950 1760,950 1760,1450 1700,1450" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="1714,1443 1700,1450 1714,1457" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="1400,994 1400,1080 1040,1080 1040,1182" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="1033,1168 1040,1182 1047,1168" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="1356,950 1080,950 1080,1700 1100,1700" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="1086,1707 1100,1700 1086,1693" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="1058,1200 1100,1200" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="1086,1207 1100,1200 1086,1193" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="1700,1200 1820,1200 1820,1970 1758,1970" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="1772,1963 1758,1970 1772,1977" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="1700,1450 1780,1450 1780,1970 1758,1970" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="1772,1963 1758,1970 1772,1977" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="1700,1700 1740,1700 1740,1952" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="1733,1938 1740,1952 1747,1938" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="1740,1988 1740,2073" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="1733,2059 1740,2073 1747,2059" fill="none" stroke="black" stroke-width="2"/>
+<g data-node="start" data-kind="start" data-lane="0">
+<ellipse cx="500" cy="250" rx="13.0" ry="13.0" fill="black" stroke="black" stroke-width="2"/>
+</g>
+<g data-node="open" data-kind="action" data-lane="0">
+<rect x="200.0" y="294.0" width="600" height="112" rx="22" fill="#7dd3ee" stroke="black" stroke-width="2"/>
+<text x="500" y="350.0" font-family="Segoe UI,sans-serif" font-size="21" font-weight="400" text-anchor="middle" dominant-baseline="central">Chọn Thanh toán online mô phỏng</text>
+</g>
+<g data-node="check" data-kind="action" data-lane="1">
+<rect x="1100.0" y="294.0" width="600" height="112" rx="22" fill="#7dd3ee" stroke="black" stroke-width="2"/>
+<text x="1400" y="336.0" font-family="Segoe UI,sans-serif" font-size="21" font-weight="400" text-anchor="middle" dominant-baseline="central">Đọc đúng nguồn/quyền/scope; Đúng own</text>
+<text x="1400" y="364.0" font-family="Segoe UI,sans-serif" font-size="21" font-weight="400" text-anchor="middle" dominant-baseline="central">order/amount/nghĩa vụ/policy</text>
+</g>
+<g data-node="allowed" data-kind="decision" data-lane="1">
+<polygon points="1400,486 1444,530 1400,574 1356,530" fill="#7dd3ee" stroke="black" stroke-width="2"/>
+<rect x="1528.0" y="441.0" width="128.0" height="26" fill="white"/>
+<text x="1592" y="454.0" font-family="Segoe UI,sans-serif" font-size="20" font-weight="400" text-anchor="middle" dominant-baseline="central">Đủ điều kiện?</text>
+</g>
+<g data-node="input" data-kind="action" data-lane="0">
+<rect x="200.0" y="694.0" width="600" height="112" rx="22" fill="#7dd3ee" stroke="black" stroke-width="2"/>
+<text x="500" y="736.0" font-family="Segoe UI,sans-serif" font-size="21" font-weight="400" text-anchor="middle" dominant-baseline="central">Nhập/chọn và xác nhận đúng nội dung; dữ liệu</text>
+<text x="500" y="764.0" font-family="Segoe UI,sans-serif" font-size="21" font-weight="400" text-anchor="middle" dominant-baseline="central">mô phỏng</text>
+</g>
+<g data-node="apply" data-kind="action" data-lane="1">
+<rect x="1100.0" y="694.0" width="600" height="112" rx="22" fill="#7dd3ee" stroke="black" stroke-width="2"/>
+<text x="1400" y="750.0" font-family="Segoe UI,sans-serif" font-size="21" font-weight="400" text-anchor="middle" dominant-baseline="central">Lưu intent; gọi mock chỉ sau commit</text>
+</g>
+<g data-node="result" data-kind="decision" data-lane="1">
+<polygon points="1400,906 1444,950 1400,994 1356,950" fill="#7dd3ee" stroke="black" stroke-width="2"/>
+<rect x="1511.0" y="861.0" width="162.0" height="26" fill="white"/>
+<text x="1592" y="874.0" font-family="Segoe UI,sans-serif" font-size="20" font-weight="400" text-anchor="middle" dominant-baseline="central">Kết quả thao tác?</text>
+</g>
+<g data-node="reject_merge" data-kind="merge" data-lane="1">
+<polygon points="1040,1182 1058,1200 1040,1218 1022,1200" fill="#7dd3ee" stroke="black" stroke-width="2"/>
+</g>
+<g data-node="rejected" data-kind="action" data-lane="1">
+<rect x="1100.0" y="1144.0" width="600" height="112" rx="22" fill="#7dd3ee" stroke="black" stroke-width="2"/>
+<text x="1400" y="1186.0" font-family="Segoe UI,sans-serif" font-size="21" font-weight="400" text-anchor="middle" dominant-baseline="central">Trả lý do từ chối/cần bổ sung; không tác</text>
+<text x="1400" y="1214.0" font-family="Segoe UI,sans-serif" font-size="21" font-weight="400" text-anchor="middle" dominant-baseline="central">động mới khi chưa đủ căn cứ</text>
+</g>
+<g data-node="known" data-kind="action" data-lane="1">
+<rect x="1100.0" y="1394.0" width="600" height="112" rx="22" fill="#7dd3ee" stroke="black" stroke-width="2"/>
+<text x="1400" y="1450.0" font-family="Segoe UI,sans-serif" font-size="21" font-weight="400" text-anchor="middle" dominant-baseline="central">Nguồn và posting tách, không browser-paid</text>
+</g>
+<g data-node="pending" data-kind="action" data-lane="1">
+<rect x="1100.0" y="1644.0" width="600" height="112" rx="22" fill="#7dd3ee" stroke="black" stroke-width="2"/>
+<text x="1400" y="1686.0" font-family="Segoe UI,sans-serif" font-size="21" font-weight="400" text-anchor="middle" dominant-baseline="central">Giữ tham chiếu; tra cùng phạm vi/ý định.</text>
+<text x="1400" y="1714.0" font-family="Segoe UI,sans-serif" font-size="21" font-weight="400" text-anchor="middle" dominant-baseline="central">Chưa rõ khác thất bại hoặc0</text>
+</g>
+<g data-node="finish_merge" data-kind="merge" data-lane="1">
+<polygon points="1740,1952 1758,1970 1740,1988 1722,1970" fill="#7dd3ee" stroke="black" stroke-width="2"/>
+</g>
+<g data-node="finish" data-kind="final" data-lane="1">
+<ellipse cx="1740" cy="2090" rx="17.0" ry="17.0" fill="white" stroke="black" stroke-width="2"/>
+<ellipse cx="1740" cy="2090" rx="10.5" ry="10.5" fill="black" stroke="black" stroke-width="2"/>
+</g>
+<rect x="1087.5" y="557.5" width="45.0" height="25" fill="white"/>
+<text x="1110" y="570.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">[Có]</text>
+<rect x="1044.0" y="482.5" width="192.0" height="25" fill="white"/>
+<text x="1140" y="495.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">[Không / thiếu policy]</text>
+<rect x="1596.5" y="897.5" width="87.0" height="25" fill="white"/>
+<text x="1640" y="910.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">[Đã chốt]</text>
+<rect x="1188.0" y="1037.5" width="84.0" height="25" fill="white"/>
+<text x="1230" y="1050.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">[Từ chối]</text>
+<rect x="1105.5" y="902.5" width="89.0" height="25" fill="white"/>
+<text x="1150" y="915.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">[Chưa rõ]</text>
+<text x="950" y="2183.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">Kết thúc lượt tương tác; việc chờ/nghĩa vụ nghiệp vụ có thể vẫn còn. Không tự nhận đã thành công.</text>
+</svg>

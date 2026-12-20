@@ -15,6 +15,7 @@ def load_validate():
     assert m['lanes']==['Khách mua (Customer/Guest hợp lệ)','Hệ thống MODEVA']
     nodes={n['id']:n for n in m['nodes']};assert len(nodes)==len(m['nodes'])
     assert sum(n['kind']=='start' for n in nodes.values())==1
+    assert sum(n['kind']=='final' for n in nodes.values())==1,'Exactly one Activity final required'
     assert all(n['lane']==1 for n in nodes.values() if n['kind']=='final'),'All final/stop nodes must be in System per user correction'
     for n in nodes.values():
         assert n['lane'] in {0,1} and n['kind'] in {'start','final','action','decision','merge'}
@@ -40,6 +41,9 @@ def load_validate():
 
 
 def generate(m):
+    if 'title' in m:
+        from activity_canvas import generate as draw_single_final
+        return draw_single_final(m)
     c=Canvas(1900,2240,'Activity MODEVA checkout - mô phỏng Draft/Proposed')
     c.text(950,40,'MODEVA — Activity: Checkout và xác nhận đặt hàng',29,True)
     c.text(950,87,'UC-010 · Mô phỏng / Draft-Proposed · sơ đồ theo mẫu swimlane người dùng gửi',22)

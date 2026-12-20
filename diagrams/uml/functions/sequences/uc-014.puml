@@ -1,0 +1,70 @@
+@startuml
+hide footbox
+skinparam monochrome true
+skinparam shadowing false
+title MODEVA — Quản lý sản phẩm và nội dung công bố / SIMULATED-Proposed
+actor "Quản lý" as A
+boundary "TrangChuView" as H
+boundary "CatalogueMasterView" as F
+control "CatalogueMasterControl" as C
+entity "CatalogueMaster" as E
+A -> H: 1. Chọn chức năng UC-014
+activate H
+deactivate H
+H -> C: 2. openAuthorizedContext()
+activate C
+deactivate C
+C -> E: 3. readContextWithinCurrentScope()
+activate E
+deactivate E
+E --> C: 4. context/version / denied / source_error
+break [Không đọc được nguồn hoặc không có quyền đối tượng]
+C -> F: 5. showSafeReadError()
+activate F
+deactivate F
+F --> A: 6. Chưa tiếp tục bằng dữ liệu giả
+end
+C -> F: 7. showScopedFunctionForm()
+activate F
+deactivate F
+F --> A: 8. Nội dung và phạm vi được cấp
+A -> F: 9. Nhập/chọn, xác nhận nội dung thao tác
+activate F
+deactivate F
+F -> C: 10. submitActionOrRead(context, version)
+activate C
+deactivate C
+C -> C: 11. checkActionPolicyAndCurrentScope()
+break [Không thỏa guard: Authority/field/bản/SKU thật và giá đủ; hoặc input sai]
+C -> F: 12. denyOrRequestEvidence()
+activate F
+deactivate F
+F --> A: 13. Giữ input an toàn; không nâng quyền
+end
+group [Transaction ngắn + fence khi critical: tái kiểm quyền/bản/intent và effect; không gọi adapter ở đây]
+C -> E: 14. publishCatalogueVersionOnce()
+activate E
+deactivate E
+E --> C: 15. knownResult / rejected / unknown
+end
+alt [Kết quả cụ thể đã có nguồn và còn quyền đọc]
+C -> F: 16. showVerifiedResultAndNextWork()
+activate F
+deactivate F
+F --> A: 17. Nội dung công bố/ẩn đúng nguồn
+else [Chắc chắn từ chối / bản hoặc nội dung xung đột]
+C -> F: 18. showReasonAndCurrentVersion()
+activate F
+deactivate F
+F --> A: 19. Xem lại; không ghi đè hoặc tác động mù
+else [Nguồn/commit chưa rõ hoặc phản hồi bị mất]
+C -> E: 20. lookupOriginalOrReadAgainInScope()
+activate E
+deactivate E
+E --> C: 21. knownOriginal / stillUnknown / denied
+C -> F: 22. showKnownOrPendingWithoutNewEffect()
+activate F
+deactivate F
+F --> A: 23. Tra nguồn cũ, chưa rõ khác0/rollback
+end
+@enduml

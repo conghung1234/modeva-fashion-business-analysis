@@ -1,0 +1,446 @@
+{
+  "version": "0.1",
+  "evidence_type": "Simulated",
+  "status": "Draft-Proposed",
+  "functions": [
+    {
+      "uc": "UC-001",
+      "title": "Đăng ký tài khoản khách hàng",
+      "role": "Guest",
+      "entity": "AccountRegistration",
+      "method": "registerCustomerOnce",
+      "mode": "write",
+      "actions": [
+        "auth.start"
+      ],
+      "guard": "Identity/policy đủ; bỏ role client",
+      "effect": "Customer đúng nguồn, không merge đơn cũ",
+      "known": "Tài khoản / phiên thông báo riêng",
+      "scope_notes": "Chưa chọn OTP/provider/TTL; không tự verified"
+    },
+    {
+      "uc": "UC-002",
+      "title": "Đăng nhập vào phạm vi được cấp",
+      "role": "Guest",
+      "entity": "AccountSession",
+      "method": "createVerifiedSessionOnce",
+      "mode": "write",
+      "actions": [
+        "auth.start"
+      ],
+      "guard": "Nguồn xác thực + authVersion còn đúng",
+      "effect": "Phiên server, không lấy role từ client",
+      "known": "Vào đúng phạm vi quyền",
+      "scope_notes": "Không tự merge giỏ; auth library cần chọn"
+    },
+    {
+      "uc": "UC-003",
+      "title": "Đăng xuất phiên hiện tại",
+      "role": "Customer",
+      "entity": "AccountSession",
+      "method": "revokeOwnSessionOnce",
+      "mode": "write",
+      "actions": [
+        "auth.end_own_session"
+      ],
+      "guard": "Đúng phiên hiện tại đã xác minh",
+      "effect": "Thu hiệu lực server; không chỉ xóa UI",
+      "known": "Đã thoát phiên này theo nguồn",
+      "scope_notes": "Hết phiên khi tra thì xác thực lại, không lộ token"
+    },
+    {
+      "uc": "UC-004",
+      "title": "Quản lý hồ sơ và địa chỉ hiện hành",
+      "role": "Customer",
+      "entity": "CustomerProfile",
+      "method": "updateOwnCurrentProfileOnce",
+      "mode": "write",
+      "actions": [
+        "profile.read_scope",
+        "profile.update_current"
+      ],
+      "guard": "Đúng chủ/field/bản; identity khác contact",
+      "effect": "Sửa hồ sơ hiện hành; giữ snapshot đơn cũ",
+      "known": "Hồ sơ mới, lịch sử đơn nguyên bản",
+      "scope_notes": "Liên kết profile cần proof; không auto-merge"
+    },
+    {
+      "uc": "UC-005",
+      "title": "Khám phá danh mục và thông tin công bố",
+      "role": "Guest",
+      "entity": "PublicCatalogue",
+      "method": "readPublishedCatalogue",
+      "mode": "read",
+      "actions": [
+        "catalogue.read_public"
+      ],
+      "guard": "Chỉ nội dung công bố theo scope",
+      "effect": "Đọc nhóm sản phẩm; không lộ bản nháp",
+      "known": "Danh mục có nguồn hoặc rỗng hợp lệ",
+      "scope_notes": "Không mở bộ sưu tập media đầy đủ đã hoãn"
+    },
+    {
+      "uc": "UC-006",
+      "title": "Tìm kiếm và thu hẹp sản phẩm",
+      "role": "Guest",
+      "entity": "ProductSearch",
+      "method": "searchPublishedProducts",
+      "mode": "read",
+      "actions": [
+        "catalogue.read_public"
+      ],
+      "guard": "Bộ lọc hợp lệ; query có nguồn",
+      "effect": "Đọc đúng phân trang/sort/bộ lọc",
+      "known": "Kết quả hoặc không có kết quả rõ",
+      "scope_notes": "Query lỗi khác rỗng; không bịa tồn bằng0"
+    },
+    {
+      "uc": "UC-007",
+      "title": "Xem chi tiết và chọn biến thể",
+      "role": "Guest",
+      "entity": "SkuAvailability",
+      "method": "readPublishedSkuAvailability",
+      "mode": "read",
+      "actions": [
+        "catalogue.read_public",
+        "stock.query_public"
+      ],
+      "guard": "SKU thực bán; công khai đúng phạm vi",
+      "effect": "Đọc size/màu/availability có mốc",
+      "known": "Chọn đúng SKU, chưa được giữ hàng",
+      "scope_notes": "Không raw Q/R/H/I hoặc reservation người khác"
+    },
+    {
+      "uc": "UC-008",
+      "title": "Quản lý giỏ theo SKU",
+      "role": "Customer",
+      "entity": "CartDraft",
+      "method": "setOwnDraftQuantityOnce",
+      "mode": "write",
+      "actions": [
+        "cart.edit_own"
+      ],
+      "guard": "Đúng giỏ/SKU/lượng đích/bản/intent",
+      "effect": "Chỉ giỏ nháp; không tồn/quota/tiền",
+      "known": "Giỏ đã lưu; tổng có thể chưa rõ",
+      "scope_notes": "Retry không tăng lượng; giá lỗi khác lưu giỏ lỗi"
+    },
+    {
+      "uc": "UC-009",
+      "title": "Xem báo giá và xét mã ưu đãi core",
+      "role": "Customer",
+      "entity": "PriceQuote",
+      "method": "previewCorePriceWithoutCommit",
+      "mode": "read",
+      "actions": [
+        "price.preview"
+      ],
+      "guard": "Policy/minimum/cap/basis/fee đủ nguồn",
+      "effect": "Báo giá/mã core, không giữ SKU/quota",
+      "known": "Breakdown/tổng/phiên bản để xem xét",
+      "scope_notes": "Giá đổi cần consent; không full stacking"
+    },
+    {
+      "uc": "UC-010",
+      "title": "Checkout và xác nhận tạo đơn",
+      "role": "Customer",
+      "entity": "OrderCommit",
+      "method": "commitCheckoutAllEffectsOnce",
+      "mode": "write",
+      "actions": [
+        "checkout.submit",
+        "order.create"
+      ],
+      "guard": "Quyền/bản/giá/consent/tất cả SKU/quota",
+      "effect": "Đơn/snapshot/giữ/lượt/intent/audit chung",
+      "known": "Đơn gốc; COD chưa thu, online mock",
+      "scope_notes": "Một SKU lỗi thì không giữ dở; xem Sequence chi tiết"
+    },
+    {
+      "uc": "UC-011",
+      "title": "Thanh toán online mô phỏng",
+      "role": "Customer",
+      "entity": "PaymentIntent",
+      "method": "persistCollectionIntentOnce",
+      "mode": "write",
+      "actions": [
+        "payment.start_online_mock"
+      ],
+      "guard": "Đúng own order/amount/nghĩa vụ/policy",
+      "effect": "Lưu intent; gọi mock chỉ sau commit",
+      "known": "Nguồn và posting tách, không browser-paid",
+      "scope_notes": "Không thu mới vì timeout; xem payment chi tiết"
+    },
+    {
+      "uc": "UC-012",
+      "title": "Xem lịch sử đơn của tài khoản",
+      "role": "Customer",
+      "entity": "OwnOrderHistory",
+      "method": "readOwnOrderHistory",
+      "mode": "read",
+      "actions": [
+        "order.read_scope"
+      ],
+      "guard": "Danh tính đã xác minh, chỉ đơn own",
+      "effect": "Đọc lịch sử phân trang theo scope",
+      "known": "Đơn own hoặc lịch sử rỗng đã xác minh",
+      "scope_notes": "Không dùng số điện thoại làm quyền mọi đơn"
+    },
+    {
+      "uc": "UC-013",
+      "title": "Theo dõi chi tiết và tiến độ đơn",
+      "role": "Customer",
+      "entity": "OrderTimeline",
+      "method": "readOwnOrderTimeline",
+      "mode": "read",
+      "actions": [
+        "order.read_scope"
+      ],
+      "guard": "Đúng own object; chỉ DTO được phép",
+      "effect": "Đọc snapshot/đơn/giao/tiền/việc riêng",
+      "known": "Tiến độ có mốc, phần chưa rõ rõ ràng",
+      "scope_notes": "Guest phải proof riêng, không biết mã là có quyền"
+    },
+    {
+      "uc": "UC-014",
+      "title": "Quản lý sản phẩm và nội dung công bố",
+      "role": "Store Manager",
+      "entity": "CatalogueMaster",
+      "method": "publishCatalogueVersionOnce",
+      "mode": "write",
+      "actions": [
+        "catalogue.propose_identity",
+        "catalogue.write_master",
+        "catalogue.archive"
+      ],
+      "guard": "Authority/field/bản/SKU thật và giá đủ",
+      "effect": "Master mới/fence; không sửa snapshot cũ",
+      "known": "Nội dung công bố/ẩn đúng nguồn",
+      "scope_notes": "Không xóa lịch sử SKU; media đầy đủ hoãn"
+    },
+    {
+      "uc": "UC-015",
+      "title": "Tiếp nhận, bàn giao việc và xử lý đơn",
+      "role": "Sales Staff",
+      "entity": "OrderWork",
+      "method": "applyAssignedOrderActionOnce",
+      "mode": "write",
+      "actions": [
+        "request.intake",
+        "request.update_assigned",
+        "work.read_handoff",
+        "order.confirm_process",
+        "order.change_fields"
+      ],
+      "guard": "Đúng action/phân công/field/mốc/consent",
+      "effect": "Intake/assign/sửa/T01-T02 là lệnh riêng",
+      "known": "Việc phụ trách và bản đơn rõ nguồn",
+      "scope_notes": "Không cùng lúc chạy mọi lệnh; edit không cấp refund"
+    },
+    {
+      "uc": "UC-016",
+      "title": "Chuẩn bị và bàn giao hàng",
+      "role": "Warehouse Staff",
+      "entity": "Fulfillment",
+      "method": "applyVerifiedHandoffOnce",
+      "mode": "write",
+      "actions": [
+        "fulfillment.pack",
+        "fulfillment.handoff",
+        "order.read_scope"
+      ],
+      "guard": "Bàn giao thực đúng nguồn; loại trừ hủy",
+      "effect": "Xuất đúng phần Q−q/R−q, chỉ một lần",
+      "known": "Mốc giao/nhận theo nguồn, tiền riêng",
+      "scope_notes": "Soạn/label/ACK không là xuất; unknown không giao lại"
+    },
+    {
+      "uc": "UC-017",
+      "title": "Yêu cầu hủy và xác minh kết quả",
+      "role": "Sales Staff",
+      "entity": "OrderCancellation",
+      "method": "cancelBeforeIssueOnce",
+      "mode": "write",
+      "actions": [
+        "cancel.request",
+        "cancel.assess_decide"
+      ],
+      "guard": "Authority đủ + chắc chưa ra shop/bản",
+      "effect": "T06-08; nhả R còn lại, Q không tăng",
+      "known": "Kết quả hủy và nghĩa vụ tiền riêng",
+      "scope_notes": "Handoff chưa rõ giữ chờ; không auto refund"
+    },
+    {
+      "uc": "UC-018",
+      "title": "Xét trả hàng và ghi lựa chọn đổi core",
+      "role": "Store Manager",
+      "entity": "ReturnCase",
+      "method": "assessReturnEligibilityOnce",
+      "mode": "write",
+      "actions": [
+        "return.request",
+        "return.read_scope",
+        "return.assess_eligibility",
+        "exchange.record_choice"
+      ],
+      "guard": "Policy/mốc/phần lượng/evidence/authority",
+      "effect": "Case và quyết định; nhận/kiểm Kho riêng",
+      "known": "Phương án/reject/chờ có lý do",
+      "scope_notes": "Không full exchange; không tự refund/nhập kho"
+    },
+    {
+      "uc": "UC-019",
+      "title": "Xét duyệt và hoàn tiền mô phỏng",
+      "role": "Store Manager",
+      "entity": "RefundObligation",
+      "method": "reserveApprovedRefundBudgetOnce",
+      "mode": "write",
+      "actions": [
+        "refund.request",
+        "refund.approve",
+        "refund.execute_mock"
+      ],
+      "guard": "Capture/approval/reviewer/trần C−Rf−P",
+      "effect": "Nhận nghĩa vụ P; mock ngoài transaction",
+      "known": "Nguồn/posting theo kết quả đã tra",
+      "scope_notes": "Approve khác execute; unknown vẫn P, xem chi tiết"
+    },
+    {
+      "uc": "UC-020",
+      "title": "Nhận kho và kiểm nhận hàng",
+      "role": "Warehouse Staff",
+      "entity": "StockReceipt",
+      "method": "applySourceReceiptOnce",
+      "mode": "write",
+      "actions": [
+        "receipt.record_count",
+        "receipt.accept_qualified"
+      ],
+      "guard": "Lần nhận thực/SKU/phần lượng/quyền đủ",
+      "effect": "Đạt→Q, lỗi/chờ→H; I đúng nguồn",
+      "known": "Biên nhận và phần thiếu/lỗi còn chờ",
+      "scope_notes": "Hai đợt khác retry; không module PO đầy đủ"
+    },
+    {
+      "uc": "UC-021",
+      "title": "Kiểm kê và điều chỉnh tồn có kiểm soát",
+      "role": "Warehouse Staff",
+      "entity": "StockCount",
+      "method": "recordCountOrApprovedAdjustmentOnce",
+      "mode": "write",
+      "actions": [
+        "inventory.record_count",
+        "inventory.adjust_request",
+        "inventory.adjust_apply",
+        "stock.read_operational"
+      ],
+      "guard": "Mốc/định nghĩa; apply cần approval đủ",
+      "effect": "Count/request không đổi Q; apply riêng",
+      "known": "Sổ bất biến, Q+d≥R, không direct set",
+      "scope_notes": "Kho không tự duyệt; reviewer theo người thật"
+    },
+    {
+      "uc": "UC-022",
+      "title": "Khuyến mãi và mã ưu đãi core",
+      "role": "Store Manager",
+      "entity": "CorePromotion",
+      "method": "publishCorePromotionPolicyOnce",
+      "mode": "write",
+      "actions": [
+        "promotion.configure",
+        "promotion.restore_assess",
+        "price.preview"
+      ],
+      "guard": "Authority/phiên bản/quota/basis/hiệu lực",
+      "effect": "Policy bất biến + active pointer/fence",
+      "known": "Quy tắc mã core có nguồn",
+      "scope_notes": "Khôi phục có guard; full stacking hoãn"
+    },
+    {
+      "uc": "UC-023",
+      "title": "Đối soát giao dịch tiền và COD",
+      "role": "Store Manager",
+      "entity": "MoneyReconciliation",
+      "method": "reconcileVerifiedMoneyEffectOnce",
+      "mode": "write",
+      "actions": [
+        "cod.record_evidence",
+        "money.reconcile"
+      ],
+      "guard": "Nguồn event/effect/amount/đúng quyền",
+      "effect": "Nguồn khác posting; dedup economic effect",
+      "known": "Thu/fee/net/pending đối chiếu riêng",
+      "scope_notes": "Delivered khác COD settled; không cộng gross+net"
+    },
+    {
+      "uc": "UC-024",
+      "title": "Thống kê và báo cáo core",
+      "role": "Store Manager",
+      "entity": "ReportSnapshot",
+      "method": "readMetricsByDefinitionAndCoverage",
+      "mode": "read",
+      "actions": [
+        "report.view_drilldown"
+      ],
+      "guard": "Định nghĩa/grain/kỳ/as-of/coverage/scope",
+      "effect": "Aggregate trước join, thiếu khác0",
+      "known": "Số + dòng nguồn + giới hạn dữ liệu",
+      "scope_notes": "Dashboard/export hoãn; chưa query database thật"
+    },
+    {
+      "uc": "UC-025",
+      "title": "Quản trị nhân viên và tập quyền",
+      "role": "Admin",
+      "entity": "StaffAccess",
+      "method": "applyAuthorizedGrantRevisionOnce",
+      "mode": "write",
+      "actions": [
+        "staff.manage_identity",
+        "role.manage_grant",
+        "account.inspect_scope",
+        "audit.read_scope"
+      ],
+      "guard": "Technical scope/field/bản; không tự cấp",
+      "effect": "Grant/authVersion/fence + thu phiên liên quan",
+      "known": "Tập quyền kỹ thuật có audit",
+      "scope_notes": "Admin không tự authority kinh doanh hoặc reviewer"
+    },
+    {
+      "uc": "UC-026",
+      "title": "Bán hàng tại quầy dùng chung nguồn",
+      "role": "Sales Staff",
+      "entity": "PosCommit",
+      "method": "commitVerifiedPosStageOnce",
+      "mode": "write",
+      "actions": [
+        "order.create",
+        "cash.record_mock",
+        "fulfillment.handoff",
+        "stock.read_operational",
+        "price.preview"
+      ],
+      "guard": "Chung SKU/giá/consent; nguồn tiền/giao thật",
+      "effect": "Mỗi mốc commit riêng, không giả thu/giao",
+      "known": "Đơn/thu quầy/giao trực tiếp tách nguồn",
+      "scope_notes": "Không POS offline/ưu tiên quầy; T12 conditional"
+    },
+    {
+      "uc": "UC-027",
+      "title": "Xử lý phản ánh tranh lệch giao nhận",
+      "role": "Sales Staff",
+      "entity": "DeliveryDispute",
+      "method": "recordAssignedDisputeDecisionOnce",
+      "mode": "write",
+      "actions": [
+        "dispute.request",
+        "dispute.investigate",
+        "dispute.conclude",
+        "event.record_fact"
+      ],
+      "guard": "Đúng case/phân công/field/căn cứ/authority",
+      "effect": "Giữ claim trái nguồn và lịch sử",
+      "known": "Kết luận/việc tra có nguồn, không đè claim",
+      "scope_notes": "Không tự refund/Returned hoặc đổi ledger"
+    }
+  ]
+}

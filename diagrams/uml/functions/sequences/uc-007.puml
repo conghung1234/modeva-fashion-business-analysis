@@ -1,0 +1,68 @@
+@startuml
+hide footbox
+skinparam monochrome true
+skinparam shadowing false
+title MODEVA — Xem chi tiết và chọn biến thể / SIMULATED-Proposed
+actor "Khách vãng lai" as A
+boundary "TrangChuView" as H
+boundary "SkuAvailabilityView" as F
+control "SkuAvailabilityControl" as C
+entity "SkuAvailability" as E
+A -> H: 1. Chọn chức năng UC-007
+activate H
+deactivate H
+H -> C: 2. openAuthorizedContext()
+activate C
+deactivate C
+C -> E: 3. readContextWithinCurrentScope()
+activate E
+deactivate E
+E --> C: 4. context/version / denied / source_error
+break [Không đọc được nguồn hoặc không có quyền đối tượng]
+C -> F: 5. showSafeReadError()
+activate F
+deactivate F
+F --> A: 6. Chưa tiếp tục bằng dữ liệu giả
+end
+C -> F: 7. showScopedFunctionForm()
+activate F
+deactivate F
+F --> A: 8. Nội dung và phạm vi được cấp
+A -> F: 9. Nhập/chọn, xác nhận nội dung thao tác
+activate F
+deactivate F
+F -> C: 10. submitActionOrRead(context, version)
+activate C
+deactivate C
+C -> C: 11. checkActionPolicyAndCurrentScope()
+break [Không thỏa guard: SKU thực bán; công khai đúng phạm vi; hoặc input sai]
+C -> F: 12. denyOrRequestEvidence()
+activate F
+deactivate F
+F --> A: 13. Giữ input an toàn; không nâng quyền
+end
+C -> E: 14. readPublishedSkuAvailability()
+activate E
+deactivate E
+E --> C: 15. knownResult / rejected / unknown
+alt [Kết quả cụ thể đã có nguồn và còn quyền đọc]
+C -> F: 16. showVerifiedResultAndNextWork()
+activate F
+deactivate F
+F --> A: 17. Chọn đúng SKU, chưa được giữ hàng
+else [Chắc chắn từ chối / bản hoặc nội dung xung đột]
+C -> F: 18. showReasonAndCurrentVersion()
+activate F
+deactivate F
+F --> A: 19. Xem lại; không ghi đè hoặc tác động mù
+else [Nguồn/commit chưa rõ hoặc phản hồi bị mất]
+C -> E: 20. lookupOriginalOrReadAgainInScope()
+activate E
+deactivate E
+E --> C: 21. knownOriginal / stillUnknown / denied
+C -> F: 22. showKnownOrPendingWithoutNewEffect()
+activate F
+deactivate F
+F --> A: 23. Tra nguồn cũ, chưa rõ khác0/rollback
+end
+@enduml

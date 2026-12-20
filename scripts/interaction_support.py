@@ -15,6 +15,7 @@ def validate_activity(m):
     require(m['evidence_type']=='Simulated' and m['uc']=='UC-010','Wrong Activity source')
     require(m['lanes']==['Khách mua (Customer/Guest hợp lệ)','Hệ thống MODEVA'],'Activity lanes drift')
     nodes={n['id']:n for n in m['nodes']};require(len(nodes)==len(m['nodes']),'Duplicate Activity ID')
+    require(sum(n['kind']=='final' for n in nodes.values())==1,'Exactly one Activity final required')
     require(sum(n['kind']=='start' for n in nodes.values())==1,'Activity start count')
     for n in nodes.values():
         require(n['lane'] in {0,1} and n['kind'] in {'start','final','action','decision','merge'},'Unknown Activity kind/lane')
@@ -118,7 +119,7 @@ def main():
         if path.suffix in {'.svg','.drawio'}:ET.fromstring(content)
         if args.write:path.write_bytes(content)
         else:require(path.exists() and path.read_bytes().replace(b'\r\n',b'\n')==content.replace(b'\r\n',b'\n'),'Stale supplemental view: '+str(path))
-    print('Passed Activity22 nodes/22 edges/4 finals in System; State4/5 exact canonical edges; focused6 UC/7 associations;10 source views/XML/labels. Design only.')
+    print('Passed Activity13 nodes/15 edges/exactly1 final in System; State4/5 exact canonical edges; focused6 UC/7 associations;10 source views/XML/labels. Design only.')
 
 
 if __name__=='__main__':main()
