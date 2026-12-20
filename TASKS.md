@@ -150,5 +150,5 @@ Bản ghi review/README/trạng thái là nhóm riêng sau hai nhóm nghiệp v�
 
 ## Phần sau P04-01
 
-- [ ] P04-02: SRS/FRD với41 FR/15 NFR, DATA_DICTIONARY/CRUD_MATRIX/ROLE_PERMISSION_MATRIX theo prompt16. Sáu role Admin/Store Manager/Sales Staff/Warehouse Staff/Customer/Guest từ master prompt, không thêm Owner/ORD application role mặc định. Chưa bắt đầu.
+- [ ] P04-02: A SRS41 FR/15 NFR/6 role đã kiểm trước commit/push; FRD/data/CRUD/permissions/review còn chờ.
 - [ ] Các phần sau chỉ mở khi chủ dự án yêu cầu. Giữ full scope/mô phỏng; chưa code trước gate Phase8.

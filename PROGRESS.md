@@ -1,6 +1,6 @@
 # Tiến độ MODEVA
 
-Ngày cập nhật: 2026-12-20. **Phase1…3 và P04-01 đủ đầu ra/review nội bộ; P04-02 chưa bắt đầu.** P04-01 gồm3 tài liệu ID/BRD/MVP,10 BR/9 BO/30 case minh họa và MVP31 FR/11 hồ sơ ngoài core-conditional.80 ID/priority/status/release/24 OQ giữ nguyên; dữ liệu mô phỏng, chưa baseline/fit effort/code/gate Phase8.
+Ngày cập nhật: 2026-12-20. **P04-02 đang thực hiện theo DEC-065.** A SRS41 FR/15 NFR có đại lượng/cách đo/evidence/điểm chưa chốt và6 role, đã kiểm trước commit/push. Ngưỡng hiệu năng/restore vẫn OQ-021/022, không SLA tự đặt; FRD/data/CRUD/permissions/review còn chờ, chưa P04-03/code.
 
 Đã soạn Overview, Problem Statement và Business Objectives: 9 vấn đề PB liên kết 9 BO; các baseline được ghi rõ là giả định chưa đo. Đã tham khảo tài liệu chính thức Shopify về biến thể/trạng thái tồn và GHN về giao hàng–thu hộ–đối soát; không dùng các nguồn đó để chứng minh tỷ lệ lỗi hoặc hiệu quả của MODEVA.
 
