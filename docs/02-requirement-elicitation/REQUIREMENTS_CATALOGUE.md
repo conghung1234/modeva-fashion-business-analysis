@@ -3,10 +3,10 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-ELIC-011 |
-| Version / ngày | 0.1 / 2026-12-19 |
-| Phần | P02-05 |
+| Version / ngày | 0.2 / 2026-12-20 |
+| Phần | P02-05, chuẩn hóa sau P04-01 |
 | Trạng thái | Catalogue elicitation Proposed/Needs clarification; chưa baseline, phê duyệt hoặc triển khai |
-| Revision | 0.1: hợp nhất nguồn P02-01…04 và phạm vi prompt, CSV là nguồn chỉnh sửa |
+| Revision | 0.1: hợp nhất nguồn;0.2: chuẩn hóa ID/trace, bổ sung cách rà10 BR theo chi tiết Phase3, giữ80 ID/19 trường/priority/status/scope |
 
 ## Nguồn và quy ước
 
@@ -21,6 +21,8 @@ Priority là MoSCoW **đề xuất cho ranh giới core**; Must không nghĩa đ
 Parent Requirements là quan hệ phân rã/đóng góp, không tính như tính năng trùng hoặc thứ tự thực hiện. Dependencies là điều kiện năng lực/chuẩn bị trực tiếp, không phải call graph hoặc thứ tự transaction; OQ nằm cột riêng. None nghĩa không có dependency ID trực tiếp ở mức catalogue, không nghĩa bỏ điều kiện quyền/chất lượng áp dụng toàn cục. NFR-001…015 là giới hạn chất lượng của các luồng liên quan dù không lặp trên mọi dòng FR.
 
 Các trường CSV: Requirement_ID, Classification, Name, Description, Source, Stakeholder, Business_Value, Priority, Status, Related_Business_Objective, Dependencies, Parent_Requirements, Candidate_IDs, Open_Questions, Release_Scope, Priority_Rationale, Deferral_Impact, Validation_Approach, Evidence_Type. Mười trường bắt buộc theo prompt được giữ đủ; các trường bổ sung giúp phân loại, truy xuất và quyết định. None là không có ID trực tiếp; không dùng ô trống. Validation Approach là cách kiểm dự kiến, **không phải AC/TC hoặc kết quả đã chạy**.
+
+[Quy ước ID P04-01](../04-requirements-specification/ID_CONVENTIONS.md) phân biệt nguồn/parent/dependency, trạng thái requirement/implementation/test và Planned.0.2 chỉ làm rõ cách rà10 BR theo Phase3; không thêm/xóa/re-ID hoặc tự phê duyệt80 yêu cầu.
 
 ## Thống kê catalogue
 
@@ -146,7 +148,7 @@ Tổng **80 yêu cầu cấp catalogue**, không gồm BO/CND/OQ/PP và không c
 - **Deferral Impact:** Không thể tuyên bố core đáp ứng mục tiêu liên quan nếu bỏ hoàn toàn nhu cầu này.
 - **Dependencies:** None. **Parent Requirements:** None.
 - **Candidate IDs:** [CND-002](CANDIDATE_SOURCE_MAP.md#cnd-002), [CND-014](CANDIDATE_SOURCE_MAP.md#cnd-014), [CND-015](CANDIDATE_SOURCE_MAP.md#cnd-015), [CND-019](CANDIDATE_SOURCE_MAP.md#cnd-019). **Open Questions:** None.
-- **Validation Approach — Planned:** So kịch bản hai kênh cùng SKU cuối và hàng không đủ điều kiện.
+- **Validation Approach — Planned:** Rà PROC-004/007/015: cùng SKU cuối, hàng đang về/chờ kiểm không được hứa, kết quả chốt chưa rõ phải tra. Đây là rà yêu cầu dự kiến, chưa AC/TC hoặc kết quả kiểm sản phẩm.
 
 <a id="br-002"></a>
 ### BR-002 — Thông tin mua được xác nhận
@@ -161,7 +163,7 @@ Tổng **80 yêu cầu cấp catalogue**, không gồm BO/CND/OQ/PP và không c
 - **Deferral Impact:** Không thể tuyên bố core đáp ứng mục tiêu liên quan nếu bỏ hoàn toàn nhu cầu này.
 - **Dependencies:** None. **Parent Requirements:** None.
 - **Candidate IDs:** [CND-001](CANDIDATE_SOURCE_MAP.md#cnd-001), [CND-004](CANDIDATE_SOURCE_MAP.md#cnd-004), [CND-006](CANDIDATE_SOURCE_MAP.md#cnd-006), [CND-018](CANDIDATE_SOURCE_MAP.md#cnd-018). **Open Questions:** None.
-- **Validation Approach — Planned:** Đối chiếu phiếu trước/sau sửa và phân biệt lỗi gõ với khách đổi ý.
+- **Validation Approach — Planned:** Rà PROC-004/006/012: xác nhận bản/giá/SKU hiện hành và snapshot, không ghi đè lịch sử; tách lỗi gõ và đổi ý. Đây là rà yêu cầu dự kiến, chưa AC/TC hoặc kết quả kiểm sản phẩm.
 
 <a id="br-003"></a>
 ### BR-003 — Tiếp nhận và bàn giao liên tục
@@ -176,7 +178,7 @@ Tổng **80 yêu cầu cấp catalogue**, không gồm BO/CND/OQ/PP và không c
 - **Deferral Impact:** Không thể tuyên bố core đáp ứng mục tiêu liên quan nếu bỏ hoàn toàn nhu cầu này.
 - **Dependencies:** None. **Parent Requirements:** None.
 - **Candidate IDs:** [CND-001](CANDIDATE_SOURCE_MAP.md#cnd-001), [CND-003](CANDIDATE_SOURCE_MAP.md#cnd-003), [CND-012](CANDIDATE_SOURCE_MAP.md#cnd-012), [CND-016](CANDIDATE_SOURCE_MAP.md#cnd-016), [CND-017](CANDIDATE_SOURCE_MAP.md#cnd-017). **Open Questions:** None.
-- **Validation Approach — Planned:** Rà ca bàn giao có thiếu thông tin, nhắn lại và yêu cầu thất bại.
+- **Validation Approach — Planned:** Rà PROC-004/006/015: một ý định/gửi lại, người nhận việc chờ; ca quầy thuận lợi không ép phê duyệt nhiều tầng. Đây là rà yêu cầu dự kiến, chưa AC/TC hoặc kết quả kiểm sản phẩm.
 
 <a id="br-004"></a>
 ### BR-004 — Nghĩa vụ đơn giao tiền rõ ràng
@@ -191,7 +193,7 @@ Tổng **80 yêu cầu cấp catalogue**, không gồm BO/CND/OQ/PP và không c
 - **Deferral Impact:** Không thể tuyên bố core đáp ứng mục tiêu liên quan nếu bỏ hoàn toàn nhu cầu này.
 - **Dependencies:** None. **Parent Requirements:** None.
 - **Candidate IDs:** [CND-008](CANDIDATE_SOURCE_MAP.md#cnd-008), [CND-011](CANDIDATE_SOURCE_MAP.md#cnd-011), [CND-015](CANDIDATE_SOURCE_MAP.md#cnd-015), [CND-017](CANDIDATE_SOURCE_MAP.md#cnd-017), [CND-021](CANDIDATE_SOURCE_MAP.md#cnd-021). **Open Questions:** None.
-- **Validation Approach — Planned:** Đi qua hủy sau bàn giao, COD chưa về và nguồn báo giao khác phản ánh khách.
+- **Validation Approach — Planned:** Rà PROC-005/008/009: request/ACK khác kết quả; giao bất định/tiền muộn giữ nguồn, không tự thu/nhả/hoàn lại. Đây là rà yêu cầu dự kiến, chưa AC/TC hoặc kết quả kiểm sản phẩm.
 
 <a id="br-005"></a>
 ### BR-005 — Số quản trị đối chiếu được
@@ -206,7 +208,7 @@ Tổng **80 yêu cầu cấp catalogue**, không gồm BO/CND/OQ/PP và không c
 - **Deferral Impact:** Không thể tuyên bố core đáp ứng mục tiêu liên quan nếu bỏ hoàn toàn nhu cầu này.
 - **Dependencies:** None. **Parent Requirements:** None.
 - **Candidate IDs:** [CND-008](CANDIDATE_SOURCE_MAP.md#cnd-008), [CND-011](CANDIDATE_SOURCE_MAP.md#cnd-011), [CND-013](CANDIDATE_SOURCE_MAP.md#cnd-013), [CND-020](CANDIDATE_SOURCE_MAP.md#cnd-020). **Open Questions:** None.
-- **Validation Approach — Planned:** Đối chiếu bộ số chuẩn độc lập có khác kỳ, hoàn một phần và phí COD.
+- **Validation Approach — Planned:** Rà PROC-014: grain/kỳ/as-of/coverage, COD gross-phí-net khác giá trị bán; pending/missing khác0, không nhân tổng do join. Đây là rà yêu cầu dự kiến, chưa AC/TC hoặc kết quả kiểm sản phẩm.
 
 <a id="br-006"></a>
 ### BR-006 — Liên kết khách có căn cứ
@@ -221,7 +223,7 @@ Tổng **80 yêu cầu cấp catalogue**, không gồm BO/CND/OQ/PP và không c
 - **Deferral Impact:** Không thể tuyên bố core đáp ứng mục tiêu liên quan nếu bỏ hoàn toàn nhu cầu này.
 - **Dependencies:** None. **Parent Requirements:** None.
 - **Candidate IDs:** [CND-007](CANDIDATE_SOURCE_MAP.md#cnd-007), [CND-010](CANDIDATE_SOURCE_MAP.md#cnd-010). **Open Questions:** None.
-- **Validation Approach — Planned:** Rà số dùng chung, tên gần giống, địa chỉ mới và khách quầy ẩn danh.
+- **Validation Approach — Planned:** Rà PROC-001/004/015: số liên hệ chung/ẩn danh, dữ liệu lần mua được xác nhận và mẫu số định danh đúng, không merge tùy ý. Đây là rà yêu cầu dự kiến, chưa AC/TC hoặc kết quả kiểm sản phẩm.
 
 <a id="br-007"></a>
 ### BR-007 — Ưu đãi nhất quán với lời hứa giá
@@ -236,7 +238,7 @@ Tổng **80 yêu cầu cấp catalogue**, không gồm BO/CND/OQ/PP và không c
 - **Deferral Impact:** Không thể tuyên bố core đáp ứng mục tiêu liên quan nếu bỏ hoàn toàn nhu cầu này.
 - **Dependencies:** None. **Parent Requirements:** None.
 - **Candidate IDs:** [CND-004](CANDIDATE_SOURCE_MAP.md#cnd-004), [CND-005](CANDIDATE_SOURCE_MAP.md#cnd-005), [CND-006](CANDIDATE_SOURCE_MAP.md#cnd-006). **Open Questions:** None.
-- **Validation Approach — Planned:** So bảng tổ hợp hợp lệ/không hợp lệ và phép tính độc lập theo policy sẽ chốt.
+- **Validation Approach — Planned:** Rà PROC-013:400k giảm cap50k hoặc mã30k, core không tự cộng thành320k; chốt quota/snapshot chung và giữ stacking full scope. Đây là rà yêu cầu dự kiến, chưa AC/TC hoặc kết quả kiểm sản phẩm.
 
 <a id="br-008"></a>
 ### BR-008 — Hậu mãi có kiểm nhận và lựa chọn
@@ -251,7 +253,7 @@ Tổng **80 yêu cầu cấp catalogue**, không gồm BO/CND/OQ/PP và không c
 - **Deferral Impact:** Không thể tuyên bố core đáp ứng mục tiêu liên quan nếu bỏ hoàn toàn nhu cầu này.
 - **Dependencies:** None. **Parent Requirements:** None.
 - **Candidate IDs:** [CND-002](CANDIDATE_SOURCE_MAP.md#cnd-002), [CND-008](CANDIDATE_SOURCE_MAP.md#cnd-008), [CND-009](CANDIDATE_SOURCE_MAP.md#cnd-009), [CND-019](CANDIDATE_SOURCE_MAP.md#cnd-019), [CND-021](CANDIDATE_SOURCE_MAP.md#cnd-021). **Open Questions:** None.
-- **Validation Approach — Planned:** Theo một yêu cầu từ tiếp nhận tới kiểm, quyết định, kho/tiền và trường hợp hết size.
+- **Validation Approach — Planned:** Rà PROC-010/011: hết size có consent/cam kết thay, lỗi khác eligibility hoàn; trần hoàn tính cả nghĩa vụ pending, không nhập hai lần. Đây là rà yêu cầu dự kiến, chưa AC/TC hoặc kết quả kiểm sản phẩm.
 
 <a id="br-009"></a>
 ### BR-009 — Trách nhiệm và quyền rõ ràng
@@ -266,7 +268,7 @@ Tổng **80 yêu cầu cấp catalogue**, không gồm BO/CND/OQ/PP và không c
 - **Deferral Impact:** Không thể tuyên bố core đáp ứng mục tiêu liên quan nếu bỏ hoàn toàn nhu cầu này.
 - **Dependencies:** None. **Parent Requirements:** None.
 - **Candidate IDs:** [CND-004](CANDIDATE_SOURCE_MAP.md#cnd-004), [CND-010](CANDIDATE_SOURCE_MAP.md#cnd-010), [CND-015](CANDIDATE_SOURCE_MAP.md#cnd-015), [CND-019](CANDIDATE_SOURCE_MAP.md#cnd-019). **Open Questions:** None.
-- **Validation Approach — Planned:** Rà ma trận thao tác nhạy cảm và ca không có reviewer hợp lệ.
+- **Validation Approach — Planned:** Rà quyền theo đối tượng/tác động/mốc trên PROC-006/010/011/013/014; owner/Admin cùng người, thiếu reviewer không mượn account. Đây là rà yêu cầu dự kiến, chưa AC/TC hoặc kết quả kiểm sản phẩm.
 
 <a id="br-010"></a>
 ### BR-010 — Bổ sung hàng theo chứng từ và nhu cầu
@@ -281,7 +283,7 @@ Tổng **80 yêu cầu cấp catalogue**, không gồm BO/CND/OQ/PP và không c
 - **Deferral Impact:** Không thể tuyên bố core đáp ứng mục tiêu liên quan nếu bỏ hoàn toàn nhu cầu này.
 - **Dependencies:** None. **Parent Requirements:** None.
 - **Candidate IDs:** [CND-019](CANDIDATE_SOURCE_MAP.md#cnd-019), [CND-020](CANDIDATE_SOURCE_MAP.md#cnd-020). **Open Questions:** None.
-- **Validation Approach — Planned:** Lần từ lô nhận thiếu/lỗi tới biến động SKU và đề xuất nhập có ngưỡng.
+- **Validation Approach — Planned:** Rà PROC-011/007:10 dự kiến/9 nhận/8 đạt1 lỗi1 thiếu, đợt nhận mới khác retry; PO/cảnh báo full scope không tự tạo available. Đây là rà yêu cầu dự kiến, chưa AC/TC hoặc kết quả kiểm sản phẩm.
 
 ## SHR — Yêu cầu chi tiết ở mức catalogue
 

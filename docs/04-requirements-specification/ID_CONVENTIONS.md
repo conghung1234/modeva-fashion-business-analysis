@@ -1,0 +1,81 @@
+# MODEVA — Quy ước định danh và truy xuất yêu cầu
+
+| Thuộc tính | Giá trị |
+|---|---|
+| Document ID | DOC-SPEC-001 |
+| Version / ngày | 0.1 / 2026-12-20 |
+| Phần | P04-01 |
+| Trạng thái | Quy ước tài liệu đề xuất, mô phỏng phục vụ học tập; chưa baseline yêu cầu/thiết kế |
+
+## Nguyên tắc quản lý ID
+
+**Mô phỏng phục vụ học tập.** ID nhận diện đối tượng nghiệp vụ/tài liệu, không chứng minh khách hàng thật đã yêu cầu/phê duyệt, chức năng đã code hoặc test Passed. Giữ các ID đã công bố và source mô phỏng đầy đủ theo DEC-027; không renumber để lấp khoảng trống hoặc tạo nội dung lặp cho đủ số lượng. Một thực thể có một ID canonical trong toàn dự án, thay đổi nội dung dùng revision/lịch sử, không cấp ID mới chỉ vì chuyển phase/file/người soạn.
+
+Định dạng yêu cầu gốc: prefix chữ hoa + dấu `-` + số thập phân ít nhất3 chữ số, tăng trong từng namespace; hiện dùng3 chữ số. Không đưa ngày, tên actor hoặc priority vào ID. Khi sắp vượt999 phải cập nhật schema/checker theo thay đổi được review, không đổi các ID cũ. NNN dưới đây là ký hiệu định dạng, **không là ID đã cấp**.
+
+| Namespace | Ý nghĩa / ranh giới | Phân bổ hiện có | Nguồn chuẩn |
+|---|---|---|---|
+| BO-NNN | Business Objective, mục tiêu/phép đo; không là BR hoặc feature | BO-001…009 | [Business Objectives](../01-project-initiation/BUSINESS_OBJECTIVES.md), [Success Metrics](../01-project-initiation/SUCCESS_METRICS.md) |
+| BR-NNN | Business Requirement: kết quả/nhu cầu cấp kinh doanh | BR-001…010 | [CSV catalogue](../02-requirement-elicitation/requirements-catalogue.csv), chi tiết BRD của P04-01 |
+| SHR-NNN | Stakeholder Requirement: nhu cầu vai trò; khác Stakeholder SH | SHR-001…009 | Cùng CSV và [catalogue](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md) |
+| FR-NNN | Functional Requirement: hành vi/năng lực hệ thống | FR-001…041 | Cùng CSV, đặc tả chi tiết các phần sau |
+| NFR-NNN | Non-functional Requirement: chất lượng/kiểm soát/ràng buộc kiểm | NFR-001…015 | Cùng CSV; số tham số chưa chốt giữ câu hỏi |
+| TR-NNN | Transition Requirement: chuẩn bị/chuyển tiếp/đào tạo/đo, không tính năng vĩnh viễn | TR-001…005 | Cùng CSV |
+| BRL-NNN | Business Rule: điều kiện/quyết định nghiệp vụ được đặc tả riêng | Planned, chưa cấp bản ghi canonical | Bộ rules ở phần được giao sau; note PROC-Rxx chưa phải BRL |
+| UC-NNN | Use Case Specification: mục tiêu actor và các luồng | Planned | Đặc tả UC ở phần sau, không suy từ15 process rằng đủ UC |
+| US-NNN | User Story: nhu cầu vai trò/giá trị | Planned | Backlog khi được giao, không một ID mới cho mỗi bản dịch |
+| AC-NNN | Acceptance Criteria, một tiêu chí có trace; viết Gherkin theo prompt khi đặc tả | Planned | AC gắn FR/BRL/UC/US; ID AC riêng toàn dự án, không tái dùng mỗi story |
+| TC-NNN | Test Case: thiết kế kiểm với input/expected và liên kết tiêu chí | Planned | Danh mục TC khi được giao; kết quả từng lần chạy là bản ghi riêng |
+| BUG-NNN | Defect có actual/expected, cách tái hiện và evidence | Planned | Bug log khi có bằng chứng; GAP/PP không tự là defect đã tái hiện |
+| CR-NNN | Change Request có lý do/impact/quyết định theo baseline liên quan | Planned | Change log khi được giao; sửa nháp có revision không tự mạo nhận CR Approved |
+
+Không tự tạo30 BRL/25 UC/40 US/100 TC ở P04-01 để lấp chỉ tiêu toàn phase. Những chỉ tiêu đó giữ Planned đúng phần;174 scenario Phase3 là tình huống rà mô hình, không174 TC hoặc174 test Passed.
+
+## Namespace nguồn và hiện vật đã có
+
+| Nhóm | Quy ước hiện hành | Cách xử lý |
+|---|---|---|
+| Stakeholder | SH-001…009, khác SHR | Vai trò/nhóm liên quan, không9 nhân viên. Shop chủ+5 nhân viên; owner/Admin cùng người |
+| Quy trình | PROC-001…015 canonical; PR cùng số là alias1:1 DEC-043 | File dùng PROC, không tạo thêm bản PR hoặc đổi số do tách AS-IS/TO-BE |
+| BPMN element | Prefix PROC + số + ASIS/TOBE + suffix node/flow | Namespace riêng từng diagram, không coi node ID là FR/UC hoặc database ID |
+| Nguồn elicitation | INT, ELQ, ANS, MTG, CND, OBS, WKS/WSD, CFX, SVF theo file nguồn | Câu hỏi/đáp án/nhận xét mô phỏng giữ ID gốc; Source trỏ file/anchor, không gán lời BA thành lời stakeholder |
+| Phân tích | PB, PP, RCA, GAP/BPI, PER, CJ, DF và CTX theo Phase1–3 | Là vấn đề/giả thuyết/hiện vật, không requirement hoặc kết quả triển khai |
+| Điểm mở/giả định/quyết định | OQ, ASM/ASM-B/ASM-P, DEC theo log có sẵn | Giữ lịch sử; DEC của người dùng về cách làm không là phê duyệt policy shop thật |
+| Tình huống/fixture | P03x-process-Sxx; dữ liệu có prefix SIM | Chỉ tình huống minh họa, không seed/đơn/khách thật hoặc test run |
+| Document/control | DOC-INIT/ELIC/PROC/SPEC-NNN; CTRL-REVIEW/TOOL... | ID tài liệu khác ID đối tượng; DOC-PROC-022 không là Process ID thứ22 |
+
+Business Document ID duy nhất toàn repository, Process ID duy nhất trong namespace; ID requirement độc lập tên file. Một tài liệu chứa nhiều BR/FR vẫn có một Document ID. Alias PR không tăng số process, CND và BR cha/con không cộng như số feature hoặc effort.
+
+## Nguồn chuẩn và các quan hệ
+
+[requirements-catalogue.csv](../02-requirement-elicitation/requirements-catalogue.csv) là nguồn chỉnh sửa80 dòng/19 trường. [requirements_pipeline.py](../../scripts/requirements_pipeline.py) kiểm và sinh catalogue/MoSCoW; không sửa riêng bản Markdown sinh. Dấu `;` phân tách danh sách ID/Source trong các trường được định nghĩa, `None` là không có liên kết trực tiếp, không ô trống và không là đã được miễn mọi kiểm soát toàn cục.
+
+| Quan hệ | Ngữ nghĩa | Kiểm cần giữ |
+|---|---|---|
+| BR→BO | Đóng góp mục tiêu kinh doanh; có thể nhiều BO | BO phải tồn tại, BR-010 đóng góp BO-001/005/009; không tạo BO thứ10 cho đủ10 BR |
+| SHR→BR | Phân rã nhu cầu vai trò | Parent_Requirements trỏ BR, không lấy thứ tự số làm phân rã |
+| FR→SHR | Năng lực đáp ứng nhu cầu | Giữ parent nhiều-nhiều; suy FR→BR qua SHR, không ép FR và BR cùng số |
+| NFR/TR→BR hoặc SHR | Kiểm soát/chuyển tiếp hỗ trợ | Không ép NFR/TR thành FR con, không bỏ vì không có màn hình riêng |
+| Dependencies | Điều kiện năng lực/chuẩn bị trực tiếp | Khác Parent_Requirements/luồng gọi; không tự thêm vòng dependency vì hai luồng trao đổi nghiệp vụ |
+| Source/Candidate_IDs | Nguồn gốc nhu cầu/giả thuyết | Nguồn trực tiếp giữ ở Phase2/Scope, đặc tả và sơ đồ là phân tích dẫn xuất, không nguồn độc lập xác nhận chính nó |
+| Open_Questions | Điểm chưa rõ trực tiếp của dòng catalogue | Có OQ trực tiếp thì Needs clarification theo pipeline; OQ bối cảnh ở BRD có thể thuộc yêu cầu con, không tự đổi BR Proposed thành Approved |
+| Release_Scope/Priority | Ranh giới phát hành và ưu tiên core đề xuất | Core khác Must; FR-007 Should vẫn Core. Won't core khác Out of Scope; giữ full scope/conditional |
+
+Chuỗi trace đích vẫn **BO → BR → FR → BRL → UC → US → AC → Screen → API → TC → Implementation Status → Test Result**. Lớp SHR và NFR/TR là quan hệ bổ sung cần giữ, không xóa để ép thành một đường tuyến tính. Quan hệ có thể nhiều-nhiều; trace không chứng minh thứ tự chạy giao dịch.
+
+Ở P04-01 chỉ xác nhận BO/BR/SHR/FR/NFR/TR/Source/PROC và phạm vi đề xuất đã có; BRL/UC/US/AC/Screen/API/TC chi tiết còn Planned/chưa xác định. RTM Excel thuộc phần tương ứng, chưa tạo workbook hoặc dòng Implementation giả. File/stub chưa có không tạo hyperlink như hiện vật đã hoàn thành.
+
+## Trạng thái, phiên bản và kết quả kiểm
+
+- **Requirement:** catalogue hiện21 Proposed/59 Needs clarification. Approved/Baselined chỉ được dùng khi có quyết định/phạm vi/version/điều kiện đủ thực tế; review tài liệu nội bộ không tự chuyển trạng thái này.
+- **Implementation:** Not Started/Planned ở mức kế hoạch, chưa ứng dụng; tài liệu/BPMN non-executable không là Implemented.
+- **Test Result:** Passed/Failed/Blocked/Not Run cho một lần chạy có phạm vi/evidence. TC được viết không tự Passed, probe editor chỉ kiểm tài liệu; hiện product test/UAT/gate Phase8 Not Run.
+- **Revision:** version/ngày/lý do/ảnh hưởng giữ theo tài liệu và Git. Sửa nội dung không đổi ID canonical; lần chạy TC có run/build/environment/evidence riêng để không đè lịch sử kết quả.
+
+Khi tách/gộp yêu cầu: giữ ID cũ và liên kết superseded/replaced-by cùng lý do/impact khi thật sự xảy ra; cấp ID mới tăng tiếp trong đúng namespace, cập nhật parent/dependency/source/trace/mốc phát hành. Không xóa ID đã tham chiếu hoặc tái dùng cho nghĩa khác. Chưa phát sinh split/merge/retirement ở P04-01;80 ID catalogue giữ nguyên.
+
+## Kiểm khi sửa tài liệu
+
+Rà namespace/ID duy nhất, loại quan hệ hợp lệ và file/anchor có thật; đối chiếu CSV với views bằng pipeline. Rà riêng ý nghĩa source/BO/giá trị, không chỉ regex/đếm dòng; kiểm lại dependency Must không đòi phần deferred và full scope không mất. Checker cần phân biệt Document ID, placeholder định dạng và ID thực, không công nhận link Planned là có thật. Chỉ ghi Passed cho kiểm đã chạy; không gọi kiểm link là xác minh nghiệp vụ/permission/race/UAT.
+
+Chỉ dẫn user hiện hành và [master prompt](../project-control/MASTER_PROMPT.txt) là nguồn hợp đồng thực hiện; file này chuẩn hóa cách dùng ID đã có, không tự phê duyệt policy hoặc mở phần sau/gate code.

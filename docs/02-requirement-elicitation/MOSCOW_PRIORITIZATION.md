@@ -3,10 +3,10 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-ELIC-012 |
-| Version / ngày | 0.1 / 2026-12-19 |
-| Phần | P02-05 |
+| Version / ngày | 0.2 / 2026-12-20 |
+| Phần | P02-05, chuẩn hóa sau P04-01 |
 | Trạng thái | Đề xuất BA từ nguồn mô phỏng; chưa duyệt core/budget/baseline |
-| Revision | 0.1: ranh giới core, lý do/hệ quả hoãn từng ID, dependencies và điểm chưa đủ |
+| Revision | 0.1: ranh giới core;0.2: đồng bộ catalogue P04-01, giữ nguyên priority/release và các điểm chưa đủ |
 
 <a id="priority-boundary"></a>
 ## Ranh giới và tiêu chí quyết định

@@ -70,3 +70,5 @@ Sổ gồm quyết định quản lý thực thi và đề xuất nghiệp vụ 
 
 | DEC-060 | 2026-12-20 | Đồng bộ overview/JSON0.6 theo chi tiết013…015, tracking đủ15/30/60 và kế hoạch cải tiến cùng nguồn/ID đã có. | Làm rõ quota/snapshot, grain/kỳ/as-of/coverage/export và quyền giao quầy/owner ngoại lệ, không đổi12 row đầu/ASM/Phase1/2/master prompt hoặc chi tiết001…012; không thêm requirement/đóng OQ. |
 | DEC-061 | 2026-12-20 | Đủ đầu ra/review nội bộ P03-06 và Phase3:30 BPMN/60 preview/15 mô tả,42 tình huống mới/174 lũy kế,12 GAP/BPI có coverage/action plan và các đầu ra tổng quan khác. | Đề xuất P04-01 khi được giao, chưa thực hiện BRD/MVP/ID phần sau hoặc code/gate Phase8. BPI vẫn Proposed/Not Started/Not Run,80 yêu cầu/24 OQ/ưu tiên/effort không tự baseline. |
+
+| DEC-062 | 2026-12-20 | Thực hiện đúng P04-01: quy ước ID/catalogue, BRD trên10 BR hiện có, MVP có lý do/giữ full scope và review; mô phỏng đầy đủ, kiểm/commit/push từng nhóm. | Không thêm BR chỉ để đạt10, không tự baseline policy/80 yêu cầu/24 OQ hoặc mở P04-02/code. CSV19 trường giữ ID/nguồn/quan hệ/priority/status/release,10 BR bổ sung cách rà theo Phase3. |

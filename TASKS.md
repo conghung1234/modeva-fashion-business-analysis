@@ -142,5 +142,5 @@ Bản ghi review/README/trạng thái là nhóm riêng sau hai nhóm nghiệp v�
 
 ## Phần sau P03-06
 
-- [ ] P04-01: BRD, quy ước ID, phạm vi MVP/refine catalogue; ít nhất10 BR trace BO/nguồn/giá trị/priority, giữ full scope ngoài core. Chưa bắt đầu.
+- [ ] P04-01: A quy ước ID/catalogue0.2 đã kiểm trước commit/push; B BRD, C MVP/full scope, D review/handoff còn chờ.
 - [ ] Các phần sau chỉ mở khi chủ dự án yêu cầu. Chưa code trước gate Phase8; DEC-027 giữ công bố đầy đủ mô phỏng.

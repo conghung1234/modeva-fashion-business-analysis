@@ -109,10 +109,10 @@ def catalogue(rows: list[dict[str,str]]) -> str:
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-ELIC-011 |
-| Version / ngày | 0.1 / 2026-12-19 |
-| Phần | P02-05 |
+| Version / ngày | 0.2 / 2026-12-20 |
+| Phần | P02-05, chuẩn hóa sau P04-01 |
 | Trạng thái | Catalogue elicitation Proposed/Needs clarification; chưa baseline, phê duyệt hoặc triển khai |
-| Revision | 0.1: hợp nhất nguồn P02-01…04 và phạm vi prompt, CSV là nguồn chỉnh sửa |
+| Revision | 0.1: hợp nhất nguồn;0.2: chuẩn hóa ID/trace, bổ sung cách rà10 BR theo chi tiết Phase3, giữ80 ID/19 trường/priority/status/scope |
 
 ## Nguồn và quy ước
 
@@ -127,6 +127,8 @@ Priority là MoSCoW **đề xuất cho ranh giới core**; Must không nghĩa đ
 Parent Requirements là quan hệ phân rã/đóng góp, không tính như tính năng trùng hoặc thứ tự thực hiện. Dependencies là điều kiện năng lực/chuẩn bị trực tiếp, không phải call graph hoặc thứ tự transaction; OQ nằm cột riêng. None nghĩa không có dependency ID trực tiếp ở mức catalogue, không nghĩa bỏ điều kiện quyền/chất lượng áp dụng toàn cục. NFR-001…015 là giới hạn chất lượng của các luồng liên quan dù không lặp trên mọi dòng FR.
 
 Các trường CSV: Requirement_ID, Classification, Name, Description, Source, Stakeholder, Business_Value, Priority, Status, Related_Business_Objective, Dependencies, Parent_Requirements, Candidate_IDs, Open_Questions, Release_Scope, Priority_Rationale, Deferral_Impact, Validation_Approach, Evidence_Type. Mười trường bắt buộc theo prompt được giữ đủ; các trường bổ sung giúp phân loại, truy xuất và quyết định. None là không có ID trực tiếp; không dùng ô trống. Validation Approach là cách kiểm dự kiến, **không phải AC/TC hoặc kết quả đã chạy**.
+
+[Quy ước ID P04-01](../04-requirements-specification/ID_CONVENTIONS.md) phân biệt nguồn/parent/dependency, trạng thái requirement/implementation/test và Planned.0.2 chỉ làm rõ cách rà10 BR theo Phase3; không thêm/xóa/re-ID hoặc tự phê duyệt80 yêu cầu.
 
 ## Thống kê catalogue
 
@@ -177,10 +179,10 @@ def moscow(rows: list[dict[str,str]]) -> str:
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-ELIC-012 |
-| Version / ngày | 0.1 / 2026-12-19 |
-| Phần | P02-05 |
+| Version / ngày | 0.2 / 2026-12-20 |
+| Phần | P02-05, chuẩn hóa sau P04-01 |
 | Trạng thái | Đề xuất BA từ nguồn mô phỏng; chưa duyệt core/budget/baseline |
-| Revision | 0.1: ranh giới core, lý do/hệ quả hoãn từng ID, dependencies và điểm chưa đủ |
+| Revision | 0.1: ranh giới core;0.2: đồng bộ catalogue P04-01, giữ nguyên priority/release và các điểm chưa đủ |
 
 <a id="priority-boundary"></a>
 ## Ranh giới và tiêu chí quyết định
