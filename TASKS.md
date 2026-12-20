@@ -123,7 +123,15 @@ Bản ghi review/README/trạng thái là nhóm riêng sau hai nhóm nghiệp v�
 - [x] Tạo/kiểm và push nhóm C PROC-009 hủy đơn (a7db4f3), local/remote khớp.
 - [x] Review6 BPMN/3 mô tả/38 tình huống/14 trường, số học lượng/handoff, sáu negative guard và nguồn nền; đồng bộ trace/README/tiến độ. Xuất bản nhóm D riêng sau kiểm, mã/push cuối tra Git.
 
-## Phần sau P03-04
+## P03-05 — Hoàn thành đầu ra và review nội bộ
 
-- [ ] P03-05: A PROC-010 đã kiểm/push8fec7dc; B PROC-011 đã kiểm/push26e06f5; C PROC-012 đủ cặp BPMN/mô tả/12 tình huống đã kiểm. C cũng sửa PostHold của011 thành userTask và tái kiểm. Cần push C rồi review/handoff D, chưa mở P03-06.
+- [x] Đọc prompt/nguồn/Git và giữ đúng phạm vi/mô phỏng/DEC-027/055.
+- [x] Nhóm A PROC-010:2 BPMN/4 preview/1 mô tả/15 tình huống, XSD/Modeler/checker/xem hình, push8fec7dc và local/remote khớp.
+- [x] Nhóm B PROC-011:2 BPMN/4 preview/1 mô tả/12 tình huống, kiểm tương ứng, push26e06f5 và local/remote khớp.
+- [x] Nhóm C PROC-012:2 BPMN/4 preview/1 mô tả/12 tình huống; sửa PostHold011 thành userTask và tái kiểm, pushf50f4e3 và local/remote khớp.
+- [x] Nhóm D review14 trường/39 scenario/fixture/handoff,6 negative guard trong bộ nhớ, Modeler/checker toàn24 XML; JSON0.5/trace/README/tiến độ. Commit/push nhóm D riêng sau kiểm, mã cuối tra Git log/remote.
+
+## Phần sau P03-05
+
+- [ ] P03-06: PROC-013 khuyến mãi,014 báo cáo doanh thu,015 bán tại quầy; hoàn thiện GAP/cải tiến theo prompt14. Chưa bắt đầu.
 - [ ] Các phần sau theo bộ prompt; chỉ mở khi chủ dự án yêu cầu. DEC-027 thay giới hạn giữ riêng trước đó.

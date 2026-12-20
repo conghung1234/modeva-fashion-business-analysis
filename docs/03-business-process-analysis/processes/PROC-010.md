@@ -18,7 +18,7 @@ Ba pool: khách/bên gửi, shop có một lane tổng hợp (actor ghi trên t�
 - **Trigger:** nhận hoặc tiếp tục cùng hồ sơ đổi/trả/hoàn, có chứng từ nhận/kiểm mới hoặc nguồn hoàn cần đối chiếu.
 - **Input:** đơn/dòng/SKU/snapshot gốc, lý do và nguồn yêu cầu; quyền/bản hồ sơ; lượng đã trả/đổi; chứng cứ nhận/kiểm; lựa chọn khách; cam kết SKU thay; giao dịch thu gốc, khoản hoàn đã xác nhận và nghĩa vụ hoàn đang xử lý.
 - **Output:** hồ sơ kể cả từ chối, phân loại hàng và việc còn chờ; liên kết hàng cũ/mới, consent/chênh lệch/cam kết hợp lệ; đề nghị/duyệt/thực hiện/kết quả hoàn mock riêng và phản hồi đúng mức chắc chắn.
-- **Preconditions:** đúng đối tượng/quyền, đủ nguồn/điều kiện policy tại thời điểm áp; không tự chọn 7/30 ngày, hạn mức/fees/SLA. OQ-001/006/007/010/013/017/019 chưa đóng. Nhánh nhận/kiểm yêu cầu bằng chứng theo policy; chưa có policy cho ngoại lệ hoàn không cần nhận hàng thì giữ chờ, không tự miễn bước.
+- **Preconditions:** đúng đối tượng/quyền, đủ nguồn/điều kiện policy tại thời điểm áp; không tự chọn 7/30 ngày, hạn mức/fees/SLA. OQ-001/006/007/010/013/017/019 chưa đóng. Nhánh nhận/kiểm yêu cầu bằng chứng theo trường hợp: đơn đã xác minh hủy trước giao không có hàng phải nhận lại, ghi không áp dụng có nguồn, không tạo phiếu nhận giả. Với hàng đã giao mà muốn bỏ điều kiện nhận/kiểm, chưa có policy ngoại lệ thì giữ chờ, không tự miễn bước.
 - **Postconditions:** mọi yêu cầu có kết quả hoặc việc tiếp/người phụ trách; kho/tiền không áp sớm/lặp. End chờ là hết lượt xử lý hiện tại, **không đóng toàn bộ case**. Trạng thái Returned không chứng minh hàng bán được hay tiền đã hoàn; giữ tám trạng thái đơn gốc.
 
 ## BPMN và preview
@@ -43,11 +43,11 @@ Prefix `PROC010_ASIS_`/`PROC010_TOBE_`, suffix node trong flow dưới tra trự
 ## Main Flow — TO-BE Proposed
 
 1. `Intake`: tạo/liên kết hồ sơ, kiểm quyền/bản/đơn/dòng và cùng ý định. Gửi lại hồ sơ không bỏ nghĩa vụ còn chờ; cùng tham chiếu khác nội dung cần tra. `IntakeOK` chỉ qua khi được tiếp tục, không biến tiếp nhận thành phê duyệt.
-2. `Receipt` tra chứng từ nhận vật lý; không lấy callback quay về hoặc ảnh gửi hàng làm bằng chứng đã nhận đủ. `Inspect` ghi đạt/lỗi/thiếu theo SKU và liên kết **cùng chứng từ** PROC-011, không tự cộng kho thêm trong case. Phần H chưa vào Q/A; hàng lỗi có thể đủ điều kiện hoàn theo policy nhưng không đủ điều kiện bán lại: `InspectOK` hỏi đủ căn cứ quyết định, không đòi mọi món phải đạt.
+2. `Receipt` tra chứng từ nhận vật lý nếu có hàng phải nhận; không lấy callback quay về hoặc ảnh gửi hàng làm bằng chứng đã nhận đủ. Đơn hủy trước giao có nguồn xác minh chưa xuất: `Receipt/Inspect` ghi không áp dụng có căn cứ, không nhận/cộng H/Q giả và không chặn xét tiền chỉ vì không có hàng để trả. `Inspect` ghi đạt/lỗi/thiếu theo SKU khi có hàng và liên kết **cùng chứng từ** PROC-011, không tự cộng kho thêm trong case. Phần H chưa vào Q/A; hàng lỗi có thể đủ điều kiện hoàn theo policy nhưng không đủ điều kiện bán lại: `InspectOK` hỏi đủ căn cứ quyết định, không đòi mọi món phải đạt.
 3. `Choose`: người đủ quyền xét phương án/giá/phí/phân bổ còn mở và consent; `Choice` chọn đổi, hoàn hoặc giữ việc tiếp. Consent không thay quyền/policy.
 4. Đổi: `Exchange` kiểm và dành đúng SKU thay tại điểm cam kết chung PROC-004/007, theo bản và nguồn chung; số đã xem trước không bảo đảm còn hàng. `ExchangeOK` chỉ xác nhận đã dành có kết quả rõ. `Difference` rà chênh lệch/nguồn thu-hoàn, trạng thái cam kết và điều kiện giao; `Handoff` liên kết dòng cũ/mới rồi chuyển PROC-008, không ép giao ngay khi mới tạo việc.
 5. Hoàn: `Refund` đối chiếu tiền gốc đã thu có căn cứ, các khoản đã hoàn và hoàn đã nhận xử lý nhưng chưa rõ kết quả. Dành nghĩa vụ hoàn/kiểm trần nhất quán tại lúc nhận thực hiện, không check-then-send rời để hai người cùng hoàn quá mức. `RefundOK` yêu cầu quyền/duyệt hợp lệ theo policy sẽ chốt.
-6. `Execute` tra cùng ý định trước gửi/ghi hoàn mock. Một lần gửi không là một lần thành công. Chỉ `ExecuteOK` có cả nguồn hoàn xác nhận và ghi nội bộ rõ mới `RefundDone`, thông báo số đã hoàn cùng việc còn lại. Nguồn xác nhận thành công nhưng ghi nội bộ chưa rõ phải tra/reconcile nguồn cũ, không hoàn lại.
+6. `Execute` tra cùng ý định trước gửi/ghi hoàn mock. Một lần gửi không là một lần thành công. Chỉ `ExecuteOK` có cả nguồn hoàn xác nhận và ghi nội bộ rõ mới `RefundDone`, thông báo số đã hoàn cùng việc còn lại. Nguồn xác nhận thành công nhưng ghi nội bộ chưa rõ phải tra/reconcile nguồn cũ, không hoàn lại. Thất bại đã xác minh chắc không thực hiện mới có căn cứ giải phóng phần nghĩa vụ đang giữ theo policy; lần thử tiếp liên kết lần cũ và xét quyền/trần lại, không coi timeout là thất bại chắc chắn.
 
 **Alternative Flow:** size L available0, khách chọn chờ có nguồn đủ tin (không hứa ngày chưa biết), món khác có giá/chênh lệch rõ hoặc đề nghị hoàn đủ điều kiện. `ExchangeHold` ghi lựa chọn và quay lại cùng hồ sơ ở lượt tiếp; không tự đổi size gần nhất/auto-refund. Ca chỉ nhận lại hàng để kiểm có thể kết thúc lượt tại Hold/Wait, không ép phát sinh tiền.
 
@@ -60,9 +60,10 @@ Prefix `PROC010_ASIS_`/`PROC010_TOBE_`, suffix node trong flow dưới tra trự
 | PROC-010-R01 | Giữ mọi yêu cầu, lý do/kết quả/consent theo FR-020, CFX-005 | OQ-010: eligibility, cửa sổ, phí |
 | PROC-010-R02 | Nhận/kiểm/kho khác quyết định tiền; hàng lỗi không tự bán lại. FR-023/025 | OQ-010/017: phân loại và nguồn |
 | PROC-010-R03 | Có consent và dành SKU trước hứa đổi, chênh lệch rõ; FR-021/010 | OQ-001/007: TTL, giá/phân bổ |
-| PROC-010-R04 | Trần hoàn dựa trên khoản gốc và nghĩa vụ trước, không hoàn quá/lặp. FR-022, NFR-001/004/009 | OQ-007/019: khoản muộn, retry |
-| PROC-010-R05 | Quyền/duyệt/audit hợp lệ, owner=Admin không reviewer thứ hai. NFR-002/003, FR-031 | OQ-006: matrix/hạn mức |
+| PROC-010-R04 | Trần hoàn dựa trên khoản gốc và nghĩa vụ trước, không hoàn quá/lặp. FR-022, NFR-003/004/009 | OQ-007/019: khoản muộn, retry |
+| PROC-010-R05 | Quyền/duyệt/audit hợp lệ, owner=Admin không reviewer thứ hai. NFR-001/002 | OQ-006: matrix/hạn mức |
 | PROC-010-R06 | Case có thể còn mở sau một tác động; không tự đổi state hoặc đóng nghĩa vụ. FR-014/020 | OQ-013: mapping trạng thái |
+| PROC-010-R07 | Trang chính sách chỉ công bố điều kiện đã chốt, thông tin mô phỏng rõ; không hứa thời hạn/phí chưa biết. FR-031 | OQ-007/010: policy công bố |
 
 Đây không là BRL baseline, lời khuyên pháp lý hoặc chính sách đã được shop thật duyệt. Core giữ tiếp nhận/hoàn có kiểm soát FR-020/022; workflow đổi đầy đủ FR-021 sau core vẫn thuộc full scope, không giả core đã có nút đổi tự động.
 
@@ -83,7 +84,7 @@ Prefix `PROC010_ASIS_`/`PROC010_TOBE_`, suffix node trong flow dưới tra trự
 | P035-010-S11 | Nguồn hoàn mock thành công, mất ACK/ghi nội bộ | `ExecuteHold`, tra ý định cũ; không gửi khoản mới |
 | P035-010-S12 | Callback lặp/muộn hoặc cùng mã khác nội dung | Đối chiếu nguồn/giữ xung đột, không hoàn/cộng kho thêm |
 | P035-010-S13 | Thiếu quyền/điều kiện, owner tự duyệt bằng account Admin | Giữ hồ sơ/lý do/chờ người hợp lệ; không giả hai người |
-| P035-010-S14 | Thu350.000 đến muộn sau hủy; chưa có policy quyết định | Giữ nguồn và nghĩa vụ, xét quyền/điều kiện, không tự phục hồi/hoàn |
+| P035-010-S14 | Thu350.000 đến muộn, nguồn xác minh đơn đã hủy trước giao | `Receipt/Inspect` ghi không áp dụng có nguồn, không tạo hàng trả giả; giữ nguồn tiền, xét quyền/điều kiện, không tự phục hồi/hoàn |
 | P035-010-S15 | Gửi lại chứng từ đã nhận/đã chuyển H→Q | Đọc kết quả gốc, một lần tăng; case và phiếu011 dùng cùng nguồn |
 
 Ca riêng không cộng thành một lịch sử. Số tiền minh họa chưa chốt công thức phí/phân bổ/rounding. Rà đường đi và số học không là chạy refund, race/idempotency/permission/UAT: **Not Run**.

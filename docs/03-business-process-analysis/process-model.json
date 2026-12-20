@@ -1,8 +1,8 @@
 {
   "evidence_type": "Simulated",
-  "version": "0.4",
+  "version": "0.5",
   "authored_date": "2026-12-19",
-  "purpose": "Nguồn register/phân tích tổng quan P03-01, trace làm rõ sau P03-02…04; không log thực địa hoặc BPMN đã thực thi.",
+  "purpose": "Nguồn register/phân tích tổng quan P03-01, trace làm rõ sau P03-02…05; không log thực địa hoặc BPMN đã thực thi.",
   "processes": [
     {
       "id": "PROC-001",
@@ -939,7 +939,8 @@
       ],
       "rule_notes": [
         "CFX-005 là khuyến nghị, chưa policy đã duyệt; consent không thay việc đủ điều kiện/thẩm quyền.",
-        "Số kiểm nhận và giao dịch hoàn tách riêng; hoàn không tự cộng tồn."
+        "Số kiểm nhận và giao dịch hoàn tách riêng; hoàn không tự cộng tồn.",
+        "Trần hoàn tính cả khoản đã hoàn và nghĩa vụ hoàn đang xử lý; gửi lại/chưa rõ tra ý định gốc. Trang chính sách FR-031 chỉ công bố điều kiện đã chốt, quyền/audit theo NFR-001/002."
       ],
       "pain_points": [
         "PP-001",
@@ -958,7 +959,12 @@
         "NFR-001",
         "NFR-002",
         "NFR-004",
-        "FR-031"
+        "FR-031",
+        "FR-014",
+        "FR-023",
+        "FR-025",
+        "NFR-003",
+        "NFR-009"
       ],
       "objectives": [
         "BO-001",
@@ -969,7 +975,10 @@
         "OQ-006",
         "OQ-007",
         "OQ-010",
-        "OQ-019"
+        "OQ-019",
+        "OQ-001",
+        "OQ-013",
+        "OQ-017"
       ],
       "sources": [
         "../02-requirement-elicitation/interviews/INT-004.md#ans-004-09",
@@ -1028,7 +1037,8 @@
       ],
       "rule_notes": [
         "Số dự kiến/thực nhận/đạt/cách ly là các khái niệm khác nhau.",
-        "Hạn mức/ủy quyền điều chỉnh còn OQ-006; không tự sửa tồn chỉ để khớp phiếu."
+        "Hạn mức/ủy quyền điều chỉnh còn OQ-006; không tự sửa tồn chỉ để khớp phiếu.",
+        "Nhận đợt mới khác retry; kiểm tiếp H→Q là tác động mới có nguồn trên phần đã nhận, không tăng Q hai lần. Bất định ghi phải tra, không tự đóng PO/chênh lệch."
       ],
       "pain_points": [
         "PP-001",
@@ -1046,7 +1056,10 @@
         "FR-035",
         "FR-036",
         "NFR-002",
-        "NFR-004"
+        "NFR-004",
+        "NFR-001",
+        "NFR-003",
+        "NFR-009"
       ],
       "objectives": [
         "BO-001",
@@ -1116,7 +1129,8 @@
       ],
       "rule_notes": [
         "Không biến ảnh/nhãn giả lập thành dữ liệu thương hiệu đã xác nhận.",
-        "Review sau core vẫn giữ trong full scope; moderation không tự xóa đánh giá tiêu cực."
+        "Review sau core vẫn giữ trong full scope; moderation không tự xóa đánh giá tiêu cực.",
+        "Kiểm quyền/bản/trùng tại lúc lưu; giá/size hiện hành không đè snapshot đơn cũ, form mẫu không sửa số tồn. Wishlist không giữ kho, review/media full scope vẫn giữ theo quyền/eligibility còn mở."
       ],
       "pain_points": [
         "PP-001",
@@ -1133,7 +1147,18 @@
         "FR-033",
         "FR-038",
         "NFR-002",
-        "NFR-014"
+        "NFR-014",
+        "FR-034",
+        "FR-014",
+        "FR-016",
+        "FR-010",
+        "FR-023",
+        "FR-024",
+        "FR-025",
+        "NFR-001",
+        "NFR-003",
+        "NFR-004",
+        "NFR-009"
       ],
       "objectives": [
         "BO-001",
@@ -1144,7 +1169,9 @@
       "open_questions": [
         "OQ-006",
         "OQ-017",
-        "OQ-024"
+        "OQ-024",
+        "OQ-003",
+        "OQ-004"
       ],
       "sources": [
         "../02-requirement-elicitation/interviews/INT-004.md#ans-004-02",

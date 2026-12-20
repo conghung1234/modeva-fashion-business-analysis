@@ -3,7 +3,7 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Control ID | CTRL-TOOL-001 |
-| Version / ngày | 0.3 / 2026-12-20 |
+| Version / ngày | 0.4 / 2026-12-20 |
 | Mục đích | Công cụ tài liệu, không phải source ứng dụng MODEVA hoặc process engine |
 
 ## Nguồn và phạm vi kiểm
@@ -50,3 +50,9 @@ Các nguồn và giới hạn phiên bản/cache giữ nguyên P03-02; P03-03 b�
 ## Mở rộng P03-04
 
 [Bootstrap P03-04](../../scripts/build_bpmn_p03_04.py) chỉ tạo các quy trình007…009, giữ file có sẵn trừ khi dùng --force rõ ràng. Chạy tương tự với `--process PROC-007`. Modeler/checker nhận001…009 và kiểm các cặp đã có; chưa coi Planned là hiện vật hoàn thành. Không rebuild các cặp001…006 để kiểm. Dùng cùng cache/pin/provenance và giới hạn XSD ở trên; chưa chọn thư viện/runtime ứng dụng.
+
+## Mở rộng P03-05
+
+[Bootstrap P03-05](../../scripts/build_bpmn_p03_05.py) chỉ tạo010…012, bảo vệ file sẵn có; chọn `--process PROC-010` tương tự lệnh trên. XML là hiện vật chỉnh sửa, QA không rebuild. Modeler/checker nhận001…012; không có process thì kiểm mọi cặp đã có trong phạm vi, nhận cả trường hợp chỉ có một biến thể để báo thiếu thay vì bỏ sót. Python mở rộng pattern để không bỏ các ID hai chữ số010…012, yêu cầu đúng cặp AS-IS/TO-BE.
+
+Mỗi sơ đồ P03-05 dùng lane shop tổng hợp, trách nhiệm ghi trên tác vụ; nguồn bên ngoài là black-box và message chỉ dữ liệu. Lượt này sửa PostHold011 thành userTask vì kho/QL tra, không service tự kiểm kết luận. Task type/bố cục phải review ngoài XSD; checker không tự hiểu policy hoặc chứng minh invariant kho/tiền. Giữ pin/cache/provenance hiện tại; đã chạy Modeler/checker toàn24 XML đã công bố,6 negative guard trong bộ nhớ và review hình. PROC-013…015 chưa thực hiện, chưa đổi scope công cụ sang phần đó.

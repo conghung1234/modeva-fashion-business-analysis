@@ -1,6 +1,6 @@
 # Tiến độ MODEVA
 
-Ngày cập nhật: 2026-12-20. **Phase 1, Phase 2, P03-01…04 đủ đầu ra/review nội bộ; P03-05 đang thực hiện theo DEC-055.** A PROC-010 đã kiểm/push8fec7dc; B PROC-011 đã kiểm/push26e06f5, local/remote khớp. C PROC-012 có cặp BPMN/mô tả/12 tình huống, đã kiểm XSD/Modeler0 warning/checker và mở hai PNG. Giữ SKU/giá/size/nguồn/lifecycle và nghĩa vụ lịch sử; không sửa tồn trên form sản phẩm. Rà semantic task phát hiện PostHold011 do người tra, đã sửa serviceTask thành userTask và tái chạy schema/editor/checker; đưa vào commit C, không sửa lịch sử. Sau push C cần review toàn lượt D, chưa P03-06. Tiếp tục công bố đầy đủ theo prompt ban đầu, ghi rõ dữ liệu mô phỏng. Đây không phải phê duyệt khách hàng thật hoặc đủ điều kiện code trước gate Phase 8.
+Ngày cập nhật: 2026-12-20. **Phase 1, Phase 2 và P03-01…05 đủ đầu ra/review nội bộ; P03-06 chưa bắt đầu.** Giữ công bố đầy đủ theo prompt/DEC-027 và ghi rõ mô phỏng. Lũy kế24/30 BPMN,48 preview,12/15 mô tả và132 tình huống kỳ vọng; không là kết quả test sản phẩm hoặc đủ điều kiện code trước gate Phase8.
 
 Đã soạn Overview, Problem Statement và Business Objectives: 9 vấn đề PB liên kết 9 BO; các baseline được ghi rõ là giả định chưa đo. Đã tham khảo tài liệu chính thức Shopify về biến thể/trạng thái tồn và GHN về giao hàng–thu hộ–đối soát; không dùng các nguồn đó để chứng minh tỷ lệ lỗi hoặc hiệu quả của MODEVA.
 
@@ -143,3 +143,13 @@ Nhóm C: PROC-009 AS-IS/TO-BE, ba pool và mô tả14 nhóm trường/14 tình h
 Nhóm D: [Review P03-04](docs/project-control/REVIEW_P03_04.md) đối chiếu6 XML/12 preview/3 mô tả/38 tình huống,14 nhóm trường, handoff và số học lượng trên các lịch sử thay thế tách biệt. Sáu negative guard trong bộ nhớ bị checker từ chối đúng; Modeler --check/checker toàn18 XML đã có Passed. JSON0.4 sinh/kiểm overview, bổ sung trace007…009 tới nguồn/ID có sẵn; không đổi ASM/Phase1/Phase2/master prompt hoặc BPMN001…006. Đồng bộ README/Plan/TASKS/NEXT_STEPS/tooling; nhóm D commit riêng sau kiểm, mã cuối tra Git log/remote sau push để tránh tự tham chiếu.
 
 P03-04 đủ đầu ra/review nội bộ. Lũy kế18/30 BPMN,36 SVG/PNG,9/15 mô tả chi tiết và93 scenario của ba lượt; không là % effort hoặc test sản phẩm Passed. PROC-010…015 còn Planned; P03-05 khi được giao chỉ đổi trả/hoàn, nhập kho và quản lý sản phẩm. Không có blocker tài liệu để đề xuất phần đó; policy TTL/quyền/hủy/nhận kiểm/refund/SLA và24 OQ chưa baseline. Chưa P03-05/code, app/workflow execution/UAT/pilot/gate Phase8 Not Run.
+
+## P03-05 — Đủ đầu ra/review nội bộ
+
+Thực hiện đúng010 đổi trả/hoàn,011 nhập/kiểm nhận,012 sản phẩm theo DEC-055, mô phỏng đầy đủ. A [8fec7dc](https://github.com/conghung1234/modeva-fashion-business-analysis/commit/8fec7dce8a06452821346f7a5708c9185e7c9a43) có cặp BPMN/preview/mô tả và15 tình huống; B [26e06f5](https://github.com/conghung1234/modeva-fashion-business-analysis/commit/26e06f5d6de47303a684a8650a9789ffe276c4bf) có cặp tương ứng/12 tình huống; C [f50f4e3](https://github.com/conghung1234/modeva-fashion-business-analysis/commit/f50f4e3c36493b9ae9493b29132b4af0784d660c) có cặp tương ứng/12 tình huống, sửa task tra nguồn011 thành userTask. Mỗi nhóm XSD/Modeler0 warning/edit/save/reimport/move/undo/roundtrip/checker và xem hình trước push; local/remote khớp sau từng nhóm.
+
+[Review P03-05](docs/project-control/REVIEW_P03_05.md) đối chiếu6 XML/12 preview/3 mô tả/39 scenario,14 nhóm trường và handoff. Rà fixture trần hoàn450k−100k−150k=200k, hai yêu cầu không vượt trần; nhận10 dự kiến/9 thực/8 đạt/1 lỗi/1 thiếu và H→Q có nguồn; SKU trùng/ngừng bán không phá lịch sử. Sáu negative guard trong bộ nhớ bị từ chối đúng; Modeler --check/checker toàn24 XML Passed. Kiểm tài liệu không là app/workflow/UAT hoặc độc lập QA.
+
+D đồng bộ overview/JSON0.5, trace NFR/quyền/nhất quán/FR-031 công bố chính sách đúng catalogue (DEC-056), README/Plan/TASKS/NEXT_STEPS/tooling và review. Nguồn ASM/Phase1/Phase2/master prompt, mô tả/BPMN001…009 giữ nguyên so với0192f95.80 yêu cầu/24 OQ/ưu tiên/nhân sự/policy không đổi. D commit/push riêng sau kiểm, mã cuối tra Git log/remote để tránh tự tham chiếu.
+
+DEC-057 chốt đầu ra nội bộ P03-05; lũy kế24/30 BPMN,48 SVG/PNG,12/15 mô tả,132 scenario. PROC-013…015 và hoàn thiện GAP/cải tiến thuộc P03-06 khi được giao. Chưa toàn Phase3/code; app/workflow/transaction/race/permission/idempotency/UAT/pilot/gate Phase8 Not Run.

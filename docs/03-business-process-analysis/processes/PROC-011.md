@@ -69,7 +69,7 @@ Lỗi1 không tự làm I tăng lại: yêu cầu bù/đổi từ NCC cần quy�
 |---|---|---|
 | PROC-011-R01 | Dự kiến/thực nhận/đạt/cách ly/thiếu tách rõ. FR-023/035, OBS-006 | OQ-017: mã/lần nhận/chứng từ |
 | PROC-011-R02 | Mỗi tác động có nguồn/actor/trước-sau, không cộng lặp. FR-025, NFR-001/004/009 | OQ-010/017: kiểm tiếp, retry |
-| PROC-011-R03 | Điều chỉnh phải có quyền/lý do/duyệt khi cần. FR-024/031, NFR-002/003 | OQ-006: hạn mức/matrix |
+| PROC-011-R03 | Điều chỉnh phải có quyền/lý do/duyệt khi cần. FR-024, NFR-001/002 | OQ-006: hạn mức/matrix |
 | PROC-011-R04 | Chỉ phần đạt đủ căn cứ vào bán; thiếu/thừa/lỗi giữ việc. FR-023 | OQ-010: nhận/kiểm và ngoại lệ |
 | PROC-011-R05 | Cảnh báo dựa lượng/ngưỡng định nghĩa, không tự mua. FR-036 | OQ-017 và thiết lập chưa baseline |
 
@@ -97,4 +97,4 @@ Các số lượng là fixture thay thế, không là số toàn kho/KPI thật.
 PP-001/005/009 nối BO-001/005/009: giảm nguy cơ copy phiếu, truy nguồn lượng và giữ chênh lệch; chưa chứng minh giảm sai tồn bằng dữ liệu vận hành.
 
 - [INT-004 câu1](../../02-requirement-elicitation/interviews/INT-004.md#ans-004-01), [OBS-006](../../02-requirement-elicitation/OBSERVATION_NOTES.md#obs-006), [Scope](../../01-project-initiation/PROJECT_SCOPE.md): nguồn mô phỏng/ràng buộc gốc.
-- [Catalogue](../../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md): FR-023/024/025/035/036/031, NFR-001/002/003/004/009; [OQ](../../02-requirement-elicitation/OPEN_QUESTIONS_LOG.md): OQ-006/010/017. Không đổi trạng thái yêu cầu/ưu tiên hoặc policy nguồn.
+- [Catalogue](../../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md): FR-023/024/025/035/036, NFR-001/002/003/004/009; [OQ](../../02-requirement-elicitation/OPEN_QUESTIONS_LOG.md): OQ-006/010/017. Không đổi trạng thái yêu cầu/ưu tiên hoặc policy nguồn.

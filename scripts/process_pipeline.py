@@ -75,9 +75,9 @@ def register(rows):
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-PROC-001 |
-| Version / ngày | 0.4 / 2026-12-20 |
-| Phần | P03-01, tracking sau P03-04 |
-| Trạng thái | 15 tổng quan; BPMN PROC-001…009 đã review tài liệu, PROC-010…015 Planned |
+| Version / ngày | 0.5 / 2026-12-20 |
+| Phần | P03-01, tracking sau P03-05 |
+| Trạng thái | 15 tổng quan; BPMN PROC-001…012 đã review tài liệu, PROC-013…015 Planned |
 
 ## Nguồn và ranh giới phần này
 
@@ -127,7 +127,7 @@ Kiểm XML/schema và reference; đúng pool/lane/sequence/message, gateway và 
 
 Register có15 quy trình, mức phân tích tổng quan đủ P03-01. Tám trạng thái đơn gốc và ma trận quyền/TTL/policy/công thức chưa được chốt chỉ nhờ vẽ luồng. 24 OQ giữ8 Partially clarified — Proposed/16 Open/0 Closed. Catalogue vẫn80 dòng,21 Proposed/59 Needs clarification. Gate Phase8 và build/test/UAT/pilot sản phẩm Not Run.
 
-## Tracking chi tiết sau P03-04
+## Tracking chi tiết sau P03-05
 
 | Canonical / alias prompt | Mô tả và cặp BPMN | Kiểm tài liệu / giới hạn |
 |---|---|---|
@@ -140,9 +140,12 @@ Register có15 quy trình, mức phân tích tổng quan đủ P03-01. Tám tr�
 | PROC-007 / PR-007 | [Mô tả](processes/PROC-007.md), [AS-IS](../../diagrams/bpmn/PROC-007/as-is.bpmn), [TO-BE](../../diagrams/bpmn/PROC-007/to-be.bpmn) | Như trên; tra/giữ/nhả, đúng phần chưa xuất, không âm/lặp hoặc hứa hàng chờ kiểm |
 | PROC-008 / PR-008 | [Mô tả](processes/PROC-008.md), [AS-IS](../../diagrams/bpmn/PROC-008/as-is.bpmn), [TO-BE](../../diagrams/bpmn/PROC-008/to-be.bpmn) | Như trên; ba pool, bản/bàn giao/xuất/nguồn giao, thất bại và tranh lệch có việc theo dõi |
 | PROC-009 / PR-009 | [Mô tả](processes/PROC-009.md), [AS-IS](../../diagrams/bpmn/PROC-009/as-is.bpmn), [TO-BE](../../diagrams/bpmn/PROC-009/to-be.bpmn) | Như trên; hủy trước/sau/bàn giao bất định, không tự nhả hàng đã xuất/hoàn tiền |
-| PROC-010…015 / PR-010…015 | Chưa mô tả/BPMN chi tiết ở lượt này | Planned theo các phần sau; không tạo link/file giả |
+| PROC-010 / PR-010 | [Mô tả](processes/PROC-010.md), [AS-IS](../../diagrams/bpmn/PROC-010/as-is.bpmn), [TO-BE](../../diagrams/bpmn/PROC-010/to-be.bpmn) | Như trên; nhận/kiểm, consent và dành size thay, trần/kết quả hoàn mock, từ chối vẫn giữ hồ sơ |
+| PROC-011 / PR-011 | [Mô tả](processes/PROC-011.md), [AS-IS](../../diagrams/bpmn/PROC-011/as-is.bpmn), [TO-BE](../../diagrams/bpmn/PROC-011/to-be.bpmn) | Như trên; dự kiến/thực nhận/đạt/cách ly/thiếu, nhận từng đợt và H→Q có nguồn, không nhập lặp |
+| PROC-012 / PR-012 | [Mô tả](processes/PROC-012.md), [AS-IS](../../diagrams/bpmn/PROC-012/as-is.bpmn), [TO-BE](../../diagrams/bpmn/PROC-012/to-be.bpmn) | Như trên; SKU trùng, nguồn ảnh/bảng đo, giá/snapshot/lifecycle và nghĩa vụ lịch sử |
+| PROC-013…015 / PR-013…015 | Chưa mô tả/BPMN chi tiết ở lượt này | Planned theo phần sau; không tạo link/file giả |
 
-Hiện18/30 file BPMN AS-IS/TO-BE chi tiết,9/15 mô tả chi tiết; đây là số hiện vật, không % effort hoặc hiệu quả nghiệp vụ. Nguồn/giới hạn XSD và editor tại [BPMN Tooling](../project-control/BPMN_TOOLING.md), review phần tại [P03-02](../project-control/REVIEW_P03_02.md), [P03-03](../project-control/REVIEW_P03_03.md) và [P03-04](../project-control/REVIEW_P03_04.md). Trace PROC-007…009 làm rõ quyền/đồng thời/bàn giao/nguồn kho-tiền từ CFX/INT/OBS có sẵn; owner ngoại lệ vẫn cùng chủ shop, không thêm người/yêu cầu hoặc thay policy.
+Hiện24/30 file BPMN AS-IS/TO-BE chi tiết,12/15 mô tả chi tiết và48 SVG/PNG; đây là số hiện vật, không % effort hoặc hiệu quả nghiệp vụ. Nguồn/giới hạn XSD và editor tại [BPMN Tooling](../project-control/BPMN_TOOLING.md), review phần tại [P03-02](../project-control/REVIEW_P03_02.md), [P03-03](../project-control/REVIEW_P03_03.md), [P03-04](../project-control/REVIEW_P03_04.md) và [P03-05](../project-control/REVIEW_P03_05.md). Trace PROC-010…012 làm rõ quyền/nhất quán/nguồn nhận-kho-tiền, snapshot và nội dung full scope theo catalogue/CFX/INT/OBS có sẵn. Owner/Admin vẫn cùng người; không thêm yêu cầu/nhân sự hoặc thay policy/OQ.
 '''
     return text
 
@@ -153,8 +156,8 @@ def analysis(rows):
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-PROC-002 |
-| Version / ngày | 0.4 / 2026-12-20 |
-| Phần | P03-01, nguồn/trace cập nhật sau P03-04 |
+| Version / ngày | 0.5 / 2026-12-20 |
+| Phần | P03-01, nguồn/trace cập nhật sau P03-05 |
 | Trạng thái | Tài liệu tổng quan Proposed; BPMN chi tiết theo tracking register, chưa BRL baseline hoặc quan sát thật |
 
 ## Cách đọc và giới hạn
@@ -199,7 +202,7 @@ Nguồn gốc PP/giả thuyết: [Pain Point Analysis](../02-requirement-elicita
 
 Ưu tiên khép nghĩa vụ và kiểm soát nguồn: chuẩn SKU/size, một mốc cam kết, bản chốt có lịch sử, phân công/việc chờ, tách giao–thu–hủy, hậu mãi có kiểm, giá có điều kiện và báo cáo truy được. Cải tiến gồm cả quy ước/trách nhiệm/đo lường, không chỉ tự động hóa. Giữ ca quầy thuận lợi, không biến mọi sửa thông tin nhỏ thành chờ owner.
 
-Lợi ích chỉ là kỳ vọng theo BO. Khi có điều kiện thật phải kiểm tập request đầy đủ, lý do lỗi, mốc đối chứng, thời gian active/chờ và số đối soát; không dùng survey/role-play thay actual. Scope core/full và priority vẫn theo catalogue/MoSCoW; quy trình không tự đổi priority hoặc chốt policy. Ở snapshot P03-01 chưa có BPMN/XML/BPMNDI; sau P03-04 đã có chi tiết PROC-001…009 theo [tracking register](PROCESS_REGISTER.md), còn PROC-010…015 Planned. Chưa test thực thi quy trình hoặc ứng dụng.
+Lợi ích chỉ là kỳ vọng theo BO. Khi có điều kiện thật phải kiểm tập request đầy đủ, lý do lỗi, mốc đối chứng, thời gian active/chờ và số đối soát; không dùng survey/role-play thay actual. Scope core/full và priority vẫn theo catalogue/MoSCoW; quy trình không tự đổi priority hoặc chốt policy. Ở snapshot P03-01 chưa có BPMN/XML/BPMNDI; sau P03-05 đã có chi tiết PROC-001…012 theo [tracking register](PROCESS_REGISTER.md), còn PROC-013…015 Planned. Chưa test thực thi quy trình hoặc ứng dụng.
 '''
     return text
 
