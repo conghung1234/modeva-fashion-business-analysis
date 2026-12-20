@@ -1,0 +1,305 @@
+{
+  "evidence_type": "Simulated",
+  "status": "Draft/Proposed",
+  "participants": [
+    {
+      "id": "Manager",
+      "kind": "actor",
+      "label": "Quản lý",
+      "role": "Store Manager"
+    },
+    {
+      "id": "Home",
+      "kind": "boundary",
+      "label": "TrangChuView"
+    },
+    {
+      "id": "History",
+      "kind": "boundary",
+      "label": "LichSuNhapHangView"
+    },
+    {
+      "id": "Control",
+      "kind": "control",
+      "label": "NhapHangController"
+    },
+    {
+      "id": "Receipt",
+      "kind": "entity",
+      "label": "Receipt (Phiếu nhập)"
+    }
+  ],
+  "actions": [
+    "purchase.read_receipts",
+    "stock.read_operational"
+  ],
+  "requirements": [
+    "FR-023",
+    "FR-025",
+    "FR-035",
+    "NFR-001",
+    "NFR-007"
+  ],
+  "events": [
+    {
+      "kind": "message",
+      "source": "Manager",
+      "target": "Home",
+      "label": [
+        "Chọn lịch sử nhập hàng"
+      ],
+      "return": false
+    },
+    {
+      "kind": "message",
+      "source": "Home",
+      "target": "Control",
+      "label": [
+        "openReceiptHistory(context)"
+      ],
+      "return": false
+    },
+    {
+      "kind": "message",
+      "source": "Control",
+      "target": "History",
+      "label": [
+        "showSearchForm()"
+      ],
+      "return": true
+    },
+    {
+      "kind": "message",
+      "source": "Manager",
+      "target": "History",
+      "label": [
+        "Nhập bộ lọc và nhấn Tìm"
+      ],
+      "return": false
+    },
+    {
+      "kind": "message",
+      "source": "History",
+      "target": "Control",
+      "label": [
+        "searchReceipts(filter, page, context)"
+      ],
+      "return": false
+    },
+    {
+      "kind": "message",
+      "source": "Control",
+      "target": "Control",
+      "label": [
+        "validateFilter();",
+        "authorize(scope, policy)"
+      ],
+      "return": false
+    },
+    {
+      "kind": "fragment",
+      "type": "break",
+      "guard": "Sai tiêu chí / không đủ quyền / điều kiện C chưa đủ"
+    },
+    {
+      "kind": "message",
+      "source": "Control",
+      "target": "History",
+      "label": [
+        "showReason(reason)"
+      ],
+      "return": true
+    },
+    {
+      "kind": "message",
+      "source": "History",
+      "target": "Manager",
+      "label": [
+        "Báo lỗi, không đọc dữ liệu phiếu"
+      ],
+      "return": true
+    },
+    {
+      "kind": "end"
+    },
+    {
+      "kind": "message",
+      "source": "Control",
+      "target": "Receipt",
+      "label": [
+        "findReceipts(filter, scope, page)"
+      ],
+      "return": false
+    },
+    {
+      "kind": "message",
+      "source": "Receipt",
+      "target": "Control",
+      "label": [
+        "QueryResult(status, receipts, coverage)"
+      ],
+      "return": true
+    },
+    {
+      "kind": "fragment",
+      "type": "alt",
+      "guard": "Query thành công và có dữ liệu"
+    },
+    {
+      "kind": "message",
+      "source": "Control",
+      "target": "History",
+      "label": [
+        "showList(receipts, coverage)"
+      ],
+      "return": true
+    },
+    {
+      "kind": "message",
+      "source": "History",
+      "target": "Manager",
+      "label": [
+        "Hiển thị danh sách đúng phạm vi"
+      ],
+      "return": true
+    },
+    {
+      "kind": "message",
+      "source": "Manager",
+      "target": "History",
+      "label": [
+        "Chọn một phiếu nhập"
+      ],
+      "return": false
+    },
+    {
+      "kind": "message",
+      "source": "History",
+      "target": "Control",
+      "label": [
+        "getReceiptDetail(ref, context)"
+      ],
+      "return": false
+    },
+    {
+      "kind": "message",
+      "source": "Control",
+      "target": "Control",
+      "label": [
+        "authorizeObject(ref);",
+        "checkCurrentScope()"
+      ],
+      "return": false
+    },
+    {
+      "kind": "fragment",
+      "type": "break",
+      "guard": "Quyền bị thu / phiếu ngoài phạm vi hiện hành"
+    },
+    {
+      "kind": "message",
+      "source": "Control",
+      "target": "History",
+      "label": [
+        "showAccessDenied()"
+      ],
+      "return": true
+    },
+    {
+      "kind": "message",
+      "source": "History",
+      "target": "Manager",
+      "label": [
+        "Từ chối, không lộ phiếu ngoài quyền"
+      ],
+      "return": true
+    },
+    {
+      "kind": "end"
+    },
+    {
+      "kind": "message",
+      "source": "Control",
+      "target": "Receipt",
+      "label": [
+        "findDetail(ref, scope)"
+      ],
+      "return": false
+    },
+    {
+      "kind": "message",
+      "source": "Receipt",
+      "target": "Control",
+      "label": [
+        "DetailResult(found / notFound / error)"
+      ],
+      "return": true
+    },
+    {
+      "kind": "message",
+      "source": "Control",
+      "target": "History",
+      "label": [
+        "showDetailOrReason(result)"
+      ],
+      "return": true
+    },
+    {
+      "kind": "message",
+      "source": "History",
+      "target": "Manager",
+      "label": [
+        "Xem thực nhận / đạt / lỗi / thiếu",
+        "hoặc lý do chưa đọc được"
+      ],
+      "return": true
+    },
+    {
+      "kind": "else",
+      "guard": "Query thành công nhưng không có phiếu phù hợp"
+    },
+    {
+      "kind": "message",
+      "source": "Control",
+      "target": "History",
+      "label": [
+        "showEmptyResult(filter)"
+      ],
+      "return": true
+    },
+    {
+      "kind": "message",
+      "source": "History",
+      "target": "Manager",
+      "label": [
+        "Thông báo không có kết quả phù hợp"
+      ],
+      "return": true
+    },
+    {
+      "kind": "else",
+      "guard": "Query lỗi hoặc nguồn chưa đủ để xác minh"
+    },
+    {
+      "kind": "message",
+      "source": "Control",
+      "target": "History",
+      "label": [
+        "showSourceErrorOrPending()"
+      ],
+      "return": true
+    },
+    {
+      "kind": "message",
+      "source": "History",
+      "target": "Manager",
+      "label": [
+        "Báo lỗi/chờ, không giả danh sách rỗng"
+      ],
+      "return": true
+    },
+    {
+      "kind": "end"
+    }
+  ]
+}

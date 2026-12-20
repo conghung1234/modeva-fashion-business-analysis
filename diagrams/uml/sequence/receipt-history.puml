@@ -1,0 +1,60 @@
+@startuml
+hide footbox
+skinparam monochrome true
+skinparam shadowing false
+title MODEVA — Xem lịch sử nhập hàng / mô phỏng Draft-Proposed
+actor "Quản lý" as Manager
+boundary "TrangChuView" as Home
+boundary "LichSuNhapHangView" as History
+control "NhapHangController" as Control
+entity "Receipt (Phiếu nhập)" as Receipt
+Manager -> Home: 1. Chọn lịch sử nhập hàng
+activate Home
+deactivate Home
+Home -> Control: 2. openReceiptHistory(context)
+activate Control
+deactivate Control
+Control --> History: 3. showSearchForm()
+Manager -> History: 4. Nhập bộ lọc và nhấn Tìm
+activate History
+deactivate History
+History -> Control: 5. searchReceipts(filter, page, context)
+activate Control
+deactivate Control
+Control -> Control: 6. validateFilter();\nauthorize(scope, policy)
+break [Sai tiêu chí / không đủ quyền / điều kiện C chưa đủ]
+Control --> History: 7. showReason(reason)
+History --> Manager: 8. Báo lỗi, không đọc dữ liệu phiếu
+end
+Control -> Receipt: 9. findReceipts(filter, scope, page)
+activate Receipt
+deactivate Receipt
+Receipt --> Control: 10. QueryResult(status, receipts, coverage)
+alt [Query thành công và có dữ liệu]
+Control --> History: 11. showList(receipts, coverage)
+History --> Manager: 12. Hiển thị danh sách đúng phạm vi
+Manager -> History: 13. Chọn một phiếu nhập
+activate History
+deactivate History
+History -> Control: 14. getReceiptDetail(ref, context)
+activate Control
+deactivate Control
+Control -> Control: 15. authorizeObject(ref);\ncheckCurrentScope()
+break [Quyền bị thu / phiếu ngoài phạm vi hiện hành]
+Control --> History: 16. showAccessDenied()
+History --> Manager: 17. Từ chối, không lộ phiếu ngoài quyền
+end
+Control -> Receipt: 18. findDetail(ref, scope)
+activate Receipt
+deactivate Receipt
+Receipt --> Control: 19. DetailResult(found / notFound / error)
+Control --> History: 20. showDetailOrReason(result)
+History --> Manager: 21. Xem thực nhận / đạt / lỗi / thiếu\nhoặc lý do chưa đọc được
+else [Query thành công nhưng không có phiếu phù hợp]
+Control --> History: 22. showEmptyResult(filter)
+History --> Manager: 23. Thông báo không có kết quả phù hợp
+else [Query lỗi hoặc nguồn chưa đủ để xác minh]
+Control --> History: 24. showSourceErrorOrPending()
+History --> Manager: 25. Báo lỗi/chờ, không giả danh sách rỗng
+end
+@enduml

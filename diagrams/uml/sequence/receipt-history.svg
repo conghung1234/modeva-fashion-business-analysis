@@ -1,0 +1,235 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2200" height="3004" viewBox="0 0 2200 3004"><title>MODEVA Sequence - quản lý xem lịch sử nhập hàng - mô phỏng</title><rect width="2200" height="3004" fill="white"/>
+<text x="1100" y="42.0" font-family="Segoe UI,sans-serif" font-size="30" font-weight="700" text-anchor="middle" dominant-baseline="central">MODEVA — Sequence: Quản lý xem lịch sử nhập hàng</text>
+<text x="1100" y="88.0" font-family="Segoe UI,sans-serif" font-size="23" font-weight="400" text-anchor="middle" dominant-baseline="central">Mô phỏng / Draft-Proposed · 1 actor + 2 Boundary + 1 Controller + 1 Entity</text>
+<ellipse cx="170" cy="140" rx="14.0" ry="14.0" fill="white" stroke="black" stroke-width="2"/>
+<polyline points="170,154 170,200" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="143,174 197,174" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="145,230 170,200 195,230" fill="none" stroke="black" stroke-width="2"/>
+<text x="170" y="258.0" font-family="Segoe UI,sans-serif" font-size="21" font-weight="700" text-anchor="middle" dominant-baseline="central">Quản lý</text>
+<polyline points="170,280 170,2834" fill="none" stroke="black" stroke-width="2" stroke-dasharray="8 7"/>
+<polyline points="482,160 482,200" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="482,180 502,180" fill="none" stroke="black" stroke-width="2"/>
+<ellipse cx="520" cy="180" rx="19.0" ry="19.0" fill="white" stroke="black" stroke-width="2"/>
+<text x="520" y="224.5" font-family="Segoe UI,sans-serif" font-size="20" font-weight="400" text-anchor="middle" dominant-baseline="central">«boundary»</text>
+<text x="520" y="251.5" font-family="Segoe UI,sans-serif" font-size="20" font-weight="400" text-anchor="middle" dominant-baseline="central">TrangChuView</text>
+<polyline points="520,280 520,2834" fill="none" stroke="black" stroke-width="2" stroke-dasharray="8 7"/>
+<polyline points="932,160 932,200" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="932,180 952,180" fill="none" stroke="black" stroke-width="2"/>
+<ellipse cx="970" cy="180" rx="19.0" ry="19.0" fill="white" stroke="black" stroke-width="2"/>
+<text x="970" y="224.5" font-family="Segoe UI,sans-serif" font-size="20" font-weight="400" text-anchor="middle" dominant-baseline="central">«boundary»</text>
+<text x="970" y="251.5" font-family="Segoe UI,sans-serif" font-size="20" font-weight="400" text-anchor="middle" dominant-baseline="central">LichSuNhapHangView</text>
+<polyline points="970,280 970,2834" fill="none" stroke="black" stroke-width="2" stroke-dasharray="8 7"/>
+<ellipse cx="1470" cy="180" rx="19.0" ry="19.0" fill="white" stroke="black" stroke-width="2"/>
+<polyline points="1472,160 1460,147 1460,161" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="1453,147 1460,161 1467,147" fill="none" stroke="black" stroke-width="2"/>
+<text x="1470" y="224.5" font-family="Segoe UI,sans-serif" font-size="20" font-weight="400" text-anchor="middle" dominant-baseline="central">«control»</text>
+<text x="1470" y="251.5" font-family="Segoe UI,sans-serif" font-size="20" font-weight="400" text-anchor="middle" dominant-baseline="central">NhapHangController</text>
+<polyline points="1470,280 1470,2834" fill="none" stroke="black" stroke-width="2" stroke-dasharray="8 7"/>
+<ellipse cx="1970" cy="180" rx="19.0" ry="19.0" fill="white" stroke="black" stroke-width="2"/>
+<polyline points="1945,207 1995,207" fill="none" stroke="black" stroke-width="2"/>
+<text x="1970" y="224.5" font-family="Segoe UI,sans-serif" font-size="20" font-weight="400" text-anchor="middle" dominant-baseline="central">«entity»</text>
+<text x="1970" y="251.5" font-family="Segoe UI,sans-serif" font-size="20" font-weight="400" text-anchor="middle" dominant-baseline="central">Receipt (Phiếu nhập)</text>
+<polyline points="1970,280 1970,2834" fill="none" stroke="black" stroke-width="2" stroke-dasharray="8 7"/>
+<rect x="75.0" y="790.0" width="2045" height="241" rx="0" fill="white" stroke="black" stroke-width="2"/>
+<polyline points="170,790 170,1031" fill="none" stroke="black" stroke-width="2" stroke-dasharray="8 7"/>
+<polyline points="520,790 520,1031" fill="none" stroke="black" stroke-width="2" stroke-dasharray="8 7"/>
+<polyline points="970,790 970,1031" fill="none" stroke="black" stroke-width="2" stroke-dasharray="8 7"/>
+<polyline points="1470,790 1470,1031" fill="none" stroke="black" stroke-width="2" stroke-dasharray="8 7"/>
+<polyline points="1970,790 1970,1031" fill="none" stroke="black" stroke-width="2" stroke-dasharray="8 7"/>
+<rect x="75.0" y="790.0" width="130" height="34" rx="0" fill="white" stroke="black" stroke-width="2"/>
+<text x="140" y="807.0" font-family="Segoe UI,sans-serif" font-size="21" font-weight="700" text-anchor="middle" dominant-baseline="central">break</text>
+<rect x="971.5" y="800.5" width="452.0" height="25" fill="white"/>
+<text x="1197.5" y="813.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">[Sai tiêu chí / không đủ quyền / điều kiện C chưa đủ]</text>
+<rect x="75.0" y="1222.0" width="2045" height="1567" rx="0" fill="white" stroke="black" stroke-width="2"/>
+<polyline points="170,1222 170,2789" fill="none" stroke="black" stroke-width="2" stroke-dasharray="8 7"/>
+<polyline points="520,1222 520,2789" fill="none" stroke="black" stroke-width="2" stroke-dasharray="8 7"/>
+<polyline points="970,1222 970,2789" fill="none" stroke="black" stroke-width="2" stroke-dasharray="8 7"/>
+<polyline points="1470,1222 1470,2789" fill="none" stroke="black" stroke-width="2" stroke-dasharray="8 7"/>
+<polyline points="1970,1222 1970,2789" fill="none" stroke="black" stroke-width="2" stroke-dasharray="8 7"/>
+<rect x="75.0" y="1222.0" width="130" height="34" rx="0" fill="white" stroke="black" stroke-width="2"/>
+<text x="140" y="1239.0" font-family="Segoe UI,sans-serif" font-size="21" font-weight="700" text-anchor="middle" dominant-baseline="central">alt</text>
+<rect x="1054.4921875" y="1232.5" width="286.015625" height="25" fill="white"/>
+<text x="1197.5" y="1245.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">[Query thành công và có dữ liệu]</text>
+<rect x="100.0" y="1719.0" width="1995" height="241" rx="0" fill="white" stroke="black" stroke-width="2"/>
+<polyline points="170,1719 170,1960" fill="none" stroke="black" stroke-width="2" stroke-dasharray="8 7"/>
+<polyline points="520,1719 520,1960" fill="none" stroke="black" stroke-width="2" stroke-dasharray="8 7"/>
+<polyline points="970,1719 970,1960" fill="none" stroke="black" stroke-width="2" stroke-dasharray="8 7"/>
+<polyline points="1470,1719 1470,1960" fill="none" stroke="black" stroke-width="2" stroke-dasharray="8 7"/>
+<polyline points="1970,1719 1970,1960" fill="none" stroke="black" stroke-width="2" stroke-dasharray="8 7"/>
+<rect x="100.0" y="1719.0" width="130" height="34" rx="0" fill="white" stroke="black" stroke-width="2"/>
+<text x="165" y="1736.0" font-family="Segoe UI,sans-serif" font-size="21" font-weight="700" text-anchor="middle" dominant-baseline="central">break</text>
+<rect x="992.0" y="1729.5" width="411.0" height="25" fill="white"/>
+<text x="1197.5" y="1742.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">[Quyền bị thu / phiếu ngoài phạm vi hiện hành]</text>
+<g data-message="1" data-source="Manager" data-target="Home">
+<rect x="520.0" y="300.0" width="14" height="32" rx="0" fill="white" stroke="black" stroke-width="2"/>
+<polyline points="170,300 520,300" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="506,307 520,300 506,293" fill="none" stroke="black" stroke-width="2"/>
+<rect x="237.0" y="265.0" width="216.0" height="24" fill="white"/>
+<text x="345.0" y="277.0" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">1. Chọn lịch sử nhập hàng</text>
+</g>
+<g data-message="2" data-source="Home" data-target="Control">
+<rect x="1470.0" y="378.0" width="14" height="32" rx="0" fill="white" stroke="black" stroke-width="2"/>
+<polyline points="520,378 1470,378" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="1456,385 1470,378 1456,371" fill="none" stroke="black" stroke-width="2"/>
+<rect x="868.4921875" y="343.0" width="253.015625" height="24" fill="white"/>
+<text x="995.0" y="355.0" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">2. openReceiptHistory(context)</text>
+</g>
+<g data-message="3" data-source="Control" data-target="History">
+<polyline points="1470,456 970,456" fill="none" stroke="black" stroke-width="2" stroke-dasharray="8 7"/>
+<polyline points="984,449 970,456 984,463" fill="none" stroke="black" stroke-width="2"/>
+<rect x="1132.5" y="421.0" width="175.0" height="24" fill="white"/>
+<text x="1220.0" y="433.0" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">3. showSearchForm()</text>
+</g>
+<g data-message="4" data-source="Manager" data-target="History">
+<rect x="970.0" y="534.0" width="14" height="32" rx="0" fill="white" stroke="black" stroke-width="2"/>
+<polyline points="170,534 970,534" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="956,541 970,534 956,527" fill="none" stroke="black" stroke-width="2"/>
+<rect x="456.0" y="499.0" width="228.0" height="24" fill="white"/>
+<text x="570.0" y="511.0" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">4. Nhập bộ lọc và nhấn Tìm</text>
+</g>
+<g data-message="5" data-source="History" data-target="Control">
+<rect x="1470.0" y="612.0" width="14" height="32" rx="0" fill="white" stroke="black" stroke-width="2"/>
+<polyline points="970,612 1470,612" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="1456,619 1470,612 1456,605" fill="none" stroke="black" stroke-width="2"/>
+<rect x="1067.0078125" y="577.0" width="305.984375" height="24" fill="white"/>
+<text x="1220.0" y="589.0" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">5. searchReceipts(filter, page, context)</text>
+</g>
+<g data-message="6" data-source="Control" data-target="Control">
+<polyline points="1470,690 1545,690 1545,726 1470,726" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="1484,719 1470,726 1484,733" fill="none" stroke="black" stroke-width="2"/>
+<rect x="1649.0" y="681.5" width="142.0" height="24" fill="white"/>
+<text x="1720" y="693.5" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">6. validateFilter();</text>
+<rect x="1622.0" y="706.5" width="196.0" height="24" fill="white"/>
+<text x="1720" y="718.5" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">authorize(scope, policy)</text>
+</g>
+<g data-message="7" data-source="Control" data-target="History">
+<polyline points="1470,875 970,875" fill="none" stroke="black" stroke-width="2" stroke-dasharray="8 7"/>
+<polyline points="984,868 970,875 984,882" fill="none" stroke="black" stroke-width="2"/>
+<rect x="1124.0" y="840.0" width="192.0" height="24" fill="white"/>
+<text x="1220.0" y="852.0" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">7. showReason(reason)</text>
+</g>
+<g data-message="8" data-source="History" data-target="Manager">
+<polyline points="970,953 170,953" fill="none" stroke="black" stroke-width="2" stroke-dasharray="8 7"/>
+<polyline points="184,946 170,953 184,960" fill="none" stroke="black" stroke-width="2"/>
+<rect x="427.0" y="918.0" width="286.0" height="24" fill="white"/>
+<text x="570.0" y="930.0" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">8. Báo lỗi, không đọc dữ liệu phiếu</text>
+</g>
+<g data-message="9" data-source="Control" data-target="Receipt">
+<rect x="1970.0" y="1066.0" width="14" height="32" rx="0" fill="white" stroke="black" stroke-width="2"/>
+<polyline points="1470,1066 1970,1066" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="1956,1073 1970,1066 1956,1059" fill="none" stroke="black" stroke-width="2"/>
+<rect x="1582.0078125" y="1031.0" width="275.984375" height="24" fill="white"/>
+<text x="1720.0" y="1043.0" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">9. findReceipts(filter, scope, page)</text>
+</g>
+<g data-message="10" data-source="Receipt" data-target="Control">
+<polyline points="1970,1144 1470,1144" fill="none" stroke="black" stroke-width="2" stroke-dasharray="8 7"/>
+<polyline points="1484,1137 1470,1144 1484,1151" fill="none" stroke="black" stroke-width="2"/>
+<rect x="1548.4921875" y="1109.0" width="343.015625" height="24" fill="white"/>
+<text x="1720.0" y="1121.0" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">10. QueryResult(status, receipts, coverage)</text>
+</g>
+<g data-message="11" data-source="Control" data-target="History">
+<polyline points="1470,1307 970,1307" fill="none" stroke="black" stroke-width="2" stroke-dasharray="8 7"/>
+<polyline points="984,1300 970,1307 984,1314" fill="none" stroke="black" stroke-width="2"/>
+<rect x="1090.5" y="1272.0" width="259.0" height="24" fill="white"/>
+<text x="1220.0" y="1284.0" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">11. showList(receipts, coverage)</text>
+</g>
+<g data-message="12" data-source="History" data-target="Manager">
+<polyline points="970,1385 170,1385" fill="none" stroke="black" stroke-width="2" stroke-dasharray="8 7"/>
+<polyline points="184,1378 170,1385 184,1392" fill="none" stroke="black" stroke-width="2"/>
+<rect x="419.5" y="1350.0" width="301.0" height="24" fill="white"/>
+<text x="570.0" y="1362.0" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">12. Hiển thị danh sách đúng phạm vi</text>
+</g>
+<g data-message="13" data-source="Manager" data-target="History">
+<rect x="970.0" y="1463.0" width="14" height="32" rx="0" fill="white" stroke="black" stroke-width="2"/>
+<polyline points="170,1463 970,1463" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="956,1470 970,1463 956,1456" fill="none" stroke="black" stroke-width="2"/>
+<rect x="463.5" y="1428.0" width="213.0" height="24" fill="white"/>
+<text x="570.0" y="1440.0" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">13. Chọn một phiếu nhập</text>
+</g>
+<g data-message="14" data-source="History" data-target="Control">
+<rect x="1470.0" y="1541.0" width="14" height="32" rx="0" fill="white" stroke="black" stroke-width="2"/>
+<polyline points="970,1541 1470,1541" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="1456,1548 1470,1541 1456,1534" fill="none" stroke="black" stroke-width="2"/>
+<rect x="1087.0078125" y="1506.0" width="265.984375" height="24" fill="white"/>
+<text x="1220.0" y="1518.0" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">14. getReceiptDetail(ref, context)</text>
+</g>
+<g data-message="15" data-source="Control" data-target="Control">
+<polyline points="1470,1619 1545,1619 1545,1655 1470,1655" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="1484,1648 1470,1655 1484,1662" fill="none" stroke="black" stroke-width="2"/>
+<rect x="1620.4921875" y="1610.5" width="199.015625" height="24" fill="white"/>
+<text x="1720" y="1622.5" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">15. authorizeObject(ref);</text>
+<rect x="1634.5" y="1635.5" width="171.0" height="24" fill="white"/>
+<text x="1720" y="1647.5" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">checkCurrentScope()</text>
+</g>
+<g data-message="16" data-source="Control" data-target="History">
+<polyline points="1470,1804 970,1804" fill="none" stroke="black" stroke-width="2" stroke-dasharray="8 7"/>
+<polyline points="984,1797 970,1804 984,1811" fill="none" stroke="black" stroke-width="2"/>
+<rect x="1120.0" y="1769.0" width="200.0" height="24" fill="white"/>
+<text x="1220.0" y="1781.0" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">16. showAccessDenied()</text>
+</g>
+<g data-message="17" data-source="History" data-target="Manager">
+<polyline points="970,1882 170,1882" fill="none" stroke="black" stroke-width="2" stroke-dasharray="8 7"/>
+<polyline points="184,1875 170,1882 184,1889" fill="none" stroke="black" stroke-width="2"/>
+<rect x="405.0" y="1847.0" width="330.0" height="24" fill="white"/>
+<text x="570.0" y="1859.0" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">17. Từ chối, không lộ phiếu ngoài quyền</text>
+</g>
+<g data-message="18" data-source="Control" data-target="Receipt">
+<rect x="1970.0" y="1995.0" width="14" height="32" rx="0" fill="white" stroke="black" stroke-width="2"/>
+<polyline points="1470,1995 1970,1995" fill="none" stroke="black" stroke-width="2"/>
+<polyline points="1956,2002 1970,1995 1956,1988" fill="none" stroke="black" stroke-width="2"/>
+<rect x="1619.0078125" y="1960.0" width="201.984375" height="24" fill="white"/>
+<text x="1720.0" y="1972.0" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">18. findDetail(ref, scope)</text>
+</g>
+<g data-message="19" data-source="Receipt" data-target="Control">
+<polyline points="1970,2073 1470,2073" fill="none" stroke="black" stroke-width="2" stroke-dasharray="8 7"/>
+<polyline points="1484,2066 1470,2073 1484,2080" fill="none" stroke="black" stroke-width="2"/>
+<rect x="1550.0" y="2038.0" width="340.0" height="24" fill="white"/>
+<text x="1720.0" y="2050.0" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">19. DetailResult(found / notFound / error)</text>
+</g>
+<g data-message="20" data-source="Control" data-target="History">
+<polyline points="1470,2151 970,2151" fill="none" stroke="black" stroke-width="2" stroke-dasharray="8 7"/>
+<polyline points="984,2144 970,2151 984,2158" fill="none" stroke="black" stroke-width="2"/>
+<rect x="1091.5" y="2116.0" width="257.0" height="24" fill="white"/>
+<text x="1220.0" y="2128.0" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">20. showDetailOrReason(result)</text>
+</g>
+<g data-message="21" data-source="History" data-target="Manager">
+<polyline points="970,2229 170,2229" fill="none" stroke="black" stroke-width="2" stroke-dasharray="8 7"/>
+<polyline points="184,2222 170,2229 184,2236" fill="none" stroke="black" stroke-width="2"/>
+<rect x="423.0" y="2168.5" width="294.0" height="24" fill="white"/>
+<text x="570.0" y="2180.5" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">21. Xem thực nhận / đạt / lỗi / thiếu</text>
+<rect x="461.5" y="2193.5" width="217.0" height="24" fill="white"/>
+<text x="570.0" y="2205.5" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">hoặc lý do chưa đọc được</text>
+</g>
+<polyline points="75,2307 2120,2307" fill="none" stroke="black" stroke-width="2" stroke-dasharray="8 7"/>
+<rect x="876.9921875" y="2317.5" width="446.015625" height="25" fill="white"/>
+<text x="1100" y="2330.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">[Query thành công nhưng không có phiếu phù hợp]</text>
+<g data-message="22" data-source="Control" data-target="History">
+<polyline points="1470,2392 970,2392" fill="none" stroke="black" stroke-width="2" stroke-dasharray="8 7"/>
+<polyline points="984,2385 970,2392 984,2399" fill="none" stroke="black" stroke-width="2"/>
+<rect x="1107.5" y="2357.0" width="225.0" height="24" fill="white"/>
+<text x="1220.0" y="2369.0" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">22. showEmptyResult(filter)</text>
+</g>
+<g data-message="23" data-source="History" data-target="Manager">
+<polyline points="970,2470 170,2470" fill="none" stroke="black" stroke-width="2" stroke-dasharray="8 7"/>
+<polyline points="184,2463 170,2470 184,2477" fill="none" stroke="black" stroke-width="2"/>
+<rect x="398.5" y="2435.0" width="343.0" height="24" fill="white"/>
+<text x="570.0" y="2447.0" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">23. Thông báo không có kết quả phù hợp</text>
+</g>
+<polyline points="75,2548 2120,2548" fill="none" stroke="black" stroke-width="2" stroke-dasharray="8 7"/>
+<rect x="907.4921875" y="2558.5" width="385.015625" height="25" fill="white"/>
+<text x="1100" y="2571.0" font-family="Segoe UI,sans-serif" font-size="19" font-weight="400" text-anchor="middle" dominant-baseline="central">[Query lỗi hoặc nguồn chưa đủ để xác minh]</text>
+<g data-message="24" data-source="Control" data-target="History">
+<polyline points="1470,2633 970,2633" fill="none" stroke="black" stroke-width="2" stroke-dasharray="8 7"/>
+<polyline points="984,2626 970,2633 984,2640" fill="none" stroke="black" stroke-width="2"/>
+<rect x="1086.0" y="2598.0" width="268.0" height="24" fill="white"/>
+<text x="1220.0" y="2610.0" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">24. showSourceErrorOrPending()</text>
+</g>
+<g data-message="25" data-source="History" data-target="Manager">
+<polyline points="970,2711 170,2711" fill="none" stroke="black" stroke-width="2" stroke-dasharray="8 7"/>
+<polyline points="184,2704 170,2711 184,2718" fill="none" stroke="black" stroke-width="2"/>
+<rect x="397.0" y="2676.0" width="346.0" height="24" fill="white"/>
+<text x="570.0" y="2688.0" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">25. Báo lỗi/chờ, không giả danh sách rỗng</text>
+</g>
+<text x="1100" y="2894.0" font-family="Segoe UI,sans-serif" font-size="22" font-weight="400" text-anchor="middle" dominant-baseline="central">Actor: Store Manager · Boundary:2 màn hình · Control: NhapHangController · Entity: Receipt (phiếu nhập).</text>
+<text x="1100" y="2935.0" font-family="Segoe UI,sans-serif" font-size="20" font-weight="400" text-anchor="middle" dominant-baseline="central">Read-only: không tăng tồn, sửa phiếu hoặc biến PO dự kiến thành hàng đã nhận. C chưa đủ quyền thì deny/chờ.</text>
+</svg>

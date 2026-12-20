@@ -1,6 +1,6 @@
 # Tiến độ MODEVA
 
-Ngày cập nhật: 2026-12-20. Chỉnh UML theo3 mẫu (DEC-070): A Use Case đã push4ce6258/local-remote khớp; B Activity checkout2 lanes/22 nodes/22 edges và editable Draw.io đã kiểm/mở hình trước push. Còn Sequence1 actor+4 cột và review/handoff. Chưa P04-04/toàn Phase6/code/deploy.
+Ngày cập nhật: 2026-12-20. Chỉnh UML theo3 mẫu: A Use Case4ce6258, B Activity338b9ac, sửa4 final sang System5201b1a đã push/local-remote khớp. C Sequence25 messages/1 Manager+2 Boundary+1 Control+1 Entity đã kiểm/mở hình trước push. Còn review/handoff;13 UC chi tiết giữ nguyên, chưa P04-04/toàn Phase6/code.
 
 Đã soạn Overview, Problem Statement và Business Objectives: 9 vấn đề PB liên kết 9 BO; các baseline được ghi rõ là giả định chưa đo. Đã tham khảo tài liệu chính thức Shopify về biến thể/trạng thái tồn và GHN về giao hàng–thu hộ–đối soát; không dùng các nguồn đó để chứng minh tỷ lệ lỗi hoặc hiệu quả của MODEVA.
 
