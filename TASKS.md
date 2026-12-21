@@ -442,3 +442,16 @@ Bản ghi review/README/trạng thái là nhóm riêng sau hai nhóm nghiệp v�
 - [x] A bfde6ab backend và B fdef53f UI/tests/runner/evidence đã kiểm và push riêng.
 - [x] CI code Bfdef53f success trên Ubuntu/Chromium (run50795901327), receipt đúng SHA; README/tracking/review và bàn giao C chốt sau document/gate/freshness checks.
 - [ ] P09-07 checkout/đơn Pending đề xuất chưa thực hiện; các phần ngoài scope và UAT/load/restore/deploy còn lại.
+
+## P09-07 — Checkout nguyên tử và tạo đơn Pending
+
+- [x] Đọc contract/Next docs, giữ stack/Design System/schema/6roles/24collections/368fields/migration0001.
+- [x] Quote owner/time/cart/product/SKU/policy/current A/quota và explicit consent; all-capabilities/current auth trước replay, không client price/paid/holds/owner.
+- [x] Atomic request→order Pending/revision/snapshots/reservations/R/journal/coupon usage-counter/cart close/quote consume/operation/audit; same-key/quote/cart dedup và rollback/race.
+- [x] Guest order cookie purpose riêng/DB expiry, current own account/history/cursor/DTO, không cart→order PII hoặc staff/stale fallback.
+- [x] Hold online15phút/COD2giờ có policy/source; GET/time không tự cancel/release; bootstrap checkout additive/no reset, không tạo kho/đơn/quyền.
+- [x] UI consent/receipt/history và recovery hint không PII/token trước dispatch, khóa pending/unknown, retry cùng key qua reload/reconsent khi no-effect.
+- [x] A4504046 backend đã kiểm/push riêng; cash web preview sửa POS-only.
+- [x] B0ba0760 UI/browser/evidence đã kiểm46unit/101Mongo/64browser,169hashes/34ảnh và push riêng; source/screenshot freshness Passed. CI code B0ba0760 success trên Ubuntu/Chromium (run50802990498), receipt xác minh đúng SHA.
+- [x] README/tracking/review/CI receipt bàn giao C chốt sau CI mã cuối success và document/gate/freshness checks; nhóm C chỉ tài liệu, không đổi source đã verify.
+- [ ] P09-08 online mock payment là đề xuất chưa thực hiện; ngoài scope/UAT/load/restore/deploy còn lại.

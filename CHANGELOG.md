@@ -2,6 +2,15 @@
 
 Lịch sử chi tiết các phần trước được giữ trong Git, PROGRESS.md và các review tương ứng. File này bắt đầu ghi từ P09-03; không dựng lại ngày phát hành hoặc kết quả chưa kiểm chứng.
 
+## P09-07 — 2026-12-21
+
+- Atomic web checkout: current owner/grants/quote/consent/catalogue/policy/stock/quota; request→Pending order/revision/holds/journal/coupon/cart close/quote consume/registry/audit cùng transaction/fence.
+- Same key replay/unknown recovery, no double order bằng key/quote mới cùng cart; last-SKU/last-coupon race, multi-SKU/audit rollback toàn lô.
+- Guest order proof riêng24h/DB expiry, own detail/history/cursor; cart không order PII, không staff/stale fallback; GET/expiry không nhả R/quota hoặc tự thu/giao.
+- UI consent, Pending receipt, own history và durable non-secret recovery qua reload. Web cash sửa theo contract POS-only; pickup online_mock, delivery online_mock/COD.
+- Bộ kiểm cuối Passed46unit/101Mongo/64browser +lint/typecheck/build/peers/auditprod,169hashes/34ảnh; A4504046/B0ba0760 đã kiểm/push riêng. CI code B success trên Ubuntu/Chromium (run50802990498), receipt xác minh đúng SHA; nhóm C chốt README/tracking/bàn giao.
+- Thêm3business route-method pairs/tổng63+2health; chưa xử lý tiền/staff workflows/POS/cancel/return/refund/report/UAT/load/restore/deploy.
+
 ## P09-06 — 2026-12-21
 
 - Giỏ Guest/Customer đúng owner, cookie Guest24h kiểm DB expiry, không login merge;20SKU/qty1…99, replace/xóa và một coupon đề nghị.

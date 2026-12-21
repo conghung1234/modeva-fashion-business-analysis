@@ -210,3 +210,9 @@ P09-05 CI code Ba669297 đã success trên Ubuntu/Chromium (run50791755890); rec
 | DEC-126 |2026-12-21|B fdef53f UI/runner/receipts và refinement effectivity/CartView đã kiểm/push riêng:44unit/81Mongo/50browser Passed,154hashes/29ảnh. Giá/phí/discount tại server, integer half-up/cap/allocation và explicit coupon outcomes.|Thêm6business route-method pairs/tổng60+2health;062 chỉ cart, SCR005 preview. CI chốt theo SHA cuối, không A thay B; giữ snapshots cũ, không nhận fullUAT/deploy hoặc toàn112API.|
 
 P09-06 CI code Bfdef53f đã success trên Ubuntu/Chromium (run50795901327); receipt xác minh đúng head_sha tại docs/09-development/evidence/p09-06/ci.json. Nhóm C chỉ README/tracking/review/receipt bàn giao, không đổi nguồn app đã kiểm.
+
+| DEC-127 |2026-12-21|Người dùng giao P09-07 checkout nguyên tử/Pending, tests/CI/push từng phần. A4504046 đã kiểm/push; giữ schema/stack/Design System và all-capabilities trước replay.|Một transaction cho request/order/revision/R/quota/registry/audit; cart close + quote consume chống đổi key/quote tạo hai đơn. Cash chỉ POS, sửa web preview cũ; không tự payment/Confirmed/giao hoặc reset kho.|
+
+| DEC-128 |2026-12-21|Guest order proof riêng/check DB expiry, own history/detail và lookup đúng purpose; UI giữ non-secret intent qua reload và khóa pending/unknown. Chốt B/CI theo source cuối, C chỉ tài liệu bàn giao.|Không union cart/order proof để đọc PII, không staff/stale fallback; hold online15phút/COD2giờ cần review có quyền, không TTL/GET nhả R/quota.63business+2health trong scope, không full112API/UAT/deploy.|
+
+P09-07 B0ba0760 đã kiểm/push riêng:46unit/101Mongo/64browser Passed,169source hashes/34ảnh thực; UI source và mixed-proof lookup cùng receipt cuối. CI code B đã success trên Ubuntu/Chromium (run50802990498), receipt xác minh head_sha0ba0760; không dùng CI A thay kết quả. Nhóm C chỉ README/tracking/review/CI receipt bàn giao, hash theo Git log.

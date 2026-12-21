@@ -5,6 +5,8 @@
 | Document ID | DOC-SPEC-178 |
 | Phần | P09-06 / MÔ PHỎNG, chưa mở bán |
 
+> Snapshot P09-06 được giữ làm lịch sử. Runtime P09-07 có [checkout guide](CHECKOUT_GUIDE.md): cash chỉ POS theo contract, web pickup nay dùng online_mock; các mô tả/ảnh preview cash cũ không là quyền checkout cash trên web. Lệnh kiểm hiện hành là pnpm verify:checkout.
+
 ## Chạy và chuẩn bị dữ liệu có căn cứ
 
 Theo [local setup](../11-deployment/LOCAL_SETUP.md), giữ Docker/Mongo replica set hoạt động, tài khoản theo [account guide](ACCOUNT_GUIDE.md), chạy:

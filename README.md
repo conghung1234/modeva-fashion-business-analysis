@@ -1,12 +1,20 @@
 # MODEVA — Fashion Commerce & Store Operations
 
+**P09-07 update:** Checkout now atomically creates a Pending order from the owned, consented quote: the source web request, immutable order revision, all SKU reservations, coupon claim/counter, cart close, quote consumption, operation and audit commit together. Competing keys cannot create another order from the same cart. The UI includes consent, Pending confirmation and [owned order history](http://127.0.0.1:3000/don-hang). [Demo guide](docs/09-development/CHECKOUT_GUIDE.md) · [Review](docs/project-control/REVIEW_P09_07.md). Final results follow [P09-07 receipts](docs/09-development/evidence/p09-07/validation.json): **46 unit, 101 MongoDB and 64 browser checks**, plus lint/typecheck/build/peers/audit,169 source hashes/34 runtime screenshots. Backend [4504046](https://github.com/conghung1234/modeva-fashion-commerce/commit/450404676dea3fc481cdd9ab3afddfbe648e3be6) and UI/evidence [0ba0760](https://github.com/conghung1234/modeva-fashion-commerce/commit/0ba07607371e32e8297ae2113d546ac1a0484af2) were tested and pushed separately. [Final application code CI passed on Ubuntu/Chromium](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/50802990498); [verified CI receipt](docs/09-development/evidence/p09-07/ci.json).
+
+Run `pnpm commerce:bootstrap`, `pnpm checkout:bootstrap` and `pnpm dev`; both bootstraps preserve data and do not create stock/orders. Current checks are `pnpm verify:checkout` and `pnpm verify:checkout-evidence`. Guest order proof is separate from cart proof, with DB expiry; same-intent recovery survives reload without storing addresses or tokens in browser storage. Web cash is rejected because cash is POS-only; web pickup uses online_mock, delivery supports online_mock/COD. Pending has no confirmed payment or shipment. Hold deadlines require authorized review, with no automatic release by GET/time. **63 business route-method pairs +2health** within scope; payment processing, staff workflows, full UAT and deployment remain pending. All data is simulated.
+
+![MODEVA Pending order — P09-07 runtime](docs/09-development/evidence/p09-07/pending-1440.png)
+
+## Earlier runtime snapshots
+
+
 **P09-06 update:** [Owned shopping carts](http://127.0.0.1:3000/gio-hang) and five-minute price quotes now run locally: selected SKU/quantity, draft removal, one requested coupon, pickup/delivery and server-calculated price/discount/shipping totals. Guest contexts expire after24h in the database; login never merges carts. Quotes hold neither stock nor coupon quota. [Demo guide](docs/09-development/CART_QUOTE_GUIDE.md) · [Review](docs/project-control/REVIEW_P09_06.md). `pnpm verify:cart` passed **44 unit, 81 MongoDB integration and 50 browser checks**, plus lint/typecheck/build/peers/audit; [154 source hashes/29 runtime screenshots](docs/09-development/evidence/p09-06/validation.json). Backend [bfde6ab](https://github.com/conghung1234/modeva-fashion-commerce/commit/bfde6ab) and UI/evidence [fdef53f](https://github.com/conghung1234/modeva-fashion-commerce/commit/fdef53f1b3817302a57848d8b0e6de32fd175bd7) were pushed separately after validation. [Final application code CI passed on Ubuntu/Chromium](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/50795901327); [verified CI receipt](docs/09-development/evidence/p09-06/ci.json).
 
-Use `pnpm commerce:bootstrap` for the additive simulated pricing/coupon setup, and `pnpm verify:cart-evidence` to check receipt freshness. Known stock and complete policy evidence are required for quotes; missing stock stays unknown. **60 business route-method pairs +2health**, within the documented scope; multi-kind APIs remain partial. All data/identities/prices are simulated. Checkout, reservations, orders/payments and deployment remain pending. Earlier sections below are historical snapshots; the current verification command is `pnpm verify:cart`.
+Use `pnpm commerce:bootstrap` for the additive simulated pricing/coupon setup, and `pnpm verify:cart-evidence` to check receipt freshness. Known stock and complete policy evidence are required for quotes; missing stock stays unknown. **60 business route-method pairs +2health**, within the documented scope; multi-kind APIs remain partial. All data/identities/prices are simulated. Checkout, reservations, orders/payments and deployment remain pending. Earlier sections below are historical snapshots; the P09-06 verification command was `pnpm verify:cart`.
 
 ![MODEVA cart and price quote — P09-06 runtime](docs/09-development/evidence/p09-06/cart-1440.png)
 
-## Earlier runtime snapshots
 
 **P09-05 update:** Inventory counts now capture the server book/version/time, retain physical observations, and support request → independent approval → assigned execution of evidenced adjustments. Known stock movement preserves the original discrepancy; stock changes after approval require reapproval. [Demo guide](docs/09-development/INVENTORY_GUIDE.md) · [Review](docs/project-control/REVIEW_P09_05.md). `pnpm verify:inventory` passed **40 unit, 64 MongoDB integration and 38 browser checks**, plus lint/typecheck/build/peers/audit; [138 source hashes and 26 runtime screenshots](docs/09-development/evidence/p09-05/validation.json). Backend [0ad3539](https://github.com/conghung1234/modeva-fashion-commerce/commit/0ad3539) and UI/evidence [a669297](https://github.com/conghung1234/modeva-fashion-commerce/commit/a669297f890b7ec84c1893fd47629ef2bb4ac442) were pushed separately after validation. [Final code CI passed on Ubuntu/Chromium](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/50791755890); [verified CI receipt](docs/09-development/evidence/p09-05/ci.json).
 
@@ -31,7 +39,7 @@ A **simulated Developer Intern + Business Analyst Intern portfolio project** for
 
 ## Run the local web
 
-**The application through P09-06 runs locally:** Next.js/TypeScript, Node.js and MongoDB, with accounts/server authorization, catalogue, sourced stock/counts/adjustments, owned carts and price quotes. The MODEVA cream/black Design System is preserved. Keep Docker Desktop running and install Node24/pnpm11.25; follow [Windows/local setup](docs/11-deployment/LOCAL_SETUP.md).
+**The application through P09-07 runs locally:** Next.js/TypeScript, Node.js and MongoDB, with accounts/server authorization, catalogue, sourced stock/counts/adjustments, owned carts/quotes and atomic checkout to Pending orders. The MODEVA cream/black Design System is preserved. Keep Docker Desktop running and install Node24/pnpm11.25; follow [Windows/local setup](docs/11-deployment/LOCAL_SETUP.md).
 
 ```powershell
 pnpm install --frozen-lockfile
@@ -41,12 +49,13 @@ pnpm db:migrate
 pnpm db:seed
 pnpm auth:bootstrap
 pnpm commerce:bootstrap
+pnpm checkout:bootstrap
 pnpm dev
 ```
 
-Open [storefront](http://127.0.0.1:3000), [login](http://127.0.0.1:3000/dang-nhap) or [workspace](http://127.0.0.1:3000/van-hanh). Bootstrap generates five distinct local passwords in `.credentials/p09-02.local.json` and a session secret in `.env.local`; both are Git ignored. Guest has no account. Admin manages technical identities/permissions; Manager/Sales see assigned contacts; Customer manages own information. [Account/demo guide](docs/09-development/ACCOUNT_GUIDE.md). Cart/quote preview is implemented through P09-06; checkout, POS and payment runtime remain pending. All data is simulated.
+Open [storefront](http://127.0.0.1:3000), [login](http://127.0.0.1:3000/dang-nhap) or [workspace](http://127.0.0.1:3000/van-hanh). Bootstrap generates five distinct local passwords in `.credentials/p09-02.local.json` and a session secret in `.env.local`; both are Git ignored. Guest has no account. Admin manages technical identities/permissions; Manager/Sales see assigned contacts; Customer manages own information. [Account/demo guide](docs/09-development/ACCOUNT_GUIDE.md). Checkout to Pending is implemented through P09-07; POS and payment runtime remain pending. All data is simulated.
 
-[Current local receipts:44unit/81Mongo/50browser](docs/09-development/evidence/p09-06/validation.json) · [GitHub Actions](https://github.com/conghung1234/modeva-fashion-commerce/actions/workflows/foundation.yml) · [P09-02 review](docs/project-control/REVIEW_P09_02.md). Run `pnpm verify:cart`; it also checks build, peers and production dependency audit. [P09-01 snapshot](docs/project-control/REVIEW_P09_01.md) remains historical evidence. These checks do not claim full business UAT or deployment acceptance.
+[Current local receipts:46unit/101Mongo/64browser](docs/09-development/evidence/p09-07/validation.json) · [GitHub Actions](https://github.com/conghung1234/modeva-fashion-commerce/actions/workflows/foundation.yml) · [P09-02 review](docs/project-control/REVIEW_P09_02.md). Run `pnpm verify:checkout`; it also checks build, peers and production dependency audit. [P09-01 snapshot](docs/project-control/REVIEW_P09_01.md) remains historical evidence. These checks do not claim full business UAT or deployment acceptance.
 
 ![MODEVA login, simulated portfolio](docs/09-development/evidence/p09-02/login-1440.png)
 
@@ -63,7 +72,7 @@ These are proposed outcomes, **not measured business improvements**. MODEVA, sta
 
 ## API design and development gate
 
-**P08-01 marked the simulated core Ready for Development; P09-01…06 now run locally.** The [gate report](docs/04-requirements-specification/REQUIREMENTS_REVIEW.md) records12design criteria,7finding closures and42source checks; the [acceptance baseline](docs/04-requirements-specification/CORE_GATE_BASELINE.md) preserves trace. Current runtime has44unit/81Mongo/50browser checks through carts/quotes; full business acceptance remains pending.
+**P08-01 marked the simulated core Ready for Development; P09-01…07 now run locally.** The [gate report](docs/04-requirements-specification/REQUIREMENTS_REVIEW.md) records12design criteria,7finding closures and42source checks; the [acceptance baseline](docs/04-requirements-specification/CORE_GATE_BASELINE.md) preserves trace. Current runtime has46unit/101Mongo/64browser checks through atomic checkout; full business acceptance remains pending.
 
 The [OpenAPI contract](docs/06-system-design/api/openapi.yaml) has112design operations. [Versioned simulated policies](docs/06-system-design/COMMERCE_DECISIONS.md), [system review](docs/06-system-design/SYSTEM_DESIGN_REVIEW.md) and [RTM/Excel](docs/04-requirements-specification/RTM.md) remain contract sources. Runtime supports18account/staff/contact route-method pairs within the [implementation scope](docs/09-development/ACCOUNT_GUIDE.md); API047 supports profile/grant only. Commerce/deployment remain pending.
 
