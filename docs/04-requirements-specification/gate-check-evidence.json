@@ -3,7 +3,7 @@
   "scope": "Actual source/document/design review; business examples simulated, no app tests",
   "product_test": "Not Run",
   "source_hash_policy": "SHA-256; UTF-8 text CRLF normalized to LF, binary files raw",
-  "base_commit": "e8fb83b0765deeafaab29d744167e93d69716fb3",
+  "base_commit": "db64ec1552c6e264008f59332960c09b78825e47",
   "runs": [
     {
       "id": "catalogue",
@@ -18,7 +18,7 @@
       "exit_code": 0,
       "result": "Passed",
       "output": "Passed: 80 requirements; classes={'BR': 10, 'SHR': 9, 'FR': 41, 'NFR': 15, 'TR': 5}; priorities={'Must Have': 68, 'Should Have': 9, \"Won't Have (core)\": 2, 'Could Have': 1}; statuses={'Proposed': 21, 'Needs clarification': 59}; 19 fields/source anchors/21 CND/BO coverage/parent layers/dependency DAG/Must prerequisites; documentation only.",
-      "at_utc": "2026-12-21T03:09:04.080716+00:00"
+      "at_utc": "2026-12-21T05:28:07.614307+00:00"
     },
     {
       "id": "brd",
@@ -32,7 +32,7 @@
       "exit_code": 0,
       "result": "Passed",
       "output": "Passed:10 existing BR with owner/source/BO/value/priority,30 expected business scenarios, known process/OQ and derived parent traces; BRD matches sources. Documentation only, no approval/product tests.",
-      "at_utc": "2026-12-21T03:09:04.112992+00:00"
+      "at_utc": "2026-12-21T05:28:07.624386+00:00"
     },
     {
       "id": "mvp",
@@ -46,7 +46,7 @@
       "exit_code": 0,
       "result": "Passed",
       "output": "Passed:31 core FR in10 groups; all80 catalogue release decisions preserved (69 core/10 after-core/1 conditional),11 non-core records have reasons/workarounds/return conditions/owners; core prerequisites retained. Proposed documentation, not scope approval or effort fit.",
-      "at_utc": "2026-12-21T03:09:04.090236+00:00"
+      "at_utc": "2026-12-21T05:28:07.600095+00:00"
     },
     {
       "id": "spec-srs",
@@ -62,7 +62,7 @@
       "exit_code": 0,
       "result": "Passed",
       "output": "Passed SRS.md: source IDs/scope/roles/quality measurement controls and generated view match; documentation only, product tests Not Run.",
-      "at_utc": "2026-12-21T03:09:04.092852+00:00"
+      "at_utc": "2026-12-21T05:28:07.611160+00:00"
     },
     {
       "id": "spec-frd",
@@ -78,7 +78,7 @@
       "exit_code": 0,
       "result": "Passed",
       "output": "Passed FRD.md: source IDs/scope/roles/quality measurement controls and generated view match; documentation only, product tests Not Run.",
-      "at_utc": "2026-12-21T03:09:04.259516+00:00"
+      "at_utc": "2026-12-21T05:28:07.796029+00:00"
     },
     {
       "id": "spec-data",
@@ -94,7 +94,7 @@
       "exit_code": 0,
       "result": "Passed",
       "output": "Passed DATA_DICTIONARY.md: source IDs/scope/roles/quality measurement controls and generated view match; documentation only, product tests Not Run.",
-      "at_utc": "2026-12-21T03:09:04.274328+00:00"
+      "at_utc": "2026-12-21T05:28:07.771525+00:00"
     },
     {
       "id": "spec-crud",
@@ -110,7 +110,7 @@
       "exit_code": 0,
       "result": "Passed",
       "output": "Passed CRUD_MATRIX.md: source IDs/scope/roles/quality measurement controls and generated view match; documentation only, product tests Not Run.",
-      "at_utc": "2026-12-21T03:09:04.280927+00:00"
+      "at_utc": "2026-12-21T05:28:07.787319+00:00"
     },
     {
       "id": "spec-permissions",
@@ -126,7 +126,7 @@
       "exit_code": 0,
       "result": "Passed",
       "output": "Passed ROLE_PERMISSION_MATRIX.md: source IDs/scope/roles/quality measurement controls and generated view match; documentation only, product tests Not Run.",
-      "at_utc": "2026-12-21T03:09:04.291645+00:00"
+      "at_utc": "2026-12-21T05:28:07.774822+00:00"
     },
     {
       "id": "process",
@@ -140,7 +140,7 @@
       "exit_code": 0,
       "result": "Passed",
       "output": "Passed: 15 ordered unique processes; required fields/source/SH/BO/PP/OQ/41 FR coverage; one block per process; register/analysis match JSON. Documentation only; workflow execution/app tests Not Run.",
-      "at_utc": "2026-12-21T03:09:04.383563+00:00"
+      "at_utc": "2026-12-21T05:28:07.874958+00:00"
     },
     {
       "id": "process-artifacts",
@@ -153,7 +153,7 @@
       "exit_code": 0,
       "result": "Passed",
       "output": "Passed: seven substantive simulated documents; 15 PROC/9 RCA/12 GAP/12 BPI with12 action plans/6 PER/3 CJ/12 DF; all15 detailed GAP mappings and30 BPMN/60 previews/15 descriptions present; known traces/context; 24 OQ unchanged (8 partial/16 Open); arithmetic. Presence is not schema/editor validation; no application/BPMN execution tests.",
-      "at_utc": "2026-12-21T03:09:04.408043+00:00"
+      "at_utc": "2026-12-21T05:28:07.882342+00:00"
     },
     {
       "id": "bpmn",
@@ -167,7 +167,7 @@
       "exit_code": 0,
       "result": "Passed",
       "output": "{\"file\": \"diagrams/bpmn/PROC-001/as-is.bpmn\", \"flow_nodes\": 11, \"sequence_flows\": 11, \"message_flows\": 2, \"status\": \"Passed\"}\n{\"file\": \"diagrams/bpmn/PROC-001/to-be.bpmn\", \"flow_nodes\": 25, \"sequence_flows\": 27, \"message_flows\": 2, \"status\": \"Passed\"}\n{\"file\": \"diagrams/bpmn/PROC-002/as-is.bpmn\", \"flow_nodes\": 11, \"sequence_flows\": 11, \"message_flows\": 2, \"status\": \"Passed\"}\n{\"file\": \"diagrams/bpmn/PROC-002/to-be.bpmn\", \"flow_nodes\": 22, \"sequence_flows\": 22, \"message_flows\": 2, \"status\": \"Passed\"}\n{\"file\": \"diagrams/bpmn/PROC-003/as-is.bpmn\", \"flow_nodes\": 12, \"sequence_flows\": 12, \"message_flows\": 2, \"status\": \"Passed\"}\n{\"file\": \"diagrams/bpmn/PROC-003/to-be.bpmn\", \"flow_nodes\": 26, \"sequence_flows\": 27, \"message_flows\": 2, \"status\": \"Passed\"}\n{\"file\": \"diagrams/bpmn/PROC-004/as-is.bpmn\", \"flow_nodes\": 22, \"sequence_flows\": 21, \"message_flows\": 2, \"status\": \"Passed\"}\n{\"file\": \"diagrams/bpmn/PROC-004/to-be.bpmn\", \"flow_nodes\": 25, \"sequence_flows\": 24, \"message_flows\": 2, \"status\": \"Passed\"}\n{\"file\": \"diagrams/bpmn/PROC-005/as-is.bpmn\", \"flow_nodes\": 20, \"sequence_flows\": 21, \"message_flows\": 4, \"status\": \"Passed\"}\n{\"file\": \"diagrams/bpmn/PROC-005/to-be.bpmn\", \"flow_nodes\": 33, \"sequence_flows\": 35, \"message_flows\": 4, \"status\": \"Passed\"}\n{\"file\": \"diagrams/bpmn/PROC-006/as-is.bpmn\", \"flow_nodes\": 17, \"sequence_flows\": 16, \"message_flows\": 2, \"status\": \"Passed\"}\n{\"file\": \"diagrams/bpmn/PROC-006/to-be.bpmn\", \"flow_nodes\": 34, \"sequence_flows\": 34, \"message_flows\": 2, \"status\": \"Passed\"}\n{\"file\": \"diagrams/bpmn/PROC-007/as-is.bpmn\", \"flow_nodes\": 26, \"sequence_flows\": 25, \"message_flows\": 2, \"status\": \"Passed\"}\n{\"file\": \"diagrams/bpmn/PROC-007/to-be.bpmn\", \"flow_nodes\": 36, \"sequence_flows\": 35, \"message_flows\": 2, \"status\": \"Passed\"}\n{\"file\": \"diagrams/bpmn/PROC-008/as-is.bpmn\", \"flow_nodes\": 20, \"sequence_flows\": 19, \"message_flows\": 4, \"status\": \"Passed\"}\n{\"file\": \"diagrams/bpmn/PROC-008/to-be.bpmn\", \"flow_nodes\": 41, \"sequence_flows\": 41, \"message_flows\": 4, \"status\": \"Passed\"}\n{\"file\": \"diagrams/bpmn/PROC-009/as-is.bpmn\", \"flow_nodes\": 20, \"sequence_flows\": 21, \"message_flows\": 4, \"status\": \"Passed\"}\n{\"file\": \"diagrams/bpmn/PROC-009/to-be.bpmn\", \"flow_nodes\": 43, \"sequence_flows\": 44, \"message_flows\": 4, \"status\": \"Passed\"}\n{\"file\": \"diagrams/bpmn/PROC-010/as-is.bpmn\", \"flow_nodes\": 37, \"sequence_flows\": 36, \"message_flows\": 4, \"status\": \"Passed\"}\n{\"file\": \"diagrams/bpmn/PROC-010/to-be.bpmn\", \"flow_nodes\": 37, \"sequence_flows\": 36, \"message_flows\": 4, \"status\": \"Passed\"}\n{\"file\": \"diagrams/bpmn/PROC-011/as-is.bpmn\", \"flow_nodes\": 19, \"sequence_flows\": 18, \"message_flows\": 2, \"status\": \"Passed\"}\n{\"file\": \"diagrams/bpmn/PROC-011/to-be.bpmn\", \"flow_nodes\": 19, \"sequence_flows\": 18, \"message_flows\": 2, \"status\": \"Passed\"}\n{\"file\": \"diagrams/bpmn/PROC-012/as-is.bpmn\", \"flow_nodes\": 23, \"sequence_flows\": 22, \"message_flows\": 2, \"status\": \"Passed\"}\n{\"file\": \"diagrams/bpmn/PROC-012/to-be.bpmn\", \"flow_nodes\": 23, \"sequence_flows\": 22, \"message_flows\": 2, \"status\": \"Passed\"}\n{\"file\": \"diagrams/bpmn/PROC-013/as-is.bpmn\", \"flow_nodes\": 39, \"sequence_flows\": 38, \"message_flows\": 2, \"status\": \"Passed\"}\n{\"file\": \"diagrams/bpmn/PROC-013/to-be.bpmn\", \"flow_nodes\": 39, \"sequence_flows\": 38, \"message_flows\": 2, \"status\": \"Passed\"}\n{\"file\": \"diagrams/bpmn/PROC-014/as-is.bpmn\", \"flow_nodes\": 30, \"sequence_flows\": 29, \"message_flows\": 2, \"status\": \"Passed\"}\n{\"file\": \"diagrams/bpmn/PROC-014/to-be.bpmn\", \"flow_nodes\": 30, \"sequence_flows\": 29, \"message_flows\": 2, \"status\": \"Passed\"}\n{\"file\": \"diagrams/bpmn/PROC-015/as-is.bpmn\", \"flow_nodes\": 27, \"sequence_flows\": 26, \"message_flows\": 2, \"status\": \"Passed\"}\n{\"file\": \"diagrams/bpmn/PROC-015/to-be.bpmn\", \"flow_nodes\": 27, \"sequence_flows\": 26, \"message_flows\": 2, \"status\": \"Passed\"}\nPassed BPMN document references/lanes/control flow/reachability/defaults/message pools/DI/node routing; editor evidence not required in structural-only mode; not workflow execution or product testing.",
-      "at_utc": "2026-12-21T03:09:04.519988+00:00"
+      "at_utc": "2026-12-21T05:28:07.978342+00:00"
     },
     {
       "id": "brl",
@@ -181,7 +181,7 @@
       "exit_code": 0,
       "result": "Passed",
       "output": "Passed: 39 canonical BRL; 82/82 local source clauses mapped; documentation only.",
-      "at_utc": "2026-12-21T03:09:04.406091+00:00"
+      "at_utc": "2026-12-21T05:28:07.891358+00:00"
     },
     {
       "id": "uc",
@@ -195,7 +195,7 @@
       "exit_code": 0,
       "result": "Passed",
       "output": "Passed: 27 unique ordered UC with16 source fields, branch anchors, rules,3 Gherkin directions, known actors/requirements/data/permissions/process/OQ and matching views. Product tests Not Run.",
-      "at_utc": "2026-12-21T03:09:05.896149+00:00"
+      "at_utc": "2026-12-21T05:28:09.351773+00:00"
     },
     {
       "id": "stories",
@@ -209,7 +209,7 @@
       "exit_code": 0,
       "result": "Passed",
       "output": "Passed: 40 ordered core stories,120 unique global AC, scoped roles, FR/UC/rule/action/OQ and matching views. Product tests Not Run.",
-      "at_utc": "2026-12-21T03:09:05.265729+00:00"
+      "at_utc": "2026-12-21T05:28:08.780705+00:00"
     },
     {
       "id": "backlog",
@@ -223,7 +223,7 @@
       "exit_code": 0,
       "result": "Passed",
       "output": "Passed:40 core stories/120 AC, hard-dependency DAG, Must prerequisites,7-story candidate closure/capacity-cut closure, Planned tasks and matching product/sprint views. No sprint/product execution.",
-      "at_utc": "2026-12-21T03:09:04.674208+00:00"
+      "at_utc": "2026-12-21T05:28:08.131037+00:00"
     },
     {
       "id": "decisions",
@@ -237,7 +237,7 @@
       "exit_code": 0,
       "result": "Passed",
       "output": "Passed:4 decision tables/28 exclusive rows/108 exhaustive combinations;8 order states/11 guarded candidate transitions;5 matching views. Product tests Not Run.",
-      "at_utc": "2026-12-21T03:09:04.755854+00:00"
+      "at_utc": "2026-12-21T05:28:08.189587+00:00"
     },
     {
       "id": "stock-rules",
@@ -251,7 +251,7 @@
       "exit_code": 0,
       "result": "Passed",
       "output": "Passed:20 simulated arithmetic/guard fixtures;2 decision tables/14 rows/54 unique input combinations;6 expected histories;matching view. Application/database tests Not Run.",
-      "at_utc": "2026-12-21T03:09:04.785220+00:00"
+      "at_utc": "2026-12-21T05:28:08.214623+00:00"
     },
     {
       "id": "order-money",
@@ -265,7 +265,7 @@
       "exit_code": 0,
       "result": "Passed",
       "output": "Passed:8 order states/64 matrix cells/12 guarded transitions/known action codes;11 original edges preserved;matching views. Product tests Not Run.\nPassed:6 source states/3 posting states;2 tables/54 combinations;18 money fixtures/2 expected refund histories;diagram source-view. No real payments or database tests.",
-      "at_utc": "2026-12-21T03:09:05.018391+00:00"
+      "at_utc": "2026-12-21T05:28:08.416670+00:00"
     },
     {
       "id": "promotion-returns",
@@ -279,7 +279,7 @@
       "exit_code": 0,
       "result": "Passed",
       "output": "Passed:3 tables/21 rows/81 exclusive combinations;19 simulated fixtures/3 expected quota histories;6 existing story-FR-UC-AC traces;matching view. Product/database tests Not Run.",
-      "at_utc": "2026-12-21T03:09:04.940496+00:00"
+      "at_utc": "2026-12-21T05:28:08.359528+00:00"
     },
     {
       "id": "report-fixtures",
@@ -293,7 +293,7 @@
       "exit_code": 0,
       "result": "Passed",
       "output": "Passed:10 metric anchors;2 reconciled simulated snapshots;replay/conflict/equal-payment/as-of/filter/period/cohort/empty/missing/stock probes;matching generated section. Product/database tests Not Run.",
-      "at_utc": "2026-12-21T03:09:05.034469+00:00"
+      "at_utc": "2026-12-21T05:28:08.439870+00:00"
     },
     {
       "id": "architecture-dfd",
@@ -307,7 +307,7 @@
       "exit_code": 0,
       "result": "Passed",
       "output": "Passed: 25 source views; SVG XML / label widths / deterministic source-view / DFD semantic balance",
-      "at_utc": "2026-12-21T03:09:06.031397+00:00"
+      "at_utc": "2026-12-21T05:28:09.544265+00:00"
     },
     {
       "id": "mongo",
@@ -321,7 +321,7 @@
       "exit_code": 0,
       "result": "Passed",
       "output": "Passed: 24 collections / 21 shapes / 368 field definitions / 46 logical and 32 prompt mappings / canonical BRL; references, indexes, immutable CRUD and 2 document views. Design only; database Not Run.",
-      "at_utc": "2026-12-21T03:09:05.142305+00:00"
+      "at_utc": "2026-12-21T05:28:08.531606+00:00"
     },
     {
       "id": "interaction5",
@@ -335,7 +335,7 @@
       "exit_code": 0,
       "result": "Passed",
       "output": "Passed5 sequences / 127 messages / 1 actor+4 objects each; canonical trace/role/collection/fragment/provenance guards and 16 matching views. Design only; product tests Not Run.",
-      "at_utc": "2026-12-21T03:09:06.337651+00:00"
+      "at_utc": "2026-12-21T05:28:09.926161+00:00"
     },
     {
       "id": "interaction5-operations",
@@ -349,7 +349,7 @@
       "exit_code": 0,
       "result": "Passed",
       "output": "Passed five operations sequences/120 messages, ten total core flows; BCE/trace/role/collection/transaction/recovery guards; 16 matching views. Product/DB tests Not Run.",
-      "at_utc": "2026-12-21T03:09:06.479824+00:00"
+      "at_utc": "2026-12-21T05:28:10.033800+00:00"
     },
     {
       "id": "state-navigation",
@@ -363,7 +363,7 @@
       "exit_code": 0,
       "result": "Passed",
       "output": "Passed8 Order states/12 canonical transitions,27 UC/6 roles/4 navigation zones, 14 matching state/navigation documents and source/views. UI/DB tests Not Run.",
-      "at_utc": "2026-12-21T03:09:06.441566+00:00"
+      "at_utc": "2026-12-21T05:28:09.892613+00:00"
     },
     {
       "id": "uml27",
@@ -377,7 +377,7 @@
       "exit_code": 0,
       "result": "Passed",
       "output": "Passed27 UC function pairs:27 Activity with exactly1 System final +27 BCE Sequence; 190 matching source/views. Product/DB tests Not Run.",
-      "at_utc": "2026-12-21T03:09:13.713737+00:00"
+      "at_utc": "2026-12-21T05:28:17.307552+00:00"
     },
     {
       "id": "design-system",
@@ -391,7 +391,7 @@
       "exit_code": 0,
       "result": "Passed",
       "output": "Passed14 contrast pairs,18 component contracts,4 font files/glyph specimen/licenses and 8 deterministic design views. Not application/WCAG conformance tests.",
-      "at_utc": "2026-12-21T03:09:09.525591+00:00"
+      "at_utc": "2026-12-21T05:28:12.985035+00:00"
     },
     {
       "id": "ux44",
@@ -405,7 +405,7 @@
       "exit_code": 0,
       "result": "Passed",
       "output": "Passed44 Screen IDs/27 UC/31 core FR/6 roles;44 low/high Designed-Draft with3 staff refinements;6 persona +3 journey refinements; permissions/trace and14 source/document/diagram views. Product/UX tests Not Run.",
-      "at_utc": "2026-12-21T03:09:07.034418+00:00"
+      "at_utc": "2026-12-21T05:28:10.443206+00:00"
     },
     {
       "id": "ui-discovery",
@@ -419,7 +419,7 @@
       "exit_code": 0,
       "result": "Passed",
       "output": "Passed6 Screen Specifications/21 exact partial links to18 canonical AC/8 generated views; product/API/DB/auth/usability Not Run.",
-      "at_utc": "2026-12-21T03:09:06.645174+00:00"
+      "at_utc": "2026-12-21T05:28:10.225273+00:00"
     },
     {
       "id": "ui-purchase",
@@ -433,7 +433,7 @@
       "exit_code": 0,
       "result": "Passed",
       "output": "Passed14 Screen Specifications/59 partial links/20 customer-story allocations/18 generated views; product/API/DB/auth/UAT Not Run.",
-      "at_utc": "2026-12-21T03:09:06.818645+00:00"
+      "at_utc": "2026-12-21T05:28:10.433413+00:00"
     },
     {
       "id": "ui-admin",
@@ -447,7 +447,7 @@
       "exit_code": 0,
       "result": "Passed",
       "output": "Passed10 Screen Specifications/30 partial AC links/18 AC/role-field-schema contract/14 generated views. API/auth/DB/product/UAT Not Run.",
-      "at_utc": "2026-12-21T03:09:06.979488+00:00"
+      "at_utc": "2026-12-21T05:28:10.635343+00:00"
     },
     {
       "id": "ui-operations",
@@ -461,7 +461,7 @@
       "exit_code": 0,
       "result": "Passed",
       "output": "Passed P07-05:17staff views /17 generated files; UI only, product Not Run.",
-      "at_utc": "2026-12-21T03:09:07.179831+00:00"
+      "at_utc": "2026-12-21T05:28:10.678545+00:00"
     },
     {
       "id": "hub",
@@ -475,7 +475,7 @@
       "exit_code": 0,
       "result": "Passed",
       "output": "Passed44 prototype routes /3 shared staff views; not deployed app.",
-      "at_utc": "2026-12-21T03:09:07.118223+00:00"
+      "at_utc": "2026-12-21T05:28:10.720876+00:00"
     },
     {
       "id": "ui-review",
@@ -489,7 +489,7 @@
       "exit_code": 0,
       "result": "Passed",
       "output": "Passed44 Screen IDs/40stories/120AC with reasons; RTM keeps uncovered paths, product Not Run.",
-      "at_utc": "2026-12-21T03:09:07.436563+00:00"
+      "at_utc": "2026-12-21T05:28:11.010944+00:00"
     },
     {
       "id": "rtm",
@@ -503,7 +503,7 @@
       "exit_code": 0,
       "result": "Passed",
       "output": "Passed:41 FR/103 paths;39 other requirements;31 core FR/40 US/120 AC;Screen support Proposed/Partial-UI; API core Contract-Draft-Simulated/remaining Planned; TC Planned, implementation Not Started, product Not Run.",
-      "at_utc": "2026-12-21T03:09:07.465201+00:00"
+      "at_utc": "2026-12-21T05:28:10.999160+00:00"
     },
     {
       "id": "design-evidence",
@@ -517,7 +517,7 @@
       "exit_code": 0,
       "result": "Passed",
       "output": "Passed 4 design manifests/54 source references/316 screenshots against worktree bytes. This checks evidence integrity, not product/security acceptance.",
-      "at_utc": "2026-12-21T03:09:07.611669+00:00"
+      "at_utc": "2026-12-21T05:28:11.200938+00:00"
     },
     {
       "id": "links",
@@ -529,8 +529,8 @@
       ],
       "exit_code": 0,
       "result": "Passed",
-      "output": "Passed: 294 Markdown files, 217 unique business Document IDs, 14056 local links/anchors; UTF-8/replacement-character and limited secret-pattern checks. No external URL or product tests.",
-      "at_utc": "2026-12-21T03:09:12.247553+00:00"
+      "output": "Passed: 296 Markdown files, 219 unique business Document IDs, 14074 local links/anchors; UTF-8/replacement-character and limited secret-pattern checks. No external URL or product tests.",
+      "at_utc": "2026-12-21T05:28:15.532306+00:00"
     },
     {
       "id": "api-foundation",
@@ -543,7 +543,7 @@
       "exit_code": 0,
       "result": "Passed",
       "output": "{\"tool_versions\": {\"openapi-spec-validator\": \"0.9.0\", \"PyYAML\": \"6.0.5\", \"jsonschema\": \"4.26.0\"}, \"result\": \"Passed\", \"scope\": \"OpenAPI/schema/trace/fixture design validation only\", \"evidence_type\": \"Simulated\", \"implementation\": \"Not Started\", \"product_test\": \"Not Run\", \"operations\": 55, \"schemas\": 199, \"valid_examples\": 13, \"invalid_examples\": 23, \"exact_trace_links\": 896, \"source_hash_policy\": \"text CRLF normalized to LF\"}",
-      "at_utc": "2026-12-21T03:09:13.987738+00:00"
+      "at_utc": "2026-12-21T05:28:18.272167+00:00"
     },
     {
       "id": "api-commerce",
@@ -557,7 +557,7 @@
       "exit_code": 0,
       "result": "Passed",
       "output": "{\"result\": \"Passed\", \"evidence_type\": \"Simulated\", \"scope\": \"Design OpenAPI/schema/trace/DTO/inventory/illustrative arithmetic checks only\", \"implementation\": \"Not Started\", \"product_test\": \"Not Run\", \"operations\": 112, \"foundation_operations\": 55, \"commerce_operations\": 57, \"schemas\": 199, \"exact_trace_links\": 896, \"supported_fr\": 31, \"supported_us\": 40, \"supported_ac\": 120, \"valid_examples\": 19, \"invalid_examples\": 33, \"illustrative_scenarios\": [\"coupon cap/allocation\", \"integer rounding\", \"rollback/no partial hold\", \"handoff/cancel mutually exclusive\", \"two refund admissions share budget\", \"source-confirmed/posting-unknown retains P\", \"cash tender/change\", \"COD gross/fee/net\", \"report event period/asof\", \"same economic effect vs equal amount\"], \"diagram_types\": 15, \"screen_ids\": 44, \"tool_versions\": {\"openapi-spec-validator\": \"0.9.0\", \"PyYAML\": \"6.0.5\", \"jsonschema\": \"4.26.0\"}, \"source_hash_policy\": \"text CRLF normalized to LF\"}",
-      "at_utc": "2026-12-21T03:09:15.394818+00:00"
+      "at_utc": "2026-12-21T05:28:18.965231+00:00"
     },
     {
       "id": "core-baseline",
@@ -571,7 +571,7 @@
       "exit_code": 0,
       "result": "Passed",
       "output": "Passed SIM-GATE-1:31FR exact AC selections/17 path dispositions/9SHR/4TR/24OQ/12state guards; product Not Run.",
-      "at_utc": "2026-12-21T03:09:12.470421+00:00"
+      "at_utc": "2026-12-21T05:28:15.752722+00:00"
     },
     {
       "id": "system-review",
@@ -585,7 +585,7 @@
       "exit_code": 0,
       "result": "Passed",
       "output": "Passed15 diagram type inventories /44 Screen bridges /27 single-System-final activities; design only, not product tests.",
-      "at_utc": "2026-12-21T03:09:12.559215+00:00"
+      "at_utc": "2026-12-21T05:28:15.841915+00:00"
     },
     {
       "id": "data-views",
@@ -599,7 +599,7 @@
       "exit_code": 0,
       "result": "Passed",
       "output": "Passed: 19 ERD/class/register views; all24 collections represented, selected fields resolve, XML/label width/source-view; no UML engine or database execution.",
-      "at_utc": "2026-12-21T03:09:13.365503+00:00"
+      "at_utc": "2026-12-21T05:28:16.725913+00:00"
     }
   ],
   "source_sha256": {
@@ -1555,7 +1555,7 @@
     "scripts/check_bpmn_documents.py": "81d784a10c14286fceb79929e06f2fee72ae81e648550b54b7ff1546e3706fac",
     "scripts/check_commerce_api.py": "8d4d293a80a1a0376d631efb125339959fc1acfb8649a958241f4b710dfb396c",
     "scripts/check_design_evidence.py": "0f9321803b51849e98e64ca42055b2e5287abff034b2daf215dfe47ef7cab5ea",
-    "scripts/check_documents.py": "8aa4ba4615fa3a704a4557c35f5c66f791eb999159c2a8437b433e56fc1754f4",
+    "scripts/check_documents.py": "b3ae523f6bbbdc8fbc2448139f0b54580059c496ca59648a30aa52a7c60c6662",
     "scripts/check_foundation_api.py": "add88d03fdfd7a02b23ad0430f10faec71e8d31bddf6a2bb16172ceaf7e82a87",
     "scripts/check_process_artifacts.py": "bcb5a445ab45c139aff5bf4f97786c38de7c6307487dc4f9c9a7b6cae85723ed",
     "scripts/commerce_api_pipeline.py": "4d1e5b27f40712fd479e45956cc90894fbfe7e811135d65f4f07706fda989a81",

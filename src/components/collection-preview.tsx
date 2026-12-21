@@ -1,0 +1,20 @@
+import { AlertCircle } from "lucide-react";
+import { loadShowcase } from "@/lib/server/showcase";
+import { formatVnd } from "@/lib/money";
+import { FashionImage } from "./fashion-image";
+import { RefreshButton } from "./refresh-button";
+
+export async function CollectionPreview() {
+  const showcase = await loadShowcase();
+  if (showcase.state === "unavailable") return <div className="collection-message" role="status">
+    <AlertCircle size={24} aria-hidden="true" /><h3>Chưa tải được bộ sưu tập mẫu</h3>
+    <p>Dữ liệu hiện chưa sẵn sàng. Bạn có thể thử tải lại sau.</p><RefreshButton />
+  </div>;
+  if (!showcase.products.length) return <div className="collection-message" role="status"><h3>Bộ sưu tập đang được chuẩn bị</h3><p>Chưa có mẫu được công bố để hiển thị.</p></div>;
+  return <div className="product-grid">{showcase.products.map((product, index) => <article className="product-card" key={product.id}>
+    <div className="product-image"><FashionImage src={product.image} panel={product.panel} alt={product.alt} /><span className="product-number">0{index + 1} / ESSENTIALS</span></div>
+    <div className="product-description"><div><p className="eyebrow">Mẫu trưng bày · {product.sizes.join(" / ")}</p><h3>{product.name}</h3></div></div>
+    <p className="product-price">Giá mô phỏng từ <strong>{formatVnd(product.priceVnd)}</strong></p>
+    <details className="sample-details"><summary>Thông tin mẫu</summary><p>{product.description}</p></details>
+  </article>)}</div>;
+}

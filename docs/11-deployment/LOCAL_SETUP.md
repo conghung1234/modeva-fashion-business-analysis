@@ -1,0 +1,64 @@
+# MODEVA — Chạy nền tảng local trên Windows
+
+| Thuộc tính | Giá trị |
+|---|---|
+| Document ID | DOC-SPEC-168 |
+| Phần | P09-01 / local development / MÔ PHỎNG |
+
+Đã có trang chủ Next.js đọc hai sản phẩm mẫu từ MongoDB, trang trạng thái và API health. Chưa đăng nhập/RBAC/cart/checkout/POS/thu–hoàn hoặc112 business APIs. Ảnh AI, dữ liệu và giá là mô phỏng; chưa deploy Vercel/Atlas.
+
+## Chuẩn bị một lần
+
+Cài Node24 (đã kiểm24.24.0), pnpm11.25.0 và Docker Desktop chạy Linux containers. Mở terminal tại repository, ví dụ D:\web\modeva-fashion-commerce. [Phiên bản/ADR](../09-development/ADR-001-FOUNDATION.md).
+
+```powershell
+node --version
+pnpm --version
+```
+
+Nếu chưa có pnpm, dùng npm có trong bản Node chuẩn để chạy `npm install --global pnpm@11.25.0`. Môi trường Codex đang có pnpm trực tiếp nên không yêu cầu npm. Các lệnh bên dưới dùng pnpm; không đổi package manager hoặc tạo thêm lockfile.
+
+## Cài, khởi tạo và mở web
+
+```powershell
+pnpm install --frozen-lockfile
+if (-not (Test-Path -LiteralPath .env.local)) { Copy-Item -LiteralPath .env.example -Destination .env.local }
+pnpm db:up
+pnpm db:migrate
+pnpm db:seed
+pnpm db:verify
+pnpm dev
+```
+
+Chỉ copy .env.example khi chưa có .env.local để giữ cấu hình hiện tại. Không commit .env.local. Đây là local demo không có credential thật; APP_ORIGIN mặc định http://127.0.0.1:3000.
+
+Mở [trang chủ local](http://127.0.0.1:3000) và [trạng thái kết nối](http://127.0.0.1:3000/trang-thai). Bấm “Khám phá bộ sưu tập”, mở “Thông tin mẫu”, rồi “Trạng thái demo”/“Kiểm tra lại”. Chưa có nút mua/đăng nhập giả. Thay dữ liệu public hợp lệ trong MongoDB rồi tải lại trang sẽ đọc dữ liệu server, không catalogue hardcode ở browser.
+
+db:up tạo một replica set rs0 bền vững trong volume modeva-foundation_modeva-mongo-data, chỉ mở127.0.0.1:27018. Không sử dụng database MongoDB đang có trên27017. URI mặc định có replicaSet=rs0/directConnection=true để app trên host kết nối đúng cấu hình local này.
+
+Kết quả mong đợi: migrate applied lần đầu, already-applied khi chạy lại; seed inserted10 rồi0; verify categories2/products2/skus6. Tổng24collections có validator/index, chưa có dữ liệu kho/tài khoản/đơn. Không xem số lượng này là hoàn thành demo data Phase10.
+
+## Kiểm tra và bản production local
+
+```powershell
+pnpm check
+pnpm test:integration
+pnpm build
+pnpm test:e2e
+pnpm start
+```
+
+pnpm check chạy lint/typecheck/17unit tests. Integration dùng MongoDB thật trong namespace modeva_test_ ngẫu nhiên, chỉ xóa database test do run tự tạo. Browser test dùng Chrome đã cài, tự mở server production tại3100; phải build trước và để trống3100. Tắt server pnpm start nếu đang dùng3100 trước khi chạy suite.
+
+**E2E có ca tắt/bật chính container MongoDB demo** để kiểm503, không fallback dữ liệu và phục hồi; chỉ chạy lúc không có tác vụ demo khác đang ghi. finally khởi động lại container, không xóa volume. Ảnh kiểm nằm docs/09-development/evidence/p09-01; JSON/traces tạm nằm test-results. Không Simulated UAT hay test nghiệp vụ hoàn chỉnh.
+
+Health live chỉ kiểm process; ready200 khi replica set/receipt/checksum và24collections có mặt. DB lỗi trả503, không lộ URI/credentials. Migration absent/sai version cần setup; seed chưa có cho trạng thái empty. Health không chứng minh mọi validator/index hoặc business workflow đúng — db:verify kiểm schema/index/seed riêng.
+
+## Dừng, mở lại và xử lý lỗi
+
+- Dừng app bằng Ctrl+C; dừng DB bằng `pnpm db:stop`. Lần sau `pnpm db:up` rồi `pnpm dev`; volume và seed còn nguyên.
+- Docker pipe/daemon unavailable: mở Docker Desktop, đợi Linux engine sẵn sàng rồi db:up. Port27018 đang bị dùng: kiểm process/service trước, không dừng hoặc xóa dữ liệu ngoài MODEVA.
+- Migration/seed từ chối target hoặc dữ liệu đã sửa: giữ nguyên DB, xem mã lỗi và đối chiếu .env.local/source. Script cố ý không tự overwrite, không reset database để “chạy xanh”. Receipt/checksum lệch cần migration mới, không sửa receipt để bỏ kiểm.
+- Web báo chưa tải được mẫu: xem trang trạng thái, chạy db:verify; database không kết nối khác tập mẫu trống. Không sửa UI thành success hoặc thêm fallback sample.
+
+DDL/migration backup/restore toàn bộ chưa được diễn tập trong P09-01. Trước migration dữ liệu đang sử dụng phải có backup/đối chiếu và phương án khôi phục được kiểm; không chạy rollback/drop tùy tiện. Native Windows mongod/Atlas không được cấu hình trong lượt này, chỉ Docker local đã kiểm.

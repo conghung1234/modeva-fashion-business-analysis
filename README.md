@@ -4,6 +4,23 @@ A **simulated Developer Intern + Business Analyst Intern portfolio project** for
 
 [Tiếng Việt](README.vi.md) · [Current progress](PROGRESS.md) · [Next steps](NEXT_STEPS.md)
 
+## Run the local foundation
+
+**P09-01 now runs locally:** a Next.js storefront foundation reads a minimal simulated catalogue from MongoDB; the status page calls real health endpoints. Keep Docker Desktop running, install Node24/pnpm11.25, then follow [Windows/local setup](docs/11-deployment/LOCAL_SETUP.md).
+
+```powershell
+pnpm install --frozen-lockfile
+# First run only: copy .env.example to .env.local
+pnpm db:up
+pnpm db:migrate
+pnpm db:seed
+pnpm dev
+```
+
+Open [localhost](http://127.0.0.1:3000) and [connection status](http://127.0.0.1:3000/trang-thai). The starter has no login, cart, checkout or payment yet. It is a simulated portfolio, not an operating store. [Foundation ADR](docs/09-development/ADR-001-FOUNDATION.md).
+
+![Running MODEVA foundation, simulated](docs/09-development/evidence/p09-01/home-1440.png)
+
 ## What the project addresses
 
 - One SKU inventory source for online orders and store sales, reducing conflicting stock promises.
@@ -15,13 +32,13 @@ These are proposed outcomes, **not measured business improvements**. MODEVA, sta
 
 ## API design and development gate
 
-**The P08-01 review now marks the simulated core Ready for Development. Application implementation has not started.** The [gate report](docs/04-requirements-specification/REQUIREMENTS_REVIEW.md) records 12 design criteria, closure of seven previous findings, and 42 completed source/document/contract checks. The [acceptance baseline](docs/04-requirements-specification/CORE_GATE_BASELINE.md) explains exact criterion relevance and supporting trace paths; product tests remain Not Run.
+**The P08-01 review now marks the simulated core Ready for Development. The application foundation now runs locally; business workflows remain for later parts.** The [gate report](docs/04-requirements-specification/REQUIREMENTS_REVIEW.md) records 12 design criteria, closure of seven previous findings, and 42 completed source/document/contract checks. The [acceptance baseline](docs/04-requirements-specification/CORE_GATE_BASELINE.md) explains exact criterion relevance and supporting trace paths; product tests remain Not Run.
 
-The [OpenAPI contract](docs/06-system-design/api/openapi.yaml) has 112 operations for foundation and core commerce, including two read DTOs added during review. [Versioned simulated policies](docs/06-system-design/COMMERCE_DECISIONS.md), [system review](docs/06-system-design/SYSTEM_DESIGN_REVIEW.md) and [RTM/Excel](docs/04-requirements-specification/RTM.md) support the next implementation step. No live API, MongoDB execution or deployed application is claimed.
+The [OpenAPI contract](docs/06-system-design/api/openapi.yaml) has 112 operations for foundation and core commerce, including two read DTOs added during review. [Versioned simulated policies](docs/06-system-design/COMMERCE_DECISIONS.md), [system review](docs/06-system-design/SYSTEM_DESIGN_REVIEW.md) and [RTM/Excel](docs/04-requirements-specification/RTM.md) support the next implementation step. The starter health APIs and minimal catalogue reads execute locally; business APIs and deployment remain pending.
 
 ## Current delivery
 
-**Completed internal documentation: Phase 1–3, P04-01…07, P05-01…04 and P06-01…06 within the prioritized core scope. P07-01 Design System and P07-02…05 provide44 core Screen IDs in low/high fidelity as Draft-Proposed, including customer purchases, POS, operations, inventory, promotions, returns/refunds, reports and scoped access. The proposed stack is one Next.js application with MongoDB. Application implementation has not started. There is no deployed website yet.**
+**Completed internal documentation: Phase 1–3, P04-01…07, P05-01…04 and P06-01…06 within the prioritized core scope. P07-01 Design System and P07-02…05 provide44 core Screen IDs in low/high fidelity as Draft-Proposed, including customer purchases, POS, operations, inventory, promotions, returns/refunds, reports and scoped access. The proposed stack is one Next.js application with MongoDB. The application foundation now runs locally; business workflows remain for later parts. There is no deployed website yet.**
 
 | Area | Available evidence |
 |---|---|
@@ -125,7 +142,7 @@ This is an implementation direction, not an installed stack or deployment claim.
 
 ## Repository and next delivery
 
-`docs/` holds business/specification/review materials; `diagrams/` holds editable models and previews; `scripts/` contains documentation generation/validation tools, **not the MODEVA application**. Edit source CSV/JSON and regenerate views; instructions are linked from each register/review. All previous source/interview content remains available in Git.
+`docs/` holds business/specification/review materials; `diagrams/` holds editable models and previews; `scripts/` contains documentation tools and local setup helpers; `src/` and `database/` contain the application foundation. Edit source CSV/JSON and regenerate views; instructions are linked from each register/review. All previous source/interview content remains available in Git.
 
 Next part, when requested: **P09-01 application foundation using Next.js/TypeScript, Node.js and MongoDB**. This review stops before application code; implementation starts only in the next requested part. Deferred full-scope features remain in the backlog; checked groups are committed and pushed separately.
 

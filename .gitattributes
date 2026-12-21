@@ -4,11 +4,16 @@
 *.json text eol=lf
 *.py text eol=lf
 *.yaml text eol=lf
+*.yml text eol=lf
+*.ts text eol=lf
+*.tsx text eol=lf
+*.mjs text eol=lf
 *.svg text eol=lf
 *.puml text eol=lf
 
 # Preserve third-party license bytes, including upstream trailing spaces.
 designs/design-system/assets/fonts/*-OFL.txt -text whitespace=-blank-at-eol
+public/brand/licenses/*-OFL.txt -text whitespace=-blank-at-eol
 designs/design-system/*.html text eol=lf
 designs/design-system/*.css text eol=lf
 designs/design-system/*.js text eol=lf

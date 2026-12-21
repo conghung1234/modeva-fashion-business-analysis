@@ -1,5 +1,9 @@
 # Tiến độ MODEVA
 
+**P09-01 đang hoàn thiện bàn giao: web nền tảng và MongoDB local đã chạy (2026-12-21).** [Hướng dẫn](docs/11-deployment/LOCAL_SETUP.md), [ADR](docs/09-development/ADR-001-FOUNDATION.md). Production build/lint/typecheck,17unit/6integrationMongo/4browser tests đã qua; migration24collections và seed2categories/2products/6SKUs chạy thật. Đã kiểm DB outage503/no-fallback/recovery và responsive320/390/768/1440; giữ nhãn mô phỏng. Chưa auth/RBAC/cart/checkout/POS/thu–hoàn hoặc business APIs. Đang hoàn thiện CI/evidence/review, commit từng nhóm; chưa tự sang P09-02.
+
+## Lịch sử trước P09-01
+
 **Review lại P08-01 hoàn thành: Ready for Development cho core mô phỏng (2026-12-21). Chưa code ứng dụng.** [Báo cáo gate](docs/04-requirements-specification/REQUIREMENTS_REVIEW.md), [baseline nghiệm thu/17path dispositions](docs/04-requirements-specification/CORE_GATE_BASELINE.md), [68Must](docs/04-requirements-specification/gate-must-have-review.json), [42check receipts](docs/04-requirements-specification/gate-check-evidence.json), [review bàn giao](docs/project-control/REVIEW_P08_01.md).
 
 Đã xử lý bảy finding ở mức thiết kế: BRL-039/request-link-assignment và UC mappings; SRS/targets mô phỏng; 31FR có tiêu chí FRD positive/negative/boundary và AC selection đúng nội dung; 9SHR/4TR có basis riêng; 24OQ có disposition theo scope. Thêm hai read DTO API-111/112, tổng112API/199schemas/896exactlinks. Không giả business approval hoặc product tests Passed.
