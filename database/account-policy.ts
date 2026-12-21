@@ -39,7 +39,7 @@ export async function permits(db: Db, user: User, code: string, context: "own" |
     if (g.role !== "Customer" && (!user.personKey || !user.identityEvidenceRef || !g.scopeKeys.includes(shopScope))) return false;
     if (context === "own") return g.role === "Customer" ? level === "O" && g.scopeKeys.includes("own") : code === "account.inspect_scope";
     if (context === "technical") return level === "T"; // No default Manager delegation or Admin business C.
-    if (context === "stock") return ["Store Manager", "Warehouse Staff"].includes(g.role) && ["W", "C"].includes(level) && ["stock.read_operational", "purchase.read_receipts", "receipt.record_count", "receipt.accept_qualified"].includes(code);
+    if (context === "stock") return ["Store Manager", "Warehouse Staff"].includes(g.role) && ["W", "C"].includes(level) && ["stock.read_operational", "purchase.read_receipts", "receipt.record_count", "receipt.accept_qualified", "inventory.record_count", "inventory.adjust_request", "inventory.adjust_approve", "inventory.adjust_apply"].includes(code);
     if (context === "catalogue") return (code.startsWith("catalogue.") || code === "policy.edit_publication") && ["W", "C"].includes(level);
     return ["W", "C"].includes(level) && g.scopeKeys.includes("assigned:self");
   });

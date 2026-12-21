@@ -107,7 +107,7 @@ export async function accountRoute(request: Request, segments: string[]) {
     const operation = /^ops\/operations\/([a-f0-9]{24})$/.exec(path);
     if (staff && method === "GET") { const u = await getStaff(db, actor, staff[1]); return response(staffView(u), requestId, 200, { ETag: `"v${u.version.toString()}"` }); }
     if (customer && method === "GET") { const c = await assignedCustomer(db, actor, customer[1]); return response(customerView(c), requestId, 200, { ETag: `"v${c.version.toString()}"` }); }
-    if (operation && method === "GET") { const op = await db.collection("operations").findOne({ _id: new (await import("mongodb")).ObjectId(operation[1]), actorId: actor.user._id }); return response(["stock_document", "stock_apply"].includes(op?.kind) ? await stockOperation(db, actor, operation[1]) : op?.kind === "catalogue" ? await catalogueOperation(db, actor, operation[1]) : await readOperation(db, actor, operation[1]), requestId); }
+    if (operation && method === "GET") { const op = await db.collection("operations").findOne({ _id: new (await import("mongodb")).ObjectId(operation[1]), $or: [{ actorId: actor.user._id }, { assignedTo: actor.user._id }] }); return response(["stock_document", "stock_apply"].includes(op?.kind) ? await stockOperation(db, actor, operation[1]) : op?.kind === "catalogue" ? await catalogueOperation(db, actor, operation[1]) : await readOperation(db, actor, operation[1]), requestId); }
     if (path === "ops/role-matrix" && method === "GET") {
       await requirePermission(db, actor, "role.manage_grant", "technical");
       const page = await pagination(request, actor, path); const start = page.after ? parseInt(page.after, 16) : 0;

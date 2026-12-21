@@ -1,0 +1,11 @@
+import { z } from "zod";
+import { idInput } from "./catalogue-input";
+import { qty } from "./stock-input";
+const text = (max: number) => z.string().normalize("NFC").trim().min(1).max(max);
+const key = z.string().min(8).max(100).regex(/^[A-Za-z0-9_-]+$/);
+const version = z.string().regex(/^[1-9][0-9]{0,18}$/).refine(v => BigInt(v) <= 9223372036854775807n);
+const unique = <T extends { lineId: string }>(rows: T[]) => new Set(rows.map(r => r.lineId)).size === rows.length;
+export const countCreate = z.strictObject({ reference: text(80), skuIds: z.array(idInput).min(1).max(100).refine(ids => new Set(ids).size === ids.length), reason: text(500) });
+export const countRecord = z.strictObject({ countAt: z.iso.datetime({ offset: true }).refine(v => new Date(v).getTime() <= Date.now()), lines: z.array(z.strictObject({ lineId: key, countedQty: qty, comparisonVersion: version })).min(1).max(100).refine(unique), reason: text(500) });
+export const adjustmentCreate = z.strictObject({ reference: text(80), countDocumentId: idInput, lines: z.array(z.strictObject({ lineId: key, skuId: idInput, comparisonVersion: version, deltaQ: z.number().int().min(-1000000).max(1000000).refine(v => v !== 0) })).min(1).max(100).refine(a => unique(a) && new Set(a.map(l => l.skuId)).size === a.length), reason: text(500) });
+export const inventoryReason = z.strictObject({ reason: text(500) });

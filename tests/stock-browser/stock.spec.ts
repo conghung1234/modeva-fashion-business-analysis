@@ -6,7 +6,7 @@ import { initializeZeroStock } from "../../database/stock";
 import { record } from "../../database/account-policy";
 import { ObjectId, type Db } from "mongodb";
 const origin = "http://127.0.0.1:3300"; const sku = "300000000000000000000001"; const second = "300000000000000000000002";
-const evidence = "docs/09-development/evidence/p09-04";
+const evidence = process.env.MODEVA_STOCK_EVIDENCE ?? "docs/09-development/evidence/p09-04";
 const headers = { Origin: origin, "X-Modeva-Intent": "web", "Content-Type": "application/json" };
 const contexts = new Map<string, APIRequestContext>(); const ctx = (role = "Warehouse Staff") => contexts.get(role)!;
 async function ownDb(run: (db: Db, client: ReturnType<typeof createDatabaseClient>) => Promise<void>) {
@@ -37,7 +37,7 @@ test("Guest and six-role stock routes enforce current server scope and receipt k
     const docs = await ctx(role).get("/api/v1/ops/stock-documents?kind=receipt"); expect(docs.status()).toBe(["Warehouse Staff", "Store Manager"].includes(role) ? 200 : 403);
   }
   expect((await ctx().get("/api/v1/ops/stock-documents")).status()).toBe(400);
-  expect((await ctx().get("/api/v1/ops/stock-documents?kind=count")).status()).toBe(422);
+  expect((await ctx().get("/api/v1/ops/stock-documents?kind=count")).status()).toBe(200);
   expect((await ctx().get(`/api/v1/ops/stock/${sku}/movements`)).status()).toBe(200);
   expect((await ctx("Sales Staff").get(`/api/v1/ops/stock/${sku}/movements`)).status()).toBe(403);
 });

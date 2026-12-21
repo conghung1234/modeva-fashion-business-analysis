@@ -132,8 +132,10 @@ export async function writeStock(client: MongoClient, db: Db, ref: string, inten
   });
 }
 export async function stockOperation(db: Db, a: Actor, id: string) {
-  const op = await db.collection("operations").findOne({ _id: objectId(id), actorId: a.user._id, kind: { $in: ["stock_document", "stock_apply"] } }); requireCondition(op, 404, "NOT_FOUND");
-  const saved = JSON.parse(op.inputSnapshot); await stockPermission(db, a, ["accept", "qualify"].includes(saved.action) ? "receipt.accept_qualified" : "receipt.record_count");
+  const op = await db.collection("operations").findOne({ _id: objectId(id), $or: [{ actorId: a.user._id }, { assignedTo: a.user._id }], kind: { $in: ["stock_document", "stock_apply"] } }); requireCondition(op, 404, "NOT_FOUND");
+  const saved = JSON.parse(op.inputSnapshot);
+  if (typeof saved.action === "string" && saved.action.startsWith("inventory_")) return (await import("./inventory")).inventoryOperation(db, a, id);
+  requireCondition(op.actorId?.equals(a.user._id), 404, "NOT_FOUND"); await stockPermission(db, a, ["accept", "qualify"].includes(saved.action) ? "receipt.accept_qualified" : "receipt.record_count");
   if (saved.target !== "new") await documentFor(db, a, saved.target);
   return operationView(op);
 }
