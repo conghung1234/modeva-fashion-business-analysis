@@ -44,3 +44,7 @@ Full wishlist FR-034, full collection/media quản trị theo phạm vi hoãn v�
 Input maxlength/giới hạn giá/search/sort ở đây là đề xuất UI cho fixture, cần chốt lại contract/normalization/auth/address policy trước code. Không SLA/performance hoặc sign-off;24 OQ/15 nhánh RTM thiếu BRL trực tiếp/NFR010-011 Blocked giữ nguyên.
 
 Nguồn: [customer-discovery.json](customer-discovery.json), [pipeline](../../scripts/customer_discovery_pipeline.py), [UX register](SCREEN_REGISTER.md), [source nguyên tắc](UX_FOUNDATION.md). Chỉ dừng P07-02, không tự P07-03.
+
+## Cập nhật kết nối từ P07-03
+
+[Mua hàng/đơn/shared](CUSTOMER_PURCHASE.md) đã có14 màn bổ sung và [customer function coverage](CUSTOMER_FUNCTION_COVERAGE.md). Header có link giỏ mẫu; sau chọn SKU có đường xem thiết kế giỏ, profile có link đơn mua, footer có chính sách. Các link chỉ mở fixture có sẵn, không truyền PII, tạo cart line hoặc chứng minh phiên. 6 spec ở phần này ghi scope P07-02; handoff Planned ở thời điểm đó nay có bản mẫu P07-03, không đổi API/implementation/Product Test còn Planned/Not Started/Not Run.

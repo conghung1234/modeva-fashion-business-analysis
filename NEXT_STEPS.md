@@ -1,5 +1,30 @@
 # Điểm tiếp tục
 
+**Bàn giao hiện hành P07-03 (2026-12-21): đủ thiết kế core/review nội bộ Designed-Draft-Proposed.** [Prototype mua hàng/đơn](designs/mockups/customer-purchase/index.html), [gallery94 screenshot/cách dùng](designs/mockups/customer-purchase/README.md), [wireframe](designs/wireframes/customer-purchase/index.html), [14 Screen Specifications](docs/07-ui-ux-design/CUSTOMER_PURCHASE.md), [customer function coverage](docs/07-ui-ux-design/CUSTOMER_FUNCTION_COVERAGE.md), [review](docs/project-control/REVIEW_P07_03.md). Mở HTML local, không cài package/account. Chưa website live, ứng dụng hoặc giao dịch thật.
+
+Đã thêm SCR-004…007,011…017,042…044; cộng6 discovery/account =20/44 low/high customer/shared Designed-Draft,24 vận hành Planned. SCR-015/016/017 chỉ customer view, staff-specific fields/actions vẫn Planned. DOC-SPEC-115…130;59 link/44 AC mới, cộng80 link/60 customer AC cho20 stories với lý do Partial-UI/Deferred-server; API/TC Planned, Implementation Not Started, Product Test Not Run. Không đánh đồng customer function coverage với toàn120 AC hoặc code Phase9.
+
+Nguồn/công cụ:
+
+- `docs/07-ui-ux-design/customer-purchase.json`: fixture/spec/scenario/trace. `python -X utf8 scripts/customer_purchase_pipeline.py --write-data` →frontend `purchase-data.js`; sau đó `node scripts/customer_purchase_qa.cjs --write`, rồi `customer_purchase_pipeline.py --write`/`--check`. QA140 layout/224 common-state/64 scenario/94 ảnh/26 interaction groups có source/asset/QA-script/screenshot hashes. Không sửa riêng file sinh/ảnh evidence.
+- `index.html`, `purchase.css`, `purchase.js` và wireframe entry cùng renderer/data; không framework/app bootstrap. Draft giữ trong bộ nhớ cùng trang, reload/đổi entry đặt lại. Không API/storage/cookie/upload file/DB hoặc tiền thật.
+- `customer_discovery_qa.cjs --write`/`--check` chạy lại sau nối header→giỏ, SKU handoff→giỏ, profile→history, footer→policy và purchase→home. Chỉ mở fixture, không fake thêm giỏ hoặc session.6 screens/40 screenshots và source hashes P07-02 được cập nhật; nguyên tắc/rules cũ không đổi.
+- `ux-model.json`/`ux_foundation_pipeline.py --check`:44 IDs/27 UC/31 core FR/6 roles,20 Designed/24 Planned, spec/previews thật và scope staff chưa làm. Candidate allocation vẫn candidate; exact trace tại từng spec/model, không đổi RTM/workbook thành Passed.
+
+Fixture cần giữ rõ khi trình bày: cart459k+249k=708k, phí25k→733k, mã15% cap50k/min300k→683k. Order A450k/unit425k, B274k/Pending COD, COD350k/Delivered/thu chưa rõ là3 snapshot khác cart hiện hành. A source thu450k/Rf0/P100k →350k còn xét, không auto-release pending hoặc hứa sẽ hoàn. Carrier báo quay về chưa warehouse receipt/kiểm. Mốc thực null không thay bằng giờ ghi minh họa. Phí/giới hạn input là concept, không đóng OQ.
+
+**Phần tiếp P07-04 chỉ khi được giao (prompt35):** thiết kế danh mục/sản phẩm-SKU/hình ảnh core, kho/nhập/kiểm kê/điều chỉnh/lịch sử, nhân viên/phân quyền/audit và dữ liệu khách theo scope/grant đã có. `designs/wireframes/admin-data/*`, `designs/mockups/admin-data/*`, `docs/07-ui-ux-design/screens/*`. Tái dùng các ID Planned SCR-025…030/038…041 và luồng vai trò tương ứng, không renumber20 màn phía khách đã có. NCC-PO/cảnh báo/media/full features đã hoãn không tự mở hoặc giả đủ. Dữ liệu khách theo assigned/field scope, không biến Admin technical thành Manager nghiệp vụ.
+
+API P06-05/06 vẫn Planned, cần quay lại trước gate8/code. UI Draft theo steering ưu tiên giao diện, không giả prerequisites/gate đã đạt.24 OQ8 partial/16 Open/0 Closed,15 direct-BRL gaps/11 FR, FR-004 refinement và NFR010/011 quantitative Blocked giữ nguyên. Provider/proof/identity/password/address/OTP/TTL/fees/window/rounding/authority/reviewer/timezone/cut-off còn điều kiện; thiếu thì deny/chờ.
+
+Giữ request≠approve≠execute, đơn/thu/giao/settlement riêng, snapshot bất biến, giỏ/query không reserve/quota, Q gồm R/A=Q−R/H-I ngoàiQ, actual handoff/cancel cùng fence, tiền C−Rf−P và nguồn/posting khác nhau. Mọi Activity đúng1 final System; Sequence1 actor+2 Boundary+1 Control+1 Entity. Không đổi business source/UML chỉ để hợp UI.
+
+A8979b60 đã push riêng và HEAD/remote main khớp; B integration/README/review/tracking sau kiểm, hash cuối tra Git log/remote. Tiếp DOC-SPEC-131/SCR-045/DEC-103/CTRL-REVIEW-034/BRL-039/US-041/AC-121 khi có nội dung thật, chưa API/TC/CR chính thức. Quyền commit/push từng nhóm đã kiểm còn hiệu lực, không hỏi lại. Chưa app/auth/API/MongoDB/seed/report query/transactions/races/ownership/UAT/deploy.
+
+> Tiếp tục P07-04, thiết kế danh mục, kho, nhân viên và phân quyền theo core/role; giữ Design System/Screen ID hiện có, ghi rõ mô phỏng và commit, push từng phần hoàn thành.
+
+## Lịch sử tại P07-02
+
 **Bàn giao hiện hành P07-02: đủ thiết kế core/review nội bộ Designed-Draft-Proposed.** [Mockup HTML](designs/mockups/customer-discovery/index.html), [wireframe](designs/wireframes/customer-discovery/index.html), [cách xem/screenshot/nguồn ảnh](designs/mockups/customer-discovery/README.md), [6 Screen Specifications](docs/07-ui-ux-design/CUSTOMER_DISCOVERY.md), [review](docs/project-control/REVIEW_P07_02.md). Tải repo và mở HTML local, không cần cài đặt/tài khoản. Chưa website live, app hoặc auth thật.
 
 SCR-001/002/003/008/009/010 có low/high responsive; trang chủ, tìm/lọc/sort/trang, chi tiết SKU/bảng size, đăng ký/đăng nhập và own profile/address.6 trong44 màn Designed-Draft,38 Planned; không route app.2 mẫu/5 SKU tổ hợp và ảnh AI có prompt/nguồn/nhãn, không thay giả định catalogue/seed database. Không fake cart/account/save success; form giữ DOM trong trang, không storage/HTTP/API/MongoDB.

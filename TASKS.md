@@ -293,5 +293,15 @@ Bản ghi review/README/trạng thái là nhóm riêng sau hai nhóm nghiệp v�
 - [x] Chrome thực kiểm60 layout/96 render states/40 screenshot; hành vi tìm/lọc/sort/trang/SKU/size dialog/quantity/form; source/screenshot hash; không storage/request ngoài hoặc false success.
 - [x] Register/CSV/source/footer sitemap phân biệt6 Designed-Draft và38 Planned; regression/source preservation, tài liệu và [review](docs/project-control/REVIEW_P07_02.md) được kiểm.
 - [x] B README/tiến độ/decision/assumption/handoff đồng bộ, commit/push sau kiểm; hash cuối tra Git log/remote.
-- [ ] P07-03 chỉ khi được giao: thiết kế nhóm mua hàng/đơn khách, giữ phạm vi core và phần hoãn; chưa thực hiện.
+- [x] P07-03 hoàn thành phạm vi thiết kế core theo mục bên dưới; không app/transaction hoặc AC sản phẩm Passed.
 - [ ] API P06-05/06/gate8, app/auth/API/DB/UAT/deploy còn Planned/Not Run.
+
+## P07-03 — Hoàn thành thiết kế mua hàng, MOCK và đơn khách
+
+- [x] A14 Screen IDs có low/high responsive,3 native dialog/shared recovery, common states và32 domain scenarios; cart/voucher/checkout/payment/order/cancel/return/refund/dispute/policy/logout concept. Push8979b60, main khớp.
+- [x] DOC-SPEC-115…130:14 spec/overview/customer function coverage;59 partial links/44 AC, cộng P07-02 đủ điểm thiết kế cho20 customer stories/60 AC, không product acceptance.
+- [x] Chrome QA140 layout/224 common-state/64 scenario/94 screenshot/26 nhóm hành vi; source/asset/ảnh hashes, no storage/external request, error/consent/SKU/intent/source/snapshot/request-only guards cục bộ.
+- [x] Register20 low/high customer/shared Designed-Draft/24 vận hành Planned; staff fields của SCR-015/016/017 còn Planned. Nối discovery→cart và profile→orders, chạy lại discovery QA60 layout/96 state/40 ảnh.
+- [x] B source/spec/QA/regression/preservation/README/review/decision/assumption/handoff đồng bộ, commit/push sau kiểm; hash cuối tra Git log/remote.
+- [ ] P07-04 chỉ khi được giao: danh mục/kho/nhân viên/phân quyền theo core và role, full features hoãn giữ Planned; chưa thực hiện.
+- [ ] P06-05/06 API contracts/gate8 và code app/auth/DB/UAT/deploy chưa làm.

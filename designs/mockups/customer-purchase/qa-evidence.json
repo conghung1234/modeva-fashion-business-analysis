@@ -5,7 +5,7 @@
   "source_sha256": {
     "designs/mockups/customer-purchase/index.html": "e755cf901bae2ca2b0fa67f9bd90b8d91bb1e4f232f2d5dc3e0bfceceea278d8",
     "designs/mockups/customer-purchase/purchase.css": "ca93995d23f6651db91b82339472be9480e9f7595fad713b778a727c54be5b27",
-    "designs/mockups/customer-purchase/purchase.js": "73371c6b75f7b68579bd3bb944bd09e094a7c53d6add3d29e6f4b2c18fac6c42",
+    "designs/mockups/customer-purchase/purchase.js": "28f6d51123d4758029f057295fa306aee22364b9df68db113e61fe79b2661236",
     "designs/mockups/customer-purchase/purchase-data.js": "35c8cf82e036aef5ba58725ac74e73623a565bafd343c93580598f516403f6e7",
     "designs/wireframes/customer-purchase/index.html": "69f72f93a0e71fb6fe553af441d12f0f59eb2926c9d39dab2a953099e0ce5e2e",
     "docs/07-ui-ux-design/customer-purchase.json": "bb064977ca02df9f67d04e95cf864bea05b14662b4ab54497c4702a4403e5013",
@@ -2811,27 +2811,27 @@
     },
     {
       "path": "designs/wireframes/customer-purchase/previews/SCR-011-390.png",
-      "sha256": "4be5721b0c524ff058041572c46707618b209752c81af5d981556b37fd5f8742"
+      "sha256": "f81d1e173ec04bf610d6e26e2ade306ef7d5ee37d64f02462380b94ea4fd6e49"
     },
     {
       "path": "designs/wireframes/customer-purchase/previews/SCR-011-768.png",
-      "sha256": "34d32c7f0fb4197163fcc598d57dd02b27f8bca8c22e283db3d38cb56ae2d61e"
+      "sha256": "6f330f5d9d15bf726afc6befc5e6120e569e31d97efb12a4fbdcdc53f115ad2d"
     },
     {
       "path": "designs/wireframes/customer-purchase/previews/SCR-011-1440.png",
-      "sha256": "917c2e77a3c217a6a1f4ac99b3b8b34b334a3c06396ef2af169c533190c24318"
+      "sha256": "8f3f92b115c703edf95b0a805cf23ecd6d90f998c073ce6a37dad0ac0f3884d5"
     },
     {
       "path": "designs/wireframes/customer-purchase/previews/SCR-012-390.png",
-      "sha256": "3920414a03946a92b1cd3d83ef7e8beeef43c3081419dcab6e5f7c0644d39330"
+      "sha256": "12c0ab06e6721b61da52df2e8a9504ad2d62a17db9b84263455cc6c05c598701"
     },
     {
       "path": "designs/wireframes/customer-purchase/previews/SCR-012-768.png",
-      "sha256": "68d2e89f56472739170c85b8535e373d79c51773dead121f05859b15d0172b6a"
+      "sha256": "f1c09acfb2ee1fb1e5be15f29de0f54e5dce31bce04f5d52131d69df7cfe7aeb"
     },
     {
       "path": "designs/wireframes/customer-purchase/previews/SCR-012-1440.png",
-      "sha256": "0721aa97a24e8c4cde92dda0a7597232f9c2d50bd438c4d49b4febb6824bebaa"
+      "sha256": "bb104be632a955b8278b2002222298614942c3cc47b972d96050914e30ae57e5"
     },
     {
       "path": "designs/wireframes/customer-purchase/previews/SCR-013-390.png",
@@ -2979,27 +2979,27 @@
     },
     {
       "path": "designs/mockups/customer-purchase/previews/SCR-011-390.png",
-      "sha256": "fffa7487017bb69395eedd8f8fd46d13daacc2487c2f82b86d31ffff4b3282d9"
+      "sha256": "bb0e061d42f6a1ffac05a4e1c6465583ed2aee7b62d5e2a00caa61120d9a1d93"
     },
     {
       "path": "designs/mockups/customer-purchase/previews/SCR-011-768.png",
-      "sha256": "83ea6ff1a3a422f40397acd6fcd732cc997e324de31161daac6d8e78eaa28c79"
+      "sha256": "d4d39dfa71067c0f55852bd1ddc2b39953a9acd4ee31feb93f96e17e277741a3"
     },
     {
       "path": "designs/mockups/customer-purchase/previews/SCR-011-1440.png",
-      "sha256": "34f4dae7f57636ba62da6184854e7f23f2ab608f3dd5327249ad4f6aeac0fe12"
+      "sha256": "2258f6bcdb84da57c7c89514d88681f62e61c0dc5b2a8043e96d93bf071888c5"
     },
     {
       "path": "designs/mockups/customer-purchase/previews/SCR-012-390.png",
-      "sha256": "c37993e55c1068ee2011b1ca4f886e883420ddc8a98fee276ae350d5f703b455"
+      "sha256": "17462666698f947b13632fdebb8ab643dfe5d1e9bac711f1b57593669f582870"
     },
     {
       "path": "designs/mockups/customer-purchase/previews/SCR-012-768.png",
-      "sha256": "d628df5ecc51dca59562e529c3f7f899e7535658a938b9861a0eb4b1601a119e"
+      "sha256": "be16c16d8828090f3118b17bf5246bd3ab50bf0424cdd9f91b4b89ab1252fecd"
     },
     {
       "path": "designs/mockups/customer-purchase/previews/SCR-012-1440.png",
-      "sha256": "e98cccaf1622f8a7a08091a6cc651158c4f3610d81a1dd20ce0f848c55493aeb"
+      "sha256": "fcb969863bc00e6fff700fdf303b92f74be6b7b2e0e6122fe34e91c2d7c1233e"
     },
     {
       "path": "designs/mockups/customer-purchase/previews/SCR-013-390.png",
@@ -3059,7 +3059,7 @@
     },
     {
       "path": "designs/mockups/customer-purchase/previews/SCR-017-1440.png",
-      "sha256": "4e0aa6638711b883f4457a415acce48c518c6e9709967ba2cda2dbb4944960ac"
+      "sha256": "e89c520d7ddbd5ba3160c716eace0ad2cdd2225e72d14a5ed95e2733bde2e579"
     },
     {
       "path": "designs/mockups/customer-purchase/previews/SCR-042-390.png",
@@ -3115,7 +3115,7 @@
     },
     {
       "path": "designs/mockups/customer-purchase/previews/state-order-cod.png",
-      "sha256": "6fa6c94ef93f1fc4e45a52ca936fa3bd21ec7b7b479370a01c4a7b145912a65e"
+      "sha256": "dbe21a98ae7fc89d29c096922c7789bc6ef571c82d984272e146b605ab5d061c"
     },
     {
       "path": "designs/mockups/customer-purchase/previews/state-refund-over-cap.png",

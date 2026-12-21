@@ -21,6 +21,8 @@ Có loading/empty/error/validation/permission/conflict/pending bằng bộ chọ
 
 ## Nguồn và quyền sử dụng asset
 
+P07-03 đã bổ sung [giỏ/thanh toán/đơn/chính sách](../customer-purchase/README.md). Header có giỏ mẫu, sau chọn SKU có link xem thiết kế giỏ, hồ sơ có đơn mua và footer có chính sách. Link mở fixture có sẵn, chưa thêm sản phẩm, chuyển credential hoặc tạo phiên. Handoff ghi Planned trong phạm vi P07-02 nay có artifact thiết kế; backend vẫn chưa thực hiện.
+
 - [fashion-triptych.png](assets/fashion-triptych.png): tạo riêng bằng công cụ OpenAI image_gen tích hợp, không reference hoặc stock bên ngoài. Gồm người mẫu trưởng thành giả định, sơ mi ngà và áo thun đen, không phải người dùng/sản phẩm thật. [Prompt nguyên văn, mode và thông tin nguồn](assets/generation.json). Model cụ thể không được tool trả về, không suy đoán.
 - Giữ nguyên PNG đầu ra; CSS/ResizeObserver chỉ bố trí và cắt khung xem từng panel, giữ tỉ lệ ảnh, không sửa pixel. Hash nguồn ảnh nằm trong [qa-evidence.json](qa-evidence.json). Có nhãn AI-generated ở prototype và không tuyên bố bản quyền độc quyền hoặc ảnh sản phẩm bán thật.
 - Logo MODEVA SVG gốc, font Be Vietnam Pro/Lora tự host, license OFL và nguồn đầy đủ kế thừa [ASSET_CREDITS](../../design-system/ASSET_CREDITS.md). Không thêm icon/font CDN; ký hiệu điều hướng là text Unicode.

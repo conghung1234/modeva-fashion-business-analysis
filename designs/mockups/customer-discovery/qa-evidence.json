@@ -5,7 +5,7 @@
   "source_sha256": {
     "designs/mockups/customer-discovery/index.html": "67f8671967a84974e00867cd1a7f8c3b51a17df32243dfbd845d099ee182c960",
     "designs/mockups/customer-discovery/prototype.css": "31c524f2868e1104becbb9538d19aac5e683969d29a5e7af9ec2525b78143e74",
-    "designs/mockups/customer-discovery/prototype.js": "5ed70358273a3d8a3133c8f1b041448b718eb9b0551ab72e26f36a40519a963c",
+    "designs/mockups/customer-discovery/prototype.js": "37ee6e1211f79970daf20fdf612a7f2b888e829bdf10e40ee87dfcb99e899ef2",
     "designs/mockups/customer-discovery/assets/fashion-triptych.png": "33a0a3814e5016e87c6f72d3e5b32bad760c969862b4e242b95854bb6c8c92b1",
     "designs/wireframes/customer-discovery/index.html": "69bb416e1ab678021395e28cd0b1e7e5593b4cde9f11aafd7a72ce9eb25c1156",
     "designs/design-system/tokens.css": "e1b116c0d011c41d88122d3d1d22631e27c0aeb0e9863664dd6a34a91bd8f99a"
@@ -1026,163 +1026,163 @@
   "screenshots": [
     {
       "path": "designs/wireframes/customer-discovery/previews/SCR-001-390.png",
-      "sha256": "3bad7200a4b03fb363c227ed72a7d1f47787002d30786b79dc901ecf9d5b8375"
+      "sha256": "1d63ad526141f29ce11e41cb3d1a812c5672311849c8506b11b15cc9dd1fbd85"
     },
     {
       "path": "designs/wireframes/customer-discovery/previews/SCR-001-768.png",
-      "sha256": "90f5a6705deaee0152e55a77d135241d447d72f9ae488592a12823ff644ea297"
+      "sha256": "2cfc2160a394213ff40063994fdcaefde303a05829e0a592701b2b4168d086db"
     },
     {
       "path": "designs/wireframes/customer-discovery/previews/SCR-001-1440.png",
-      "sha256": "0779394df3774d51c6f49796b4177b884a1beaf8fde694870a1b3598069b3513"
+      "sha256": "c9a820da86a733eb96fa587b4c1a4ad1f3eec5a73a0b332cbe8390c99f2e98ce"
     },
     {
       "path": "designs/wireframes/customer-discovery/previews/SCR-002-390.png",
-      "sha256": "f3a07dd23a0156f523de99fe4b52f38897dfaa944502ab88cc8c901ce63db2fc"
+      "sha256": "52b37a8fa125212f4781cf090e0a5137ee200050648592e62f751f3624df6f7e"
     },
     {
       "path": "designs/wireframes/customer-discovery/previews/SCR-002-768.png",
-      "sha256": "0c0a5e41599ed4db254e81758b842d15111ce4f60920602c45280edca0aa00f1"
+      "sha256": "cf6fec5e8fbc0628c3a82be4b07a12c36c240fb0afe0e67a1a339942f7c6242a"
     },
     {
       "path": "designs/wireframes/customer-discovery/previews/SCR-002-1440.png",
-      "sha256": "d9d370e2dfd60fee03d0d4f2bd2d8c5db79728bc07292e2692181993a9c846b5"
+      "sha256": "3dabf80ccd3db3941bdf5175bb012b5d7a2b9b054b7fa9be6a5290a454f8c645"
     },
     {
       "path": "designs/wireframes/customer-discovery/previews/SCR-003-390.png",
-      "sha256": "2cc5fe66ebda73f07593ea8a0062296dee9a4b3321b32a139f5e038a3c3f64de"
+      "sha256": "12c142d94cc24c67979de62d33f073bb63a71d9a5b0fb1d0187a445c63abef6c"
     },
     {
       "path": "designs/wireframes/customer-discovery/previews/SCR-003-768.png",
-      "sha256": "7ab1baa018394ac875992e4c3df006d0b0781c98f5f7d7a7259eb6030a4e8ebd"
+      "sha256": "78bfb601142edd4aee66df5a362be9e182c7d53618d7238a9ab8f6114fc18f25"
     },
     {
       "path": "designs/wireframes/customer-discovery/previews/SCR-003-1440.png",
-      "sha256": "f8edd595810901488e3555ce7fbe98a56fb805935899f57a90b6e1c97459675f"
+      "sha256": "ca357e4ffb9bec34c56047e54ce42b650d7de0da03e5b0d65cd1fdbac4968804"
     },
     {
       "path": "designs/wireframes/customer-discovery/previews/SCR-008-390.png",
-      "sha256": "72ca10411c00869d80eef6ac74071ccaa3e6b9662a09977549e89157e898feac"
+      "sha256": "959e433a4f87c016615dd7be69972b3ab3fa842a44494799074ace7633015dbc"
     },
     {
       "path": "designs/wireframes/customer-discovery/previews/SCR-008-768.png",
-      "sha256": "e8e34c695d62f9fb7734c4269769eba92b800399c1630e02e1de0d7487dba2a3"
+      "sha256": "a7cbf6e55b61a9f5f181c176e7d15b0cc49e47492c409d02a99a039b0ae0df6d"
     },
     {
       "path": "designs/wireframes/customer-discovery/previews/SCR-008-1440.png",
-      "sha256": "ddd85ffb6f79f80f2156dc0b24555978248cb93a51e6c8cb4835122f554e0552"
+      "sha256": "668ebdf36ac5a932d126f1f451793397050e7aa5e06216c372ad25f41ef0a692"
     },
     {
       "path": "designs/wireframes/customer-discovery/previews/SCR-009-390.png",
-      "sha256": "26f9c7a7a08a5ce66f3ca545485666e163379cd0791c8ee5e4c7924c11b0477a"
+      "sha256": "06d694222cf983ab3611a2d6520855428706fdccda06b42bee33b3c147a3ce2e"
     },
     {
       "path": "designs/wireframes/customer-discovery/previews/SCR-009-768.png",
-      "sha256": "e3b51cd2f48b7d20e110c6f4733fc46907c415a184621ed9ff737de5a6ee0b98"
+      "sha256": "11bf6ed3d51141823a78f49f86cb27beda6107865034c7ff717b528d722d15d3"
     },
     {
       "path": "designs/wireframes/customer-discovery/previews/SCR-009-1440.png",
-      "sha256": "6292e506e51e7b013b7012ccc071078522529a3d9cbeae2baf7a99014f3b4c97"
+      "sha256": "1515f0c3b65fac3427b02030858efc164a30770420fc7cdf70585a165dfcd116"
     },
     {
       "path": "designs/wireframes/customer-discovery/previews/SCR-010-390.png",
-      "sha256": "750dca404da211ca96aace026e0bb77125c207d4278a02518916280b907e2e6a"
+      "sha256": "f9761c449a9df14928ac04f0755ba9df9b1719f0a9a78a178d28e28f448f7702"
     },
     {
       "path": "designs/wireframes/customer-discovery/previews/SCR-010-768.png",
-      "sha256": "b8c8de3bb7433d0d2b57ebae7e46db1fd629b6e5cc133cf02bc95a2388520795"
+      "sha256": "260cc092084573aff987db07b70882dcd77101ec5c001e95f18c0acb57d253fb"
     },
     {
       "path": "designs/wireframes/customer-discovery/previews/SCR-010-1440.png",
-      "sha256": "34246b31c7080700ddf820091c58c306f4fed7d5a2702b641fa09cd5bc671c7a"
+      "sha256": "f156ffaa8844f6efddb4b818b024c7f9a9a873f91506788d1b241322d8f1eb12"
     },
     {
       "path": "designs/mockups/customer-discovery/previews/SCR-001-390.png",
-      "sha256": "bfd20d0341531a43ed9145f573a39851f6f963ab95585d3feb616a86d35801a6"
+      "sha256": "6bf7b48324ace1b123fd8a697138dcdb9af6f064beb809718e054896286a64a9"
     },
     {
       "path": "designs/mockups/customer-discovery/previews/SCR-001-768.png",
-      "sha256": "d0ef16d8c96fa6bb3c4fffaf96d96ad8a272ff43640853cabcb536f1c71a29d7"
+      "sha256": "3a963edbea7a9895b66f00b1e1940e40b095f3e23b1b05ac8746ff6576e2fef4"
     },
     {
       "path": "designs/mockups/customer-discovery/previews/SCR-001-1440.png",
-      "sha256": "c32b9fad75f641929836486dd344b9706a30d5cb2a9927ba735b144038a8368b"
+      "sha256": "77ff6714c0b6012f467f0bf2893f6d05c64d07cd9648b27468d16243ecc9b933"
     },
     {
       "path": "designs/mockups/customer-discovery/previews/SCR-002-390.png",
-      "sha256": "45ea0c6e0b58495bbcc7c398ce30c4f4214df0a54a3adba7c74c01b58c22ce4c"
+      "sha256": "eb6b36b29994272ba8a21e9cba7296cbd327e09d2912e99f7b368b94a52003cc"
     },
     {
       "path": "designs/mockups/customer-discovery/previews/SCR-002-768.png",
-      "sha256": "3068c1fda1fa8f0be5a3ffef111bf478d0dbebee76e7e89e5fd46dc0ccdc8dfd"
+      "sha256": "13e0bcabdf6ad21894b99c8fbe9e422e0c0d6740ed4dfcd2dd0460d6aa4215a9"
     },
     {
       "path": "designs/mockups/customer-discovery/previews/SCR-002-1440.png",
-      "sha256": "8a3e72e41b89e41c4d09645835b5597cdad57348b556868299212fa37efb64fa"
+      "sha256": "baaa2937bb15421065ac96fab0f31198b8be6d708625733caa0b5d9f8374e49f"
     },
     {
       "path": "designs/mockups/customer-discovery/previews/SCR-003-390.png",
-      "sha256": "6990dec6e0ea46736f1c0badde25db6da3e219f2fb49fae80b465c0303f0904b"
+      "sha256": "4f0f8d829030762bf6a74e186c79ed18414d9613f12f8dfb0c38889fbb41e356"
     },
     {
       "path": "designs/mockups/customer-discovery/previews/SCR-003-768.png",
-      "sha256": "77bfcfb2462970a3bde89ca35b70492d141bbce06b531e1b31780480f3c4414e"
+      "sha256": "e9677d1ab7c46c3734bb28ef589cf83aaa4edfc397d9232ab14c807b6e7aa71b"
     },
     {
       "path": "designs/mockups/customer-discovery/previews/SCR-003-1440.png",
-      "sha256": "4d797ddd9a6f8c6667e0fd97ccdf6c0b5b269e8e3ac47e8bcf461d428d45558d"
+      "sha256": "ce7d8b9676347e01f2ca6afbaa22760fe9ed6e26e11d148b5f7f8c271996a87e"
     },
     {
       "path": "designs/mockups/customer-discovery/previews/SCR-008-390.png",
-      "sha256": "1c128c4d975dfd250ccd2c3d20fd5d938988887f4d3baf3a4a97b615368fe184"
+      "sha256": "0580686242dbe2ef53bc8a4dea0cc1942ab63bb0e25341faf92f2348995d7249"
     },
     {
       "path": "designs/mockups/customer-discovery/previews/SCR-008-768.png",
-      "sha256": "7c2f8aee0bf4638de4fda557b50867e3edbbd6a8b0036f02cbcbea10515e3f70"
+      "sha256": "9f1b0b4b565cd7b681fe5f654a8f801f16cb4cd4384064f4254850785d3bda71"
     },
     {
       "path": "designs/mockups/customer-discovery/previews/SCR-008-1440.png",
-      "sha256": "9828085c90de93bd2a19e7b55e31a0d3fbb78486ff976bc0ebdefe7acac65c0e"
+      "sha256": "3bccc08a5315e357d30590656eeab2cbd5f59466b80f9500afeb5b090a03e196"
     },
     {
       "path": "designs/mockups/customer-discovery/previews/SCR-009-390.png",
-      "sha256": "9e864b8a788a4536a3437e3c727547182f092aa7f9c61b5e3303c5c4908eac99"
+      "sha256": "b2b074d1e383c8a9e0d731db6f1157f27d76f836d8aca7d9c79e8a30f3522683"
     },
     {
       "path": "designs/mockups/customer-discovery/previews/SCR-009-768.png",
-      "sha256": "98f190d4ebb088acb776aac8a9dc37fb0f8954cfa47cfb1c6356107ee5abff75"
+      "sha256": "1d25ddffdd59310bfce4e079e41efc90907aa238df24610ea84e7c9a4f8ad346"
     },
     {
       "path": "designs/mockups/customer-discovery/previews/SCR-009-1440.png",
-      "sha256": "bccfd1270982b456277ca9d002c75245ece615774f95900d78dc88bc23ea5b53"
+      "sha256": "b2f04d0f84fc2114a87d892c673b0e50eceddc246621cf51a3e10bfd47410f48"
     },
     {
       "path": "designs/mockups/customer-discovery/previews/SCR-010-390.png",
-      "sha256": "0b3f2008f07acc01d9c997320aa87d0a9c853714130a82518a24ca343de8bf59"
+      "sha256": "13853820c53d842d1ae87befbccacb9dabd23b0507904cc6deb8d4929e974883"
     },
     {
       "path": "designs/mockups/customer-discovery/previews/SCR-010-768.png",
-      "sha256": "c59a9aa9f70f36cce6eef37d1b2081aac895b17736b3abb90d2f13d2b15872fd"
+      "sha256": "d40a3db7e722c63307ae718f2ca06d30e03f93a6ca91299b8d9d612247df2d34"
     },
     {
       "path": "designs/mockups/customer-discovery/previews/SCR-010-1440.png",
-      "sha256": "be83216e4ba8cec4f5ccc888bb84650691725f690a57606ef0c5477467edd1ff"
+      "sha256": "8cfe3cd5d8ab5e36f7f7ec964a7a1e63b4d4ee48c63f554030a42026db4aed78"
     },
     {
       "path": "designs/mockups/customer-discovery/previews/state-filter-validation.png",
-      "sha256": "93c447e1ccfa50549d7c0b0c2bfa6d69453146336c558eb9bf94f7beac8c899c"
+      "sha256": "6e179eb8a80b9b0d4067d4e4dad2156012f02e27782b89b5853424edcd24b136"
     },
     {
       "path": "designs/mockups/customer-discovery/previews/state-sku-selected.png",
-      "sha256": "74914ffe9fa0b9c3daf34fe8ba39d2bf8808820207d5940fff7524eee848e0e2"
+      "sha256": "fb41221e9316d9e8de277983477a441ed71e90c8ed4af6044d4f65653031480e"
     },
     {
       "path": "designs/mockups/customer-discovery/previews/state-profile-conflict.png",
-      "sha256": "b6c3426db9d906416257585691427da3d28e379c1c3d906c5e34774a4879ffc8"
+      "sha256": "58f69518e8e0340921d40154be576d5aa3f48b13c582579458906bfd2191f662"
     },
     {
       "path": "designs/mockups/customer-discovery/previews/state-login-validation.png",
-      "sha256": "0451b55cdcb5ab71078fde5134934f9586adf65428b326edd20143b16a303603"
+      "sha256": "911cec81c8278332cbae97b85460efcc35c429284d7b0acde618653463bc7540"
     }
   ],
   "product_test": "Not Run",

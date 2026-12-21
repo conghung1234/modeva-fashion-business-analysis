@@ -1,5 +1,15 @@
 # Tiến độ MODEVA
 
+Ngày cập nhật: 2026-12-21. **P07-03 đủ đầu ra core/review nội bộ ở mức Designed-Draft-Proposed.** [Mở prototype mua hàng/đơn](designs/mockups/customer-purchase/index.html), [gallery94 ảnh](designs/mockups/customer-purchase/README.md), [wireframe](designs/wireframes/customer-purchase/index.html), [14 Screen Specifications](docs/07-ui-ux-design/CUSTOMER_PURCHASE.md), [customer function coverage](docs/07-ui-ux-design/CUSTOMER_FUNCTION_COVERAGE.md), [review](docs/project-control/REVIEW_P07_03.md).
+
+Giỏ/voucher, checkout/consent, thanh toán MOCK/tra intent, lịch sử/chi tiết/timeline đơn, đề nghị hủy–trả–hoàn, phản ánh giao nhận, policy/about/contact, quyền/phiên/logout concept.14 màn mới +6 P07-02 =20/44 low/high customer/shared Designed-Draft;24 màn vận hành và staff-specific views của SCR-015/016/017 vẫn Planned. Có link khám phá→giỏ, hồ sơ→đơn, footer→chính sách, không fake cart/account/order/payment success.
+
+DOC-SPEC-115…130;59 link tới44 AC (56 Partial-UI/3 Deferred-server). Cộng P07-02 có80 Screen–AC links/60 customer AC/20 stories, có lý do/giới hạn từng dòng, không Product Test Passed. Chrome thực kiểm140 layout/224 common-state/64 domain-scenario render/94 screenshot và26 nhóm hành vi; chạy lại discovery QA60 layout/96 state/40 ảnh sau nối link. Không API/DB/security/usability/UAT hoặc full WCAG acceptance.
+
+A [8979b60](https://github.com/conghung1234/modeva-fashion-commerce/commit/8979b60736277709c99b0af312653f3a47586530)14 prototype/spec/QA/register đã push riêng, `main` khớp remote. B nối prototype/README/review/tracking sau kiểm; hash cuối tra Git log/remote. Canonical nghiệp vụ/quyền/MongoDB/UML giữ nguyên,24 OQ/gap/NFR Blocked không đổi. Chưa app/auth/API/DB/transactions/races/UAT/deploy. Tiếp **P07-04** chỉ khi được giao; API P06-05/06 vẫn Planned trước gate8/code.
+
+## Lịch sử tại P07-02
+
 Ngày cập nhật: 2026-12-20. **P07-02 đủ đầu ra core/review nội bộ ở mức Designed-Draft-Proposed.** [Mở mockup HTML cục bộ](designs/mockups/customer-discovery/index.html), [wireframe](designs/wireframes/customer-discovery/index.html), [gallery screenshot](designs/mockups/customer-discovery/README.md), [6 Screen Specifications](docs/07-ui-ux-design/CUSTOMER_DISCOVERY.md), [review](docs/project-control/REVIEW_P07_02.md).
 
 6 màn SCR-001/002/003/008/009/010: trang chủ, tìm/lọc/sort/phân trang, chi tiết/size/SKU, đăng ký, đăng nhập và hồ sơ/địa chỉ. Có2 fidelity và desktop/tablet/mobile; ảnh AI riêng có nguồn/prompt/nhãn, sản phẩm/giá/hồ sơ mô phỏng. Form/preview không tạo tài khoản/phiên, ghi hồ sơ, thêm giỏ hoặc giữ tồn; chưa ứng dụng/API/DB/deploy.

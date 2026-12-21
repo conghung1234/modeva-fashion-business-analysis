@@ -15,7 +15,7 @@ Dự án **mô phỏng phục vụ học tập và portfolio Developer Intern + 
 
 ## Đã làm đến đâu?
 
-**Đã hoàn thành đầu ra và review nội bộ Phase 1–3, P04-01…07, P05-01…04 và P06-01…04 theo phạm vi core ưu tiên. Có P07-01 Design System và P07-02 wireframe/mockup responsive khám phá sản phẩm, tài khoản ở mức Draft-Proposed. Stack đề xuất là một ứng dụng Next.js với MongoDB. Chưa lập trình ứng dụng, chưa có website được deploy.**
+**Đã hoàn thành đầu ra và review nội bộ Phase 1–3, P04-01…07, P05-01…04 và P06-01…04 theo core ưu tiên. Có P07-01 Design System và P07-02/03 wireframe/mockup phía khách Draft-Proposed: khám phá, tài khoản, giỏ, thanh toán mock và quản lý đơn. Stack đề xuất là một ứng dụng Next.js với MongoDB. Chưa lập trình ứng dụng, chưa có website được deploy.**
 
 | Nhóm | Đầu ra hiện có |
 |---|---|
@@ -32,7 +32,7 @@ Dự án **mô phỏng phục vụ học tập và portfolio Developer Intern + 
 | Báo cáo và review rules | [10 chỉ số/grain/kỳ/as-of/coverage và2 snapshot mô phỏng](docs/05-business-rules/REPORTING_METRICS.md), [review38 rules/điểm bàn giao thiết kế](docs/05-business-rules/BUSINESS_RULES_REVIEW.md); chưa báo cáo chạy từ database |
 | Thiết kế hệ thống core | [Kiến trúc/component/deployment](docs/06-system-design/SYSTEM_ARCHITECTURE.md), [context](diagrams/architecture/core-context.svg), [DFD Level0/1 cân bằng](diagrams/dfd/README.md); nguồn JSON/Mermaid và SVG/PNG, chưa ứng dụng chạy |
 | Thiết kế dữ liệu MongoDB | [Nhúng/tham chiếu/khóa/index/transaction guard](docs/06-system-design/DATABASE_DESIGN.md), [từ điển field](docs/06-system-design/DATA_DICTIONARY.md), [4 góc ERD](diagrams/erd/README.md), [Class Diagram](diagrams/uml/classes.svg), [CRUD refinement](docs/04-requirements-specification/CRUD_MATRIX.md); chỉ thiết kế, chưa chạy database |
-| UI/UX và thiết kế màn hình | [Design System](designs/design-system/README.md), [44 Screen ID Proposed](docs/07-ui-ux-design/SCREEN_REGISTER.md); [6 màn khám phá/tài khoản responsive](docs/07-ui-ux-design/CUSTOMER_DISCOVERY.md) low/high fidelity, HTML chỉnh sửa/offline,40 screenshot Chrome thực và partial AC trace;38 màn khác còn Planned |
+| UI/UX và thiết kế màn hình | [Design System](designs/design-system/README.md), [44 Screen ID Proposed](docs/07-ui-ux-design/SCREEN_REGISTER.md);20 màn phía khách/shared low/high fidelity, [khám phá/tài khoản](docs/07-ui-ux-design/CUSTOMER_DISCOVERY.md) và [mua hàng/đơn](docs/07-ui-ux-design/CUSTOMER_PURCHASE.md), HTML chỉnh sửa/offline và134 screenshot Chrome;24 màn vận hành cùng staff-specific views còn Planned |
 | Bằng chứng review | Kiểm nguồn, coverage, liên kết và biên bản nội bộ; test sản phẩm/UAT vẫn Not Run |
 | Tương tác core | [27 cặp Activity–Sequence](diagrams/uml/functions/README.md), [10 Sequence chi tiết](diagrams/uml/sequences/README.md), [State Design](docs/06-system-design/STATE_DESIGN.md), [Sitemap/Screen Flow/Navigation Flow](docs/06-system-design/NAVIGATION_DESIGN.md); đủ thanh toán/thống kê/nhập hàng; mỗi Activity đúng1 final ở System; [review P06-04](docs/project-control/REVIEW_P06_04.md) |
 
@@ -59,6 +59,10 @@ Bổ sung UML theo mẫu người dùng sau P04-03: [Activity checkout](diagrams
 ![MODEVA P07-02 trang chủ mô phỏng — ảnh thời trang AI](designs/mockups/customer-discovery/previews/SCR-001-1440.png)
 
 [Mockup và bộ ảnh các màn](designs/mockups/customer-discovery/README.md) · [Wireframe](designs/wireframes/customer-discovery/README.md) · [6 Screen Specifications](docs/07-ui-ux-design/CUSTOMER_DISCOVERY.md) · [Review P07-02](docs/project-control/REVIEW_P07_02.md). Clone repository rồi mở `designs/mockups/customer-discovery/index.html`, chọn màn/trạng thái ở thanh review đầu trang. Không cần cài đặt hoặc tài khoản. Có trang chủ, tìm/lọc/sort, chi tiết SKU/bảng size, đăng ký, đăng nhập và hồ sơ/địa chỉ. Ảnh AI, giá và hồ sơ đều mô phỏng. Form chỉ xem trước dữ liệu nhập, chưa tạo tài khoản, phiên, giỏ hoặc ghi database. Chưa website live.
+
+[P07-03 mua hàng/đơn và94 screenshot](designs/mockups/customer-purchase/README.md) bổ sung14 màn: giỏ/voucher, checkout/consent, thanh toán MOCK, tra cùng ý định, lịch sử/chi tiết/timeline đơn, đề nghị hủy–trả–hoàn, phản ánh giao nhận, chính sách và khôi phục/thoát phiên. Mở `designs/mockups/customer-purchase/index.html` hoặc đi qua link giỏ mẫu từ trang khám phá. [Đối chiếu20 chức năng khách/60 AC](docs/07-ui-ux-design/CUSTOMER_FUNCTION_COVERAGE.md) ghi coverage trình bày có giới hạn và dependency backend, không AC sản phẩm Passed. [Review P07-03](docs/project-control/REVIEW_P07_03.md).
+
+![MODEVA thiết kế giỏ — giá và mã mô phỏng, chưa checkout thật](designs/mockups/customer-purchase/previews/SCR-004-1440.png)
 
 ## Xem trước Design System
 
@@ -105,6 +109,6 @@ Server phải kiểm role/capability, ownership/phân công, field, mốc, bản
 
 `docs/` chứa hồ sơ nghiệp vụ/đặc tả/review; `diagrams/` chứa nguồn sơ đồ và hình xem; `scripts/` là công cụ tạo/kiểm tài liệu, **chưa phải ứng dụng MODEVA**. Chỉnh CSV/JSON nguồn rồi sinh lại view theo hướng dẫn trong register/review. Toàn bộ nguồn/phỏng vấn cũ được giữ trong Git.
 
-Phần tiếp theo khi được giao: **P07-03 thiết kế nhóm mua hàng và quản lý đơn của khách**, tái dùng Screen ID và Design System. Giữ rõ các phần full-scope đã hoãn. API P06-05/06 vẫn Planned, cần bổ sung trước gate yêu cầu/code; chưa hoàn tất toàn Phase6. Mỗi nhóm đã kiểm được commit/push riêng.
+Phần tiếp theo khi được giao: **P07-04 thiết kế danh mục, kho, nhân viên và phân quyền**, tái dùng Screen ID và Design System. Giữ rõ các phần full-scope đã hoãn. API P06-05/06 vẫn Planned, cần bổ sung trước gate yêu cầu/code; chưa hoàn tất toàn Phase6. Mỗi nhóm đã kiểm được commit/push riêng.
 
 Để sớm tới thiết kế web core, hoãn UC chi tiết cho wishlist, NCC/đơn mua, cảnh báo tồn, review và thông báo tự động.5 FR nguồn vẫn trong catalogue/SRS/FRD, không xóa chức năng hoặc đổi release. P04-04 thêm42 scenario Gherkin dự thảo (lũy kế81), chưa phải test sản phẩm đã chạy.
