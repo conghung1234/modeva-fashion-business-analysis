@@ -1,6 +1,6 @@
 # Checklist phần hiện hành
 
-**Hiện hành: P08-01 review lại đã Ready for Development cho core mô phỏng; tiếp P09-01 khi được giao, chưa code app.** Checklist cũ giữ trạng thái tại thời điểm bàn giao từng lượt.
+**Hiện hành: P09-01 hoàn thành nền tảng app/MongoDB local; tiếp P09-02 khi được giao.** Checklist cũ giữ trạng thái tại thời điểm bàn giao.
 
 ## P01-01 — Hoàn thành đầu ra và review nội bộ
 
@@ -369,3 +369,14 @@ Bản ghi review/README/trạng thái là nhóm riêng sau hai nhóm nghiệp v�
 - [x]Lần đầu3UI doc groups stale đã giữ Blocked, sửa generated docs/rerun42Passed;997hashes khớpGitindex,4manifests/316ảnh giữ nguyên.
 - [x]A e8fb83b vàB a399476 đãpush/mainkhớp;C README/review/tracking saukiểm.
 - [ ]P09-01 chỉ bắt đầu khi được giao; app/API runtime/authz/DB/seed/races/load/restore/SimulatedUAT/deploy chưa làm.
+
+## P09-01 — Nền tảng ứng dụng/database local
+
+- [x]Gate đầu vào Ready đã kiểm; ADR167 khóa Node/Next/React/TypeScript/driver/Tailwind/tooling có nguồn và peer checks, MongoDB thay templateSQL.
+- [x]src app/components/server, homepage đẹp đọc catalogue Mongo, trạng thái UI–API–DB/404/loading/error và no-store health; không nút mua/đăng nhập giả.
+- [x]Docker Compose replica set rs0, migration0001/24collections/validators/indexes/receipt checksum, guard local-only/occupiedDB/drift; không reset phá dữ liệu.
+- [x]Seed transaction2categories/2products/6SKUs; replay inserted0, verify references/BSONmoney; chưa user/stock/orders hoặc demo data full.
+- [x]Lint/typecheck/production build;17unit/6DBintegration/4browser Passed, responsive320/390/768/1440, DBoutage503/no-fallback/recovery.
+- [x]CI checkout mới +unit/DB/build/browser/artifacts; receipts61source hashes/4runtime screenshots, .env.example/LOCAL_SETUP168 và asset licenses.
+- [x]A8c37cc1/Baaf6da1 push riêng/mainkhớp; README/review/tracking C sau kiểm. Gate42checks đã refresh sau checker bỏ qua dependencies/build artifacts.
+- [ ]P09-02 auth/session/account/staff/RBAC, các business APIs/cart/order/POS/payment/refund/reporting và deploy chưa làm.

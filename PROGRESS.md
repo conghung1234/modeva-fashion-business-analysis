@@ -1,6 +1,14 @@
 # Tiến độ MODEVA
 
-**P09-01 đang hoàn thiện bàn giao: web nền tảng và MongoDB local đã chạy (2026-12-21).** [Hướng dẫn](docs/11-deployment/LOCAL_SETUP.md), [ADR](docs/09-development/ADR-001-FOUNDATION.md). Production build/lint/typecheck,17unit/6integrationMongo/4browser tests đã qua; migration24collections và seed2categories/2products/6SKUs chạy thật. Đã kiểm DB outage503/no-fallback/recovery và responsive320/390/768/1440; giữ nhãn mô phỏng. Chưa auth/RBAC/cart/checkout/POS/thu–hoàn hoặc business APIs. Đang hoàn thiện CI/evidence/review, commit từng nhóm; chưa tự sang P09-02.
+**P09-01 hoàn thành nền tảng chạy local (2026-12-21).** Next.js/TypeScript/Node.js, MongoDB replica set, migration/validator/index cho24collections, seed tối thiểu2categories/2products/6SKUs. Trang chủ đọc DB thật, giữ Design System/Lora/Be Vietnam Pro/ảnhAI; trang trạng thái gọi hai health endpoints. Mở [web local](http://127.0.0.1:3000), [trạng thái](http://127.0.0.1:3000/trang-thai), [hướng dẫn Windows](docs/11-deployment/LOCAL_SETUP.md), [ADR](docs/09-development/ADR-001-FOUNDATION.md), [review](docs/project-control/REVIEW_P09_01.md).
+
+Lint/typecheck/production build Passed;17unit/6Mongo integration/4browser cases Passed, có [receipts/61source hashes/4ảnh runtime](docs/09-development/evidence/p09-01/validation.json). Đã thử tắt DB thật: ready503/không fallback catalogue, bật lại phục hồi200. Seed/migration chạy lại không nhân dữ liệu; kiểm BSON/unique SKU/Q≥R/rollback transaction/no-overwrite trên DB test.42source/design gate checks vẫn Passed; không dùng chúng thay app tests.
+
+Đã push riêng A [8c37cc1](https://github.com/conghung1234/modeva-fashion-commerce/commit/8c37cc150e3b7b0112156820a2ade7ee773ff698) app/database/guide và B [aaf6da1](https://github.com/conghung1234/modeva-fashion-commerce/commit/aaf6da11e314f3e8044049f2729ec78fa8c37c04) CI/evidence/check tooling. [GitHub Actions](https://github.com/conghung1234/modeva-fashion-commerce/actions/workflows/foundation.yml) đã có [run Passed cho code commit B](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/50736745005), từ checkout sạch trên Ubuntu/Chromium; [receipt](docs/09-development/evidence/p09-01/ci.json). Nhóm C README/review/tracking commit,push sau kiểm, hash cuối theo Git log.
+
+**Phạm vi:** dữ liệu/ảnh/giá đều mô phỏng, chưa mở bán. Chưa auth/RBAC/cart/checkout/POS/payment/refund/reporting nghiệp vụ hoặc deploy Vercel/Atlas.112API vẫn contract; hai health endpoints là kỹ thuật, không nhận đã implement112API/120AC. Giữ nguyên31coreFR/6roles/24collections/368fields và toàn bộ thiết kế. Seed chưa có stock/accounts/orders, không đủ TR-001 hoặc Phase10.
+
+**Tiếp khi được giao: P09-02 — đăng ký/đăng nhập/đăng xuất, hồ sơ/địa chỉ/khách hàng/nhân viên và phân quyền sáu vai trò theo contract.** Giữ MongoDB và kiểm current grants/object/field/server, Admin kỹ thuật tách business authority, không account giả hoặc cùng người2account làm reviewer. Chưa tự thực hiệnP09-02. ID tiếp DOC-SPEC-169/DEC-117/CTRL-REVIEW-041/API-113 nếu có nội dung cần cấp thật.
 
 ## Lịch sử trước P09-01
 

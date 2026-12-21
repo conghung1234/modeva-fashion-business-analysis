@@ -10,7 +10,7 @@ A **simulated Developer Intern + Business Analyst Intern portfolio project** for
 
 ```powershell
 pnpm install --frozen-lockfile
-# First run only: copy .env.example to .env.local
+if (-not (Test-Path -LiteralPath .env.local)) { Copy-Item -LiteralPath .env.example -Destination .env.local }
 pnpm db:up
 pnpm db:migrate
 pnpm db:seed
@@ -18,6 +18,8 @@ pnpm dev
 ```
 
 Open [localhost](http://127.0.0.1:3000) and [connection status](http://127.0.0.1:3000/trang-thai). The starter has no login, cart, checkout or payment yet. It is a simulated portfolio, not an operating store. [Foundation ADR](docs/09-development/ADR-001-FOUNDATION.md).
+
+[Local test receipts](docs/09-development/evidence/p09-01/validation.json) · [Verified GitHub CI run](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/50736745005) · [P09-01 review](docs/project-control/REVIEW_P09_01.md)
 
 ![Running MODEVA foundation, simulated](docs/09-development/evidence/p09-01/home-1440.png)
 
@@ -32,13 +34,13 @@ These are proposed outcomes, **not measured business improvements**. MODEVA, sta
 
 ## API design and development gate
 
-**The P08-01 review now marks the simulated core Ready for Development. The application foundation now runs locally; business workflows remain for later parts.** The [gate report](docs/04-requirements-specification/REQUIREMENTS_REVIEW.md) records 12 design criteria, closure of seven previous findings, and 42 completed source/document/contract checks. The [acceptance baseline](docs/04-requirements-specification/CORE_GATE_BASELINE.md) explains exact criterion relevance and supporting trace paths; product tests remain Not Run.
+**The P08-01 review now marks the simulated core Ready for Development. The application foundation now runs locally; business workflows remain for later parts.** The [gate report](docs/04-requirements-specification/REQUIREMENTS_REVIEW.md) records 12 design criteria, closure of seven previous findings, and 42 completed source/document/contract checks. The [acceptance baseline](docs/04-requirements-specification/CORE_GATE_BASELINE.md) explains exact criterion relevance and supporting trace paths; core business acceptance tests remain Not Run; the P09-01 foundation has17unit/6MongoDB/4browser cases Passed.
 
 The [OpenAPI contract](docs/06-system-design/api/openapi.yaml) has 112 operations for foundation and core commerce, including two read DTOs added during review. [Versioned simulated policies](docs/06-system-design/COMMERCE_DECISIONS.md), [system review](docs/06-system-design/SYSTEM_DESIGN_REVIEW.md) and [RTM/Excel](docs/04-requirements-specification/RTM.md) support the next implementation step. The starter health APIs and minimal catalogue reads execute locally; business APIs and deployment remain pending.
 
 ## Current delivery
 
-**Completed internal documentation: Phase 1–3, P04-01…07, P05-01…04 and P06-01…06 within the prioritized core scope. P07-01 Design System and P07-02…05 provide44 core Screen IDs in low/high fidelity as Draft-Proposed, including customer purchases, POS, operations, inventory, promotions, returns/refunds, reports and scoped access. The proposed stack is one Next.js application with MongoDB. The application foundation now runs locally; business workflows remain for later parts. There is no deployed website yet.**
+**Completed internal documentation: Phase 1–3, P04-01…07, P05-01…04 and P06-01…06 within the prioritized core scope. P07-01 Design System and P07-02…05 provide44 core Screen IDs in low/high fidelity as Draft-Proposed, including customer purchases, POS, operations, inventory, promotions, returns/refunds, reports and scoped access. The installed foundation uses one Next.js/TypeScript application with MongoDB. The application foundation now runs locally; business workflows remain for later parts. There is no deployed website yet.**
 
 | Area | Available evidence |
 |---|---|
@@ -56,7 +58,7 @@ The [OpenAPI contract](docs/06-system-design/api/openapi.yaml) has 112 operation
 | Core system design | [Architecture/components/deployment](docs/06-system-design/SYSTEM_ARCHITECTURE.md), [context](diagrams/architecture/core-context.svg), [balanced DFD Level 0/1](diagrams/dfd/README.md); editable JSON/Mermaid and SVG/PNG, no running application |
 | MongoDB data design | [Embedding/references/keys/indexes/transaction guards](docs/06-system-design/DATABASE_DESIGN.md), [field dictionary](docs/06-system-design/DATA_DICTIONARY.md), [4 ERD views](diagrams/erd/README.md), [Class Diagram](diagrams/uml/classes.svg) and [CRUD refinement](docs/04-requirements-specification/CRUD_MATRIX.md); design only, no database execution |
 | UX and screen design | [Open the offline prototype hub](designs/prototypes/README.md):44 Screen IDs in low/high fidelity,3 shared staff refinements,316 browser screenshots and [UI review /120 AC design touchpoints](docs/07-ui-ux-design/UI_REVIEW.md). These are design artifacts, not implemented functionality or accepted AC |
-| Review evidence | Source/coverage/link checks and internal review reports; product tests and UAT remain Not Run |
+| Review evidence | [Foundation test receipts](docs/09-development/evidence/p09-01/validation.json):17unit/6MongoDB/4browser cases Passed; core commerce acceptance/UAT remain Not Run |
 | Core interactions | [27 Activity–Sequence pairs](diagrams/uml/functions/README.md), [10 detailed Sequences](diagrams/uml/sequences/README.md), [State design](docs/06-system-design/STATE_DESIGN.md), [Sitemap/Screen Flow/Navigation Flow](docs/06-system-design/NAVIGATION_DESIGN.md); payment/reporting/receiving included; every Activity has exactly1 final in System; [P06-04 review](docs/project-control/REVIEW_P06_04.md) |
 
 Source requirements retain Proposed/Needs clarification;24 questions have scope dispositions in the simulated design baseline, without real customer sign-off. Demo performance/recovery targets and core policy choices are now versioned in SIM-COM-1; they have not been measured or approved by a real store. A completed document does not mean the functionality works in an application.
@@ -133,17 +135,17 @@ Server-side checks must cover role/capability, ownership/assignment, field, stag
 | Layer | Proposed direction |
 |---|---|
 | Web and application API | Next.js + TypeScript, using Node.js for server logic |
-| UI | Tailwind CSS and shadcn/ui |
+| UI | Tailwind CSS + MODEVA React components; shadcn/ui remains a later component option |
 | Database and access | MongoDB + official Node.js driver; supersedes the earlier PostgreSQL/Prisma direction |
 | Demo hosting | Vercel for Next.js and MongoDB Atlas proposed; configuration/access/limits still to verify before deployment |
 | Backend structure | Start with application/API modules in Next.js; a separate NestJS service is not currently planned |
 
-This is an implementation direction, not an installed stack or deployment claim. Versions, hosting access, constraints and costs must be checked during technical design/deployment. The demo must eventually perform real UI–API–database operations; payment/carrier behavior remains explicitly mocked. No paid service is activated here.
+P09-01 has installed and verified the local foundation. Hosting access/limits/costs and auth/business libraries must still be checked in their implementation/deployment parts. Payment/carrier workflows remain future mocked features; no paid service is activated here.
 
 ## Repository and next delivery
 
 `docs/` holds business/specification/review materials; `diagrams/` holds editable models and previews; `scripts/` contains documentation tools and local setup helpers; `src/` and `database/` contain the application foundation. Edit source CSV/JSON and regenerate views; instructions are linked from each register/review. All previous source/interview content remains available in Git.
 
-Next part, when requested: **P09-01 application foundation using Next.js/TypeScript, Node.js and MongoDB**. This review stops before application code; implementation starts only in the next requested part. Deferred full-scope features remain in the backlog; checked groups are committed and pushed separately.
+Next part, when requested: **P09-02 accounts, sessions, profiles and six-role server authorization**, using the existing foundation. Deferred full-scope features remain in the backlog; checked groups are committed and pushed separately.
 
-To reach core web design sooner, detailed UCs for wishlist, supplier/purchasing, stock alerts, product reviews and automatic notifications are deferred explicitly. Their five source requirements remain in the catalogue/SRS/FRD; no feature or release decision was deleted. P04-04 adds42 draft Gherkin scenarios (81 total), not executed product tests.
+Within the prioritized core, detailed UCs for wishlist, supplier/purchasing, stock alerts, product reviews and automatic notifications are deferred explicitly. Their five source requirements remain in the catalogue/SRS/FRD; no feature or release decision was deleted. P04-04 adds42 draft Gherkin scenarios (81 total), not executed product tests.

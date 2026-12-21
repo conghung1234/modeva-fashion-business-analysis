@@ -87,3 +87,12 @@ Các ASM-UI về bounds/identity chưa chốt ở snapshot P07 nay có [SIM-FND-
 | ASM-GATE-01 | SIM-GATE-1 đủ basis nghiệm thu thiết kế core:31FR/9SHR/4TR, BR roll-up,12state guards,17path dispositions và24OQ scope decisions | Không customer sign-off, không biến120AC thành120TC/Passed hoặc nhãn Proposed trong nguồn thành actual |
 | ASM-GATE-02 | Read DTO cho đối soát/refund-request dùng dữ liệu/fields đã có; BRL039 giữ một intent/source/link/assignment | Không thêm role/headcount/collection/field, không thực hiện giao dịch hoặc query DB trong review |
 | ASM-GATE-03 | Gate Ready cho portfolio theo core, prerequisites runtime/version/bootstrap/secret và tests chạy đúng phần triển khai | Chưa app/deploy; giữ MongoDB theo người dùng thay PostgreSQL/Prisma của template cũ; không SLA/benefit/adoption thật |
+
+## Thực thi nền tảng P09-01
+
+| ID | Quyết định / điều kiện | Bằng chứng / giới hạn |
+|---|---|---|
+| ASM-DEV-01 | Local Node24.24.0/pnpm11.25.0, MongoDB8.0.40 Docker replica set; Next16.5.3/React19.3.1/TypeScript6.0.3 | Runtime/peer/build/tests thực, không claim Vercel/Atlas/Node khác đã chạy; không PostgreSQL/Prisma |
+| ASM-DEV-02 | Seed tối thiểu2categories/2products/6SKUs, simulated, không credentials/stock/đơn giả | Đây là fixture nền tảng, không60mẫu/240SKU/300đơn hoặc baseline kinh doanh; ảnhAI có nguồn P07 |
+| ASM-DEV-03 | Schema/index24collections biên dịch từ model; migration receipt trong policies/storeConfig, không thêm collection | BSON/unique/Q≥R đã kiểm; mọiFK/business invariant/authz/immutable handler và full backup/restore vẫn cần phần sau |
+| ASM-DEV-04 | Hai technical health endpoints và SSR catalogue preview để kiểm nền tảng, business contract112API vẫn giữ Planned/NotStarted | Không nhận4browser cases thành UAT/120AC Passed; auth/POS/payment/reporting chưa triển khai |

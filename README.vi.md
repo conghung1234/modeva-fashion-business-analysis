@@ -19,7 +19,7 @@ Dự án **mô phỏng phục vụ học tập và portfolio Developer Intern + 
 
 ```powershell
 pnpm install --frozen-lockfile
-# Chỉ lần đầu: copy .env.example thành .env.local
+if (-not (Test-Path -LiteralPath .env.local)) { Copy-Item -LiteralPath .env.example -Destination .env.local }
 pnpm db:up
 pnpm db:migrate
 pnpm db:seed
@@ -27,6 +27,8 @@ pnpm dev
 ```
 
 Mở [trang chủ](http://127.0.0.1:3000) và [trạng thái kết nối](http://127.0.0.1:3000/trang-thai). Chưa đăng nhập, giỏ, checkout/POS hoặc thanh toán; đây là portfolio mô phỏng, chưa mở bán. [ADR nền tảng](docs/09-development/ADR-001-FOUNDATION.md).
+
+[Bằng chứng kiểm local](docs/09-development/evidence/p09-01/validation.json) · [CI GitHub đã qua](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/50736745005) · [Review P09-01](docs/project-control/REVIEW_P09_01.md)
 
 ![MODEVA chạy local — dữ liệu mô phỏng](docs/09-development/evidence/p09-01/home-1440.png)
 
@@ -40,13 +42,13 @@ Clone repo, mở **`designs/prototypes/index.html`** trong Chrome. Không cài p
 
 ## Thiết kế API và gate trước lập trình
 
-**Review lại P08-01 đã đạt Ready for Development cho core mô phỏng; P09-01 nay đã có nền tảng ứng dụng chạy local.** [Báo cáo gate](docs/04-requirements-specification/REQUIREMENTS_REVIEW.md) ghi 12 mục đủ basis thiết kế, 7 finding cũ đã xử lý và 42 kiểm tra nguồn/tài liệu/contract đã qua. [Baseline nghiệm thu](docs/04-requirements-specification/CORE_GATE_BASELINE.md) giải trình tiêu chí và các nhánh trace hỗ trợ; product tests vẫn Not Run.
+**Review lại P08-01 đã đạt Ready for Development cho core mô phỏng; P09-01 nay đã có nền tảng ứng dụng chạy local.** [Báo cáo gate](docs/04-requirements-specification/REQUIREMENTS_REVIEW.md) ghi 12 mục đủ basis thiết kế, 7 finding cũ đã xử lý và 42 kiểm tra nguồn/tài liệu/contract đã qua. [Baseline nghiệm thu](docs/04-requirements-specification/CORE_GATE_BASELINE.md) giải trình tiêu chí và các nhánh trace hỗ trợ; kiểm thử nghiệm thu nghiệp vụ vẫn Not Run; nền tảng P09-01 đã qua17unit/6MongoDB/4browser cases.
 
 [OpenAPI](docs/06-system-design/api/openapi.yaml) có 112 thao tác nền tảng/giao dịch core, gồm hai read DTO bổ sung trong review. [Quyết định mô phỏng có version](docs/06-system-design/COMMERCE_DECISIONS.md), [review thiết kế](docs/06-system-design/SYSTEM_DESIGN_REVIEW.md) và [RTM/Excel](docs/04-requirements-specification/RTM.md) là đầu vào cho bước lập trình tiếp theo. API health và đọc catalogue tối thiểu đã chạy với MongoDB local; chưa business APIs hoặc deploy.
 
 ## Đã làm đến đâu?
 
-**Đã hoàn thành đầu ra và review nội bộ Phase 1–3, P04-01…07, P05-01…04 và P06-01…06 theo core ưu tiên. Có P07-01 Design System và P07-02…05 có44 Screen IDs low/high Draft-Proposed, gồm mua hàng, vận hành/POS, kho, khuyến mãi, trả–hoàn, báo cáo và phân quyền theo phạm vi. Stack đề xuất là một ứng dụng Next.js với MongoDB. Đã có nền tảng ứng dụng local P09-01; chưa có website được deploy.**
+**Đã hoàn thành đầu ra và review nội bộ Phase 1–3, P04-01…07, P05-01…04 và P06-01…06 theo core ưu tiên. Có P07-01 Design System và P07-02…05 có44 Screen IDs low/high Draft-Proposed, gồm mua hàng, vận hành/POS, kho, khuyến mãi, trả–hoàn, báo cáo và phân quyền theo phạm vi. Stack nền tảng đã cài là Next.js/TypeScript với MongoDB. Đã có nền tảng ứng dụng local P09-01; chưa có website được deploy.**
 
 | Nhóm | Đầu ra hiện có |
 |---|---|
@@ -133,17 +135,17 @@ Server phải kiểm role/capability, ownership/phân công, field, mốc, bản
 | Thành phần | Định hướng |
 |---|---|
 | Web và API ứng dụng | Next.js + TypeScript, Node.js chạy logic server |
-| Giao diện | Tailwind CSS, shadcn/ui |
+| Giao diện | Tailwind CSS + React components theo MODEVA; shadcn/ui là lựa chọn cho các phần sau |
 | Database/truy cập dữ liệu | MongoDB + Node.js driver chính thức; thay định hướng PostgreSQL/Prisma trước đó |
 | Hosting demo | Dự kiến Vercel cho Next.js và MongoDB Atlas; còn kiểm cấu hình/quyền/giới hạn trước deploy |
 | Cấu trúc backend | Ban đầu tổ chức module/API trong Next.js, hiện chưa dự kiến tách NestJS riêng |
 
-Đây là định hướng, chưa cài stack hoặc xác nhận deploy. Phiên bản, quyền hosting, giới hạn và chi phí sẽ kiểm ở phần thiết kế/triển khai. Demo sau này phải có luồng UI–API–database chạy thật; payment/carrier mock ghi rõ. Chưa kích hoạt dịch vụ trả phí.
+P09-01 đã cài và kiểm nền tảng local. Quyền hosting/giới hạn/chi phí và thư viện auth/nghiệp vụ còn kiểm tại phần triển khai tương ứng. Các luồng payment/carrier sẽ được mock có nhãn khi thực hiện; chưa kích hoạt dịch vụ trả phí.
 
 ## Cấu trúc và bước tiếp theo
 
 `docs/` chứa hồ sơ nghiệp vụ/đặc tả/review; `diagrams/` chứa nguồn sơ đồ và hình xem; `scripts/` là công cụ tài liệu/setup; `src/` và `database/` chứa nền tảng ứng dụng. Chỉnh CSV/JSON nguồn rồi sinh lại view theo hướng dẫn trong register/review. Toàn bộ nguồn/phỏng vấn cũ được giữ trong Git.
 
-Bước tiếp theo khi được giao: **P09-01 — nền tảng ứng dụng Next.js/TypeScript, Node.js và MongoDB**. Gate core đã Ready ở mức thiết kế mô phỏng; lượt review dừng trước code, chỉ triển khai khi được giao phần tiếp. Full-scope hoãn tiếp tục được theo dõi.
+Bước tiếp theo khi được giao: **P09-02 — tài khoản, phiên đăng nhập, hồ sơ và phân quyền server cho sáu vai trò**, dùng nền tảng hiện có. Full-scope hoãn tiếp tục được theo dõi.
 
-Để sớm tới thiết kế web core, hoãn UC chi tiết cho wishlist, NCC/đơn mua, cảnh báo tồn, review và thông báo tự động.5 FR nguồn vẫn trong catalogue/SRS/FRD, không xóa chức năng hoặc đổi release. P04-04 thêm42 scenario Gherkin dự thảo (lũy kế81), chưa phải test sản phẩm đã chạy.
+Trong phạm vi core ưu tiên, hoãn UC chi tiết cho wishlist, NCC/đơn mua, cảnh báo tồn, review và thông báo tự động.5 FR nguồn vẫn trong catalogue/SRS/FRD, không xóa chức năng hoặc đổi release. P04-04 thêm42 scenario Gherkin dự thảo (lũy kế81), chưa phải test sản phẩm đã chạy.
