@@ -257,3 +257,9 @@ tbody th small { display:block; font-size:12px; color:var(--muted); margin-top:6
 .payment-panel form { max-width: 32rem; }
 .payment-panel select { width: 100%; }
 .payment-refresh { display: block; margin-top: 1.25rem; background: transparent; border: 0; cursor: pointer; text-align: left; }
+
+.account-main .cart-layout { grid-template-columns: minmax(0,1.1fr) minmax(0,1fr); }
+.account-main .panel form { display: grid; gap: 14px; }
+.account-main .order-code { overflow-wrap: anywhere; }
+.account-main .cart-layout > aside { min-width: 0; }
+@media(max-width:1100px) { .account-main .cart-layout { grid-template-columns: minmax(0,1fr); } }
