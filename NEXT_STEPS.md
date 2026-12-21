@@ -1,5 +1,23 @@
 # Điểm tiếp tục
 
+**P09-06 hoàn thành core giỏ hàng và quote local (2026-12-21).** /gio-hang và nút thêm đúng variant tại chi tiết nối MongoDB; Guest/Customer own cart, không login merge. Giỏ20SKU/qty1…99, replace/xóa/một mã; quote5phút theo catalogue/known A/policy hiện hành, giá/phí/giảm/allocation tại server. Cookie Guest riêng24h kiểm expiry DB; staff/Admin kỹ thuật không dùng cart route. [Guide178/demo/trace](docs/09-development/CART_QUOTE_GUIDE.md), [ADR177](docs/09-development/ADR-006-CART-QUOTES.md), [review045](docs/project-control/REVIEW_P09_06.md).
+
+`pnpm verify:cart` Passed **44unit/81Mongo/50browser** (4foundation+10account+8catalogue+8stock+8inventory+12cart), lint/typecheck/build/peers/auditprod. [Receipt154source hashes/29ảnh runtime](docs/09-development/evidence/p09-06/validation.json), `pnpm verify:cart-evidence` kiểm freshness. Giữ P09-01…05 và316ảnh thiết kế, không cộng snapshot thành test mới. Thêm6business route-method pairs API056…060/062, tổng60business+2health trong phạm vi;062 chỉ kind cart và SCR005 chỉ preview, không112API/120AC hoàn tất.
+
+A[bfde6ab](https://github.com/conghung1234/modeva-fashion-commerce/commit/bfde6ab) backend và B[fdef53f](https://github.com/conghung1234/modeva-fashion-commerce/commit/fdef53f1b3817302a57848d8b0e6de32fd175bd7) UI/browser/runner/receipts cùng refinement effectivity/CartView đã kiểm/push riêng. [CI code B success trên Ubuntu/Chromium](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/50795901327), [receipt API thực](docs/09-development/evidence/p09-06/ci.json) xác minh head_sha fdef53f. Document/UTF-8/limited secret/gate và source/screenshot freshness checks Passed. Nhóm C chỉ README/tracking/review/CI receipt bàn giao; hash cuối theo Git log.
+
+Đã chạy `pnpm commerce:bootstrap` local, additive/no reset: pricing SIM-COM-1, coupon SIM-MODEVA10 mô phỏng10%/cap40k/min100k/tổng100lượt, hiệu lực UTC2026–2029; không sinh tồn, sửa grants/seed hoặc reset counter/reactivate stopped. Quote không R/quota usage/order/payment; unknown tồn/policy/mốc/counter giữ chờ, mã ngoài hiệu lực rejected, per-customer cần account/profile owned, không GuestID/contact giả. Lost-response retry cùng key một snapshot, không kéo hạn quote; giá/tồn/policy/consent phải kiểm lại ở checkout sau.
+
+Chưa checkout/reservation/quota claim/order/payment/POS/promotion management/request quotes/report/fullUAT/load/restore/deploy. Unknown opening/reject-cancel/return_receipt/duyệt ngoại lệ kho vẫn chưa làm; không reset/direct-set để chạy demo. Giữ stack/schema/Design System,6roles/24collections/368fields. Dữ liệu/định danh/giá/địa chỉ mô phỏng, chưa mở bán.
+
+Tiếp **P09-07 đề xuất: checkout nguyên tử từ cart quote và tạo đơn Pending**, sau rà contract/current ownership/consent/source policy/R/quota/idempotency và race. Chỉ làm khi được giao; chưa tìm thấy prompt con gốc. ID tiếp DOC-SPEC-179/DEC-127/CTRL-REVIEW-046 khi có nội dung cần cấp thật.
+
+**Prompt tiếp tục đề xuất (chưa thực hiện):**
+
+> Tiếp tục P09-07 — triển khai checkout từ cart quote và tạo đơn Pending nguyên tử theo SIM-COM-1/contract hiện hành. Rà quote expiry/cart-version/current catalogue-policy-owner và consent; chốt mọi R/quota/request–order link cùng operation/audit/fence, thiếu một SKU rollback toàn lô, chống đổi key/quote reuse tạo hai đơn. Giữ Guest order proof riêng, không dùng cart cookie đọc đơn, không client total/paid/hold/quota. Giữ MODEVA Design System/MongoDB/schema/quyền và dữ liệu mô phỏng; kiểm thử DB/HTTP/UI/race, commit/push từng nhóm đã kiểm, kiểm CI code cuối và cập nhật bàn giao. Dừng trong phạm vi phần này; mã/phạm vi là đề xuất theo backlog, chưa tìm thấy prompt con nguyên văn.
+
+## Lịch sử đến P09-05
+
 **P09-05 hoàn thành core kiểm kê và đề nghị–duyệt–áp điều chỉnh local (2026-12-21).** Trang /van-hanh/kiem-ke chụp book/version/mốc tại server, giữ quan sát gốc, submit, đề nghị đúng delta, Manager duyệt độc lập với người đếm và đề nghị, chỉ người được giao áp kho. Tái kiểm current grants/authority/person proof cả retry; Admin kỹ thuật không có business authority mặc định. [Guide176/demo/trace](docs/09-development/INVENTORY_GUIDE.md), [ADR175](docs/09-development/ADR-005-INVENTORY-COUNTS.md), [review044](docs/project-control/REVIEW_P09_05.md).
 
 `pnpm verify:inventory` Passed: **40unit/64Mongo/38browser** (4foundation+10account+8catalogue+8stock+8inventory), lint/typecheck/build/peers/auditprod. [138source hashes/26ảnh runtime](docs/09-development/evidence/p09-05/validation.json) riêng P09-05; giữ P09-01…04 và316ảnh thiết kế. Freshness kiểm bằng `pnpm verify:inventory-evidence`. Thêm5business route-method pairs API039/040/044/045/046; mở kind ở035/036/041/047, tổng54business+2health trong phạm vi. API đa kind vẫn partial, không112API/120AC hoàn tất.

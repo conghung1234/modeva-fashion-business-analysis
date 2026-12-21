@@ -1,19 +1,26 @@
 # MODEVA — Fashion Commerce & Store Operations
 
+**Cập nhật P09-06:** [Giỏ hàng](http://127.0.0.1:3000/gio-hang) và quote5phút đã chạy local: thêm SKU đúng size/màu, sửa/xóa dòng nháp, một mã đề nghị, chọn cách nhận và giá/giảm/phí/tổng tính tại server. Guest context24h kiểm expiry DB; đăng nhập không gộp giỏ. Quote chưa giữ hàng hoặc lượt mã. [Hướng dẫn demo](docs/09-development/CART_QUOTE_GUIDE.md) · [Review](docs/project-control/REVIEW_P09_06.md). `pnpm verify:cart` Passed **44unit/81Mongo/50browser**, cùng lint/typecheck/build/peers/audit; [154source hashes/29ảnh runtime](docs/09-development/evidence/p09-06/validation.json). Đã kiểm/push riêng backend [bfde6ab](https://github.com/conghung1234/modeva-fashion-commerce/commit/bfde6ab) và UI/bằng chứng [fdef53f](https://github.com/conghung1234/modeva-fashion-commerce/commit/fdef53f1b3817302a57848d8b0e6de32fd175bd7). [CI mã ứng dụng cuối success trên Ubuntu/Chromium](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/50795901327); [receipt CI thực](docs/09-development/evidence/p09-06/ci.json).
+
+Chạy `pnpm commerce:bootstrap` để thêm pricing/coupon mô phỏng, không reset/tạo tồn; `pnpm verify:cart-evidence` kiểm freshness. Quote cần nguồn tồn known và policy đầy đủ; Chưa rõ vẫn giữ Chưa rõ. Tổng **60business route-method pairs +2health** theo scope, API đa kind còn partial; dữ liệu/định danh/giá hoàn toàn mô phỏng. Chưa checkout/giữ hàng/đơn/thu tiền/deploy. Các mục dưới giữ snapshot cũ; lệnh kiểm hiện hành là `pnpm verify:cart`.
+
+![MODEVA giỏ và quote — runtime P09-06](docs/09-development/evidence/p09-06/cart-1440.png)
+
+## Các snapshot runtime trước
+
 **Cập nhật P09-05:** Đã có [Kiểm kê & điều chỉnh](http://127.0.0.1:3000/van-hanh/kiem-ke): chụp sổ/version/mốc ở server, giữ quan sát gốc, đề nghị → duyệt độc lập → người được giao áp kho. Biến động có đủ nguồn giữ delta gốc; tồn đổi sau duyệt cần duyệt lại. [Hướng dẫn demo](docs/09-development/INVENTORY_GUIDE.md) · [Review](docs/project-control/REVIEW_P09_05.md). `pnpm verify:inventory` Passed **40 unit, 64 MongoDB integration và 38 ca trình duyệt**, cùng lint/typecheck/build/peers/audit; [138source hashes/26ảnh runtime](docs/09-development/evidence/p09-05/validation.json). Đã push riêng backend [0ad3539](https://github.com/conghung1234/modeva-fashion-commerce/commit/0ad3539) và UI/bằng chứng [a669297](https://github.com/conghung1234/modeva-fashion-commerce/commit/a669297f890b7ec84c1893fd47629ef2bb4ac442) sau kiểm. [CI code cuối success trên Ubuntu/Chromium](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/50791755890); [receipt CI thực](docs/09-development/evidence/p09-05/ci.json).
 
-Tồn Chưa rõ vẫn giữ Chưa rõ; phần này cần balance đã xác minh và chuỗi sổ nguồn đầy đủ. Tổng **54 business route-method pairs +2health** trong phạm vi; API đa kind vẫn partial. Toàn bộ dữ liệu/định danh mô phỏng, chưa deploy/fullUAT/đối soát opening chưa rõ/commerce checkout. Các phần dưới giữ snapshot cũ; lệnh hiện hành là `pnpm verify:inventory` và `pnpm verify:inventory-evidence`.
+Tồn Chưa rõ vẫn giữ Chưa rõ; phần này cần balance đã xác minh và chuỗi sổ nguồn đầy đủ. Tổng **54 business route-method pairs +2health** trong phạm vi; API đa kind vẫn partial. Toàn bộ dữ liệu/định danh mô phỏng, chưa deploy/fullUAT/đối soát opening chưa rõ/commerce checkout. Các phần dưới giữ snapshot cũ; lệnh của snapshot P09-05 là `pnpm verify:inventory` và `pnpm verify:inventory-evidence`.
 
 ![MODEVA điều chỉnh đã áp — runtime P09-05](docs/09-development/evidence/p09-05/applied-1440.png)
 
-## Các snapshot runtime trước
 
 **Cập nhật P09-04:** Đã có [màn kho](http://127.0.0.1:3000/van-hanh/kho): tồn theo SKU/quyền, chứng từ nhập nhiều dòng, thực nhận, đạt/cách ly, kiểm lại H→Q và sổ nguồn. [Hướng dẫn demo](docs/09-development/STOCK_GUIDE.md) · [Review](docs/project-control/REVIEW_P09_04.md). `pnpm verify:stock` Passed: 37 unit, 48 MongoDB integration, 30 ca trình duyệt và lint/typecheck/build/peer/audit. [CI code cuối success trên Ubuntu/Chromium](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/50752217601), [receipt CI](docs/09-development/evidence/p09-04/ci.json); dữ liệu mô phỏng, chưa deploy. Seed chưa có số dư được xác minh nên vẫn Chưa rõ; không tự lấy0 làm tồn. Các mục bên dưới giữ lịch sử các phần trước.
 
 ![MODEVA kho — runtime P09-04](docs/09-development/evidence/p09-04/stockroom-1440.png)
 
 
-**Cập nhật P09-03:** Đã có catalogue/SKU, tìm kiếm–lọc–sắp xếp–chi tiết chọn size/màu, quản trị công bố và nội dung chính sách từ MongoDB. [Hướng dẫn demo](docs/09-development/CATALOGUE_GUIDE.md) · [Review](docs/project-control/REVIEW_P09_03.md). Lệnh kiểm của snapshot P09-03 là `pnpm verify:catalogue`; build hiện hành dùng `pnpm verify:inventory`. Các mục P09-01/P09-02 phía dưới giữ lịch sử nền tảng/tài khoản; trạng thái mới nhất ở đầu file. Chưa có chứng từ kho ở snapshot này nên availability có thể chưa xác định; toàn bộ là mô phỏng, chưa deploy.
+**Cập nhật P09-03:** Đã có catalogue/SKU, tìm kiếm–lọc–sắp xếp–chi tiết chọn size/màu, quản trị công bố và nội dung chính sách từ MongoDB. [Hướng dẫn demo](docs/09-development/CATALOGUE_GUIDE.md) · [Review](docs/project-control/REVIEW_P09_03.md). Lệnh kiểm của snapshot P09-03 là `pnpm verify:catalogue`; build hiện hành dùng `pnpm verify:cart`. Các mục P09-01/P09-02 phía dưới giữ lịch sử nền tảng/tài khoản; trạng thái mới nhất ở đầu file. Chưa có chứng từ kho ở snapshot này nên availability có thể chưa xác định; toàn bộ là mô phỏng, chưa deploy.
 
 ![Catalogue MODEVA — runtime P09-03](docs/09-development/evidence/p09-03/catalogue-1440.png)
 
@@ -33,7 +40,7 @@ Dự án **mô phỏng phục vụ học tập và portfolio Developer Intern + 
 
 ## Chạy web local
 
-**P09-02 đã có tài khoản và phân quyền sáu vai trò chạy local:** Next.js/TypeScript, Node.js, MongoDB; đăng ký/đăng nhập/đăng xuất, hồ sơ/sổ địa chỉ, liên hệ khách theo việc được giao, nhân viên và quyền server. Giữ Design System kem–đen MODEVA. Mở Docker Desktop, chuẩn bị Node24/pnpm11.25 rồi theo [hướng dẫn Windows](docs/11-deployment/LOCAL_SETUP.md).
+**Ứng dụng đến P09-06 chạy local:** Next.js/TypeScript, Node.js, MongoDB; tài khoản/quyền server, catalogue, kho có nguồn/kiểm kê/điều chỉnh, giỏ riêng và quote giá. Giữ Design System kem–đen MODEVA. Mở Docker Desktop, chuẩn bị Node24/pnpm11.25 rồi theo [hướng dẫn Windows](docs/11-deployment/LOCAL_SETUP.md).
 
 ```powershell
 pnpm install --frozen-lockfile
@@ -42,12 +49,13 @@ pnpm db:up
 pnpm db:migrate
 pnpm db:seed
 pnpm auth:bootstrap
+pnpm commerce:bootstrap
 pnpm dev
 ```
 
-Mở [trang chủ](http://127.0.0.1:3000), [đăng nhập](http://127.0.0.1:3000/dang-nhap) hoặc [workspace](http://127.0.0.1:3000/van-hanh). Bootstrap sinh năm mật khẩu riêng trong `.credentials/p09-02.local.json` và secret trong `.env.local`, đều bị Git ignore. Guest không account. Admin chỉ kỹ thuật/quản trị quyền; Manager/Sales chỉ hồ sơ trong việc được giao; Customer chỉ thông tin của mình. [Hướng dẫn trình diễn](docs/09-development/ACCOUNT_GUIDE.md). Chưa giỏ/checkout/POS/thanh toán runtime, chưa deploy; toàn bộ dữ liệu mô phỏng.
+Mở [trang chủ](http://127.0.0.1:3000), [đăng nhập](http://127.0.0.1:3000/dang-nhap) hoặc [workspace](http://127.0.0.1:3000/van-hanh). Bootstrap sinh năm mật khẩu riêng trong `.credentials/p09-02.local.json` và secret trong `.env.local`, đều bị Git ignore. Guest không account. Admin chỉ kỹ thuật/quản trị quyền; Manager/Sales chỉ hồ sơ trong việc được giao; Customer chỉ thông tin của mình. [Hướng dẫn trình diễn](docs/09-development/ACCOUNT_GUIDE.md). Đã có giỏ/quote P09-06; checkout/POS/thanh toán runtime và deploy còn lại. Toàn bộ dữ liệu mô phỏng.
 
-[Receipts hiện hành:30unit/22Mongo/14browser](docs/09-development/evidence/p09-02/validation.json) · [GitHub Actions](https://github.com/conghung1234/modeva-fashion-commerce/actions/workflows/foundation.yml) · [Review P09-02](docs/project-control/REVIEW_P09_02.md). Chạy `pnpm verify:accounts` kiểm cả build, peer và audit dependency prod. [P09-01](docs/project-control/REVIEW_P09_01.md) giữ làm snapshot, không dùng thay nghiệm thu nghiệp vụ/UAT/deploy.
+[Receipts hiện hành:44unit/81Mongo/50browser](docs/09-development/evidence/p09-06/validation.json) · [GitHub Actions](https://github.com/conghung1234/modeva-fashion-commerce/actions/workflows/foundation.yml) · [Review P09-02](docs/project-control/REVIEW_P09_02.md). Chạy `pnpm verify:cart` kiểm cả build, peer và audit dependency prod. [P09-01](docs/project-control/REVIEW_P09_01.md) giữ làm snapshot, không dùng thay nghiệm thu nghiệp vụ/UAT/deploy.
 
 ![MODEVA đăng nhập — dữ liệu mô phỏng](docs/09-development/evidence/p09-02/login-1440.png)
 
@@ -63,7 +71,7 @@ Clone repo, mở **`designs/prototypes/index.html`** trong Chrome. Không cài p
 
 ## Thiết kế API và gate trước lập trình
 
-**P08-01 đạt Ready for Development cho core mô phỏng; P09-01/P09-02 đã chạy local.** [Báo cáo gate](docs/04-requirements-specification/REQUIREMENTS_REVIEW.md) ghi12tiêu chí thiết kế/7finding/42source checks, [baseline nghiệm thu](docs/04-requirements-specification/CORE_GATE_BASELINE.md) giữ trace. Runtime hiện có30unit/22Mongo/14browser checks theo scope account/foundation; chưa toàn bộ acceptance nghiệp vụ.
+**P08-01 đạt Ready for Development cho core mô phỏng; P09-01…06 đã chạy local.** [Báo cáo gate](docs/04-requirements-specification/REQUIREMENTS_REVIEW.md) ghi12tiêu chí thiết kế/7finding/42source checks, [baseline nghiệm thu](docs/04-requirements-specification/CORE_GATE_BASELINE.md) giữ trace. Runtime hiện có44unit/81Mongo/50browser checks đến giỏ/quote; chưa toàn bộ acceptance nghiệp vụ.
 
 [OpenAPI](docs/06-system-design/api/openapi.yaml) có112thao tác thiết kế. [Quyết định mô phỏng](docs/06-system-design/COMMERCE_DECISIONS.md), [review thiết kế](docs/06-system-design/SYSTEM_DESIGN_REVIEW.md) và [RTM/Excel](docs/04-requirements-specification/RTM.md) là nguồn contract. Runtime có18route-method pairs account/staff/contact theo [phạm vi implementation](docs/09-development/ACCOUNT_GUIDE.md), API047 chỉ profile/grant; chưa giao dịch thương mại/deploy.
 

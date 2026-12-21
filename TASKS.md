@@ -429,3 +429,16 @@ Bản ghi review/README/trạng thái là nhóm riêng sau hai nhóm nghiệp v�
 - [x]A0ad3539 backend và Ba669297 UI/browser/runner/evidence đã kiểm và push riêng.
 - [x] CI code Ba669297 success trên Ubuntu/Chromium (run50791755890), receipt đúng SHA; README/tracking/review và bàn giao C chốt sau document/gate/freshness checks.
 - [ ] P09-06 giỏ/quote đề xuất chưa thực hiện; unknown opening/reject-cancel/return_receipt/ngoại lệ/fullUAT/load/restore/deploy còn lại.
+
+## P09-06 — Giỏ hàng và quote
+
+- [x] Đọc contract/decisions/Next docs; giữ stack/Design System/6roles/24collections/368fields/migration0001.
+- [x] Guest context24h/DB expiry và Customer own/current grants, không fallback staff hoặc login merge; private DTO/cookie.
+- [x] Giỏ20SKU/qty1…99, replace/xóa/coupon theo version/ý định, reject client price/role/owner/holds.
+- [x] Quote5phút immutable, current catalogue/known A/pricing/promotion version, effectivity/eligible basis/quota/identity/compatibility; integer half-up/cap/clamp/allocation.
+- [x] Common fence/transaction/reauthorization/replay/race/recovery/audit; không stock/quota/order/payment effects, bootstrap additive/no-reset.
+- [x] UI thêm variant/giỏ/quote theo MODEVA; states dirty/stale/denied/empty/expired/lost-response retry, actual flow và responsive320–1440.
+- [x]44unit/81Mongo/50browser +lint/typecheck/build/peers/auditprod Passed;154hashes/29ảnh mới, snapshots trước giữ.
+- [x] A bfde6ab backend và B fdef53f UI/tests/runner/evidence đã kiểm và push riêng.
+- [x] CI code Bfdef53f success trên Ubuntu/Chromium (run50795901327), receipt đúng SHA; README/tracking/review và bàn giao C chốt sau document/gate/freshness checks.
+- [ ] P09-07 checkout/đơn Pending đề xuất chưa thực hiện; các phần ngoài scope và UAT/load/restore/deploy còn lại.

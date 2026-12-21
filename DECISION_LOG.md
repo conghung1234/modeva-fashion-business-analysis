@@ -204,3 +204,9 @@ P09-04 runtime contract: bản sửa8a2c913 trả đúng OperationView cho stock
 | DEC-124 |2026-12-21|Apply chỉ assigned executor, current proofs/authority/grants và approved stock version; đổi tồn cần reapproval, audit giữ Approval trước/sau. Ba669297 UI/browser/runner/evidence đã kiểm/push riêng.|40unit/64Mongo/38browser Passed,138hashes/26ảnh;5route-method pairs mới/tổng54business+2health. Chốt CI đúng code cuối, giữ snapshots cũ; chưa fullUAT/deploy, không tự mở pha thương mại.|
 
 P09-05 CI code Ba669297 đã success trên Ubuntu/Chromium (run50791755890); receipt xác minh đúng head_sha tại docs/09-development/evidence/p09-05/ci.json. Nhóm C chỉ README/tracking/review/receipt bàn giao, không đổi nguồn ứng dụng đã kiểm.
+
+| DEC-125 |2026-12-21|Người dùng giao P09-06 giỏ/quote, test/CI và push từng nhóm; A bfde6ab backend đã kiểm/push. Giữ owner/cart context riêng, không auto-merge hoặc Guest user giả, current grants và DB expiry.|Quote5phút không giữ SKU/quota/thu tiền; chưa checkout. Cookie/proof/PII không công khai; bootstrap commerce local additive/no-reset, không cấp tồn/quyền hoặc reset usage.|
+
+| DEC-126 |2026-12-21|B fdef53f UI/runner/receipts và refinement effectivity/CartView đã kiểm/push riêng:44unit/81Mongo/50browser Passed,154hashes/29ảnh. Giá/phí/discount tại server, integer half-up/cap/allocation và explicit coupon outcomes.|Thêm6business route-method pairs/tổng60+2health;062 chỉ cart, SCR005 preview. CI chốt theo SHA cuối, không A thay B; giữ snapshots cũ, không nhận fullUAT/deploy hoặc toàn112API.|
+
+P09-06 CI code Bfdef53f đã success trên Ubuntu/Chromium (run50795901327); receipt xác minh đúng head_sha tại docs/09-development/evidence/p09-06/ci.json. Nhóm C chỉ README/tracking/review/receipt bàn giao, không đổi nguồn app đã kiểm.

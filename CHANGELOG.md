@@ -2,6 +2,14 @@
 
 Lịch sử chi tiết các phần trước được giữ trong Git, PROGRESS.md và các review tương ứng. File này bắt đầu ghi từ P09-03; không dựng lại ngày phát hành hoặc kết quả chưa kiểm chứng.
 
+## P09-06 — 2026-12-21
+
+- Giỏ Guest/Customer đúng owner, cookie Guest24h kiểm DB expiry, không login merge;20SKU/qty1…99, replace/xóa và một coupon đề nghị.
+- Quote5phút immutable từ catalogue/known A/policy version; delivery25k/pickup0, integer half-up/cap/clamp/largest remainder; explicit coupon outcomes và quota/identity/effectivity guards.
+- Common fence/reauthorization/idempotency/ETag/recovery/audit; quote không giữ R/quota hoặc tạo đơn/tiền. Bootstrap pricing/coupon local additive/no-reset, không sửa seed/schema/tồn.
+- UI /gio-hang và thêm SKU tại detail theo MODEVA;44unit/81Mongo/50browser +lint/typecheck/build/peers/auditprod Passed;154hashes/29ảnh riêng, giữ snapshots cũ. A bfde6ab/B fdef53f đã kiểm/push riêng; CI code B success trên Ubuntu/Chromium (run50795901327), receipt xác minh đúng SHA; nhóm C chốt README/tracking/bàn giao.
+- Thêm6business route-method pairs, tổng60+2health; API062 chỉ cart, chưa checkout/reserve/order/payment/POS/promotion management/UAT/load/restore/deploy.
+
 ## P09-05 — 2026-12-21
 
 - Kiểm kê nhiều SKU có server book/version/time snapshot, ghi số đếm bất biến và submit không đổi kho.
