@@ -198,3 +198,9 @@ P09-03 evidence chốt:33unit/35Mongo/22browser,116hashes/18ảnh; CI codeA2f3ae
 | DEC-122 |2026-12-21|B f27fcd4 UI, tests/CI/receipts và siết opening no-observation, DTO null thật, stock read action trước object;37unit/48Mongo/30browser Passed.|Opening0 là explicit verified-empty simulation, không baseline giả cho seed, không reset history. Test stock namespace/receipt ownership riêng;128hashes/22ảnh P09-04, giữ snapshots cũ. CI cuối theo API/receipt thực; chưa toàn UAT/deploy.|
 
 P09-04 runtime contract: bản sửa8a2c913 trả đúng OperationView cho stock mutation/recovery; không trộn snapshot phiếu vào operation DTO. Browser kiểm keys/nullability và toàn verify37/48/30 chạy lại Passed. CI code B đã success; CI code C8a2c913 cũng success (run50752217601), receipt API thực ở docs/09-development/evidence/p09-04/ci.json.
+
+| DEC-123 |2026-12-21|Người dùng giao P09-05 kiểm kê và đề nghị–duyệt–áp điều chỉnh; giữ server snapshots, observation gốc, bridge nguồn đầy đủ và stack/schema/Design System hiện hành. A0ad3539 đã kiểm/push.|Không giải quyết unknown opening bằng0; delta không tính lại như direct-set sau drift. Manager khác requester và counter theo personKey/evidence; không đủ reviewer thì giữ chờ, không tăng headcount/account giả.|
+
+| DEC-124 |2026-12-21|Apply chỉ assigned executor, current proofs/authority/grants và approved stock version; đổi tồn cần reapproval, audit giữ Approval trước/sau. Ba669297 UI/browser/runner/evidence đã kiểm/push riêng.|40unit/64Mongo/38browser Passed,138hashes/26ảnh;5route-method pairs mới/tổng54business+2health. Chốt CI đúng code cuối, giữ snapshots cũ; chưa fullUAT/deploy, không tự mở pha thương mại.|
+
+P09-05 CI code Ba669297 đã success trên Ubuntu/Chromium (run50791755890); receipt xác minh đúng head_sha tại docs/09-development/evidence/p09-05/ci.json. Nhóm C chỉ README/tracking/review/receipt bàn giao, không đổi nguồn ứng dụng đã kiểm.

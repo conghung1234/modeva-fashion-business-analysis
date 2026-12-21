@@ -22,7 +22,7 @@ Test bổ sung input/CSRF/precondition/replay/DTO; unknown baseline; book10/coun
 
 ## Git / CI
 
-Backend A[0ad3539](https://github.com/conghung1234/modeva-fashion-commerce/commit/0ad353994d4b4ddab7fe3b9153edeed190ff2108) đã kiểm và push riêng. Nhóm B gồm UI/browser/runner/evidence và bổ sung audit Approval trước/sau, chốt sau bộ verify tổng hợp. Kết quả CI code B được ghi sau khi có run thực, không dùng CI backend thay thế. Nhóm C chỉ README/tracking/receipt bàn giao; hash theo Git log.
+Backend A[0ad3539](https://github.com/conghung1234/modeva-fashion-commerce/commit/0ad353994d4b4ddab7fe3b9153edeed190ff2108) đã kiểm và push riêng. Nhóm B[a669297](https://github.com/conghung1234/modeva-fashion-commerce/commit/a669297f890b7ec84c1893fd47629ef2bb4ac442) gồm UI/browser/runner/evidence và bổ sung audit Approval trước/sau, đã kiểm tổng hợp và push riêng. [CI code B success trên Ubuntu/Chromium](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/50791755890), [receipt API thực](../09-development/evidence/p09-05/ci.json) xác minh đúng head_sha a669297; không dùng CI backend thay thế. Document/UTF-8/limited secret/gate và138source/26ảnh freshness checks Passed. Nhóm C chỉ README/tracking/receipt bàn giao; hash theo Git log.
 
 ## Giới hạn / tiếp tục
 

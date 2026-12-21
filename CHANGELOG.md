@@ -2,6 +2,15 @@
 
 Lịch sử chi tiết các phần trước được giữ trong Git, PROGRESS.md và các review tương ứng. File này bắt đầu ghi từ P09-03; không dựng lại ngày phát hành hoặc kết quả chưa kiểm chứng.
 
+## P09-05 — 2026-12-21
+
+- Kiểm kê nhiều SKU có server book/version/time snapshot, ghi số đếm bất biến và submit không đổi kho.
+- Đề nghị đúng delta; Manager khác requester/counter theo personKey/evidence duyệt, người được giao áp. Quyền/identity/authority hiện hành kiểm lại cả retry.
+- Bridge đủ ledger/version/mốc; physical drift giữ delta gốc, tồn đổi sau duyệt yêu cầu duyệt lại. Unknown/backdated/missing/correction khác giữ chờ, không lấy0 hoặc direct-set.
+- Journal/projection/document/Approval/registry/audit atomic, một count-line một điều chỉnh; race/rollback, Q+delta≥R và audit quyết định trước/sau.
+- UI /van-hanh/kiem-ke theo MODEVA, actual Warehouse→Manager→Warehouse và responsive320–1440;40unit/64Mongo/38browser Passed,138hashes/26ảnh. A0ad3539/Ba669297 đã kiểm và push riêng; CI code B success trên Ubuntu/Chromium (run50791755890), receipt xác minh đúng SHA; nhóm C chốt README/tracking/bàn giao.
+- Thêm5business route-method pairs, tổng54+2health; giữ snapshots cũ. Chưa unknown opening reconciliation/reject-cancel/return_receipt/giỏ/đơn/tiền/POS/report/fullUAT/load/restore/deploy.
+
 ## P09-03 — 2026-12-21
 
 - Catalogue/category/SKU, ảnh core/bảng size, công bố/retire và đề xuất Kho theo server authority.

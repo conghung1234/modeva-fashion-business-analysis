@@ -1,11 +1,19 @@
 # MODEVA — Fashion Commerce & Store Operations
 
+**P09-05 update:** Inventory counts now capture the server book/version/time, retain physical observations, and support request → independent approval → assigned execution of evidenced adjustments. Known stock movement preserves the original discrepancy; stock changes after approval require reapproval. [Demo guide](docs/09-development/INVENTORY_GUIDE.md) · [Review](docs/project-control/REVIEW_P09_05.md). `pnpm verify:inventory` passed **40 unit, 64 MongoDB integration and 38 browser checks**, plus lint/typecheck/build/peers/audit; [138 source hashes and 26 runtime screenshots](docs/09-development/evidence/p09-05/validation.json). Backend [0ad3539](https://github.com/conghung1234/modeva-fashion-commerce/commit/0ad3539) and UI/evidence [a669297](https://github.com/conghung1234/modeva-fashion-commerce/commit/a669297f890b7ec84c1893fd47629ef2bb4ac442) were pushed separately after validation. [Final code CI passed on Ubuntu/Chromium](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/50791755890); [verified CI receipt](docs/09-development/evidence/p09-05/ci.json).
+
+Open [Inventory control](http://127.0.0.1:3000/van-hanh/kiem-ke). Unknown stock stays unknown; this scope needs a verified balance and complete source ledger. **54 business route-method pairs + 2 health endpoints** are implemented within their stated scope; multi-kind APIs remain partial. All data/identities are simulated. No deployment, full UAT, unknown opening reconciliation or commerce checkout yet. The sections below retain earlier snapshots; use `pnpm verify:inventory` and `pnpm verify:inventory-evidence` for the current application.
+
+![MODEVA applied inventory adjustment — P09-05 runtime](docs/09-development/evidence/p09-05/applied-1440.png)
+
+## Earlier runtime snapshots
+
 **P09-04 update:** Scoped SKU balances and ledger, sourced multi-line receipts, physical counts, inspected good/quarantine stock and held-goods qualification now run locally. [Stock demo guide](docs/09-development/STOCK_GUIDE.md) · [Review](docs/project-control/REVIEW_P09_04.md). `pnpm verify:stock` passed 37 unit, 48 MongoDB integration and 30 browser checks, plus lint/typecheck/build/peers/audit. [Final code CI passed on Ubuntu/Chromium](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/50752217601); [CI receipt](docs/09-development/evidence/p09-04/ci.json). All data is simulated; seed balances stay unknown until evidenced opening. Not deployed. Sections below retain earlier snapshots.
 
 ![MODEVA stockroom — P09-04 runtime](docs/09-development/evidence/p09-04/stockroom-1440.png)
 
 
-**P09-03 update:** MongoDB-backed catalogue/SKU management, public search/filter/sort, real variant selection, size guides, public availability and versioned storefront policy publication are implemented locally. [Demo guide](docs/09-development/CATALOGUE_GUIDE.md) · [Review](docs/project-control/REVIEW_P09_03.md). The P09-03 verification command was `pnpm verify:catalogue`; use `pnpm verify:stock` for the current application. P09-01/P09-02 sections below describe earlier foundation/account snapshots. All data is simulated; missing stock evidence remains unknown. Not deployed.
+**P09-03 update:** MongoDB-backed catalogue/SKU management, public search/filter/sort, real variant selection, size guides, public availability and versioned storefront policy publication are implemented locally. [Demo guide](docs/09-development/CATALOGUE_GUIDE.md) · [Review](docs/project-control/REVIEW_P09_03.md). The P09-03 verification command was `pnpm verify:catalogue`; use `pnpm verify:inventory` for the current application. P09-01/P09-02 sections below describe earlier foundation/account snapshots. All data is simulated; missing stock evidence remains unknown. Not deployed.
 
 ![MODEVA catalogue — P09-03 runtime](docs/09-development/evidence/p09-03/catalogue-1440.png)
 

@@ -1,5 +1,17 @@
 # Tiến độ MODEVA
 
+**P09-05 hoàn thành core kiểm kê và đề nghị–duyệt–áp điều chỉnh local (2026-12-21).** Trang /van-hanh/kiem-ke chụp book/version/mốc tại server, giữ quan sát gốc, submit, đề nghị đúng delta, Manager duyệt độc lập với người đếm và đề nghị, chỉ người được giao áp kho. Tái kiểm current grants/authority/person proof cả retry; Admin kỹ thuật không có business authority mặc định. [Guide176/demo/trace](docs/09-development/INVENTORY_GUIDE.md), [ADR175](docs/09-development/ADR-005-INVENTORY-COUNTS.md), [review044](docs/project-control/REVIEW_P09_05.md).
+
+`pnpm verify:inventory` Passed: **40unit/64Mongo/38browser** (4foundation+10account+8catalogue+8stock+8inventory), lint/typecheck/build/peers/auditprod. [138source hashes/26ảnh runtime](docs/09-development/evidence/p09-05/validation.json) riêng P09-05; giữ P09-01…04 và316ảnh thiết kế. Freshness kiểm bằng `pnpm verify:inventory-evidence`. Thêm5business route-method pairs API039/040/044/045/046; mở kind ở035/036/041/047, tổng54business+2health trong phạm vi. API đa kind vẫn partial, không112API/120AC hoàn tất.
+
+A[0ad3539](https://github.com/conghung1234/modeva-fashion-commerce/commit/0ad353994d4b4ddab7fe3b9153edeed190ff2108) backend và B[a669297](https://github.com/conghung1234/modeva-fashion-commerce/commit/a669297f890b7ec84c1893fd47629ef2bb4ac442) UI/browser/runner/evidence cùng audit Approval trước/sau đã push main riêng sau kiểm. [CI code B success trên Ubuntu/Chromium](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/50791755890), [receipt API thực](docs/09-development/evidence/p09-05/ci.json) xác minh head_sha a669297. Document/UTF-8/limited secret/gate và source/screenshot freshness checks Passed. Nhóm C chỉ README/tracking/CI receipt; hash cuối theo Git log.
+
+Known physical bridge đủ version/nguồn/mốc giữ delta gốc: book10/count9, nhận+2→book12/projected11, delta−1. Tồn đổi sau duyệt cần duyệt lại. Unknown/backdated/missing ledger hoặc adjustment khác chặn count cũ; không ép số đếm thành tồn. Một count-line chỉ một adjustment; Q+delta≥R, journal/projection/registry/audit cùng transaction. Chưa có reviewer độc lập thì giữ chờ, không thêm account cùng người để duyệt. Seed Chưa rõ vẫn Chưa rõ; chưa opening dương/unknown reconciliation, reject/cancel ngoài contract, return_receipt/duyệt ngoại lệ nhập, giỏ/quote/checkout/đơn/POS/tiền/report/fullUAT/load/restore/deploy. Dữ liệu/định danh hoàn toàn mô phỏng.
+
+Tiếp **P09-06 đề xuất: giỏ hàng và quote theo catalogue/availability hiện hành**, trước checkout/đơn theo phụ thuộc; chỉ thực hiện khi được giao. Phạm vi nối tiếp từ backlog, chưa tìm thấy prompt con gốc. ID tiếp DOC-SPEC-177/DEC-125/CTRL-REVIEW-045 khi có nội dung cần cấp thật.
+
+## Lịch sử đến P09-04
+
 **P09-04 hoàn thành core đọc tồn và nhập/kiểm nhận local (2026-12-21).** Trang /van-hanh/kho có Q/R/A/H/I, sổ nguồn, phiếu nhiều SKU, thực nhận, kiểm đạt/cách ly và H→Q. Manager/Kho đúng capability, Sales assigned availability, Admin kỹ thuật deny. [Guide174](docs/09-development/STOCK_GUIDE.md), [ADR173](docs/09-development/ADR-004-STOCK-RECEIVING.md), [review](docs/project-control/REVIEW_P09_04.md).
 
 pnpm verify:stock Passed:37unit/48Mongo/30browser (4foundation+10account+8catalogue+8stock), lint/typecheck/build/peer/auditprod;128source hashes/22ảnh runtime riêng P09-04. Freshness/document/gate checks Passed. Giữ snapshot P09-01…03 và toàn bộ thiết kế cũ.9route-method pairs mới, tổng49business routes theo scope; các API đa kind vẫn partial receipt, không112API/120AC đầy đủ.

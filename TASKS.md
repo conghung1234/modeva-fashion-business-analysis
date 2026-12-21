@@ -416,3 +416,16 @@ Bản ghi review/README/trạng thái là nhóm riêng sau hai nhóm nghiệp v�
 - [x] CI code B success; bản sửa C8a2c913 phản hồi operation chuẩn đã kiểm lại toàn bộ và push riêng.
 - [x] CI code C8a2c913 success trên Ubuntu/Chromium (run50752217601), lưu receipt thực; nhóm D chỉ README/tracking/review/CI receipt, commit/push sau kiểm.
 - [ ] P09-05 kiểm kê/điều chỉnh là đề xuất chưa thực hiện; các phần thương mại/UAT/deploy còn lại giữ đúng trạng thái.
+
+## P09-05 — Kiểm kê và đề nghị–duyệt–áp điều chỉnh tồn
+
+- [x] Đọc contract/quy tắc/Next docs; giữ stack/Design System/6roles/24collections/368fields/migration0001.
+- [x] Server book/version/time snapshots, physical observation immutable, submit không đổi kho; unknown không tự lấy0.
+- [x] Exact delta/source count; bridge đủ chuỗi/nguồn/mốc, physical drift giữ delta, correction khác vô hiệu count cũ.
+- [x] Manager độc lập requester/counter theo personKey/evidence; current grants/authority/proofs, assigned-only apply và reapproval khi stock đổi.
+- [x] Atomic journal/projection/Approval/registry/audit, một count-line một adjustment, Q+delta≥R, rollback/race/replay/OperationView chuẩn.
+- [x] UI kiểm kê/đề nghị/duyệt/áp đúng role, confirmations/stale/recovery, cursor/selection, responsive320–1440.
+- [x]40unit/64Mongo/38browser +lint/typecheck/build/peers/auditprod Passed,138hashes/26ảnh P09-05; snapshots cũ giữ.
+- [x]A0ad3539 backend và Ba669297 UI/browser/runner/evidence đã kiểm và push riêng.
+- [x] CI code Ba669297 success trên Ubuntu/Chromium (run50791755890), receipt đúng SHA; README/tracking/review và bàn giao C chốt sau document/gate/freshness checks.
+- [ ] P09-06 giỏ/quote đề xuất chưa thực hiện; unknown opening/reject-cancel/return_receipt/ngoại lệ/fullUAT/load/restore/deploy còn lại.

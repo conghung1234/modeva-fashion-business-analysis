@@ -1,6 +1,6 @@
 # MODEVA — Fashion Commerce & Store Operations
 
-**Trạng thái runtime hiện hành: P09-04 đã triển khai local; chưa deploy.** Xem [tiến độ](PROGRESS.md) và [stock guide](docs/09-development/STOCK_GUIDE.md). Các mô tả giai đoạn thiết kế bên dưới giữ bối cảnh lúc đổi tên P06-04.
+**Trạng thái runtime hiện hành: P09-05 đã triển khai local; chưa deploy.** Có kiểm kê theo mốc và đề nghị–duyệt độc lập–áp điều chỉnh theo nguồn, sau tài khoản/catalogue/kho nhập. Xem [tiến độ](PROGRESS.md) và [inventory guide](docs/09-development/INVENTORY_GUIDE.md). Các mô tả giai đoạn thiết kế bên dưới giữ bối cảnh lúc đổi tên P06-04.
 
 Tên hiện hành được người dùng chọn ở P06-04: **MODEVA — Fashion Commerce & Store Operations**. Repository: [modeva-fashion-commerce](https://github.com/conghung1234/modeva-fashion-commerce). Định hướng: portfolio **Developer Intern và Business Analyst Intern**.
 
@@ -11,7 +11,7 @@ MODEVA mô phỏng một shop thời trang bán web/quầy với nguồn tồn S
 | Business Analyst | Bối cảnh, elicitation mô phỏng, BPMN, UC/stories/AC/rules/quyền/trace; UX Foundation và44 Screen ID Proposed | Wireframe/mockup, exact AC→Screen validation và quản lý thay đổi theo tiến trình |
 | Developer | Kiến trúc/schema/transaction contracts; Sequence/State; Design System/token/logo và component gallery HTML có browser QA | API contracts, UI nghiệp vụ, ứng dụng UI–API–MongoDB sau gate, kiểm thử và deploy |
 
-[Database diagram và4 view chi tiết](diagrams/erd/README.md), [10 Sequence](diagrams/uml/sequences/README.md) và [tiến độ thực tế](PROGRESS.md) giúp người xem phân biệt thiết kế với phần đã thực thi. Chưa có ứng dụng chạy hoặc website deploy; không tự gọi thiết kế là kinh nghiệm triển khai thực tế.
+[Database diagram và4 view chi tiết](diagrams/erd/README.md), [10 Sequence](diagrams/uml/sequences/README.md) và [tiến độ thực tế](PROGRESS.md) giúp người xem phân biệt thiết kế với phần đã thực thi. Ở snapshot đổi tên P06-04 chưa có ứng dụng chạy; hiện đã có runtime local theo trạng thái đầu file, chưa website deploy hoặc kinh nghiệm vận hành doanh nghiệp thật.
 
 Đổi tên trên cùng repository GitHub, giữ lịch sử commit, nhánh và quyền công bố. `origin` được cập nhật URL mới. Tên repository, đường dẫn và mục tiêu BA trong tài liệu/prompt/biên bản lịch sử mô tả thời điểm cũ; các quyết định hiện hành ở đây và DEC-094 ưu tiên áp dụng. Không sửa lời stakeholder hoặc viết lại lịch sử để đổi nhận diện.
 
