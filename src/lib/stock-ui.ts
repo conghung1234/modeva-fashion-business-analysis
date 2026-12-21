@@ -1,0 +1,5 @@
+export type StockRow = { view: "balance" | "assigned_availability"; skuId: string; version?: string; q?: number | null; r?: number | null; a?: number | null; h?: number | null; incoming?: number | null; coverage?: string; availability?: string; asOf: string };
+export type ReceiptLine = { lineId: string; skuId: string; expectedQty: number | null; receivedQty: number | null; goodQty: number | null; quarantineQty: number | null };
+export type Receipt = { id: string; version: string; reference: string; kind: string; state: string; lines: ReceiptLine[]; appliedOperationId: string | null; physicalReceiptRef: string | null; approvalDecision: string };
+export type Movement = { id: string; skuId: string; operationId: string; effectType: string; deltaQ: number; deltaR: number; deltaH: number; qBefore: number; rBefore: number; hBefore: number; qAfter: number; rAfter: number; hAfter: number; occurredAt: string | null; recordedAt: string; sourceRef: string };
+export type SkuChoice = { id: string; code: string };

@@ -16,7 +16,7 @@ export default async function setup() {
     const accounts = demoIdentities.map(d => ({ ...d, password: randomBytes(24).toString("base64url") }));
     // Record ownership only after checking the generated namespace was empty. Teardown verifies it.
     fs.mkdirSync(".credentials", { recursive: true });
-    fs.writeFileSync(".credentials/p09-02.e2e.json", JSON.stringify({ database: env.name, accounts }), { mode: 0o600 });
+    fs.writeFileSync(process.env.MODEVA_ACCOUNT_TEST_RECEIPT ?? ".credentials/p09-02.e2e.json", JSON.stringify({ database: env.name, accounts }), { mode: 0o600 });
     await seedDatabase(client, db); await bootstrapAccounts(client, db, accounts); await bootstrapDemoWork(client, db);
   } finally { await client.close(); }
 }

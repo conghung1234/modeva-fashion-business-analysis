@@ -35,14 +35,15 @@ export async function incomingFromSources(db: Db, skuId: ObjectId, s?: ClientSes
   return total <= 1000000 ? total : null;
 }
 export async function stockView(db: Db, a: Actor, skuId: string) {
-  const id = objectId(skuId); requireCondition(await db.collection("skus").findOne({ _id: id }), 404, "NOT_FOUND");
+  const id = objectId(skuId); const full = await operationalStock(db, a);
+  if (!full) requireCondition((await assignedSkuIds(db, a)).some(x => x.equals(id)), 404, "NOT_FOUND");
+  const sku = await db.collection("skus").findOne({ _id: id }); requireCondition(sku, 404, "NOT_FOUND");
   const asOf = new Date().toISOString();
-  if (!await operationalStock(db, a)) {
-    requireCondition((await assignedSkuIds(db, a)).some(x => x.equals(id)), 404, "NOT_FOUND");
+  if (!full) {
     return { view: "assigned_availability" as const, skuId, availability: await availability(db, id), asOf };
   }
   const b = await db.collection("inventory").findOne({ skuId: id }); const known = b?.coverage === "known";
-  return { view: "balance" as const, skuId, version: b?.version.toString() ?? "1", q: known ? b!.q as number : null, r: known ? b!.r as number : null, a: known ? b!.q - b!.r : null, h: known ? b!.h as number : null, incoming: await incomingFromSources(db, id), coverage: (b?.coverage ?? "unknown") as string, asOf };
+  return { view: "balance" as const, skuId, version: b?.version.toString() ?? sku.version.toString(), q: known ? b!.q as number : null, r: known ? b!.r as number : null, a: known ? b!.q - b!.r : null, h: known ? b!.h as number : null, incoming: await incomingFromSources(db, id), coverage: (b?.coverage ?? "unknown") as string, asOf };
 }
 export async function stockList(db: Db, a: Actor, limit: number, after?: string, skuId?: string) {
   const full = await operationalStock(db, a); const assigned = full ? null : await assignedSkuIds(db, a);
@@ -62,7 +63,7 @@ export async function documentView(db: Db, d: Document, s?: ClientSession) {
     const qualified = await qualifiedOnLine(db, d._id, l.lineId, s);
     return { lineId: l.lineId as string, skuId: l.skuId.toHexString() as string, expectedQty: l.expectedQty as number | null, receivedQty: l.receivedQty as number | null, goodQty: l.goodQty === null ? null : l.goodQty + qualified as number, quarantineQty: l.quarantineQty === null ? null : l.quarantineQty - qualified as number, countedQty: null, qAtCount: null, comparisonVersion: null, deltaQ: null };
   }));
-  return { id: d._id.toHexString() as string, version: d.version.toString() as string, kind: "receipt" as const, reference: d.reference as string, state: d.state as string, lines, appliedOperationId: d.appliedOperationId?.toHexString() as string | null, physicalReceiptRef: d.physicalReceiptRef as string | null, approvalDecision: d.approval?.decision ?? "not_applicable" };
+  return { id: d._id.toHexString() as string, version: d.version.toString() as string, kind: "receipt" as const, reference: d.reference as string, state: d.state as string, lines, appliedOperationId: (d.appliedOperationId?.toHexString() ?? null) as string | null, physicalReceiptRef: d.physicalReceiptRef as string | null, approvalDecision: d.approval?.decision ?? "not_applicable" };
 }
 export function movementView(m: Document) {
   return { id: m._id.toHexString() as string, skuId: m.skuId.toHexString() as string, operationId: m.operationId.toHexString() as string, effectType: m.effectKey as string, deltaQ: m.deltaQ as number, deltaR: m.deltaR as number, deltaH: m.deltaH as number, qBefore: m.qBefore as number, qAfter: m.qAfter as number, rBefore: m.rBefore as number, rAfter: m.rAfter as number, hBefore: m.hBefore as number, hAfter: m.hAfter as number, occurredAt: m.occurredAt?.toISOString() ?? null, recordedAt: m.recordedAt.toISOString() as string, sourceRef: m.sourceRef as string };
@@ -143,7 +144,7 @@ export async function initializeZeroStock(client: MongoClient, db: Db, skuId: st
     await fence(db, s); requireCondition(await db.collection("skus").findOne({ _id: id }, { session: s }), 404, "NOT_FOUND");
     const existing = await db.collection("inventory").findOne({ skuId: id }, { session: s });
     if (existing) { const old = await db.collection("stockMovements").findOne({ skuId: id, effectKey: "opening_zero", sourceRef: evidence }, { session: s }); requireCondition(old, 409, "STATE_CONFLICT"); return { inserted: false }; }
-    requireCondition(!await db.collection("stockMovements").findOne({ skuId: id }, { session: s }) && !await db.collection("stockReservations").findOne({ skuId: id }, { session: s }) && !await db.collection("orders").findOne({ "revisions.lines.skuId": id }, { session: s }) && !await db.collection("stockDocuments").findOne({ "lines.skuId": id, appliedOperationId: { $ne: null } }, { session: s }), 409, "STATE_CONFLICT");
+    requireCondition(!await db.collection("stockMovements").findOne({ skuId: id }, { session: s }) && !await db.collection("stockReservations").findOne({ skuId: id }, { session: s }) && !await db.collection("orders").findOne({ "revisions.lines.skuId": id }, { session: s }) && !await db.collection("stockDocuments").findOne({ "lines.skuId": id, $or: [{ appliedOperationId: { $ne: null } }, { lines: { $elemMatch: { skuId: id, receivedQty: { $ne: null } } } }, { lines: { $elemMatch: { skuId: id, countedQty: { $ne: null } } } }] }, { session: s }), 409, "STATE_CONFLICT");
     const operationId = new ObjectId(); const balance = { ...record("SIM-P09-04:opening-zero"), skuId: id, q: 0, r: 0, h: 0, incoming: await incomingFromSources(db, id, s), coverage: "known", lastOperationId: operationId };
     await db.collection("inventory").insertOne(balance, { session: s });
     await db.collection("stockMovements").insertOne({ ...record(evidence), skuId: id, operationId, effectKey: "opening_zero", kind: "receipt", deltaQ: 0, deltaR: 0, deltaH: 0, balanceVersionBefore: Long.ZERO, balanceVersionAfter: Long.ONE, reservationId: null, qBefore: 0, rBefore: 0, hBefore: 0, qAfter: 0, rAfter: 0, hAfter: 0, documentId: null, documentLineId: null, correctsId: null }, { session: s });

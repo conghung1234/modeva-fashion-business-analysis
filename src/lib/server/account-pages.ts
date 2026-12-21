@@ -12,5 +12,5 @@ export async function requirePageAccount() {
 }
 export async function workspaceAccount() {
   const current = await requirePageAccount(); const db = await getDatabase();
-  return { ...current, catalogue: await catalogueAccess(db, current.actor), staff: await permits(db, current.actor.user, "staff.manage_identity", "technical"), customers: await permits(db, current.actor.user, "profile.read_scope", "assigned"), isStaff: current.account.roles.some(r => ["Admin", "Store Manager", "Sales Staff", "Warehouse Staff"].includes(r)) };
+  return { ...current, stock: await permits(db, current.actor.user, "stock.read_operational", "stock") || await permits(db, current.actor.user, "stock.read_operational", "assigned"), catalogue: await catalogueAccess(db, current.actor), staff: await permits(db, current.actor.user, "staff.manage_identity", "technical"), customers: await permits(db, current.actor.user, "profile.read_scope", "assigned"), isStaff: current.account.roles.some(r => ["Admin", "Store Manager", "Sales Staff", "Warehouse Staff"].includes(r)) };
 }

@@ -2,7 +2,7 @@ import fs from "node:fs";
 import { expect, test, type APIRequestContext } from "@playwright/test";
 const origin = "http://127.0.0.1:3200";
 const headers = { Origin: origin, "X-Modeva-Intent": "web", "Content-Type": "application/json" };
-const evidence = "docs/09-development/evidence/p09-03";
+const evidence = process.env.MODEVA_CATALOGUE_EVIDENCE ?? "docs/09-development/evidence/p09-03";
 const linen = "200000000000000000000001";
 async function login(request: APIRequestContext, role: string) { const c = JSON.parse(fs.readFileSync(".credentials/p09-02.e2e.json", "utf8")).accounts.find((c: { role: string }) => c.role === role); const response = await request.post("/api/v1/auth/session", { headers, data: { loginEmail: c.email, password: c.password } }); expect(response.status()).toBe(200); }
 

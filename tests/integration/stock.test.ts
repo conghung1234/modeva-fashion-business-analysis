@@ -39,7 +39,7 @@ describe("stock receipts, source ledger and isolation on MongoDB", () => {
   let receipt: string;
   it("creates an idempotent draft with source I10, leaving Q/R/H untouched", async () => {
     const i = intent("create", "new", createInput("SIM-R1", "SIM-SOURCE-10")); const [x, y] = await Promise.all([writeStock(client, db, a().ref, i), writeStock(client, db, a().ref, i)]);
-    receipt = (x.view as { id: string }).id; expect((y.view as { id: string }).id).toBe(receipt);
+    expect(x.view).toMatchObject({ appliedOperationId: null, physicalReceiptRef: null }); receipt = (x.view as { id: string }).id; expect((y.view as { id: string }).id).toBe(receipt);
     expect(await stockView(db, a().actor, sku)).toMatchObject({ q: 0, r: 0, h: 0, incoming: 10 });
     expect(await db.collection("stockMovements").countDocuments({ effectKey: "receive" })).toBe(0);
     await expect(writeStock(client, db, a().ref, { ...i, input: { ...createInput("SIM-R1", "SIM-SOURCE-10"), reason: "Khác" } })).rejects.toMatchObject({ status: 409 });
@@ -72,9 +72,10 @@ describe("stock receipts, source ledger and isolation on MongoDB", () => {
     expect(r.operation.state).toBe("needs_review"); expect((await documentFor(db, a().actor, over)).state).toBe("pending_review"); expect((await stockView(db, a().actor, sku))).toMatchObject({ q: 10 });
   });
   it("holds unknown expected or opening evidence without inventing stock", async () => {
-    const id = await create("SIM-UNKNOWN", "SIM-UNKNOWN-SOURCE", null, second); await write("count", id, countInput("SIM-UNKNOWN-PHYSICAL", 2), "1"); const r = await write("accept", id, acceptInput(2, 0), "2");
+    const id = await create("SIM-UNKNOWN", "SIM-UNKNOWN-SOURCE", null, "300000000000000000000003"); await write("count", id, countInput("SIM-UNKNOWN-PHYSICAL", 2), "1"); const r = await write("accept", id, acceptInput(2, 0), "2");
     expect(r.operation.state).toBe("needs_review"); expect(await db.collection("inventory").findOne({ skuId: new ObjectId(second) })).toBeNull();
-    expect(await incomingFromSources(db, new ObjectId(second))).toBeNull();
+    expect(await incomingFromSources(db, new ObjectId("300000000000000000000003"))).toBeNull();
+    await expect(initializeZeroStock(client, db, "300000000000000000000003", "SIM-OPEN-AFTER-PHYSICAL")).rejects.toMatchObject({ status: 409 });
   });
   it("rolls back the entire batch if a later line exceeds capacity, including registry and first line", async () => {
     await initializeZeroStock(client, db, second, "SIM-OPENING-SECOND");

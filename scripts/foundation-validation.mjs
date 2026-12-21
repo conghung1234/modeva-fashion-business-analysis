@@ -6,11 +6,13 @@ import { spawnSync, execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const catalogue = process.env.MODEVA_VALIDATION_PART === "P09-03";
+const stock = process.env.MODEVA_VALIDATION_PART === "P09-04";
+const catalogue = stock || process.env.MODEVA_VALIDATION_PART === "P09-03";
 const accounts = catalogue || process.env.MODEVA_VALIDATION_PART === "P09-02";
-const part = catalogue ? "P09-03" : accounts ? "P09-02" : "P09-01";
+const part = stock ? "P09-04" : catalogue ? "P09-03" : accounts ? "P09-02" : "P09-01";
 const evidenceFolder = `docs/09-development/evidence/${part.toLowerCase()}`;
 const evidencePath = path.join(root, evidenceFolder, "validation.json");
+if (stock) process.env.MODEVA_CATALOGUE_EVIDENCE = `${evidenceFolder}/catalogue`;
 if (catalogue) process.env.MODEVA_ACCOUNT_EVIDENCE = `${evidenceFolder}/accounts`;
 if (accounts) process.env.MODEVA_FOUNDATION_EVIDENCE = `${evidenceFolder}/foundation`;
 const browserReport = path.join(root, "test-results/foundation-e2e.json");
@@ -27,6 +29,7 @@ files.push(".gitignore", ".gitattributes");
 if (accounts) files.push("playwright.accounts.config.ts", "scripts/accounts-validation.mjs", "docs/04-requirements-specification/access-policy.json", "docs/06-system-design/api/foundation-decisions.json");
 for (const name of ["BeVietnamPro-Regular.ttf", "BeVietnamPro-Medium.ttf", "BeVietnamPro-SemiBold.ttf", "Lora-Variable.ttf"]) files.push(`designs/design-system/assets/fonts/${name}`);
 if (catalogue) files.push("scripts/catalogue-validation.mjs");
+if (stock) files.push("scripts/stock-validation.mjs", "playwright.stock.config.ts");
 files.sort();
 const binary = new Set([".png", ".ttf", ".jpg", ".woff", ".woff2"]);
 function hash(name) {
@@ -36,7 +39,9 @@ function hash(name) {
 const screenshots = ["home-390.png", "home-1440.png", "status-ready.png", "status-unavailable.png"].map((name) => `${process.env.MODEVA_FOUNDATION_EVIDENCE ?? evidenceFolder}/${name}`);
 if (accounts) screenshots.push(...["login-390.png", "login-1440.png", "profile-390.png", "profile-1440.png", "workspace-1440.png", "staff-1440.png", "grants-390.png"].map(name => `${process.env.MODEVA_ACCOUNT_EVIDENCE ?? evidenceFolder}/${name}`));
 
-if (catalogue) screenshots.push(...["catalogue-390.png", "catalogue-1440.png", "product-390.png", "product-1440.png", "catalogue-workspace-390.png", "catalogue-workspace-1440.png", "published-guide-1440.png"].map(name => `${evidenceFolder}/${name}`));
+if (catalogue) screenshots.push(...["catalogue-390.png", "catalogue-1440.png", "product-390.png", "product-1440.png", "catalogue-workspace-390.png", "catalogue-workspace-1440.png", "published-guide-1440.png"].map(name => `${process.env.MODEVA_CATALOGUE_EVIDENCE ?? evidenceFolder}/${name}`));
+
+if (stock) screenshots.push(...["receipt-applied-1440.png", "stockroom-390.png", "stockroom-1440.png", "ledger-1440.png"].map(name => `${evidenceFolder}/${name}`));
 
 if (process.argv.includes("--check")) {
   const evidence = JSON.parse(fs.readFileSync(evidencePath, "utf8"));
@@ -51,7 +56,7 @@ if (process.argv.includes("--check")) {
   const cli = process.env.npm_execpath;
   if (!cli || !fs.existsSync(cli)) throw new Error("RUN_USING_PNPM_VERIFY_FOUNDATION");
   const isNodeCli = /\.(?:c?js|mjs)$/.test(cli);
-  for (const args of [["check"], ["test:integration"], ["build"], ["test:e2e"], ...(accounts ? [["test:accounts"]] : []), ["peers", "check"], ["audit", "--prod", "--audit-level", "high"]]) {
+  for (const args of [["check"], ["test:integration"], ["build"], ["test:e2e"], ...(accounts ? [["test:accounts"]] : []), ...(stock ? [["test:stock"]] : []), ["peers", "check"], ["audit", "--prod", "--audit-level", "high"]]) {
     const startedAt = new Date().toISOString();
     const result = spawnSync(isNodeCli ? process.execPath : cli, isNodeCli ? [cli, ...args] : args, { cwd: root, encoding: "utf8", windowsHide: true, maxBuffer: 10 * 1024 * 1024 });
     const output = `${result.stdout || ""}${result.stderr || ""}`.replace(/\x1b\[[0-9;]*m/g, "");
@@ -63,6 +68,8 @@ if (process.argv.includes("--check")) {
   if (report.stats.expected !== 4 || report.stats.unexpected || report.stats.skipped || report.stats.flaky) throw new Error("BROWSER_CASES_NOT_ALL_PASSED");
   const authReport = accounts ? JSON.parse(fs.readFileSync(path.join(root, "test-results/accounts-e2e.json"), "utf8")) : null;
   if (authReport && (authReport.stats.expected !== (catalogue ? 18 : 10) || authReport.stats.unexpected || authReport.stats.skipped || authReport.stats.flaky)) throw new Error("ACCOUNT_BROWSER_CASES_NOT_ALL_PASSED");
+  const stockReport = stock ? JSON.parse(fs.readFileSync(path.join(root, "test-results/stock-e2e.json"), "utf8")) : null;
+  if (stockReport && (stockReport.stats.expected !== 8 || stockReport.stats.unexpected || stockReport.stats.skipped || stockReport.stats.flaky)) throw new Error("STOCK_BROWSER_CASES_NOT_ALL_PASSED");
   const unitTests = Number(runs.find((run) => run.command === "pnpm check").output.match(/\bTests\s+(\d+)\s+passed/)?.[1]);
   const mongoIntegrationTests = Number(runs.find((run) => run.command === "pnpm test:integration").output.match(/\bTests\s+(\d+)\s+passed/)?.[1]);
   if (!unitTests || !mongoIntegrationTests) throw new Error("MISSING_EXECUTED_TEST_COUNTS");
@@ -71,11 +78,11 @@ if (process.argv.includes("--check")) {
   if (JSON.stringify(before) !== JSON.stringify(after)) throw new Error("SOURCE_CHANGED_DURING_VALIDATION_NO_PASSED_EVIDENCE");
   const evidence = {
     part, result: "Passed", businessData: "Simulated", createdAt: new Date().toISOString(),
-    scope: catalogue ? "Catalogue master/identity/proposals, published search/filter/SKU/availability and account/foundation regression. Not cart/stock receiving/orders/payment/POS/report/UAT/load/restore/deploy acceptance." : accounts ? "Account/session/profile/address/staff/assigned-contact/six-role checks and foundation regression. Not all business ACs, commerce/UAT/load/restore/deployment acceptance." : "Application foundation only. Not commerce/auth/RBAC/UAT/load/restore/deployment acceptance.",
+    scope: stock ? "Scoped stock reads, receipt creation/count/accept/held qualification, sourced immutable movements and opening-zero guard; account/catalogue/foundation regression. Not count-adjustment/return-receipt/checkout/order/payment/POS/report/UAT/load/restore/deploy acceptance." : catalogue ? "Catalogue master/identity/proposals, published search/filter/SKU/availability and account/foundation regression. Not cart/stock receiving/orders/payment/POS/report/UAT/load/restore/deploy acceptance." : accounts ? "Account/session/profile/address/staff/assigned-contact/six-role checks and foundation regression. Not all business ACs, commerce/UAT/load/restore/deployment acceptance." : "Application foundation only. Not commerce/auth/RBAC/UAT/load/restore/deployment acceptance.",
     runtime: { node: process.version, platform: process.platform, browser: process.env.CI ? "Playwright Chromium" : "Installed Chrome", mongo },
     baseCommit: execFileSync("git", ["rev-parse", "HEAD"], { cwd: root, encoding: "utf8" }).trim(),
-    unitTests, mongoIntegrationTests, browserTests: report.stats.expected + (authReport?.stats.expected ?? 0),
-    ...(accounts ? { foundationBrowserTests: report.stats.expected, accountBrowserTests: catalogue ? 10 : authReport.stats.expected, ...(catalogue ? { catalogueBrowserTests: 8 } : {}) } : {}),
+    unitTests, mongoIntegrationTests, browserTests: report.stats.expected + (authReport?.stats.expected ?? 0) + (stockReport?.stats.expected ?? 0),
+    ...(accounts ? { foundationBrowserTests: report.stats.expected, accountBrowserTests: catalogue ? 10 : authReport.stats.expected, ...(catalogue ? { catalogueBrowserTests: 8, ...(stock ? { stockBrowserTests: 8 } : {}) } : {}) } : {}),
     runs, hashPolicy: "Text normalized to LF, binary raw; environment secrets/build outputs excluded",
     sourceSha256: after,
     screenshotSha256: Object.fromEntries(screenshots.map((name) => [name, hash(name)])),

@@ -24,10 +24,12 @@ Physical count không copy expected, bắt buộc ghi riêng nguồn thực nh�
 
 ## Số dư đầu kỳ
 
-SKU mẫu chưa có baseline đáng tin phải giữ unknown. Không tự suy chưa có journal nghĩa là tồn0, không auto-bootstrap khi accept. CLI stock:initialize-zero chỉ local demo/test, yêu cầu --confirm-empty-simulated=yes và --evidence=SIM-..., xác nhận rõ kịch bản đã kiểm rỗng. Chỉ tạo Q0/R0/H0 nếu không có inventory/journal/reservation/order hoặc receipt đã apply cho SKU. Ghi operation, journal0→0 và audit; actor null là local operator, không tạo fake Admin. Lặp cùng evidence không reset số dư đã thay đổi, evidence khác bị409. Không hỗ trợ lấy baseline dương hoặc sửa balance hiện hữu bằng CLI này; lịch sử có sẵn cần quy trình kiểm kê/điều chỉnh sau.
+SKU mẫu chưa có baseline đáng tin phải giữ unknown. Không tự suy chưa có journal nghĩa là tồn0, không auto-bootstrap khi accept. CLI stock:initialize-zero chỉ local demo/test, yêu cầu --confirm-empty-simulated=yes và --evidence=SIM-..., xác nhận rõ kịch bản đã kiểm rỗng. Chỉ tạo Q0/R0/H0 nếu không có inventory/journal/reservation/order hoặc chứng từ đã quan sát thực nhận/kiểm kê cho SKU, kể cả chưa apply. Ghi operation, journal0→0 và audit; actor null là local operator, không tạo fake Admin. Lặp cùng evidence không reset số dư đã thay đổi, evidence khác bị409. Không hỗ trợ lấy baseline dương hoặc sửa balance hiện hữu bằng CLI này; lịch sử có sẵn cần quy trình kiểm kê/điều chỉnh sau.
 
 ## Phạm vi và kiểm
 
 P09-04 chỉ receipt thường, stock reads và qualify-held từ receipt đó. API035/036/041/043/047 được triển khai theo kind/action nêu trên; không nhận đã hoàn thành mọi kind return/count/adjustment. Chưa kiểm kê/duyệt điều chỉnh, nhận trả từ returnCase, cart/order/reserve/issue/POS/tiền/report/deploy. Giữ ô C thiếu authority thì deny/chờ; không tạo người duyệt giả.
 
 Nhóm backend:37unit/48Mongo integration, lint/typecheck/build đã kiểm trước nhóm UI. Luồng Q8/H1/I1, replay, trùng physical source, vượt cumulative source, H→Q, six-role scope, thu quyền trước replay, rollback lô, opening no-reset và race hai lần nhận cùng phần dự kiến cuối có test DB thực. Kết quả full browser/CI theo receipt P09-04 sau khi hoàn thành UI; không lấy backend test làm full UAT.
+
+Vòng UI cuối:37unit/48Mongo/30browser, lint/typecheck/build/peer/auditprod Passed;128source hashes/22ảnh runtime trong receipt P09-04. Version DTO khi chưa có balance dùng version SKU chỉ đọc; quantity/coverage vẫn unknown, không tạo balance giả.
