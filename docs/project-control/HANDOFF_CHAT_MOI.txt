@@ -1,3 +1,17 @@
+MODEVA — BÀN GIAO HIỆN HÀNH P09-09 — 21/12/2026
+
+P09-09 hoàn thành core local: queue web, atomic request/order handoff, T01/T02 current scope/nguồn. Đọc NEXT_STEPS.md/PROGRESS.md/TASKS.md, docs/09-development/ORDER_WORK_GUIDE.md, docs/09-development/ADR-009-ORDER-WORKFLOW.md, docs/project-control/REVIEW_P09_09.md. Khối P09-08 và bản P09-02 bên dưới là lịch sử; không dùng chúng phủ định trạng thái hiện hành.
+
+50unit/146Mongo/90browser Passed, 197hashes/46ảnh tại docs/09-development/evidence/p09-09/validation.json. A b1814ea/B 2bcd05f đã kiểm/push riêng. CI code B success run50820530064, head_sha2bcd05f8d46cbcf4e908f62808e5f2d54b3224c8: https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/50820530064. Receipt docs/09-development/evidence/p09-09/ci.json; C chỉ docs/evidence, hash theo Git log. Main push từng nhóm, giữ history và WIP người dùng; kiểm git status trước sửa.
+
+pnpm orders:bootstrap chỉ policy, không grants/reset. Manager C cần explicit offline delegation cho request.update_assigned/order.confirm_process đúng user/policy/identity binding; CLI cần version/key/reason và đăng nhập lại. Sales chỉ assigned:self; không Admin business bypass hoặc ghép role để nâng scope. API078 cũ bàn giao request/order cùng transaction, receiver phải active/đủ nguồn; creator/history/next step giữ, người giao mất scope ngay. API074/076/080/081/106 cùng work064/lookup062 partial.72non-health+2health, không112API hoàn tất.
+
+Online T01/T02 cần exact due/source/posting, COD chưa thu; consent/revision/R/ledger/coupon/assignee/current authority đều tái kiểm. Unknown/missing evidence/physical-cancel work giữ review; không reserve/capture/issue/recognition lại hoặc GET/time nhả R/quota. UI hint chỉ refs/binding/codes, không PII/secret/free text; network/ACK loss giữ same intent qua reload, storage fail không dispatch. Source/cookies/.env.local/.credentials không công bố.
+
+Lệnh kiểm hiện hành pnpm verify:orders và pnpm verify:orders-evidence. Snapshots P09-01…08/316ảnh thiết kế giữ nguyên.6roles/24collections/368fields/migration0001/Next+TS+Node+Mongo driver/Design System giữ nguyên, mọi dữ liệu/người/nguồn mô phỏng, chưa deploy. Chưa social/POS/physical fulfillment/cancel/return/refund/COD settlement/report/fullUAT/load/restore/deploy. Chỉ P09-10 khi người dùng giao; đề xuất pack/handoff có nguồn, chưa tìm thấy prompt con gốc. ID tiếp185/DEC133/CTRL049. Nguyên văn master prompt vẫn docs/project-control/MASTER_PROMPT.txt; chỉ dẫn người dùng mới nhất ưu tiên.
+
+================ LỊCH SỬ P09-08 VÀ TRƯỚC ================
+
 MODEVA — CẬP NHẬT BÀN GIAO HIỆN HÀNH P09-08 — 21/12/2026
 
 P09-08 đã hoàn thành core thanh toán online mock local, chưa deploy/tiền thật. Đọc README.md, README.vi.md, NEXT_STEPS.md, PROGRESS.md và docs/09-development/PAYMENT_GUIDE.md trước tiếp tục. Bản tổng hợp P09-02 nguyên gốc bên dưới giữ làm lịch sử; phần trạng thái hiện hành này ưu tiên hơn các câu “tiếp P09-03/chưa code commerce” trong bản cũ.

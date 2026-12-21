@@ -474,8 +474,10 @@ Bản ghi review/README/trạng thái là nhóm riêng sau hai nhóm nghiệp v�
 
 - [x] Rà contract: dùng API074/076/078/080/081/106, work view064/lookup062, không thêm API/state/schema.
 - [x] Backend queue/current scope, atomic request–order handoff, explicit Manager delegation, T01/T02 source guards/transaction/audit/recovery.
-- [ ] Chốt kiểm/push backend A, UI/browser/evidence B, CI code cuối và toàn bộ tài liệu bàn giao.
+- [x] A b1814ea/B 2bcd05f đã kiểm/push riêng; 50unit/146Mongo/90browser, 197hashes/46ảnh, full regression/peers/auditprod Passed.
+- [x] CI code B success run50820530064, exact SHA; document/gate/freshness và README/tracking/review/handoff C chốt.
+- [ ] P09-10 đề xuất và scope còn lại/fullUAT/load/restore/deploy chưa thực hiện.
 
 - [x] Backend A đã kiểm50unit/146Mongo, lint/typecheck/build Passed; commit/push riêng trước UI, hash theo Git log.
 
-- [x] B UI/HTTP/recovery/runner/evidence đã kiểm50unit/146Mongo/90browser,197hashes/46ảnh; CI đúng SHA B và tài liệu C đang chốt.
+- [x] B UI/HTTP/recovery/runner/evidence đã kiểm50unit/146Mongo/90browser,197hashes/46ảnh; CI code B2bcd05f success run50820530064; tài liệu C đã chốt.

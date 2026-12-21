@@ -52,4 +52,6 @@ Strict Origin/intent/JSON/query, version/idempotency/store fence/audit. 200 comm
 
 Thêm6route-method pairs, tổng72non-health+2health trong scope; các API đa mode vẫn partial, không đóng112API/120AC/full UAT. Ngoài phạm vi: social/POS conversion, physical pack/handoff/ship/delivery/complete, cancel/return/refund/COD settlement/report, load/restore/deploy và các phase sau. Chỉ tiếp P09-10 khi người dùng giao và rà phụ thuộc; chưa có prompt con gốc đầy đủ.
 
-Nhóm B chốt local verify:orders Passed50unit/146Mongo/90browser, lint/typecheck/build/peers/auditprod,197source hashes/46ảnh runtime. Đã rà ảnh mobile/desktop; local demo đã cài policy/delegation Manager (cần đăng nhập lại), không reset hoặc tạo kho/đơn. CI code B sẽ kiểm đúng SHA sau push, rồi C chốt tài liệu bàn giao.
+Nhóm B chốt local verify:orders Passed50unit/146Mongo/90browser, lint/typecheck/build/peers/auditprod,197source hashes/46ảnh runtime. Đã rà ảnh mobile/desktop; local demo đã cài policy/delegation Manager (cần đăng nhập lại), không reset hoặc tạo kho/đơn. CI code B đã success đúng SHA; receipt và kết quả chốt được ghi bên dưới.
+
+Kết quả chốt P09-09: 50unit/146Mongo/90browser, lint/typecheck/build/peers/auditprod Passed, 197source hashes/46ảnh runtime. [CI mã cuối success](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/50820530064), [receipt SHA](evidence/p09-09/ci.json). A b1814ea/B 2bcd05f đã push riêng, C bàn giao; snapshot/limitations cũ giữ nguyên.

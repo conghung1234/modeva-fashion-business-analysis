@@ -38,4 +38,6 @@ Unit strict fields; Mongo tests chạy namespace mới có ownership, không s�
 
 Nhóm backend A đã kiểm50unit/146Mongo integration, lint/typecheck/build Passed;24ca order-work mới gồm identity binding/no-role-union và original-purpose lookup. UI/browser/full evidence/CI chốt sau tích hợp, không dùng kiểm thiết kế thay product tests.
 
-Nhóm B chốt local verify:orders Passed50unit/146Mongo/90browser, lint/typecheck/build/peers/auditprod,197source hashes/46ảnh runtime. Đã rà ảnh mobile/desktop; local demo đã cài policy/delegation Manager (cần đăng nhập lại), không reset hoặc tạo kho/đơn. CI code B sẽ kiểm đúng SHA sau push, rồi C chốt tài liệu bàn giao.
+Nhóm B chốt local verify:orders Passed50unit/146Mongo/90browser, lint/typecheck/build/peers/auditprod,197source hashes/46ảnh runtime. Đã rà ảnh mobile/desktop; local demo đã cài policy/delegation Manager (cần đăng nhập lại), không reset hoặc tạo kho/đơn. CI code B đã success đúng SHA; receipt và kết quả chốt được ghi bên dưới.
+
+Kết quả chốt P09-09: 50unit/146Mongo/90browser, lint/typecheck/build/peers/auditprod Passed, 197source hashes/46ảnh runtime. [CI mã cuối success](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/50820530064), [receipt SHA](evidence/p09-09/ci.json). A b1814ea/B 2bcd05f đã push riêng, C bàn giao; snapshot/limitations cũ giữ nguyên.

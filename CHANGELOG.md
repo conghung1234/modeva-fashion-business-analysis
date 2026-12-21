@@ -2,6 +2,13 @@
 
 Lịch sử chi tiết các phần trước được giữ trong Git, PROGRESS.md và các review tương ứng. File này bắt đầu ghi từ P09-03; không dựng lại ngày phát hành hoặc kết quả chưa kiểm chứng.
 
+## P09-09 — 2026-12-21
+
+- Scoped queue/current receiver, atomic request/order handoff, explicit identity-bound Manager delegation; creator/history/next work preserved.
+- T01/T02 recheck consent/revision/R/ledger/coupon/payment source/posting and current scope; no duplicate capture/reservation/physical issue, no automatic release.
+- UI review/recovery/reload/storage failures and responsive layouts; 50unit/146Mongo/90browser, 197hashes/46ảnh Passed, CI code B2bcd05f success run50820530064. C only documentation/evidence.
+- Six new route-method pairs/72non-health+2health within scope; multi-mode/fullUAT/fulfillment/deploy remain incomplete.
+
 ## P09-08 — 2026-12-21
 
 - Durable online mock payment intent trước dispatch, current owner/grants/order version/due/revision/reservation và strict request không client amount/paid/source authority.
