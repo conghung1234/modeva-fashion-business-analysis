@@ -202,10 +202,11 @@
         "pending": "Kết quả chưa rõ. Giữ tham chiếu để tra; không tạo tác động mới."
       },
       "design_status": "Registered / Draft-Proposed",
-      "wireframe": "Planned",
-      "mockup": "Planned",
+      "wireframe": "Designed-Draft",
+      "mockup": "Designed-Draft",
       "implementation": "Not Started",
-      "product_test": "Not Run"
+      "product_test": "Not Run",
+      "specification": "docs/07-ui-ux-design/screens/SCR-004.md"
     },
     {
       "id": "SCR-005",
@@ -254,10 +255,11 @@
         "pending": "Kết quả chưa rõ. Giữ tham chiếu để tra; không tạo tác động mới."
       },
       "design_status": "Registered / Draft-Proposed",
-      "wireframe": "Planned",
-      "mockup": "Planned",
+      "wireframe": "Designed-Draft",
+      "mockup": "Designed-Draft",
       "implementation": "Not Started",
-      "product_test": "Not Run"
+      "product_test": "Not Run",
+      "specification": "docs/07-ui-ux-design/screens/SCR-005.md"
     },
     {
       "id": "SCR-006",
@@ -298,10 +300,11 @@
         "pending": "Chưa rõ kết quả thanh toán. Tra ý định gốc, chưa thanh toán lại hoặc tự hủy đơn."
       },
       "design_status": "Registered / Draft-Proposed",
-      "wireframe": "Planned",
-      "mockup": "Planned",
+      "wireframe": "Designed-Draft",
+      "mockup": "Designed-Draft",
       "implementation": "Not Started",
-      "product_test": "Not Run"
+      "product_test": "Not Run",
+      "specification": "docs/07-ui-ux-design/screens/SCR-006.md"
     },
     {
       "id": "SCR-007",
@@ -350,10 +353,11 @@
         "pending": "Kết quả chưa rõ. Giữ tham chiếu để tra; không tạo tác động mới."
       },
       "design_status": "Registered / Draft-Proposed",
-      "wireframe": "Planned",
-      "mockup": "Planned",
+      "wireframe": "Designed-Draft",
+      "mockup": "Designed-Draft",
       "implementation": "Not Started",
-      "product_test": "Not Run"
+      "product_test": "Not Run",
+      "specification": "docs/07-ui-ux-design/screens/SCR-007.md"
     },
     {
       "id": "SCR-008",
@@ -535,10 +539,11 @@
         "pending": "Kết quả chưa rõ. Giữ tham chiếu để tra; không tạo tác động mới."
       },
       "design_status": "Registered / Draft-Proposed",
-      "wireframe": "Planned",
-      "mockup": "Planned",
+      "wireframe": "Designed-Draft",
+      "mockup": "Designed-Draft",
       "implementation": "Not Started",
-      "product_test": "Not Run"
+      "product_test": "Not Run",
+      "specification": "docs/07-ui-ux-design/screens/SCR-011.md"
     },
     {
       "id": "SCR-012",
@@ -587,10 +592,11 @@
         "pending": "Kết quả chưa rõ. Giữ tham chiếu để tra; không tạo tác động mới."
       },
       "design_status": "Registered / Draft-Proposed",
-      "wireframe": "Planned",
-      "mockup": "Planned",
+      "wireframe": "Designed-Draft",
+      "mockup": "Designed-Draft",
       "implementation": "Not Started",
-      "product_test": "Not Run"
+      "product_test": "Not Run",
+      "specification": "docs/07-ui-ux-design/screens/SCR-012.md"
     },
     {
       "id": "SCR-013",
@@ -632,10 +638,11 @@
         "pending": "Kết quả chưa rõ. Giữ tham chiếu để tra; không tạo tác động mới."
       },
       "design_status": "Registered / Draft-Proposed",
-      "wireframe": "Planned",
-      "mockup": "Planned",
+      "wireframe": "Designed-Draft",
+      "mockup": "Designed-Draft",
       "implementation": "Not Started",
-      "product_test": "Not Run"
+      "product_test": "Not Run",
+      "specification": "docs/07-ui-ux-design/screens/SCR-013.md"
     },
     {
       "id": "SCR-014",
@@ -678,10 +685,11 @@
         "pending": "Kết quả chưa rõ. Giữ tham chiếu để tra; không tạo tác động mới."
       },
       "design_status": "Registered / Draft-Proposed",
-      "wireframe": "Planned",
-      "mockup": "Planned",
+      "wireframe": "Designed-Draft",
+      "mockup": "Designed-Draft",
       "implementation": "Not Started",
-      "product_test": "Not Run"
+      "product_test": "Not Run",
+      "specification": "docs/07-ui-ux-design/screens/SCR-014.md"
     },
     {
       "id": "SCR-015",
@@ -728,10 +736,12 @@
         "pending": "Kết quả chưa rõ. Giữ tham chiếu để tra; không tạo tác động mới."
       },
       "design_status": "Registered / Draft-Proposed",
-      "wireframe": "Planned",
-      "mockup": "Planned",
+      "wireframe": "Designed-Draft",
+      "mockup": "Designed-Draft",
       "implementation": "Not Started",
-      "product_test": "Not Run"
+      "product_test": "Not Run",
+      "specification": "docs/07-ui-ux-design/screens/SCR-015.md",
+      "design_view": "Customer/Guest only; staff-specific views Planned"
     },
     {
       "id": "SCR-016",
@@ -776,10 +786,12 @@
         "pending": "Kết quả chưa rõ. Giữ tham chiếu để tra; không tạo tác động mới."
       },
       "design_status": "Registered / Draft-Proposed",
-      "wireframe": "Planned",
-      "mockup": "Planned",
+      "wireframe": "Designed-Draft",
+      "mockup": "Designed-Draft",
       "implementation": "Not Started",
-      "product_test": "Not Run"
+      "product_test": "Not Run",
+      "specification": "docs/07-ui-ux-design/screens/SCR-016.md",
+      "design_view": "Customer/Guest only; staff-specific views Planned"
     },
     {
       "id": "SCR-017",
@@ -822,10 +834,12 @@
         "pending": "Kết quả chưa rõ. Giữ tham chiếu để tra; không tạo tác động mới."
       },
       "design_status": "Registered / Draft-Proposed",
-      "wireframe": "Planned",
-      "mockup": "Planned",
+      "wireframe": "Designed-Draft",
+      "mockup": "Designed-Draft",
       "implementation": "Not Started",
-      "product_test": "Not Run"
+      "product_test": "Not Run",
+      "specification": "docs/07-ui-ux-design/screens/SCR-017.md",
+      "design_view": "Customer/Guest only; staff-specific views Planned"
     },
     {
       "id": "SCR-018",
@@ -2063,10 +2077,11 @@
         "pending": "Kết quả chưa rõ. Giữ tham chiếu để tra; không tạo tác động mới."
       },
       "design_status": "Registered / Draft-Proposed",
-      "wireframe": "Planned",
-      "mockup": "Planned",
+      "wireframe": "Designed-Draft",
+      "mockup": "Designed-Draft",
       "implementation": "Not Started",
-      "product_test": "Not Run"
+      "product_test": "Not Run",
+      "specification": "docs/07-ui-ux-design/screens/SCR-042.md"
     },
     {
       "id": "SCR-043",
@@ -2112,10 +2127,11 @@
         "pending": "Kết quả chưa rõ. Giữ tham chiếu để tra; không tạo tác động mới."
       },
       "design_status": "Registered / Draft-Proposed",
-      "wireframe": "Planned",
-      "mockup": "Planned",
+      "wireframe": "Designed-Draft",
+      "mockup": "Designed-Draft",
       "implementation": "Not Started",
-      "product_test": "Not Run"
+      "product_test": "Not Run",
+      "specification": "docs/07-ui-ux-design/screens/SCR-043.md"
     },
     {
       "id": "SCR-044",
@@ -2159,10 +2175,11 @@
         "pending": "Kết quả chưa rõ. Giữ tham chiếu để tra; không tạo tác động mới."
       },
       "design_status": "Registered / Draft-Proposed",
-      "wireframe": "Planned",
-      "mockup": "Planned",
+      "wireframe": "Designed-Draft",
+      "mockup": "Designed-Draft",
       "implementation": "Not Started",
-      "product_test": "Not Run"
+      "product_test": "Not Run",
+      "specification": "docs/07-ui-ux-design/screens/SCR-044.md"
     }
   ],
   "personas": [

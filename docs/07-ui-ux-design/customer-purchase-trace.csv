@@ -1,0 +1,60 @@
+Screen,AC,US,FR_intersection,Design_coverage,Rationale_and_server_dependency,API,TC,Implementation,Product_test
+SCR-004,AC-022,US-008,FR-008,Partial-UI,Quantity đích/tổng dự kiến hoạt động trên fixture; không kiểm cart persistence hoặc R/usage server.,Planned,Planned,Not Started,Not Run
+SCR-004,AC-023,US-008,FR-008,Partial-UI,Quantity âm/sai bị chặn ở UI; chống đổi cart ID và field ownership cần server.,Planned,Planned,Not Started,Not Run
+SCR-004,AC-024,US-008,FR-008,Partial-UI,"Bỏ dòng cuối cho empty, không thay fixture đơn; chưa kiểm dữ liệu giao dịch đã lưu.",Planned,Planned,Not Started,Not Run
+SCR-004,AC-025,US-009,FR-017;FR-018,Partial-UI,"Một mã15% cap50k có breakdown; dùng giỏ708k riêng, không tuyên bố tái hiện fixture400k của AC.",Planned,Planned,Not Started,Not Run
+SCR-004,AC-026,US-009,FR-017;FR-018,Partial-UI,Không cộng hai mã/không cho nhập tổng; chống sửa payload/giá cần server.,Planned,Planned,Not Started,Not Run
+SCR-004,AC-027,US-009,FR-017;FR-018,Partial-UI,Có kịch bản hết lượt và đồng ý phương án mới; quota race/atomic commit Not Run.,Planned,Planned,Not Started,Not Run
+SCR-005,AC-028,US-010,FR-006;FR-009,Partial-UI,"Preview đúng dữ liệu nhận hiện hành trong DOM, không sửa snapshot cũ; lưu/order ownership chưa có.",Planned,Planned,Not Started,Not Run
+SCR-005,AC-029,US-010,FR-006;FR-009,Partial-UI,"Proof-missing không hiện profile/address nguồn, không autofill bằng số; backend guard Not Run.",Planned,Planned,Not Started,Not Run
+SCR-005,AC-030,US-010,FR-006;FR-009,Partial-UI,"Đổi địa chỉ/phương thức/scenario làm mất consent; yêu cầu xem bản mới, server version fence chưa có.",Planned,Planned,Not Started,Not Run
+SCR-005,AC-031,US-011,FR-006;FR-009;FR-010;FR-018,Deferred-server,Có bản xem tổng trước gửi; không tạo đơn/cam kết/snapshot transaction như Then của AC.,Planned,Planned,Not Started,Not Run
+SCR-005,AC-032,US-011,FR-006;FR-009;FR-010;FR-018,Partial-UI,Proof thiếu/stock thiếu/phí chưa biết chặn tiếp tục; chống forged owner/price cần server.,Planned,Planned,Not Started,Not Run
+SCR-005,AC-033,US-011,FR-006;FR-009;FR-010;FR-018,Partial-UI,Chỉ đi tới tra cùng ý định trong kịch bản unknown; atomic SKU/quota/idempotency chưa thực hiện.,Planned,Planned,Not Started,Not Run
+SCR-005,AC-034,US-012,FR-009;FR-012,Partial-UI,COD hiển thị nghĩa vụ và chưa xác nhận thu; không paid từ chọn phương thức.,Planned,Planned,Not Started,Not Run
+SCR-005,AC-035,US-012,FR-009;FR-012,Partial-UI,Không có paid flag hoặc action ghi tiền nội bộ cho khách; backend authorization Not Run.,Planned,Planned,Not Started,Not Run
+SCR-005,AC-036,US-012,FR-009;FR-012,Partial-UI,Handoff có fixture COD đã giao350k/thu chưa rõ; actual carrier/source/posting chưa có.,Planned,Planned,Not Started,Not Run
+SCR-006,AC-037,US-013,FR-013,Deferred-server,Có view nguồn đã đối chiếu riêng với ghi nhận; không có callback dedup hoặc one money effect thật.,Planned,Planned,Not Started,Not Run
+SCR-006,AC-038,US-013,FR-013,Partial-UI,"Return-success chỉ chờ xác minh, không Paid theo query hoặc nút khách.",Planned,Planned,Not Started,Not Run
+SCR-006,AC-039,US-013,FR-013,Partial-UI,"Late-source giữ nghĩa vụ/việc tra, không hồi đơn/SKU hoặc auto-refund; event processing Not Run.",Planned,Planned,Not Started,Not Run
+SCR-007,AC-031,US-011,FR-006;FR-009,Partial-UI,"Known-result là fixture có sẵn, không order commit sau nút checkout.",Planned,Planned,Not Started,Not Run
+SCR-007,AC-032,US-011,FR-006;FR-009,Partial-UI,Thiếu proof/permission không lộ thông tin; server không nhận forged payload chưa có.,Planned,Planned,Not Started,Not Run
+SCR-007,AC-033,US-011,FR-006;FR-009,Partial-UI,"Tra lại giữ intent, không tự tạo orderId khi unknown; race/idempotency chưa có.",Planned,Planned,Not Started,Not Run
+SCR-007,AC-034,US-012,FR-009,Partial-UI,"COD350k fixture hiển thị nghĩa vụ/chưa xác nhận thu, không Paid.",Planned,Planned,Not Started,Not Run
+SCR-007,AC-035,US-012,FR-009,Partial-UI,Không action ghi paid/cash cho khách; actual server guard chưa chạy.,Planned,Planned,Not Started,Not Run
+SCR-007,AC-036,US-012,FR-009,Partial-UI,"Delivered/thu/settled tách, không coi carrier report là shop nhận tiền.",Planned,Planned,Not Started,Not Run
+SCR-007,AC-037,US-013,FR-013,Partial-UI,Nguồn verified và ghi nhận tách; không kiểm one-effect ledger.,Planned,Planned,Not Started,Not Run
+SCR-007,AC-038,US-013,FR-013,Partial-UI,"Query success không được đọc làm căn cứ, return-success giữ chờ.",Planned,Planned,Not Started,Not Run
+SCR-007,AC-039,US-013,FR-013,Partial-UI,Late capture không hồi order/cam kết SKU hoặc auto-refund.,Planned,Planned,Not Started,Not Run
+SCR-007,AC-046,US-016,FR-028;FR-029,Partial-UI,"Known order giữ snapshot và trạng thái riêng, view fixture không persistence thật.",Planned,Planned,Not Started,Not Run
+SCR-007,AC-047,US-016,FR-028;FR-029,Partial-UI,Không tự tra bằng số liên hệ/Order ID đơn thuần; proof và DTO guard cần server.,Planned,Planned,Not Started,Not Run
+SCR-007,AC-048,US-016,FR-028;FR-029,Partial-UI,Không bịa giờ thực/paid khi nguồn thiếu; timeline nguồn server chưa có.,Planned,Planned,Not Started,Not Run
+SCR-011,AC-043,US-015,FR-014;FR-029,Partial-UI,"Fixture riêng có3 đơn, filter/trang/link đúng; không tái hiện đúng bộ2+1 của AC hoặc server ownership.",Planned,Planned,Not Started,Not Run
+SCR-011,AC-044,US-015,FR-014;FR-029,Partial-UI,Không input accountID hoặc tổng người khác; backend chống đổi ID/filter chưa có.,Planned,Planned,Not Started,Not Run
+SCR-011,AC-045,US-015,FR-014;FR-029,Partial-UI,"Empty own rõ ràng, không auto-merge theo contact; query/ownership thật Not Run.",Planned,Planned,Not Started,Not Run
+SCR-012,AC-046,US-016,FR-014;FR-028;FR-029,Partial-UI,A snapshot450k; COD riêng350k trạng thái giao/tiền tách. Không tái hiện toàn bộ bộ450→470 của AC hoặc DB.,Planned,Planned,Not Started,Not Run
+SCR-012,AC-047,US-016,FR-014;FR-028;FR-029,Partial-UI,Order lạ/permission không render snapshot hoặc PII; ownership/Guest proof server Not Run.,Planned,Planned,Not Started,Not Run
+SCR-012,AC-048,US-016,FR-014;FR-028;FR-029,Partial-UI,"Occurred null khác recorded, dispute giữ hai nguồn; nhận event/out-of-order thật chưa có.",Planned,Planned,Not Started,Not Run
+SCR-013,AC-049,US-017,FR-010;FR-015;FR-018,Partial-UI,Có preview request và đường theo dõi; chưa nhận ref thật hoặc chuyển Cancelled.,Planned,Planned,Not Started,Not Run
+SCR-013,AC-050,US-017,FR-010;FR-015;FR-018,Partial-UI,Context unknown/proof thiếu không render đơn; server request authorization chưa có.,Planned,Planned,Not Started,Not Run
+SCR-013,AC-051,US-017,FR-010;FR-015;FR-018,Partial-UI,"Handoff/ACK chỉ chờ, không hứa chặn hoặc tự nhả/hoàn; actual fence/race Not Run.",Planned,Planned,Not Started,Not Run
+SCR-014,AC-052,US-018,FR-020,Partial-UI,Form/preview/case mẫu giữ request; chưa tạo case hoặc persistence lịch sử.,Planned,Planned,Not Started,Not Run
+SCR-014,AC-053,US-018,FR-020,Partial-UI,"UI chặn vượt lượng, không có eligible flag; server kiểm lượng/policy thật Not Run.",Planned,Planned,Not Started,Not Run
+SCR-014,AC-054,US-018,FR-020,Partial-UI,"Case chờ kiểm nhận, không từ ảnh/carrier suy kho đã nhận/sẵn bán/đã hoàn.",Planned,Planned,Not Started,Not Run
+SCR-015,AC-052,US-018,FR-020,Partial-UI,Case mẫu giữ yêu cầu/ref/timeline kể cả rejected; chưa scope/persistence thật.,Planned,Planned,Not Started,Not Run
+SCR-015,AC-053,US-018,FR-020,Partial-UI,"Không client quyết eligibility; phần chờ kiểm rõ, server case policy Not Run.",Planned,Planned,Not Started,Not Run
+SCR-015,AC-054,US-018,FR-020,Partial-UI,Carrier báo về khác nhận/kiểm thực và hoàn; không tăng stock/ghi tiền.,Planned,Planned,Not Started,Not Run
+SCR-016,AC-055,US-019,FR-022,Partial-UI,"Có đề nghị/amount/reason preview, không tạo ref tiếp nhận thật hoặc hoàn.",Planned,Planned,Not Started,Not Run
+SCR-016,AC-056,US-019,FR-022,Partial-UI,"Không nút approve/execute, request-only; server chống forged authority Not Run.",Planned,Planned,Not Started,Not Run
+SCR-016,AC-057,US-019,FR-022,Partial-UI,"Unknown giữ pending, cùng ref/P; không coi thiếu nguồn là0 hoặc hoàn lại.",Planned,Planned,Not Started,Not Run
+SCR-017,AC-058,US-020,FR-028;FR-032,Partial-UI,"Preview giữ claim và nguồn carrier/công việc chờ, không ticket/ref thực hoặc tự bác khách.",Planned,Planned,Not Started,Not Run
+SCR-017,AC-059,US-020,FR-028;FR-032,Partial-UI,Proof thiếu/unknown order không render PII; server ownership chưa có.,Planned,Planned,Not Started,Not Run
+SCR-017,AC-060,US-020,FR-028;FR-032,Partial-UI,"Duplicate scenario giữ case/ref và mốc thực chưa rõ, không đổi tiền; dedup event Not Run.",Planned,Planned,Not Started,Not Run
+SCR-042,AC-005,US-002,FR-029,Partial-UI,"Không role switch và có recovery denied, không kiểm forged payload/session guard.",Planned,Planned,Not Started,Not Run
+SCR-042,AC-006,US-002,FR-029,Partial-UI,Thông điệp phiên/quyền hiện hành và xác thực lại; revoke/recheck/no-auto-merge server Not Run.,Planned,Planned,Not Started,Not Run
+SCR-043,AC-040,US-014,FR-031,Partial-UI,"Đọc đúng bản mô phỏng/version/tab/contact invalid, chưa CMS/publication server.",Planned,Planned,Not Started,Not Run
+SCR-043,AC-041,US-014,FR-031,Partial-UI,Không nội dung draft trong fixture và có denied state; server bảo vệ draft URL/media Not Run.,Planned,Planned,Not Started,Not Run
+SCR-043,AC-042,US-014,FR-031,Partial-UI,"Nêu fee/window/SLA chưa xác định, không hứa7/30 ngày hoặc miễn phí.",Planned,Planned,Not Started,Not Run
+SCR-044,AC-007,US-003,FR-029,Deferred-server,"Có confirmation/recovery concept, chưa session thật/server revoke hoặc test private requests sau logout.",Planned,Planned,Not Started,Not Run
+SCR-044,AC-008,US-003,FR-029,Partial-UI,Không field chọn phiên khác; server chống forged session chưa có.,Planned,Planned,Not Started,Not Run
+SCR-044,AC-009,US-003,FR-029,Partial-UI,Unknown hiện đúng và không claim logout toàn bộ; idempotent same-session cần server.,Planned,Planned,Not Started,Not Run
