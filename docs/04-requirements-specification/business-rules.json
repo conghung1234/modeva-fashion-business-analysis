@@ -1,7 +1,7 @@
 {
   "evidence_type": "Simulated",
   "status": "Draft/Proposed",
-  "version": "0.5",
+  "version": "0.6-GATE-1",
   "rules": [
     {
       "id": "BRL-001",
@@ -439,6 +439,17 @@
       ],
       "refinements": [
         "../05-business-rules/PRODUCT_VARIANT_RULES.md#size-guide"
+      ]
+    },
+    {
+      "id": "BRL-039",
+      "title": "Yêu cầu mua, liên kết và bàn giao có nguồn",
+      "text": "Một request là một ý định mua cụ thể có kênh/nguồn/người nhận/bước thiếu; thiếu địa chỉ vẫn lưu pending, hỏi giá chung chưa là valid request. Nhắn lại/cross-channel cần đối chiếu reference, không auto-merge theo contact. Chuyển đơn phải link một request–order và giữ outcome/lý do/assignee; bàn giao giữ creator, người nhận active đủ quyền và cả mốc thực/ghi, thiếu người nhận giữ chờ.",
+      "refs": [
+        "UC-015/R4"
+      ],
+      "refinements": [
+        "../06-system-design/COMMERCE_DECISIONS.md"
       ]
     }
   ]

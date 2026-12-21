@@ -1,7 +1,7 @@
 {
   "evidence_type": "Simulated",
   "status": "Draft/Proposed",
-  "version": "0.2",
+  "version": "0.6-GATE-1",
   "use_cases": [
     {
       "id": "UC-001",
@@ -1466,11 +1466,12 @@
       ],
       "rules": [
         {
-          "text": "Giỏ/quote chưa giữ; chốt chung SKU/quota/snapshot tại lúc ghi, không ưu tiên kênh ngầm.",
+          "text": "Giỏ/quote chưa giữ; chốt chung SKU/quota/snapshot tại lúc ghi, không ưu tiên kênh ngầm. Giá/mã được kiểm lại theo bản quote và consent, không tin tổng client.",
           "fr": [
             "FR-006",
             "FR-010",
-            "FR-018"
+            "FR-018",
+            "FR-017"
           ]
         },
         {
@@ -1650,9 +1651,10 @@
       ],
       "rules": [
         {
-          "text": "Chỉ Payment mock nguồn đủ tin cậy/đúng intent/amount/event mới căn cứ thu; return page không chứng minh paid.",
+          "text": "Chỉ Payment mock nguồn đủ tin cậy/đúng intent/amount/event mới căn cứ thu; return page không chứng minh paid. Giữ cả mốc sự kiện có nguồn và mốc ghi, thiếu mốc thực không thay bằng giờ nhập.",
           "fr": [
-            "FR-013"
+            "FR-013",
+            "FR-028"
           ]
         },
         {
@@ -2297,6 +2299,15 @@
           "fr": [
             "FR-014",
             "FR-007"
+          ]
+        },
+        {
+          "text": "Một request là một ý định mua cụ thể có kênh/nguồn/người nhận/bước thiếu; thiếu địa chỉ vẫn lưu pending, hỏi giá chung chưa là valid request. Nhắn lại/cross-channel cần đối chiếu reference, không auto-merge theo contact. Chuyển đơn phải link một request–order và giữ outcome/lý do/assignee; bàn giao giữ creator, người nhận active đủ quyền và cả mốc thực/ghi, thiếu người nhận giữ chờ.",
+          "fr": [
+            "FR-004",
+            "FR-005",
+            "FR-007",
+            "FR-028"
           ]
         }
       ],
@@ -4194,17 +4205,19 @@
       ],
       "rules": [
         {
-          "text": "POS cùng nguồn nghiệp vụ với web, không offline/sổ tồn riêng được hứa trước.",
+          "text": "POS cùng nguồn nghiệp vụ với web, không offline/sổ tồn riêng được hứa trước. Tra lượng sẵn bán từ Q−R theo nguồn chung; H/I không là tồn để hứa bán.",
           "fr": [
             "FR-011",
             "FR-006",
-            "FR-010"
+            "FR-010",
+            "FR-003"
           ]
         },
         {
-          "text": "Tiền nhận300k − tiền trả50k =250k áp đơn250k, không cộng nhận/trả thành350k; chưa quy định doanh thu pháp định.",
+          "text": "Tiền nhận300k − tiền trả50k =250k áp đơn250k, không cộng nhận/trả thành350k; chưa quy định doanh thu pháp định. Ghi nguồn và tách mốc thực/ghi cho thu quầy; thiếu mốc giữ missing.",
           "fr": [
-            "FR-012"
+            "FR-012",
+            "FR-028"
           ]
         },
         {

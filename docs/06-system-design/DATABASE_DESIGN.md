@@ -191,7 +191,7 @@ Khởi tạo sau gate8 mới tạo collection/validator/index, seed mô phỏng 
 | Audit | core | auditLogs | Append-only, lọc field. |
 | Policy | core | policies + storeConfig.policyBindings[] | Immutable version để giữ snapshot/history. |
 
-## Rà đủ38 BRL theo thiết kế
+## Rà BRL canonical theo thiết kế
 
 Đây là coverage thiết kế, không nối thêm BRL vào RTM để che gap hoặc tuyên bố policy đã Approved. Rule ngoài core được bảo toàn/đánh dấu hoãn, chưa triển khai chỉ vì có field liên quan.
 
@@ -204,6 +204,7 @@ Khởi tạo sau gate8 mới tạo collection/validator/index, seed mô phỏng 
 | BRL-018, BRL-019, BRL-020, BRL-021, BRL-028, BRL-030, BRL-034 | payments/refunds/moneyEvents/shipments/operations | ID nguồn + semantic budget/effect guard; source/internal khác, C−Rf−P, source-confirmed/posting unknown vẫn giữ P; late capture không revive. |
 | BRL-026, BRL-027, BRL-037 | returnCases/stockDocuments/operations + refunds | Nguồn qty/nhận/kiểm/decision tách; reject giữ lý do; full exchange deferred; claim không tự refund/restock. |
 | BRL-035, BRL-036 | policies(report) + nguồn có scope; không stored total/export core | Grain/kỳ/as-of/coverage; posted/source không cộng hai lần; export outside core giữ điều kiện quyền và an toàn file. |
+| BRL-039 | purchaseRequests + orders.requestId + operations/auditLogs | Một ý định/nguồn; incomplete vẫn pending; request–order link nguyên tử; assignment/creator/outcome/mốc giữ lịch sử, không merge contact. |
 
 ## Giới hạn kỹ thuật đề xuất cho demo
 

@@ -64,7 +64,7 @@ Danh sách là hỗ trợ endpoint ở mức Screen ID. API phụ assigned-custo
 | SCR-013 | Gửi yêu cầu hủy | API-067 |
 | SCR-014 | Gửi yêu cầu trả core | API-068, API-071 |
 | SCR-015 | Hồ sơ trả và việc còn | API-069 |
-| SCR-016 | Gửi đề nghị hoàn | API-062, API-070, API-088 |
+| SCR-016 | Gửi đề nghị hoàn | API-062, API-070, API-088, API-112 |
 | SCR-017 | Phản ánh giao nhận | API-072, API-073, API-103, API-104 |
 | SCR-018 | Hàng đợi theo nhiệm vụ | API-074, API-078, API-106 |
 | SCR-019 | Tiếp nhận yêu cầu mua | API-075, API-076, API-077, API-078, API-079, API-108 |
@@ -80,11 +80,11 @@ Danh sách là hỗ trợ endpoint ở mức Screen ID. API phụ assigned-custo
 | SCR-029 | Kiểm kê theo mốc | API-035, API-036, API-039, API-041, API-044, API-047 |
 | SCR-030 | Hồ sơ điều chỉnh tồn | API-035, API-036, API-040, API-045, API-046, API-047 |
 | SCR-031 | Xét điều kiện trả | API-069, API-071, API-087 |
-| SCR-032 | Xét duyệt đề nghị hoàn | API-088, API-089, API-092 |
+| SCR-032 | Xét duyệt đề nghị hoàn | API-088, API-089, API-092, API-112 |
 | SCR-033 | Thực hiện và tra hoàn MOCK | API-062, API-090, API-091, API-092, API-105 |
-| SCR-034 | Đối soát tiền và COD | API-097, API-098 |
+| SCR-034 | Đối soát tiền và COD | API-097, API-098, API-111 |
 | SCR-035 | Thống kê và báo cáo core | API-100 |
-| SCR-036 | Dòng nguồn của chỉ số | API-101 |
+| SCR-036 | Dòng nguồn của chỉ số | API-101, API-111 |
 | SCR-037 | Chương trình và mã core | API-093, API-094, API-095, API-096 |
 | SCR-038 | Catalogue và SKU | API-013, API-014, API-015, API-016, API-017, API-018, API-019, API-020, API-021, API-022, API-023, API-024, API-025, API-047, API-048, API-049, API-050, API-051 |
 | SCR-039 | Nhân viên và tài khoản | API-004, API-026, API-027, API-028, API-029, API-047 |
@@ -96,8 +96,8 @@ Danh sách là hỗ trợ endpoint ở mức Screen ID. API phụ assigned-custo
 
 ## Các mục còn mở trước code
 
-- API/RTM là hỗ trợ thiết kế Draft-Simulated, TC Planned, implementation Not Started/product Not Run.15direct-BRL gap paths và13coreScreen gap paths giữ thật;10core API path không có story không nối bằng suy đoán. Chốt từng gap là refinement cần sửa hay path không cần story riêng trong review gate mới, không tự tạo ID để xóa Planned.
-- FR-004 valid request có nội dung quyết định SIM-COM-01 nhưng chưa promote thành BRL canonical mới.24OQ chưa Closed; làm rõ mô phỏng chỉ phần contract, policy/adoption/full-scope/owner approval vẫn cần disposition. Không nhận mọi FR của một story đã được từng AC nghiệm thu.
+- API/RTM là hỗ trợ thiết kế Draft-Simulated, TC Planned, implementation Not Started/product Not Run.Tại snapshot P06-06 có15direct-BRL gap paths/13coreScreen gaps; P08 review bổ sung BRL-039 và [disposition core](../04-requirements-specification/CORE_GATE_BASELINE.md), hiện raw6BRL gaps gồm1core dependency/5noncore.13coreScreen/10coreAPI path hỗ trợ giữ exact link thật, không tự tạo ID để xóa Planned.
+- P08 đã promote FR-004 valid request thành BRL-039/UC015-R4 từ SIM-COM-01.24OQ chưa Closed; làm rõ mô phỏng chỉ phần contract, policy/adoption/full-scope/owner approval vẫn cần disposition. Không nhận mọi FR của một story đã được từng AC nghiệm thu.
 - Review lại68Must/acceptance roll-up và7nhóm finding của P08 theo inputs mới; target NFR là mục tiêu chưa đo. Snapshot/checker gate cũ có assumption API chưa tồn tại, cần cập nhật rồi review thực, không chạy nguyên checker cũ hoặc chỉ đổi cờ Ready.
 - Trước P09: khóa runtime/library versions, bootstrap grants/person identity, cấu hình secret/adapter/fixture, Mongo replica set, phương án single shared fence và backup trên môi trường demo. Đây là điều kiện triển khai, không cài dịch vụ trong P06-06. Sau code mới kiểm API/schema binding/authz/concurrency/replay/load/restore/SimulatedUAT.
 

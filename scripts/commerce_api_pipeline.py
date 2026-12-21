@@ -58,6 +58,9 @@ def schemas():
     s['RefundProposal']=obj(dict(sourceRequestOperationId=ref('Id'),paymentId=ref('Id'),returnCaseId=nullable(ref('Id')),amountVnd=ref('MoneyVnd'),reason=ref('Reason')))
     s['RefundStaffView']=obj(dict(id=ref('Id'),version=ref('Version'),paymentId=ref('Id'),amountVnd=ref('MoneyVnd'),captureConfirmedVnd=nullable(ref('MoneyVnd')),refundConfirmedVnd=nullable(ref('MoneyVnd')),refundPendingVnd=nullable(ref('MoneyVnd')),remainingVnd=nullable(ref('MoneyVnd')),coverage=enum('known','incomplete','unknown'),decision=enum('pending','approved','rejected'),makerUserId=ref('Id'),approverUserId=nullable(ref('Id')),independence=enum('verified','not_verified','unknown'),sourceState=enum('not_sent','pending','confirmed','failed','unknown'),internalState=enum('requested','reserved','posted','posting_unknown','released','rejected'),budgetBucket=enum('none','pending','confirmed'),economicIntentRef=nullable(ref('Id'))))
     s['RefundDecisionRequest']=obj(dict(decision=enum('approved','rejected'),reason=ref('Reason')))
+    s['StaffRefundRequestView']=obj(dict(id=ref('Id'),version=ref('Version'),orderId=ref('Id'),returnCaseId=nullable(ref('Id')),paymentId=ref('Id'),amountVnd=ref('MoneyVnd'),reason=ref('Reason'),state=enum('requested','approved','executing','succeeded','rejected','unknown','needs_review'),recordedAt=ref('Time')))
+    s['ReconciliationLine']=obj(dict(sourceEventId=ref('Id'),economicRef=text(120),kind=enum('capture','refund','cod_collected','cod_settled','fee'),grossVnd=nullable(ref('MoneyVnd')),feeVnd=nullable(ref('MoneyVnd')),netVnd=nullable(ref('SignedMoneyVnd')),sourceState=enum('confirmed','failed','unknown'),postingState=enum('pending','posted','posting_unknown','reconciliation_required'),occurredAt=nullable(ref('Time')),recordedAt=ref('Time')))
+    s['MoneyReconciliationView']=obj(dict(id=ref('Id'),version=ref('Version'),paymentId=ref('Id'),orderId=ref('Id'),asOf=ref('Time'),coverage=enum('known','incomplete','unknown'),lines=array(ref('ReconciliationLine'),50),nextCursor=nullable(text(2048)),missing=array(text(200),20)))
     s['DisputeRequest']=obj(dict(claim=ref('Reason'),evidenceRefs=array(text(120),10)))
     s['DisputeView']=obj(dict(id=ref('Id'),version=ref('Version'),orderId=ref('Id'),claim=text(500),carrierClaim=nullable(text(500)),state=enum('requested','executing','needs_review','succeeded','unknown'),publicConclusion=nullable(text(500)),occurredAt=nullable(ref('Time')),recordedAt=ref('Time')))
     s['InvestigationRequest']=obj(dict(finding=ref('Reason'),evidenceRefs=array(text(120),10,1)))
@@ -98,6 +101,7 @@ def schemas():
         s[name+'Response']=obj(dict(data=ref(name),meta=ref('Meta')))
     for name in ['CommerceOrderView','WorkItem','RequestView','PromotionView','ReportSourceView','AuditView']:
         s[name+'Page']=obj(dict(data=obj(dict(items=array(ref(name),50),nextCursor=nullable(text(2048)))),meta=ref('Meta')))
+    for name in ['StaffRefundRequestView','MoneyReconciliationView']:s[name+'Response']=obj(dict(data=ref(name),meta=ref('Meta')))
     return s
 
 def operations():
@@ -160,11 +164,14 @@ def operations():
     add('quoteAssignedRequest','post','/ops/purchase-requests/{requestId}/quotes','Quote từ request đã đủ SKU/contact; không reserve','price.preview,request.update_assigned','QuoteRequest','QuoteViewResponse','US-023,US-025','SCR-019','purchaseRequests,products,skus,promotions,inventory,policies,operations',kind='cart',precondition='request')
     add('quoteOrderAmendment','post','/ops/orders/{orderId}/amendment-quotes','ManagerC đề nghị revision, không sửa đơn gốc','price.preview,order.change_fields','StaffQuoteRequest','QuoteViewResponse','US-026','SCR-021','orders,products,skus,inventory,promotions,policies,operations',kind='cart',precondition='order')
     add('quotePosSale','post','/ops/pos/quotes','Quote POS pickup/cash, không cần cart Customer','price.preview,order.create','StaffQuoteRequest','QuoteViewResponse','US-038','SCR-023','products,skus,inventory,promotions,policies,operations',kind='cart')
+    add('readMoneyReconciliation','get','/ops/money-reconciliations/{operationId}','Đọc chi tiết nguồn gross/fee/net theo asOf, không ghi ledger','money.reconcile,cod.record_evidence,report.view_drilldown',None,'MoneyReconciliationViewResponse','US-037,US-039','SCR-034,SCR-036','operations,moneyEvents,payments,orders')
+    add('readStaffRefundRequest','get','/ops/refund-requests/{operationId}','Staff đọc số/lý do đề nghị gốc trước tạo proposal','refund.request',None,'StaffRefundRequestViewResponse','US-031','SCR-016,SCR-032','operations,returnCases,orders,payments')
+    for o in rows[-2:]:o['part']='P08-01-r2'
     return rows
 
 def extend(doc,foundation_ops):
     extra=operations();assert not (doc['components']['schemas'].keys() & schemas().keys())
-    doc['components']['schemas'].update(schemas());doc['info']['version']='0.2.0-P06-06';doc['info']['title']='MODEVA core API — foundation and commerce';doc['info']['description']='MÔ PHỎNG / design contract only; foundation API001…055 preserved, commerce from API056. No application, HTTP API or MongoDB execution.';doc['x-part']='P06-05/P06-06'
+    doc['components']['schemas'].update(schemas());doc['info']['version']='0.3.0-SIM-GATE-1';doc['info']['title']='MODEVA core API — foundation and commerce';doc['info']['description']='MÔ PHỎNG / design contract only; foundation API001…055 preserved, commerce from API056; gate review adds two missing scoped read contracts API111/112. No application, HTTP API or MongoDB execution.';doc['x-part']='P06-05/P06-06/P08-01-r2'
     schemes=doc['components']['securitySchemes'];schemes.update(guestCartCookie={'type':'apiKey','in':'cookie','name':'__Host-modeva_cart','description':'Cart-only context, not order proof; library envelope and DB context required.'},guestOrderCookie={'type':'apiKey','in':'cookie','name':'__Host-modeva_guest','description':'24h order context minted only after eligible checkout, not email/ID proof.'},mockAdapterBearer={'type':'http','scheme':'bearer','description':'Server-only demo adapter credential; not a user role, never shipped to browser or logged.'})
     for o in extra:
         write=o['method']!='get';params=[]
@@ -174,6 +181,7 @@ def extend(doc,foundation_ops):
             params.append({'$ref':'#/components/parameters/Idempotency-Key'})
             if o['precondition']:params.append({'$ref':'#/components/parameters/If-Match'})
         if o['response'].endswith('Page'):params += [{'$ref':'#/components/parameters/'+p} for p in ['limit','cursor']]
+        if o['operationId']=='readMoneyReconciliation':params += [dict(name='asOf',**{'in':'query'},required=True,schema=ref('Time')),{'$ref':'#/components/parameters/limit'},{'$ref':'#/components/parameters/cursor'}]
         if o['operationId'] in ['getScopedCoreReport','drillDownReportSources']:
             for name,sch,required in [('start',ref('Time'),True),('end',ref('Time'),True),('asOf',ref('Time'),True),('stockAt',ref('Time'),False),('channel',enum('all','web','pos','social_manual'),True),('definitionVersion',enum('SIM-COM-1'),True),('skuId',ref('Id'),False),('campaignId',ref('Id'),False)]:params.append(dict(name=name,**{'in':'query'},required=required,schema=sch))
         security=[{'sessionCookie':[]}]
@@ -195,13 +203,15 @@ def extend(doc,foundation_ops):
         if o['operationId']=='getAssignedRequest':auth['allOf']=o['actions']
         if o['operationId'] in ['prepareStaffRefundProposal','getScopedRefundWork']:auth['guard']='Staff-only. Manager with current refund.approve/execute C and scope gets budget; assigned Sales maker may create/read own proposal metadata only: C/Rf/P/remaining=null (not available to role), no other proposals; Customer/Guest denied this ops route.'
         if o['operationId']=='getScopedDispute':auth['guard']='Own customer/order proof or assigned Sales/authorized Manager dispute work only; Warehouse denied claim DTO; redact contact/private evidence in both claims.'
+        if o['operationId']=='readStaffRefundRequest':auth['guard']='Staff-only: Sales assigned intake/maker or Manager scoped refund work; current refund.request and order/case assignment required. Customer/Guest denied ops route; amount/reason from allowlisted stored request, no raw inputSnapshot/proof.'
+        if o['operationId']=='readMoneyReconciliation':auth['guard']='Same current source-specific COD/reconcile authority or report scope. Sales delegated COD only assigned evidence; Sales report C only assigned POS and never whole-shop/COD via report grant. Manager scoped shop. Admin default business C absent; Warehouse/Customer/Guest denied. recordedAt<=asOf, keep unknown; cursor bound to scope/asOf.'
         if o['operationId'] in ['quoteAssignedRequest','quoteOrderAmendment','quotePosSale']:auth['allOf']=o['actions']
         if o['operationId']=='quoteOrderAmendment':auth['guard']='Store Manager explicit C for commercial amendment only; before recognition/handoff/may-left; quote bound to current order/version. Admin C not provisioned by default.'
         if o['operationId'] in ['getScopedCoreReport','drillDownReportSources']:auth['guard']='Manager allowed shop scope; Sales only delegated assigned POS sources, channel=pos; RPT-08 raw stock denied Sales; Admin C absent by default. Identical filter and scope for report and drilldown.'
         if o['operationId']=='listOwnOrders':auth['guard']='Only current account-owned orders or current guest order proof; never staff work orders. Staff uses /ops/orders.'
         if o['mode']=='mock-adapter':auth={'policy':'SIM-COM-06','execution':'external_mock','applicationRoles':[],'guard':'Adapter bearer audience/sourceKind AND server-known scenario/intent/economic source, then source/posting/order fence. No actor chosen by body.'}
         op=dict(operationId=o['operationId'],summary=o['summary'],description='SIM-COM-1 design only. See TRANSACTION_API_GUIDE.md. Strict unknown-field/query rejection, source/policy guards and idempotency; no request flag grants authority.',tags=['Trusted mock adapter' if o['mode']=='mock-adapter' else 'Core commerce'],security=security,parameters=params,responses=responses)
-        op.update({'x-api-id':o['id'],'x-part':'P06-06','x-capabilities':o['actions'],'x-authorization':auth,'x-access-mode':o['mode'],'x-trace':{k:o[k] for k in ['uc','fr','ac','screens']},'x-mongo-collections':o['collections'],'x-design-status':'Draft-Simulated','x-operation-kind':o['kind'],'x-if-match-resource':o['precondition'],'x-idempotency':{'required':write,'registryKind':o['kind'],'sameKeyDifferentInput':'409','replayAfterCurrentAuthorization':True}})
+        op.update({'x-api-id':o['id'],'x-part':o['part'],'x-capabilities':o['actions'],'x-authorization':auth,'x-access-mode':o['mode'],'x-trace':{k:o[k] for k in ['uc','fr','ac','screens']},'x-mongo-collections':o['collections'],'x-design-status':'Draft-Simulated','x-operation-kind':o['kind'],'x-if-match-resource':o['precondition'],'x-idempotency':{'required':write,'registryKind':o['kind'],'sameKeyDifferentInput':'409','replayAfterCurrentAuthorization':True}})
         if o['mode']=='mock-adapter':op['x-demo-only']=True
         if o['mode']=='mock-adapter':op['x-client-callable']=False
         if o['operationId'] in ['getScopedCoreReport','drillDownReportSources']:

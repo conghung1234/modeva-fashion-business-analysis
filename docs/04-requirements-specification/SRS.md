@@ -113,7 +113,7 @@ Danh mục normative lấy trực tiếp CSV; FRD phân rã hành vi/biên/kiể
 
 ## 15 NFR và tiêu chí đo/xác minh dự kiến
 
-Mỗi mục nêu đại lượng/đối chứng/kết quả mong đợi và điểm chưa đủ để kết luận đạt. Mức0 vi phạm dưới đây là invariant trực tiếp của yêu cầu, không SLA hiệu năng tự đặt. NFR-010/011 có phương pháp đo nhưng **ngưỡng nghiệm thu vẫn Blocked bởi OQ-021/022**, không giả đã test hoặc đủ baseline. Mọi phép kiểm sản phẩm Not Run.
+Mỗi mục nêu đại lượng/đối chứng/kết quả mong đợi và điểm chưa đủ để kết luận đạt. Mức0 vi phạm dưới đây là invariant trực tiếp của yêu cầu, không SLA hiệu năng tự đặt. NFR-010/011 nay có target demo theo SIM-COM-12; các unresolved dưới đây ghi rõ overlay hiện hành. Chưa đo tải/restore hoặc có SLA production. Mọi phép kiểm sản phẩm Not Run.
 
 <a id="nfr-001"></a>
 ### NFR-001 — Kiểm quyền server và sở hữu đối tượng
@@ -132,7 +132,7 @@ Mỗi mục nêu đại lượng/đối chứng/kết quả mong đợi và đi�
 
 **Phương pháp/bằng chứng tương lai:** Gửi yêu cầu trực tiếp bỏ qua UI, đổi object/role/version, quyền bị thu giữa phiên; đối chiếu audit và dữ liệu trước-sau, không dùng account kỹ thuật làm business approval.
 
-**Tham số/chính sách chưa chốt:** Capability/matrix/hạn mức và người duyệt còn OQ-006; policy chưa duyệt giữ conditional/deny, không nâng Proposed thành grant production.
+**Tham số/chính sách chưa chốt:** Demo baseline mô phỏng: SIM-FND-05 + SIM-COM-11: C-authority/grants và scopes; role kỹ thuật không business. OQ nguồn giữ lịch sử/chưa có business sign-off; kết quả sản phẩm Not Run.
 
 **OQ trực tiếp:** OQ-006. **Test Result:** Not Run; review tài liệu không là Passed sản phẩm.
 
@@ -153,7 +153,7 @@ Mỗi mục nêu đại lượng/đối chứng/kết quả mong đợi và đi�
 
 **Phương pháp/bằng chứng tương lai:** Thực hiện thao tác mẫu mỗi nhóm và thất bại/deny, kiểm log với nguồn và before-after; rà lọc dữ liệu thay vì dump nguyên request/credential.
 
-**Tham số/chính sách chưa chốt:** Retention/phạm vi đọc/mức che dữ liệu và ma trận còn OQ-006, chưa ấn định thời gian giữ hoặc lưu mọi field thô.
+**Tham số/chính sách chưa chốt:** Demo baseline mô phỏng: SIM-COM-11: audit nghiệp vụ90ngày, auth7ngày; chưa purge nghĩa vụ pending. OQ nguồn giữ lịch sử/chưa có business sign-off; kết quả sản phẩm Not Run.
 
 **OQ trực tiếp:** OQ-006. **Test Result:** Not Run; review tài liệu không là Passed sản phẩm.
 
@@ -174,7 +174,7 @@ Mỗi mục nêu đại lượng/đối chứng/kết quả mong đợi và đi�
 
 **Phương pháp/bằng chứng tương lai:** Lập fault points trước/sau mỗi bước ghi, timeout/late source, đối chiếu từng component và tác động bù theo căn cứ; cơ chế transaction/outbox cụ thể ở thiết kế.
 
-**Tham số/chính sách chưa chốt:** TTL/policy giá/quota/money/refund và ranh giới xử lý nguồn ngoài còn OQ-001/004/019; chưa chọn implementation bằng mô tả này.
+**Tham số/chính sách chưa chốt:** Demo baseline mô phỏng: SIM-COM-03/06/09 + Mongo fence/atomic boundary. OQ nguồn giữ lịch sử/chưa có business sign-off; kết quả sản phẩm Not Run.
 
 **OQ trực tiếp:** OQ-001;OQ-004;OQ-019. **Test Result:** Not Run; review tài liệu không là Passed sản phẩm.
 
@@ -195,7 +195,7 @@ Mỗi mục nêu đại lượng/đối chứng/kết quả mong đợi và đi�
 
 **Phương pháp/bằng chứng tương lai:** Replay trước/sau ACK/mất ACK và cùng key khác nội dung, tách người dùng retry với hai ý định thực; so journal/ledger/counters trước-sau.
 
-**Tham số/chính sách chưa chốt:** Phạm vi key/retention/late event và mốc liên quan OQ-014/019; cơ chế sinh/lưu key theo thiết kế, không áp ví dụ như format API đã chốt.
+**Tham số/chính sách chưa chốt:** Demo baseline mô phỏng: SIM-FND-07/08 và SIM-COM-06/09: key/version/current authorization/lookup gốc; chưa rõ giữ intent/P. OQ nguồn giữ lịch sử/chưa có business sign-off; kết quả sản phẩm Not Run.
 
 **OQ trực tiếp:** OQ-014;OQ-019. **Test Result:** Not Run; review tài liệu không là Passed sản phẩm.
 
@@ -216,7 +216,7 @@ Mỗi mục nêu đại lượng/đối chứng/kết quả mong đợi và đi�
 
 **Phương pháp/bằng chứng tương lai:** Dựng fixture chiếc/lượt cuối, đồng bộ điểm tranh chấp khi có sản phẩm; kiểm lịch sử và bất định, không lấy sequential walkthrough làm concurrency test.
 
-**Tham số/chính sách chưa chốt:** Điểm chốt/TTL/cách khôi phục và rule giá còn OQ-001/004; chưa có số tải/latency ngầm trong tiêu chí invariant.
+**Tham số/chính sách chưa chốt:** Demo baseline mô phỏng: SIM-COM-03/07 + Q≥R/quota guards, không ưu tiên quầy. OQ nguồn giữ lịch sử/chưa có business sign-off; kết quả sản phẩm Not Run.
 
 **OQ trực tiếp:** OQ-001;OQ-004. **Test Result:** Not Run; review tài liệu không là Passed sản phẩm.
 
@@ -237,7 +237,7 @@ Mỗi mục nêu đại lượng/đối chứng/kết quả mong đợi và đi�
 
 **Phương pháp/bằng chứng tương lai:** Rà quyền field/object, cấu hình mẫu và log đã lọc, khởi tạo/đăng xuất/thu hồi quyền theo thiết kế; dùng dữ liệu SIM, không tấn công hay phân tích nền tảng mật mã.
 
-**Tham số/chính sách chưa chốt:** Retention/ẩn-xóa/liên kết Guest/khách cần OQ-006/018; lựa chọn thư viện/phiên bản ở phần thiết kế, chưa xác minh triển khai bảo mật.
+**Tham số/chính sách chưa chốt:** Demo baseline mô phỏng: SIM-FND-01…05/09 và SIM-COM-01/11: identity/session/library/Guest proof/masks; không link theo contact. OQ nguồn giữ lịch sử/chưa có business sign-off; kết quả sản phẩm Not Run.
 
 **OQ trực tiếp:** OQ-006;OQ-018. **Test Result:** Not Run; review tài liệu không là Passed sản phẩm.
 
@@ -258,7 +258,7 @@ Mỗi mục nêu đại lượng/đối chứng/kết quả mong đợi và đi�
 
 **Phương pháp/bằng chứng tương lai:** Gửi dữ liệu thiếu/sai kiểu/boundary/quan hệ/bản, UI bypass và input tiếng Việt; kiểm dữ liệu gốc không bị đổi khi fail.
 
-**Tham số/chính sách chưa chốt:** Max length/đơn vị/rounding/valid request và quyền sửa OQ-002/003/004 chưa chốt; không tự điền giới hạn ký tự để giả đủ.
+**Tham số/chính sách chưa chốt:** Demo baseline mô phỏng: SIM-FND-06 + SIM-COM-01/02 + BRL-039: bounds/valid request/rounding. OQ nguồn giữ lịch sử/chưa có business sign-off; kết quả sản phẩm Not Run.
 
 **OQ trực tiếp:** OQ-002;OQ-003;OQ-004. **Test Result:** Not Run; review tài liệu không là Passed sản phẩm.
 
@@ -279,7 +279,7 @@ Mỗi mục nêu đại lượng/đối chứng/kết quả mong đợi và đi�
 
 **Phương pháp/bằng chứng tương lai:** Thử tác vụ và keyboard/focus/nhãn trên ma trận thiết bị/viewport sau thiết kế Phase7, ghi issue/evidence; không suy usability đạt từ persona/ảnh đẹp.
 
-**Tham số/chính sách chưa chốt:** OQ-015 và Phase7 chốt viewport/bộ tác vụ/accessibility, chưa chứng nhận WCAG hoặc tự đặt ngưỡng thời gian tác vụ.
+**Tham số/chính sách chưa chốt:** Demo baseline mô phỏng: Design System +44Screen IDs; viewport320/390/768/1024/1440, keyboard/validation/unknown/focus; không fullWCAG claim. OQ nguồn giữ lịch sử/chưa có business sign-off; kết quả sản phẩm Not Run.
 
 **OQ trực tiếp:** OQ-015. **Test Result:** Not Run; review tài liệu không là Passed sản phẩm.
 
@@ -300,7 +300,7 @@ Mỗi mục nêu đại lượng/đối chứng/kết quả mong đợi và đi�
 
 **Phương pháp/bằng chứng tương lai:** Mất kết nối trước gửi/sau ghi/trước ACK, nguồn đến muộn/trái thứ tự; đối chiếu state từng phần và hướng reconcile, cùng operation gốc.
 
-**Tham số/chính sách chưa chốt:** TTL/late outcome/policy retry OQ-014/019, chưa quy định số lần retry/backoff hoặc bảo đảm phục hồi trong số giây tùy ý.
+**Tham số/chính sách chưa chốt:** Demo baseline mô phỏng: SIM-COM-03/06/09: unknown không coi failed/0; lookup cũ, không retry effect mù. OQ nguồn giữ lịch sử/chưa có business sign-off; kết quả sản phẩm Not Run.
 
 **OQ trực tiếp:** OQ-014;OQ-019. **Test Result:** Not Run; review tài liệu không là Passed sản phẩm.
 
@@ -317,11 +317,11 @@ Mỗi mục nêu đại lượng/đối chứng/kết quả mong đợi và đi�
 
 **Đại lượng/mẫu số:** Latency từng tác vụ/percentile; số mẫu/lỗi/request/phiên, warm-up/cache và cấu hình/dataset/network được ghi; page size có giới hạn và không tải toàn bộ vào một trang.
 
-**Kết quả mong đợi:** Phân trang bắt buộc. Chỉ được kết luận đạt ngưỡng response/error khi workload/percentile/ngưỡng có nguồn được chốt; hiện acceptance định lượng Blocked bởi OQ-021, không dùng cảm nhận nhanh.
+**Kết quả mong đợi:** Target SIM-COM-12 cho240SKU/300orders/50profiles/5staff, profile4vCPU/8GB,10clients, ít nhất1000requests; warmup60s/measure300s. p95 successful read≤800ms/checkout≤1500ms/report≤2000ms,5xx≤1% từng nhóm; expected4xx riêng, không success=N/A/Blocked. Phân trang20/max50; ghi workload/versions/network/throughput thật; chưa đo.
 
 **Phương pháp/bằng chứng tương lai:** Sau có sản phẩm, đo tra SKU/checkout/report bằng harness và dataset/cấu hình/policy đã duyệt, lưu raw samples/aggregation; không chạy benchmark giả trên Markdown.
 
-**Tham số/chính sách chưa chốt:** OQ-021 còn Open: số đồng thời/dataset/page cap/percentile/warm-up/mục tiêu latency/error chưa có giá trị. Đây là hợp đồng đo, chưa SLA hoặc Passed hiệu năng.
+**Tham số/chính sách chưa chốt:** Demo baseline mô phỏng: SIM-COM-12: dataset/tài nguyên/window/p95/error budget demo đã chọn; chưa benchmark. OQ nguồn giữ lịch sử/chưa có business sign-off; kết quả sản phẩm Not Run.
 
 **OQ trực tiếp:** OQ-021. **Test Result:** Not Run; review tài liệu không là Passed sản phẩm.
 
@@ -338,11 +338,11 @@ Mỗi mục nêu đại lượng/đối chứng/kết quả mong đợi và đi�
 
 **Đại lượng/mẫu số:** RPO bằng độ lệch mốc dữ liệu phục hồi so điểm sự cố; RTO từ bắt đầu phục hồi đến đủ điều kiện dùng; số count/link/invariant sai sau restore.
 
-**Kết quả mong đợi:** Phải restore thử và so count/quan hệ/invariant/nguồn, không coi có file backup là khôi phục được. Ngưỡng RPO/RTO/retention acceptance vẫn Blocked bởi OQ-022.
+**Kết quả mong đợi:** Target demo SIM-COM-12: backup daily và trước seed/migration, RPO24h/RTO60phút,7dailycopies. Restore isolated replica set, so counts/references/Q≥R/budget/ledger/source/policy/assets/config; secret backup có quyền riêng khôngGit. Ưu tiên quiesced dump/restore, ghi thời gian/kết quả thật sau code; chưa backup/restore.
 
 **Phương pháp/bằng chứng tương lai:** Khi được giao triển khai, lập backup/runbook/quyền, restore isolated và kiểm balances/journals/order-money/quota, lưu timestamp/evidence không chứa secret.
 
-**Tham số/chính sách chưa chốt:** OQ-022 còn Open: mục tiêu/phạm vi/retention/quyền/tần suất/chính sách key/config chưa chốt; chưa hạ rủi ro hoặc hứa SLA production.
+**Tham số/chính sách chưa chốt:** Demo baseline mô phỏng: SIM-COM-12: RPO24h/RTO60phút/7dailycopies và scope restore đã chọn; chưa backup/restore. OQ nguồn giữ lịch sử/chưa có business sign-off; kết quả sản phẩm Not Run.
 
 **OQ trực tiếp:** OQ-022. **Test Result:** Not Run; review tài liệu không là Passed sản phẩm.
 
@@ -363,7 +363,7 @@ Mỗi mục nêu đại lượng/đối chứng/kết quả mong đợi và đi�
 
 **Phương pháp/bằng chứng tương lai:** Roundtrip input/lưu/đọc/xuất khi có ứng dụng, số tiền biên và khác kỳ/as-of; so dữ liệu logic với hiển thị, không tự chọn SQL type hoặc timezone tại SRS.
 
-**Tham số/chính sách chưa chốt:** OQ-004/011 giữ rule rounding/fees/timezone/cut-off còn thiếu, chưa tự đặt scale/thuế để đủ tiêu chí.
+**Tham số/chính sách chưa chốt:** Demo baseline mô phỏng: SIM-COM-02/10 và MoneyVnd/SignedMoneyVnd: integer, snapshot, UTC/Asia_Ho_Chi_Minh, kỳ half-open; không thuế/pháp định. OQ nguồn giữ lịch sử/chưa có business sign-off; kết quả sản phẩm Not Run.
 
 **OQ trực tiếp:** OQ-004;OQ-011. **Test Result:** Not Run; review tài liệu không là Passed sản phẩm.
 
@@ -384,7 +384,7 @@ Mỗi mục nêu đại lượng/đối chứng/kết quả mong đợi và đi�
 
 **Phương pháp/bằng chứng tương lai:** Khi đến phần dev/deploy, dựng clean environment và thực hiện theo hướng dẫn, chạy quy trình seed an toàn/kiểm liên kết; ghi build/version/log phù hợp.
 
-**Tham số/chính sách chưa chốt:** Hiện chưa implementation/environment application; không OQ trực tiếp không có nghĩa đã nghiệm thu. Chi tiết stack/config/migration thiết kế sau, dữ liệu demo đầy đủ vẫn TR-001.
+**Tham số/chính sách chưa chốt:** Demo baseline mô phỏng: Một Next.js/Node/Mongo replica set; checklist setup/migration/runbook và test sau implementation. OQ nguồn giữ lịch sử/chưa có business sign-off; kết quả sản phẩm Not Run.
 
 **OQ trực tiếp:** None. **Test Result:** Not Run; review tài liệu không là Passed sản phẩm.
 
@@ -405,7 +405,7 @@ Mỗi mục nêu đại lượng/đối chứng/kết quả mong đợi và đi�
 
 **Phương pháp/bằng chứng tương lai:** Rà inventory asset/credits theo từng file/mẫu và luồng ngừng hiển thị khi nguồn không đạt, giữ lịch sử quan hệ nội bộ; không tải ảnh hãng thiếu quyền.
 
-**Tham số/chính sách chưa chốt:** OQ-017 chốt nguồn/normalization/size guide; loại license/quyền cụ thể cần evidence khi có asset, hiện không mạo nhận quyền ảnh thật.
+**Tham số/chính sách chưa chốt:** Demo baseline mô phỏng: Registry asset có quyền, size guide mẫu/đơn vị; placeholder/AI ghi nhãn; OQ017 không trở thành xác nhận hãng thật. OQ nguồn giữ lịch sử/chưa có business sign-off; kết quả sản phẩm Not Run.
 
 **OQ trực tiếp:** OQ-017. **Test Result:** Not Run; review tài liệu không là Passed sản phẩm.
 
@@ -426,7 +426,7 @@ Mỗi mục nêu đại lượng/đối chứng/kết quả mong đợi và đi�
 
 **Phương pháp/bằng chứng tương lai:** Fixture gross350k/phí25k/net325k, hoàn khác kỳ,2 dòng×2 khoản thu, sự kiện muộn; mở exporter thực khi được giao, so file và report cùng filter và quyền.
 
-**Tham số/chính sách chưa chốt:** OQ-005 và quyền/cut-off liên quan chưa chốt định nghĩa số; exporter/chart full scope vẫn được đặc tả, chưa chạy Excel/report tests.
+**Tham số/chính sách chưa chốt:** Demo baseline mô phỏng: SIM-COM-10 +10metrics/P05 formulas: aggregate đúng grain/cùng scope/kỳ/asOf/definition; full export ngoài core. OQ nguồn giữ lịch sử/chưa có business sign-off; kết quả sản phẩm Not Run.
 
 **OQ trực tiếp:** OQ-005. **Test Result:** Not Run; review tài liệu không là Passed sản phẩm.
 
@@ -440,4 +440,4 @@ TR-001 fullscope vẫn đủ60 sản phẩm/8 danh mục/200 SKU (kịch bản~2
 
 Các đoạn Planned/chưa thực hiện trong phạm vi P04-01/02 phía trên là **snapshot khi lập tài liệu**, không phủ nhận những phần được bổ sung sau đó. Đã có [catalogue BRL](BUSINESS_RULES_CATALOGUE.md), [27 UC](use-cases/README.md), [stories/AC](user-stories/README.md), [RTM/Excel](RTM.md) và [refinement/reporting Phase5](../05-business-rules/REPORTING_METRICS.md).
 
-[Business Rules Review P05-04](../05-business-rules/BUSINESS_RULES_REVIEW.md) đối chiếu các tầng và ghi cách xử lý gap/policy còn mở. Định nghĩa số là Proposed có grain/kỳ/as-of/coverage, không tự chọn Delivered thành doanh thu hoặc đổi requirement/release. Đây là đầu vào thiết kế có điều kiện; Screen/API/TC/implementation, baseline và gate8 vẫn chưa hoàn thành. Không coi tài liệu hay fixture là sản phẩm đã chạy.
+[Business Rules Review P05-04](../05-business-rules/BUSINESS_RULES_REVIEW.md) đối chiếu các tầng và ghi cách xử lý gap/policy còn mở. Định nghĩa số là Proposed có grain/kỳ/as-of/coverage, không tự chọn Delivered thành doanh thu hoặc đổi requirement/release. Đây là snapshot đầu vào thiết kế P05-04. Hiện đã có [SIM-FND-1](../06-system-design/FOUNDATION_DECISIONS.md), [SIM-COM-1](../06-system-design/COMMERCE_DECISIONS.md), [OpenAPI](../06-system-design/api/openapi.yaml) và [gate review hiện hành](REQUIREMENTS_REVIEW.md). Quyết định mới chốt demo recognition/targets có version, không hồi tính fixture lịch sử; trạng thái triển khai/gate theo báo cáo mới. Không coi tài liệu hay fixture là sản phẩm đã chạy.

@@ -6,7 +6,7 @@
 | Phần / quyết định | P06-06 / SIM-COM-1, bổ sung SIM-FND-1 |
 | Trạng thái | Contract-Draft-Simulated; chưa code ứng dụng, API/DB/product tests Not Run |
 
-[OpenAPI](api/openapi.yaml) là view từ hai generator foundation/commerce. API-001…055 giữ nguyên; API-056…110 bổ sung giao dịch. [Registry/trace](API_TRACEABILITY.md), [12 quyết định](COMMERCE_DECISIONS.md), [review thiết kế](SYSTEM_DESIGN_REVIEW.md). Giữ core một shop, Next.js/Node/MongoDB; không thêm service hoặc workflow full ngoài scope.
+[OpenAPI](api/openapi.yaml) là view từ hai generator foundation/commerce. API-001…055 giữ nguyên; API-056…110 bổ sung giao dịch; review gate thêm API-111/112 cho hai read DTO còn thiếu. [Registry/trace](API_TRACEABILITY.md), [12 quyết định](COMMERCE_DECISIONS.md), [review thiết kế](SYSTEM_DESIGN_REVIEW.md). Giữ core một shop, Next.js/Node/MongoDB; không thêm service hoặc workflow full ngoài scope.
 
 ## Hợp đồng chung
 
@@ -76,3 +76,9 @@ Manager W theo shop; Sales C chỉ POS được giao, channel=pos, không nguyê
 ## Bàn giao
 
 Targets mô phỏng/backup/restore tại SIM-COM-12, chưa benchmark hoặc backup thực. [System Design Review](SYSTEM_DESIGN_REVIEW.md) nối15loại sơ đồ,44Screen IDs và các điểm cần áp dụng khi code. Dừng sau P06-06; tiếp review lại P08-01 với contract mới và trace gaps thật, rồi mới phần code được giao. Không xóa tài liệu hoặc TC giả để đổi trạng thái gate.
+
+## Refinement P08-01 — hai read DTO cần cho màn đã có
+
+API-111 đọc chi tiết đối soát: gross/fee/net và nguồn/posting/mốc, coverage, asOf và cursor theo cùng scope; không cộng cả gross+net như hai khoản thu. Lấy từ các moneyEvents/operations.reconcileLines có nguồn; cùng settlement chỉ một economicRef, phí là thành phần không cộng lặp ở capture/settlement. Chưa có source không tự lấy staff annotation làm confirmed. Dòng quá50 được phân trang; nguồn đến sau asOf không rò vào snapshot cũ.
+
+API-112 cho staff đúng phần việc đọc amount/reason của refund-request operation trước lập proposal; không expose raw inputSnapshot hoặc proof. Customer/Guest không gọi route ops, vẫn xem status riêng. Hai contract này bổ sung thiếu sót đọc của SCR-016/032/034/036, không thêm chức năng hoặc màn hình. DTO derived; không thêm field/collection/grant. Chưa có API runtime.

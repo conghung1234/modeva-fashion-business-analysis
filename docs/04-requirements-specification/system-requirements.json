@@ -1,6 +1,6 @@
 {
   "evidence_type": "Simulated",
-  "version": "0.1",
+  "version": "0.2-SIM-GATE-1",
   "authored_date": "2026-12-20",
   "roles": [
     "Admin",
@@ -27,7 +27,7 @@
       "measure": "Số thao tác trái quyền làm lộ/đổi dữ liệu; số ô role×action×object-scope đã kiểm trên toàn ô cần kiểm sau baseline matrix.",
       "expected": "0 truy cập/tác động trái quyền trong tập kiểm; action chưa có grant/policy rõ mặc định từ chối. Customer đổi object ID không đọc đơn người khác; không chỉ ẩn nút.",
       "method": "Gửi yêu cầu trực tiếp bỏ qua UI, đổi object/role/version, quyền bị thu giữa phiên; đối chiếu audit và dữ liệu trước-sau, không dùng account kỹ thuật làm business approval.",
-      "unresolved": "Capability/matrix/hạn mức và người duyệt còn OQ-006; policy chưa duyệt giữ conditional/deny, không nâng Proposed thành grant production."
+      "unresolved": "Demo baseline mô phỏng: SIM-FND-05 + SIM-COM-11: C-authority/grants và scopes; role kỹ thuật không business. OQ nguồn giữ lịch sử/chưa có business sign-off; kết quả sản phẩm Not Run."
     },
     {
       "id": "NFR-002",
@@ -44,7 +44,7 @@
       "measure": "Nhóm thao tác nhạy cảm có audit đủ actor/nguồn/trước-sau/lý do/kết quả trên toàn nhóm được liệt kê; số bản ghi chứa secret/PII thật.",
       "expected": "Từng tác động đã xác nhận truy được về nguồn/actor/mốc/bản; từ chối có dấu vết phù hợp;0 secret/verifier/token trong log. Không sửa/xóa audit để làm đẹp kết quả.",
       "method": "Thực hiện thao tác mẫu mỗi nhóm và thất bại/deny, kiểm log với nguồn và before-after; rà lọc dữ liệu thay vì dump nguyên request/credential.",
-      "unresolved": "Retention/phạm vi đọc/mức che dữ liệu và ma trận còn OQ-006, chưa ấn định thời gian giữ hoặc lưu mọi field thô."
+      "unresolved": "Demo baseline mô phỏng: SIM-COM-11: audit nghiệp vụ90ngày, auth7ngày; chưa purge nghĩa vụ pending. OQ nguồn giữ lịch sử/chưa có business sign-off; kết quả sản phẩm Not Run."
     },
     {
       "id": "NFR-003",
@@ -59,7 +59,7 @@
       "measure": "Số cam kết bị ghi dở không có recovery/compensation được theo dõi; sai lệch giữa các phần của cùng operation/version.",
       "expected": "Không báo hoàn tất khi chưa đủ tác động; invariant đơn-SKU-quota giữ ở ranh giới nội bộ. Qua biên ngoài giữ ý định/nguồn và đường bù/đối soát, không giả atomic với giao vật lý.",
       "method": "Lập fault points trước/sau mỗi bước ghi, timeout/late source, đối chiếu từng component và tác động bù theo căn cứ; cơ chế transaction/outbox cụ thể ở thiết kế.",
-      "unresolved": "TTL/policy giá/quota/money/refund và ranh giới xử lý nguồn ngoài còn OQ-001/004/019; chưa chọn implementation bằng mô tả này."
+      "unresolved": "Demo baseline mô phỏng: SIM-COM-03/06/09 + Mongo fence/atomic boundary. OQ nguồn giữ lịch sử/chưa có business sign-off; kết quả sản phẩm Not Run."
     },
     {
       "id": "NFR-004",
@@ -77,7 +77,7 @@
       "measure": "Số hiệu ứng mới khi replay cùng việc đã rõ; số distinct operation/event bị gộp nhầm.",
       "expected": "0 đơn/R/lượt/thu/hoàn/nhập/xuất mới do replay đã rõ; hai khoản thật khác ID dù bằng tiền vẫn giữ. Trùng key khác payload phải kiểm xung đột, không trả thành công giả.",
       "method": "Replay trước/sau ACK/mất ACK và cùng key khác nội dung, tách người dùng retry với hai ý định thực; so journal/ledger/counters trước-sau.",
-      "unresolved": "Phạm vi key/retention/late event và mốc liên quan OQ-014/019; cơ chế sinh/lưu key theo thiết kế, không áp ví dụ như format API đã chốt."
+      "unresolved": "Demo baseline mô phỏng: SIM-FND-07/08 và SIM-COM-06/09: key/version/current authorization/lookup gốc; chưa rõ giữ intent/P. OQ nguồn giữ lịch sử/chưa có business sign-off; kết quả sản phẩm Not Run."
     },
     {
       "id": "NFR-005",
@@ -92,7 +92,7 @@
       "measure": "Q/R/A, reserved/used quota trước-sau và số cam kết thành công so giới hạn nguồn; không dùng số lần request như lượng bán.",
       "expected": "Không A âm/không vượt quota hoặc hứa cùng chiếc cho hai ca; bên thua có kết quả từ chối/chưa rõ có nguồn, quầy không mặc định ưu tiên.",
       "method": "Dựng fixture chiếc/lượt cuối, đồng bộ điểm tranh chấp khi có sản phẩm; kiểm lịch sử và bất định, không lấy sequential walkthrough làm concurrency test.",
-      "unresolved": "Điểm chốt/TTL/cách khôi phục và rule giá còn OQ-001/004; chưa có số tải/latency ngầm trong tiêu chí invariant."
+      "unresolved": "Demo baseline mô phỏng: SIM-COM-03/07 + Q≥R/quota guards, không ưu tiên quầy. OQ nguồn giữ lịch sử/chưa có business sign-off; kết quả sản phẩm Not Run."
     },
     {
       "id": "NFR-006",
@@ -106,7 +106,7 @@
       "measure": "Số exposure không được phép trong response/log/export/demo; coverage field nhạy cảm và đường truy cập đã rà.",
       "expected": "0 PII/secret thật công bố; không trả/log credential verifier hoặc token. Mật khẩu qua thư viện băm/xác thực phù hợp đã được chọn ở thiết kế, không tự xây cơ chế bảo vệ.",
       "method": "Rà quyền field/object, cấu hình mẫu và log đã lọc, khởi tạo/đăng xuất/thu hồi quyền theo thiết kế; dùng dữ liệu SIM, không tấn công hay phân tích nền tảng mật mã.",
-      "unresolved": "Retention/ẩn-xóa/liên kết Guest/khách cần OQ-006/018; lựa chọn thư viện/phiên bản ở phần thiết kế, chưa xác minh triển khai bảo mật."
+      "unresolved": "Demo baseline mô phỏng: SIM-FND-01…05/09 và SIM-COM-01/11: identity/session/library/Guest proof/masks; không link theo contact. OQ nguồn giữ lịch sử/chưa có business sign-off; kết quả sản phẩm Not Run."
     },
     {
       "id": "NFR-007",
@@ -124,7 +124,7 @@
       "measure": "Ca sai/biên có kết quả đúng trên tập field/constraint đã baseline; số dữ liệu sai lọt qua khi bỏ chặn client.",
       "expected": "Lượng giao dịch dương theo loại, số tiền không âm ngoài loại điều chỉnh có định nghĩa; mã/object sai không ghi effect. Từng lỗi gắn điều kiện/field phù hợp, không mất toàn bộ nội dung nhập an toàn.",
       "method": "Gửi dữ liệu thiếu/sai kiểu/boundary/quan hệ/bản, UI bypass và input tiếng Việt; kiểm dữ liệu gốc không bị đổi khi fail.",
-      "unresolved": "Max length/đơn vị/rounding/valid request và quyền sửa OQ-002/003/004 chưa chốt; không tự điền giới hạn ký tự để giả đủ."
+      "unresolved": "Demo baseline mô phỏng: SIM-FND-06 + SIM-COM-01/02 + BRL-039: bounds/valid request/rounding. OQ nguồn giữ lịch sử/chưa có business sign-off; kết quả sản phẩm Not Run."
     },
     {
       "id": "NFR-008",
@@ -139,7 +139,7 @@
       "measure": "Tác vụ dùng bàn phím/thiết bị trong tập thiết kế có thể hoàn tất và lỗi được hiểu; lỗi bị che/chỉ màu hoặc mất focus.",
       "expected": "Mỗi thao tác quan trọng thể hiện tác động/đối tượng/tổng trước xác nhận; không chỉ màu, không toast thành công khi unknown. Các viewport/tác vụ/bộ tiêu chí cần baseline trước kết luận.",
       "method": "Thử tác vụ và keyboard/focus/nhãn trên ma trận thiết bị/viewport sau thiết kế Phase7, ghi issue/evidence; không suy usability đạt từ persona/ảnh đẹp.",
-      "unresolved": "OQ-015 và Phase7 chốt viewport/bộ tác vụ/accessibility, chưa chứng nhận WCAG hoặc tự đặt ngưỡng thời gian tác vụ."
+      "unresolved": "Demo baseline mô phỏng: Design System +44Screen IDs; viewport320/390/768/1024/1440, keyboard/validation/unknown/focus; không fullWCAG claim. OQ nguồn giữ lịch sử/chưa có business sign-off; kết quả sản phẩm Not Run."
     },
     {
       "id": "NFR-009",
@@ -156,7 +156,7 @@
       "measure": "Số thao tác bị gửi/áp lại mù hoặc báo thành công/rollback không có nguồn; coverage fault points/đường tiếp tục.",
       "expected": "0 kết luận chắc chắn giả trong tập kiểm; giữ tham chiếu/việc tra, replay không lặp effect; không hứa tiếp tục bán offline.",
       "method": "Mất kết nối trước gửi/sau ghi/trước ACK, nguồn đến muộn/trái thứ tự; đối chiếu state từng phần và hướng reconcile, cùng operation gốc.",
-      "unresolved": "TTL/late outcome/policy retry OQ-014/019, chưa quy định số lần retry/backoff hoặc bảo đảm phục hồi trong số giây tùy ý."
+      "unresolved": "Demo baseline mô phỏng: SIM-COM-03/06/09: unknown không coi failed/0; lookup cũ, không retry effect mù. OQ nguồn giữ lịch sử/chưa có business sign-off; kết quả sản phẩm Not Run."
     },
     {
       "id": "NFR-010",
@@ -169,9 +169,9 @@
       ],
       "observable": "Thời gian phản hồi server/end-to-end, tỷ lệ lỗi, dữ liệu/trang và tài nguyên dưới tải tái lập.",
       "measure": "Latency từng tác vụ/percentile; số mẫu/lỗi/request/phiên, warm-up/cache và cấu hình/dataset/network được ghi; page size có giới hạn và không tải toàn bộ vào một trang.",
-      "expected": "Phân trang bắt buộc. Chỉ được kết luận đạt ngưỡng response/error khi workload/percentile/ngưỡng có nguồn được chốt; hiện acceptance định lượng Blocked bởi OQ-021, không dùng cảm nhận nhanh.",
+      "expected": "Target SIM-COM-12 cho240SKU/300orders/50profiles/5staff, profile4vCPU/8GB,10clients, ít nhất1000requests; warmup60s/measure300s. p95 successful read≤800ms/checkout≤1500ms/report≤2000ms,5xx≤1% từng nhóm; expected4xx riêng, không success=N/A/Blocked. Phân trang20/max50; ghi workload/versions/network/throughput thật; chưa đo.",
       "method": "Sau có sản phẩm, đo tra SKU/checkout/report bằng harness và dataset/cấu hình/policy đã duyệt, lưu raw samples/aggregation; không chạy benchmark giả trên Markdown.",
-      "unresolved": "OQ-021 còn Open: số đồng thời/dataset/page cap/percentile/warm-up/mục tiêu latency/error chưa có giá trị. Đây là hợp đồng đo, chưa SLA hoặc Passed hiệu năng."
+      "unresolved": "Demo baseline mô phỏng: SIM-COM-12: dataset/tài nguyên/window/p95/error budget demo đã chọn; chưa benchmark. OQ nguồn giữ lịch sử/chưa có business sign-off; kết quả sản phẩm Not Run."
     },
     {
       "id": "NFR-011",
@@ -183,9 +183,9 @@
       ],
       "observable": "Bộ sao lưu dữ liệu/config/asset có phạm vi/quyền và bản restore môi trường tách.",
       "measure": "RPO bằng độ lệch mốc dữ liệu phục hồi so điểm sự cố; RTO từ bắt đầu phục hồi đến đủ điều kiện dùng; số count/link/invariant sai sau restore.",
-      "expected": "Phải restore thử và so count/quan hệ/invariant/nguồn, không coi có file backup là khôi phục được. Ngưỡng RPO/RTO/retention acceptance vẫn Blocked bởi OQ-022.",
+      "expected": "Target demo SIM-COM-12: backup daily và trước seed/migration, RPO24h/RTO60phút,7dailycopies. Restore isolated replica set, so counts/references/Q≥R/budget/ledger/source/policy/assets/config; secret backup có quyền riêng khôngGit. Ưu tiên quiesced dump/restore, ghi thời gian/kết quả thật sau code; chưa backup/restore.",
       "method": "Khi được giao triển khai, lập backup/runbook/quyền, restore isolated và kiểm balances/journals/order-money/quota, lưu timestamp/evidence không chứa secret.",
-      "unresolved": "OQ-022 còn Open: mục tiêu/phạm vi/retention/quyền/tần suất/chính sách key/config chưa chốt; chưa hạ rủi ro hoặc hứa SLA production."
+      "unresolved": "Demo baseline mô phỏng: SIM-COM-12: RPO24h/RTO60phút/7dailycopies và scope restore đã chọn; chưa backup/restore. OQ nguồn giữ lịch sử/chưa có business sign-off; kết quả sản phẩm Not Run."
     },
     {
       "id": "NFR-012",
@@ -201,7 +201,7 @@
       "measure": "Ca roundtrip ký tự và tính tiền so phép tính độc lập; sai lệch hiển thị/tổng do representation/format/timezone.",
       "expected": "Không mất dấu hoặc sai tổng do biểu diễn tiền;450k lịch sử không bị đổi vì giá hiện hành. Thời điểm chưa biết giữ missing, timezone/rounding/thuế-phí phải dùng policy chốt.",
       "method": "Roundtrip input/lưu/đọc/xuất khi có ứng dụng, số tiền biên và khác kỳ/as-of; so dữ liệu logic với hiển thị, không tự chọn SQL type hoặc timezone tại SRS.",
-      "unresolved": "OQ-004/011 giữ rule rounding/fees/timezone/cut-off còn thiếu, chưa tự đặt scale/thuế để đủ tiêu chí."
+      "unresolved": "Demo baseline mô phỏng: SIM-COM-02/10 và MoneyVnd/SignedMoneyVnd: integer, snapshot, UTC/Asia_Ho_Chi_Minh, kỳ half-open; không thuế/pháp định. OQ nguồn giữ lịch sử/chưa có business sign-off; kết quả sản phẩm Not Run."
     },
     {
       "id": "NFR-013",
@@ -215,7 +215,7 @@
       "measure": "Số bước có thể chạy lại từ môi trường sạch theo README; lỗi/mất dữ liệu do migration/seed lặp và hardcode thay storage.",
       "expected": "Ứng dụng sau gate dựng lại được theo hướng dẫn với DB/migration thật, cấu hình mẫu không secret; seed có nguồn và không phá dữ liệu ngoài bộ demo. Không thành công giả khi DB chưa dùng được.",
       "method": "Khi đến phần dev/deploy, dựng clean environment và thực hiện theo hướng dẫn, chạy quy trình seed an toàn/kiểm liên kết; ghi build/version/log phù hợp.",
-      "unresolved": "Hiện chưa implementation/environment application; không OQ trực tiếp không có nghĩa đã nghiệm thu. Chi tiết stack/config/migration thiết kế sau, dữ liệu demo đầy đủ vẫn TR-001."
+      "unresolved": "Demo baseline mô phỏng: Một Next.js/Node/Mongo replica set; checklist setup/migration/runbook và test sau implementation. OQ nguồn giữ lịch sử/chưa có business sign-off; kết quả sản phẩm Not Run."
     },
     {
       "id": "NFR-014",
@@ -229,7 +229,7 @@
       "measure": "Số asset có nguồn/quyền/credit và gắn đúng trên tổng asset công bố trong demo; ca thiếu quyền bị công bố.",
       "expected": "0 asset không rõ quyền được công bố; placeholder/tự tạo ghi đúng loại, không gán dữ liệu hãng được xác nhận. Số đo gắn mẫu/nguồn/đơn vị, M không mặc định cùng kích thước.",
       "method": "Rà inventory asset/credits theo từng file/mẫu và luồng ngừng hiển thị khi nguồn không đạt, giữ lịch sử quan hệ nội bộ; không tải ảnh hãng thiếu quyền.",
-      "unresolved": "OQ-017 chốt nguồn/normalization/size guide; loại license/quyền cụ thể cần evidence khi có asset, hiện không mạo nhận quyền ảnh thật."
+      "unresolved": "Demo baseline mô phỏng: Registry asset có quyền, size guide mẫu/đơn vị; placeholder/AI ghi nhãn; OQ017 không trở thành xác nhận hãng thật. OQ nguồn giữ lịch sử/chưa có business sign-off; kết quả sản phẩm Not Run."
     },
     {
       "id": "NFR-015",
@@ -243,7 +243,7 @@
       "measure": "Chênh tổng so aggregate độc lập đúng grain; dòng/tiền lặp; số ô missing bị0 hóa và text bị diễn giải công thức ngoài ý muốn.",
       "expected": "0 sai khác do nhân join/khác filter/duplicate trong tập kiểm; thiếu/pending hiện đúng. Xuất theo quyền/cùng bản định nghĩa, dữ liệu text không thực thi công thức; không gọi số mock là doanh thu pháp định.",
       "method": "Fixture gross350k/phí25k/net325k, hoàn khác kỳ,2 dòng×2 khoản thu, sự kiện muộn; mở exporter thực khi được giao, so file và report cùng filter và quyền.",
-      "unresolved": "OQ-005 và quyền/cut-off liên quan chưa chốt định nghĩa số; exporter/chart full scope vẫn được đặc tả, chưa chạy Excel/report tests."
+      "unresolved": "Demo baseline mô phỏng: SIM-COM-10 +10metrics/P05 formulas: aggregate đúng grain/cùng scope/kỳ/asOf/definition; full export ngoài core. OQ nguồn giữ lịch sử/chưa có business sign-off; kết quả sản phẩm Not Run."
     }
   ]
 }

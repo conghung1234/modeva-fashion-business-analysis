@@ -12048,6 +12048,465 @@
       "status": "Contract-Draft-Simulated",
       "implementation": "Not Started",
       "product_test": "Not Run"
+    },
+    {
+      "api": "API-111",
+      "operationId": "readMoneyReconciliation",
+      "fr": "FR-012",
+      "uc": "UC-023",
+      "us": "US-037",
+      "ac": "AC-109",
+      "screens": [
+        "SCR-034",
+        "SCR-036"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-111",
+      "operationId": "readMoneyReconciliation",
+      "fr": "FR-012",
+      "uc": "UC-023",
+      "us": "US-037",
+      "ac": "AC-110",
+      "screens": [
+        "SCR-034",
+        "SCR-036"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-111",
+      "operationId": "readMoneyReconciliation",
+      "fr": "FR-012",
+      "uc": "UC-023",
+      "us": "US-037",
+      "ac": "AC-111",
+      "screens": [
+        "SCR-034",
+        "SCR-036"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-111",
+      "operationId": "readMoneyReconciliation",
+      "fr": "FR-012",
+      "uc": "UC-026",
+      "us": "US-037",
+      "ac": "AC-109",
+      "screens": [],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-111",
+      "operationId": "readMoneyReconciliation",
+      "fr": "FR-012",
+      "uc": "UC-026",
+      "us": "US-037",
+      "ac": "AC-110",
+      "screens": [],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-111",
+      "operationId": "readMoneyReconciliation",
+      "fr": "FR-012",
+      "uc": "UC-026",
+      "us": "US-037",
+      "ac": "AC-111",
+      "screens": [],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-111",
+      "operationId": "readMoneyReconciliation",
+      "fr": "FR-026",
+      "uc": "UC-023",
+      "us": "US-037",
+      "ac": "AC-109",
+      "screens": [
+        "SCR-034",
+        "SCR-036"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-111",
+      "operationId": "readMoneyReconciliation",
+      "fr": "FR-026",
+      "uc": "UC-023",
+      "us": "US-037",
+      "ac": "AC-110",
+      "screens": [
+        "SCR-034",
+        "SCR-036"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-111",
+      "operationId": "readMoneyReconciliation",
+      "fr": "FR-026",
+      "uc": "UC-023",
+      "us": "US-037",
+      "ac": "AC-111",
+      "screens": [
+        "SCR-034",
+        "SCR-036"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-111",
+      "operationId": "readMoneyReconciliation",
+      "fr": "FR-026",
+      "uc": "UC-026",
+      "us": "US-037",
+      "ac": "AC-109",
+      "screens": [],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-111",
+      "operationId": "readMoneyReconciliation",
+      "fr": "FR-026",
+      "uc": "UC-026",
+      "us": "US-037",
+      "ac": "AC-110",
+      "screens": [],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-111",
+      "operationId": "readMoneyReconciliation",
+      "fr": "FR-026",
+      "uc": "UC-026",
+      "us": "US-037",
+      "ac": "AC-111",
+      "screens": [],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-111",
+      "operationId": "readMoneyReconciliation",
+      "fr": "FR-027",
+      "uc": "UC-023",
+      "us": "US-039",
+      "ac": "AC-115",
+      "screens": [
+        "SCR-036"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-111",
+      "operationId": "readMoneyReconciliation",
+      "fr": "FR-027",
+      "uc": "UC-023",
+      "us": "US-039",
+      "ac": "AC-116",
+      "screens": [
+        "SCR-036"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-111",
+      "operationId": "readMoneyReconciliation",
+      "fr": "FR-027",
+      "uc": "UC-023",
+      "us": "US-039",
+      "ac": "AC-117",
+      "screens": [
+        "SCR-036"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-111",
+      "operationId": "readMoneyReconciliation",
+      "fr": "FR-027",
+      "uc": "UC-024",
+      "us": "US-039",
+      "ac": "AC-115",
+      "screens": [
+        "SCR-036"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-111",
+      "operationId": "readMoneyReconciliation",
+      "fr": "FR-027",
+      "uc": "UC-024",
+      "us": "US-039",
+      "ac": "AC-116",
+      "screens": [
+        "SCR-036"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-111",
+      "operationId": "readMoneyReconciliation",
+      "fr": "FR-027",
+      "uc": "UC-024",
+      "us": "US-039",
+      "ac": "AC-117",
+      "screens": [
+        "SCR-036"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-111",
+      "operationId": "readMoneyReconciliation",
+      "fr": "FR-028",
+      "uc": "UC-023",
+      "us": "US-037",
+      "ac": "AC-109",
+      "screens": [
+        "SCR-034",
+        "SCR-036"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-111",
+      "operationId": "readMoneyReconciliation",
+      "fr": "FR-028",
+      "uc": "UC-023",
+      "us": "US-037",
+      "ac": "AC-110",
+      "screens": [
+        "SCR-034",
+        "SCR-036"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-111",
+      "operationId": "readMoneyReconciliation",
+      "fr": "FR-028",
+      "uc": "UC-023",
+      "us": "US-037",
+      "ac": "AC-111",
+      "screens": [
+        "SCR-034",
+        "SCR-036"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-111",
+      "operationId": "readMoneyReconciliation",
+      "fr": "FR-028",
+      "uc": "UC-023",
+      "us": "US-039",
+      "ac": "AC-115",
+      "screens": [
+        "SCR-034",
+        "SCR-036"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-111",
+      "operationId": "readMoneyReconciliation",
+      "fr": "FR-028",
+      "uc": "UC-023",
+      "us": "US-039",
+      "ac": "AC-116",
+      "screens": [
+        "SCR-034",
+        "SCR-036"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-111",
+      "operationId": "readMoneyReconciliation",
+      "fr": "FR-028",
+      "uc": "UC-023",
+      "us": "US-039",
+      "ac": "AC-117",
+      "screens": [
+        "SCR-034",
+        "SCR-036"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-111",
+      "operationId": "readMoneyReconciliation",
+      "fr": "FR-028",
+      "uc": "UC-024",
+      "us": "US-039",
+      "ac": "AC-115",
+      "screens": [
+        "SCR-036"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-111",
+      "operationId": "readMoneyReconciliation",
+      "fr": "FR-028",
+      "uc": "UC-024",
+      "us": "US-039",
+      "ac": "AC-116",
+      "screens": [
+        "SCR-036"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-111",
+      "operationId": "readMoneyReconciliation",
+      "fr": "FR-028",
+      "uc": "UC-024",
+      "us": "US-039",
+      "ac": "AC-117",
+      "screens": [
+        "SCR-036"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-111",
+      "operationId": "readMoneyReconciliation",
+      "fr": "FR-028",
+      "uc": "UC-026",
+      "us": "US-037",
+      "ac": "AC-109",
+      "screens": [],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-111",
+      "operationId": "readMoneyReconciliation",
+      "fr": "FR-028",
+      "uc": "UC-026",
+      "us": "US-037",
+      "ac": "AC-110",
+      "screens": [],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-111",
+      "operationId": "readMoneyReconciliation",
+      "fr": "FR-028",
+      "uc": "UC-026",
+      "us": "US-037",
+      "ac": "AC-111",
+      "screens": [],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-112",
+      "operationId": "readStaffRefundRequest",
+      "fr": "FR-022",
+      "uc": "UC-019",
+      "us": "US-031",
+      "ac": "AC-091",
+      "screens": [
+        "SCR-016",
+        "SCR-032"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-112",
+      "operationId": "readStaffRefundRequest",
+      "fr": "FR-022",
+      "uc": "UC-019",
+      "us": "US-031",
+      "ac": "AC-092",
+      "screens": [
+        "SCR-016",
+        "SCR-032"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-112",
+      "operationId": "readStaffRefundRequest",
+      "fr": "FR-022",
+      "uc": "UC-019",
+      "us": "US-031",
+      "ac": "AC-093",
+      "screens": [
+        "SCR-016",
+        "SCR-032"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
     }
   ]
 }

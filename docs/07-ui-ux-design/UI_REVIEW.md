@@ -69,7 +69,7 @@ Hai module cùng có15/16/17: cùng Screen ID/spec, actor/field/action khác. T�
 | [US-039](../04-requirements-specification/user-stories/US-039.md) | AC-115, AC-116, AC-117 | SCR-035, SCR-036 | Partial-UI / có thể Deferred-server; xem exact trace |
 | [US-040](../04-requirements-specification/user-stories/US-040.md) | AC-118, AC-119, AC-120 | SCR-039, SCR-040, SCR-041 | Partial-UI / có thể Deferred-server; xem exact trace |
 
-RTM giữ103 đường FR×UC×US: 80 đường có Screen support, 23 còn Planned (13 đường core và10non-core). Mọi31 coreFR có ít nhất một Screen support; không kết luận mọi đường core đã đủ.13 core paths dưới đây giữ Planned vì không exact story/AC+UC+FR cùng screen, không lấy Screen cùng UC để che gap.
+RTM giữ103 đường FR×UC×US: 80 đường có Screen support, 23 còn Planned (13 đường core và10non-core). Mọi31 coreFR có ít nhất một Screen support; không kết luận mọi đường core đã đủ.13 core paths dưới đây giữ raw Planned vì không exact story/AC+UC+FR cùng screen; đã review dependency riêng tại [SIM-GATE-1](../04-requirements-specification/CORE_GATE_BASELINE.md), không lấy Screen cùng UC để che gap.
 
 | FR | UC | US | Screen / lý do |
 |---|---|---|---|
@@ -87,7 +87,7 @@ RTM giữ103 đường FR×UC×US: 80 đường có Screen support, 23 còn Plan
 | FR-028 | UC-021 | Planned | Planned — nhánh chưa có US/AC cụ thể |
 | FR-028 | UC-026 | US-037 | Planned — chưa exact UI link cùng FR/UC/story; cần refine trước validation/code |
 
-15direct-BRL paths/11 FR vẫn thiếu rule trực tiếp,24 OQ8partial/16Open/0Closed; FR-004 refinement trước code; NFR010/011 quantitative Blocked.39yêu cầu BR/SHR/NFR/TR ở RTM riêng, không ép thành screen. Các NFR bảo mật/hiệu năng/khôi phục cần contract/thử nghiệm tương ứng, không thể chứng minh bằng mockup.
+P08 refinement thêm BRL-039/UC015-R4 và chỉnh rule mappings; raw6BRL-gap paths gồm1core dependency đã review/5noncore.24OQ giữ8partial/16Open/0Closed, có disposition mô phỏng; NFR010/011 đã có demo targets SIM-COM-12, chưa đo.39yêu cầu BR/SHR/NFR/TR ở RTM riêng, không ép thành screen. Các NFR bảo mật/hiệu năng/khôi phục cần contract/thử nghiệm tương ứng, không thể chứng minh bằng mockup.
 
 ## Kết quả review và kiểm trên trình duyệt
 
@@ -102,4 +102,4 @@ RTM giữ103 đường FR×UC×US: 80 đường có Screen support, 23 còn Plan
 
 Full dashboard FR-037,review FR-038,export FR-040,full exchange FR-021,stacking FR-041,wishlist FR-034,NCC/PO FR-035,cảnh báo FR-036,media/collections FR-033 ngoài core giữ Deferred/Planned; notification FR-039 conditional chưa gửi. Không có màn “gửi thành công” cho các mục này. Audit core scoped đã có SCR-041, không audit/exporttoànshop.
 
-P07-05 đủ artifact core để chuyển bước review/handoff theo thứ tự, không baseline hoặc gate8Passed. API P06-05/06 còn Planned là dependency cần trước gate8/code. Policy/provider/identity/Guestproof/TTL/fees/window/rounding/authority/reviewer/timezone/cut-off còn điều kiện; không tự chốt bằng UI. Bước tiếp theo khi được giao: P08-01. Chưa app/API/auth/MongoDB/seed/reportquery/transaction/idempotencyserver/UAT/deploy.
+P07-05 đủ artifact core để chuyển bước review/handoff theo thứ tự, không baseline hoặc gate8Passed. Đoạn P07 là snapshot thiết kế UI. API P06-05/06 và quyết định SIM-FND-1/SIM-COM-1 nay đã có; trạng thái gate theo [review hiện hành](../04-requirements-specification/REQUIREMENTS_REVIEW.md). Điều kiện provider/runtime được kiểm lúc implementation; không tự chốt bằng UI. Chưa app/API/auth/MongoDB/seed/reportquery/transaction/idempotencyserver/UAT/deploy.

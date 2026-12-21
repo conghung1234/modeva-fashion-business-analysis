@@ -602,7 +602,8 @@
       "api_ids": [
         "API-062",
         "API-070",
-        "API-088"
+        "API-088",
+        "API-112"
       ],
       "role": "Endpoint support, not full criterion acceptance",
       "implementation": "Not Started",
@@ -813,7 +814,8 @@
       "api_ids": [
         "API-088",
         "API-089",
-        "API-092"
+        "API-092",
+        "API-112"
       ],
       "role": "Endpoint support, not full criterion acceptance",
       "implementation": "Not Started",
@@ -838,7 +840,8 @@
       "name": "Đối soát tiền và COD",
       "api_ids": [
         "API-097",
-        "API-098"
+        "API-098",
+        "API-111"
       ],
       "role": "Endpoint support, not full criterion acceptance",
       "implementation": "Not Started",
@@ -858,7 +861,8 @@
       "screen": "SCR-036",
       "name": "Dòng nguồn của chỉ số",
       "api_ids": [
-        "API-101"
+        "API-101",
+        "API-111"
       ],
       "role": "Endpoint support, not full criterion acceptance",
       "implementation": "Not Started",

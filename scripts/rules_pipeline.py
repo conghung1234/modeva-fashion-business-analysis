@@ -66,7 +66,7 @@ Nguồn sửa: [business-rules.json](business-rules.json), [27 UC](use-cases/REA
         text += '**FR:** '+', '.join(f'[{fr}](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#{fr.lower()})' for fr in frs)+'. **Nguồn:** '
         text += ', '.join(f'[{ref}](use-cases/{ref.split("/")[0]}.md)' for ref in r['refs'])+'.\n\n'
         if r.get('refinements'):
-            text+='**Refinement Phase5:** '+', '.join(f'[Chi tiết {i}]({detail})' for i,detail in enumerate(r['refinements'],1))+'. Giữ nguyên ID và quan hệ UC/Rn; không tự đóng OQ.\n\n'
+            text+='**Refinement thiết kế:** '+', '.join(f'[Chi tiết {i}]({detail})' for i,detail in enumerate(r['refinements'],1))+'. Giữ nguyên ID và quan hệ UC/Rn; không tự đóng OQ.\n\n'
     return text.rstrip()+'\n'
 
 
@@ -76,7 +76,7 @@ def main():
     model,uc=load_validate(); path=SPEC/'BUSINESS_RULES_CATALOGUE.md'; output=render(model,uc)
     if args.write: path.write_text(output,encoding='utf-8')
     else: assert path.read_text(encoding='utf-8') == output
-    print(f'Passed: {len(model["rules"])} canonical BRL; 81/81 local source clauses mapped; documentation only.')
+    print(f'Passed: {len(model["rules"])} canonical BRL; {sum(len(u['rules']) for u in uc.values())}/{sum(len(u['rules']) for u in uc.values())} local source clauses mapped; documentation only.')
 
 
 if __name__=='__main__': main()

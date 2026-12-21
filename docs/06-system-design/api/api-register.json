@@ -4365,6 +4365,92 @@
       "concurrency": false,
       "precondition": null,
       "kind": "cart"
+    },
+    {
+      "id": "API-111",
+      "part": "P08-01-r2",
+      "operationId": "readMoneyReconciliation",
+      "method": "get",
+      "path": "/ops/money-reconciliations/{operationId}",
+      "summary": "Đọc chi tiết nguồn gross/fee/net theo asOf, không ghi ledger",
+      "actions": [
+        "money.reconcile",
+        "cod.record_evidence",
+        "report.view_drilldown"
+      ],
+      "request": null,
+      "response": "MoneyReconciliationViewResponse",
+      "uc": [
+        "UC-023",
+        "UC-024",
+        "UC-026"
+      ],
+      "fr": [
+        "FR-012",
+        "FR-026",
+        "FR-027",
+        "FR-028"
+      ],
+      "ac": [
+        "AC-109",
+        "AC-110",
+        "AC-111",
+        "AC-115",
+        "AC-116",
+        "AC-117"
+      ],
+      "screens": [
+        "SCR-034",
+        "SCR-036"
+      ],
+      "collections": [
+        "operations",
+        "moneyEvents",
+        "payments",
+        "orders"
+      ],
+      "mode": "staff",
+      "concurrency": false,
+      "precondition": null,
+      "kind": null
+    },
+    {
+      "id": "API-112",
+      "part": "P08-01-r2",
+      "operationId": "readStaffRefundRequest",
+      "method": "get",
+      "path": "/ops/refund-requests/{operationId}",
+      "summary": "Staff đọc số/lý do đề nghị gốc trước tạo proposal",
+      "actions": [
+        "refund.request"
+      ],
+      "request": null,
+      "response": "StaffRefundRequestViewResponse",
+      "uc": [
+        "UC-019"
+      ],
+      "fr": [
+        "FR-022"
+      ],
+      "ac": [
+        "AC-091",
+        "AC-092",
+        "AC-093"
+      ],
+      "screens": [
+        "SCR-016",
+        "SCR-032"
+      ],
+      "collections": [
+        "operations",
+        "returnCases",
+        "orders",
+        "payments"
+      ],
+      "mode": "staff",
+      "concurrency": false,
+      "precondition": null,
+      "kind": null
     }
   ]
 }

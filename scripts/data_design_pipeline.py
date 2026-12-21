@@ -131,7 +131,7 @@ def design_tables(d):
     rows += [f"| {x['entity']} | {x['decision']} |" for x in d['prompt_mapping']]
     rows += ['','## Bridge46 khái niệm phân tích','', '| Khái niệm nguồn | Mức | Lưu / suy ra | Lý do |','|---|---|---|---|']
     rows += [f"| {x['concept']} | {x['status']} | {x['storage']} | {x['reason']} |" for x in d['logical_mapping']]
-    rows += ['','## Rà đủ38 BRL theo thiết kế','', 'Đây là coverage thiết kế, không nối thêm BRL vào RTM để che gap hoặc tuyên bố policy đã Approved. Rule ngoài core được bảo toàn/đánh dấu hoãn, chưa triển khai chỉ vì có field liên quan.','', '| BRL | Thành phần / dữ liệu | Guard / giới hạn |','|---|---|---|']
+    rows += ['','## Rà BRL canonical theo thiết kế','', 'Đây là coverage thiết kế, không nối thêm BRL vào RTM để che gap hoặc tuyên bố policy đã Approved. Rule ngoài core được bảo toàn/đánh dấu hoãn, chưa triển khai chỉ vì có field liên quan.','', '| BRL | Thành phần / dữ liệu | Guard / giới hạn |','|---|---|---|']
     rows += [f"| {', '.join(x['ids'])} | {x['design']} | {x['guard']} |" for x in d['rule_coverage']]
     limits=d['technical_limits']
     rows += ['','## Giới hạn kỹ thuật đề xuất cho demo','',f"Document ứng dụng tối đa{limits['documentBytes']} byte đề xuất, nhỏ hơn trần BSON; mặc định array tối đa{limits['defaultArrayItems']} mục/string{limits['defaultStringChars']} ký tự. Đây là guard kỹ thuật Proposed, không dữ liệu khảo sát hoặc policy thương mại được duyệt. Không cắt bỏ lịch sử khi chạm giới hạn: từ chối thay đổi với việc cần xử lý/thiết kế lưu trữ mở rộng; không báo success giả.",'','| Override | Tối đa |','|---|---|']
@@ -167,7 +167,7 @@ def main():
         if args.write:path.write_text(text,encoding='utf-8')
         else:require(path.exists() and path.read_text(encoding='utf-8')==text,'Stale design view: '+path.name)
     count=sum(len(x['fields']) for x in d['collections']+d['shapes'])+len(d['common_fields'])
-    print(f"Passed: {len(d['collections'])} collections / {len(d['shapes'])} shapes / {count} field definitions / 46 logical and 32 prompt mappings / 38 BRL; references, indexes, immutable CRUD and {len(out)} document views. Design only; database Not Run.")
+    print(f"Passed: {len(d['collections'])} collections / {len(d['shapes'])} shapes / {count} field definitions / 46 logical and 32 prompt mappings / canonical BRL; references, indexes, immutable CRUD and {len(out)} document views. Design only; database Not Run.")
 
 
 if __name__=='__main__':main()

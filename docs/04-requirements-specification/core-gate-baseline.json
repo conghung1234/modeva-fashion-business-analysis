@@ -1,0 +1,1379 @@
+{
+  "version": "SIM-GATE-1",
+  "part": "P08-01-r2",
+  "evidence_type": "Simulated",
+  "baseline_input_commit": "26bcbf4b3e955be76b8781cf5e92d6751059bdd8",
+  "status": "Internal simulated design baseline, not customer acceptance",
+  "product_test": "Not Run",
+  "fr_acceptance": [
+    {
+      "fr": "FR-001",
+      "selected_ac": [
+        "AC-061",
+        "AC-062",
+        "AC-063"
+      ],
+      "selection_reason": "Catalogue đúng tổ hợp/quyền/version, snapshot cũ giữ nguyên.",
+      "required_verification": {
+        "positive": "Thêm3 tổ hợp thực bán đen M/L,trắng M chỉ tạo3 SKU.",
+        "negative": "API giả quyền sửa giá/stock hoặc xóa SKU lịch sử không có effect.",
+        "boundary": "Hai người thêm cùng mã chỉ một ghi hợp lệ; bản khác cần tra."
+      },
+      "verification_rule": "Mỗi positive/negative/boundary FRD là tiêu chí cần viết TC và chạy sau code; selected AC chỉ phần nội dung liên quan, không tự full coverage.",
+      "policy_refs": [
+        "SIM-FND-05",
+        "SIM-FND-06"
+      ],
+      "planned_level": "UI/API/DB with current role/object/field/version/source controls",
+      "product_test": "Not Run"
+    },
+    {
+      "fr": "FR-002",
+      "selected_ac": [
+        "AC-013",
+        "AC-014",
+        "AC-015",
+        "AC-016",
+        "AC-017",
+        "AC-018"
+      ],
+      "selection_reason": "Public/filter/empty/error; không draft hoặc silently-drop filter.",
+      "required_verification": {
+        "positive": "Lọc áo đen M trả đúng tổ hợp công bố.",
+        "negative": "Bộ lọc sai hoặc yêu cầu field nội bộ không làm lộ dữ liệu.",
+        "boundary": "Trang cuối/tập rỗng được xác minh khác lỗi truy vấn."
+      },
+      "verification_rule": "Mỗi positive/negative/boundary FRD là tiêu chí cần viết TC và chạy sau code; selected AC chỉ phần nội dung liên quan, không tự full coverage.",
+      "policy_refs": [
+        "SIM-FND-06"
+      ],
+      "planned_level": "UI/API/DB with current role/object/field/version/source controls",
+      "product_test": "Not Run"
+    },
+    {
+      "fr": "FR-003",
+      "selected_ac": [
+        "AC-019",
+        "AC-020",
+        "AC-021"
+      ],
+      "selection_reason": "A=Q−R/public scope/query không giữ.",
+      "required_verification": {
+        "positive": "Q2/R1/H1/I3 cho A1 khi nguồn rõ.",
+        "negative": "Guest không đọc danh sách reservation/đơn nội bộ.",
+        "boundary": "Sau tra A1, ca khác đã chốt thì query cũ không bảo đảm mua được."
+      },
+      "verification_rule": "Mỗi positive/negative/boundary FRD là tiêu chí cần viết TC và chạy sau code; selected AC chỉ phần nội dung liên quan, không tự full coverage.",
+      "policy_refs": [
+        "SIM-COM-03"
+      ],
+      "planned_level": "UI/API/DB with current role/object/field/version/source controls",
+      "product_test": "Not Run"
+    },
+    {
+      "fr": "FR-004",
+      "selected_ac": [
+        "AC-067",
+        "AC-069",
+        "AC-070",
+        "AC-072"
+      ],
+      "selection_reason": "Request thiếu dữ liệu/cùng ý định/link và bàn giao, không tự thành đơn.",
+      "required_verification": {
+        "positive": "Request thiếu địa chỉ vẫn được tiếp nhận với việc cần bổ sung.",
+        "negative": "Không có quyền nhận việc không tự tạo/sửa request người khác.",
+        "boundary": "Nhiều tin nhắn cùng ý định không mặc định nhiều valid request."
+      },
+      "verification_rule": "Mỗi positive/negative/boundary FRD là tiêu chí cần viết TC và chạy sau code; selected AC chỉ phần nội dung liên quan, không tự full coverage.",
+      "policy_refs": [
+        "SIM-COM-01",
+        "SIM-COM-05"
+      ],
+      "planned_level": "UI/API/DB with current role/object/field/version/source controls",
+      "product_test": "Not Run"
+    },
+    {
+      "fr": "FR-005",
+      "selected_ac": [
+        "AC-010",
+        "AC-011",
+        "AC-012",
+        "AC-068"
+      ],
+      "selection_reason": "Own profile/current address/conflict và staff không merge contact; anonymous POS theo FRD boundary riêng.",
+      "required_verification": {
+        "positive": "Khách sửa địa chỉ lần này không đổi địa chỉ đơn cũ.",
+        "negative": "Customer đổi ID không đọc/sửa profile người khác.",
+        "boundary": "Ca quầy ẩn danh vẫn có đơn kiểm soát, không bịa định danh."
+      },
+      "verification_rule": "Mỗi positive/negative/boundary FRD là tiêu chí cần viết TC và chạy sau code; selected AC chỉ phần nội dung liên quan, không tự full coverage.",
+      "policy_refs": [
+        "SIM-FND-01",
+        "SIM-COM-01"
+      ],
+      "planned_level": "UI/API/DB with current role/object/field/version/source controls",
+      "product_test": "Not Run"
+    },
+    {
+      "fr": "FR-006",
+      "selected_ac": [
+        "AC-028",
+        "AC-030",
+        "AC-031",
+        "AC-032",
+        "AC-033",
+        "AC-073",
+        "AC-075",
+        "AC-112",
+        "AC-114"
+      ],
+      "selection_reason": "Snapshot/consent/commit/current state/unknown theo đúng khía cạnh, không mọi AC nghiệm thu mọi field.",
+      "required_verification": {
+        "positive": "Đơn chốt450k giữ450k dù catalogue sau đổi470k.",
+        "negative": "Client đổi giá/owner/quyền hoặc lượng âm bị chặn ở server.",
+        "boundary": "Hai kênh tranh SKU/quota cuối chỉ cam kết hợp lệ thắng."
+      },
+      "verification_rule": "Mỗi positive/negative/boundary FRD là tiêu chí cần viết TC và chạy sau code; selected AC chỉ phần nội dung liên quan, không tự full coverage.",
+      "policy_refs": [
+        "SIM-COM-02",
+        "SIM-COM-03",
+        "SIM-COM-05"
+      ],
+      "planned_level": "UI/API/DB with current role/object/field/version/source controls",
+      "product_test": "Not Run"
+    },
+    {
+      "fr": "FR-007",
+      "selected_ac": [
+        "AC-070",
+        "AC-071",
+        "AC-072"
+      ],
+      "selection_reason": "Creator/assignee/active receiver/scope/thiếu reviewer giữ chờ.",
+      "required_verification": {
+        "positive": "Đổi ca khi chờ kho vẫn có người nhận và tham chiếu.",
+        "negative": "Sales chỉ thấy phần việc được giao, không tất cả hồ sơ nhạy cảm.",
+        "boundary": "Hai người nhận cùng bản phải có kết quả xung đột/tra, không ghi đè mù."
+      },
+      "verification_rule": "Mỗi positive/negative/boundary FRD là tiêu chí cần viết TC và chạy sau code; selected AC chỉ phần nội dung liên quan, không tự full coverage.",
+      "policy_refs": [
+        "SIM-COM-05",
+        "SIM-COM-11"
+      ],
+      "planned_level": "UI/API/DB with current role/object/field/version/source controls",
+      "product_test": "Not Run"
+    },
+    {
+      "fr": "FR-008",
+      "selected_ac": [
+        "AC-022",
+        "AC-023",
+        "AC-024"
+      ],
+      "selection_reason": "Cart-only quantity/ownership/empty; schema cho qty0 từ chối dù cart lines rỗng hợp lệ.",
+      "required_verification": {
+        "positive": "Thêm M1 rồi đổi M2 chỉ đổi giỏ, không reservation.",
+        "negative": "Bỏ UI validation gửi lượng0/âm không tạo dòng sai.",
+        "boundary": "Query giá lỗi khác giỏ rỗng; xóa dòng chưa giao dịch không xóa đơn cũ."
+      },
+      "verification_rule": "Mỗi positive/negative/boundary FRD là tiêu chí cần viết TC và chạy sau code; selected AC chỉ phần nội dung liên quan, không tự full coverage.",
+      "policy_refs": [
+        "SIM-COM-01"
+      ],
+      "planned_level": "UI/API/DB with current role/object/field/version/source controls",
+      "product_test": "Not Run"
+    },
+    {
+      "fr": "FR-009",
+      "selected_ac": [
+        "AC-028",
+        "AC-029",
+        "AC-030",
+        "AC-031",
+        "AC-032",
+        "AC-033",
+        "AC-034",
+        "AC-035"
+      ],
+      "selection_reason": "Checkout information/consent/ownership/atomic result và COD chưa thu.",
+      "required_verification": {
+        "positive": "Thông tin hợp lệ dẫn một đơn và nguồn tiền phù hợp.",
+        "negative": "Tổng client/số điện thoại đoán được không tạo quyền đối tượng.",
+        "boundary": "SKU/lượt vừa hết lúc chốt cần phương án, không success giả."
+      },
+      "verification_rule": "Mỗi positive/negative/boundary FRD là tiêu chí cần viết TC và chạy sau code; selected AC chỉ phần nội dung liên quan, không tự full coverage.",
+      "policy_refs": [
+        "SIM-COM-01",
+        "SIM-COM-03"
+      ],
+      "planned_level": "UI/API/DB with current role/object/field/version/source controls",
+      "product_test": "Not Run"
+    },
+    {
+      "fr": "FR-010",
+      "selected_ac": [
+        "AC-033",
+        "AC-051",
+        "AC-085",
+        "AC-087",
+        "AC-114"
+      ],
+      "selection_reason": "Shared reservation/cancel/unknown, không dành H/I hoặc nhả mù.",
+      "required_verification": {
+        "positive": "Q1/R0/A1 dành1 thành1/1/0; nhả trước xuất thành1/0/1.",
+        "negative": "Không dành I/H hoặc biến query thành reservation.",
+        "boundary": "Replay/late result không thêm R hoặc nhả đã kết thúc lần hai."
+      },
+      "verification_rule": "Mỗi positive/negative/boundary FRD là tiêu chí cần viết TC và chạy sau code; selected AC chỉ phần nội dung liên quan, không tự full coverage.",
+      "policy_refs": [
+        "SIM-COM-03",
+        "SIM-COM-04"
+      ],
+      "planned_level": "UI/API/DB with current role/object/field/version/source controls",
+      "product_test": "Not Run"
+    },
+    {
+      "fr": "FR-011",
+      "selected_ac": [
+        "AC-112",
+        "AC-113",
+        "AC-114"
+      ],
+      "selection_reason": "POS chung nguồn/cash/handoff/retry, chưa offline.",
+      "required_verification": {
+        "positive": "Ca áo đen M250k khép luồng cùng journal chung.",
+        "negative": "Quầy không được ưu tiên tranh chiếc cuối hoặc sửa giá ngoài quyền.",
+        "boundary": "Mất mạng trước chốt chưa hứa bán; sau gửi chốt tra gốc, không retry mù."
+      },
+      "verification_rule": "Mỗi positive/negative/boundary FRD là tiêu chí cần viết TC và chạy sau code; selected AC chỉ phần nội dung liên quan, không tự full coverage.",
+      "policy_refs": [
+        "SIM-COM-07"
+      ],
+      "planned_level": "UI/API/DB with current role/object/field/version/source controls",
+      "product_test": "Not Run"
+    },
+    {
+      "fr": "FR-012",
+      "selected_ac": [
+        "AC-034",
+        "AC-035",
+        "AC-036",
+        "AC-109",
+        "AC-110",
+        "AC-111",
+        "AC-112"
+      ],
+      "selection_reason": "COD obligation/source/settlement và POS tender/change; giữ đúng event grain.",
+      "required_verification": {
+        "positive": "Gross350k/phí25k/net325k hiện riêng, cash300-50 áp250k.",
+        "negative": "Actor chỉ có quyền bán không tự xác nhận settlement trái phạm vi.",
+        "boundary": "Nguồn đã xác nhận nhưng ghi nội bộ chưa rõ phải tra, không thu lần nữa."
+      },
+      "verification_rule": "Mỗi positive/negative/boundary FRD là tiêu chí cần viết TC và chạy sau code; selected AC chỉ phần nội dung liên quan, không tự full coverage.",
+      "policy_refs": [
+        "SIM-COM-06",
+        "SIM-COM-07"
+      ],
+      "planned_level": "UI/API/DB with current role/object/field/version/source controls",
+      "product_test": "Not Run"
+    },
+    {
+      "fr": "FR-013",
+      "selected_ac": [
+        "AC-037",
+        "AC-038",
+        "AC-039"
+      ],
+      "selection_reason": "Nguồn online mock/source-posting/replay/late intent.",
+      "required_verification": {
+        "positive": "Nguồn mock hợp lệ có kết quả thu và ghi nội bộ rõ mới báo đã xác nhận.",
+        "negative": "Client tự gửi success/amount/owner khác không tạo thu.",
+        "boundary": "Timeout sau nguồn thành công đi reconcile gốc, không tạo charge intent mới mù."
+      },
+      "verification_rule": "Mỗi positive/negative/boundary FRD là tiêu chí cần viết TC và chạy sau code; selected AC chỉ phần nội dung liên quan, không tự full coverage.",
+      "policy_refs": [
+        "SIM-COM-06"
+      ],
+      "planned_level": "UI/API/DB with current role/object/field/version/source controls",
+      "product_test": "Not Run"
+    },
+    {
+      "fr": "FR-014",
+      "selected_ac": [
+        "AC-046",
+        "AC-048",
+        "AC-073",
+        "AC-074",
+        "AC-075",
+        "AC-079",
+        "AC-081",
+        "AC-082",
+        "AC-084"
+      ],
+      "selection_reason": "State/action/physical source, không gộp tiền/giao/việc chờ.",
+      "required_verification": {
+        "positive": "Chuyển hợp lệ có bản/mốc/nguồn và action đúng quyền.",
+        "negative": "Warehouse không tự chuyển Completed bằng quyền soạn hàng.",
+        "boundary": "Bản cũ/nguồn muộn không rollback hoặc bỏ lịch sử bên đã xảy ra."
+      },
+      "verification_rule": "Mỗi positive/negative/boundary FRD là tiêu chí cần viết TC và chạy sau code; selected AC chỉ phần nội dung liên quan, không tự full coverage.",
+      "policy_refs": [
+        "SIM-COM-04"
+      ],
+      "planned_level": "UI/API/DB with current role/object/field/version/source controls",
+      "product_test": "Not Run"
+    },
+    {
+      "fr": "FR-015",
+      "selected_ac": [
+        "AC-049",
+        "AC-050",
+        "AC-051",
+        "AC-085",
+        "AC-086",
+        "AC-087"
+      ],
+      "selection_reason": "Request khác quyết định; release R không tăng Q, handoff uncertainty.",
+      "required_verification": {
+        "positive": "Q1/R1/A0 hủy trước xuất đủ căn cứ cho1/0/1, Q không2.",
+        "negative": "Customer/Guest không tự ghi Cancelled hoặc nhả kho qua request.",
+        "boundary": "Hủy và giao cùng bản chỉ một quyền/tác động hợp lệ, phần chưa rõ được tra."
+      },
+      "verification_rule": "Mỗi positive/negative/boundary FRD là tiêu chí cần viết TC và chạy sau code; selected AC chỉ phần nội dung liên quan, không tự full coverage.",
+      "policy_refs": [
+        "SIM-COM-03",
+        "SIM-COM-08"
+      ],
+      "planned_level": "UI/API/DB with current role/object/field/version/source controls",
+      "product_test": "Not Run"
+    },
+    {
+      "fr": "FR-016",
+      "selected_ac": [
+        "AC-076",
+        "AC-077",
+        "AC-078"
+      ],
+      "selection_reason": "Chỉ US026 nghiệm thu sửa field/mốc/version; US024 là dependency bàn giao, không chứng minh amendment.",
+      "required_verification": {
+        "positive": "Khách đổi địa chỉ ở mốc được phép có bản/nguồn/consent.",
+        "negative": "Sales không tự duyệt giảm giá/hoàn hoặc sửa ledger lịch sử.",
+        "boundary": "Hai người sửa cùng bản xử lý xung đột, không mất tác động bên trước."
+      },
+      "verification_rule": "Mỗi positive/negative/boundary FRD là tiêu chí cần viết TC và chạy sau code; selected AC chỉ phần nội dung liên quan, không tự full coverage.",
+      "policy_refs": [
+        "SIM-COM-05"
+      ],
+      "planned_level": "UI/API/DB with current role/object/field/version/source controls",
+      "product_test": "Not Run"
+    },
+    {
+      "fr": "FR-017",
+      "selected_ac": [
+        "AC-025",
+        "AC-026",
+        "AC-106",
+        "AC-108"
+      ],
+      "selection_reason": "Price/coupon cap/compatibility/version, FRD boundary chọn mã thay vì stacking.",
+      "required_verification": {
+        "positive": "400k với15% cap50k giảm50k còn350k trước phí.",
+        "negative": "Mã chưa hợp lệ hoặc tổng client bị sửa không được chấp nhận.",
+        "boundary": "MãB30k thayA cho370k, core không tự320k; rule đổi trước chốt phải rà bản."
+      },
+      "verification_rule": "Mỗi positive/negative/boundary FRD là tiêu chí cần viết TC và chạy sau code; selected AC chỉ phần nội dung liên quan, không tự full coverage.",
+      "policy_refs": [
+        "SIM-COM-02"
+      ],
+      "planned_level": "UI/API/DB with current role/object/field/version/source controls",
+      "product_test": "Not Run"
+    },
+    {
+      "fr": "FR-018",
+      "selected_ac": [
+        "AC-027",
+        "AC-033",
+        "AC-051",
+        "AC-085",
+        "AC-108",
+        "AC-113",
+        "AC-114"
+      ],
+      "selection_reason": "Quota commit/restore/identity không giả account, không dùng preview/retry làm usage.",
+      "required_verification": {
+        "positive": "Một lượt cuối chỉ một cam kết hợp lệ dùng.",
+        "negative": "Guest thiếu căn cứ quota theo khách không được tạo ID giả để vượt.",
+        "boundary": "Replay chốt/khôi phục không tăng effect, timeout không tự rollback."
+      },
+      "verification_rule": "Mỗi positive/negative/boundary FRD là tiêu chí cần viết TC và chạy sau code; selected AC chỉ phần nội dung liên quan, không tự full coverage.",
+      "policy_refs": [
+        "SIM-COM-03"
+      ],
+      "planned_level": "UI/API/DB with current role/object/field/version/source controls",
+      "product_test": "Not Run"
+    },
+    {
+      "fr": "FR-019",
+      "selected_ac": [
+        "AC-106",
+        "AC-107",
+        "AC-108"
+      ],
+      "selection_reason": "Configure/activate/version/usage guard, Admintechnical không quyền business.",
+      "required_verification": {
+        "positive": "Tạo coupon có bộ điều kiện đủ và người đúng quyền.",
+        "negative": "Sales/Admin chỉ quyền kỹ thuật không tự vượt cap/duyệt campaign.",
+        "boundary": "Hai người sửa cùng bản hoặc quota đã có usage cần xử lý version, không overwrite mù."
+      },
+      "verification_rule": "Mỗi positive/negative/boundary FRD là tiêu chí cần viết TC và chạy sau code; selected AC chỉ phần nội dung liên quan, không tự full coverage.",
+      "policy_refs": [
+        "SIM-COM-02",
+        "SIM-COM-11"
+      ],
+      "planned_level": "UI/API/DB with current role/object/field/version/source controls",
+      "product_test": "Not Run"
+    },
+    {
+      "fr": "FR-020",
+      "selected_ac": [
+        "AC-052",
+        "AC-053",
+        "AC-054",
+        "AC-088",
+        "AC-089",
+        "AC-090"
+      ],
+      "selection_reason": "Case/eligibility/physical nhận-kiểm riêng; chưa full exchange.",
+      "required_verification": {
+        "positive": "Nhận2 kiểm1 đạt1 lỗi; chỉ phần đạt có thể chuyển H→Q bằng tác động kiểm đạt có nguồn, tách nhận vật lý và hoàn tiền.",
+        "negative": "Không có quyền hoặc case người khác không được lộ/sửa.",
+        "boundary": "Hết size/khách chưa chọn giữ việc chờ, không tự đóng case hay xóa yêu cầu từ chối."
+      },
+      "verification_rule": "Mỗi positive/negative/boundary FRD là tiêu chí cần viết TC và chạy sau code; selected AC chỉ phần nội dung liên quan, không tự full coverage.",
+      "policy_refs": [
+        "SIM-COM-08"
+      ],
+      "planned_level": "UI/API/DB with current role/object/field/version/source controls",
+      "product_test": "Not Run"
+    },
+    {
+      "fr": "FR-022",
+      "selected_ac": [
+        "AC-055",
+        "AC-056",
+        "AC-057",
+        "AC-091",
+        "AC-092",
+        "AC-093",
+        "AC-094",
+        "AC-095",
+        "AC-096"
+      ],
+      "selection_reason": "Request/approval khác execute; C−Rf−P/independence/source-posting/retry.",
+      "required_verification": {
+        "positive": "450k thu-100k đã hoàn-150k đang xử lý còn tối đa200k xét mới nếu đủ rule.",
+        "negative": "Sales/khách gửi đề nghị không tự duyệt/thực hiện hoàn hoặc vượt trần.",
+        "boundary": "Hai yêu cầu150k tranh200k không cùng được nhận vượt; refund muộn/lặp không nhân tiền."
+      },
+      "verification_rule": "Mỗi positive/negative/boundary FRD là tiêu chí cần viết TC và chạy sau code; selected AC chỉ phần nội dung liên quan, không tự full coverage.",
+      "policy_refs": [
+        "SIM-COM-09"
+      ],
+      "planned_level": "UI/API/DB with current role/object/field/version/source controls",
+      "product_test": "Not Run"
+    },
+    {
+      "fr": "FR-023",
+      "selected_ac": [
+        "AC-088",
+        "AC-090",
+        "AC-097",
+        "AC-098",
+        "AC-099"
+      ],
+      "selection_reason": "Nhận thực/đạt/lỗi/đợt mới/H→Q; không giả nhập từ callback.",
+      "required_verification": {
+        "positive": "Đầu kỳQ/R/H0,I10: nhận9=8 đạt1 lỗi choQ/A8,H1,I1 nếu đủ quyền.",
+        "negative": "Thừa/điều chỉnh chưa quyền không tự đưa vào bán hoặc sửa tổng che lệch.",
+        "boundary": "Retry giữ nguyên; đợt mới nhận1 đạt thànhQ/A9,H1,I0, lỗi1 còn riêng."
+      },
+      "verification_rule": "Mỗi positive/negative/boundary FRD là tiêu chí cần viết TC và chạy sau code; selected AC chỉ phần nội dung liên quan, không tự full coverage.",
+      "policy_refs": [
+        "SIM-FND-10"
+      ],
+      "planned_level": "UI/API/DB with current role/object/field/version/source controls",
+      "product_test": "Not Run"
+    },
+    {
+      "fr": "FR-024",
+      "selected_ac": [
+        "AC-100",
+        "AC-101",
+        "AC-102",
+        "AC-103",
+        "AC-104",
+        "AC-105"
+      ],
+      "selection_reason": "Đếm/request/approve/apply/current movement/independence.",
+      "required_verification": {
+        "positive": "Số kiểm khác sổ tạo đề nghị có nguồn, được xét trước áp.",
+        "negative": "Warehouse không tự duyệt lệch/tùy ý set balance bằng quyền đếm.",
+        "boundary": "Hai điều chỉnh cùng bản không mất tác động; thiếu mốc/căn cứ không giả0."
+      },
+      "verification_rule": "Mỗi positive/negative/boundary FRD là tiêu chí cần viết TC và chạy sau code; selected AC chỉ phần nội dung liên quan, không tự full coverage.",
+      "policy_refs": [
+        "SIM-FND-10"
+      ],
+      "planned_level": "UI/API/DB with current role/object/field/version/source controls",
+      "product_test": "Not Run"
+    },
+    {
+      "fr": "FR-025",
+      "selected_ac": [
+        "AC-082",
+        "AC-083",
+        "AC-084",
+        "AC-097",
+        "AC-099",
+        "AC-103",
+        "AC-105"
+      ],
+      "selection_reason": "Reserve/issue/receipt/adjustment ledger theo source/type; không direct-edit.",
+      "required_verification": {
+        "positive": "Dành1 từ1/0/1 thành1/1/0, xuất thật thành0/0/0 một lần.",
+        "negative": "Không ai có capability sửa/xóa StockMovement cũ.",
+        "boundary": "Same source/type replay giữ effect; inspectionH→Q có tham chiếu riêng không double-count."
+      },
+      "verification_rule": "Mỗi positive/negative/boundary FRD là tiêu chí cần viết TC và chạy sau code; selected AC chỉ phần nội dung liên quan, không tự full coverage.",
+      "policy_refs": [
+        "SIM-COM-03",
+        "SIM-COM-04"
+      ],
+      "planned_level": "UI/API/DB with current role/object/field/version/source controls",
+      "product_test": "Not Run"
+    },
+    {
+      "fr": "FR-026",
+      "selected_ac": [
+        "AC-109",
+        "AC-110",
+        "AC-111"
+      ],
+      "selection_reason": "COD gross/fee/net/settlement/event identity/late outcome.",
+      "required_verification": {
+        "positive": "350k-25k=325k chuyển ròng, ngày giaoD1 khác nhận bảngD3.",
+        "negative": "Sales chỉ ghi nguồn/phần việc được giao, không tự duyệt xóa khoản lệch.",
+        "boundary": "Source confirmed/internal write unknown phải tra, không tiếp nhận cùng khoản như tiền mới."
+      },
+      "verification_rule": "Mỗi positive/negative/boundary FRD là tiêu chí cần viết TC và chạy sau code; selected AC chỉ phần nội dung liên quan, không tự full coverage.",
+      "policy_refs": [
+        "SIM-COM-06"
+      ],
+      "planned_level": "UI/API/DB with current role/object/field/version/source controls",
+      "product_test": "Not Run"
+    },
+    {
+      "fr": "FR-027",
+      "selected_ac": [
+        "AC-115",
+        "AC-116",
+        "AC-117"
+      ],
+      "selection_reason": "Metric/filter/grain/asOf/coverage/scope/drilldown; kiểm riêng FRD về gross/fee/net qua API111.",
+      "required_verification": {
+        "positive": "Gross/phí/net hiển thị riêng, refund khác kỳ theo định nghĩa.",
+        "negative": "Đổi filter/row grain không được cho tổng không khớp hoặc lộ data scope khác.",
+        "boundary": "Đơn2lines×2payments không nhân tổng; as-ofD3 không dùng kết quảD4/D5."
+      },
+      "verification_rule": "Mỗi positive/negative/boundary FRD là tiêu chí cần viết TC và chạy sau code; selected AC chỉ phần nội dung liên quan, không tự full coverage.",
+      "policy_refs": [
+        "SIM-COM-10"
+      ],
+      "planned_level": "UI/API/DB with current role/object/field/version/source controls",
+      "product_test": "Not Run"
+    },
+    {
+      "fr": "FR-028",
+      "selected_ac": [
+        "AC-048",
+        "AC-060",
+        "AC-066",
+        "AC-079",
+        "AC-082",
+        "AC-109",
+        "AC-115",
+        "AC-117"
+      ],
+      "selection_reason": "Mốc thực/ghi/source/missing theo case; không suy timestamp từ count hoặc browser.",
+      "required_verification": {
+        "positive": "Sự kiệnD1 nhậpD3 giữ cảD1/D3.",
+        "negative": "Client/nhân viên không tự sửa timestamp history không lý do/quyền.",
+        "boundary": "Không có occurred vẫn recorded và missing, chưa tính độ trễ như0."
+      },
+      "verification_rule": "Mỗi positive/negative/boundary FRD là tiêu chí cần viết TC và chạy sau code; selected AC chỉ phần nội dung liên quan, không tự full coverage.",
+      "policy_refs": [
+        "SIM-COM-06",
+        "SIM-COM-10"
+      ],
+      "planned_level": "UI/API/DB with current role/object/field/version/source controls",
+      "product_test": "Not Run"
+    },
+    {
+      "fr": "FR-029",
+      "selected_ac": [
+        "AC-001",
+        "AC-002",
+        "AC-004",
+        "AC-005",
+        "AC-006",
+        "AC-007",
+        "AC-008",
+        "AC-009",
+        "AC-011",
+        "AC-012",
+        "AC-043",
+        "AC-044",
+        "AC-045",
+        "AC-047"
+      ],
+      "selection_reason": "Account/session/current scope/ownership/revocation/no merge; đăng ký generic202 không verified contact.",
+      "required_verification": {
+        "positive": "Customer chỉ đọc đơn mình, logout làm mất quyền phiên theo thiết kế.",
+        "negative": "Khách đổiobjectID/role client không thành staff hoặc xem đơn người khác.",
+        "boundary": "Tên/số chung hoặc đăng nhập khi có giỏ Guest không tự gộp dữ liệu thiếu policy."
+      },
+      "verification_rule": "Mỗi positive/negative/boundary FRD là tiêu chí cần viết TC và chạy sau code; selected AC chỉ phần nội dung liên quan, không tự full coverage.",
+      "policy_refs": [
+        "SIM-FND-01",
+        "SIM-FND-02",
+        "SIM-FND-03",
+        "SIM-FND-04"
+      ],
+      "planned_level": "UI/API/DB with current role/object/field/version/source controls",
+      "product_test": "Not Run"
+    },
+    {
+      "fr": "FR-030",
+      "selected_ac": [
+        "AC-118",
+        "AC-119",
+        "AC-120"
+      ],
+      "selection_reason": "Grant/revoke/purpose/personKey/technical khác business.",
+      "required_verification": {
+        "positive": "Grant/revoke hợp lệ có audit, quyền bị thu không dùng thao tác nhạy cảm tiếp.",
+        "negative": "Admin không có business capability khôngtự approve refund/stock.",
+        "boundary": "Bản quyền cũ/cùng người đề nghị-duyệt cần xử lý theo policy chưa chốt."
+      },
+      "verification_rule": "Mỗi positive/negative/boundary FRD là tiêu chí cần viết TC và chạy sau code; selected AC chỉ phần nội dung liên quan, không tự full coverage.",
+      "policy_refs": [
+        "SIM-FND-05",
+        "SIM-COM-11"
+      ],
+      "planned_level": "UI/API/DB with current role/object/field/version/source controls",
+      "product_test": "Not Run"
+    },
+    {
+      "fr": "FR-031",
+      "selected_ac": [
+        "AC-040",
+        "AC-041",
+        "AC-042",
+        "AC-061",
+        "AC-063"
+      ],
+      "selection_reason": "Publication/source/version, không hứa policy chưa có nguồn.",
+      "required_verification": {
+        "positive": "Khách đọc bản chính sách mô phỏng có điều kiện rõ.",
+        "negative": "Sửa URL/payload không có quyền không công bố policy mới.",
+        "boundary": "Policy đổi không âm thầm thay căn cứ đơn đã chốt; phiên bản trước vẫn truy được nội bộ."
+      },
+      "verification_rule": "Mỗi positive/negative/boundary FRD là tiêu chí cần viết TC và chạy sau code; selected AC chỉ phần nội dung liên quan, không tự full coverage.",
+      "policy_refs": [
+        "SIM-COM-11"
+      ],
+      "planned_level": "UI/API/DB with current role/object/field/version/source controls",
+      "product_test": "Not Run"
+    },
+    {
+      "fr": "FR-032",
+      "selected_ac": [
+        "AC-058",
+        "AC-059",
+        "AC-060",
+        "AC-064",
+        "AC-065",
+        "AC-066"
+      ],
+      "selection_reason": "Claim/carrier độc lập, scope/investigate/conclude/late/missing giữ lịch sử.",
+      "required_verification": {
+        "positive": "Một case liên kết nguồn giao và phản ánh, có người xử lý.",
+        "negative": "Guest không sở hữu đơn không được đọc kiện/địa chỉ qua case.",
+        "boundary": "Kết quả nguồn muộn/trái nhau giữ lịch sử/việc tra thay bản đến cuối luôn đúng."
+      },
+      "verification_rule": "Mỗi positive/negative/boundary FRD là tiêu chí cần viết TC và chạy sau code; selected AC chỉ phần nội dung liên quan, không tự full coverage.",
+      "policy_refs": [
+        "SIM-COM-04",
+        "SIM-COM-10"
+      ],
+      "planned_level": "UI/API/DB with current role/object/field/version/source controls",
+      "product_test": "Not Run"
+    }
+  ],
+  "path_dispositions": [
+    {
+      "fr": "FR-003",
+      "uc": "UC-026",
+      "us": "Planned",
+      "classification": "Shared-source dependency",
+      "reason": "POS dùng public availability/chốt nguồn chung, acceptance FR003 ở US007/UC007, POS race ở US038; không story tra kho POS riêng.",
+      "primary_story": "US-007",
+      "primary_uc": "UC-007",
+      "decision": "Resolved-for-core-design",
+      "create_duplicate_story_or_screen": false
+    },
+    {
+      "fr": "FR-004",
+      "uc": "UC-015",
+      "us": "US-023",
+      "classification": "Rule added",
+      "reason": "BRL-039/UC015-R4 bổ sung đúng intake/request/link.",
+      "primary_story": "US-023",
+      "primary_uc": "UC-015",
+      "decision": "Resolved-for-core-design",
+      "create_duplicate_story_or_screen": false
+    },
+    {
+      "fr": "FR-004",
+      "uc": "UC-015",
+      "us": "US-024",
+      "classification": "Rule added",
+      "reason": "BRL-039/UC015-R4 bổ sung assignment/bàn giao của request.",
+      "primary_story": "US-024",
+      "primary_uc": "UC-015",
+      "decision": "Resolved-for-core-design",
+      "create_duplicate_story_or_screen": false
+    },
+    {
+      "fr": "FR-005",
+      "uc": "UC-015",
+      "us": "US-023",
+      "classification": "Rule added",
+      "reason": "BRL-039 quy định request/contact không tự merge hoặc cấp ownership.",
+      "primary_story": "US-023",
+      "primary_uc": "UC-015",
+      "decision": "Resolved-for-core-design",
+      "create_duplicate_story_or_screen": false
+    },
+    {
+      "fr": "FR-006",
+      "uc": "UC-013",
+      "us": "Planned",
+      "classification": "Read-snapshot dependency",
+      "reason": "Chi tiết đơn đọc snapshot, không checkout mới; xem AC046 và commit AC031.",
+      "primary_story": "US-011",
+      "primary_uc": "UC-010",
+      "decision": "Resolved-for-core-design",
+      "create_duplicate_story_or_screen": false
+    },
+    {
+      "fr": "FR-011",
+      "uc": "UC-016",
+      "us": "Planned",
+      "classification": "Physical-handoff dependency",
+      "reason": "POS dùng bước nhận trực tiếp T12 chung; không tạo Shipping/carrier giả, UI POS AC112 có handoff.",
+      "primary_story": "US-038",
+      "primary_uc": "UC-026",
+      "decision": "Resolved-for-core-design",
+      "create_duplicate_story_or_screen": false
+    },
+    {
+      "fr": "FR-012",
+      "uc": "UC-026",
+      "us": "US-037",
+      "classification": "Reconciliation dependency",
+      "reason": "US037 chủ yếu COD/settlement; tiền quầy trực tiếp nằm US038/AC112. Không coi Screen34 là bằng chứng cho mọi nhánh POS.",
+      "primary_story": "US-038",
+      "primary_uc": "UC-026",
+      "decision": "Resolved-for-core-design",
+      "create_duplicate_story_or_screen": false
+    },
+    {
+      "fr": "FR-013",
+      "uc": "UC-010",
+      "us": "Planned",
+      "classification": "Payment-start dependency",
+      "reason": "Checkout chọn phương thức, charge effect nằm US013/UC011, không checkout tự xác nhận tiền.",
+      "primary_story": "US-013",
+      "primary_uc": "UC-011",
+      "decision": "Resolved-for-core-design",
+      "create_duplicate_story_or_screen": false
+    },
+    {
+      "fr": "FR-013",
+      "uc": "UC-023",
+      "us": "Planned",
+      "classification": "Source-reconcile dependency",
+      "reason": "Đối soát online source dùng money workflow US037; nguồn online và paid ở US013.",
+      "primary_story": "US-013",
+      "primary_uc": "UC-011",
+      "decision": "Resolved-for-core-design",
+      "create_duplicate_story_or_screen": false
+    },
+    {
+      "fr": "FR-016",
+      "uc": "UC-015",
+      "us": "US-024",
+      "classification": "Assignment dependency only",
+      "reason": "Bàn giao owner không sửa nội dung thương mại. FR016 trong US024 là phụ thuộc lịch sử; không gán AC070 cho amendment. Sửa đơn được nghiệm thu riêng US026/AC076…078. Giữ raw gap, không giả BRL/UI.",
+      "primary_story": "US-026",
+      "primary_uc": "UC-015",
+      "decision": "Resolved-for-core-design",
+      "create_duplicate_story_or_screen": false
+    },
+    {
+      "fr": "FR-017",
+      "uc": "UC-010",
+      "us": "Planned",
+      "classification": "Reprice dependency",
+      "reason": "Bản quote/mã cần kiểm lại trước commit; UC010-R1 thêm FR017, preview US009 và commit US011.",
+      "primary_story": "US-009",
+      "primary_uc": "UC-009",
+      "decision": "Resolved-for-core-design",
+      "create_duplicate_story_or_screen": false
+    },
+    {
+      "fr": "FR-022",
+      "uc": "UC-023",
+      "us": "Planned",
+      "classification": "Refund-reconcile dependency",
+      "reason": "Đối soát không tạo hoàn mới; request/approval/execute lookup ở US031/032, giữ P khi chưa rõ.",
+      "primary_story": "US-032",
+      "primary_uc": "UC-019",
+      "decision": "Resolved-for-core-design",
+      "create_duplicate_story_or_screen": false
+    },
+    {
+      "fr": "FR-028",
+      "uc": "UC-011",
+      "us": "Planned",
+      "classification": "Source-timeline dependency",
+      "reason": "UC011-R1 bổ sung FR028; timeline AC048/FRD028 riêng, online source AC037/039.",
+      "primary_story": "US-016",
+      "primary_uc": "UC-013",
+      "decision": "Resolved-for-core-design",
+      "create_duplicate_story_or_screen": false
+    },
+    {
+      "fr": "FR-028",
+      "uc": "UC-015",
+      "us": "Planned",
+      "classification": "Assignment-timeline dependency",
+      "reason": "UC015-R4/BRL039 thêm nguồn/mốc bàn giao; acceptance timestamp riêng FRD028, không thêm story clock.",
+      "primary_story": "US-016",
+      "primary_uc": "UC-013",
+      "decision": "Resolved-for-core-design",
+      "create_duplicate_story_or_screen": false
+    },
+    {
+      "fr": "FR-028",
+      "uc": "UC-021",
+      "us": "Planned",
+      "classification": "Count-timestamp dependency",
+      "reason": "Mốc kiểm và movement là input so adjustment, AC102/105; FRD028 vẫn giữ required occurred/recorded/missing.",
+      "primary_story": "US-016",
+      "primary_uc": "UC-013",
+      "decision": "Resolved-for-core-design",
+      "create_duplicate_story_or_screen": false
+    },
+    {
+      "fr": "FR-028",
+      "uc": "UC-026",
+      "us": "US-037",
+      "classification": "Reconciliation timestamp dependency",
+      "reason": "US037/UC026 là liên kết phụ với POS receipt; các mốc COD ở UC023/AC109 và POS nguồn riêng US038, không nối giả Screen23/AC109.",
+      "primary_story": "US-037",
+      "primary_uc": "UC-023",
+      "decision": "Resolved-for-core-design",
+      "create_duplicate_story_or_screen": false
+    },
+    {
+      "fr": "FR-028",
+      "uc": "UC-026",
+      "us": "US-038",
+      "classification": "Rule mapping fixed",
+      "reason": "UC026-R2 thêm FR028 cho source/mốc thu quầy; BRL034 giữ chính xác nguồn, acceptance FRD028 và POS AC112.",
+      "primary_story": "US-038",
+      "primary_uc": "UC-026",
+      "decision": "Resolved-for-core-design",
+      "create_duplicate_story_or_screen": false
+    }
+  ],
+  "criterion_clarifications": [
+    {
+      "ac": "AC-001",
+      "rule": "SIM-FND-01/03: Customer/profile unverified được tạo khi valid registration; HTTP202 generic không account enumeration, không auto-login hoặc verified contact."
+    },
+    {
+      "ac": "AC-003",
+      "rule": "Register retry không tạo account thứ hai; generic202 giữ privacy, không cấp lookup private bằng email. Đăng nhập bình thường để đọc own account."
+    },
+    {
+      "ac": "AC-031",
+      "rule": "450k là total của quote đã consent gồm phí/discount theo scenario, không cộng phí hai lần vào fixture."
+    },
+    {
+      "ac": "AC-085",
+      "rule": "Release R chỉ trước handoff đủ nguồn; tiền đã thu giữ nghĩa vụ/refund riêng; restore quota chỉ chưa capture theo SIM-COM-03."
+    },
+    {
+      "ac": "AC-094",
+      "rule": "Source confirmed chưa internal posting thì vẫn P/unknown, không hiển thị hoàn tất; cần receipt/posting đủ để chuyển P→Rf."
+    },
+    {
+      "ac": "AC-112",
+      "rule": "POS sale reserve/cash và physical handoff T12 là hai command có cùng tham chiếu; không giả atomic DB với việc giao vật lý."
+    }
+  ],
+  "stakeholder_acceptance": [
+    {
+      "shr": "SHR-001",
+      "input": "SIM-SKU đen-M Q2/R1/H1/I3, hai kênh tranh A1",
+      "expected": "Hiện availability đúng scope, chỉ một cam kết thắng; không hứa H/I hoặc snapshot query cũ.",
+      "negative": "Bất kỳ kết luận thành công/ownership/measurement trái nguồn hoặc vượt scope đều không đạt.",
+      "verification": "Sau implementation theo core child criteria; không yêu cầu business KPI đạt trước code.",
+      "product_test": "Not Run"
+    },
+    {
+      "shr": "SHR-002",
+      "input": "Request thiếu địa chỉ, A giao B; sau đó sửa order bảnv2",
+      "expected": "Creator/assignee/missing/consent và snapshot trước/sau truy lại được; bản cũ không overwrite.",
+      "negative": "Bất kỳ kết luận thành công/ownership/measurement trái nguồn hoặc vượt scope đều không đạt.",
+      "verification": "Sau implementation theo core child criteria; không yêu cầu business KPI đạt trước code.",
+      "product_test": "Not Run"
+    },
+    {
+      "shr": "SHR-003",
+      "input": "Hủy mới request và nguồn giao/tiền chưa rõ",
+      "expected": "Nhận yêu cầu khác thực hiện xong; có ref/owner/nextAction, không fake Cancelled/paid/0.",
+      "negative": "Bất kỳ kết luận thành công/ownership/measurement trái nguồn hoặc vượt scope đều không đạt.",
+      "verification": "Sau implementation theo core child criteria; không yêu cầu business KPI đạt trước code.",
+      "product_test": "Not Run"
+    },
+    {
+      "shr": "SHR-004",
+      "input": "Đơn2lines, COD350−25=325, refund khác kỳ và asOf trước nguồn muộn",
+      "expected": "Drilldown cùng scope/grain/period/asOf; goods/fee/net/refund/missing tách, không đếm tiền theo số dòng.",
+      "negative": "Bất kỳ kết luận thành công/ownership/measurement trái nguồn hoặc vượt scope đều không đạt.",
+      "verification": "Sau implementation theo core child criteria; không yêu cầu business KPI đạt trước code.",
+      "product_test": "Not Run"
+    },
+    {
+      "shr": "SHR-005",
+      "input": "Customer own update, contact trùng người khác và POS anonymous",
+      "expected": "Own profile mới không đổi đơn cũ; không merge contact/ép đăng ký hoặc account giả.",
+      "negative": "Bất kỳ kết luận thành công/ownership/measurement trái nguồn hoặc vượt scope đều không đạt.",
+      "verification": "Sau implementation theo core child criteria; không yêu cầu business KPI đạt trước code.",
+      "product_test": "Not Run"
+    },
+    {
+      "shr": "SHR-006",
+      "input": "Quote400k rate15% cap50k, mãB30k, snapshot cũ450k",
+      "expected": "Giải thích350k hoặc370k trước phí; không320k stacking; policy/quote đổi cần consent lại.",
+      "negative": "Bất kỳ kết luận thành công/ownership/measurement trái nguồn hoặc vượt scope đều không đạt.",
+      "verification": "Sau implementation theo core child criteria; không yêu cầu business KPI đạt trước code.",
+      "product_test": "Not Run"
+    },
+    {
+      "shr": "SHR-007",
+      "input": "Nhận trả2, một đạt một lỗi, nguồn tiền unknown và hết size",
+      "expected": "Case/eligibility/receipt/H→Q/refund riêng; replacement chỉ ghi nhu cầu, không full exchange giả.",
+      "negative": "Bất kỳ kết luận thành công/ownership/measurement trái nguồn hoặc vượt scope đều không đạt.",
+      "verification": "Sau implementation theo core child criteria; không yêu cầu business KPI đạt trước code.",
+      "product_test": "Not Run"
+    },
+    {
+      "shr": "SHR-008",
+      "input": "Sales request refund, Kho count, Manager C thiếu reviewer, quyền vừa bị thu",
+      "expected": "Server deny đúng action/object/field/mốc và audit; cùng người2account không reviewer độc lập.",
+      "negative": "Bất kỳ kết luận thành công/ownership/measurement trái nguồn hoặc vượt scope đều không đạt.",
+      "verification": "Sau implementation theo core child criteria; không yêu cầu business KPI đạt trước code.",
+      "product_test": "Not Run"
+    },
+    {
+      "shr": "SHR-009",
+      "input": "Người đóng vai ca mới chạy guide, source pilot thiếu mốc thực",
+      "expected": "Tập tác vụ/quyền/handoff và rollback/restore có kế hoạch, kết quả chưa chạy; KPI missing không0, không nhận Simulated UAT là adoption thật.",
+      "negative": "Bất kỳ kết luận thành công/ownership/measurement trái nguồn hoặc vượt scope đều không đạt.",
+      "verification": "Sau implementation theo core child criteria; không yêu cầu business KPI đạt trước code.",
+      "product_test": "Not Run"
+    }
+  ],
+  "transition_acceptance": [
+    {
+      "tr": "TR-002",
+      "deliverable": "Role task guides và bài tập ca thường lệ/ngoại lệ; handoff, denied/unknown, hỗ trợ",
+      "expected": "Người đóng vai dùng guide độc lập, ghi lỗi/giới hạn và kết quả từng tác vụ; AI gọi Simulated UAT; không fake adoption.",
+      "execution_phase": "After relevant implementation, before simulated handover/pilot claim",
+      "product_test": "Not Run"
+    },
+    {
+      "tr": "TR-003",
+      "deliverable": "Mapping/cleaning/staging/count/invariant pre-post/cutover rollback plan",
+      "expected": "Inject bad SKU/duplicate/missing obligations; dừng hoặc quarantine có nguồn, rollback không mất R/P; diễn tập demo tách biệt, không import Excel thật.",
+      "execution_phase": "After relevant implementation, before simulated handover/pilot claim",
+      "product_test": "Not Run"
+    },
+    {
+      "tr": "TR-004",
+      "deliverable": "Valid request/duplicate/error definitions; cohort/channel/ca, occurred/recorded, active/wait effort sampling",
+      "expected": "Review mẫu số/cut-off/coverage và dữ liệu giả đối chứng; thiếu mốc không0, không lấy300ordersdemo làm toàn shop400requests/tháng.",
+      "execution_phase": "After relevant implementation, before simulated handover/pilot claim",
+      "product_test": "Not Run"
+    },
+    {
+      "tr": "TR-005",
+      "deliverable": "Clean setup/start/stop/env example/backup restore/accounts/support/known issues/license guide",
+      "expected": "Người đóng vai làm lại trên môi trường tách; không credential thật/Git hoặc admin phá dữ liệu; deployment/mock limits rõ, restore đo theo SIM-COM-12.",
+      "execution_phase": "After relevant implementation, before simulated handover/pilot claim",
+      "product_test": "Not Run"
+    }
+  ],
+  "question_dispositions": [
+    {
+      "oq": "OQ-001",
+      "disposition": "Core-decided-Simulated",
+      "decision_refs": [
+        "SIM-COM-03",
+        "SIM-COM-04"
+      ],
+      "note": "Decision refs là cơ sở demo có version; real shop/provider/sign-off chưa có, giữ trạng thái OQ nguồn. Không chọn full-scope hoặc actual bằng chứng chỉ để mở core gate.",
+      "blocks_core_design": false,
+      "source_oq_status_changed": false
+    },
+    {
+      "oq": "OQ-002",
+      "disposition": "Core-decided-Simulated",
+      "decision_refs": [
+        "SIM-COM-01"
+      ],
+      "note": "Decision refs là cơ sở demo có version; real shop/provider/sign-off chưa có, giữ trạng thái OQ nguồn. Không chọn full-scope hoặc actual bằng chứng chỉ để mở core gate.",
+      "blocks_core_design": false,
+      "source_oq_status_changed": false
+    },
+    {
+      "oq": "OQ-003",
+      "disposition": "Core-decided-Simulated",
+      "decision_refs": [
+        "SIM-COM-05"
+      ],
+      "note": "Decision refs là cơ sở demo có version; real shop/provider/sign-off chưa có, giữ trạng thái OQ nguồn. Không chọn full-scope hoặc actual bằng chứng chỉ để mở core gate.",
+      "blocks_core_design": false,
+      "source_oq_status_changed": false
+    },
+    {
+      "oq": "OQ-004",
+      "disposition": "Core-decided-Simulated",
+      "decision_refs": [
+        "SIM-COM-02"
+      ],
+      "note": "Decision refs là cơ sở demo có version; real shop/provider/sign-off chưa có, giữ trạng thái OQ nguồn. Không chọn full-scope hoặc actual bằng chứng chỉ để mở core gate.",
+      "blocks_core_design": false,
+      "source_oq_status_changed": false
+    },
+    {
+      "oq": "OQ-005",
+      "disposition": "Core-decided-Simulated",
+      "decision_refs": [
+        "SIM-COM-10"
+      ],
+      "note": "Decision refs là cơ sở demo có version; real shop/provider/sign-off chưa có, giữ trạng thái OQ nguồn. Không chọn full-scope hoặc actual bằng chứng chỉ để mở core gate.",
+      "blocks_core_design": false,
+      "source_oq_status_changed": false
+    },
+    {
+      "oq": "OQ-006",
+      "disposition": "Core-decided-Simulated",
+      "decision_refs": [
+        "SIM-FND-05",
+        "SIM-COM-11"
+      ],
+      "note": "Decision refs là cơ sở demo có version; real shop/provider/sign-off chưa có, giữ trạng thái OQ nguồn. Không chọn full-scope hoặc actual bằng chứng chỉ để mở core gate.",
+      "blocks_core_design": false,
+      "source_oq_status_changed": false
+    },
+    {
+      "oq": "OQ-007",
+      "disposition": "Core-decided-Simulated",
+      "decision_refs": [
+        "SIM-COM-09"
+      ],
+      "note": "Decision refs là cơ sở demo có version; real shop/provider/sign-off chưa có, giữ trạng thái OQ nguồn. Không chọn full-scope hoặc actual bằng chứng chỉ để mở core gate.",
+      "blocks_core_design": false,
+      "source_oq_status_changed": false
+    },
+    {
+      "oq": "OQ-008",
+      "disposition": "Assumption-retained",
+      "decision_refs": [],
+      "note": "Decision refs là cơ sở demo có version; real shop/provider/sign-off chưa có, giữ trạng thái OQ nguồn. Không chọn full-scope hoặc actual bằng chứng chỉ để mở core gate.",
+      "blocks_core_design": false,
+      "source_oq_status_changed": false
+    },
+    {
+      "oq": "OQ-009",
+      "disposition": "Assumption-retained",
+      "decision_refs": [],
+      "note": "Decision refs là cơ sở demo có version; real shop/provider/sign-off chưa có, giữ trạng thái OQ nguồn. Không chọn full-scope hoặc actual bằng chứng chỉ để mở core gate.",
+      "blocks_core_design": false,
+      "source_oq_status_changed": false
+    },
+    {
+      "oq": "OQ-010",
+      "disposition": "Core-decided-Simulated",
+      "decision_refs": [
+        "SIM-COM-08"
+      ],
+      "note": "Decision refs là cơ sở demo có version; real shop/provider/sign-off chưa có, giữ trạng thái OQ nguồn. Không chọn full-scope hoặc actual bằng chứng chỉ để mở core gate.",
+      "blocks_core_design": false,
+      "source_oq_status_changed": false
+    },
+    {
+      "oq": "OQ-011",
+      "disposition": "Core-decided-Simulated",
+      "decision_refs": [
+        "SIM-COM-10"
+      ],
+      "note": "Decision refs là cơ sở demo có version; real shop/provider/sign-off chưa có, giữ trạng thái OQ nguồn. Không chọn full-scope hoặc actual bằng chứng chỉ để mở core gate.",
+      "blocks_core_design": false,
+      "source_oq_status_changed": false
+    },
+    {
+      "oq": "OQ-012",
+      "disposition": "Assumption-retained",
+      "decision_refs": [],
+      "note": "Decision refs là cơ sở demo có version; real shop/provider/sign-off chưa có, giữ trạng thái OQ nguồn. Không chọn full-scope hoặc actual bằng chứng chỉ để mở core gate.",
+      "blocks_core_design": false,
+      "source_oq_status_changed": false
+    },
+    {
+      "oq": "OQ-013",
+      "disposition": "Core-decided-Simulated",
+      "decision_refs": [
+        "SIM-COM-08"
+      ],
+      "note": "Decision refs là cơ sở demo có version; real shop/provider/sign-off chưa có, giữ trạng thái OQ nguồn. Không chọn full-scope hoặc actual bằng chứng chỉ để mở core gate.",
+      "blocks_core_design": false,
+      "source_oq_status_changed": false
+    },
+    {
+      "oq": "OQ-014",
+      "disposition": "Core-decided-Simulated",
+      "decision_refs": [
+        "SIM-FND-04",
+        "SIM-COM-06"
+      ],
+      "note": "Decision refs là cơ sở demo có version; real shop/provider/sign-off chưa có, giữ trạng thái OQ nguồn. Không chọn full-scope hoặc actual bằng chứng chỉ để mở core gate.",
+      "blocks_core_design": false,
+      "source_oq_status_changed": false
+    },
+    {
+      "oq": "OQ-015",
+      "disposition": "Core-decided-Simulated",
+      "decision_refs": [
+        "SIM-COM-12"
+      ],
+      "note": "Viewport/keyboard/state và tập ca theo TR002/NFR008 đã xác định; actual usability/SimulatedUAT và adoption sau implementation, không giả người dùng thật.",
+      "blocks_core_design": false,
+      "source_oq_status_changed": false
+    },
+    {
+      "oq": "OQ-016",
+      "disposition": "Core-decided-Simulated",
+      "decision_refs": [
+        "SIM-COM-01"
+      ],
+      "note": "31FR core/30Must+1Should và10FR aftercore/conditional giữ MVP; ưu tiên khép mua/POS/kho/trả–hoàn/report; effort/capacity không cam kết.",
+      "blocks_core_design": false,
+      "source_oq_status_changed": false
+    },
+    {
+      "oq": "OQ-017",
+      "disposition": "Core-decided-Simulated",
+      "decision_refs": [
+        "SIM-FND-06"
+      ],
+      "note": "SKU/normalization/size guide/asset registry có quyền và provenance đã có; ảnh/số đo mô phỏng ghi nhãn; full media management ngoài core.",
+      "blocks_core_design": false,
+      "source_oq_status_changed": false
+    },
+    {
+      "oq": "OQ-018",
+      "disposition": "Core-decided-Simulated",
+      "decision_refs": [
+        "SIM-FND-01",
+        "SIM-FND-04",
+        "SIM-COM-01"
+      ],
+      "note": "Decision refs là cơ sở demo có version; real shop/provider/sign-off chưa có, giữ trạng thái OQ nguồn. Không chọn full-scope hoặc actual bằng chứng chỉ để mở core gate.",
+      "blocks_core_design": false,
+      "source_oq_status_changed": false
+    },
+    {
+      "oq": "OQ-019",
+      "disposition": "Core-decided-Simulated",
+      "decision_refs": [
+        "SIM-COM-06",
+        "SIM-COM-09"
+      ],
+      "note": "Decision refs là cơ sở demo có version; real shop/provider/sign-off chưa có, giữ trạng thái OQ nguồn. Không chọn full-scope hoặc actual bằng chứng chỉ để mở core gate.",
+      "blocks_core_design": false,
+      "source_oq_status_changed": false
+    },
+    {
+      "oq": "OQ-020",
+      "disposition": "Core-decided-Simulated",
+      "decision_refs": [
+        "SIM-COM-04",
+        "SIM-COM-10"
+      ],
+      "note": "Decision refs là cơ sở demo có version; real shop/provider/sign-off chưa có, giữ trạng thái OQ nguồn. Không chọn full-scope hoặc actual bằng chứng chỉ để mở core gate.",
+      "blocks_core_design": false,
+      "source_oq_status_changed": false
+    },
+    {
+      "oq": "OQ-021",
+      "disposition": "Core-decided-Simulated",
+      "decision_refs": [
+        "SIM-COM-12"
+      ],
+      "note": "Decision refs là cơ sở demo có version; real shop/provider/sign-off chưa có, giữ trạng thái OQ nguồn. Không chọn full-scope hoặc actual bằng chứng chỉ để mở core gate.",
+      "blocks_core_design": false,
+      "source_oq_status_changed": false
+    },
+    {
+      "oq": "OQ-022",
+      "disposition": "Core-decided-Simulated",
+      "decision_refs": [
+        "SIM-COM-12"
+      ],
+      "note": "Decision refs là cơ sở demo có version; real shop/provider/sign-off chưa có, giữ trạng thái OQ nguồn. Không chọn full-scope hoặc actual bằng chứng chỉ để mở core gate.",
+      "blocks_core_design": false,
+      "source_oq_status_changed": false
+    },
+    {
+      "oq": "OQ-023",
+      "disposition": "Deferred-noncore",
+      "decision_refs": [],
+      "note": "Decision refs là cơ sở demo có version; real shop/provider/sign-off chưa có, giữ trạng thái OQ nguồn. Không chọn full-scope hoặc actual bằng chứng chỉ để mở core gate.",
+      "blocks_core_design": false,
+      "source_oq_status_changed": false
+    },
+    {
+      "oq": "OQ-024",
+      "disposition": "Deferred-noncore",
+      "decision_refs": [],
+      "note": "Decision refs là cơ sở demo có version; real shop/provider/sign-off chưa có, giữ trạng thái OQ nguồn. Không chọn full-scope hoặc actual bằng chứng chỉ để mở core gate.",
+      "blocks_core_design": false,
+      "source_oq_status_changed": false
+    }
+  ],
+  "implementation_prerequisites": [
+    "Trước cài app: khóa Node/Next.js/driver/auth-library versions và kiểm tương thích bằng tài liệu chính thức lúc triển khai; không tự dựng crypto.",
+    "Trước demo command nhạy cảm: bootstrap identities/grants có scope và personKey evidence trong môi trường mô phỏng; không tự cấp Admin businessC hoặc reviewer cùng người.",
+    "Trước DB execution: replica set/config/secrets ngoài Git, migration/seed chỉ demo có backup và rollback; không coi connection fail là success.",
+    "Trước claim Passed sản phẩm: viết TC theo từng FR/NFR/TR, chạy server authz/invariant/concurrency/source-posting/replay/UI–API–DB/load/restore/Simulated UAT và lưu evidence thật."
+  ],
+  "state_guard_baseline": [
+    {
+      "transition": "T01",
+      "decision_refs": [
+        "SIM-COM-04"
+      ],
+      "guard": "Consent/snapshot/current role/R đủ; online phải capture+posting rõ, không giữ/thu lần hai."
+    },
+    {
+      "transition": "T02",
+      "decision_refs": [
+        "SIM-COM-04"
+      ],
+      "guard": "Actor được giao nhận xử lý đúng bản, không implicit handoff/paid."
+    },
+    {
+      "transition": "T03",
+      "decision_refs": [
+        "SIM-COM-04"
+      ],
+      "guard": "Delivery physical handoff có nguồn cùng order/cancel fence, issue Q/R một lần; label/ACK không đủ."
+    },
+    {
+      "transition": "T04",
+      "decision_refs": [
+        "SIM-COM-04"
+      ],
+      "guard": "Nguồn carrier mock hợp lệ đúng handoff/order và actual delivery; giữ claim trái nguồn riêng."
+    },
+    {
+      "transition": "T05",
+      "decision_refs": [
+        "SIM-COM-04"
+      ],
+      "guard": "Delivered + captured/posted đủ due, không task money/dispute/return chưa rõ; Sales assigned/Manager authority, không auto theo đồng hồ."
+    },
+    {
+      "transition": "T06",
+      "decision_refs": [
+        "SIM-COM-04",
+        "SIM-COM-08"
+      ],
+      "guard": "Pending chắc trước handoff và current authority/source; nhả R còn lại đúng phần, giữ nghĩa vụ tiền riêng."
+    },
+    {
+      "transition": "T07",
+      "decision_refs": [
+        "SIM-COM-04",
+        "SIM-COM-08"
+      ],
+      "guard": "Confirmed chắc trước handoff và source/policy đủ, không rollback tiền; releaseR một lần."
+    },
+    {
+      "transition": "T08",
+      "decision_refs": [
+        "SIM-COM-04",
+        "SIM-COM-08"
+      ],
+      "guard": "Processing chắc trước handoff, không may-have-left; cùng fence tránh both cancel/issue."
+    },
+    {
+      "transition": "T09",
+      "decision_refs": [
+        "SIM-COM-04",
+        "SIM-COM-08"
+      ],
+      "guard": "Delivered, toàn bộ issued quantity quay về thật và eligibility đủ; saleability khác eligibility, refund nghĩa vụ riêng."
+    },
+    {
+      "transition": "T10",
+      "decision_refs": [
+        "SIM-COM-04",
+        "SIM-COM-08"
+      ],
+      "guard": "Completed vẫn cho return trong window; toàn issued quantity nhận thật/eligible, không bắt mọi phần saleable hoặc đã hoàn tiền."
+    },
+    {
+      "transition": "T11",
+      "decision_refs": [
+        "SIM-COM-04",
+        "SIM-COM-08"
+      ],
+      "guard": "Shipping failed quay về chỉ khi carrier source + physical receipt + eligible case, không callback tự tăng Q hoặc Returned."
+    },
+    {
+      "transition": "T12",
+      "decision_refs": [
+        "SIM-COM-04"
+      ],
+      "guard": "Pickup physical receipt của khách khi reserve/cash đã rõ, source/current version; issue Q/R cùng cancel fence, không Shipping giả."
+    }
+  ]
+}

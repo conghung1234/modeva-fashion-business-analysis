@@ -105,7 +105,7 @@ Danh mục normative lấy trực tiếp CSV; FRD phân rã hành vi/biên/kiể
         if r['Classification']=='FR':
             text+=f'| {req_links([r["Requirement_ID"]])} | {r["Description"]} | {r["Priority"]} / {r["Release_Scope"]} | {r["Status"]}; {r["Open_Questions"]} |\n'
     text+='\n##15 NFR và tiêu chí đo/xác minh dự kiến\n\n'.replace('##15','## 15')
-    text+='Mỗi mục nêu đại lượng/đối chứng/kết quả mong đợi và điểm chưa đủ để kết luận đạt. Mức0 vi phạm dưới đây là invariant trực tiếp của yêu cầu, không SLA hiệu năng tự đặt. NFR-010/011 có phương pháp đo nhưng **ngưỡng nghiệm thu vẫn Blocked bởi OQ-021/022**, không giả đã test hoặc đủ baseline. Mọi phép kiểm sản phẩm Not Run.\n'
+    text+='Mỗi mục nêu đại lượng/đối chứng/kết quả mong đợi và điểm chưa đủ để kết luận đạt. Mức0 vi phạm dưới đây là invariant trực tiếp của yêu cầu, không SLA hiệu năng tự đặt. NFR-010/011 nay có target demo theo SIM-COM-12; các unresolved dưới đây ghi rõ overlay hiện hành. Chưa đo tải/restore hoặc có SLA production. Mọi phép kiểm sản phẩm Not Run.\n'
     for item in model['quality']:
         r=by_id[item['id']];text+=f'\n<a id="{item["id"].lower()}"></a>\n### {item["id"]} — {r["Name"]}\n\n'
         text+=f'**Yêu cầu nguồn:** {r["Description"]}\n\n**Source:** {source_links(r["Source"])}. **Parent/BO:** {r["Parent_Requirements"]} / {r["Related_Business_Objective"]}. **Priority/Status:** {r["Priority"]} / {r["Status"]}.\n\n'

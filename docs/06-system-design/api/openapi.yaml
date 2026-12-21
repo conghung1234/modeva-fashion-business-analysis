@@ -1,9 +1,9 @@
 openapi: 3.1.1
 info:
   title: MODEVA core API — foundation and commerce
-  version: 0.2.0-P06-06
-  description: MÔ PHỎNG / design contract only; foundation API001…055 preserved, commerce from API056. No application,
-    HTTP API or MongoDB execution.
+  version: 0.3.0-SIM-GATE-1
+  description: MÔ PHỎNG / design contract only; foundation API001…055 preserved, commerce from API056; gate review
+    adds two missing scoped read contracts API111/112. No application, HTTP API or MongoDB execution.
 servers:
 - url: /api/v1
   description: Relative design base, no deployment URL
@@ -12610,6 +12610,234 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/StaffQuoteRequest'
+  /ops/money-reconciliations/{operationId}:
+    get:
+      operationId: readMoneyReconciliation
+      summary: Đọc chi tiết nguồn gross/fee/net theo asOf, không ghi ledger
+      description: SIM-COM-1 design only. See TRANSACTION_API_GUIDE.md. Strict unknown-field/query rejection, source/policy
+        guards and idempotency; no request flag grants authority.
+      tags:
+      - Core commerce
+      security:
+      - sessionCookie: []
+      parameters:
+      - name: operationId
+        in: path
+        required: true
+        schema:
+          $ref: '#/components/schemas/Id'
+      - name: asOf
+        in: query
+        required: true
+        schema:
+          $ref: '#/components/schemas/Time'
+      - $ref: '#/components/parameters/limit'
+      - $ref: '#/components/parameters/cursor'
+      responses:
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '412':
+          $ref: '#/components/responses/E412'
+        '413':
+          $ref: '#/components/responses/E413'
+        '415':
+          $ref: '#/components/responses/E415'
+        '422':
+          $ref: '#/components/responses/E422'
+        '428':
+          $ref: '#/components/responses/E428'
+        '429':
+          $ref: '#/components/responses/E429'
+        '500':
+          $ref: '#/components/responses/E500'
+        '503':
+          $ref: '#/components/responses/E503'
+        '200':
+          description: Scoped design response; operation.succeeded is action-specific, not automatic paid/shipped/refunded.
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+                enum:
+                - no-store
+            X-Request-Id:
+              schema:
+                type: string
+                minLength: 1
+                maxLength: 100
+            ETag:
+              schema:
+                type: string
+                minLength: 1
+                maxLength: 40
+              description: Current resource version only; operation ETag is not target ETag.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MoneyReconciliationViewResponse'
+      x-api-id: API-111
+      x-part: P08-01-r2
+      x-capabilities:
+      - money.reconcile
+      - cod.record_evidence
+      - report.view_drilldown
+      x-authorization:
+        policy: SIM-FND-1 + SIM-COM-1
+        clientRoleTrusted: false
+        emptyScope: deny
+        guard: Same current source-specific COD/reconcile authority or report scope. Sales delegated COD only assigned
+          evidence; Sales report C only assigned POS and never whole-shop/COD via report grant. Manager scoped shop.
+          Admin default business C absent; Warehouse/Customer/Guest denied. recordedAt<=asOf, keep unknown; cursor
+          bound to scope/asOf.
+        capabilitySemantics: all capabilities for action command; mode/source alternatives require corresponding
+          original capability
+      x-access-mode: staff
+      x-trace:
+        uc:
+        - UC-023
+        - UC-024
+        - UC-026
+        fr:
+        - FR-012
+        - FR-026
+        - FR-027
+        - FR-028
+        ac:
+        - AC-109
+        - AC-110
+        - AC-111
+        - AC-115
+        - AC-116
+        - AC-117
+        screens:
+        - SCR-034
+        - SCR-036
+      x-mongo-collections:
+      - operations
+      - moneyEvents
+      - payments
+      - orders
+      x-design-status: Draft-Simulated
+      x-operation-kind: null
+      x-if-match-resource: null
+      x-idempotency:
+        required: false
+        registryKind: null
+        sameKeyDifferentInput: '409'
+        replayAfterCurrentAuthorization: true
+  /ops/refund-requests/{operationId}:
+    get:
+      operationId: readStaffRefundRequest
+      summary: Staff đọc số/lý do đề nghị gốc trước tạo proposal
+      description: SIM-COM-1 design only. See TRANSACTION_API_GUIDE.md. Strict unknown-field/query rejection, source/policy
+        guards and idempotency; no request flag grants authority.
+      tags:
+      - Core commerce
+      security:
+      - sessionCookie: []
+      parameters:
+      - name: operationId
+        in: path
+        required: true
+        schema:
+          $ref: '#/components/schemas/Id'
+      responses:
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '412':
+          $ref: '#/components/responses/E412'
+        '413':
+          $ref: '#/components/responses/E413'
+        '415':
+          $ref: '#/components/responses/E415'
+        '422':
+          $ref: '#/components/responses/E422'
+        '428':
+          $ref: '#/components/responses/E428'
+        '429':
+          $ref: '#/components/responses/E429'
+        '500':
+          $ref: '#/components/responses/E500'
+        '503':
+          $ref: '#/components/responses/E503'
+        '200':
+          description: Scoped design response; operation.succeeded is action-specific, not automatic paid/shipped/refunded.
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+                enum:
+                - no-store
+            X-Request-Id:
+              schema:
+                type: string
+                minLength: 1
+                maxLength: 100
+            ETag:
+              schema:
+                type: string
+                minLength: 1
+                maxLength: 40
+              description: Current resource version only; operation ETag is not target ETag.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StaffRefundRequestViewResponse'
+      x-api-id: API-112
+      x-part: P08-01-r2
+      x-capabilities:
+      - refund.request
+      x-authorization:
+        policy: SIM-FND-1 + SIM-COM-1
+        clientRoleTrusted: false
+        emptyScope: deny
+        guard: 'Staff-only: Sales assigned intake/maker or Manager scoped refund work; current refund.request and
+          order/case assignment required. Customer/Guest denied ops route; amount/reason from allowlisted stored
+          request, no raw inputSnapshot/proof.'
+        capabilitySemantics: all capabilities for action command; mode/source alternatives require corresponding
+          original capability
+      x-access-mode: staff
+      x-trace:
+        uc:
+        - UC-019
+        fr:
+        - FR-022
+        ac:
+        - AC-091
+        - AC-092
+        - AC-093
+        screens:
+        - SCR-016
+        - SCR-032
+      x-mongo-collections:
+      - operations
+      - returnCases
+      - orders
+      - payments
+      x-design-status: Draft-Simulated
+      x-operation-kind: null
+      x-if-match-resource: null
+      x-idempotency:
+        required: false
+        registryKind: null
+        sameKeyDifferentInput: '409'
+        replayAfterCurrentAuthorization: true
 components:
   securitySchemes:
     sessionCookie:
@@ -16176,6 +16404,158 @@ components:
       required:
       - decision
       - reason
+    StaffRefundRequestView:
+      type: object
+      additionalProperties: false
+      properties:
+        id:
+          $ref: '#/components/schemas/Id'
+        version:
+          $ref: '#/components/schemas/Version'
+        orderId:
+          $ref: '#/components/schemas/Id'
+        returnCaseId:
+          anyOf:
+          - $ref: '#/components/schemas/Id'
+          - type: 'null'
+        paymentId:
+          $ref: '#/components/schemas/Id'
+        amountVnd:
+          $ref: '#/components/schemas/MoneyVnd'
+        reason:
+          $ref: '#/components/schemas/Reason'
+        state:
+          type: string
+          enum:
+          - requested
+          - approved
+          - executing
+          - succeeded
+          - rejected
+          - unknown
+          - needs_review
+        recordedAt:
+          $ref: '#/components/schemas/Time'
+      required:
+      - id
+      - version
+      - orderId
+      - returnCaseId
+      - paymentId
+      - amountVnd
+      - reason
+      - state
+      - recordedAt
+    ReconciliationLine:
+      type: object
+      additionalProperties: false
+      properties:
+        sourceEventId:
+          $ref: '#/components/schemas/Id'
+        economicRef:
+          type: string
+          minLength: 1
+          maxLength: 120
+        kind:
+          type: string
+          enum:
+          - capture
+          - refund
+          - cod_collected
+          - cod_settled
+          - fee
+        grossVnd:
+          anyOf:
+          - $ref: '#/components/schemas/MoneyVnd'
+          - type: 'null'
+        feeVnd:
+          anyOf:
+          - $ref: '#/components/schemas/MoneyVnd'
+          - type: 'null'
+        netVnd:
+          anyOf:
+          - $ref: '#/components/schemas/SignedMoneyVnd'
+          - type: 'null'
+        sourceState:
+          type: string
+          enum:
+          - confirmed
+          - failed
+          - unknown
+        postingState:
+          type: string
+          enum:
+          - pending
+          - posted
+          - posting_unknown
+          - reconciliation_required
+        occurredAt:
+          anyOf:
+          - $ref: '#/components/schemas/Time'
+          - type: 'null'
+        recordedAt:
+          $ref: '#/components/schemas/Time'
+      required:
+      - sourceEventId
+      - economicRef
+      - kind
+      - grossVnd
+      - feeVnd
+      - netVnd
+      - sourceState
+      - postingState
+      - occurredAt
+      - recordedAt
+    MoneyReconciliationView:
+      type: object
+      additionalProperties: false
+      properties:
+        id:
+          $ref: '#/components/schemas/Id'
+        version:
+          $ref: '#/components/schemas/Version'
+        paymentId:
+          $ref: '#/components/schemas/Id'
+        orderId:
+          $ref: '#/components/schemas/Id'
+        asOf:
+          $ref: '#/components/schemas/Time'
+        coverage:
+          type: string
+          enum:
+          - known
+          - incomplete
+          - unknown
+        lines:
+          type: array
+          items:
+            $ref: '#/components/schemas/ReconciliationLine'
+          maxItems: 50
+          minItems: 0
+        nextCursor:
+          anyOf:
+          - type: string
+            minLength: 1
+            maxLength: 2048
+          - type: 'null'
+        missing:
+          type: array
+          items:
+            type: string
+            minLength: 1
+            maxLength: 200
+          maxItems: 20
+          minItems: 0
+      required:
+      - id
+      - version
+      - paymentId
+      - orderId
+      - asOf
+      - coverage
+      - lines
+      - nextCursor
+      - missing
     DisputeRequest:
       type: object
       additionalProperties: false
@@ -17525,6 +17905,28 @@ components:
       required:
       - data
       - meta
+    StaffRefundRequestViewResponse:
+      type: object
+      additionalProperties: false
+      properties:
+        data:
+          $ref: '#/components/schemas/StaffRefundRequestView'
+        meta:
+          $ref: '#/components/schemas/Meta'
+      required:
+      - data
+      - meta
+    MoneyReconciliationViewResponse:
+      type: object
+      additionalProperties: false
+      properties:
+        data:
+          $ref: '#/components/schemas/MoneyReconciliationView'
+        meta:
+          $ref: '#/components/schemas/Meta'
+      required:
+      - data
+      - meta
   parameters:
     Idempotency-Key:
       name: Idempotency-Key
@@ -17742,6 +18144,6 @@ components:
           schema:
             $ref: '#/components/schemas/Error'
 x-evidence-type: simulated
-x-part: P06-05/P06-06
+x-part: P06-05/P06-06/P08-01-r2
 x-implementation: Not Started
 x-product-test: Not Run

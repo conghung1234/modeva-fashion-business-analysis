@@ -4117,6 +4117,13 @@
       ],
       "design": "policies(report) + nguồn có scope; không stored total/export core",
       "guard": "Grain/kỳ/as-of/coverage; posted/source không cộng hai lần; export outside core giữ điều kiện quyền và an toàn file."
+    },
+    {
+      "ids": [
+        "BRL-039"
+      ],
+      "design": "purchaseRequests + orders.requestId + operations/auditLogs",
+      "guard": "Một ý định/nguồn; incomplete vẫn pending; request–order link nguyên tử; assignment/creator/outcome/mốc giữ lịch sử, không merge contact."
     }
   ],
   "crud_actions": [

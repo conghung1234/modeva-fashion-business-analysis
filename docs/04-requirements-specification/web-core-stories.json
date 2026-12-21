@@ -1,7 +1,7 @@
 {
   "evidence_type": "Simulated",
   "status": "Draft/Proposed",
-  "version": "0.2",
+  "version": "0.6-GATE-1",
   "stories": [
     {
       "id": "US-001",
@@ -1519,6 +1519,10 @@
         {
           "uc": "UC-015",
           "number": 3
+        },
+        {
+          "uc": "UC-015",
+          "number": 4
         }
       ],
       "actions": [
@@ -1585,6 +1589,10 @@
         {
           "uc": "UC-015",
           "number": 3
+        },
+        {
+          "uc": "UC-015",
+          "number": 4
         }
       ],
       "actions": [

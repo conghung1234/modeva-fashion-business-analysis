@@ -15,8 +15,8 @@ def run():
     model=yaml.safe_load((ROOT/(API+'openapi.yaml')).read_text(encoding='utf-8'));validate_openapi(model)
     base,baseops=f.spec();expected,ops=c.extend(base,baseops);assert model==expected
     for path,data in {**f.outputs(),**c.decision_outputs(),**review.build()}.items():assert path.read_bytes().replace(b'\r\n',b'\n')==data,'Stale '+str(path)
-    assert [o['id'] for o in ops]==[f'API-{n:03}' for n in range(1,111)]
-    assert len({o['operationId'] for o in ops})==110
+    assert [o['id'] for o in ops]==[f'API-{n:03}' for n in range(1,113)]
+    assert len({o['operationId'] for o in ops})==112
     assert read(API+'api-register.json')['operations']==ops
     caps={a['code']:a for a in read('docs/04-requirements-specification/access-policy.json')['actions']}
     cols={a['name'] for a in read('docs/06-system-design/mongo-data-model.json')['collections']}
@@ -56,6 +56,10 @@ def run():
     for name,value in valid:v(name).validate(value)
     invalid=[(name,dict(value,role='Admin')) for name,value in valid]
     invalid += [('CheckoutRequest',dict(valid[3][1],consent=False)),('CheckoutRequest',dict(valid[3][1],totalVnd='1')),('MockPaymentRequest',dict(valid[4][1],confirmed=True)),('MockEvent',dict(valid[-1][1],amountVnd='150000')),('MockEvent',dict(valid[-1][1],sourceKind='client_browser')),('CartReplace',{'lines':[{'skuId':ID,'qty':0}]}),('CartReplace',{'lines':[{'skuId':ID,'qty':100}]}),('CartReplace',{'lines':[{'skuId':ID,'qty':1}]*21}),('RefundRequest',dict(valid[5][1],amountVnd=150000)),('RefundRequest',dict(valid[5][1],amountVnd='-1')),('RefundProposal',dict(valid[6][1],approverId=ID)),('PosSaleRequest',dict(valid[7][1],changeVnd='50000')),('MoneyMetric',{'kind':'money','amountVnd':'-0'}),('MoneyMetric',{'kind':'money','amountVnd':'1.5'})]
+    extra_valid=[('StaffRefundRequestView',dict(id=ID,version='1',orderId=ID,returnCaseId=None,paymentId=ID,amountVnd='150000',reason='SIM request gốc',state='requested',recordedAt=time)),('MoneyReconciliationView',dict(id=ID,version='1',paymentId=ID,orderId=ID,asOf=time,coverage='unknown',lines=[],nextCursor=None,missing=['SIM chưa có nguồn settlement']))]
+    for name,value in extra_valid:v(name).validate(value)
+    valid+=extra_valid
+    invalid += [('StaffRefundRequestView',dict(extra_valid[0][1],inputSnapshot='private')),('MoneyReconciliationView',dict(extra_valid[1][1],role='Warehouse Staff'))]
     for name,value in invalid:assert not v(name).is_valid(value),'Invalid fixture accepted: '+name
     def closure(name,seen=None):
         seen=set() if seen is None else seen
@@ -70,7 +74,7 @@ def run():
             elif isinstance(x,list):
                 for val in x:walk(val)
         walk(defs[name]);return props
-    for name in ['CartView','CommerceOrderView','CommerceOperationView','PaymentOwnView','CommerceReturnView','RefundStaffView','DisputeView','RequestView','ReportView']:
+    for name in ['StaffRefundRequestView','MoneyReconciliationView','CartView','CommerceOrderView','CommerceOperationView','PaymentOwnView','CommerceReturnView','RefundStaffView','DisputeView','RequestView','ReportView']:
         assert not closure(name)&{'guestProofRef','guestContextKey','lookupVerifier','password','authHandle','inputSnapshot','personKey'}
     for name in ['OrderPackingView','ReturnPhysicalView']:assert not closure(name)&{'amountVnd','pricing','contact','paymentSummary','captureConfirmedVnd','refundPendingVnd'}
     trace=read(API+'api-trace.json')['links'];assert len({(r['api'],r['fr'],r['uc'],r['us'],r['ac']) for r in trace})==len(trace)

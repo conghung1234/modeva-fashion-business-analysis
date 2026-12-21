@@ -7,7 +7,7 @@
 
 [OpenAPI](api/openapi.yaml) · [Foundation guide](API_DESIGN_GUIDE.md) · [Commerce guide](TRANSACTION_API_GUIDE.md) · [Exact path links](api/api-trace.json) · [Decisions](COMMERCE_DECISIONS.md)
 
-110 operations /863 exact API–FR–UC–US–AC links. Một link là hỗ trợ contract trong criterion được nêu, không nghiệm thu toàn bộ AC hoặc mọi FR của story. Auxiliary list/create/update routes cùng story dùng schema/field/action khác nhau, không tính thành story mới. API ID ổn định; API001…055 foundation giữ nguyên, API056 trở đi giao dịch core. Không lấy endpoint count làm completeness.
+112 operations /896 exact API–FR–UC–US–AC links. Một link là hỗ trợ contract trong criterion được nêu, không nghiệm thu toàn bộ AC hoặc mọi FR của story. Auxiliary list/create/update routes cùng story dùng schema/field/action khác nhau, không tính thành story mới. API ID ổn định; API001…055 foundation giữ nguyên, API056 trở đi giao dịch core. Không lấy endpoint count làm completeness.
 
 | API / operation | HTTP / path | Capability | FR / UC / screen |
 |---|---|---|---|
@@ -121,5 +121,7 @@
 | API-108 / quoteAssignedRequest | POST /ops/purchase-requests/{requestId}/quotes | price.preview, request.update_assigned | FR-004, FR-005, FR-006, FR-014; UC-015; SCR-019 |
 | API-109 / quoteOrderAmendment | POST /ops/orders/{orderId}/amendment-quotes | price.preview, order.change_fields | FR-016; UC-015; SCR-021 |
 | API-110 / quotePosSale | POST /ops/pos/quotes | price.preview, order.create | FR-006, FR-010, FR-011, FR-012, FR-017, FR-018, FR-028; UC-026; SCR-023 |
+| API-111 / readMoneyReconciliation | GET /ops/money-reconciliations/{operationId} | money.reconcile, cod.record_evidence, report.view_drilldown | FR-012, FR-026, FR-027, FR-028; UC-023, UC-024, UC-026; SCR-034, SCR-036 |
+| API-112 / readStaffRefundRequest | GET /ops/refund-requests/{operationId} | refund.request | FR-022; UC-019; SCR-016, SCR-032 |
 
 Xem hai guide để biết per-kind/per-field guards: không hợp quyền mọi hành động; returnreceipt có AND return.inspect_goods, lookupoperation kiểm lại action gốc; adapter không là human role. Có contract core cho đơn/tiền/return eligibility/report; không supplier/POCRUD, full exchange, wishlist/review/export/stacking ngoài core. Không bịa TC hoặc product result.
