@@ -1,7 +1,8 @@
 import { accountRoute } from "@/lib/server/accounts";
+import { catalogueRoute, handlesCatalogue } from "@/lib/server/catalogue";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 type Context = { params: Promise<{ segments: string[] }> };
-async function handle(request: Request, context: Context) { return accountRoute(request, (await context.params).segments); }
+async function handle(request: Request, context: Context) { const { segments } = await context.params; return handlesCatalogue(segments.join("/")) ? catalogueRoute(request, segments) : accountRoute(request, segments); }
 export { handle as GET, handle as POST, handle as PATCH, handle as PUT };

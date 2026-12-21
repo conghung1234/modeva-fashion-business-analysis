@@ -6,7 +6,7 @@ import { loadLocalEnvironment, assertLocalDemoSetup } from "../../database/envir
 
 const origin = "http://127.0.0.1:3200";
 const headers = { Origin: origin, "X-Modeva-Intent": "web", "Content-Type": "application/json" };
-const evidence = "docs/09-development/evidence/p09-02";
+const evidence = process.env.MODEVA_ACCOUNT_EVIDENCE ?? "docs/09-development/evidence/p09-02";
 function credential(role: string): { email: string; password: string } { return JSON.parse(fs.readFileSync(".credentials/p09-02.e2e.json", "utf8")).accounts.find((a: { role: string }) => a.role === role); }
 async function login(request: APIRequestContext, role: string) {
   const c = credential(role); const response = await request.post("/api/v1/auth/session", { headers, data: { loginEmail: c.email, password: c.password } });

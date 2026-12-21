@@ -31,7 +31,7 @@ export async function authorityAvailable(db: Db, session?: ClientSession) {
   const authority = await db.collection("policies").findOne({ _id: authorityId, policyKey: authorityKey, authorityRef, kind: "identity", coverage: "complete", state: "proposed", effectiveFrom: { $lte: new Date() }, effectiveTo: null }, { session });
   return authority?.contentText === JSON.stringify({ version: authorityRef, conditionalAuthorities: decisions.conditional_authorities, scope: shopScope });
 }
-export async function permits(db: Db, user: User, code: string, context: "own" | "technical" | "assigned", session?: ClientSession) {
+export async function permits(db: Db, user: User, code: string, context: "own" | "technical" | "assigned" | "catalogue", session?: ClientSession) {
   if (user.state !== "active" || !(await authorityAvailable(db, session))) return false;
   return activeGrants(user).some(g => {
     if (!eligible(g.role, code) || !g.capabilityCodes.includes(code) || g.authorityRef !== authorityRef || !g.scopeKeys.length) return false;
@@ -39,6 +39,7 @@ export async function permits(db: Db, user: User, code: string, context: "own" |
     if (g.role !== "Customer" && (!user.personKey || !user.identityEvidenceRef || !g.scopeKeys.includes(shopScope))) return false;
     if (context === "own") return g.role === "Customer" ? level === "O" && g.scopeKeys.includes("own") : code === "account.inspect_scope";
     if (context === "technical") return level === "T"; // No default Manager delegation or Admin business C.
+    if (context === "catalogue") return (code.startsWith("catalogue.") || code === "policy.edit_publication") && ["W", "C"].includes(level);
     return ["W", "C"].includes(level) && g.scopeKeys.includes("assigned:self");
   });
 }

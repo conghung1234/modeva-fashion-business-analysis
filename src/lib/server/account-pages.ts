@@ -1,4 +1,5 @@
 import "server-only";
+import { catalogueAccess } from "../../../database/catalogue";
 import { redirect } from "next/navigation";
 import { AccountError } from "../../../database/account-input";
 import { pageAccount } from "./accounts";
@@ -11,5 +12,5 @@ export async function requirePageAccount() {
 }
 export async function workspaceAccount() {
   const current = await requirePageAccount(); const db = await getDatabase();
-  return { ...current, staff: await permits(db, current.actor.user, "staff.manage_identity", "technical"), customers: await permits(db, current.actor.user, "profile.read_scope", "assigned"), isStaff: current.account.roles.some(r => ["Admin", "Store Manager", "Sales Staff", "Warehouse Staff"].includes(r)) };
+  return { ...current, catalogue: await catalogueAccess(db, current.actor), staff: await permits(db, current.actor.user, "staff.manage_identity", "technical"), customers: await permits(db, current.actor.user, "profile.read_scope", "assigned"), isStaff: current.account.roles.some(r => ["Admin", "Store Manager", "Sales Staff", "Warehouse Staff"].includes(r)) };
 }

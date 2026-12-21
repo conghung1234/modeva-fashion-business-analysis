@@ -51,8 +51,8 @@ export async function listCustomers(db: Db, a: Actor, limit: number, after?: str
   const ids = await assignedCustomerIds(db, a);
   return db.collection("customers").find({ _id: { $in: ids, ...(after ? { $gt: objectId(after) } : {}) } }).sort({ _id: 1 }).limit(limit + 1).toArray();
 }
-type WriteIntent = { action: string; target: string; key: string; expected: string | null; input: unknown; secret: string; kind: "profile" | "grant" };
-type ChangeResult = { type: "customer" | "user"; id: ObjectId; view?: unknown; changes?: { fieldPath: string; beforeText: string | null; afterText: string | null }[] };
+type WriteIntent = { action: string; target: string; key: string; expected: string | null; input: unknown; secret: string; kind: "profile" | "grant" | "catalogue" };
+type ChangeResult = { type: "customer" | "user" | "product" | "category" | "sku" | "proposal" | "policy"; id: ObjectId; view?: unknown; registryState?: "requested"; changes?: { fieldPath: string; beforeText: string | null; afterText: string | null }[] };
 function canonical(value: unknown): string {
   if (Array.isArray(value)) return `[${value.map(canonical).join(",")}]`;
   if (value && typeof value === "object") return `{${Object.entries(value).sort(([a], [b]) => a.localeCompare(b)).map(([k, v]) => `${JSON.stringify(k)}:${canonical(v)}`).join(",")}}`;
@@ -76,7 +76,7 @@ export async function mutate(client: MongoClient, db: Db, ref: string, intent: W
       }
       const result = await apply(actor, s);
       const operation = { ...record("SIM-P09-02:operation", actor.user._id, operationId), scopeKey, kind: intent.kind, intentKey: intent.key,
-        inputSnapshot: JSON.stringify({ action: intent.action, target: intent.target, digest, view: result.view ?? null }), orderId: null, returnCaseId: null, state: "succeeded", assignedTo: null, nextAction: "", approval: null,
+        inputSnapshot: JSON.stringify({ action: intent.action, target: intent.target, digest, view: result.view ?? null }), orderId: null, returnCaseId: null, state: result.registryState ?? "succeeded", assignedTo: null, nextAction: "", approval: null,
         evidenceRefs: ["SIM-FND-1"], handoffAssessment: "not_applicable", stopResult: "not_applicable", reconcileLines: [], resultRef: `${result.type}:${result.id.toHexString()}` };
       await db.collection("operations").insertOne(operation, { session: s });
       const reason = intent.input && typeof intent.input === "object" && "reason" in intent.input && typeof intent.input.reason === "string" ? intent.input.reason : intent.action;

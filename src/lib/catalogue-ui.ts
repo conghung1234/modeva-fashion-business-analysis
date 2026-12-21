@@ -1,0 +1,3 @@
+export type Category = { id: string; version: string; name: string; slug: string; parentId: string | null; state: string };
+export type Sku = { id: string; version?: string; code: string; sizeCode: string; colorCode: string; state?: string; priceVnd?: string; availability?: string };
+export type Product = { id: string; version: string; name: string; slug: string; categoryIds: string[]; description?: string; state?: string; view?: string; media?: { assetKey: string; path?: string; alt: string; credit: string; rightsRef?: string; state?: string }[]; sizeGuide: { rows: { sizeCode: string; label: string; valueText: string; unit: string }[]; method: string; creditRef: string } | null; skus: (Sku | { identity: Sku; currentPriceVnd: string })[] };

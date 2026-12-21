@@ -1,0 +1,1 @@
+export default function Loading() { return <div className="container catalogue-page" role="status" aria-busy="true"><h1>Đang chuẩn bị những lựa chọn cho bạn…</h1><div className="product-grid"><div className="product-skeleton" /><div className="product-skeleton" /></div></div>; }

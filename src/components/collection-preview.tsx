@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { AlertCircle } from "lucide-react";
 import { loadShowcase } from "@/lib/server/showcase";
 import { formatVnd } from "@/lib/money";
@@ -13,7 +14,7 @@ export async function CollectionPreview() {
   if (!showcase.products.length) return <div className="collection-message" role="status"><h3>Bộ sưu tập đang được chuẩn bị</h3><p>Chưa có mẫu được công bố để hiển thị.</p></div>;
   return <div className="product-grid">{showcase.products.map((product, index) => <article className="product-card" key={product.id}>
     <div className="product-image"><FashionImage src={product.image} panel={product.panel} alt={product.alt} /><span className="product-number">0{index + 1} / ESSENTIALS</span></div>
-    <div className="product-description"><div><p className="eyebrow">Mẫu trưng bày · {product.sizes.join(" / ")}</p><h3>{product.name}</h3></div></div>
+    <div className="product-description"><div><p className="eyebrow">Mẫu trưng bày · {product.sizes.join(" / ")}</p><h3><Link href={`/san-pham/${product.id}`}>{product.name}</Link></h3></div></div>
     <p className="product-price">Giá mô phỏng từ <strong>{formatVnd(product.priceVnd)}</strong></p>
     <details className="sample-details"><summary>Thông tin mẫu</summary><p>{product.description}</p></details>
   </article>)}</div>;

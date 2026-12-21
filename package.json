@@ -20,6 +20,8 @@
     "test:accounts": "playwright test --config playwright.accounts.config.ts",
     "verify:foundation": "node scripts/foundation-validation.mjs",
     "verify:evidence": "node scripts/foundation-validation.mjs --check",
+    "verify:catalogue": "node scripts/catalogue-validation.mjs",
+    "verify:catalogue-evidence": "node scripts/catalogue-validation.mjs --check",
     "verify:accounts": "node scripts/accounts-validation.mjs",
     "verify:accounts-evidence": "node scripts/accounts-validation.mjs --check",
     "db:up": "node scripts/db-up.mjs",
