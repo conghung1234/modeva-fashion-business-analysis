@@ -6,6 +6,6 @@
     "resolveJsonModule": true, "isolatedModules": true, "jsx": "react-jsx",
     "incremental": true, "plugins": [{"name": "next"}], "paths": {"@/*": ["./src/*"]}
   },
-  "include": ["next-env.d.ts", "src/**/*.ts", "src/**/*.tsx", "database/**/*.ts", "tests/**/*.ts", "next.config.ts", "vitest.config.ts", "playwright.config.ts", "playwright.stock.config.ts", "playwright.inventory.config.ts", "playwright.cart.config.ts", "playwright.checkout.config.ts", ".next/types/**/*.ts", ".next/dev/types/**/*.ts"],
+  "include": ["next-env.d.ts", "src/**/*.ts", "src/**/*.tsx", "database/**/*.ts", "tests/**/*.ts", "next.config.ts", "vitest.config.ts", "playwright.config.ts", "playwright.stock.config.ts", "playwright.inventory.config.ts", "playwright.cart.config.ts", "playwright.checkout.config.ts", "playwright.payments.config.ts", ".next/types/**/*.ts", ".next/dev/types/**/*.ts"],
   "exclude": ["node_modules"]
 }

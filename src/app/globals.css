@@ -252,3 +252,8 @@ tbody th small { display:block; font-size:12px; color:var(--muted); margin-top:6
 
 /* P09-07: consent, Pending receipt and owned history. */
 .checkout-consent{margin-top:24px}.checkout-consent .checkbox-label{align-items:flex-start;line-height:1.7}.checkout-consent input[type=checkbox]{min-width:20px;min-height:20px;margin:5px 10px 0 0}.order-heading{margin:20px 0 40px;max-width:800px}.order-heading h1{font-size:clamp(32px,4vw,54px);margin:18px 0}.order-code{overflow-wrap:anywhere;font-size:14px;margin-bottom:16px}.order-address{font-style:normal;overflow-wrap:anywhere;line-height:1.8;margin:18px 0}.pending-work{padding-left:22px;margin-top:20px;font-size:14px;line-height:1.9}.pending-work li{margin-bottom:18px}.pending-work time{font-size:12px;color:var(--muted)}.owned-order-list{list-style:none;margin:30px 0;padding:0}.owned-order-list h2{font-size:clamp(20px,3vw,30px);overflow-wrap:anywhere;margin:12px 0}.owned-order-list .panel{margin-bottom:20px}.owned-order-list p{margin-bottom:12px}
+
+.payment-panel { margin-top: 2rem; }
+.payment-panel form { max-width: 32rem; }
+.payment-panel select { width: 100%; }
+.payment-refresh { display: block; margin-top: 1.25rem; background: transparent; border: 0; cursor: pointer; text-align: left; }

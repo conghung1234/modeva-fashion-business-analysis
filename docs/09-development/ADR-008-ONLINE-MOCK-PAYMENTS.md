@@ -29,3 +29,5 @@ Thu mock thành công giữ order Pending, chưa Confirmed/giao/ghi nhận doanh
 Nhóm backend có unit input và Mongo tests trên namespace test tạo mới, kiểm ownership trước drop: once/races, current auth/owner/expiry, no-effect retry, unknown/late, source confirmed/posting fault/recovery, intent audit rollback, event conflicts/semantic dedup, hai capture cùng amount, late after cancel và mất posting proof. UI/browser/CI và số đếm cuối theo receipts P09-08 sau tích hợp. Cancelled trong fault test là fixture chuyển trạng thái trong DBtest, không tuyên bố đã triển khai cancel workflow.
 
 Nhóm backend A đã chạy lint/typecheck/build,48unit/118Mongo integration Passed (17ca payment mới), document hygiene và diff check. UI/full browser/CI chưa chốt ở nhóm A.
+
+Nhóm B đã chốt verify:payments trên nguồn cuối:48unit/119Mongo/78browser, lint/typecheck/build/peers/auditprod Passed,182source hashes/40ảnh runtime. Đã rà ảnh mobile/desktop; CI mã B sẽ được chốt đúng SHA ở nhóm tài liệu bàn giao sau push.

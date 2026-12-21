@@ -60,12 +60,13 @@ export async function ingestMockPayment(client:MongoClient,db:Db,raw:unknown,key
     const source={sourceSystem:"SIM-MOCK-PAY",eventType:"capture",eventRef:input.sourceEventRef,effectRef:effect,sourcePayload:payload};const old=await db.collection("moneyEvents").findOne({"source.sourceSystem":source.sourceSystem,"source.eventType":source.eventType,"source.eventRef":source.eventRef},{session:s});
     requireCondition(!old||old.source.sourcePayload===payload,409,"SOURCE_CONFLICT");
     if(!previous){requireCondition(keys.length<200,409,"INGRESS_LIMIT");keys.push({key,digest:hash});}
+    let pendingSource=false;
     if(old)receiptId=old._id;else{const event={...record("SIM-P09-08:source"),occurredAt:input.occurredAt?new Date(input.occurredAt):null,paymentId:p._id,refundId:null,operationId:op._id,recordType:"source_receipt",economicKey,effectType:"capture",source,amountVnd:p.requestedVnd,direction:"memo",sourceResult:result,basedOnEventId:null};await db.collection("moneyEvents").insertOne(event,{session:s});receiptId=event._id;
       // A delayed unknown receipt cannot downgrade an already posted capture or a definitive no-effect result.
-      const posted=await db.collection("moneyEvents").findOne({recordType:"posting",economicKey,effectType:"capture"},{session:s});if(!posted&&(result==="confirmed"||!["confirmed","failed"].includes(p.sourceState))){await db.collection("payments").updateOne({_id:p._id},{$set:{sourceState:result,internalState:"posting_unknown",coverage:"unknown"},$inc:{version:Long.ONE}},{session:s});}
+      const posted=await db.collection("moneyEvents").findOne({recordType:"posting",economicKey,effectType:"capture"},{session:s});if(!posted&&(result==="confirmed"||!["confirmed","failed"].includes(p.sourceState))){pendingSource=true;await db.collection("payments").updateOne({_id:p._id},{$set:{sourceState:result,internalState:"posting_unknown",coverage:"unknown"},$inc:{version:Long.ONE}},{session:s});}
       await audit(db,"payment.ingest_mock","payment",p._id.toHexString(),null,s,op._id);
     }
-    await db.collection("operations").updateOne({_id:op._id},{$set:{inputSnapshot:JSON.stringify(saved),...(!["succeeded","rejected","needs_review"].includes(op.state)?{state:"unknown",nextAction:"Nguồn đã tiếp nhận; chờ ghi sổ/đối soát cùng ý định."}:{})},$inc:{version:Long.ONE}},{session:s});
+    await db.collection("operations").updateOne({_id:op._id},{$set:{inputSnapshot:JSON.stringify(saved),...(pendingSource||!["succeeded","rejected","needs_review"].includes(op.state)?{state:"unknown",nextAction:"Nguồn đã tiếp nhận; chờ ghi sổ/đối soát cùng ý định."}:{})},$inc:{version:Long.ONE}},{session:s});
   },tx));
   // Source receipt commits independently. If this transaction fails, confirmed source remains posting_unknown.
   await postMockReceipt(client,db,receiptId!);

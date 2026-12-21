@@ -1,5 +1,7 @@
 # MODEVA — Checkout nguyên tử và đơn Pending
 
+**Kế thừa P09-08:** Own Pending online_mock nay có thanh toán mock theo intent/nguồn/ghi sổ riêng, xem [Payment guide182](PAYMENT_GUIDE.md). Các trạng thái/kết quả kiểm và phần “chưa payment” bên dưới là snapshot P09-07; checkout vẫn không tự thu tiền. Thu ở bước riêng không tự Confirmed/giao hoặc thay đổi R/quota.
+
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-SPEC-180 |
