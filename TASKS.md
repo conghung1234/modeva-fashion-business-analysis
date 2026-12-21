@@ -469,3 +469,11 @@ Bản ghi review/README/trạng thái là nhóm riêng sau hai nhóm nghiệp v�
 - [x] Nhóm B UI/HTTP/recovery/authorization/fault/runner và bằng chứng đã kiểm48unit/119Mongo/78browser,182hashes/40ảnh. CI code C 29cb050 đã success run50810705124; README/bàn giao D đã chốt.
 
 - [x] Rà sau B: sửa payment/checkout unknown commit replay giữ operation ID/version gốc, thêm3ca ACK-loss sau Mongo commit thật. C29cb050 đã chốt full verify/CI source mới; D bàn giao.
+
+## P09-09 — Tiếp nhận/phân công và xác nhận–xử lý đơn
+
+- [x] Rà contract: dùng API074/076/078/080/081/106, work view064/lookup062, không thêm API/state/schema.
+- [x] Backend queue/current scope, atomic request–order handoff, explicit Manager delegation, T01/T02 source guards/transaction/audit/recovery.
+- [ ] Chốt kiểm/push backend A, UI/browser/evidence B, CI code cuối và toàn bộ tài liệu bàn giao.
+
+- [x] Backend A đã kiểm50unit/146Mongo, lint/typecheck/build Passed; commit/push riêng trước UI, hash theo Git log.
