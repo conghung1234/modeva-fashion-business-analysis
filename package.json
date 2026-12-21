@@ -38,6 +38,7 @@
     "verify:accounts-evidence": "node scripts/accounts-validation.mjs --check",
     "stock:initialize-zero": "tsx database/initialize-stock.ts",
     "commerce:bootstrap": "tsx database/bootstrap-commerce.ts",
+    "payments:bootstrap": "tsx database/bootstrap-payments.ts",
     "checkout:bootstrap": "tsx database/bootstrap-checkout.ts",
     "db:up": "node scripts/db-up.mjs",
     "db:stop": "docker compose stop mongo",

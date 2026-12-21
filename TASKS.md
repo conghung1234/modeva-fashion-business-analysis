@@ -454,4 +454,12 @@ Bản ghi review/README/trạng thái là nhóm riêng sau hai nhóm nghiệp v�
 - [x] A4504046 backend đã kiểm/push riêng; cash web preview sửa POS-only.
 - [x] B0ba0760 UI/browser/evidence đã kiểm46unit/101Mongo/64browser,169hashes/34ảnh và push riêng; source/screenshot freshness Passed. CI code B0ba0760 success trên Ubuntu/Chromium (run50802990498), receipt xác minh đúng SHA.
 - [x] README/tracking/review/CI receipt bàn giao C chốt sau CI mã cuối success và document/gate/freshness checks; nhóm C chỉ tài liệu, không đổi source đã verify.
-- [ ] P09-08 online mock payment là đề xuất chưa thực hiện; ngoài scope/UAT/load/restore/deploy còn lại.
+- [ ] P09-08 online mock payment: được giao ở lượt tiếp theo; xem mục P09-08 bên dưới.
+
+## P09-08 — Thanh toán online mock
+
+- [x] Đối chiếu contract/Next docs, triển khai durable intent trước dispatch, owner/current grants/If-Match/idempotency và server due/revision.
+- [x] Source receipt riêng posting, server-only adapter authority/fixture, semantic dedup, unknown/late/liability và no GET effect.
+- [ ] Chốt kiểm backend/commit A, UI/recovery/browser/full regression/commit B, CI code cuối và toàn bộ bàn giao/commit C.
+
+- [x] Nhóm A backend đã kiểm lint/typecheck/build,48unit/118Mongo Passed; commit/push riêng trước UI (hash theo Git log).

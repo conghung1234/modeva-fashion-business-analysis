@@ -1,3 +1,4 @@
+import { readPaymentOperation } from "../../../database/payments";
 import "server-only";
 import { cookies } from "next/headers";
 import { sealData, unsealData } from "iron-session";
@@ -19,7 +20,7 @@ export async function checkoutRoute(request:Request,segments:string[]){
     requireCondition(create||list||method==="GET"&&(detail||lookup),404,"NOT_FOUND");if(!list)requireCondition(!params.size,400,"BAD_REQUEST");const config=authConfiguration();
     if(create){requireCondition(request.headers.get("origin")===config.origin&&request.headers.get("x-modeva-intent")==="web"&&request.headers.get("sec-fetch-site")!=="cross-site",403,"ORIGIN_REJECTED");const key=request.headers.get("idempotency-key");requireCondition(key&&/^[A-Za-z0-9_-]{8,100}$/.test(key),400,"BAD_REQUEST");const{ctx}=await cartContext();const result=await submitCheckout(await getDatabaseClient(),await getDatabase(),ctx,{key,input:await jsonBody(request,false),secret:config.secret});if(result.guestTicket&&!result.unknown)await saveOrderTicket(result.guestTicket);return respond(result.operation,result.unknown?202:200);}
     const db=await getDatabase(),ctx=await orderContext();
-    if(lookup){const cart=await cartContext();requireCondition(ctx.sessionRef||ctx.guestOrderKey||cart.ctx.guestKey,401,"UNAUTHENTICATED");const op=await db.collection("operations").findOne({_id:objectId(lookup[1])},{projection:{kind:1}});return respond(op?.kind==="cart"?await readCartOperation(db,cart.ctx,lookup[1]):await readCheckoutOperation(db,{...cart.ctx,...ctx},lookup[1]));}
+    if(lookup){const cart=await cartContext();requireCondition(ctx.sessionRef||ctx.guestOrderKey||cart.ctx.guestKey,401,"UNAUTHENTICATED");const op=await db.collection("operations").findOne({_id:objectId(lookup[1])},{projection:{kind:1}});return respond(op?.kind==="cart"?await readCartOperation(db,cart.ctx,lookup[1]):op?.kind==="capture"?await readPaymentOperation(db,ctx,lookup[1]):await readCheckoutOperation(db,{...cart.ctx,...ctx},lookup[1]));}
     if(detail){const view=await readOwnOrder(db,ctx,detail[1]);return respond(view,200,view.version);}
     requireCondition([...params.keys()].every(k=>["limit","cursor"].includes(k)&&params.getAll(k).length===1),400,"BAD_REQUEST");const limit=params.get("limit")??"20";requireCondition(/^[1-9][0-9]?$/.test(limit)&&Number(limit)<=50,400,"BAD_REQUEST");const r=await orderReader(db,ctx),raw=params.get("cursor");let after:string|undefined;
     if(raw){requireCondition(raw.length<=2048,400,"BAD_REQUEST");const c=await unsealData<{binding:string;after:string}>(raw,{password:config.secret});requireCondition(c.binding===r.binding&&/^[a-f0-9]{24}$/.test(c.after??""),400,"BAD_REQUEST");after=c.after;}
