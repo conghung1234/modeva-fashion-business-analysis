@@ -1,0 +1,49 @@
+# Hợp đồng triển khai và đường tra nguồn
+
+| Thuộc tính | Giá trị |
+|---|---|
+| Document ID | DOC-SPEC-187 |
+| Trạng thái | Mô phỏng; cập nhật theo yêu cầu người dùng 2026-12-21 |
+
+Đọc tài liệu này cùng [SRS](../04-requirements-specification/SRS.md), [OpenAPI](../06-system-design/api/openapi.yaml), [data model](../06-system-design/mongo-data-model.json) và [quyền](../04-requirements-specification/ROLE_PERMISSION_MATRIX.md). Mỗi tệp có một trách nhiệm; ví dụ trong tài liệu không tự bổ sung quyền hoặc endpoint.
+
+## Dữ liệu đủ để Dev triển khai
+
+MongoDB là lựa chọn hiện hành theo DEC-088. Tinh thần schema SQL của nguồn tham khảo được áp dụng bằng BSON type, nullability, uniqueness, reference và transaction; không có chuyển hệ quản trị. 24 collections/368 fields/migration0001 tiếp tục là nguồn chuẩn.
+
+| Điều cần biết | Nguồn quyết định | Cách xác minh |
+|---|---|---|
+| Field bắt buộc, nullable, enum, giới hạn tiền/lượng | mongo-data-model.json; database/schema.ts sinh validator từ cùng model | tests/integration/database.test.ts: validators reject invalid money/Q<R; transaction rollback,24collections/indexes và no-reset seed |
+| Unique allocation/intent/receipt | indexes trong model; schema.ts cài index | race/replay trong checkout/order-work integration |
+| Tham chiếu liên collection | service kiểm trong session; không giả Mongo có foreign key | linked request/order, source operation, reservation, posting guards |
+| Biên transaction | snapshot/majority + storeConfig fence; operation và audit cùng commit | rollback sau write, competing keys, lost-commit-ACK |
+| Thời gian/tiền | Date UTC; MoneyVND BSON Long/DTO decimal string; qty integer | strict input, source timestamp, server price tests |
+| Version | BSON Long; If-Match target resource; không dùng version operation thay order | 428 thiếu, 412 stale, replay trước stale sau current authorization |
+
+## Quy tắc áp dụng cho hợp đồng API
+
+API ID/path/method/request/response/capability lấy OpenAPI. Route chưa triển khai trả lỗi; một API có nhiều mode phải ghi rõ mode đã chạy. Không đổi toàn bộ status OpenAPI thành Implemented khi mới xong một mode. Khi tài liệu phân tích cũ khác quyết định mới: đọc overlay DEC/SIM có version và runtime guide, không chọn tùy ý một đoạn hợp ý.
+
+Mỗi action phải xác định đủ: actor/purpose/object/field; preconditions; strict request; transaction/effects; response allowlist; errors; replay/unknown; tests; limitations. Input không nhận actor/role/state/paid/price/verified flags để cấp quyền. Cookie hiện hành được tái xác minh trong transaction. Current permission trước replay; DTO cũ không cấp ETag target hiện hành.
+
+| Kết quả | Ví dụ trigger | Hành vi client |
+|---|---|---|
+| 200 + DTO | command đã known; replay có cùng input | hiển thị kết quả, GET lại target nếu cần version mới |
+| 202 + operation | mất ACK commit; chưa biết kết quả | giữ key/nội dung/context, tra/replay; khóa ý định mới |
+| 400/422 | query/field lạ, SKU/lượng/time sai | sửa input sau kết quả no-effect rõ |
+| 401/403/404 | phiên/quyền/phân công mất | không coi là bằng chứng ý định cũ chưa thực hiện |
+| 428/412 | thiếu/stale If-Match | đọc lại target, rà thay đổi trước intent mới |
+| 409 | source/policy/R/money chưa đủ hoặc input khác key cũ | phân biệt guard no-effect với uncertainty; không tự giao/nhả hàng |
+| 503/network | dịch vụ/đáp ứng chưa rõ | giữ intent gốc, không suy thất bại kinh tế |
+
+## Ví dụ P09-10, không phải API mới
+
+API084 `POST /ops/orders/{orderId}/pack`: đúng PackRequest; Processing và scope; đối chiếu đủ lineId/skuId/qty; ghi shipment prepared + operation/audit + tăng order version. Q/R/H/money/quota không đổi.
+
+API085 `POST /ops/orders/{orderId}/handoff`: PhysicalHandoff gồm handoffEvidenceRef/occurredAt/reason; source độc lập đã nhập tại local adapter phải khớp đơn/bản/mốc, pack proof và consent/R/money hiện hành. T03 delivery→Shipping; T12 pickup→Delivered. Mỗi allocation issued một lần, Q và R cùng giảm qty, A=Q−R giữ nguyên. Không ghi nhận doanh thu, thu COD hoặc xác nhận carrier đã giao đến khách.
+
+Nguồn label/ACK không đủ; may_have_left giữ chờ. Browser không tạo physical authority. Adapter offline mô phỏng được ghi audit và tách khỏi action nhân viên; production adapter/carrier callback ở bước sau. [Guide P09-10](FULFILLMENT_GUIDE.md) có setup/recovery.
+
+## Hoàn thành một lát cắt
+
+Trace đến FR/UC/AC/API/model và named tests; compile/lint/DB/HTTP/UI phù hợp; adversarial race/rollback/revocation nếu có critical write; screenshots thật; receipts gắn source hash; CI đúng application SHA; README/progress/limitations đồng bộ. Tài liệu/gate Passed chỉ chứng minh đúng phạm vi tài liệu. Không tự nghiệm thu full UAT/load/restore/deploy.

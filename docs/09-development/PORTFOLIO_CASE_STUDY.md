@@ -1,0 +1,55 @@
+# MODEVA — từ bài toán vận hành đến hệ thống kiểm chứng được
+
+| Thuộc tính | Giá trị |
+|---|---|
+| Document ID | DOC-SPEC-189 |
+| Trạng thái | Mô phỏng; cập nhật theo yêu cầu người dùng 2026-12-21 |
+
+**Portfolio cá nhân, kịch bản nghiệp vụ mô phỏng, có hỗ trợ AI.** Vai trò thể hiện: BA/System Analyst và triển khai kỹ thuật. Người dùng chịu trách nhiệm lựa chọn/nội dung portfolio; chưa có khách hàng thật, phỏng vấn thật, doanh thu thật hoặc reviewer độc lập. Không dùng số liệu vận hành giả định làm kết quả đạt được.
+
+## Tuyến đọc 5 phút
+
+1. [Problem Statement](../01-project-initiation/PROBLEM_STATEMENT.md): PB-001 tồn size/màu; PB-004 giao/COD; PB-009 trách nhiệm thay đổi.
+2. [SRS](../04-requirements-specification/SRS.md) và [RTM](../04-requirements-specification/RTM.md): chuyển vấn đề thành yêu cầu, tiêu chí và trace.
+3. [Order states](../05-business-rules/ORDER_STATE_RULES.md), [Mongo model](../06-system-design/mongo-data-model.json), [OpenAPI](../06-system-design/api/openapi.yaml): lựa chọn trạng thái/dữ liệu/biên hệ thống.
+4. [Implementation contract](IMPLEMENTATION_CONTRACT.md), [checkout guide](CHECKOUT_GUIDE.md), [fulfillment guide](FULFILLMENT_GUIDE.md): xem hành vi thực và tradeoff.
+5. [Runtime P09-09](evidence/p09-09/validation.json) cùng receipt P09-10 được chốt ở guide: lệnh, counts, source hash và CI có phạm vi; thiết kế ≠ kết quả chạy ≠ kết quả kinh doanh.
+
+## Ví dụ phân tích có thể trình bày khi phỏng vấn
+
+As-Is mô phỏng: nhân viên tra Excel/tin nhắn, nhìn tồn cấp mẫu, tự hiểu “đã tạo nhãn” là “đã giao”. Rủi ro: hứa sai SKU và xuất/nhả trùng khi retry.
+
+```mermaid
+flowchart LR
+  A[Khách đồng ý quote] --> B[Checkout nguyên tử: Pending + giữ SKU]
+  B --> C[Xác nhận và tiếp nhận soạn theo quyền]
+  C --> D[Đóng gói: vẫn Processing]
+  D --> E{Nguồn vật lý đã rõ?}
+  E -->|Chưa rõ / chỉ ACK| F[Giữ việc chờ, không xuất hoặc nhả]
+  E -->|Giao xa có nguồn| G[Shipping + Q/R giảm một lần]
+  E -->|Nhận tại shop có nguồn| H[Delivered + Q/R giảm một lần]
+```
+
+Quyết định: quản lý lượng ở SKU, A=Q−R; tách source receipt khỏi effect; dùng Mongo snapshot/majority transaction và store fence; giữ original operation khi mất ACK; admin kỹ thuật không có business bypass. Tradeoff: store fence dễ lý giải và bảo vệ core một shop nhưng hạn chế throughput, chưa có benchmark tải; không gọi đây là thiết kế đã chứng minh mở rộng production.
+
+## Bằng chứng năng lực
+
+| Kỹ năng | Artifact / điều có thể demo | Điều chưa được chứng minh |
+|---|---|---|
+| Elicitation và scope | PB/BO/ASM/OQ, role matrix, core/full backlog | Discovery với doanh nghiệp thật |
+| Process và modelling | As-Is/To-Be, UML use cases/state, data model và trace | Thay đổi quy trình đã áp dụng tại cửa hàng |
+| Specification | 41FR/15NFR trong80requirement,112design API operations; constraints/DTO/error/recovery rõ | Toàn bộ112APIs đã chạy hoặc120AC đã nghiệm thu |
+| Delivery và testing | Source + named tests + screenshots + exact-SHA CI receipts | Full UAT, load/restore, deploy/real payments |
+| Critical thinking | Review có counterexample/T02 regression; decision và giới hạn rõ | Independent QA hoặc security audit toàn diện |
+
+## CV bullets có thể tùy chỉnh
+
+- Xây dựng portfolio BA/System Analysis cho thương mại thời trang mô phỏng: problem analysis, process models, SRS/RTM, role permissions và API/data contracts có liên kết nguồn.
+- Triển khai các lát cắt Next.js/TypeScript/MongoDB với kiểm thử phân quyền, idempotency, concurrency và rollback; công bố receipts và GitHub Actions theo mã nguồn.
+- Thiết kế luồng checkout và bàn giao hàng tách nguồn–tác động, giữ Q/R nhất quán và phục hồi khi mất phản hồi; nêu rõ giới hạn và các bước còn lại.
+
+Chỉ bổ sung số test/CI vào CV từ receipt hiện hành, không cộng snapshots. Chưa có phép đo trước/sau để viết “giảm lỗi X%”, “tăng doanh thu Y%” hoặc “tiết kiệm Z giờ thực tế”. Mục tiêu6h→1h là giả định cần pilot/đo baseline, không thành tích.
+
+## English interview summary
+
+MODEVA is a simulated fashion commerce and store operations portfolio. It connects problem analysis, process models, requirements traceability and explicit data/API contracts to a tested implementation. The work demonstrates scoped authorization, atomic checkout, source-backed fulfillment and recovery from uncertain responses. Business outcomes, full UAT, performance at scale and production readiness remain unvalidated. AI assisted the work; self-review is not independent acceptance.
