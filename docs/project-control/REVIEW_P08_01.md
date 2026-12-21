@@ -1,34 +1,47 @@
-# Review P08-01 — Requirement Review Gate core
+# Review P08-01 — Gate core sau P06-05/P06-06
 
-| Thuộc tính | Kết quả |
+| Thuộc tính | Giá trị |
 |---|---|
-| Control ID | CTRL-REVIEW-036 |
-| Ngày / scope |2026-12-21 / Prompt37/P08-01, core theo steering hiện hành |
-| Review / gate | Đã thực hiện review; **Blocked**, chưa Ready for Development |
-| Bằng chứng | MÔ PHỎNG học tập; review nội bộ, không khách hàng/sign-off hoặc kinh nghiệm vận hành thật |
+| Control ID | CTRL-REVIEW-039 |
+| Ngày / phiên bản | 2026-12-21 / review lại / SIM-GATE-1 |
+| Kết luận | **Ready for Development — core portfolio mô phỏng** |
+| Bằng chứng | Review thiết kế nội bộ; không khách hàng phê duyệt hoặc kết quả kinh doanh thật |
 | Implementation / product tests | Not Started / Not Run |
 
-Đầu ra: [REQUIREMENTS_REVIEW](../04-requirements-specification/REQUIREMENTS_REVIEW.md), DOC-SPEC-159; [nguồn review12mục/7findings](../04-requirements-specification/gate-review.json), [68MustHave](../04-requirements-specification/gate-must-have-review.json), [37checks thực và101input hashes](../04-requirements-specification/gate-check-evidence.json), [pipeline](../../scripts/requirements_gate_pipeline.py). Report chính99dòng; dữ liệu chi tiết giữ ởJSON, không viết thêm đặc tả/API trùng chỉ để qua gate.
+Đã review lại theo contract P06-05/P06-06, xử lý các gap core và cập nhật [báo cáo gate](../04-requirements-specification/REQUIREMENTS_REVIEW.md) DOC-SPEC-159. Kết luận Blocked trước API là [snapshot lịch sử](https://github.com/conghung1234/modeva-fashion-commerce/blob/5a55f8dcae36c761ce8477ce220f6840f1a22341/docs/04-requirements-specification/REQUIREMENTS_REVIEW.md), không kết luận hiện hành. Lượt này dừng trước P09-01/code.
 
-## Kết luận và sửa nhỏ
+## Sửa và đầu ra
 
-5mục Passed chỉ ở mức hiện vật/nhất quán đã rà: BRD,AS-IS/TO-BE,database design,UI/UX,MVP scope.7mục Blocked do contract/policy/trace/acceptance chưa đủ; chưa code. Rà68Must =30FR/15NFR/10BR/9SHR/4TR, không bỏ yêu cầu không phảiFR. SHR009 cóNFR/TR con, không ép thànhscreen hoặc dùng số lượng120AC để nghiệm thu mọiFR.
+- [Baseline SIM-GATE-1](../04-requirements-specification/CORE_GATE_BASELINE.md), DOC-SPEC-166, cùng [nguồn JSON](../04-requirements-specification/core-gate-baseline.json):31FR có FRD positive/negative/boundary và selected AC đúng nội dung,9SHR/4TR có tiêu chí riêng,24OQ có disposition và12guard chuyển trạng thái.
+- Thêm BRL-039/UC015-R4 cho request–order–assignment; sửa mappings nguồn giá/POS availability/mốc sự kiện.39BRL/82local clauses, giữ27UC/40US/120AC/6roles/8states/12edges. SRS15NFR đồng bộ decision packs, targets NFR010/011 cụ thể nhưng chưa đo.
+- Hai read DTO còn thiếu cho màn đã có: API-111 đọc đối soát gross/fee/net với asOf/scope; API-112 đọc đề nghị hoàn của khách cho staff đủ quyền. Tổng112API/199schemas/896exactlinks. Không thêm chức năng/màn/collection/field;24Mongo collections/368fields giữ.
+- [RTM/Excel](../04-requirements-specification/RTM.md) giữ103paths/39nonFR;83paths có API,80có Screen support.17path thiếu trước review đã có giải trình.9/10coreBRL gaps sửa đúngclause;1còn lại FR016/US024 là bàn giao owner khác amendment, nghiệm thu sửa đơn ở US026.13coreScreen/10coreAPI rawPlanned là các nhánh hỗ trợ đã chỉ rõ tiêu chí chính, không phải13chức năng thiếu.
+- [68Must acceptance review](../04-requirements-specification/gate-must-have-review.json):30FR/15NFR/10BR/9SHR/4TR ở đúng tầng, có criterion và verification plan; FR031 Should cũng có basis trong31core. Không lấy mọi AC của story nghiệm thu mọi FR hoặc gọi120AC Passed.
 
-7nhóm cần bổ sung: OpenAPI/corecontracts; decisionpack policy; identity/Guestproof/quyền/retention; exacttrace vàBRL004; targethiệunăng/restore; acceptance roll-up; reviewtíchhợp API–data–UI. Mỗi nhóm cópriority/owner mô phỏng/điều kiện đóng.15BRLgap paths gồm10core/6FR và5noncore;13coreScreen-gap paths gồm10nhánh chưaUS và3nhánh chưaexactmatch giữ rõ.24OQ khôngđóng,8partial/16Open.
+## Kiểm thực hiện
 
-SửaFIX-GATE01: functional-details.json/FRD020 “H→Q qua011” thành kiểm đạt có nguồn, tách nhận vật lý/hoàn tiền. FIX-GATE02: validation P04-07 có nhãn snapshot/link gate/44screens/12edges/DesignSystem mới. Chỉ làm rõ diễn đạt/trạng thái tài liệu, không đổi semantics, policy hoặc sourcepriority. Giữ mọi tài liệu lịch sử, nội dung phỏng vấn mô phỏng theo yêu cầu trước đây.
+| Kiểm | Kết quả và giới hạn |
+|---|---|
+| Gate |12mục thiết kế Passed,7finding cũ Resolved-for-core-design; tính Ready từ inputs/closure/acceptance/receipts, bỏ assertion cũ buộc API vắng và hardcoded Blocked |
+| Bộ kiểm |[42commands](../04-requirements-specification/gate-check-evidence.json) thực sự chạy exit0, có stdout/timestamp; yêu cầu/process/BPMN/BRL/UC/AC/rules/Mongo/UML/UI/RTM/OpenAPI/DTO/trace/baseline. Không42product tests |
+| Lần chạy chưa qua |Lần đầu ux44/ui-admin/ui-operations stale vì generated docs còn trace cũ. Gate tự giữ Blocked; regenerate Screen Register/specs rồi rerun đủ42Passed. Chi tiết failure/correction giữ ở gate-review.json.recheck_history |
+| Hash/freshness |997input hashes khớp staged bytes qua git cat-file; UTF-8 text CRLF→LF, binary raw. Bao gồm contract/decisions/baseline/RTM-XLSX/source-views/BPMN/UML và UI sources/screenshots; report/receipt tự sinh và tracking được loại để không tự tham chiếu |
+| UI integrity |4manifests/54sources/316ảnh khớp worktree/raw Git index. Chỉ sửa generated Markdown/trace, không nativeUI/asset/ảnh hoặc bịa browser evidence mới |
+| Excel |Artifact Tool recalculate/export/save/reopen,103FR paths/39nonFR/17Read_me rows; so mọi value/formula/filter, đã xem render. Catalogue workbook không đổi |
+| API contract |Foundation13valid/23invalid vẫn Passed;commerce19valid/33invalid và10tình huống số học/mô hình Passed. Hai read DTO có schema/projection/scope, không HTTP/server enforcement tests |
 
-## Kiểm đã chạy
+Sửa trong review là phân tích/thiết kế. Chưa app/framework dependencies, DB connection/query/migration/seed, authz/concurrency/recovery execution, load/backup/restore, usability/SimulatedUAT/deploy. Các kết quả đó vẫn Not Run.42checks chứng minh tính nhất quán/tái tạo của thiết kế, không nghiệm thu sản phẩm.
 
-- 37checks thực exit0: catalogue/BRD/MVP/SRS/FRD/data/CRUD/quyền; process/BPMNstructural; UC/BRL/stories/backlog; rules/fixtures; architecture/DFD/Mongo;37BCESequences/27Activities qua các nguồn tương ứng; state/navigation; DesignSystem/UI/RTM/evidence/links. Không gọi structural là XSD/editor đã chạy lại.
-- Gatepipeline `--check` kiểm12checklist/68Must/24OQ/gaps/knownsource/freshness/report.101input hashes được đối chiếu Gitindex, chuẩnLF cho text vàbytesraw cho binary; tái clone không phụ thuộcCRLF của máy hiện tại.
-- UI không thay,4design manifests/54source refs/316ảnh khớpworktree/Gitindex. Không rerun browser suite khi source không đổi; không gọi đây là serverRBAC/transaction/race/UAT test.
-- CSV yêu cầu,38BRL/27UC/40US/120AC,quyền,Mongo,UML,RTM vàworkbook so với a8db6b5 giữ nguyên. ChỉFRDverification vàvalidation note được sửa, cósource-viewcheck. Không giả định nghiệp vụ mới cần thêmASM.
+## Giới hạn và điểm tiếp tục
 
-Các kiểm UI–API–MongoDB,load,restore,clean setup/migration/seed,usability vàSimulatedUAT chỉ chạy sau implementation ở phần được giao. Thiếu acceptance target/contract hiện là blocker; thiếu kết quả test chưa cóapp không được dùng để bắt code trướcgate. Mọi productTestNotRun, không tạoBUG/TC/CR hoặcAPIID giả.
+24OQ nguồn giữ16Open/8partial/0Closed; core dùng quyết định mô phỏng có version và disposition phạm vi, không fake stakeholder sign-off. OQ008/009/012 tiếp tục giả định có nhãn;023/024 sau core;015/016 có plan/scope trước code, chưa adoption/estimate cam kết. Các FR full/conditional và requirement status nguồn giữ nguyên.
 
-## Git / bước tiếp
+**Tiếp P09-01 khi người dùng giao:** kiểm versions/tương thích, khởi tạo nền tảng Next.js/TypeScript/Node.js +MongoDB driver, config/replica set/bootstrap/migration và seed tối thiểu theo scope của phần đó; giữ Design System. MongoDB đã thay template PostgreSQL/Prisma theo người dùng. Gate Ready không tự khởi tạo app trong lượt review này.
 
-NhómA [5a55f8d](https://github.com/conghung1234/modeva-fashion-commerce/commit/5a55f8dcae36c761ce8477ce220f6840f1a22341): gate report/68Must/evidence/pipeline/sửa nhỏ đãpush riêng`main`, xác minhHEAD/remote khớp. NhómB README/tracking/review saukiểm tiếp tụcpush riêng, hashcuối theoGitlog; khôngforce/rewrite.
+## Git
 
-Đề nghị lượt kế tiếp: P06-05 API nền tảngcore cùngdecisions cần cho contract →P06-06 APIgiao dịch/review →chạy lạiP08-01. Không tự chuyểnP09-01. TiếpDOC-SPEC-160/DEC-109/CTRL-REVIEW-037 khi cónội dung thật, SCR-045 chưacầncấp.
+- A [e8fb83b](https://github.com/conghung1234/modeva-fashion-commerce/commit/e8fb83b0765deeafaab29d744167e93d69716fb3): sửa gap/baseline/contract/SRS/RTM-Excel, đã push riêng.
+- B [a399476](https://github.com/conghung1234/modeva-fashion-commerce/commit/a399476192282068a63c77807a7f0644837af5eb): gate/68Must/42receipts/997hashes và UI docs đồng bộ, đã push riêng.
+- C: README Việt/Anh, tiến độ/checklist/assumptions/decisions và review này; push sau kiểm. Hash cuối theo Git log, không force/rewrite.
+
+Local/remote main đã xác minh khớp sau A/B; kiểm lại sau C. IDs tiếp DOC-SPEC-167/DEC-115/CTRL-REVIEW-040/API-113 khi có nội dung thật; chưa cấp TC/BUG/CR giả.

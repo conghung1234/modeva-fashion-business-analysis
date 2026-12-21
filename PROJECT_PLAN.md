@@ -1,5 +1,17 @@
 # Kế hoạch thực hiện MODEVA
 
+**Review lại P08-01 hoàn thành: Ready for Development cho core mô phỏng (2026-12-21). Chưa code ứng dụng.** [Báo cáo gate](docs/04-requirements-specification/REQUIREMENTS_REVIEW.md), [baseline nghiệm thu/17path dispositions](docs/04-requirements-specification/CORE_GATE_BASELINE.md), [68Must](docs/04-requirements-specification/gate-must-have-review.json), [42check receipts](docs/04-requirements-specification/gate-check-evidence.json), [review bàn giao](docs/project-control/REVIEW_P08_01.md).
+
+Đã xử lý bảy finding ở mức thiết kế: BRL-039/request-link-assignment và UC mappings; SRS/targets mô phỏng; 31FR có tiêu chí FRD positive/negative/boundary và AC selection đúng nội dung; 9SHR/4TR có basis riêng; 24OQ có disposition theo scope. Thêm hai read DTO API-111/112, tổng112API/199schemas/896exactlinks. Không giả business approval hoặc product tests Passed.
+
+42 source/document/contract/design commands đã chạy Passed; 997 input hashes khớp Git index (text LF/binary raw). Lần đầu có ba nhóm UI document views stale, đã giữ GateBlocked, tái tạo docs và chạy lại đủ42. 4UI manifests/316ảnh không đổi; chưa API/authz/DB/races/load/restore/UAT/deploy. RTM/Excel vẫn103paths,83API support/80Screen support; raw Planned cho nhánh phụ thuộc đã giải trình hoặc ngoài core, không tạo ID giả. Giữ31FR core/27UC/40US/120AC/6roles/8states/12edges/24collections/368fields.
+
+Nhóm A [e8fb83b](https://github.com/conghung1234/modeva-fashion-commerce/commit/e8fb83b0765deeafaab29d744167e93d69716fb3) sửa gap/baseline/contract/RTM-Excel và B [a399476](https://github.com/conghung1234/modeva-fashion-commerce/commit/a399476192282068a63c77807a7f0644837af5eb) gate/receipts/acceptance/UI docs đã push riêng, local/remote main khớp. Nhóm C README/review/tracking push sau kiểm, hash cuối theo Git log.
+
+**Tiếp theo khi được giao: P09-01 — nền tảng ứng dụng, giữ Next.js/TypeScript +Node.js/MongoDB driver và Design System hiện có.** Template P09 cũ nhắc PostgreSQL/Prisma đã được lựa chọn MongoDB của người dùng thay thế; không quay lại stack cũ. Khóa versions/tương thích bằng nguồn chính thức lúc triển khai, cấu hình Mongo replica set/secret/bootstrap/migration và seed tối thiểu theo P09-01; chưa thực hiện trong lượt review này. Tiếp DOC-SPEC-167/DEC-115/CTRL-REVIEW-040/API-113 nếu có nội dung cần cấp thật.
+
+## Lịch sử tại P06-06 trước review gate lại
+
 **P06-06 hoàn thành thiết kế API giao dịch core và System Design Review (2026-12-21). Chưa code ứng dụng.** [12 quyết định mô phỏng](docs/06-system-design/COMMERCE_DECISIONS.md), [OpenAPI](docs/06-system-design/api/openapi.yaml), [guide giao dịch](docs/06-system-design/TRANSACTION_API_GUIDE.md), [review 15 loại sơ đồ/44 Screen IDs](docs/06-system-design/SYSTEM_DESIGN_REVIEW.md), [review phần này](docs/project-control/REVIEW_P06_06.md).
 
 Thêm 55 API giao dịch API-056…110, giữ 55 API nền tảng; tổng 110 operations / 194 schemas / 863 exact links. Có cart/quote/checkout/request/POS/order/giao/hủy/trả/hoàn/promo/COD/report/audit và adapter mock server-only. SIM-COM-1 chốt giá/rounding/quota/expiry/state guards/returnwindow/recognition/authority/targets NFR; toàn bộ là lựa chọn mô phỏng chưa đo, không real shop approval.

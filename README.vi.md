@@ -23,9 +23,9 @@ Clone repo, mở **`designs/prototypes/index.html`** trong Chrome. Không cài p
 
 ## Thiết kế API và gate trước lập trình
 
-**P06-06 đã hoàn thành thiết kế API core và System Design Review; chưa code ứng dụng.** [OpenAPI](docs/06-system-design/api/openapi.yaml) có 110 thao tác:55 nền tảng +55 giao dịch. [Guide giao dịch](docs/06-system-design/TRANSACTION_API_GUIDE.md) gồm giỏ/checkout, POS, đơn/giao/hủy, trả–hoàn, khuyến mãi, COD và báo cáo. [12 quyết định mô phỏng](docs/06-system-design/COMMERCE_DECISIONS.md) chốt policy/targets demo; [review thiết kế](docs/06-system-design/SYSTEM_DESIGN_REVIEW.md) nối 15 loại sơ đồ và 44 Screen IDs.
+**Review lại P08-01 đã đạt Ready for Development cho core mô phỏng; chưa code ứng dụng.** [Báo cáo gate](docs/04-requirements-specification/REQUIREMENTS_REVIEW.md) ghi 12 mục đủ basis thiết kế, 7 finding cũ đã xử lý và 42 kiểm tra nguồn/tài liệu/contract đã qua. [Baseline nghiệm thu](docs/04-requirements-specification/CORE_GATE_BASELINE.md) giải trình tiêu chí và các nhánh trace hỗ trợ; product tests vẫn Not Run.
 
-Đã kiểm schema/DTO/trace/thiết kế; chưa API chạy hoặc server phân quyền đã được kiểm thử. [RTM](docs/04-requirements-specification/RTM.md) có API support 83/103 paths trên 31 core FR, giữ các gap thật. [Gate gần nhất](docs/04-requirements-specification/REQUIREMENTS_REVIEW.md) vẫn là snapshot **Blocked** trước contract mới; tiếp review lại P08-01 với inputs mới. Chưa API/MongoDB/deploy thật.
+[OpenAPI](docs/06-system-design/api/openapi.yaml) có 112 thao tác nền tảng/giao dịch core, gồm hai read DTO bổ sung trong review. [Quyết định mô phỏng có version](docs/06-system-design/COMMERCE_DECISIONS.md), [review thiết kế](docs/06-system-design/SYSTEM_DESIGN_REVIEW.md) và [RTM/Excel](docs/04-requirements-specification/RTM.md) là đầu vào cho bước lập trình tiếp theo. Chưa API/MongoDB/deploy thật.
 
 ## Đã làm đến đâu?
 
@@ -39,7 +39,7 @@ Clone repo, mở **`designs/prototypes/index.html`** trong Chrome. Không cài p
 | Use Case | 27 UC:13 khách +14 vận hành, bao phủ31/31 FR core;36 FR có trace,5 UC ngoài core hoãn chi tiết |
 | User Stories core | [40 stories Anh-Việt](docs/04-requirements-specification/user-stories/README.md):20 khách +20 vận hành, [120 AC Gherkin dự thảo](docs/04-requirements-specification/ACCEPTANCE_CRITERIA.md), trace tới31 FR core/27 UC |
 | Backlog | [Product Backlog/phụ thuộc/DoR/DoD](docs/08-product-backlog/PRODUCT_BACKLOG.md), [sprint candidate7 stories](docs/08-product-backlog/SPRINT_BACKLOG.md); chưa cam kết estimate/capacity/lịch |
-| Rules và trace | [38 BRL](docs/04-requirements-specification/BUSINESS_RULES_CATALOGUE.md), [4 bảng quyết định](docs/04-requirements-specification/DECISION_TABLES.md), [8 trạng thái/12 cạnh đơn đề xuất](docs/05-business-rules/ORDER_STATE_RULES.md), [RTM và Excel](docs/04-requirements-specification/RTM.md) |
+| Rules và trace | [39 BRL](docs/04-requirements-specification/BUSINESS_RULES_CATALOGUE.md), [4 bảng quyết định](docs/04-requirements-specification/DECISION_TABLES.md), [8 trạng thái/12 cạnh đơn đề xuất](docs/05-business-rules/ORDER_STATE_RULES.md), [RTM và Excel](docs/04-requirements-specification/RTM.md) |
 | SKU và tồn kho core | [Biến thể/bảng size](docs/05-business-rules/PRODUCT_VARIANT_RULES.md), [Q/R/A/H/I và tác động kho](docs/05-business-rules/INVENTORY_RULES.md), [2 bảng quyết định/20 fixture mô phỏng](docs/05-business-rules/INVENTORY_DECISION_TABLES.md); chưa test giao dịch database |
 | Đơn và tiền mock | [Ma trận8×8/12 cạnh có guard](docs/05-business-rules/ORDER_STATE_RULES.md), [payment/refund/COD](docs/05-business-rules/PAYMENT_RULES.md), [2 bảng/18 fixture tiền](docs/05-business-rules/ORDER_PAYMENT_DECISION_TABLES.md), [sơ đồ tách đơn/nguồn tiền/posting](diagrams/uml/order-payment-states.md) |
 | Khuyến mãi/trả hàng core | [Giá/mã/quota](docs/05-business-rules/PROMOTION_RULES.md), [điều kiện/nhận kiểm/liên kết hoàn](docs/05-business-rules/RETURN_REFUND_RULES.md), [3 bảng/19 fixture mô phỏng](docs/05-business-rules/PROMOTION_RETURN_DECISION_TABLES.md); đổi đầy đủ/full stacking vẫn ngoài core |
@@ -127,6 +127,6 @@ Server phải kiểm role/capability, ownership/phân công, field, mốc, bản
 
 `docs/` chứa hồ sơ nghiệp vụ/đặc tả/review; `diagrams/` chứa nguồn sơ đồ và hình xem; `scripts/` là công cụ tạo/kiểm tài liệu, **chưa phải ứng dụng MODEVA**. Chỉnh CSV/JSON nguồn rồi sinh lại view theo hướng dẫn trong register/review. Toàn bộ nguồn/phỏng vấn cũ được giữ trong Git.
 
-Bước tiếp theo khi được giao: **review lại P08-01 theo contract P06-05/P06-06 đã hoàn thành**. Gate chưa Ready, không tự chuyển P09-01/code. Full-scope hoãn tiếp tục được theo dõi.
+Bước tiếp theo khi được giao: **P09-01 — nền tảng ứng dụng Next.js/TypeScript, Node.js và MongoDB**. Gate core đã Ready ở mức thiết kế mô phỏng; lượt review dừng trước code, chỉ triển khai khi được giao phần tiếp. Full-scope hoãn tiếp tục được theo dõi.
 
 Để sớm tới thiết kế web core, hoãn UC chi tiết cho wishlist, NCC/đơn mua, cảnh báo tồn, review và thông báo tự động.5 FR nguồn vẫn trong catalogue/SRS/FRD, không xóa chức năng hoặc đổi release. P04-04 thêm42 scenario Gherkin dự thảo (lũy kế81), chưa phải test sản phẩm đã chạy.

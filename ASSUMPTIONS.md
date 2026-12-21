@@ -79,3 +79,11 @@ Các ASM-UI về bounds/identity chưa chốt ở snapshot P07 nay có [SIM-FND-
 | ASM-COM-02 | Giữ online Pending15phút/COD2h, operator xét hết hạn có nguồn; change-of-mind7×24h từ Delivered có nguồn; recognition tại Delivered phiên bảnSIM-COM-1 | Không TTL release/callback nhập kho, không trộn recognition definition lịch sử; source chưa rõ giữ nghĩa vụ |
 | ASM-COM-03 | Refund maker/checker khác người; Sales chỉ assigned/delegated, Admin không businessC mặc định; Guest context/proof riêng | Đây là contract authority; bootstrap và kiểm server sau, owner hai account không tự độc lập |
 | ASM-COM-04 | Dataset240SKU/300orders/50profiles/5staff;10clients/1000requests; p95 read800/checkout1500/report2000ms; RPO24h/RTO60phút/7dailycopies | SIM-COM-12 quy định tài nguyên/cửa sổ/cách đo; không SLA đã đạt; load/backup/restore Not Run |
+
+## Baseline nội bộ mô phỏng khi review lại P08-01
+
+| ID | Quyết định | Giới hạn |
+|---|---|---|
+| ASM-GATE-01 | SIM-GATE-1 đủ basis nghiệm thu thiết kế core:31FR/9SHR/4TR, BR roll-up,12state guards,17path dispositions và24OQ scope decisions | Không customer sign-off, không biến120AC thành120TC/Passed hoặc nhãn Proposed trong nguồn thành actual |
+| ASM-GATE-02 | Read DTO cho đối soát/refund-request dùng dữ liệu/fields đã có; BRL039 giữ một intent/source/link/assignment | Không thêm role/headcount/collection/field, không thực hiện giao dịch hoặc query DB trong review |
+| ASM-GATE-03 | Gate Ready cho portfolio theo core, prerequisites runtime/version/bootstrap/secret và tests chạy đúng phần triển khai | Chưa app/deploy; giữ MongoDB theo người dùng thay PostgreSQL/Prisma của template cũ; không SLA/benefit/adoption thật |

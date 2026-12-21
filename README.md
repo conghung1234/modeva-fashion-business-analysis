@@ -15,9 +15,9 @@ These are proposed outcomes, **not measured business improvements**. MODEVA, sta
 
 ## API design and development gate
 
-**P06-06 completes the core API design and System Design Review; application implementation has not started.** The [OpenAPI contract](docs/06-system-design/api/openapi.yaml) now has 110 operations: 55 foundation +55 transactional. The [commerce guide](docs/06-system-design/TRANSACTION_API_GUIDE.md) covers cart/checkout, POS, orders, fulfilment, cancellation, returns/refunds, promotions, COD and reports. [Twelve simulated decisions](docs/06-system-design/COMMERCE_DECISIONS.md) specify policy and measurable demo targets; [system review](docs/06-system-design/SYSTEM_DESIGN_REVIEW.md) links 15 diagram types and 44 Screen IDs.
+**The P08-01 review now marks the simulated core Ready for Development. Application implementation has not started.** The [gate report](docs/04-requirements-specification/REQUIREMENTS_REVIEW.md) records 12 design criteria, closure of seven previous findings, and 42 completed source/document/contract checks. The [acceptance baseline](docs/04-requirements-specification/CORE_GATE_BASELINE.md) explains exact criterion relevance and supporting trace paths; product tests remain Not Run.
 
-Schema/trace/design checks passed; these are not running endpoints or tested server authorization. [RTM](docs/04-requirements-specification/RTM.md) has API support for 83/103 paths across 31 core FR, with real gaps retained. The [last P08-01 gate](docs/04-requirements-specification/REQUIREMENTS_REVIEW.md) remains a historical **Blocked** snapshot; the next step is a fresh gate review using the new contracts. No live API, MongoDB execution or deployed application is claimed.
+The [OpenAPI contract](docs/06-system-design/api/openapi.yaml) has 112 operations for foundation and core commerce, including two read DTOs added during review. [Versioned simulated policies](docs/06-system-design/COMMERCE_DECISIONS.md), [system review](docs/06-system-design/SYSTEM_DESIGN_REVIEW.md) and [RTM/Excel](docs/04-requirements-specification/RTM.md) support the next implementation step. No live API, MongoDB execution or deployed application is claimed.
 
 ## Current delivery
 
@@ -31,7 +31,7 @@ Schema/trace/design checks passed; these are not running endpoints or tested ser
 | Use cases | 27 specifications:13 customer +14 operations, covering all31 core FR;36 FR total mapped,5 non-core UC details deferred |
 | Core stories | [40 bilingual stories](docs/04-requirements-specification/user-stories/README.md):20 customer +20 operations, [120 draft Gherkin AC](docs/04-requirements-specification/ACCEPTANCE_CRITERIA.md), trace to31 core FR/27 UC |
 | Backlogs | [Product Backlog with dependencies/DoR/DoD](docs/08-product-backlog/PRODUCT_BACKLOG.md) and [7-story sprint candidate](docs/08-product-backlog/SPRINT_BACKLOG.md); estimates/capacity/dates are not committed |
-| Rules and trace | [38 BRL](docs/04-requirements-specification/BUSINESS_RULES_CATALOGUE.md), [4 decision tables](docs/04-requirements-specification/DECISION_TABLES.md), [8 states/12 proposed order edges](docs/05-business-rules/ORDER_STATE_RULES.md), [RTM and Excel exports](docs/04-requirements-specification/RTM.md) |
+| Rules and trace | [39 BRL](docs/04-requirements-specification/BUSINESS_RULES_CATALOGUE.md), [4 decision tables](docs/04-requirements-specification/DECISION_TABLES.md), [8 states/12 proposed order edges](docs/05-business-rules/ORDER_STATE_RULES.md), [RTM and Excel exports](docs/04-requirements-specification/RTM.md) |
 | SKU and core inventory | [Variants/size guides](docs/05-business-rules/PRODUCT_VARIANT_RULES.md), [Q/R/A/H/I and stock effects](docs/05-business-rules/INVENTORY_RULES.md), [2 decision tables/20 simulated fixtures](docs/05-business-rules/INVENTORY_DECISION_TABLES.md); database transactions not tested |
 | Orders and mock money | [8×8 matrix/12 guarded edges](docs/05-business-rules/ORDER_STATE_RULES.md), [payment/refund/COD](docs/05-business-rules/PAYMENT_RULES.md), [2 tables/18 money fixtures](docs/05-business-rules/ORDER_PAYMENT_DECISION_TABLES.md), [separate order/source/posting diagram](diagrams/uml/order-payment-states.md) |
 | Core promotions/returns | [Pricing/coupon/quota](docs/05-business-rules/PROMOTION_RULES.md), [eligibility/inspection/refund links](docs/05-business-rules/RETURN_REFUND_RULES.md), [3 tables/19 simulated fixtures](docs/05-business-rules/PROMOTION_RETURN_DECISION_TABLES.md); full exchange/stacking remain outside core |
@@ -42,7 +42,7 @@ Schema/trace/design checks passed; these are not running endpoints or tested ser
 | Review evidence | Source/coverage/link checks and internal review reports; product tests and UAT remain Not Run |
 | Core interactions | [27 Activity–Sequence pairs](diagrams/uml/functions/README.md), [10 detailed Sequences](diagrams/uml/sequences/README.md), [State design](docs/06-system-design/STATE_DESIGN.md), [Sitemap/Screen Flow/Navigation Flow](docs/06-system-design/NAVIGATION_DESIGN.md); payment/reporting/receiving included; every Activity has exactly1 final in System; [P06-04 review](docs/project-control/REVIEW_P06_04.md) |
 
-Requirements remain Proposed/Needs clarification; 24 open questions are tracked. Demo performance/recovery targets and core policy choices are now versioned in SIM-COM-1; they have not been measured or approved by a real store. A completed document does not mean the functionality works in an application.
+Source requirements retain Proposed/Needs clarification;24 questions have scope dispositions in the simulated design baseline, without real customer sign-off. Demo performance/recovery targets and core policy choices are now versioned in SIM-COM-1; they have not been measured or approved by a real store. A completed document does not mean the functionality works in an application.
 
 ## Start here
 
@@ -127,6 +127,6 @@ This is an implementation direction, not an installed stack or deployment claim.
 
 `docs/` holds business/specification/review materials; `diagrams/` holds editable models and previews; `scripts/` contains documentation generation/validation tools, **not the MODEVA application**. Edit source CSV/JSON and regenerate views; instructions are linked from each register/review. All previous source/interview content remains available in Git.
 
-Next part, when requested: **P08-01 gate re-review using the completed P06-05/P06-06 design contracts**. P09-01/application code is not authorized yet. Deferred full-scope features remain in the backlog; checked groups are committed and pushed separately.
+Next part, when requested: **P09-01 application foundation using Next.js/TypeScript, Node.js and MongoDB**. This review stops before application code; implementation starts only in the next requested part. Deferred full-scope features remain in the backlog; checked groups are committed and pushed separately.
 
 To reach core web design sooner, detailed UCs for wishlist, supplier/purchasing, stock alerts, product reviews and automatic notifications are deferred explicitly. Their five source requirements remain in the catalogue/SRS/FRD; no feature or release decision was deleted. P04-04 adds42 draft Gherkin scenarios (81 total), not executed product tests.

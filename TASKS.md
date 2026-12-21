@@ -1,6 +1,6 @@
 # Checklist phần hiện hành
 
-**Hiện hành: P06-06 đã hoàn thành thiết kế; tiếp review lại P08-01, chưa code app.** Các checklist phía dưới giữ trạng thái tại thời điểm bàn giao từng lượt.
+**Hiện hành: P08-01 review lại đã Ready for Development cho core mô phỏng; tiếp P09-01 khi được giao, chưa code app.** Checklist cũ giữ trạng thái tại thời điểm bàn giao từng lượt.
 
 ## P01-01 — Hoàn thành đầu ra và review nội bộ
 
@@ -359,3 +359,13 @@ Bản ghi review/README/trạng thái là nhóm riêng sau hai nhóm nghiệp v�
 - [x]Commerce17valid/31invalid +10illustrative scenarios, foundation13/23, source/design regression và worktree/index integrity Passed; Excel saved/reopened kiểm mọi value/formula/filter.
 - [x]NhómA0fae842 vàB5d71ba3 đã push/main khớp; README/review/tracking nhómC sau kiểm.
 - [ ]Review lại P08-01 theo contract mới; chưa GateReady/P09/app/authz/DB/races/load/restore/SimulatedUAT/deploy.
+
+## P08-01 review lại — Ready for Development cho core mô phỏng
+
+- [x]Chốt BRL-039/UC015-R4 và mappings nguồn;39BRL/82local clauses, không đổi40US/120AC/6roles.
+- [x]Baseline31FR exact AC relevance/FRD3directions,9SHR/4TR,12state guards và24OQ dispositions;17pre-review paths được giải trình, không join giả.
+- [x]Bổ sung read DTO API111/112 và đồng bộ SRS/RTM/Excel/handoff;112operations/199schemas/896links,24collections/368fields giữ.
+- [x]Thay checker stale/hardcodedBlocked bằng current prerequisites/check receipts/hash/acceptance;7findings Resolved-for-core-design,12checklist Passed.
+- [x]Lần đầu3UI doc groups stale đã giữ Blocked, sửa generated docs/rerun42Passed;997hashes khớpGitindex,4manifests/316ảnh giữ nguyên.
+- [x]A e8fb83b vàB a399476 đãpush/mainkhớp;C README/review/tracking saukiểm.
+- [ ]P09-01 chỉ bắt đầu khi được giao; app/API runtime/authz/DB/seed/races/load/restore/SimulatedUAT/deploy chưa làm.
