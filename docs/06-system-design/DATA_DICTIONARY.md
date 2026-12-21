@@ -408,7 +408,7 @@ Registry ý định/recovery/việc chờ, thay queue riêng cho core. Ghi qua u
 | Field | Kiểu / tham chiếu | Có mặt | Phân loại | Validation / ý nghĩa |
 |---|---|---|---|---|
 | scopeKey | String | R | internal | Scope server xác định: account/verified guest/order/source authority; không tin client tự cấp. |
-| kind | Enum&lt;checkout,edit_order,cancel_order,handoff,capture,refund,stock_apply,return_request,reconcile,delivery_dispute,grant,catalogue,cart&gt; | R | internal | Mỗi kind có validator/use-case, không lệnh tùy ý. |
+| kind | Enum&lt;checkout,edit_order,cancel_order,handoff,capture,refund,stock_apply,return_request,reconcile,delivery_dispute,grant,catalogue,cart,profile,stock_document&gt; | R | internal | Mỗi kind có validator/use-case, không lệnh tùy ý. |
 | intentKey | String | R | internal | ID ý định ổn định qua retry, không đổi sau timeout. |
 | inputSnapshot | String | R | personal | Canonical allowlist input cần đối chiếu/recovery, che secret và giới hạn PII; same key khác input=conflict. |
 | orderId | Nullable Ref → [orders](#collection-orders) | R | internal | Đơn khi đã biết; checkout ban đầu có thể null. |

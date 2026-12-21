@@ -3344,7 +3344,7 @@
         },
         {
           "name": "kind",
-          "type": "Enum<checkout,edit_order,cancel_order,handoff,capture,refund,stock_apply,return_request,reconcile,delivery_dispute,grant,catalogue,cart>",
+          "type": "Enum<checkout,edit_order,cancel_order,handoff,capture,refund,stock_apply,return_request,reconcile,delivery_dispute,grant,catalogue,cart,profile,stock_document>",
           "presence": "R",
           "privacy": "internal",
           "rule": "Mỗi kind có validator/use-case, không lệnh tùy ý."
