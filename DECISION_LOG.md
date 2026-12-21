@@ -191,3 +191,10 @@ Sổ gồm quyết định quản lý thực thi và đề xuất nghiệp vụ 
 | DEC-120 |2026-12-21|Kiểm runtime và evidence mới nằm P09-03; snapshots P09-01/P09-02 và316ảnh thiết kế giữ nguyên. P09-04 kho nhập/kiểm nhận là đề xuất kế tiếp theo dependency.|Chỉ chốt Passed theo pnpm verify:catalogue hoàn tất; không gọi catalogue là hoàn thành toànMVP/UAT/deploy hoặc Phase10.|
 
 P09-03 evidence chốt:33unit/35Mongo/22browser,116hashes/18ảnh; CI codeA2f3ae04 và codeB0b81482 đều success. Bản sửa pagination có test hơn20mẫu trong DBtest riêng, không tăng seed demo thật.
+
+
+| DEC-121 |2026-12-21|Người dùng giao P09-04 đọc tồn/nhập/kiểm nhận core theo contract; giữ schema0001/24collections, stack, six-role policy và Design System. A a41932a backend đã kiểm/push.|Nhập thường có source, dự kiến/physical/đạt/cáchly tách; I nguồn NCC+SKU tổng qua các đợt; ngoại lệ giữ chờ, không tự mở quyền approve.|
+
+| DEC-122 |2026-12-21|B f27fcd4 UI, tests/CI/receipts và siết opening no-observation, DTO null thật, stock read action trước object;37unit/48Mongo/30browser Passed.|Opening0 là explicit verified-empty simulation, không baseline giả cho seed, không reset history. Test stock namespace/receipt ownership riêng;128hashes/22ảnh P09-04, giữ snapshots cũ. CI cuối theo API/receipt thực; chưa toàn UAT/deploy.|
+
+P09-04 runtime contract: bản sửa8a2c913 trả đúng OperationView cho stock mutation/recovery; không trộn snapshot phiếu vào operation DTO. Browser kiểm keys/nullability và toàn verify37/48/30 chạy lại Passed. CI code B đã success; CI code C8a2c913 cũng success (run50752217601), receipt API thực ở docs/09-development/evidence/p09-04/ci.json.

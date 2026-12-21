@@ -403,3 +403,16 @@ Bản ghi review/README/trạng thái là nhóm riêng sau hai nhóm nghiệp v�
 - [x] Unit/Mongo/HTTP/browser tests và validation runner riêng; regression account/foundation, ảnh desktop/mobile.
 - [x] Chốt receipt Passed (33unit/35Mongo/22browser), freshness/document/gate; code A2f3ae04 đã push main. Bản sửa pagination0b81482 kiểm lại toàn bộ và push riêng; CI A/B đều success trên Ubuntu/Chromium; nhóm C README/tracking/CI receipt bàn giao sau kiểm.
 - [ ] P09-04 kho core theo đề xuất backlog; chưa thực hiện. Full commerce/UAT/load/restore/deploy còn lại.
+
+
+## P09-04 — Đọc tồn và nhập/kiểm nhận có nguồn
+
+- [x] Current role/scope/field/authority; stock balance/ledger và Sales assigned availability, kind receipt guards.
+- [x] Receipt draft/physical count/accept/qualify-held; nguồn/cumulative expected, Q/R/A/H/I và immutable movements.
+- [x] Atomic transaction/fence/version/registry/audit, replay/unknown recovery/rollback/race; không direct-set.
+- [x] Explicit opening-zero CLI no-history/no-reset, chặn cả physical observations chưa apply; không tự bootstrap seed.
+- [x] UI /van-hanh/kho responsive, multi-SKU, trạng thái chờ/lỗi/rỗng/denied/stale; bảo toàn snapshots cũ.
+- [x]37unit/48Mongo/30browser +lint/typecheck/build/peer/auditprod,128hashes/22ảnh; document/gate/freshness Passed. A a41932a/B f27fcd4 push riêng.
+- [x] CI code B success; bản sửa C8a2c913 phản hồi operation chuẩn đã kiểm lại toàn bộ và push riêng.
+- [x] CI code C8a2c913 success trên Ubuntu/Chromium (run50752217601), lưu receipt thực; nhóm D chỉ README/tracking/review/CI receipt, commit/push sau kiểm.
+- [ ] P09-05 kiểm kê/điều chỉnh là đề xuất chưa thực hiện; các phần thương mại/UAT/deploy còn lại giữ đúng trạng thái.

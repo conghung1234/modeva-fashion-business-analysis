@@ -1,6 +1,11 @@
 # MODEVA — Fashion Commerce & Store Operations
 
-**Cập nhật P09-03:** Đã có catalogue/SKU, tìm kiếm–lọc–sắp xếp–chi tiết chọn size/màu, quản trị công bố và nội dung chính sách từ MongoDB. [Hướng dẫn demo](docs/09-development/CATALOGUE_GUIDE.md) · [Review](docs/project-control/REVIEW_P09_03.md). Chạy `pnpm verify:catalogue` cho build hiện hành. Các mục P09-01/P09-02 phía dưới giữ lịch sử nền tảng/tài khoản; trạng thái mới nhất ở đây. Chưa có chứng từ kho nên availability có thể chưa xác định; toàn bộ là mô phỏng, chưa deploy.
+**Cập nhật P09-04:** Đã có [màn kho](http://127.0.0.1:3000/van-hanh/kho): tồn theo SKU/quyền, chứng từ nhập nhiều dòng, thực nhận, đạt/cách ly, kiểm lại H→Q và sổ nguồn. [Hướng dẫn demo](docs/09-development/STOCK_GUIDE.md) · [Review](docs/project-control/REVIEW_P09_04.md). `pnpm verify:stock` Passed: 37 unit, 48 MongoDB integration, 30 ca trình duyệt và lint/typecheck/build/peer/audit. [CI code cuối success trên Ubuntu/Chromium](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/50752217601), [receipt CI](docs/09-development/evidence/p09-04/ci.json); dữ liệu mô phỏng, chưa deploy. Seed chưa có số dư được xác minh nên vẫn Chưa rõ; không tự lấy0 làm tồn. Các mục bên dưới giữ lịch sử các phần trước.
+
+![MODEVA kho — runtime P09-04](docs/09-development/evidence/p09-04/stockroom-1440.png)
+
+
+**Cập nhật P09-03:** Đã có catalogue/SKU, tìm kiếm–lọc–sắp xếp–chi tiết chọn size/màu, quản trị công bố và nội dung chính sách từ MongoDB. [Hướng dẫn demo](docs/09-development/CATALOGUE_GUIDE.md) · [Review](docs/project-control/REVIEW_P09_03.md). Lệnh kiểm của snapshot P09-03 là `pnpm verify:catalogue`; build hiện hành dùng `pnpm verify:stock`. Các mục P09-01/P09-02 phía dưới giữ lịch sử nền tảng/tài khoản; trạng thái mới nhất ở đây. Chưa có chứng từ kho nên availability có thể chưa xác định; toàn bộ là mô phỏng, chưa deploy.
 
 ![Catalogue MODEVA — runtime P09-03](docs/09-development/evidence/p09-03/catalogue-1440.png)
 

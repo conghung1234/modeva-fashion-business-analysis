@@ -1,6 +1,11 @@
 # MODEVA — Fashion Commerce & Store Operations
 
-**P09-03 update:** MongoDB-backed catalogue/SKU management, public search/filter/sort, real variant selection, size guides, public availability and versioned storefront policy publication are implemented locally. [Demo guide](docs/09-development/CATALOGUE_GUIDE.md) · [Review](docs/project-control/REVIEW_P09_03.md). Use `pnpm verify:catalogue` for current checks. P09-01/P09-02 sections below describe earlier foundation/account snapshots. All data is simulated; missing stock evidence remains unknown. Not deployed.
+**P09-04 update:** Scoped SKU balances and ledger, sourced multi-line receipts, physical counts, inspected good/quarantine stock and held-goods qualification now run locally. [Stock demo guide](docs/09-development/STOCK_GUIDE.md) · [Review](docs/project-control/REVIEW_P09_04.md). `pnpm verify:stock` passed 37 unit, 48 MongoDB integration and 30 browser checks, plus lint/typecheck/build/peers/audit. [Final code CI passed on Ubuntu/Chromium](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/50752217601); [CI receipt](docs/09-development/evidence/p09-04/ci.json). All data is simulated; seed balances stay unknown until evidenced opening. Not deployed. Sections below retain earlier snapshots.
+
+![MODEVA stockroom — P09-04 runtime](docs/09-development/evidence/p09-04/stockroom-1440.png)
+
+
+**P09-03 update:** MongoDB-backed catalogue/SKU management, public search/filter/sort, real variant selection, size guides, public availability and versioned storefront policy publication are implemented locally. [Demo guide](docs/09-development/CATALOGUE_GUIDE.md) · [Review](docs/project-control/REVIEW_P09_03.md). The P09-03 verification command was `pnpm verify:catalogue`; use `pnpm verify:stock` for the current application. P09-01/P09-02 sections below describe earlier foundation/account snapshots. All data is simulated; missing stock evidence remains unknown. Not deployed.
 
 ![MODEVA catalogue — P09-03 runtime](docs/09-development/evidence/p09-03/catalogue-1440.png)
 

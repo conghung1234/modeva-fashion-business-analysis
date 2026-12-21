@@ -1,5 +1,21 @@
 # Điểm tiếp tục
 
+**P09-04 hoàn thành core đọc tồn và nhập/kiểm nhận local (2026-12-21).** Trang /van-hanh/kho có Q/R/A/H/I, sổ nguồn, phiếu nhiều SKU, thực nhận, kiểm đạt/cách ly và H→Q. Manager/Kho đúng capability, Sales assigned availability, Admin kỹ thuật deny. [Guide174](docs/09-development/STOCK_GUIDE.md), [ADR173](docs/09-development/ADR-004-STOCK-RECEIVING.md), [review](docs/project-control/REVIEW_P09_04.md).
+
+pnpm verify:stock Passed:37unit/48Mongo/30browser (4foundation+10account+8catalogue+8stock), lint/typecheck/build/peer/auditprod;128source hashes/22ảnh runtime riêng P09-04. Freshness/document/gate checks Passed. Giữ snapshot P09-01…03 và toàn bộ thiết kế cũ.9route-method pairs mới, tổng49business routes theo scope; các API đa kind vẫn partial receipt, không112API/120AC đầy đủ.
+
+A[a41932a](https://github.com/conghung1234/modeva-fashion-commerce/commit/a41932a) backend và B[f27fcd4](https://github.com/conghung1234/modeva-fashion-commerce/commit/f27fcd455d3916ae6230aa6fffcdc50dcc77da07) UI/guards/browser/receipts đã push main riêng sau kiểm. CI code B đã success. Bản sửa C[8a2c913](https://github.com/conghung1234/modeva-fashion-commerce/commit/8a2c9132515223987e93e4c5addb0d3961d0a020) chuẩn hóa OperationView đã kiểm lại toàn bộ37/48/30 và push riêng; [CI code C success trên Ubuntu/Chromium](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/50752217601), [receipt API thực](docs/09-development/evidence/p09-04/ci.json). Nhóm D chỉ README/tracking/CI receipt, hash cuối theo Git log.
+
+Không tự tạo số dư cho seed. Opening-zero CLI chỉ explicit verified-empty simulation, từ chối history/physical observations/no reset. Thiếu nguồn hoặc quá dự kiến giữ pending_review/needs_review, không apply stock. Chưa count/adjustment/return_receipt/duyệt ngoại lệ/giỏ/checkout/đơn/POS/tiền/report/fullUAT/load/restore/deploy. ID tiếp DOC-SPEC-175/DEC-123/CTRL-REVIEW-044 nếu cần thật.
+
+Tiếp **P09-05 đề xuất: kiểm kê và đề nghị–duyệt–áp điều chỉnh có căn cứ/maker-checker**, rồi giỏ/quote/checkout theo phụ thuộc. Đây là phạm vi nối tiếp từ backlog, không nguyên văn bộ prompt con cũ; chưa thực hiện.
+
+**Prompt tiếp tục đề xuất (chưa thực hiện):**
+
+> Tiếp tục P09-05 — kiểm kê và đề nghị/duyệt/áp điều chỉnh tồn theo contract. Chụp book/version/mốc, xử lý drift theo sổ nguồn, requester/approver khác personKey có evidence, quyền hiện hành và Q+delta≥R. Giữ workflow chờ khi thiếu nguồn/authority, không reset hoặc direct-set balance để làm test xanh. Giữ MODEVA Design System/MongoDB, kiểm thử DB/race/server quyền và UI, commit/push từng nhóm đã kiểm; dừng sau phần này. Phạm vi P09-05 là đề xuất theo backlog hiện tại, chưa tìm thấy prompt con gốc.
+
+## Lịch sử đến P09-03
+
 **P09-03 hoàn thành core catalogue/SKU và khám phá sản phẩm local (2026-12-21).** Danh mục, product draft/publish/retire, SKU, ảnh core/size guide; public search/filter/sort/keyset/detail/availability; Warehouse proposal; immutable publication policies. Giữ sáu vai trò/Next.js/TypeScript/Node.js/MongoDB và Design System. [Hướng dẫn](docs/09-development/CATALOGUE_GUIDE.md), [review](docs/project-control/REVIEW_P09_03.md).
 
 Runtime mới: /san-pham, /san-pham/[productId], /van-hanh/san-pham, /thong-tin và /thong-tin/[policyKey].22route-method pairs mới, tổng40business routes theo scope; không112API đã hoàn thành. Dữ liệu/ảnh/giá và nguồn giả lập đều mô phỏng. Seed vẫn2mẫu/6SKU, tồn chưa có chứng từ nên unknown; không set tồn qua catalogue. Chưa commerce checkout/order/POS/payment/refund/report hoặc deploy.
