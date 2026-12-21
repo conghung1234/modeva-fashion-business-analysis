@@ -1,5 +1,17 @@
 # Kế hoạch thực hiện MODEVA
 
+**P07-05 đủ đầu ra core/review nội bộ Designed-Draft-Proposed (2026-12-21).** [Mở prototype chung](designs/prototypes/index.html), [cách mở/gallery](designs/prototypes/README.md), [17staff views vận hành](docs/07-ui-ux-design/ADMIN_OPERATIONS.md), [UI Review](docs/07-ui-ux-design/UI_REVIEW.md), [review phần này](docs/project-control/REVIEW_P07_05.md).
+
+14 Screen IDs mới SCR-018…024/031…037 +3staff views15/16/17, tổng44/44 IDs low/high/spec. Giữ Design System,27UC/31coreFR/6roles; chưa app/routes/API/MongoDB/deploy. Queue/request/order/editdrawer/pack/handoff/cancel/POS/promo/returns/refunds/COD/report-drilldown có bản mẫu offline.
+
+P07-05:63 Screen–AC links/45AC duy nhất (bổ sung42 AC chưa có điểm thiết kế); hợp4models173links/120AC có lý do Partial-UI/Deferred-server. Không120 AC Passed. RTM có80/103paths có Screen support,23Planned gồm13corepaths thiếu exact story/AC+Screen match và10non-core; mọi31coreFR có ít nhất1 Screen.15direct-BRL gaps/11FR/24OQ/FR-004 refinement/NFR010-011 Blocked giữ nguyên.
+
+Chrome thực22functional groups/170layout/272state/204role/114scenario/51hub cases,110ảnh mới; tổng4manifests/54source refs/316ảnh khớp rawGitindex.0HTTP/JS errors trong run. Form/keyboard/native drawer-dialog/focusreturn/role-field/metricfilters/unknown giữ được giới hạn. Không authzserver/race/fullWCAG/usability/UAT. Excel RTM saved/reopened kiểm103paths/39nonFR/Read_me, mọicell/formula/filter; nguồn nonFR/format/panes giữ nguyên về nghĩa.
+
+Nhóm thiết kế+RTM [7f15144](https://github.com/conghung1234/modeva-fashion-commerce/commit/7f15144b8c1b02211706e20a7cce06025ede0226) đã push riêng `main` và HEAD/remote khớp. Nhóm bàn giao README/review/tracking push sau kiểm; hash cuối xem Git log. API P06-05/06 còn Planned, cần trước gate8/code. Phần tiếp khi được giao: **P08-01 Requirement Review Gate**, không tự code/app/DB.
+
+## Lịch sử bàn giao tại P07-04
+
 **Bàn giao mới nhất P07-04 (2026-12-21):** [10 màn catalogue/kho/identity/quyền](docs/07-ui-ux-design/ADMIN_DATA.md), [workspace/72 screenshot](designs/mockups/admin-data/README.md), [field-action-schema contract](docs/07-ui-ux-design/ADMIN_DATA_CONTRACT.md), [review](docs/project-control/REVIEW_P07_04.md).30/44 low/high IDs,14 màn/staff-specific views còn lại Planned. Design System giữ nguyên, quyền riêng từng action/field/role; Admin kỹ thuật khác nghiệp vụ. A f0f09a1 push/main khớp; B README/review/tracking sau kiểm. Tiếp P07-05 vận hành/POS/promo/trả-hoàn/report còn lại và UI review theo core khi được giao. API P06-05/06/gate8 trước app/code/DB; các mục sau là snapshot lịch sử.
 
 ## Lịch sử bàn giao tại P07-03

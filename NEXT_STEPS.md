@@ -1,5 +1,21 @@
 # Điểm tiếp tục
 
+**P07-05 đủ đầu ra core/review nội bộ Designed-Draft-Proposed (2026-12-21).** [Mở prototype chung](designs/prototypes/index.html), [cách mở/gallery](designs/prototypes/README.md), [17staff views vận hành](docs/07-ui-ux-design/ADMIN_OPERATIONS.md), [UI Review](docs/07-ui-ux-design/UI_REVIEW.md), [review phần này](docs/project-control/REVIEW_P07_05.md).
+
+14 Screen IDs mới SCR-018…024/031…037 +3staff views15/16/17, tổng44/44 IDs low/high/spec. Giữ Design System,27UC/31coreFR/6roles; chưa app/routes/API/MongoDB/deploy. Queue/request/order/editdrawer/pack/handoff/cancel/POS/promo/returns/refunds/COD/report-drilldown có bản mẫu offline.
+
+P07-05:63 Screen–AC links/45AC duy nhất (bổ sung42 AC chưa có điểm thiết kế); hợp4models173links/120AC có lý do Partial-UI/Deferred-server. Không120 AC Passed. RTM có80/103paths có Screen support,23Planned gồm13corepaths thiếu exact story/AC+Screen match và10non-core; mọi31coreFR có ít nhất1 Screen.15direct-BRL gaps/11FR/24OQ/FR-004 refinement/NFR010-011 Blocked giữ nguyên.
+
+Chrome thực22functional groups/170layout/272state/204role/114scenario/51hub cases,110ảnh mới; tổng4manifests/54source refs/316ảnh khớp rawGitindex.0HTTP/JS errors trong run. Form/keyboard/native drawer-dialog/focusreturn/role-field/metricfilters/unknown giữ được giới hạn. Không authzserver/race/fullWCAG/usability/UAT. Excel RTM saved/reopened kiểm103paths/39nonFR/Read_me, mọicell/formula/filter; nguồn nonFR/format/panes giữ nguyên về nghĩa.
+
+Nhóm thiết kế+RTM [7f15144](https://github.com/conghung1234/modeva-fashion-commerce/commit/7f15144b8c1b02211706e20a7cce06025ede0226) đã push riêng `main` và HEAD/remote khớp. Nhóm bàn giao README/review/tracking push sau kiểm; hash cuối xem Git log. API P06-05/06 còn Planned, cần trước gate8/code. Phần tiếp khi được giao: **P08-01 Requirement Review Gate**, không tự code/app/DB.
+
+Nguồn tiếp tục: admin-operations.json → `admin_operations_pipeline.py --write-data` → Chrome `admin_operations_qa.cjs --write` → pipeline `--write`/`--check`; shared15/16/17 sections do customer_purchase_pipeline gọi staff_section để giữ một spec. `prototype_hub_pipeline.py` sinh44routes. `ui_review_pipeline.py` hợp4exact traces, `traceability_pipeline.py` giữ FR×UC×US grain và gap. Builder Excel có `--rtm-only` để không sửa catalogue. Evidence kiểm cả worktree và rawindex trước commit.
+
+> Tiếp tục P08-01 — Requirement Review Gate theo core; đánh giá đúng các đầu vào còn thiếu, ghi rõ mô phỏng, không code trước khi gate đủ điều kiện. Commit, push từng nhóm đã kiểm.
+
+## Lịch sử bàn giao tại P07-04
+
 **Bàn giao hiện hành P07-04 (2026-12-21): đủ đầu ra core/review nội bộ Designed-Draft-Proposed.** [Workspace catalogue/kho/quyền](designs/mockups/admin-data/index.html), [gallery72 ảnh/cách dùng](designs/mockups/admin-data/README.md), [wireframe](designs/wireframes/admin-data/index.html), [10 Screen Specifications](docs/07-ui-ux-design/ADMIN_DATA.md), [field-action-schema contract](docs/07-ui-ux-design/ADMIN_DATA_CONTRACT.md), [review](docs/project-control/REVIEW_P07_04.md). Mở HTML local, không cài app/account. Role picker chỉ review, chưa quyền server hoặc DB thật.
 
 Đã thiết kế SCR-025…030/038…041; cộng20 màn khách/shared có30/44 IDs low/high Designed-Draft.14 màn còn Planned: SCR-018…024/031…037; staff-specific DTO/action/fields SCR-015/016/017 chưa làm. DOC-SPEC-131…142;30 links/18 AC mới, cộng78/120 AC có điểm thiết kế có lý do, không AC Passed hoặc đủ40 stories. API/TC Planned, Implementation Not Started, Product Test Not Run.

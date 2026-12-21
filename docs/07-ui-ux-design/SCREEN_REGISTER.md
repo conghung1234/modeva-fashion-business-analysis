@@ -16,7 +16,7 @@ Screen↔FR/UC là **phân bổ thiết kế Proposed**, không bằng chứng t
 
 - Permission: mỗi action kiểm role/capability/object/field/mốc/version/policy ở server. Ô C là có điều kiện, thiếu thì deny/chờ; không đổi role client hoặc coi link/ẩn menu là guard. Roles của screen chỉ là actor có ít nhất một action; mỗi actor chỉ được nhóm action có grant của mình, không lấy hợp tất cả quyền trên màn. Admin technical không tự business approval; ORD là subset Sales Staff, không role thứ7.
 - Data: DTO tối thiểu theo scope, đơn/giao/nguồn tiền/posting/việc chờ tách; snapshot cũ không bị profile/catalogue đổi. Queryfail/missing/unknown khác Empty/0.
-- Responsive/accessibility: dùng [Design System](../../designs/design-system/DESIGN_SYSTEM.md); tiếng Việt/VNĐ, label/hint/error có liên kết, focus/keyboard/44px target theo thiết kế, reflow320px và bảng cuộn có tên. Đây là tiêu chí bàn giao, không full WCAG/UX Passed cho màn chưa dựng.
+- Responsive/accessibility: dùng [Design System](../../designs/design-system/DESIGN_SYSTEM.md); tiếng Việt/VNĐ, label/hint/error có liên kết, focus/keyboard/44px target theo thiết kế, reflow320px và bảng cuộn có tên. Đây là tiêu chí bàn giao, không full WCAG hoặc UX acceptance Passed.
 - Loading/Empty/Error/Permission/Conflict/Pending đều được xét ở mức register. Trạng thái không áp dụng cho loại screen phải giải thích, không gắn Empty cho commit chưa rõ. Input an toàn được giữ khi hợp lý; credential không log/URL/export. Không toast thành công khi nguồn chưa đủ.
 - Button labels là dự kiến. Action codes ở bảng là authority gate, không endpoint; nút tra kết quả chỉ đọc/đối soát intent gốc, không submit mutation mới. Next là điểm có thể điều hướng theo ngữ cảnh/quyền, không cascade tự động.
 

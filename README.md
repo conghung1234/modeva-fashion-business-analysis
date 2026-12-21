@@ -15,7 +15,7 @@ These are proposed outcomes, **not measured business improvements**. MODEVA, sta
 
 ## Current delivery
 
-**Completed internal documentation: Phase 1–3, P04-01…07, P05-01…04 and P06-01…04 within the prioritized core scope. P07-01 Design System and P07-02…04 wireframes/mockups are available as Draft-Proposed: customer journeys plus catalogue, inventory, staff and scoped access. The proposed stack is one Next.js application with MongoDB. Application implementation has not started. There is no deployed website yet.**
+**Completed internal documentation: Phase 1–3, P04-01…07, P05-01…04 and P06-01…04 within the prioritized core scope. P07-01 Design System and P07-02…05 provide44 core Screen IDs in low/high fidelity as Draft-Proposed, including customer purchases, POS, operations, inventory, promotions, returns/refunds, reports and scoped access. The proposed stack is one Next.js application with MongoDB. Application implementation has not started. There is no deployed website yet.**
 
 | Area | Available evidence |
 |---|---|
@@ -32,7 +32,7 @@ These are proposed outcomes, **not measured business improvements**. MODEVA, sta
 | Reporting and rule review | [10 metrics/grain/period/as-of/coverage and2 simulated snapshots](docs/05-business-rules/REPORTING_METRICS.md), [38-rule review/design handoff](docs/05-business-rules/BUSINESS_RULES_REVIEW.md); no live database reporting yet |
 | Core system design | [Architecture/components/deployment](docs/06-system-design/SYSTEM_ARCHITECTURE.md), [context](diagrams/architecture/core-context.svg), [balanced DFD Level 0/1](diagrams/dfd/README.md); editable JSON/Mermaid and SVG/PNG, no running application |
 | MongoDB data design | [Embedding/references/keys/indexes/transaction guards](docs/06-system-design/DATABASE_DESIGN.md), [field dictionary](docs/06-system-design/DATA_DICTIONARY.md), [4 ERD views](diagrams/erd/README.md), [Class Diagram](diagrams/uml/classes.svg) and [CRUD refinement](docs/04-requirements-specification/CRUD_MATRIX.md); design only, no database execution |
-| UX and screen design | [Design System](designs/design-system/README.md), [44 proposed Screen IDs](docs/07-ui-ux-design/SCREEN_REGISTER.md);30 screens in low/high fidelity across [discovery/accounts](docs/07-ui-ux-design/CUSTOMER_DISCOVERY.md), [purchase/orders](docs/07-ui-ux-design/CUSTOMER_PURCHASE.md) and [catalogue/inventory/access](docs/07-ui-ux-design/ADMIN_DATA.md), editable offline HTML and206 browser screenshots;14 screens and remaining staff-specific views are Planned |
+| UX and screen design | [Open the offline prototype hub](designs/prototypes/README.md):44 Screen IDs in low/high fidelity,3 shared staff refinements,316 browser screenshots and [UI review /120 AC design touchpoints](docs/07-ui-ux-design/UI_REVIEW.md). These are design artifacts, not implemented functionality or accepted AC |
 | Review evidence | Source/coverage/link checks and internal review reports; product tests and UAT remain Not Run |
 | Core interactions | [27 Activity–Sequence pairs](diagrams/uml/functions/README.md), [10 detailed Sequences](diagrams/uml/sequences/README.md), [State design](docs/06-system-design/STATE_DESIGN.md), [Sitemap/Screen Flow/Navigation Flow](docs/06-system-design/NAVIGATION_DESIGN.md); payment/reporting/receiving included; every Activity has exactly1 final in System; [P06-04 review](docs/project-control/REVIEW_P06_04.md) |
 
@@ -47,12 +47,20 @@ Requirements remain Proposed/Needs clarification; 24 open questions are tracked.
 5. [27 use cases](docs/04-requirements-specification/use-cases/README.md), [editable diagram source](diagrams/uml/use-cases.puml) and [diagram notes](diagrams/uml/README.md): actors, main/alternative/exception flows and draft Gherkin criteria.
 6. [Permission matrix](docs/04-requirements-specification/ROLE_PERMISSION_MATRIX.md), [system architecture](docs/06-system-design/SYSTEM_ARCHITECTURE.md), [MongoDB design](docs/06-system-design/DATABASE_DESIGN.md) and [P06-02 review](docs/project-control/REVIEW_P06_02.md): scope, limitations and checks actually run.
 
-The [core UI handoff](docs/04-requirements-specification/REQUIREMENT_VALIDATION.md#web-design-handoff) proposes a light fashion storefront, explicit size/color choices, clear checkout, separate order/payment/delivery information and distinct operations/Admin areas. Three simulated walkthroughs can support a future prototype presentation. There is no interactive web demo yet; policy/state decisions and trace gaps remain visible.
+The [core UI handoff](docs/04-requirements-specification/REQUIREMENT_VALIDATION.md#web-design-handoff) proposes a light fashion storefront, explicit size/color choices, clear checkout, separate order/payment/delivery information and distinct operations/Admin areas. Three simulated walkthroughs can support a future prototype presentation. An [interactive offline design prototype](designs/prototypes/README.md) is available; there is no deployed application yet; policy/state decisions and trace gaps remain visible.
 
 [View the Use Case Diagram](diagrams/uml/use-cases.svg) · [PNG](diagrams/uml/use-cases.png)
 
 
 Additional UML examples requested after P04-03: [checkout activity](diagrams/uml/activity/README.md) with two swimlanes and every stop/final in System, and [receipt-history sequence](diagrams/uml/sequence/README.md) with one Manager actor plus two Boundary, one Control and one Entity. The main Use Case Diagram is now a full-scope overview with Planned goals; [the original13-UC detail](diagrams/uml/use-cases-details.svg) remains available. [Diagram review and limits](docs/project-control/REVIEW_UML_STYLES.md). The operational UC specifications were added in P04-04; Phase6 is not complete.
+
+## Open the complete core prototype
+
+Clone this repository and open **`designs/prototypes/index.html`** in Chrome. No installation, account or server is needed. The hub browses all44 Screen IDs, six design-review actors and both fidelity levels. GitHub displays source/screenshots; it does not run these local HTML prototypes as a live website.
+
+![MODEVA POS design — simulated cash sale](designs/mockups/admin-operations/previews/SCR-023-1440.png)
+
+[P07-05 operations/POS, promotion, return/refund and report gallery](designs/mockups/admin-operations/README.md) adds14 Screen IDs and3 staff views. Try cash tender/change, a controlled edit drawer, source-preserving delivery disputes, separate refund request/approval/MOCK execution, and reporting snapshots with period/as-of/coverage and source drilldown. Role switching demonstrates UI projections; real server authorization is still unimplemented. [UI review](docs/07-ui-ux-design/UI_REVIEW.md) records exact partial design trace and remaining gaps. All data is simulated; there are no database queries, real transactions or deployment.
 
 ## Storefront and account design preview
 
@@ -113,6 +121,6 @@ This is an implementation direction, not an installed stack or deployment claim.
 
 `docs/` holds business/specification/review materials; `diagrams/` holds editable models and previews; `scripts/` contains documentation generation/validation tools, **not the MODEVA application**. Edit source CSV/JSON and regenerate views; instructions are linked from each register/review. All previous source/interview content remains available in Git.
 
-Next part, when requested: **P07-05 remaining operations/POS, promotions, returns/refunds and reports UI, then the scoped UI review**, reusing allocated Screen IDs and the Design System. Deferred full-scope features remain explicit. P06-05/06 API contracts are still Planned and required before the requirement/code gate; Phase6 is not fully complete. Checked groups are committed and pushed separately.
+Next part, when requested: **P08-01 Requirement Review Gate**. P07-05 core design is available for review; deferred full-scope features remain explicit. P06-05/06 API contracts are still Planned and required before the gate can authorize application code. Checked groups are committed and pushed separately.
 
 To reach core web design sooner, detailed UCs for wishlist, supplier/purchasing, stock alerts, product reviews and automatic notifications are deferred explicitly. Their five source requirements remain in the catalogue/SRS/FRD; no feature or release decision was deleted. P04-04 adds42 draft Gherkin scenarios (81 total), not executed product tests.

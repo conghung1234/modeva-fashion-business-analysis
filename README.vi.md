@@ -13,9 +13,17 @@ Dự án **mô phỏng phục vụ học tập và portfolio Developer Intern + 
 
 Đây là mục tiêu đề xuất, **chưa phải hiệu quả kinh doanh đã đo**. Cửa hàng, stakeholder, phỏng vấn, khảo sát và tình huống đều giả lập; không sử dụng dữ liệu khách hàng, tiền hoặc giao hàng thật.
 
+## Mở prototype core
+
+Clone repo, mở **`designs/prototypes/index.html`** trong Chrome. Không cài package, account hoặc server. Chọn44màn,6vai trò xem mẫu và low/high fidelity; có thể mở màn riêng. GitHub chỉ xem source/ảnh, chưa website live.
+
+![MODEVA POS / dữ liệu mô phỏng](designs/mockups/admin-operations/previews/SCR-023-1440.png)
+
+[P07-05/gallery](designs/mockups/admin-operations/README.md) bổ sung14 màn và3 staff views: queue/yêu cầu/đơn/sửa/soạn/giao/hủy, POS tiền thối, mã core, trả–hoàn tách bước, COD và báo cáo có kỳ/as-of/coverage/drilldown. [Review UI](docs/07-ui-ux-design/UI_REVIEW.md) giữ rõ partial trace và gap. Role picker không cấp quyền server; không API/MongoDB/query báo cáo/thu-hoàn thật. Toàn bộ dữ liệu mô phỏng.
+
 ## Đã làm đến đâu?
 
-**Đã hoàn thành đầu ra và review nội bộ Phase 1–3, P04-01…07, P05-01…04 và P06-01…04 theo core ưu tiên. Có P07-01 Design System và P07-02…04 wireframe/mockup Draft-Proposed: phía khách cùng danh mục, kho, nhân viên và phân quyền theo phạm vi. Stack đề xuất là một ứng dụng Next.js với MongoDB. Chưa lập trình ứng dụng, chưa có website được deploy.**
+**Đã hoàn thành đầu ra và review nội bộ Phase 1–3, P04-01…07, P05-01…04 và P06-01…04 theo core ưu tiên. Có P07-01 Design System và P07-02…05 có44 Screen IDs low/high Draft-Proposed, gồm mua hàng, vận hành/POS, kho, khuyến mãi, trả–hoàn, báo cáo và phân quyền theo phạm vi. Stack đề xuất là một ứng dụng Next.js với MongoDB. Chưa lập trình ứng dụng, chưa có website được deploy.**
 
 | Nhóm | Đầu ra hiện có |
 |---|---|
@@ -32,7 +40,7 @@ Dự án **mô phỏng phục vụ học tập và portfolio Developer Intern + 
 | Báo cáo và review rules | [10 chỉ số/grain/kỳ/as-of/coverage và2 snapshot mô phỏng](docs/05-business-rules/REPORTING_METRICS.md), [review38 rules/điểm bàn giao thiết kế](docs/05-business-rules/BUSINESS_RULES_REVIEW.md); chưa báo cáo chạy từ database |
 | Thiết kế hệ thống core | [Kiến trúc/component/deployment](docs/06-system-design/SYSTEM_ARCHITECTURE.md), [context](diagrams/architecture/core-context.svg), [DFD Level0/1 cân bằng](diagrams/dfd/README.md); nguồn JSON/Mermaid và SVG/PNG, chưa ứng dụng chạy |
 | Thiết kế dữ liệu MongoDB | [Nhúng/tham chiếu/khóa/index/transaction guard](docs/06-system-design/DATABASE_DESIGN.md), [từ điển field](docs/06-system-design/DATA_DICTIONARY.md), [4 góc ERD](diagrams/erd/README.md), [Class Diagram](diagrams/uml/classes.svg), [CRUD refinement](docs/04-requirements-specification/CRUD_MATRIX.md); chỉ thiết kế, chưa chạy database |
-| UI/UX và thiết kế màn hình | [Design System](designs/design-system/README.md), [44 Screen ID Proposed](docs/07-ui-ux-design/SCREEN_REGISTER.md);30 màn low/high fidelity gồm [khám phá/tài khoản](docs/07-ui-ux-design/CUSTOMER_DISCOVERY.md), [mua hàng/đơn](docs/07-ui-ux-design/CUSTOMER_PURCHASE.md) và [danh mục/kho/quyền](docs/07-ui-ux-design/ADMIN_DATA.md), HTML chỉnh sửa/offline và206 screenshot Chrome;14 màn cùng staff-specific views còn lại Planned |
+| UX và thiết kế màn | [Prototype chung/cách mở](designs/prototypes/README.md):44 Screen IDs low/high,3 staff views dùng chung,316ảnh Chrome; [UI review/120 AC có điểm thiết kế](docs/07-ui-ux-design/UI_REVIEW.md). Chưa chức năng ứng dụng hoặc AC Passed |
 | Bằng chứng review | Kiểm nguồn, coverage, liên kết và biên bản nội bộ; test sản phẩm/UAT vẫn Not Run |
 | Tương tác core | [27 cặp Activity–Sequence](diagrams/uml/functions/README.md), [10 Sequence chi tiết](diagrams/uml/sequences/README.md), [State Design](docs/06-system-design/STATE_DESIGN.md), [Sitemap/Screen Flow/Navigation Flow](docs/06-system-design/NAVIGATION_DESIGN.md); đủ thanh toán/thống kê/nhập hàng; mỗi Activity đúng1 final ở System; [review P06-04](docs/project-control/REVIEW_P06_04.md) |
 
@@ -113,6 +121,6 @@ Server phải kiểm role/capability, ownership/phân công, field, mốc, bản
 
 `docs/` chứa hồ sơ nghiệp vụ/đặc tả/review; `diagrams/` chứa nguồn sơ đồ và hình xem; `scripts/` là công cụ tạo/kiểm tài liệu, **chưa phải ứng dụng MODEVA**. Chỉnh CSV/JSON nguồn rồi sinh lại view theo hướng dẫn trong register/review. Toàn bộ nguồn/phỏng vấn cũ được giữ trong Git.
 
-Phần tiếp theo khi được giao: **P07-05 thiết kế vận hành/POS, khuyến mãi, trả–hoàn và báo cáo còn lại, rồi review UI theo scope**, tái dùng Screen ID và Design System. Giữ rõ các phần full-scope đã hoãn. API P06-05/06 vẫn Planned, cần bổ sung trước gate yêu cầu/code; chưa hoàn tất toàn Phase6. Mỗi nhóm đã kiểm được commit/push riêng.
+Bước tiếp theo khi được giao: **P08-01 — Requirement Review Gate**. P06-05/06 API contracts còn Planned, cần hoàn thành trước khi gate cho phép code. P07-05 là thiết kế core/review nội bộ, chưa baseline hoặc ứng dụng.
 
 Để sớm tới thiết kế web core, hoãn UC chi tiết cho wishlist, NCC/đơn mua, cảnh báo tồn, review và thông báo tự động.5 FR nguồn vẫn trong catalogue/SRS/FRD, không xóa chức năng hoặc đổi release. P04-04 thêm42 scenario Gherkin dự thảo (lũy kế81), chưa phải test sản phẩm đã chạy.

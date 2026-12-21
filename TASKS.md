@@ -316,3 +316,13 @@ Bản ghi review/README/trạng thái là nhóm riêng sau hai nhóm nghiệp v�
 - [ ] P07-05 chỉ khi được giao:14 screens còn lại và staff views theo scope, POS/promo/trả-hoàn/report/UI review/prototype/RTM; chưa thực hiện.
 - [ ] Supplier/PO/alerts/full media/review/full exchange/export ngoài core giữ Deferred/Planned, không kích hoạt bằng UI.
 - [ ] API P06-05/06/gate8/app/auth/DB/seed/races/UAT/deploy chưa làm.
+
+## P07-05 — Hoàn thành thiết kế core / review nội bộ
+
+- [x]14new Screen IDs +3staff views cho queue/intake/orders/editdrawer/fulfillment/POS/cancel/promo/return/refund/reconcile/report-drilldown; reuse Design System và asset gốc.
+- [x]63partial UI links, hợp173links/120AC có lý do, không AC Passed; screen/register và44routes hub thật, API/TC Planned.
+- [x]Chrome22functional/170layout/272state/204role/114scenario/51hub checks;110ảnh mới, rawindex hash đủ4manifest/316ảnh.
+- [x]UI_REVIEW DOC-SPEC-158,14spec144…157,overview143; giữspecshared124…126, không trùng Document IDs.
+- [x]RTM Markdown/Excel:80paths có Screen support,23Planned gồm13corepaths thiếu exact mapping; saved/reopen mọicell/formula/filter, giữ nonFR nghĩa/format/panes.
+- [x]Nhóm thiết kế/trace7f15144 đã push/main khớp; cập nhật README/tiến độ/review rồi push nhóm bàn giao sau kiểm.
+- [ ]P08-01 chưa thực hiện; API P06-05/06 còn Planned, cần trước gate8/code. App/auth/MongoDB/transaction/UAT/deploy Not Run.
