@@ -1,0 +1,68 @@
+// Executes the real local checks; documentation/source checks are recorded separately by the gate.
+import fs from "node:fs";
+import path from "node:path";
+import { createHash } from "node:crypto";
+import { spawnSync, execFileSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const evidencePath = path.join(root, "docs/09-development/evidence/p09-01/validation.json");
+const browserReport = path.join(root, "test-results/foundation-e2e.json");
+const files = [];
+function walk(folder) {
+  for (const entry of fs.readdirSync(path.join(root, folder), { withFileTypes: true })) {
+    const name = `${folder}/${entry.name}`;
+    if (entry.isDirectory()) walk(name); else files.push(name);
+  }
+}
+for (const folder of ["src", "database", "tests", "public", ".github/workflows"]) walk(folder);
+files.push("package.json", "pnpm-lock.yaml", "pnpm-workspace.yaml", ".env.example", ".node-version", "next.config.ts", "postcss.config.mjs", "eslint.config.mjs", "tsconfig.json", "vitest.config.ts", "playwright.config.ts", "scripts/db-up.mjs", "scripts/foundation-validation.mjs", "docs/06-system-design/mongo-data-model.json", "designs/design-system/tokens.json");
+files.push(".gitignore", ".gitattributes");
+for (const name of ["BeVietnamPro-Regular.ttf", "BeVietnamPro-Medium.ttf", "BeVietnamPro-SemiBold.ttf", "Lora-Variable.ttf"]) files.push(`designs/design-system/assets/fonts/${name}`);
+files.sort();
+const binary = new Set([".png", ".ttf", ".jpg", ".woff", ".woff2"]);
+function hash(name) {
+  const bytes = fs.readFileSync(path.join(root, name));
+  return createHash("sha256").update(binary.has(path.extname(name)) ? bytes : bytes.toString("utf8").replaceAll("\r\n", "\n")).digest("hex");
+}
+const screenshots = ["home-390.png", "home-1440.png", "status-ready.png", "status-unavailable.png"].map((name) => `docs/09-development/evidence/p09-01/${name}`);
+
+if (process.argv.includes("--check")) {
+  const evidence = JSON.parse(fs.readFileSync(evidencePath, "utf8"));
+  if (evidence.result !== "Passed" || evidence.runs.some((run) => run.exitCode !== 0)) throw new Error("FOUNDATION_CHECKS_NOT_PASSED");
+  const current = Object.fromEntries(files.map((name) => [name, hash(name)]));
+  if (JSON.stringify(evidence.sourceSha256) !== JSON.stringify(current)) throw new Error("STALE_FOUNDATION_SOURCE_EVIDENCE");
+  for (const name of screenshots) if (hash(name) !== evidence.screenshotSha256[name]) throw new Error("STALE_FOUNDATION_SCREENSHOT");
+  console.log(`Passed foundation source/screenshot freshness: ${files.length} sources, four actual browser screenshots. No additional product tests run.`);
+} else {
+  const runs = [];
+  const cli = process.env.npm_execpath;
+  if (!cli || !fs.existsSync(cli)) throw new Error("RUN_USING_PNPM_VERIFY_FOUNDATION");
+  const isNodeCli = /\.(?:c?js|mjs)$/.test(cli);
+  for (const args of [["check"], ["test:integration"], ["build"], ["test:e2e"], ["peers", "check"], ["audit", "--prod", "--audit-level", "high"]]) {
+    const startedAt = new Date().toISOString();
+    const result = spawnSync(isNodeCli ? process.execPath : cli, isNodeCli ? [cli, ...args] : args, { cwd: root, encoding: "utf8", windowsHide: true, maxBuffer: 10 * 1024 * 1024 });
+    const output = `${result.stdout || ""}${result.stderr || ""}`.replace(/\x1b\[[0-9;]*m/g, "");
+    process.stdout.write(output);
+    if (result.error || result.status !== 0) throw new Error(`FOUNDATION_CHECK_FAILED: pnpm ${args.join(" ")}; no Passed evidence published`);
+    runs.push({ command: `pnpm ${args.join(" ")}`, startedAt, finishedAt: new Date().toISOString(), exitCode: 0, result: "Passed", output });
+  }
+  const report = JSON.parse(fs.readFileSync(browserReport, "utf8"));
+  if (report.stats.expected !== 4 || report.stats.unexpected || report.stats.skipped || report.stats.flaky) throw new Error("BROWSER_CASES_NOT_ALL_PASSED");
+  const unitTests = Number(runs.find((run) => run.command === "pnpm check").output.match(/\bTests\s+(\d+)\s+passed/)?.[1]);
+  const mongoIntegrationTests = Number(runs.find((run) => run.command === "pnpm test:integration").output.match(/\bTests\s+(\d+)\s+passed/)?.[1]);
+  if (!unitTests || !mongoIntegrationTests) throw new Error("MISSING_EXECUTED_TEST_COUNTS");
+  const mongo = JSON.parse(execFileSync("docker", ["compose", "exec", "-T", "mongo", "mongosh", "--quiet", "--port", "27018", "--eval", "JSON.stringify({version:db.version(),setName:db.hello().setName})"], { cwd: root, encoding: "utf8" }).trim());
+  const evidence = {
+    part: "P09-01", result: "Passed", businessData: "Simulated", createdAt: new Date().toISOString(),
+    scope: "Application foundation only. Not commerce/auth/RBAC/UAT/load/restore/deployment acceptance.",
+    runtime: { node: process.version, platform: process.platform, browser: process.env.CI ? "Playwright Chromium" : "Installed Chrome", mongo },
+    baseCommit: execFileSync("git", ["rev-parse", "HEAD"], { cwd: root, encoding: "utf8" }).trim(),
+    unitTests, mongoIntegrationTests, browserTests: report.stats.expected,
+    runs, hashPolicy: "Text normalized to LF, binary raw; environment secrets/build outputs excluded",
+    sourceSha256: Object.fromEntries(files.map((name) => [name, hash(name)])),
+    screenshotSha256: Object.fromEntries(screenshots.map((name) => [name, hash(name)])),
+  };
+  fs.writeFileSync(evidencePath, `${JSON.stringify(evidence, null, 2)}\n`);
+  console.log(`Saved actual foundation run receipts and ${files.length} source hashes.`);
+}

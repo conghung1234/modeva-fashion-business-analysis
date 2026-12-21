@@ -32,6 +32,7 @@ test("desktop and mobile layout preserve the design system", async ({ page }) =>
     await page.goto("/");
     await expect(page.getByRole("heading", { name: "Sơ mi linen phom thoải mái" })).toBeVisible();
     await page.evaluate(() => document.fonts.ready);
+    await expect.poll(() => page.locator("img").evaluateAll((images) => images.every((image) => image instanceof HTMLImageElement && image.complete && image.naturalWidth > 0))).toBe(true);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
     if (width === 390 || width === 1440) await page.screenshot({ path: `docs/09-development/evidence/p09-01/home-${width}.png`, fullPage: true });
   }

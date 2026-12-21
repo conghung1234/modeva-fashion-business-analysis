@@ -31,4 +31,5 @@ Thumbs.db
 .vscode/
 tmp/
 *.tsbuildinfo
+next-env.d.ts
 .pnpm-store/

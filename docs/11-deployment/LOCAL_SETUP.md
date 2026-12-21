@@ -50,6 +50,10 @@ pnpm start
 
 pnpm check chạy lint/typecheck/17unit tests. Integration dùng MongoDB thật trong namespace modeva_test_ ngẫu nhiên, chỉ xóa database test do run tự tạo. Browser test dùng Chrome đã cài, tự mở server production tại3100; phải build trước và để trống3100. Tắt server pnpm start nếu đang dùng3100 trước khi chạy suite.
 
+Typecheck tự chạy next typegen trước tsc nên checkout mới không cần có sẵn .next. next-env.d.ts và .next là generated/ignored, không sửa hoặc commit các file này.
+
+Có thể chạy `pnpm verify:foundation` để thực hiện toàn bộ các kiểm nền tảng, kiểm peer/dependency audit và ghi receipts/hash/screenshot tại docs/09-development/evidence/p09-01/validation.json. `pnpm verify:evidence` chỉ đối chiếu freshness, không chạy lại tests. CI dùng cùng lệnh với Playwright Chromium trên Ubuntu; trạng thái GitHub Actions cần xem run thực, không suy Passed từ file workflow.
+
 **E2E có ca tắt/bật chính container MongoDB demo** để kiểm503, không fallback dữ liệu và phục hồi; chỉ chạy lúc không có tác vụ demo khác đang ghi. finally khởi động lại container, không xóa volume. Ảnh kiểm nằm docs/09-development/evidence/p09-01; JSON/traces tạm nằm test-results. Không Simulated UAT hay test nghiệp vụ hoàn chỉnh.
 
 Health live chỉ kiểm process; ready200 khi replica set/receipt/checksum và24collections có mặt. DB lỗi trả503, không lộ URI/credentials. Migration absent/sai version cần setup; seed chưa có cho trạng thái empty. Health không chứng minh mọi validator/index hoặc business workflow đúng — db:verify kiểm schema/index/seed riêng.
