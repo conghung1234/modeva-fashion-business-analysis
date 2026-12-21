@@ -777,7 +777,7 @@ Data Dictionary/CRUD/permission chi tiết thuộc cùng P04-02, được bàn g
 
 | Chiều kiểm dự kiến, chưa AC/TC | Expected quan sát được khi có sản phẩm |
 |---|---|
-| Positive | Nhận2 kiểm1 đạt1 lỗi chỉ phần đạt có thể H→Q qua011. |
+| Positive | Nhận2 kiểm1 đạt1 lỗi; chỉ phần đạt có thể chuyển H→Q bằng tác động kiểm đạt có nguồn, tách nhận vật lý và hoàn tiền. |
 | Negative | Không có quyền hoặc case người khác không được lộ/sửa. |
 | Boundary / uncertain | Hết size/khách chưa chọn giữ việc chờ, không tự đóng case hay xóa yêu cầu từ chối. |
 

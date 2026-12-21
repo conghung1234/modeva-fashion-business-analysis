@@ -1005,7 +1005,7 @@
         "Hàng lỗi có thể đủ điều kiện hoàn nhưng chưa bán lại; không buộc mọi món đạt mới xét case."
       ],
       "verification": {
-        "positive": "Nhận2 kiểm1 đạt1 lỗi chỉ phần đạt có thể H→Q qua011.",
+        "positive": "Nhận2 kiểm1 đạt1 lỗi; chỉ phần đạt có thể chuyển H→Q bằng tác động kiểm đạt có nguồn, tách nhận vật lý và hoàn tiền.",
         "negative": "Không có quyền hoặc case người khác không được lộ/sửa.",
         "boundary": "Hết size/khách chưa chọn giữ việc chờ, không tự đóng case hay xóa yêu cầu từ chối."
       },

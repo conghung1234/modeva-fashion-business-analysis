@@ -3,7 +3,7 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-SPEC-085 |
-| Phần / trạng thái | P04-07; Draft/Proposed, mô phỏng |
+| Phần / trạng thái | Snapshot P04-07; Draft/Proposed, mô phỏng; gate hiện hành tại REQUIREMENTS_REVIEW |
 | Kết luận | Có bộ đặc tả core để tiếp tục thiết kế có điều kiện; chưa baseline/sign-off/gate8 hoặc đủ điều kiện code |
 
 ## Checklist review
@@ -64,3 +64,9 @@ Mọi màn hình tương lai cần thiết kế đủ loading, empty, validation
 | 18 Validation Checklist | Tài liệu này |
 
 Đủ loại tài liệu khác với hoàn tất toàn phạm vi: UC chi tiết5 FR ngoài core hoãn; stories chỉ core; Screen/API/TC/implementation/test chưa có. Mục tiêu100 TC thuộc phần kiểm thử sau, không gọi120 AC là120 TC hoặc Passed. Các nút kết thúc Activity vẫn ở System; Sequence giữ1 actor+2 boundary+1 control+1 entity, Use Case giữ boundary/actor theo mẫu đã chốt.
+
+## Gate hiện hành sau P07-05
+
+Các mục Screen/API/11cạnh/màu UX phía trên là snapshot P04-07. [P08-01 Requirement Review](REQUIREMENTS_REVIEW.md) là kết luận gate hiện hành: **Blocked**, chưa cho phép code. Đã có [44ScreenIDs/low-high](../07-ui-ux-design/UI_REVIEW.md), [Design System](../../designs/design-system/DESIGN_SYSTEM.md), [MongoDB model](../06-system-design/DATABASE_DESIGN.md) và [8states/12cạnh](../06-system-design/STATE_DESIGN.md). UI chưa là app/API/DB/UAT; API P06-05/06 và quyết định core còn thiếu.
+
+Gate rà68 Must Have theo tầng BR/SHR/FR/NFR/TR, phân biệt criterion/verification basis với AC story-level và test thực thi. NFR010/011 vẫn thiếu target; không đòi load/restore/UAT chạy trước khi có code. Giữ24OQ/15BRL-gap paths/13coreScreen-gap paths và các mục full scope hoãn; xem report hiện hành để biết điều kiện mở lại gate.

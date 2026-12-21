@@ -1,0 +1,331 @@
+{
+  "part": "P08-01",
+  "evidence_type": "Simulated",
+  "version": "0.1",
+  "review_date": "2026-12-21",
+  "document_id": "DOC-SPEC-159",
+  "baseline_commit": "a8db6b5fa7924438cef80eed1bcce47417a3fa68",
+  "product_test": "Not Run",
+  "customer_signoff": "Not obtained; fictional portfolio, no real customer approval",
+  "development_authorized": false,
+  "checklist": [
+    {
+      "id": "G01",
+      "item": "BRD",
+      "status": "Passed",
+      "evidence": "10 BR có owner, BO, nguồn, ranh giới,30 tình huống và cách đo; nhu cầu/giá trị giữ nhãn mô phỏng.",
+      "sources": [
+        "docs/04-requirements-specification/BRD.md",
+        "docs/04-requirements-specification/business-requirements.json"
+      ]
+    },
+    {
+      "id": "G02",
+      "item": "SRS",
+      "status": "Blocked",
+      "evidence": "41 FR/15 NFR có tiêu chí kiểm; tham số policy và NFR-010/011 chưa đủ để baseline triển khai.",
+      "sources": [
+        "docs/04-requirements-specification/SRS.md",
+        "docs/04-requirements-specification/system-requirements.json"
+      ]
+    },
+    {
+      "id": "G03",
+      "item": "AS-IS / TO-BE",
+      "status": "Passed",
+      "evidence": "15 quy trình,30 BPMN và60 preview; AS-IS thủ công khác TO-BE. Kiểm structural không thực thi workflow.",
+      "sources": [
+        "docs/03-business-process-analysis/PROCESS_REGISTER.md",
+        "diagrams/bpmn"
+      ]
+    },
+    {
+      "id": "G04",
+      "item": "Business Rules",
+      "status": "Blocked",
+      "evidence": "38 BRL phủ81 UC/Rn; còn10 đường core thiếu rule trực tiếp trong6 FR, gồm FR-004. Không suy từ cùng UC.",
+      "sources": [
+        "docs/04-requirements-specification/BUSINESS_RULES_CATALOGUE.md",
+        "docs/04-requirements-specification/RTM.md"
+      ]
+    },
+    {
+      "id": "G05",
+      "item": "Use Case / trạng thái",
+      "status": "Blocked",
+      "evidence": "27 UC/Activity–Sequence đúng mẫu;12 cạnh order còn guard/policy conditional, chưa đủ mapping executable cho POS/hủy/hoàn tất.",
+      "sources": [
+        "docs/04-requirements-specification/use-cases.json",
+        "docs/06-system-design/STATE_DESIGN.md"
+      ]
+    },
+    {
+      "id": "G06",
+      "item": "User Stories / AC",
+      "status": "Blocked",
+      "evidence": "40 stories/120 AC có ca thuận/âm/biên, nhưng Given policy/authority chưa baseline; không đổi120 AC thành120 TC.",
+      "sources": [
+        "docs/04-requirements-specification/web-core-stories.json",
+        "docs/04-requirements-specification/ACCEPTANCE_CRITERIA.md"
+      ]
+    },
+    {
+      "id": "G07",
+      "item": "Database Design",
+      "status": "Passed",
+      "evidence": "MongoDB24 collections/21 shapes/368 field definitions, snapshot/key/index/transaction/fence có thiết kế. Migration/seed/runtime tests thực hiện sau code, không đòi chạy DB trước gate.",
+      "sources": [
+        "docs/06-system-design/DATABASE_DESIGN.md",
+        "docs/06-system-design/mongo-data-model.json"
+      ]
+    },
+    {
+      "id": "G08",
+      "item": "UI/UX Design",
+      "status": "Passed",
+      "evidence": "44 Screen IDs low/high và3 staff refinements,173 partial Screen–AC links/120 AC có điểm UI. Chỉ review design; UI projection không là server RBAC.",
+      "sources": [
+        "docs/07-ui-ux-design/UI_REVIEW.md",
+        "designs/mockups/admin-operations/qa-evidence.json"
+      ]
+    },
+    {
+      "id": "G09",
+      "item": "RTM và API handoff",
+      "status": "Blocked",
+      "evidence": "RTM103 paths/39 nonFR,80 paths có Screen support;13 core paths chưa exact Screen mapping. Chưa OpenAPI/API IDs, chưa contract errors/validation/pagination/auth/idempotency.",
+      "sources": [
+        "docs/04-requirements-specification/RTM.md",
+        "scripts/traceability_pipeline.py"
+      ]
+    },
+    {
+      "id": "G10",
+      "item": "Mâu thuẫn và quyết định mở",
+      "status": "Blocked",
+      "evidence": "Snapshot SQL→MongoDB và11→12 cạnh đã có hướng nguồn hiện hành.24 OQ vẫn8partial/16Open/0Closed; không coi ví dụ UI là quyết định policy.",
+      "sources": [
+        "docs/02-requirement-elicitation/OPEN_QUESTIONS_LOG.md",
+        "docs/05-business-rules/BUSINESS_RULES_REVIEW.md"
+      ]
+    },
+    {
+      "id": "G11",
+      "item": "MVP / phạm vi phát triển",
+      "status": "Passed",
+      "evidence": "31 FR core (30 Must/1 Should),10 FR ngoài core/conditional giữ backlog; không mở dashboard/export/full exchange để lấp checklist. Chưa cam kết effort/capacity.",
+      "sources": [
+        "docs/04-requirements-specification/MVP_SCOPE.md",
+        "docs/08-product-backlog/PRODUCT_BACKLOG.md"
+      ]
+    },
+    {
+      "id": "G12",
+      "item": "Tiêu chí nghiệm thu từng Must Have",
+      "status": "Blocked",
+      "evidence": "Rà riêng68 Must:30 FR,15 NFR,10 BR,9 SHR,4 TR. Có nguồn kiểm/criteria theo tầng, không chỉ đếm story; NFR010/011 thiếu giá trị định lượng, SHR/TR còn roll-up/verification plan, chưa toàn bộ testable baseline.",
+      "sources": [
+        "docs/02-requirement-elicitation/requirements-catalogue.csv",
+        "docs/04-requirements-specification/functional-details.json",
+        "docs/04-requirements-specification/system-requirements.json"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "GATE-001",
+      "title": "Thiếu OpenAPI và contract core",
+      "priority": "P0",
+      "status": "Open",
+      "refs": [
+        "docs/06-system-design/SYSTEM_ARCHITECTURE.md",
+        "docs/06-system-design/NAVIGATION_DESIGN.md"
+      ],
+      "owner": "TECH + BA (vai trò dự án mô phỏng)",
+      "exit_criteria": "P06-05/06: OpenAPI3.x có schema/DTO tối thiểu, field bounds, errors, phân trang, action/object/field auth, version/idempotency; API ID nối đúng Screen/US/AC/FR; lint/schema và semantic review có evidence. Cần core, không NCC/PO/wishlist/review/export ngoài scope.",
+      "questions": []
+    },
+    {
+      "id": "GATE-002",
+      "title": "Policy triển khai chưa có quyết định nhất quán",
+      "priority": "P0",
+      "status": "Open",
+      "refs": [
+        "docs/05-business-rules/ORDER_STATE_RULES.md",
+        "docs/04-requirements-specification/ROLE_PERMISSION_MATRIX.md"
+      ],
+      "owner": "BA + TECH; SH-001/002 là bên quyết định giả định",
+      "exit_criteria": "Lập decision pack mô phỏng có version: commit/expiry/recovery, field×mốc×actor, C-authority/reviewer, giá/quota/rounding/phí, return window/inspection, recognition/timezone/cut-off. Chọn ranh giới hợp lý có lý do, cập nhật nguồn/AC/contract và rerun; không cần giả khách thật duyệt, không tự đóng bằng ca Given.",
+      "questions": [
+        "OQ-001",
+        "OQ-002",
+        "OQ-003",
+        "OQ-004",
+        "OQ-005",
+        "OQ-006",
+        "OQ-007",
+        "OQ-010",
+        "OQ-011",
+        "OQ-013",
+        "OQ-014",
+        "OQ-019",
+        "OQ-020"
+      ]
+    },
+    {
+      "id": "GATE-003",
+      "title": "Identity / Guest proof và field scope chưa đủ contract",
+      "priority": "P0",
+      "status": "Open",
+      "refs": [
+        "docs/06-system-design/DATABASE_DESIGN.md",
+        "docs/04-requirements-specification/access-policy.json"
+      ],
+      "owner": "TECH + BA",
+      "exit_criteria": "Chốt thiết kế thư viện auth/phiên tương thích khi tới phần API, proof Guest, liên kết khách/giỏ và quota identity, deny/revocation/DTO masks/retention; không tự gộp theo contact hoặc tự viết cơ chế mật mã. Có negative acceptance và contract, chưa đòi auth runtime test trước code.",
+      "questions": [
+        "OQ-006",
+        "OQ-018"
+      ]
+    },
+    {
+      "id": "GATE-004",
+      "title": "Các nhánh trace core chưa được giải trình đến tiêu chí cụ thể",
+      "priority": "P1",
+      "status": "Open",
+      "refs": [
+        "docs/04-requirements-specification/RTM.md",
+        "docs/07-ui-ux-design/UI_REVIEW.md"
+      ],
+      "owner": "BA + TECH",
+      "exit_criteria": "Rà10 core BRL-gap paths/6 FR và13 core Screen-gap paths. Với mỗi nhánh: bổ sung clause/mapping đúng nội dung hoặc ghi vai trò hỗ trợ/non-user-facing có căn cứ; không tạo story/screen/rule trùng để hết ô trống. FR-004 phải có rule trực tiếp cho request/link/assignment trước code. Chỉ refresh RTM/Excel nếu dataset thật đổi.",
+      "questions": []
+    },
+    {
+      "id": "GATE-005",
+      "title": "Thiếu mục tiêu đo hiệu năng và khôi phục",
+      "priority": "P1",
+      "status": "Open",
+      "refs": [
+        "docs/04-requirements-specification/system-requirements.json",
+        "docs/02-requirement-elicitation/OPEN_QUESTIONS_LOG.md"
+      ],
+      "owner": "BA + TECH + QA",
+      "exit_criteria": "Chọn target cho demo với lý do/cấu hình/dataset, pagination cap/percentile/warm-up/error-budget; xác định data/config/asset backup scope, RPO/RTO/retention/restore checks. Tất cả ghi target mô phỏng, không SLA/benchmark actual. Kết quả load/restore sẽ Not Run cho tới phần triển khai/test.",
+      "questions": [
+        "OQ-021",
+        "OQ-022"
+      ]
+    },
+    {
+      "id": "GATE-006",
+      "title": "Acceptance theo tầng chưa đủ baseline kiểm độc lập",
+      "priority": "P1",
+      "status": "Open",
+      "refs": [
+        "docs/04-requirements-specification/REQUIREMENT_VALIDATION.md",
+        "docs/04-requirements-specification/web-core-stories.json"
+      ],
+      "owner": "BA + QA",
+      "exit_criteria": "Duyệt exact FR↔criterion phù hợp (không tích chéo mọiAC/FR trong story); roll-up BR/SHR theo FR/NFR/TR con core và tiêu chí riêng củaTR. Đưa input/observable outcome và unresolved policy vào kế hoạch test. Không bắt TC/UAT phải chạy trước code; phải có basis để viết test.",
+      "questions": [
+        "OQ-002",
+        "OQ-015",
+        "OQ-016"
+      ]
+    },
+    {
+      "id": "GATE-007",
+      "title": "Cần review lại thiết kế tích hợp sau khi có contract",
+      "priority": "P1",
+      "status": "Open",
+      "refs": [
+        "docs/06-system-design/DATABASE_DESIGN.md",
+        "docs/07-ui-ux-design/UI_REVIEW.md"
+      ],
+      "owner": "TECH + BA + QA",
+      "exit_criteria": "P06-06 đối chiếu15 loại sơ đồ theo scope; kiểm API↔Mongo field/money DTO↔UI và mock intent/source/posting, Q/R/H/I, quota/refund/cancel fence. Chạy lại gate, không dùng37 source checks để suy API/DB integration đã Passed.",
+      "questions": []
+    }
+  ],
+  "question_triage": [
+    {
+      "ids": [
+        "OQ-001",
+        "OQ-002",
+        "OQ-003",
+        "OQ-004",
+        "OQ-005",
+        "OQ-006",
+        "OQ-007",
+        "OQ-010",
+        "OQ-011",
+        "OQ-013",
+        "OQ-014",
+        "OQ-017",
+        "OQ-018",
+        "OQ-019",
+        "OQ-020"
+      ],
+      "stage": "Before affected implementation",
+      "note": "Chốt phần core thành decision mô phỏng có nguồn/version; KPI/ảnh/tổ hợp full scope thuộc cùng OQ không vì thế phải được xác minh thật."
+    },
+    {
+      "ids": [
+        "OQ-021",
+        "OQ-022"
+      ],
+      "stage": "Before gate can mark Ready",
+      "note": "Thiếu acceptance target; khác kết quả load/restore vốn chạy sau triển khai."
+    },
+    {
+      "ids": [
+        "OQ-008",
+        "OQ-009",
+        "OQ-012",
+        "OQ-015",
+        "OQ-016"
+      ],
+      "stage": "Planning / later validation; preserve stated assumptions",
+      "note": "Không ép số liệu shop thật/báo giá/adoption thành điều kiện lập trình portfolio; không cam kết lợi ích/capacity hoặc UATPassed. OQ015/016 còn cần verification plan/scope decision ởGATE006."
+    },
+    {
+      "ids": [
+        "OQ-023",
+        "OQ-024"
+      ],
+      "stage": "Outside prioritized core",
+      "note": "Notification conditional/review after-core giữ hoãn, không cần triển khai để gate core hợp lệ."
+    }
+  ],
+  "fixes": [
+    {
+      "id": "FIX-GATE-01",
+      "status": "Resolved",
+      "before": "FRD FR-020 verification viết H→Q qua011, có thể bị hiểu là FR-011 POS.",
+      "after": "Ghi rõ tác động kiểm đạt có nguồn, tách nhận vật lý và hoàn tiền; chỉ làm rõ chữ, không thêm policy/FR/AC.",
+      "sources": [
+        "docs/04-requirements-specification/functional-details.json",
+        "docs/04-requirements-specification/FRD.md"
+      ]
+    },
+    {
+      "id": "FIX-GATE-02",
+      "status": "Resolved",
+      "before": "REQUIREMENT_VALIDATION snapshot P04-07 nói Screen chưa có và11 cạnh, màu UX sơ bộ.",
+      "after": "Đánh dấu rõ snapshot; dẫn gate hiện hành,44ScreenIDs/12cạnh/DesignSystem mới làm nguồn hiện hành, giữ nguyên lịch sử.",
+      "sources": [
+        "docs/04-requirements-specification/REQUIREMENT_VALIDATION.md"
+      ]
+    }
+  ],
+  "later_checks": [
+    "UI–API–MongoDB / server authz / version conflicts",
+    "Transaction rollback / concurrent last SKU and quota",
+    "Replay / commit-unknown / mock source-confirmed vs posting-unknown",
+    "Load and restore measurements using chosen targets",
+    "Clean setup / migration / seed / runbook",
+    "Usability / accessibility review / Simulated UAT / deploy"
+  ],
+  "next_instruction": "Tiếp tục P06-05 theo core: API xác thực/tài khoản/quyền, catalogue/SKU/tìm kiếm và kho; chốt các quyết định thiết kế mô phỏng cần cho contract. Sau P06-06 chạy lại P08-01; chưa làm P09-01 hoặc code ứng dụng."
+}
