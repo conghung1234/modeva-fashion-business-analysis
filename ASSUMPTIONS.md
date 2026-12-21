@@ -68,3 +68,14 @@ Các ASM-UI về bounds/identity chưa chốt ở snapshot P07 nay có [SIM-FND-
 | ASM-FND-01 | Session8h, guestcontext24h ởP06-06, loginemail normalized, password15…128 và thư viện hiện có | Quyết định contract có version, chưa auth/proof chạy hoặc chọn quyền doanh nghiệp thật; không merge bằngcontact |
 | ASM-FND-02 | Một shop dùng fence và audit index có sẵn để throttle bền vững; phân trang20/max50; qty/input bounds theoSIM-FND-1 | Không thêm Redis/collection hoặc cam kết performance; NFR010/011 vẫn cần targets phù hợp và đo sauimplementation |
 | ASM-FND-03 | C-authority từ grant/policy có nguồn; Kho chỉ ordinaryreceipt/approved adjustment, Admintechnical không mặc định nghiệp vụ | 6role/kiêm nhiệm giữ nguyên; bodyauthorityRef/owner2account không reviewer proof; bootstrap phải ghi đúng người/nguồn trong thế giới mô phỏng |
+
+## Quyết định mô phỏng cho contract P06-06
+
+[SIM-COM-1](docs/06-system-design/COMMERCE_DECISIONS.md) là overlay có version để implement demo; không đổi dữ liệu elicitation thành khảo sát thật hoặc tự đóng24OQ. Các ASM-UI/ASM-FND trước là snapshot, targets nay được định nghĩa ở mức thiết kế nhưng chưa đo.
+
+| ID | Lựa chọn cho demo | Giới hạn / cách kiểm về sau |
+|---|---|---|
+| ASM-COM-01 | Quote5phút;20SKU/qty1…99; fee delivery25k/pickup0; một mã không đi cùng product discount; rounding integer/largest remainder | Có consent và price/policy snapshot, không luật thuế/phí thật; test price/quota/stock races khi có app |
+| ASM-COM-02 | Giữ online Pending15phút/COD2h, operator xét hết hạn có nguồn; change-of-mind7×24h từ Delivered có nguồn; recognition tại Delivered phiên bảnSIM-COM-1 | Không TTL release/callback nhập kho, không trộn recognition definition lịch sử; source chưa rõ giữ nghĩa vụ |
+| ASM-COM-03 | Refund maker/checker khác người; Sales chỉ assigned/delegated, Admin không businessC mặc định; Guest context/proof riêng | Đây là contract authority; bootstrap và kiểm server sau, owner hai account không tự độc lập |
+| ASM-COM-04 | Dataset240SKU/300orders/50profiles/5staff;10clients/1000requests; p95 read800/checkout1500/report2000ms; RPO24h/RTO60phút/7dailycopies | SIM-COM-12 quy định tài nguyên/cửa sổ/cách đo; không SLA đã đạt; load/backup/restore Not Run |

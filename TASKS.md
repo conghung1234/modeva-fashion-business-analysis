@@ -1,5 +1,7 @@
 # Checklist phần hiện hành
 
+**Hiện hành: P06-06 đã hoàn thành thiết kế; tiếp review lại P08-01, chưa code app.** Các checklist phía dưới giữ trạng thái tại thời điểm bàn giao từng lượt.
+
 ## P01-01 — Hoàn thành đầu ra và review nội bộ
 
 - [x] Đọc prompt, trạng thái repository và chỉ dẫn hiện hành.
@@ -347,3 +349,13 @@ Bản ghi review/README/trạng thái là nhóm riêng sau hai nhóm nghiệp v�
 - [x] RTM Markdown/Excel23/103paths trên12FR có API support, các nhánh còn Planned; saved/reopened103paths/39nonFR/16Read_merows,mọi cell/formula/filter được so.
 - [x]27regression groups Passed; nguồn UI/permission/UML không đổi,316ảnh khớp4manifest. A3489b96 vàBcaf58a6 đãpush/mainkhớp, Cbàn giao push sau kiểm.
 - [ ] P06-06/gateP08 mới/P09/app/auth/API–MongoDB/concurrency/UAT/deploy chưa thực hiện trong lượt này.
+
+## P06-06 — Hoàn thành API giao dịch core và System Design Review
+
+- [x]12 quyết định SIM-COM-1, chốt quote/rounding/quota/expiry/state/returnwindow/refund/recognition/C-authority và targets demo có giới hạn.
+- [x]55 API giao dịch mới, giữAPI001…055; tổng110operations/194schemas/863exactlinks, không app hoặc DB execution.
+- [x]Review15loại sơ đồ,27Activity một System final/37Sequence đúngBCE; bridge44Screen IDs và field/version/mask handoff, không sửa prototype/316ảnh.
+- [x]RTM Markdown/Excel83/103paths có API support trên31FR;20Planned gồm10corepaths thiếu story. Giữ15BRL/13coreScreen trace gaps/24OQ.
+- [x]Commerce17valid/31invalid +10illustrative scenarios, foundation13/23, source/design regression và worktree/index integrity Passed; Excel saved/reopened kiểm mọi value/formula/filter.
+- [x]NhómA0fae842 vàB5d71ba3 đã push/main khớp; README/review/tracking nhómC sau kiểm.
+- [ ]Review lại P08-01 theo contract mới; chưa GateReady/P09/app/authz/DB/races/load/restore/SimulatedUAT/deploy.

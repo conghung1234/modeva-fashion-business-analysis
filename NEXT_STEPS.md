@@ -1,5 +1,23 @@
 # Điểm tiếp tục
 
+**P06-06 hoàn thành thiết kế API giao dịch core và System Design Review (2026-12-21). Chưa code ứng dụng.** [12 quyết định mô phỏng](docs/06-system-design/COMMERCE_DECISIONS.md), [OpenAPI](docs/06-system-design/api/openapi.yaml), [guide giao dịch](docs/06-system-design/TRANSACTION_API_GUIDE.md), [review 15 loại sơ đồ/44 Screen IDs](docs/06-system-design/SYSTEM_DESIGN_REVIEW.md), [review phần này](docs/project-control/REVIEW_P06_06.md).
+
+Thêm 55 API giao dịch API-056…110, giữ 55 API nền tảng; tổng 110 operations / 194 schemas / 863 exact links. Có cart/quote/checkout/request/POS/order/giao/hủy/trả/hoàn/promo/COD/report/audit và adapter mock server-only. SIM-COM-1 chốt giá/rounding/quota/expiry/state guards/returnwindow/recognition/authority/targets NFR; toàn bộ là lựa chọn mô phỏng chưa đo, không real shop approval.
+
+Giữ 24 collections / 368 fields / 6 roles, chỉ thêm 2 kind registry purchase_request/promotion; không ứng dụng/API handlers, DB connection/seed, framework dependencies hoặc deploy. UI 44 IDs / 316 ảnh giữ nguyên; review handoff đã nêu field/version/masks cần theo contract mới khi code. Activity một final ở System, Sequence một actor +2 Boundary +1 Control +1 Entity không đổi.
+
+OpenAPI/schema/trace/DTO checks Passed, commerce 17 valid /31 invalid examples và 10 tình huống số học/mô hình, foundation 13 valid /23 invalid vẫn Passed. RTM Markdown/Excel 83/103 paths có API support trên 31 FR; 20 Planned gồm 10 core paths thiếu story +10 non-core.15 BRL-gap /13 core Screen-gap paths và 24 OQ giữ thật. Các kiểm này không là API/authz/concurrency/DB/UAT/load/restore tests.
+
+Đã push riêng nhóm A [0fae842](https://github.com/conghung1234/modeva-fashion-commerce/commit/0fae842) quyết định/model và nhóm B [5d71ba3](https://github.com/conghung1234/modeva-fashion-commerce/commit/5d71ba3faff84c95e8a73e91e5c1516b6ce681bf) contract/guide/review/RTM+Excel; local/remote main khớp sau push. Nhóm C README/review/tracking push sau kiểm, hash cuối theo Git log.
+
+**Tiếp: review lại P08-01 theo inputs mới → chỉ chuyển P09 khi gate đủ điều kiện và được giao.** Gate cũ là snapshot Blocked trước API; phải cập nhật checker/inputs, rà acceptance 68 Must/trace gaps/policy overlay, không chỉ chạy checker cũ hoặc đổi Ready. Không tự thực hiện gate/P09 trong lượt này. Tiếp DOC-SPEC-166/DEC-113/CTRL-REVIEW-039/API-111 nếu có nhu cầu cấp ID thật, không tạo TC/BUG/CR giả.
+
+Nguồn tái tạo: commerce_api_pipeline.py --write; system_design_review.py --write; traceability_pipeline.py --write rồi Artifact Tool builder --rtm-only. Kiểm contract bằng check_commerce_api.py --check-evidence và check_foundation_api.py; validator dependencies chỉ trong tmp theo validation-requirements.txt. Không rerun browser hoặc sửa 316 ảnh khi UI source không đổi.
+
+> Tiếp tục P08-01 — review gate lại theo contract P06-05/P06-06, chốt disposition các gap còn lại theo core để sớm dựng web. Ghi rõ mô phỏng; chưa code ứng dụng và commit, push từng phần đã kiểm.
+
+## Lịch sử tại P06-05
+
 **P06-05 hoàn thành thiết kế API nền tảng core (2026-12-21). Chưa code ứng dụng. Gate gần nhất vẫn Blocked, cần review mới sau P06-06.** [OpenAPI](docs/06-system-design/api/openapi.yaml), [guide](docs/06-system-design/API_DESIGN_GUIDE.md), [10 quyết định mô phỏng](docs/06-system-design/FOUNDATION_DECISIONS.md), [registry/trace](docs/06-system-design/API_TRACEABILITY.md), [review](docs/project-control/REVIEW_P06_05.md).
 
 55 operations API-001…055,106 schemas,281 exact API–FR–UC–US–AC links. Auth/account/profile/address, quyền/staff, catalogue/SKU/ảnh core, search, availability/kho, chứng từ nhận/kiểm/điều chỉnh/nhận trả vật lý có contract. Không supplier/PO/media upload/full exchange hoặc API đơn/tiền/report của P06-06. Toàn bộ data/decision là mô phỏng; không endpoint chạy hoặc auth/DB thật.

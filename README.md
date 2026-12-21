@@ -15,13 +15,13 @@ These are proposed outcomes, **not measured business improvements**. MODEVA, sta
 
 ## API design and development gate
 
-**P06-05 foundation contract is available; application implementation has not started.** [OpenAPI 3.1.1](docs/06-system-design/api/openapi.yaml), [API guide](docs/06-system-design/API_DESIGN_GUIDE.md) and [simulated decisions](docs/06-system-design/FOUNDATION_DECISIONS.md) cover55 operations for accounts/access, catalogue/SKU/search and core inventory documents. Validation covers schemas, scoped DTOs and exact requirement trace; these are not running endpoints or tested server authorization.
+**P06-06 completes the core API design and System Design Review; application implementation has not started.** The [OpenAPI contract](docs/06-system-design/api/openapi.yaml) now has 110 operations: 55 foundation +55 transactional. The [commerce guide](docs/06-system-design/TRANSACTION_API_GUIDE.md) covers cart/checkout, POS, orders, fulfilment, cancellation, returns/refunds, promotions, COD and reports. [Twelve simulated decisions](docs/06-system-design/COMMERCE_DECISIONS.md) specify policy and measurable demo targets; [system review](docs/06-system-design/SYSTEM_DESIGN_REVIEW.md) links 15 diagram types and 44 Screen IDs.
 
-The [last P08-01 gate](docs/04-requirements-specification/REQUIREMENTS_REVIEW.md) was **Blocked** before these contracts existed. P06-06 transactional contracts and system review remain next, followed by a fresh gate review. No live API, MongoDB execution or deployed application is claimed.
+Schema/trace/design checks passed; these are not running endpoints or tested server authorization. [RTM](docs/04-requirements-specification/RTM.md) has API support for 83/103 paths across 31 core FR, with real gaps retained. The [last P08-01 gate](docs/04-requirements-specification/REQUIREMENTS_REVIEW.md) remains a historical **Blocked** snapshot; the next step is a fresh gate review using the new contracts. No live API, MongoDB execution or deployed application is claimed.
 
 ## Current delivery
 
-**Completed internal documentation: Phase 1–3, P04-01…07, P05-01…04 and P06-01…04 within the prioritized core scope. P07-01 Design System and P07-02…05 provide44 core Screen IDs in low/high fidelity as Draft-Proposed, including customer purchases, POS, operations, inventory, promotions, returns/refunds, reports and scoped access. The proposed stack is one Next.js application with MongoDB. Application implementation has not started. There is no deployed website yet.**
+**Completed internal documentation: Phase 1–3, P04-01…07, P05-01…04 and P06-01…06 within the prioritized core scope. P07-01 Design System and P07-02…05 provide44 core Screen IDs in low/high fidelity as Draft-Proposed, including customer purchases, POS, operations, inventory, promotions, returns/refunds, reports and scoped access. The proposed stack is one Next.js application with MongoDB. Application implementation has not started. There is no deployed website yet.**
 
 | Area | Available evidence |
 |---|---|
@@ -42,7 +42,7 @@ The [last P08-01 gate](docs/04-requirements-specification/REQUIREMENTS_REVIEW.md
 | Review evidence | Source/coverage/link checks and internal review reports; product tests and UAT remain Not Run |
 | Core interactions | [27 Activity–Sequence pairs](diagrams/uml/functions/README.md), [10 detailed Sequences](diagrams/uml/sequences/README.md), [State design](docs/06-system-design/STATE_DESIGN.md), [Sitemap/Screen Flow/Navigation Flow](docs/06-system-design/NAVIGATION_DESIGN.md); payment/reporting/receiving included; every Activity has exactly1 final in System; [P06-04 review](docs/project-control/REVIEW_P06_04.md) |
 
-Requirements remain Proposed/Needs clarification; 24 open questions are tracked. Quantitative performance/recovery targets and several business policies are not baselined. A completed document does not mean the functionality works in an application.
+Requirements remain Proposed/Needs clarification; 24 open questions are tracked. Demo performance/recovery targets and core policy choices are now versioned in SIM-COM-1; they have not been measured or approved by a real store. A completed document does not mean the functionality works in an application.
 
 ## Start here
 
@@ -58,7 +58,7 @@ The [core UI handoff](docs/04-requirements-specification/REQUIREMENT_VALIDATION.
 [View the Use Case Diagram](diagrams/uml/use-cases.svg) · [PNG](diagrams/uml/use-cases.png)
 
 
-Additional UML examples requested after P04-03: [checkout activity](diagrams/uml/activity/README.md) with two swimlanes and every stop/final in System, and [receipt-history sequence](diagrams/uml/sequence/README.md) with one Manager actor plus two Boundary, one Control and one Entity. The main Use Case Diagram is now a full-scope overview with Planned goals; [the original13-UC detail](diagrams/uml/use-cases-details.svg) remains available. [Diagram review and limits](docs/project-control/REVIEW_UML_STYLES.md). The operational UC specifications were added in P04-04; Phase6 is not complete.
+Additional UML examples requested after P04-03: [checkout activity](diagrams/uml/activity/README.md) with two swimlanes and every stop/final in System, and [receipt-history sequence](diagrams/uml/sequence/README.md) with one Manager actor plus two Boundary, one Control and one Entity. The main Use Case Diagram is now a full-scope overview with Planned goals; [the original13-UC detail](diagrams/uml/use-cases-details.svg) remains available. [Diagram review and limits](docs/project-control/REVIEW_UML_STYLES.md). The operational UC specifications were added in P04-04; The15 diagram types have now been reviewed in P06-06; application implementation remains pending.
 
 ## Open the complete core prototype
 
@@ -127,6 +127,6 @@ This is an implementation direction, not an installed stack or deployment claim.
 
 `docs/` holds business/specification/review materials; `diagrams/` holds editable models and previews; `scripts/` contains documentation generation/validation tools, **not the MODEVA application**. Edit source CSV/JSON and regenerate views; instructions are linked from each register/review. All previous source/interview content remains available in Git.
 
-Next part, when requested: **P06-06 core transactional APIs and System Design Review**, then a fresh P08-01 gate. P09-01/application code is not authorized yet. Deferred full-scope features remain in the backlog; checked groups are committed and pushed separately.
+Next part, when requested: **P08-01 gate re-review using the completed P06-05/P06-06 design contracts**. P09-01/application code is not authorized yet. Deferred full-scope features remain in the backlog; checked groups are committed and pushed separately.
 
 To reach core web design sooner, detailed UCs for wishlist, supplier/purchasing, stock alerts, product reviews and automatic notifications are deferred explicitly. Their five source requirements remain in the catalogue/SRS/FRD; no feature or release decision was deleted. P04-04 adds42 draft Gherkin scenarios (81 total), not executed product tests.

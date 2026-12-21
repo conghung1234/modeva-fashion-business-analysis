@@ -23,13 +23,13 @@ Clone repo, mở **`designs/prototypes/index.html`** trong Chrome. Không cài p
 
 ## Thiết kế API và gate trước lập trình
 
-**P06-05 đã có contract nền tảng; chưa lập trình ứng dụng.** [OpenAPI](docs/06-system-design/api/openapi.yaml), [API guide](docs/06-system-design/API_DESIGN_GUIDE.md) và [quyết định mô phỏng](docs/06-system-design/FOUNDATION_DECISIONS.md) gồm55operations cho tài khoản/quyền, catalogue/SKU/tìm kiếm và chứng từ kho core. Đã kiểm schema/DTO/trace, chưa API chạy hoặc server phân quyền đã được kiểm thử.
+**P06-06 đã hoàn thành thiết kế API core và System Design Review; chưa code ứng dụng.** [OpenAPI](docs/06-system-design/api/openapi.yaml) có 110 thao tác:55 nền tảng +55 giao dịch. [Guide giao dịch](docs/06-system-design/TRANSACTION_API_GUIDE.md) gồm giỏ/checkout, POS, đơn/giao/hủy, trả–hoàn, khuyến mãi, COD và báo cáo. [12 quyết định mô phỏng](docs/06-system-design/COMMERCE_DECISIONS.md) chốt policy/targets demo; [review thiết kế](docs/06-system-design/SYSTEM_DESIGN_REVIEW.md) nối 15 loại sơ đồ và 44 Screen IDs.
 
-[Gate P08-01 gần nhất](docs/04-requirements-specification/REQUIREMENTS_REVIEW.md) là snapshot **Blocked** trước các contract mới. Tiếp P06-06 API giao dịch/review thiết kế rồi review gate mới; chưa API/MongoDB/deploy thật.
+Đã kiểm schema/DTO/trace/thiết kế; chưa API chạy hoặc server phân quyền đã được kiểm thử. [RTM](docs/04-requirements-specification/RTM.md) có API support 83/103 paths trên 31 core FR, giữ các gap thật. [Gate gần nhất](docs/04-requirements-specification/REQUIREMENTS_REVIEW.md) vẫn là snapshot **Blocked** trước contract mới; tiếp review lại P08-01 với inputs mới. Chưa API/MongoDB/deploy thật.
 
 ## Đã làm đến đâu?
 
-**Đã hoàn thành đầu ra và review nội bộ Phase 1–3, P04-01…07, P05-01…04 và P06-01…04 theo core ưu tiên. Có P07-01 Design System và P07-02…05 có44 Screen IDs low/high Draft-Proposed, gồm mua hàng, vận hành/POS, kho, khuyến mãi, trả–hoàn, báo cáo và phân quyền theo phạm vi. Stack đề xuất là một ứng dụng Next.js với MongoDB. Chưa lập trình ứng dụng, chưa có website được deploy.**
+**Đã hoàn thành đầu ra và review nội bộ Phase 1–3, P04-01…07, P05-01…04 và P06-01…06 theo core ưu tiên. Có P07-01 Design System và P07-02…05 có44 Screen IDs low/high Draft-Proposed, gồm mua hàng, vận hành/POS, kho, khuyến mãi, trả–hoàn, báo cáo và phân quyền theo phạm vi. Stack đề xuất là một ứng dụng Next.js với MongoDB. Chưa lập trình ứng dụng, chưa có website được deploy.**
 
 | Nhóm | Đầu ra hiện có |
 |---|---|
@@ -61,12 +61,12 @@ Yêu cầu còn Proposed/Needs clarification, 24 OQ chưa đóng. Ngưỡng hi�
 5. [27 Use Case Specifications](docs/04-requirements-specification/use-cases/README.md), [nguồn UML chỉnh sửa](diagrams/uml/use-cases.puml), [hướng dẫn sơ đồ](diagrams/uml/README.md): actor, luồng chính/thay thế/ngoại lệ và Gherkin dự thảo.
 6. [Role & Permission Matrix](docs/04-requirements-specification/ROLE_PERMISSION_MATRIX.md), [kiến trúc hệ thống](docs/06-system-design/SYSTEM_ARCHITECTURE.md), [dữ liệu MongoDB](docs/06-system-design/DATABASE_DESIGN.md), [Review P06-02](docs/project-control/REVIEW_P06_02.md): phạm vi quyền, kiểm đã chạy và giới hạn.
 
-Đầu vào thiết kế tiếp theo: [hướng giao diện web core](docs/04-requirements-specification/REQUIREMENT_VALIDATION.md#web-design-handoff) đề xuất cửa hàng sáng/thoáng, chọn size/màu rõ, checkout dễ hiểu, timeline đơn tách tiền/giao và khu vận hành/Admin riêng. Có ba hành trình mô phỏng để trình bày khi có prototype; hiện chưa là demo web tương tác. Các điều kiện state/policy và khoảng trống trace vẫn được nêu rõ.
+Đầu vào thiết kế tiếp theo: [hướng giao diện web core](docs/04-requirements-specification/REQUIREMENT_VALIDATION.md#web-design-handoff) đề xuất cửa hàng sáng/thoáng, chọn size/màu rõ, checkout dễ hiểu, timeline đơn tách tiền/giao và khu vận hành/Admin riêng. Có ba hành trình mô phỏng để trình bày khi có prototype; đã có prototype tương tác offline, chưa ứng dụng web chạy thật. Các điều kiện state/policy và khoảng trống trace vẫn được nêu rõ.
 
 [Xem Use Case Diagram SVG](diagrams/uml/use-cases.svg) · [PNG](diagrams/uml/use-cases.png)
 
 
-Bổ sung UML theo mẫu người dùng sau P04-03: [Activity checkout](diagrams/uml/activity/README.md) gồm hai swimlane và toàn bộ nút dừng/kết thúc ở System; [Sequence lịch sử nhập](diagrams/uml/sequence/README.md) gồm một Quản lý + hai Boundary + một Control + một Entity. Use Case chính chuyển thành tổng quan toàn phạm vi có nhãn Planned, vẫn giữ [bản chi tiết13 UC](diagrams/uml/use-cases-details.svg). [Review và giới hạn](docs/project-control/REVIEW_UML_STYLES.md). UC vận hành đã bổ sung ở P04-04; các ví dụ UML chưa hoàn tất toàn Phase6.
+Bổ sung UML theo mẫu người dùng sau P04-03: [Activity checkout](diagrams/uml/activity/README.md) gồm hai swimlane và toàn bộ nút dừng/kết thúc ở System; [Sequence lịch sử nhập](diagrams/uml/sequence/README.md) gồm một Quản lý + hai Boundary + một Control + một Entity. Use Case chính chuyển thành tổng quan toàn phạm vi có nhãn Planned, vẫn giữ [bản chi tiết13 UC](diagrams/uml/use-cases-details.svg). [Review và giới hạn](docs/project-control/REVIEW_UML_STYLES.md). UC vận hành đã bổ sung ở P04-04; 15loại sơ đồ đã được review ởP06-06, chưa thực thi ứng dụng.
 
 ## Xem trước giao diện cửa hàng và tài khoản
 
@@ -127,6 +127,6 @@ Server phải kiểm role/capability, ownership/phân công, field, mốc, bản
 
 `docs/` chứa hồ sơ nghiệp vụ/đặc tả/review; `diagrams/` chứa nguồn sơ đồ và hình xem; `scripts/` là công cụ tạo/kiểm tài liệu, **chưa phải ứng dụng MODEVA**. Chỉnh CSV/JSON nguồn rồi sinh lại view theo hướng dẫn trong register/review. Toàn bộ nguồn/phỏng vấn cũ được giữ trong Git.
 
-Bước tiếp theo khi được giao: **P06-06 — API giao dịch core và System Design Review**, rồi chạy lại P08-01. Gate chưa Ready, không tự chuyển P09-01/code. Full-scope hoãn tiếp tục được theo dõi.
+Bước tiếp theo khi được giao: **review lại P08-01 theo contract P06-05/P06-06 đã hoàn thành**. Gate chưa Ready, không tự chuyển P09-01/code. Full-scope hoãn tiếp tục được theo dõi.
 
 Để sớm tới thiết kế web core, hoãn UC chi tiết cho wishlist, NCC/đơn mua, cảnh báo tồn, review và thông báo tự động.5 FR nguồn vẫn trong catalogue/SRS/FRD, không xóa chức năng hoặc đổi release. P04-04 thêm42 scenario Gherkin dự thảo (lũy kế81), chưa phải test sản phẩm đã chạy.
