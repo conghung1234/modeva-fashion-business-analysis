@@ -1,3 +1,19 @@
+MODEVA — CẬP NHẬT BÀN GIAO HIỆN HÀNH P09-08 — 21/12/2026
+
+P09-08 đã hoàn thành core thanh toán online mock local, chưa deploy/tiền thật. Đọc README.md, README.vi.md, NEXT_STEPS.md, PROGRESS.md và docs/09-development/PAYMENT_GUIDE.md trước tiếp tục. Bản tổng hợp P09-02 nguyên gốc bên dưới giữ làm lịch sử; phần trạng thái hiện hành này ưu tiên hơn các câu “tiếp P09-03/chưa code commerce” trong bản cũ.
+
+Đã có P09-01 nền tảng,02 tài khoản,03 catalogue,04 stock receiving,05 inventory adjustments,06 cart/quote,07 atomic checkout/Pending/own order proof,08 online mock payment. Không coi112API/44màn thiết kế là runtime hoàn chỉnh. Giữ MongoDB driver/Next/TS/Node, Design System,6roles/24collections/368fields/migration0001. Không reset dữ liệu/usage/tồn, fake reviewer hoặc Admin business bypass.
+
+P09-08: own Guest/Customer từ Pending/online_mock, server due/revision/consent/permission; durable intent trước dispatch; bearer/audience nguồn riêng server-only; receipt memo khác posting economic. Unknown/timeout giữ cùng intent, không thu mới/nhả tồn. Source confirmed/posting unknown hoặc mất no-effect/posting proof giữ null/chờ đối soát. Response unknown sau mất ACK commit new/replay giữ original operation ID/version để tra, không ID của lần gọi lại. Alias economic không cộng lặp; hai capture cùng amount vẫn hai effects; late after cancel là liability, không hồi đơn/R/tự refund. Thu mock vẫn Pending, không Confirmed/giao/recognition. GET không dispatch/expiry mutation.
+
+UI4scenario/recovery reload, sessionStorage chỉ orderId/version/scenarioKey/key. Credential/session/proof không URL/DTO/log/ảnh/source. Current account ưu tiên; staff/stale không fallback Guest. Lệnh mới pnpm payments:bootstrap (additive/no-reset, tạo server-only credential trong .env.local ignored nếu thiếu); restart dev sau bootstrap. Full verify pnpm verify:payments; freshness pnpm verify:payments-evidence. Source/bearer fixture không ship browser. Nếu mất hint, chờ nguồn/đối soát, không tạo ý định thay thế.
+
+Kết quả cuối 48unit/122Mongo/78browser, lint/typecheck/build/peers/auditprod, 183source hashes/40ảnh runtime tại docs/09-development/evidence/p09-08/validation.json. A a39971f backend/B679a8af UI/evidence/C29cb050 ACK recovery đã kiểm/push riêng. CI code C success run50810705124, đúng head_sha29cb05005bc9f10844eaf9c3c32569b7c4f15318: https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/50810705124. Receipt CI docs/09-development/evidence/p09-08/ci.json. D chỉ tài liệu/bằng chứng bàn giao; hash cuối theo Git log. Repo main push từng nhóm, giữ lịch sử/evidence cũ; verify git status/upstream trước tiếp tục.
+
+API065/066/105 payment +062 capture; tổng66non-health+2health, đa mode còn partial. Chưa staff assignment/confirmation/process/fulfillment/cancel/returns/refunds/POS/COD settlement/report/fullUAT/load/restore/deploy. P09-09 ĐỀ XUẤT tiếp nhận/phân công và xác nhận–xử lý đơn sau rà contract/conditional authorities/nguồn; không tự làm trước khi người dùng giao. Chưa tìm thấy bộ prompt con nguyên văn. ID tiếp DOC-SPEC-183/DEC-131/CTRL-REVIEW-048. Chi tiết QA và khôi phục receipt ownership/dọn riêng namespace test của lượt bị ngắt ở docs/project-control/REVIEW_P09_08.md.
+
+================ BẢN TỔNG HỢP P09-02 NGUYÊN GỐC / LỊCH SỬ ================
+
 MODEVA — FILE BÀN GIAO SANG CHAT MỚI
 Ngày tổng hợp: 21/12/2026. Trạng thái chốt: P09-02 hoàn thành core local.
 File này tổng hợp lịch sử yêu cầu, tiến độ và cách tiếp tục; không phải lệnh thực hiện toàn bộ phần còn lại trong một lượt.

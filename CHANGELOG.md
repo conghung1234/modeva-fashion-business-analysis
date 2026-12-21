@@ -2,6 +2,14 @@
 
 Lịch sử chi tiết các phần trước được giữ trong Git, PROGRESS.md và các review tương ứng. File này bắt đầu ghi từ P09-03; không dựng lại ngày phát hành hoặc kết quả chưa kiểm chứng.
 
+## P09-08 — 2026-12-21
+
+- Durable online mock payment intent trước dispatch, current owner/grants/order version/due/revision/reservation và strict request không client amount/paid/source authority.
+- Server-only bearer/audience/fixture; source receipt riêng posting, transport/economic dedup, unknown/late/extra capture cần đối soát; mất no-effect/posting proof giữ unknown/null, không thu mới.
+- UI4scenario/recovery qua reload, mất request/response, disabled storage; own financial DTO/ETag và capture lookup theo quyền gốc. Thu mock vẫn Pending, không stock/refund/fulfillment effects.
+- Passed48unit/122Mongo/78browser, lint/typecheck/build/peers/auditprod,183hashes/40ảnh; A a39971f/B679a8af/C29cb050 đã kiểm/push riêng. CI code C success run50810705124, receipt đúng SHA; D README/tracking/bàn giao.
+- Tổng66non-health+2health theo scope; staff/COD/POS/refund/fullUAT/deploy chưa triển khai. Giữ các snapshots trước.
+
 ## P09-07 — 2026-12-21
 
 - Atomic web checkout: current owner/grants/quote/consent/catalogue/policy/stock/quota; request→Pending order/revision/holds/journal/coupon/cart close/quote consume/registry/audit cùng transaction/fence.

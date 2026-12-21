@@ -55,6 +55,8 @@ Unit kiểm strict scenario/ingress. Mongo kiểm intent/effect once, same/diffe
 
 UC011/FR013/AC037–039 được hỗ trợ trong scope mock online own; không đóng toàn AC bởi ba route. Nguồn confirm/ghi sổ và unknown xử lý rõ hơn theo SIM-COM06; UI nối SCR006 vào detail own hiện có. Thêm3route-method pairs (gồm trusted internal payment mode), tổng66non-health+2health; API062/066/105 vẫn partial đa mode. Chưa staff assignment/confirm/process/fulfillment/cancel/return/refund/POS/COD/report/fullUAT/load/restore/deploy. Đề xuất P09-09 tiếp nhận/phân công và xác nhận/xử lý đơn sau rà contract; chỉ thực hiện khi được giao, chưa tìm thấy prompt con gốc.
 
-Nhóm B đã chốt verify:payments trên nguồn cuối:48unit/119Mongo/78browser, lint/typecheck/build/peers/auditprod Passed,182source hashes/40ảnh runtime. Đã rà ảnh mobile/desktop; CI mã B sẽ được chốt đúng SHA ở nhóm tài liệu bàn giao sau push.
+Snapshot nhóm B: verify:payments Passed48unit/119Mongo/78browser, lint/typecheck/build/peers/auditprod,182source hashes/40ảnh runtime. Bằng chứng/CI hiện hành theo kết quả chốt nhóm C bên dưới.
 
 Refinement C: nếu mất xác nhận commit sau khi đã lưu/đã replay intent, response unknown giữ đúng operation ID/version gốc để tra. Payment và checkout cùng quy tắc này; retry cùng hint phục hồi payment/proof đúng một lần. Kiểm thử commit thật rồi giả lập mất ACK tại caller, không phải bằng chứng failover/load ngoài thực tế. CI và số đếm chốt sau C thay cho snapshot B trên.
+
+Kết quả chốt: **48unit/122Mongo/78browser**, lint/typecheck/build/peers/auditprod Passed; 183source hashes/40ảnh runtime. [CI code C success](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/50810705124), [receipt SHA thực](evidence/p09-08/ci.json), [review047](../project-control/REVIEW_P09_08.md). A a39971f/B679a8af/C29cb050 đã kiểm/push riêng; D chỉ bàn giao.

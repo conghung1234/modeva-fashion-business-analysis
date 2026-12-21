@@ -1,6 +1,6 @@
 # MODEVA — Fashion Commerce & Store Operations
 
-**Trạng thái runtime hiện hành: P09-07 đã triển khai local; chưa deploy.** Có checkout nguyên tử từ quote đến đơn Pending/giữ SKU-quota, confirmation/own history sau tài khoản/catalogue/kho/kiểm kê/giỏ. Xem [tiến độ](PROGRESS.md) và [checkout guide](docs/09-development/CHECKOUT_GUIDE.md). Các mô tả giai đoạn thiết kế bên dưới giữ bối cảnh lúc đổi tên P06-04.
+**Trạng thái runtime hiện hành: P09-08 đã triển khai local; chưa deploy.** Có thanh toán online mock own với durable intent/nguồn/ghi sổ/unknown và recovery qua reload sau checkout/Pending. Thu mock không tự Confirmed/giao/recognition. Xem [tiến độ](PROGRESS.md) và [payment guide](docs/09-development/PAYMENT_GUIDE.md). Các mô tả giai đoạn thiết kế bên dưới giữ bối cảnh lúc đổi tên P06-04.
 
 Tên hiện hành được người dùng chọn ở P06-04: **MODEVA — Fashion Commerce & Store Operations**. Repository: [modeva-fashion-commerce](https://github.com/conghung1234/modeva-fashion-commerce). Định hướng: portfolio **Developer Intern và Business Analyst Intern**.
 

@@ -454,16 +454,18 @@ Bản ghi review/README/trạng thái là nhóm riêng sau hai nhóm nghiệp v�
 - [x] A4504046 backend đã kiểm/push riêng; cash web preview sửa POS-only.
 - [x] B0ba0760 UI/browser/evidence đã kiểm46unit/101Mongo/64browser,169hashes/34ảnh và push riêng; source/screenshot freshness Passed. CI code B0ba0760 success trên Ubuntu/Chromium (run50802990498), receipt xác minh đúng SHA.
 - [x] README/tracking/review/CI receipt bàn giao C chốt sau CI mã cuối success và document/gate/freshness checks; nhóm C chỉ tài liệu, không đổi source đã verify.
-- [ ] P09-08 online mock payment: được giao ở lượt tiếp theo; xem mục P09-08 bên dưới.
+- [x] P09-08 online mock payment đã hoàn thành core local; xem mục P09-08 bên dưới.
 
 ## P09-08 — Thanh toán online mock
 
 - [x] Đối chiếu contract/Next docs, triển khai durable intent trước dispatch, owner/current grants/If-Match/idempotency và server due/revision.
 - [x] Source receipt riêng posting, server-only adapter authority/fixture, semantic dedup, unknown/late/liability và no GET effect.
-- [ ] Chốt kiểm backend/commit A, UI/recovery/browser/full regression/commit B, CI code cuối và toàn bộ bàn giao/commit C.
+- [x] A a39971f backend/B679a8af UI/C29cb050 ACK recovery đã kiểm/push riêng: 48unit/122Mongo/78browser, 183hashes/40ảnh; full regression/peers/auditprod Passed.
+- [x] CI code C success run50810705124, đúng SHA; document/gate/freshness checks Passed, README/tracking/review/handoff D chốt.
+- [ ] P09-09 đề xuất chưa thực hiện; fullUAT/load/restore/deploy và các scope còn lại chưa xong.
 
 - [x] Nhóm A backend đã kiểm lint/typecheck/build,48unit/118Mongo Passed; commit/push riêng trước UI (hash theo Git log).
 
-- [x] Nhóm B UI/HTTP/recovery/authorization/fault/runner và bằng chứng đã kiểm48unit/119Mongo/78browser,182hashes/40ảnh. Chờ CI đúng code B sau push trước chốt README/bàn giao C.
+- [x] Nhóm B UI/HTTP/recovery/authorization/fault/runner và bằng chứng đã kiểm48unit/119Mongo/78browser,182hashes/40ảnh. CI code C 29cb050 đã success run50810705124; README/bàn giao D đã chốt.
 
-- [x] Rà sau B: sửa payment/checkout unknown commit replay giữ operation ID/version gốc, thêm3ca ACK-loss sau Mongo commit thật. Nhóm C chốt lại full verify/CI source mới; D bàn giao.
+- [x] Rà sau B: sửa payment/checkout unknown commit replay giữ operation ID/version gốc, thêm3ca ACK-loss sau Mongo commit thật. C29cb050 đã chốt full verify/CI source mới; D bàn giao.

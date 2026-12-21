@@ -30,6 +30,8 @@ Nhóm backend có unit input và Mongo tests trên namespace test tạo mới, k
 
 Nhóm backend A đã chạy lint/typecheck/build,48unit/118Mongo integration Passed (17ca payment mới), document hygiene và diff check. UI/full browser/CI chưa chốt ở nhóm A.
 
-Nhóm B đã chốt verify:payments trên nguồn cuối:48unit/119Mongo/78browser, lint/typecheck/build/peers/auditprod Passed,182source hashes/40ảnh runtime. Đã rà ảnh mobile/desktop; CI mã B sẽ được chốt đúng SHA ở nhóm tài liệu bàn giao sau push.
+Snapshot nhóm B: verify:payments Passed48unit/119Mongo/78browser, lint/typecheck/build/peers/auditprod,182source hashes/40ảnh runtime. Bằng chứng/CI hiện hành theo kết quả chốt nhóm C bên dưới.
 
 Rà sau B bổ sung tình huống mất ACK sau transaction đã commit: response unknown của replay phải giữ operation ID/version đã quan sát từ intent gốc, không ID mới cấp cho lần gọi. Đồng bộ payment và checkout recovery, không đổi nghiệp vụ hoặc phát hiệu ứng mới. Helper test commit Mongo thật rồi giả lập driver error label ở caller; có ca new intent và replay, kiểm một payment/posting/order/hold và proof phục hồi. Nhóm C chốt bằng chứng mới và CI đúng SHA C; D chỉ bàn giao, không dùng CI B thay C.
+
+C 29cb050 đã push sau verify cuối; [CI code C success](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/50810705124), [receipt đúng SHA](evidence/p09-08/ci.json). D chốt tài liệu bàn giao sau CI và document/gate/freshness checks, không đổi source đã kiểm.
