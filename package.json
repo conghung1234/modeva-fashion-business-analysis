@@ -24,6 +24,7 @@
     "verify:catalogue-evidence": "node scripts/catalogue-validation.mjs --check",
     "verify:accounts": "node scripts/accounts-validation.mjs",
     "verify:accounts-evidence": "node scripts/accounts-validation.mjs --check",
+    "stock:initialize-zero": "tsx database/initialize-stock.ts",
     "db:up": "node scripts/db-up.mjs",
     "db:stop": "docker compose stop mongo",
     "db:migrate": "tsx database/migrate.ts",

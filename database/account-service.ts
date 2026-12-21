@@ -15,7 +15,7 @@ export function staffView(u: User) {
   return { id: u._id.toHexString(), version: u.version.toString(), loginKey: u.loginKey, state: u.state, roles: activeGrants(u).map(g => g.role), authVersion: u.authVersion.toString(), identityEvidencePresent: !!u.identityEvidenceRef && !!u.personKey, credentialReady: !!u.authHandle };
 }
 export function operationView(o: Document) {
-  const result = /^(customer|user):([a-f0-9]{24})$/.exec(o.resultRef ?? "");
+  const result = /^(customer|user|product|category|sku|policy|stockDocument):([a-f0-9]{24})$/.exec(o.resultRef ?? "");
   return { id: o._id.toHexString(), version: o.version.toString(), kind: o.kind, state: o.state, resultType: result?.[1] ?? null, resultId: result?.[2] ?? null, nextAction: o.nextAction };
 }
 export async function requirePermission(db: Db, a: Actor, code: string, context: "own" | "technical" | "assigned", s?: ClientSession) {
@@ -51,15 +51,15 @@ export async function listCustomers(db: Db, a: Actor, limit: number, after?: str
   const ids = await assignedCustomerIds(db, a);
   return db.collection("customers").find({ _id: { $in: ids, ...(after ? { $gt: objectId(after) } : {}) } }).sort({ _id: 1 }).limit(limit + 1).toArray();
 }
-type WriteIntent = { action: string; target: string; key: string; expected: string | null; input: unknown; secret: string; kind: "profile" | "grant" | "catalogue" };
-type ChangeResult = { type: "customer" | "user" | "product" | "category" | "sku" | "proposal" | "policy"; id: ObjectId; view?: unknown; registryState?: "requested"; changes?: { fieldPath: string; beforeText: string | null; afterText: string | null }[] };
+type WriteIntent = { action: string; target: string; key: string; expected: string | null; input: unknown; secret: string; kind: "profile" | "grant" | "catalogue" | "stock_document" | "stock_apply" };
+type ChangeResult = { type: "customer" | "user" | "product" | "category" | "sku" | "proposal" | "policy" | "stockDocument"; id: ObjectId; view?: unknown; registryState?: "requested" | "needs_review"; nextAction?: string; changes?: { fieldPath: string; beforeText: string | null; afterText: string | null }[] };
 function canonical(value: unknown): string {
   if (Array.isArray(value)) return `[${value.map(canonical).join(",")}]`;
   if (value && typeof value === "object") return `{${Object.entries(value).sort(([a], [b]) => a.localeCompare(b)).map(([k, v]) => `${JSON.stringify(k)}:${canonical(v)}`).join(",")}}`;
   return JSON.stringify(value);
 }
 // Reauthorize in the common transaction fence before looking up a replay. Old permissions cannot replay writes.
-export async function mutate(client: MongoClient, db: Db, ref: string, intent: WriteIntent, authorize: (a: Actor, s: ClientSession) => Promise<void>, apply: (a: Actor, s: ClientSession) => Promise<ChangeResult>) {
+export async function mutate(client: MongoClient, db: Db, ref: string, intent: WriteIntent, authorize: (a: Actor, s: ClientSession) => Promise<void>, apply: (a: Actor, s: ClientSession, operationId: ObjectId) => Promise<ChangeResult>) {
   const digest = createHmac("sha256", intent.secret).update(canonical({ action: intent.action, target: intent.target, expected: intent.expected, input: intent.input })).digest("hex");
   const operationId = new ObjectId();
   try {
@@ -74,13 +74,13 @@ export async function mutate(client: MongoClient, db: Db, ref: string, intent: W
         requireCondition(saved.digest === digest, 409, "IDEMPOTENCY_CONFLICT");
         return { operation: operationView(old), view: saved.view, replay: true, unknown: false };
       }
-      const result = await apply(actor, s);
+      const result = await apply(actor, s, operationId);
       const operation = { ...record("SIM-P09-02:operation", actor.user._id, operationId), scopeKey, kind: intent.kind, intentKey: intent.key,
-        inputSnapshot: JSON.stringify({ action: intent.action, target: intent.target, digest, view: result.view ?? null }), orderId: null, returnCaseId: null, state: result.registryState ?? "succeeded", assignedTo: null, nextAction: "", approval: null,
+        inputSnapshot: JSON.stringify({ action: intent.action, target: intent.target, digest, view: result.view ?? null }), orderId: null, returnCaseId: null, state: result.registryState ?? "succeeded", assignedTo: null, nextAction: result.nextAction ?? "", approval: null,
         evidenceRefs: ["SIM-FND-1"], handoffAssessment: "not_applicable", stopResult: "not_applicable", reconcileLines: [], resultRef: `${result.type}:${result.id.toHexString()}` };
       await db.collection("operations").insertOne(operation, { session: s });
       const reason = intent.input && typeof intent.input === "object" && "reason" in intent.input && typeof intent.input.reason === "string" ? intent.input.reason : intent.action;
-      await audit(db, intent.action, result.type, result.id.toHexString(), actor.user._id, s, operationId, "applied", { reason, changes: result.changes ?? [{ fieldPath: "version", beforeText: intent.expected, afterText: result.view && typeof result.view === "object" && "version" in result.view ? String(result.view.version) : "created_or_changed" }] });
+      await audit(db, intent.action, result.type, result.id.toHexString(), actor.user._id, s, operationId, result.registryState === "needs_review" ? "allowed" : "applied", { reason, changes: result.changes ?? [{ fieldPath: "version", beforeText: intent.expected, afterText: result.view && typeof result.view === "object" && "version" in result.view ? String(result.view.version) : "created_or_changed" }] });
       return { operation: operationView(operation), view: result.view, replay: false, unknown: false };
     }, { readConcern: { level: "snapshot" }, writeConcern: { w: "majority" } }));
   } catch (error) {
