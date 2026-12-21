@@ -1,0 +1,388 @@
+MODEVA — FILE BÀN GIAO SANG CHAT MỚI
+Ngày tổng hợp: 21/12/2026. Trạng thái chốt: P09-02 hoàn thành core local.
+File này tổng hợp lịch sử yêu cầu, tiến độ và cách tiếp tục; không phải lệnh thực hiện toàn bộ phần còn lại trong một lượt.
+
+======================================================================
+1. ĐỌC NHANH: DỰ ÁN ĐANG LÀM GÌ?
+======================================================================
+
+Tên hiện hành: MODEVA — Fashion Commerce & Store Operations.
+Repository: modeva-fashion-commerce.
+GitHub: https://github.com/conghung1234/modeva-fashion-commerce
+Workspace Windows: D:\web\modeva-fashion-commerce
+Shell: PowerShell. Nhánh đang dùng: main.
+
+Mục tiêu: portfolio cá nhân ứng tuyển CẢ Developer Intern và Business Analyst Intern. Đây là cửa hàng thời trang Việt Nam mô phỏng, bán online và tại quầy, quản lý hàng theo SKU/size/màu, dùng chung tồn kho, có đơn hàng, thanh toán mock, vận hành kho, khuyến mãi, trả–hoàn và báo cáo.
+
+Người dùng muốn nhanh có website đẹp, dễ sử dụng, có nghiệp vụ thực sự để tự demo và giải thích khi phỏng vấn. Đã làm nhiều tài liệu BA/thiết kế; hiện chuyển sang lập trình web, không quay lại viết lại toàn bộ tài liệu hoặc đổi stack.
+
+Đã hoàn thành 39 phần có mã riêng: P01-01…P09-02 theo danh sách ở mục3. Trong đó P01…P08 chủ yếu là đầu ra phân tích/thiết kế/review; web chạy thật hiện hoàn thành P09-01 và P09-02. Không được suy rằng toàn bộ website đã hoàn thành vì có44màn mockup hoặc112API trong OpenAPI.
+
+Phần tiếp theo được ghi trong NEXT_STEPS.md: P09-03, chỉ thực hiện khi người dùng giao tiếp. Trong lượt tạo file này chỉ tổng hợp bàn giao, không triển khai P09-03.
+
+======================================================================
+2. CÁC YÊU CẦU NGƯỜI DÙNG ĐÃ CHỐT — ƯU TIÊN HƠN PROMPT CŨ
+======================================================================
+
+2.1. Cách làm và tốc độ
+- Chia dự án thành từng phần/prompt; không làm hết dự án trong một lượt.
+- Đi theo trình tự/phụ thuộc đã chia. Mỗi phần có kiểm tra, cập nhật trạng thái, bàn giao rõ.
+- Người dùng nhiều lần yêu cầu đẩy nhanh; tài liệu viết gọn, tập trung web core, hoãn việc không cần thiết để sớm có giao diện và chức năng demo.
+- Không tự bỏ nghiệp vụ core hoặc dùng nút giả để báo hoàn thành. Dữ liệu DB và tác động nghiệp vụ phải thật trong môi trường mô phỏng.
+- Chủ động thực hiện phần đã được giao, không liên tục hỏi xác nhận cho việc đã được cho phép.
+
+2.2. GitHub
+- Người dùng đã cho phép assistant tự commit và push những phần đã hoàn thành/kiểm tra, không cần hỏi lại từng lần.
+- Push từng nhóm hoàn thành ngay; không chờ xong cả phase hoặc toàn dự án mới push.
+- Giữ lịch sử Git, không force-push/rewrite hoặc xóa dữ liệu người dùng để làm test xanh.
+- README phải rõ project làm gì, đã làm tới đâu, cách chạy/demo. Có README.md và README.vi.md.
+- Luôn kiểm git status trước khi sửa, không gom thay đổi không rõ nguồn vào commit.
+- Secret, mật khẩu, token, .env.local, .credentials tuyệt đối không công bố.
+
+2.3. Dữ liệu và nội dung phỏng vấn
+- Dữ liệu/tình huống phải sát thực tế và giải thích được; ghi rõ MÔ PHỎNG.
+- Không gọi transcript/khảo sát là phỏng vấn hoặc khảo sát doanh nghiệp thật. Không bịa phê duyệt, KPI đạt được, doanh thu tăng hoặc trải nghiệm làm việc thật.
+- Có một giai đoạn người dùng yêu cầu giữ riêng/xóa nội dung phỏng vấn. Sau đó người dùng đã đổi lại: “không bỏ những đoạn phỏng vấn, trả lại như ban đầu đã prompt”, rồi yêu cầu giữ đầy đủ nội dung prompt ban đầu.
+- Chỉ dẫn HIỆN HÀNH là giữ đầy đủ nguồn/câu hỏi/transcript mô phỏng; các hạn chế công bố phỏng vấn trước đó là lịch sử đã được thay thế (DEC-027). Không tự xóa hoặc chuyển riêng trở lại.
+- Thư mục D:\web\modeva-private-notes chứa bản riêng/lịch sử cũ, không phải nguồn trạng thái hiện hành và không được tự upload toàn bộ.
+
+2.4. Nhận diện và công nghệ
+- Người dùng đồng ý tên MODEVA — Fashion Commerce & Store Operations và repo modeva-fashion-commerce; đã đổi nhận diện repo/project.
+- Mục tiêu hiện tại là Dev Intern + BA Intern, không còn chỉ BA như bản gốc.
+- Người dùng chọn MongoDB, dùng đơn giản. MongoDB thay PostgreSQL/Prisma trong template gốc.
+- Hiện dùng Next.js +TypeScript, Node.js cho server/API, MongoDB driver. Không có NestJS service riêng; không tự chuyển sang NestJS.
+- Giữ Design System đã có; giao diện đẹp, dễ dùng, thuận tiện trình bày/demo. Không đưa thuật ngữ triển khai rối rắm vào luồng người dùng khi không cần.
+- Vercel +MongoDB Atlas là phương án hosting dự kiến, CHƯA deploy. Không bịa URL website online, không tự đăng ký dịch vụ trả phí.
+
+2.5. Sơ đồ — yêu cầu cụ thể phải giữ
+- Use Case theo mẫu người dùng gửi: actor ngoài khung hệ thống, use case dạng ellipse trong system boundary, quan hệ UML phù hợp nội dung bài MODEVA.
+- Activity theo mẫu PDF Activity_GuiChiSo.pdf: swimlane người dùng/hệ thống theo luồng; MỖI sơ đồ chỉ MỘT điểm kết thúc, điểm kết thúc phải nằm trong lane System.
+- Sequence theo hình mẫu: đúng MỘT actor +BỐN cột đối tượng = tổng5lifeline. Hai cột Boundary, một Control/Controller và một Entity cuối; không thêm actor/cột tùy ý.
+- Người dùng yêu cầu activity/sequence bao phủ chức năng web theo scope; bắt buộc có thanh toán, thống kê/báo cáo và nhập hàng.
+- Database diagram phải có và gắn vào project; đã làm thiết kế dữ liệu MongoDB/Class/database diagrams ở P06.
+- Giữ nguồn sơ đồ chỉnh sửa được và ảnh xem. Không vẽ lại mẫu sai chỉ vì đổi chat.
+- File mẫu gốc từng nằm tại:
+  C:\Users\PC\Documents\Zalo Received Files\Activity\Activity_GuiChiSo.pdf
+  C:\Users\PC\AppData\Local\Temp\codex-clipboard-a894ca3e-ad55-4bf4-9b22-cede31794446.png (Use Case)
+  C:\Users\PC\AppData\Local\Temp\codex-clipboard-c775a5cc-b0a5-4d63-ab35-e046a7364ff8.png (Sequence)
+  File Temp có thể hết tồn tại; ưu tiên sơ đồ đã chốt trong repository và các quy tắc trên.
+
+2.6. Vai trò
+- Đúng6vai trò: Admin, Store Manager, Sales Staff, Warehouse Staff, Customer, Guest.
+- Admin kỹ thuật khác quyền nghiệp vụ; không mặc định “Admin làm mọi việc”.
+- Quyền kiểm ở API/server, không chỉ ẩn nút. Kiểm scope, ownership/assignment, field, trạng thái, version và authority hiện hành.
+- Guest không tạo account/grant giả. ORD chỉ là subset của Sales Staff, không phải vai trò thứ7.
+- Bối cảnh shop ban đầu chủ +5nhân viên; số tài khoản demo không tự thay thế headcount nghiệp vụ. Hai account cùng người không thành hai reviewer độc lập.
+
+======================================================================
+3. DANH SÁCH 39 PROMPT/PHẦN ĐÃ LÀM
+======================================================================
+
+“Hoàn thành” dưới đây là hoàn thành đầu ra và review nội bộ của phần, theo core/phạm vi đã chốt; không có nghĩa khách hàng thật nghiệm thu hoặc mọi yêu cầu full scope đã code.
+
+PHASE1 — KHỞI TẠO (3/3 phần)
+01. P01-01: Tổng quan dự án, bài toán, mục tiêu, charter, business case, scope.
+02. P01-02: Stakeholder register/analysis, power-interest, RACI.
+03. P01-03: WBS/timeline, risk, assumptions/constraints, success metrics, glossary, feasibility; review Phase1.
+
+PHASE2 — THU THẬP YÊU CẦU MÔ PHỎNG (5/5 phần)
+04. P02-01: Elicitation plan và72câu hỏi; bản đầy đủ đã khôi phục theo chỉ dẫn mới.
+05. P02-02: Ba transcript mô phỏng đầu, biên bản, candidate source map, open questions.
+06. P02-03: Ba transcript còn lại, phân tích xung đột, biên bản và trace nguồn.
+07. P02-04: Questionnaire/codebook, CSV khảo sát mô phỏng, báo cáo, observation/workshop/pain points.
+08. P02-05: Requirements catalogue, nguồn/ID, MoSCoW, mapping và review Phase2.
+
+PHASE3 — PHÂN TÍCH QUY TRÌNH (6/6 phần)
+09. P03-01:15process, AS-IS/TO-BE tổng quan, RCA, GAP, cải tiến, persona/journey, context/boundary.
+10. P03-02: BPMN AS-IS/TO-BE và mô tả PROC-001…003.
+11. P03-03: BPMN/mô tả PROC-004…006, gồm thanh toán mock và xác nhận đơn.
+12. P03-04: BPMN/mô tả PROC-007…009, xử lý đơn/đóng gói–giao/hủy.
+13. P03-05: PROC-010 đổi trả/hoàn,011 nhập–kiểm nhận,012 sản phẩm.
+14. P03-06: PROC-013 khuyến mãi,014 báo cáo,015 bán quầy; hoàn thiện GAP/cải tiến/review.
+Tổng Phase3:30BPMN AS-IS/TO-BE,60preview,15mô tả,174tình huống kỳ vọng; không174test sản phẩm đã chạy.
+
+PHASE4 — PHÂN TÍCH/ĐẶC TẢ (7/7 phần)
+15. P04-01: BRD, quy ướcID/catalogue, ranh giớiMVP/core và phần hoãn.
+16. P04-02: SRS/FRD41FR/15NFR, data dictionary/CRUD, ma trận86action/6role.
+17. P04-03: Use Case Diagram và13UC khách đầu, README/nhận diện/phân quyền.
+18. P04-04:14UC vận hành còn lại theo core; cập nhật diagram27UC. Không mở toàn bộ chức năng ngoài core.
+19. P04-05:20User Stories khách/60Acceptance Criteria cần cho web core.
+20. P04-06:20User Stories vận hành/60AC tiếp, Product/Sprint Backlog, phụ thuộc, DoR/DoD.
+21. P04-07: Business rules, decision tables/state rules/trace/RTM, Excel và hướngUI.
+Hiện có40US/120AC,27UC; không đồng nhất AC thiết kế với test đã thực thi.
+
+PHASE5 — QUY TẮC NGHIỆP VỤ CORE (4/4 phần)
+22. P05-01: Quy tắc SKU/size/màu, bảng size, tồn khoQ/R/A/H/I, decision tables.
+23. P05-02: Trạng thái đơn và thanh toán/COD/refund mock cho core.
+24. P05-03: Khuyến mãi/voucher/quota và đổi trả core.
+25. P05-04: Chỉ số báo cáo, definition/grain/as-of/coverage và review rules.
+
+PHASE6 — KIẾN TRÚC/THIẾT KẾ (6/6 phần)
+26. P06-01: Kiến trúc web core, context/component/deployment vàDFD.
+27. P06-02: Thiết kế dữ liệu MongoDB/Class Diagram/database diagram/dictionary/CRUD.
+28. P06-03: Sơ đồ tương tác5luồng core đầu.
+29. P06-04:5luồng còn lại/điều hướng; mở rộng coverage activity/sequence theo yêu cầu; chuẩn hóa tênMODEVA.
+30. P06-05: API nền tảng core và decision pack SIM-FND-1.
+31. P06-06: API giao dịch core, SIM-COM-1 và System Design Review.
+Lưu ý thực tế P06-05/06 được làm sau P07 và vòng gate đầu để xử lý gap; không phải đang còn thiếu.
+
+PHASE7 — UI/UX THIẾT KẾ (5/5 phần)
+32. P07-01: UI/UX foundation và Design System.
+33. P07-02: Wireframe/mockup khám phá sản phẩm và tài khoản.
+34. P07-03: Giỏ hàng, checkout/payment mock và đơn khách.
+35. P07-04: Catalogue, kho, nhân viên và phân quyền core.
+36. P07-05: Vận hành/POS, khuyến mãi, trả–hoàn, báo cáo và UI review/prototype.
+Tổng44Screen IDs/316ảnh thiết kế. Đây là prototype/design, không44màn đã nối API/DB.
+
+PHASE8 — REVIEW GATE (1phần, đã review lại)
+37. P08-01: Vòng đầu Blocked; đã làm P06-05/06, xử lý gap rồi review lại Ready for Development cho core mô phỏng (SIM-GATE-1).
+Có12criteria/68Must/7finding dispositions/42source checks. Gate nguồn/thiết kế không thay runtime tests/UAT.
+
+PHASE9 — LẬP TRÌNH (2phần đã hoàn thành)
+38. P09-01: Next.js/TypeScript/Node.js/MongoDB local; Docker replica set; migration24collections/index/validator; seed nhỏ; trang chủ DB thật/health/status; CI và hướng dẫn.
+39. P09-02: Tài khoản, phiên, hồ sơ/địa chỉ, nhân viên, current grants/sáu vai trò, contact theo assignment; UI/runtime tests/CI/hướng dẫn.
+
+======================================================================
+4. PROMPT/PHẦN CHƯA LÀM VÀ VIỆC CÒN LẠI
+======================================================================
+
+4.1. P09-03 và phần lập trình tiếp theo: CHƯA triển khai.
+NEXT_STEPS xác nhận bước tiếp là P09-03. Không tìm thấy bộ file chia prompt chi tiết sau P09-02 trong workspace và các thư mục tài liệu đã kiểm. Do đó file này KHÔNG tự bịa tên/mã chính thức cho P09-04… hoặc số lượng prompt còn lại. Nếu có bản prompt chia gốc ở nơi khác, đọc nó trước khi phân công tiếp.
+
+Phạm vi code còn thiếu được xác nhận từ contract/backlog/master prompt:
+- Catalogue hoàn chỉnh: danh mục/bộ sưu tập/search/filter/sort/detail/SKU/size guide và availability; homepage hiện chỉ preview2sản phẩm.
+- Quản trị danh mục/sản phẩm/SKU/media theo scope, publication/chính sách.
+- Kho: nhập/kiểm nhận, kiểm kê/đề nghị–duyệt điều chỉnh, tồn/stock movements và xử lý quyền/source evidence.
+- Giỏ, tính giá/quote, voucher, checkout, reservation/concurrency, chống tạo đơn trùng.
+- COD/online payment mock, xác nhận/theo dõi đơn, xử lý fulfillment/handoff, hủy theo điều kiện.
+- Quản lý request/đơn đầy đủ và POS core tại quầy.
+- Promotion/coupon, trả hàng/kiểm nhận vật lý/đề nghị hoàn/refund mock/COD reconciliation.
+- Báo cáo/statistics từ DB đúng định nghĩa, kỳ/as-of/coverage/drilldown và dữ liệu nguồn.
+- Tích hợp toàn web/validation/error/permissions và kiểm thử nghiệp vụ tương ứng.
+
+Gợi ý tăng tốc cho chat mới nếu không có bản chia gốc: P09-03 ưu tiên catalogue/SKU/customer discovery theo thiết kế sẵn có, sau đó xếp kho–giỏ–checkout–đơn–POS–trả/hoàn–báo cáo theo phụ thuộc. Đây là ĐỀ XUẤT tiếp tục, không phải tên prompt gốc đã xác minh. Không làm cả chuỗi trong một lượt.
+
+4.2. Phase10 — DEMO DATA: CHƯA hoàn thành bộ dữ liệu đầy đủ.
+- Seed hiện tại chỉ2categories/2products/6SKUs,5account, contact/enquiry mô phỏng nhỏ.
+- Prompt gốc yêu cầu ít nhất60sản phẩm,8danh mục,200SKU,50khách,5nhân viên,300đơn/6tháng mô phỏng,10khuyến mãi, nguồn nhập/xuất/hủy/trả/hết hàng/sắp hết.
+- Cần kiểm lại TR-001/current scope trước triển khai; tạo dữ liệu nhất quán giữa kho/đơn/tiền/trả/báo cáo, ảnh có nguồn, seed lặp an toàn.
+- Không gọi seed P09 là hoàn thành Phase10 hoặc tự tăng dữ liệu giả để đẹp KPI.
+
+4.3. Phase11 — TESTING & QA tổng thể: CHƯA hoàn thành.
+- Đã có unit/integration/browser cho foundation/accounts; chưa full coreUAT/100test cases nghiệp vụ có trace/execution/report.
+- Còn strategy/plan/cases/data/execution/defect/regression/UAT/coverage/summary hoàn chỉnh và các race tiền/kho/đơn, backup/restore/load theo scope.
+- Chỉ báo Passed khi chạy thật.120AC thiết kế không phải120TC đã qua.
+
+4.4. Phase12 — CHANGE MANAGEMENT: CHƯA thực hiện phase đầy đủ.
+- Có change request log/trace nền, chưa3CR sauMVP kèm impact analysis và ít nhất1CR được implement/test/đồng bộ tài liệu.
+- Chọn CR thực sự thay đổi baseline; không giả một chức năng đã có là change mới.
+
+4.5. Phase13 — DEPLOYMENT & HANDOVER: MỚI MỘT PHẦN nền tảng.
+- Đã có local setup, Docker Mongo, CI, ADR và account guide.
+- Chưa deploy Vercel/Atlas, cấu hình triển khai/restore được kiểm, manuals đầy đủ từng role, release/training/maintenance/handover/UATsign-off/retrospective.
+- Không có link online hiện hành. localhost chỉ hoạt động trên máy đang chạy.
+
+4.6. Phase14 — GITHUB PORTFOLIO: ĐÃ LÀM LIÊN TỤC, CHƯA chốt phase cuối.
+- Repo/đổi tên/history/commit-push từng nhóm/README Anh-Việt/ảnh/code/CI đã có.
+- Chưa final release/portfolio đầy đủ sau khi toànMVP chạy, demo deploy/video/ảnh cuối và housekeeping cuối theo prompt.
+
+4.7. Phase15 — XUẤT BỘ BA: MỚI MỘT PHẦN.
+- Có nguồnMarkdown/sơ đồ/SVG/PNG và một số workbookExcel từ các phase trước.
+- Chưa đủ bộWord/Excel/PDF/slide cuối theo MASTER_PROMPT và kiểm mở/readability toàn bộ.
+- Không báo “chưa có tài liệu BA”; tài liệu nguồn đã có rất nhiều, còn xuất/đóng gói đầy đủ.
+
+4.8. Phase16 — CV & INTERVIEW PREPARATION: CHƯA hoàn thành bộ cuối.
+- Còn case study, CV Việt/Anh3bullet/5bullet/ATS,50câu hỏi tuyển dụng kèm trả lời, presentation10–15slide, script1/3/5phút, learning guide, demo script5–10phút.
+- Hướng tới CẢ Dev Intern và BA Intern theo chỉ dẫn mới.
+- Không nhầm72câu hỏi phỏng vấn stakeholder ởPhase2 với50câu hỏi tuyển dụng ởPhase16.
+- Chỉ dùng thành quả/số liệu kiểm chứng; nói rõ mô phỏng và vai trò AI.
+
+4.9. Phase17 — FINAL QUALITY REVIEW: CHƯA làm final toàn dự án.
+- Còn FINAL_AUDIT_REPORT/FINAL_REPORT, kiểm liên kết business→UI/API/DB/tests, clean install, tài liệu xuất, sơ đồ chỉnh sửa được, thiếu sót/known issues/secrets/release/handover.
+- Các review từng phần đã có không thay final audit.
+
+4.10. Full scope đang hoãn theo core
+- Wishlist, supplier/purchase-order management, low-stock alerts, product reviews, automatic notifications; full exchange/full stacking/media manager/export/dashboard nâng cao tùy hồ sơ scope.
+- Giữ requirement/backlog/FRD và lý do/phụ thuộc/điều kiện quay lại; không xóa khỏi lịch sử và không nhận đã code.
+- Nhập hàng/kiểm nhận core vẫn bắt buộc; hoãn NCC/PO không có nghĩa được bỏ nhập kho. Báo cáo core và payment mock vẫn bắt buộc.
+
+======================================================================
+5. TRẠNG THÁI WEB THỰC TẾ SAU P09-02
+======================================================================
+
+Các trang đã chạy:
+/ : Trang chủ MODEVA, catalogue preview đọcMongoDB thật.
+/trang-thai : Health/readiness, DB lỗi trả503, không catalogue fallback giả.
+/dang-ky ; /dang-nhap : Đăng ký/đăng nhập thật.
+/tai-khoan : Hồ sơ và sổ địa chỉ own.
+/van-hanh : Workspace theo vai trò.
+/van-hanh/nhan-vien : Staff identity/state theo quyền kỹ thuật.
+/van-hanh/phan-quyen : Grant editor/ma trận6vai trò.
+/van-hanh/khach-hang : Contact đang được giao; tạo hồ sơ từ enquiry chưa có customer.
+
+Phân quyền hiện hành:
+- Admin: technical identity/security/grants, không mặc định xem khách nghiệp vụ.
+- Store Manager/Sales Staff: contact trong request/đơn hiện được giao.
+- Warehouse Staff: login/workspace đúng role; chưa các màn kho runtime.
+- Customer: own profile/contact/addresses.
+- Guest: public catalogue/auth entry; private page yêu cầu login; không fake account.
+
+Auth/rules đã implement:
+- iron-session envelope chứa opaque sessionRef, argon2 hash/verify; session tuyệt đối8h, khôngrolling.
+- Kiểm sessions.revokedAt/expiresAt/authVersion và users.state/authVersion mỗi private request; mutation kiểm lại trong transaction fence.
+- Register chỉCustomer/profile unverified, generic202, khôngautologin/merge; login generic401, logout thu đúng phiênDB trước xóa cookie.
+- Password15–128codepoints khôngtrim/truncate; blocklist offline nhỏ, chưa OTP/reset/MFA/email verification service.
+- Same-origin+X-Modeva-Intent:web+JSON, chặn cross-site; strict input/unknown fields/duplicateJSON/body limits.
+- Durable throttle quaauditLogs/store fence. Local loopback không tinforwardedIP; deployment nhiều người cầntrusted ingressIP adapter. HTTPS hiện sharedbucket bảo thủ.
+- Own contact không thayloginKey/đơn cũ. Tối đa10addresses, keyduy nhất, tối đa1default.
+- Staff mới locked/no credential/no activegrant. CLIlocal provision sau đó mới kích hoạt; không đưa mật khẩu vàoAPI staff.
+- Không tự đổi quyền/tựkhóa hoặc tác động same-person. Khóa/thayquyền tăngauthVersion và thu phiên.
+- Mutation cóIf-Match/Idempotency-Key; quyền hiện hành trướcreplay, inputkhác409/stale412/thiếu428. Assignment bị thu thì replay cũng bị từ chối.
+- Registry/audit theo existing24collections, córeason/before-after. Retentionauth7ngày làCLI thủ công, không xóa businessaudit.
+
+API runtime theo existingIDs:
+API001…007 auth/me; API026…031staff/grants/matrix;
+API047 chỉ operationkind profile/grant; API052…055assignedcustomer.
+Tổng18route-method pairs trongscope, API047chỉpartialkind. Ngoài ra có2technicalhealthendpoints.
+112API/199schema trongOpenAPI là contract thiết kế; không được quảng cáo112endpoint runtime hoàn chỉnh.
+
+======================================================================
+6. STACK, MÔI TRƯỜNG VÀ LỆNH CHẠY
+======================================================================
+
+Node24.24.0; pnpm11.25.0; Next16.5.3; React19.3.1; TypeScript6.0.3.
+MongoDB driver7.10.1/server8.0.40; Tailwind4.3.5; Zod4.6.7.
+iron-session9.1.1; argon2 0.45.3; jsonc-parser3.3.1.
+Vitest5.1.2; Playwright1.66.1; ESLint10.17.0.
+Xem package.json/pnpm-lock.yaml làm nguồn phiên bản. Không tự nâng cấp/đổi stack để làm phần tiếp.
+shadcn/ui là tùy chọn thiết kế, hiện chưa cài; không tuyên bố đã dùng.
+
+PowerShell tại D:\web\modeva-fashion-commerce:
+  pnpm install --frozen-lockfile
+  if (-not (Test-Path -LiteralPath .env.local)) { Copy-Item -LiteralPath .env.example -Destination .env.local }
+  pnpm db:up
+  pnpm db:migrate
+  pnpm db:seed
+  pnpm auth:bootstrap
+  pnpm dev
+
+Mở http://127.0.0.1:3000/dang-nhap
+Docker Desktop phải chạy Linux containers. Mongo local replica setrs0, loopback27018, DBmodeva_demo. Docker volume có dữ liệu; khôngdocker down-v/drop/reset để chữa lỗi.
+Port3000 app,3100foundationtest,3200accounttest. Không dừng process khác khi port bị chiếm.
+Nếu cần mở DockerDesktop nền, dùng Start-Process -WindowStyle Hidden với đường dẫn cài thực tế.
+
+Demo accounts (email mô phỏng):
+  admin@modeva.test ; manager@modeva.test ; sales@modeva.test
+  warehouse@modeva.test ; customer@modeva.test
+Mật khẩu ngẫu nhiên riêng ở .credentials/p09-02.local.json.
+SESSION_PASSWORD ở .env.local. File này KHÔNG chứa mật khẩu/secret. Chat mới không dump các file credential ra log, không commit chúng.
+auth:bootstrap lặp không reset password/grant/state/contact/assignment đã sửa. Nếu dev đã chạy trước bootstrap lần đầu, khởi động lại app để nhậnsecret.
+
+CLI thêmcredential cho nhân viên mô phỏng đã được tạo locked:
+  pnpm auth:provision-staff --email=nhanvien@modeva.test --person=SIM-PERSON:nhanvat01
+Giữlocked; Admin cấp quyền/kíchhoạt sau, không dùngpersonKey mô phỏng làmproof người thật.
+
+Kiểm tra:
+  pnpm check
+  pnpm test:integration
+  pnpm build
+  pnpm test:accounts
+  pnpm verify:accounts
+  pnpm verify:accounts-evidence
+  pnpm db:verify
+  python -X utf8 scripts/check_documents.py
+  python -X utf8 scripts/requirements_gate_pipeline.py --check
+
+verify:accounts chạy toàncheck/build/tests/peers/audit và ghievidence mới nếuPassed; verify:accounts-evidence chỉcheckfreshness.
+FoundationE2E có ca tắt/bật containerMongo thật; chỉ chạy khi không có tác vụ demo khác ghi. AuthE2E dùngnamespace ngẫu nhiên riêng, chỉdropDBtest do chínhrun sở hữu; không sửa accountdemo thật. Không công khai tracesauth córequestpassword/cookie.
+auth:prune-audit dọnauthaudit quá7ngày tronglocal, khôngscheduler và khôngbusinesshistory.
+
+======================================================================
+7. BẰNG CHỨNG, GIT VÀ SỐ LIỆU ĐÃ XÁC MINH
+======================================================================
+
+Code chốt P09-02:
+  d172bcd4e2d9077bb5b83da457fbacd64775f77a — nhómA API/domain/authz/tests.
+  a6cace77ce722c4e030c9eca23f5790d32adc8f7 — nhómB UI/workspace/tools/browser/CI/evidence.
+  bc226e8155e3e10b96bdb2ab86c07f31a1bea283 — nhómC README/tracking/review/CIreceipt.
+Trước lượt tạo file này workingtree sạch. File bàn giao có thể được commit tiếp; không dùng bc226e8 làm “HEAD mới nhất vĩnh viễn”. Chat mới kiểmgitlog/status/remote.
+
+P09-02 runtime:
+- Lint/typecheck/productionbuild Passed.
+-30unit +22Mongo integration +14browser (4foundation,10account) Passed.
+- Peercheck/auditprod Passed tại lầnchạy ghi nhận.
+-100sourcehashes/11ảnh runtime trong docs/09-development/evidence/p09-02/validation.json.
+- GitHubActions codeB success trênUbuntu/Chromium:
+  https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/50741672799
+  Receipt: docs/09-development/evidence/p09-02/ci.json.
+- Không nhận các tests này là fullUAT/120AC/load/restore/production acceptance.
+- P09-01 snapshot17unit/6Mongo/4browser giữ riêng; không cộng2snapshot thành tổngtest mới.
+
+Các con số thiết kế để định hướng (kiểm nguồn nếu sửa):
+80canonicalrequirements;41FR/15NFR;31FRcore;27UC;40US/120AC;
+39BRL;8orderstates/12edges;6roles;24collections/368logicalfields;
+112API/199schemas;44ScreenIDs/316ảnh thiết kế;
+30BPMN/60preview/15process; RTM103paths.
+Không tính sốfile/schema/sourcechecks thành chức năng đã hoàn thành.
+
+======================================================================
+8. FILE CHAT MỚI PHẢI ĐỌC VÀ QUY TẮC SỬA
+======================================================================
+
+Đọc theo thứ tự:
+1) AGENTS.md ởrepo. Có yêu cầu đọc Next.js docs hiện cài trước khi code vì version có thay đổiAPI: node_modules/next/dist/docs/.
+2) NEXT_STEPS.md, PROGRESS.md, TASKS.md: PHẦN MỚI NHẤT Ở ĐẦU và mụcP09-02 cuốiTASKS.
+3) PROJECT_IDENTITY.md, README.md/README.vi.md.
+4) docs/project-control/REVIEW_P09_02.md.
+5) docs/09-development/ADR-001-FOUNDATION.md, ADR-002-ACCOUNTS.md, ACCOUNT_GUIDE.md.
+6) docs/11-deployment/LOCAL_SETUP.md.
+7) docs/project-control/MASTER_PROMPT.txt — nguồn yêu cầu toàn17phase, có ghi lịch sử; chỉ dẫn mới của người dùng trongfile này ưu tiên khixungđột.
+8) Contract/backlog/design của module sắp làm bên dưới.
+
+Nguồn yêu cầu/phân quyền:
+  docs/04-requirements-specification/access-policy.json
+  docs/04-requirements-specification/CORE_GATE_BASELINE.md
+  docs/04-requirements-specification/RTM.md
+  docs/08-product-backlog/PRODUCT_BACKLOG.md
+  docs/08-product-backlog/SPRINT_BACKLOG.md
+
+Nguồn thiết kế/contract:
+  docs/06-system-design/mongo-data-model.json
+  docs/06-system-design/DATABASE_DESIGN.md
+  docs/06-system-design/API_DESIGN_GUIDE.md
+  docs/06-system-design/TRANSACTION_API_GUIDE.md
+  docs/06-system-design/api/openapi.yaml
+  docs/06-system-design/api/api-register.json
+  docs/06-system-design/api/foundation-decisions.json (SIM-FND-1)
+  docs/06-system-design/api/commerce-decisions.json (SIM-COM-1)
+  docs/06-system-design/SYSTEM_DESIGN_REVIEW.md
+  designs/design-system/tokens.json
+  designs/prototypes/index.html
+  designs/mockups/ và designs/wireframes/
+  diagrams/ — các sơ đồ nguồn/ảnh đãchốt.
+
+Code:
+  src/app/ — pages/routes; src/app/api/v1/[...segments]/route.ts — handler account.
+  src/lib/server/ — server-only, accounts/account-pages/readiness/showcase.
+  src/components/ — giao diện MODEVA và forms/workspace.
+  database/ — client/env/schema/migration/seed và account-*domain/service/policy.
+  tests/unit/, tests/integration/, tests/e2e/, tests/accounts-browser/.
+  scripts/accounts-validation.mjs và foundation-validation.mjs.
+  .github/workflows/foundation.yml — tênfile cũ, hiện chạy verify:accounts.
+
+Lưu ý về tài liệu lịch sử:
+- TASKS/PROGRESS/PROJECT_PLAN/NEXT_STEPS chứa snapshot nhiều lượt. Có dòng cũ “chưa auth/chưa P06-05/chưa P09-02”; không dùng chúng lấn át trạng thái mới nhất.
+- Contract design còn nhãn Draft/NotStarted/NotRun tại thời điểmthiết kế. Runtime implementationscope ghi riêng tại ACCOUNT_GUIDE/reviewP09-02, không sửa toànnguồn thànhImplemented để báohoànthành giả.
+- OQ/status nguồn và quyết địnhmôphỏng không phải customerapproval thật.
+- Gatecheck có hashnguồn. Sửa docs03…07/canonicalmodel/Pythonchecker có thể làm stalegate; chạy lại affectedpipeline/check theo hướngdẫn, không sửa receipt cho khớp giả.
+- Migration0001 có checksum/validator/index24collections. Không đổi schema rồi xóa receipt/resetDB; cần migration hợp lệ nếu đổi cấu trúc.
+- Prototype316ảnh và runtimeevidence khác nhau. Chỉ cập nhật ảnh/evidence phù hợp phầnđổi; không ghi đè snapshotP09-01 để báo test mới.
+- ID tiếp hiệnghi: DOC-SPEC-171,DEC-119,CTRL-REVIEW-042,API-113 nếu thật sự cần; kiểmregistry trước khi cấp. Không tạoID giả cho đủsố.
+
+======================================================================
+9. ĐOẠN NGƯỜI DÙNG CÓ THỂ DÁN KÈM FILE VÀO CHAT MỚI
+======================================================================
+
+“Đây là file bàn giao dự án MODEVA của tôi. Hãy đọc để nắm đúng trạng thái và các yêu cầu đã chốt. Repo local D:\web\modeva-fashion-commerce, GitHub https://github.com/conghung1234/modeva-fashion-commerce. P09-02 đã hoàn thành core local; bước kế tiếp làP09-03. Tôi muốn tiếp tục từng phần, đẩy nhanh để sớm có web đẹp, dễ dùng và đủ nghiệp vụcore phục vụportfolio Dev Intern +BA Intern. Giữ Next.js/TypeScript/Node.js/MongoDB, Design System và quy tắc sơ đồ trongfile. Dữ liệu ghi rõmôphỏng. Bạn được tựcommit/push từngnhóm hoànthành đãkiểm, không cần hỏi lại và không chờ xong cảproject. Trước khi code, đọcAGENTS/NEXT_STEPS/reviewP09-02/contracts/backlog, kiểmGit/trạngtháimôi trường. Nếu chưa có promptchi tiếtP09-03, xác định phạmvi từnguồn hiệncó và nói rõ đềxuất; không bịa đãbiết nguyênvăn bảnchia cũ. Chưa có lệnh triểnkhai phầnmới thì chỉtiếp nhận bàn giao, không tự làm toànbộ dựán.”
+
+HẾT FILE BÀN GIAO.
