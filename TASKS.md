@@ -326,3 +326,14 @@ Bản ghi review/README/trạng thái là nhóm riêng sau hai nhóm nghiệp v�
 - [x]RTM Markdown/Excel:80paths có Screen support,23Planned gồm13corepaths thiếu exact mapping; saved/reopen mọicell/formula/filter, giữ nonFR nghĩa/format/panes.
 - [x]Nhóm thiết kế/trace7f15144 đã push/main khớp; cập nhật README/tiến độ/review rồi push nhóm bàn giao sau kiểm.
 - [ ]P08-01 chưa thực hiện; API P06-05/06 còn Planned, cần trước gate8/code. App/auth/MongoDB/transaction/UAT/deploy Not Run.
+
+## P08-01 — Đã thực hiện review / Gate Blocked
+
+- [x] Rà đủ12mục Phase8 theo core; ghi5mục Passed ở mức design evidence và7mục Blocked, không gọi Ready.
+- [x] Rà68MustHave theoBR/SHR/FR/NFR/TR; giữ nguyên120AC/40stories/31coreFR, đánh giá SHR-009 theoNFR/TR con thay vì ép thànhscreen/FR.
+- [x] Ghi7nhóm rework, điều kiện đóng/owner mô phỏng và triage24OQ; phân biệt prerequisite targets/contracts với test thực thi saucode.
+- [x] Làm rõ FRD020 H→Q qua kiểm đạt có nguồn và validation snapshot P04-07; chưa đổi nghiệp vụ/policy/quyền/schema/UML/RTM.
+- [x] Chạy37source/design checks Passed;101hash nguồn kiểm normalized Gitindex,4UI manifests/316ảnh giữ nguyên. DOC-SPEC-159 report/source/acceptance/evidence đã push5a55f8d.
+- [x] README/PROGRESS/NEXT_STEPS/PROJECT_PLAN/decision/review bàn giao đồng bộ và commit,push sau kiểm.
+- [ ] ĐóngGATE001…007 qua decision/trace refinement +P06-05/06 rồi chạy lạigate; không tự lấp API IDs hoặc giả sign-off.
+- [ ] GateReady/P09-01/app/API–MongoDB/runtime/SimulatedUAT/deploy chưa thực hiện hoặc chưa được phép.

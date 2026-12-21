@@ -1,5 +1,21 @@
 # Điểm tiếp tục
 
+**Đã rà soát P08-01 (2026-12-21); Requirement Review Gate: Blocked. Chưa Ready for Development hoặc cho phép P09-01/code ứng dụng.** [Báo cáo gate99dòng](docs/04-requirements-specification/REQUIREMENTS_REVIEW.md), [68Must Have theo từng tầng](docs/04-requirements-specification/gate-must-have-review.json), [evidence37kiểm đã chạy](docs/04-requirements-specification/gate-check-evidence.json), [review phần này](docs/project-control/REVIEW_P08_01.md).
+
+Đã kiểm12mục Phase8 theo core;5mục đủ hiện vật/nhất quán thiết kế trong scope,7mục Blocked.37source/document/design checks Passed,101input hashes khớp Git index sau chuẩnLF cho text; không phải37test sản phẩm. Mọi dữ liệu/nghiệp vụ và vai trò quyết định đều mô phỏng. UI44ScreenIDs/316ảnh giữ nguyên, chưa app/API/MongoDB/runtime/UAT/deploy.
+
+7nhóm còn thiếu có điều kiện đóng cụ thể: OpenAPI/contract; quyết định policycore; identity/Guestproof/quyền; exacttrace; targethiệunăng/restore; acceptance roll-up; reviewtíchhợp sauAPI. RTM còn15BRLgap paths (10core/6FR,5noncore) và13coreScreen-gap paths; không tạo trùng để hếtPlanned.68Must =30FR/15NFR/10BR/9SHR/4TR,120AC story-level không nghiệm thu mọiFR.24OQ giữ8partial/16Open/0Closed; NFR010/011 thiếu target khác với load/restore tests chưa chạy.
+
+Sửa nhỏ: FRD020 bỏ tham chiếu “qua011” dễ hiểu nhầmPOS, ghi rõ H→Q qua kiểm đạt có nguồn; validation P04-07 có nhãn snapshot và link gate/44ScreenIDs/12edges/DesignSystem hiện hành. Không thayCSV yêu cầu,38BRL/27UC/40US/120AC/quyền/Mongo schema/UML/RTMworkbook hoặc tự chốt policy.
+
+Nhóm review/evidence/sửa nhỏ [5a55f8d](https://github.com/conghung1234/modeva-fashion-commerce/commit/5a55f8dcae36c761ce8477ce220f6840f1a22341) đã push riêng `main`, HEAD/remote khớp. Nhóm README/tiếnđộ/bàn giao push sau kiểm, hash cuối tra Gitlog. Bước gần nhất: **P06-05 API nền tảng core → P06-06 API giao dịch/review thiết kế → chạy lại P08-01**. Gate chỉ được Ready khi có căn cứ đóng thiếu sót; dừng trướcP09-01.
+
+Công cụ tái review: `python -X utf8 scripts/requirements_gate_pipeline.py --run-checks` chạy37checks rồi sinh report/68MustHave và evidence/hash; `--check` kiểm freshness. Sau sửa nguồn liên quan phải chạy lại; không đổi cờ Ready hoặc xóa OQ/gap để qua gate. Kết quả thực thi API/DB/quyền/races/load/restore/SimulatedUAT thực hiện ở phần sau khi có app, không là prerequisite kết quả Passed trướccode.
+
+> Tiếp tục P06-05 theo core: thiết kế API xác thực/tài khoản/quyền, catalogue/SKU/tìm kiếm và kho; chốt các quyết định mô phỏng cần cho contract, làm gọn để sớm dựng web. Chưa code ứng dụng. Commit, push từng nhóm đã kiểm; sau P06-06 chạy lại P08-01.
+
+## Lịch sử bàn giao tại P07-05
+
 **P07-05 đủ đầu ra core/review nội bộ Designed-Draft-Proposed (2026-12-21).** [Mở prototype chung](designs/prototypes/index.html), [cách mở/gallery](designs/prototypes/README.md), [17staff views vận hành](docs/07-ui-ux-design/ADMIN_OPERATIONS.md), [UI Review](docs/07-ui-ux-design/UI_REVIEW.md), [review phần này](docs/project-control/REVIEW_P07_05.md).
 
 14 Screen IDs mới SCR-018…024/031…037 +3staff views15/16/17, tổng44/44 IDs low/high/spec. Giữ Design System,27UC/31coreFR/6roles; chưa app/routes/API/MongoDB/deploy. Queue/request/order/editdrawer/pack/handoff/cancel/POS/promo/returns/refunds/COD/report-drilldown có bản mẫu offline.

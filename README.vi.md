@@ -21,6 +21,12 @@ Clone repo, mở **`designs/prototypes/index.html`** trong Chrome. Không cài p
 
 [P07-05/gallery](designs/mockups/admin-operations/README.md) bổ sung14 màn và3 staff views: queue/yêu cầu/đơn/sửa/soạn/giao/hủy, POS tiền thối, mã core, trả–hoàn tách bước, COD và báo cáo có kỳ/as-of/coverage/drilldown. [Review UI](docs/07-ui-ux-design/UI_REVIEW.md) giữ rõ partial trace và gap. Role picker không cấp quyền server; không API/MongoDB/query báo cáo/thu-hoàn thật. Toàn bộ dữ liệu mô phỏng.
 
+## Gate trước lập trình
+
+**P08-01 đã review, kết quả Blocked; chưa Ready for Development.** [Báo cáo core](docs/04-requirements-specification/REQUIREMENTS_REVIEW.md) rà12mục/68Must Have và7nhóm việc cần bổ sung.37kiểm tài liệu/thiết kế Passed; còn thiếu API contracts, quyết định policycore, trace/acceptance cụ thể và target NFR010/011. Đây là review nội bộ mô phỏng, không phê duyệt khách hàng hoặc test sản phẩm đạt.
+
+Đường ngắn tới code: **P06-05 API nền tảng → P06-06 API giao dịch/review → chạy lại P08-01**. Load/restore/UAT sẽ chạy sau implementation; target/contract cần có trước gate. Chưa khởi tạo ứng dụng.
+
 ## Đã làm đến đâu?
 
 **Đã hoàn thành đầu ra và review nội bộ Phase 1–3, P04-01…07, P05-01…04 và P06-01…04 theo core ưu tiên. Có P07-01 Design System và P07-02…05 có44 Screen IDs low/high Draft-Proposed, gồm mua hàng, vận hành/POS, kho, khuyến mãi, trả–hoàn, báo cáo và phân quyền theo phạm vi. Stack đề xuất là một ứng dụng Next.js với MongoDB. Chưa lập trình ứng dụng, chưa có website được deploy.**
@@ -121,6 +127,6 @@ Server phải kiểm role/capability, ownership/phân công, field, mốc, bản
 
 `docs/` chứa hồ sơ nghiệp vụ/đặc tả/review; `diagrams/` chứa nguồn sơ đồ và hình xem; `scripts/` là công cụ tạo/kiểm tài liệu, **chưa phải ứng dụng MODEVA**. Chỉnh CSV/JSON nguồn rồi sinh lại view theo hướng dẫn trong register/review. Toàn bộ nguồn/phỏng vấn cũ được giữ trong Git.
 
-Bước tiếp theo khi được giao: **P08-01 — Requirement Review Gate**. P06-05/06 API contracts còn Planned, cần hoàn thành trước khi gate cho phép code. P07-05 là thiết kế core/review nội bộ, chưa baseline hoặc ứng dụng.
+Bước tiếp theo khi được giao: **P06-05 — API nền tảng core**, rồi P06-06 và review lại P08-01. Gate hiện Blocked, chưa chuyển P09-01/code. Các mục full scope hoãn tiếp tục được theo dõi.
 
 Để sớm tới thiết kế web core, hoãn UC chi tiết cho wishlist, NCC/đơn mua, cảnh báo tồn, review và thông báo tự động.5 FR nguồn vẫn trong catalogue/SRS/FRD, không xóa chức năng hoặc đổi release. P04-04 thêm42 scenario Gherkin dự thảo (lũy kế81), chưa phải test sản phẩm đã chạy.

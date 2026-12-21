@@ -13,6 +13,12 @@ A **simulated Developer Intern + Business Analyst Intern portfolio project** for
 
 These are proposed outcomes, **not measured business improvements**. MODEVA, stakeholders, interviews, survey responses and business examples are fictional learning materials. No real customer data, money or shipments are used.
 
+## Development gate
+
+**P08-01 reviewed: Blocked. Application implementation has not started.** The [core requirements review](docs/04-requirements-specification/REQUIREMENTS_REVIEW.md) records12 gate checks,68 Must Have requirements and7 rework groups.37 documentation/design checks passed; API contracts, core policy decisions, trace/acceptance refinements and quantitative NFR targets still need completion. This is a simulated internal review, not customer approval or product acceptance.
+
+The shortest next step is **P06-05 core API contracts**, then P06-06 integration design review and a new P08-01 check. Load/restore/UAT execution belongs after implementation; missing targets and contracts belong before it.
+
 ## Current delivery
 
 **Completed internal documentation: Phase 1–3, P04-01…07, P05-01…04 and P06-01…04 within the prioritized core scope. P07-01 Design System and P07-02…05 provide44 core Screen IDs in low/high fidelity as Draft-Proposed, including customer purchases, POS, operations, inventory, promotions, returns/refunds, reports and scoped access. The proposed stack is one Next.js application with MongoDB. Application implementation has not started. There is no deployed website yet.**
@@ -121,6 +127,6 @@ This is an implementation direction, not an installed stack or deployment claim.
 
 `docs/` holds business/specification/review materials; `diagrams/` holds editable models and previews; `scripts/` contains documentation generation/validation tools, **not the MODEVA application**. Edit source CSV/JSON and regenerate views; instructions are linked from each register/review. All previous source/interview content remains available in Git.
 
-Next part, when requested: **P08-01 Requirement Review Gate**. P07-05 core design is available for review; deferred full-scope features remain explicit. P06-05/06 API contracts are still Planned and required before the gate can authorize application code. Checked groups are committed and pushed separately.
+Next part, when requested: **P06-05 core API contracts**, followed by P06-06 and a fresh P08-01 gate review. The current gate is Blocked; P09-01/application code is not authorized yet. Deferred full-scope features remain in the backlog. Checked groups are committed and pushed separately.
 
 To reach core web design sooner, detailed UCs for wishlist, supplier/purchasing, stock alerts, product reviews and automatic notifications are deferred explicitly. Their five source requirements remain in the catalogue/SRS/FRD; no feature or release decision was deleted. P04-04 adds42 draft Gherkin scenarios (81 total), not executed product tests.
