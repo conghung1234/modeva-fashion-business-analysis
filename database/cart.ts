@@ -9,7 +9,7 @@ import { publicProduct } from "./catalogue";
 import { allocate, discountAmount, money, pricingPolicy, promotionRule, priceRules } from "./pricing";
 
 export type BuyerContext = { sessionRef?: string; guestKey?: string; guestExpiresAt?: string };
-type Buyer = { scope: string; userId: ObjectId | null; guestKey: string | null; expiresAt: string | null };
+export type Buyer = { scope: string; userId: ObjectId | null; guestKey: string | null; expiresAt: string | null };
 type PriceLine = { lineId: string; skuId: string; skuCode: string; productName: string; sizeCode: string; colorCode: string; qty: number; unitPriceVnd: string; productDiscountVnd: string; couponDiscountVnd: string; lineNetVnd: string };
 export async function buyer(db: Db, ctx: BuyerContext, quote = false, s?: ClientSession, creating = false): Promise<Buyer> {
   if (ctx.sessionRef) {
@@ -41,9 +41,9 @@ async function publicSku(db: Db, id: ObjectId, s: ClientSession) {
   const sku = await db.collection("skus").findOne({ _id: id, state: "active" }, { session: s }); requireCondition(sku, 409, "CATALOGUE_CHANGED");
   const p = await db.collection("products").findOne({ _id: sku.productId, state: "published" }, { session: s });
   // Public media rights/visibility use the same check as the catalogue. Fence keeps master writes serialized.
-  requireCondition(p, 409, "CATALOGUE_CHANGED"); await publicProduct(db, p._id.toHexString()); return { sku, product: p };
+  requireCondition(p, 409, "CATALOGUE_CHANGED"); await publicProduct(db, p._id.toHexString(), s); return { sku, product: p };
 }
-async function preview(db: Db, b: Buyer, cart: Document, input: ReturnType<typeof quoteCart.parse>, id: ObjectId, s: ClientSession) {
+export async function preview(db: Db, b: Buyer, cart: Document, input: ReturnType<typeof quoteCart.parse>, id: ObjectId, s: ClientSession) {
   const policy = await pricingPolicy(db, s); requireCondition(cart.lines.length, 422, "VALIDATION_FAILED");
   const lines: PriceLine[] = []; const skuVersions = [];
   for (const l of cart.lines) {

@@ -33,10 +33,10 @@ export async function productView(db: Db, p: Document, mode: "public" | "master"
   return mode === "public" ? { ...shared, description: p.description as string, media } : { ...shared, view: "master", state: p.state, description: p.description, media };
 }
 export type PublicProduct = Awaited<ReturnType<typeof publicProduct>>;
-export async function publicProduct(db: Db, id: string) {
-  const p = await db.collection("products").findOne({ _id: objectId(id), state: "published" });
+export async function publicProduct(db: Db, id: string, s?: ClientSession) {
+  const p = await db.collection("products").findOne({ _id: objectId(id), state: "published" }, { session: s });
   requireCondition(p && p.media.some((m: Document) => m.state === "published" && validMedia(m)), 404, "NOT_FOUND");
-  const v = await productView(db, p, "public"); requireCondition(v.skus.length, 404, "NOT_FOUND"); return v;
+  const v = await productView(db, p, "public", s); requireCondition(v.skus.length, 404, "NOT_FOUND"); return v;
 }
 export type After = { id: string; value: string };
 export async function searchProducts(db: Db, query: inputs.Search, after?: After) {

@@ -9,9 +9,9 @@ describe("cart contracts and integer price decisions", () => {
     for (const lines of [[{ skuId, qty: 0 }], [{ skuId, qty: 100 }], [{ skuId, qty: 1.5 }], [{ skuId, qty: 1, unitPriceVnd: "1" }], [{ skuId, qty: 1 }, { skuId, qty: 2 }], Array.from({length:21},(_,i)=>({skuId:i.toString(16).padStart(24,"0"),qty:1}))]) expect(replaceCart.safeParse({ lines }).success).toBe(false);
     expect(couponCart.safeParse({ couponCode: "SIM-10" }).success).toBe(true); expect(couponCart.safeParse({ couponCode: " sim-10 " }).success).toBe(false);
   });
-  it("requires a delivery address/phone and keeps COD/delivery and cash/pickup contexts distinct", () => {
-    expect(quoteCart.safeParse({ fulfillmentMode:"pickup",address:null,method:"cash" }).success).toBe(true);
-    for (const x of [{fulfillmentMode:"delivery",address:null,method:"cod"},{fulfillmentMode:"pickup",address:null,method:"cod"},{fulfillmentMode:"delivery",address:{recipient:{name:"Mô phỏng",phone:null,email:null},addressText:"Địa chỉ mô phỏng"},method:"online_mock"}]) expect(quoteCart.safeParse(x).success).toBe(false);
+  it("requires a delivery address/phone and keeps COD delivery separate and rejects POS-only cash in web carts", () => {
+    expect(quoteCart.safeParse({ fulfillmentMode:"pickup",address:null,method:"online_mock" }).success).toBe(true);
+    for (const x of [{fulfillmentMode:"pickup",address:null,method:"cash"},{fulfillmentMode:"delivery",address:null,method:"cod"},{fulfillmentMode:"pickup",address:null,method:"cod"},{fulfillmentMode:"delivery",address:{recipient:{name:"Mô phỏng",phone:null,email:null},addressText:"Địa chỉ mô phỏng"},method:"online_mock"}]) expect(quoteCart.safeParse(x).success).toBe(false);
   });
   it("rounds half up using integer arithmetic, then caps and clamps", () => {
     const rule={discountMode:"rate",fixedDiscountVnd:null,rateBps:1000,capVnd:Long.fromNumber(40000)};

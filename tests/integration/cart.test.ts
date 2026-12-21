@@ -11,7 +11,7 @@ import { bootstrapCommerce, pricingId, couponPolicyId, demoCouponId, demoCouponR
 import { record } from "../../database/account-policy";
 import { initializeZeroStock, writeStock } from "../../database/stock";
 const sku="300000000000000000000001", other="300000000000000000000002", unknown="300000000000000000000003";
-const pickup={fulfillmentMode:"pickup",address:null,method:"cash"};
+const pickup={fulfillmentMode:"pickup",address:null,method:"online_mock"};
 const delivery={fulfillmentMode:"delivery",address:{recipient:{name:"Người nhận mô phỏng",phone:"0900000000",email:null},addressText:"Địa chỉ mô phỏng"},method:"online_mock"};
 describe("owned carts and noncommitting price snapshots",()=>{
   const name=`modeva_test_${randomBytes(8).toString("hex")}`, secret=randomBytes(48).toString("hex"); let client:MongoClient,db:Db,owned=false;
