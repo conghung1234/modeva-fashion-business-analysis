@@ -96,3 +96,11 @@ Các ASM-UI về bounds/identity chưa chốt ở snapshot P07 nay có [SIM-FND-
 | ASM-DEV-02 | Seed tối thiểu2categories/2products/6SKUs, simulated, không credentials/stock/đơn giả | Đây là fixture nền tảng, không60mẫu/240SKU/300đơn hoặc baseline kinh doanh; ảnhAI có nguồn P07 |
 | ASM-DEV-03 | Schema/index24collections biên dịch từ model; migration receipt trong policies/storeConfig, không thêm collection | BSON/unique/Q≥R đã kiểm; mọiFK/business invariant/authz/immutable handler và full backup/restore vẫn cần phần sau |
 | ASM-DEV-04 | Hai technical health endpoints và SSR catalogue preview để kiểm nền tảng, business contract112API vẫn giữ Planned/NotStarted | Không nhận4browser cases thành UAT/120AC Passed; auth/POS/payment/reporting chưa triển khai |
+
+## Thực thi tài khoản P09-02
+
+| ID | Quyết định / điều kiện | Bằng chứng / giới hạn |
+|---|---|---|
+| ASM-DEV-05 | Ngẫu nhiên năm credential riêng, secret local ignored; Guest không account; authority SIM-FND-1 binding trong24collections có sẵn | Identity/enquiry/contact đều mô phỏng, không proof người thật hoặc tự thêm headcount; bootstrap không reset dữ liệu/quyền đã sửa |
+| ASM-DEV-06 |18route-method pairs account/staff/assigned contact, API047 chỉ profile/grant; server guard hiện hành, Admin technical tách business C |30unit/22Mongo/14browser actual +build/peers/audit; chưa toàn112API/120AC/UAT/load/restore hoặc thương mại/deploy |
+| ASM-DEV-07 | Local loopback, không tin forwarded IP; HTTPS shared bucket bảo thủ; auth audit prune CLI7ngày | Cần trusted ingress IP adapter/scheduler trước production nhiều người dùng; common fence chưa benchmark; không xóa audit business |

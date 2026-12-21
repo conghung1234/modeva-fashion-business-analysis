@@ -13,9 +13,9 @@ Dự án **mô phỏng phục vụ học tập và portfolio Developer Intern + 
 
 Đây là mục tiêu đề xuất, **chưa phải hiệu quả kinh doanh đã đo**. Cửa hàng, stakeholder, phỏng vấn, khảo sát và tình huống đều giả lập; không sử dụng dữ liệu khách hàng, tiền hoặc giao hàng thật.
 
-## Chạy web nền tảng local
+## Chạy web local
 
-**P09-01 đã có web chạy local:** trang chủ Next.js đọc bộ mẫu mô phỏng từ MongoDB và trang trạng thái gọi API kiểm kết nối thật. Mở Docker Desktop, chuẩn bị Node24/pnpm11.25 rồi theo [hướng dẫn Windows](docs/11-deployment/LOCAL_SETUP.md).
+**P09-02 đã có tài khoản và phân quyền sáu vai trò chạy local:** Next.js/TypeScript, Node.js, MongoDB; đăng ký/đăng nhập/đăng xuất, hồ sơ/sổ địa chỉ, liên hệ khách theo việc được giao, nhân viên và quyền server. Giữ Design System kem–đen MODEVA. Mở Docker Desktop, chuẩn bị Node24/pnpm11.25 rồi theo [hướng dẫn Windows](docs/11-deployment/LOCAL_SETUP.md).
 
 ```powershell
 pnpm install --frozen-lockfile
@@ -23,14 +23,17 @@ if (-not (Test-Path -LiteralPath .env.local)) { Copy-Item -LiteralPath .env.exam
 pnpm db:up
 pnpm db:migrate
 pnpm db:seed
+pnpm auth:bootstrap
 pnpm dev
 ```
 
-Mở [trang chủ](http://127.0.0.1:3000) và [trạng thái kết nối](http://127.0.0.1:3000/trang-thai). Chưa đăng nhập, giỏ, checkout/POS hoặc thanh toán; đây là portfolio mô phỏng, chưa mở bán. [ADR nền tảng](docs/09-development/ADR-001-FOUNDATION.md).
+Mở [trang chủ](http://127.0.0.1:3000), [đăng nhập](http://127.0.0.1:3000/dang-nhap) hoặc [workspace](http://127.0.0.1:3000/van-hanh). Bootstrap sinh năm mật khẩu riêng trong `.credentials/p09-02.local.json` và secret trong `.env.local`, đều bị Git ignore. Guest không account. Admin chỉ kỹ thuật/quản trị quyền; Manager/Sales chỉ hồ sơ trong việc được giao; Customer chỉ thông tin của mình. [Hướng dẫn trình diễn](docs/09-development/ACCOUNT_GUIDE.md). Chưa giỏ/checkout/POS/thanh toán runtime, chưa deploy; toàn bộ dữ liệu mô phỏng.
 
-[Bằng chứng kiểm local](docs/09-development/evidence/p09-01/validation.json) · [CI GitHub đã qua](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/50736745005) · [Review P09-01](docs/project-control/REVIEW_P09_01.md)
+[Receipts hiện hành:30unit/22Mongo/14browser](docs/09-development/evidence/p09-02/validation.json) · [GitHub Actions](https://github.com/conghung1234/modeva-fashion-commerce/actions/workflows/foundation.yml) · [Review P09-02](docs/project-control/REVIEW_P09_02.md). Chạy `pnpm verify:accounts` kiểm cả build, peer và audit dependency prod. [P09-01](docs/project-control/REVIEW_P09_01.md) giữ làm snapshot, không dùng thay nghiệm thu nghiệp vụ/UAT/deploy.
 
-![MODEVA chạy local — dữ liệu mô phỏng](docs/09-development/evidence/p09-01/home-1440.png)
+![MODEVA đăng nhập — dữ liệu mô phỏng](docs/09-development/evidence/p09-02/login-1440.png)
+
+![MODEVA Admin kỹ thuật — dữ liệu mô phỏng](docs/09-development/evidence/p09-02/workspace-1440.png)
 
 ## Mở prototype core
 
@@ -42,13 +45,15 @@ Clone repo, mở **`designs/prototypes/index.html`** trong Chrome. Không cài p
 
 ## Thiết kế API và gate trước lập trình
 
-**Review lại P08-01 đã đạt Ready for Development cho core mô phỏng; P09-01 nay đã có nền tảng ứng dụng chạy local.** [Báo cáo gate](docs/04-requirements-specification/REQUIREMENTS_REVIEW.md) ghi 12 mục đủ basis thiết kế, 7 finding cũ đã xử lý và 42 kiểm tra nguồn/tài liệu/contract đã qua. [Baseline nghiệm thu](docs/04-requirements-specification/CORE_GATE_BASELINE.md) giải trình tiêu chí và các nhánh trace hỗ trợ; kiểm thử nghiệm thu nghiệp vụ vẫn Not Run; nền tảng P09-01 đã qua17unit/6MongoDB/4browser cases.
+**P08-01 đạt Ready for Development cho core mô phỏng; P09-01/P09-02 đã chạy local.** [Báo cáo gate](docs/04-requirements-specification/REQUIREMENTS_REVIEW.md) ghi12tiêu chí thiết kế/7finding/42source checks, [baseline nghiệm thu](docs/04-requirements-specification/CORE_GATE_BASELINE.md) giữ trace. Runtime hiện có30unit/22Mongo/14browser checks theo scope account/foundation; chưa toàn bộ acceptance nghiệp vụ.
 
-[OpenAPI](docs/06-system-design/api/openapi.yaml) có 112 thao tác nền tảng/giao dịch core, gồm hai read DTO bổ sung trong review. [Quyết định mô phỏng có version](docs/06-system-design/COMMERCE_DECISIONS.md), [review thiết kế](docs/06-system-design/SYSTEM_DESIGN_REVIEW.md) và [RTM/Excel](docs/04-requirements-specification/RTM.md) là đầu vào cho bước lập trình tiếp theo. API health và đọc catalogue tối thiểu đã chạy với MongoDB local; chưa business APIs hoặc deploy.
+[OpenAPI](docs/06-system-design/api/openapi.yaml) có112thao tác thiết kế. [Quyết định mô phỏng](docs/06-system-design/COMMERCE_DECISIONS.md), [review thiết kế](docs/06-system-design/SYSTEM_DESIGN_REVIEW.md) và [RTM/Excel](docs/04-requirements-specification/RTM.md) là nguồn contract. Runtime có18route-method pairs account/staff/contact theo [phạm vi implementation](docs/09-development/ACCOUNT_GUIDE.md), API047 chỉ profile/grant; chưa giao dịch thương mại/deploy.
 
 ## Đã làm đến đâu?
 
-**Đã hoàn thành đầu ra và review nội bộ Phase 1–3, P04-01…07, P05-01…04 và P06-01…06 theo core ưu tiên. Có P07-01 Design System và P07-02…05 có44 Screen IDs low/high Draft-Proposed, gồm mua hàng, vận hành/POS, kho, khuyến mãi, trả–hoàn, báo cáo và phân quyền theo phạm vi. Stack nền tảng đã cài là Next.js/TypeScript với MongoDB. Đã có nền tảng ứng dụng local P09-01; chưa có website được deploy.**
+**Đã có hồ sơ nghiệp vụ/thiết kế core Phase1–8 và web local P09-01/P09-02.**44Screen IDs low/high là thiết kế Draft-Proposed; runtime hiện có nền tảng và tài khoản/phân quyền trên Next.js/TypeScript/Node.js/MongoDB, chưa toàn bộ màn thương mại hoặc website deploy.
+
+Các hàng tài liệu dưới đây giữ phạm vi của từng phần tại thời điểm viết; trạng thái runtime hiện hành ở đầu README.
 
 | Nhóm | Đầu ra hiện có |
 |---|---|
@@ -140,12 +145,12 @@ Server phải kiểm role/capability, ownership/phân công, field, mốc, bản
 | Hosting demo | Dự kiến Vercel cho Next.js và MongoDB Atlas; còn kiểm cấu hình/quyền/giới hạn trước deploy |
 | Cấu trúc backend | Ban đầu tổ chức module/API trong Next.js, hiện chưa dự kiến tách NestJS riêng |
 
-P09-01 đã cài và kiểm nền tảng local. Quyền hosting/giới hạn/chi phí và thư viện auth/nghiệp vụ còn kiểm tại phần triển khai tương ứng. Các luồng payment/carrier sẽ được mock có nhãn khi thực hiện; chưa kích hoạt dịch vụ trả phí.
+P09-01/P09-02 đã kiểm nền tảng và tài khoản local, iron-session/argon2 trên Node24/Windows và CI Linux. Quyền hosting/giới hạn/chi phí còn kiểm lúc deploy. Các luồng payment/carrier sẽ được mock có nhãn khi thực hiện; chưa kích hoạt dịch vụ trả phí.
 
 ## Cấu trúc và bước tiếp theo
 
 `docs/` chứa hồ sơ nghiệp vụ/đặc tả/review; `diagrams/` chứa nguồn sơ đồ và hình xem; `scripts/` là công cụ tài liệu/setup; `src/` và `database/` chứa nền tảng ứng dụng. Chỉnh CSV/JSON nguồn rồi sinh lại view theo hướng dẫn trong register/review. Toàn bộ nguồn/phỏng vấn cũ được giữ trong Git.
 
-Bước tiếp theo khi được giao: **P09-02 — tài khoản, phiên đăng nhập, hồ sơ và phân quyền server cho sáu vai trò**, dùng nền tảng hiện có. Full-scope hoãn tiếp tục được theo dõi.
+Bước tiếp theo khi được giao: **P09-03 theo prompt đã chia**, giữ current server authorization và Design System. Full-scope hoãn tiếp tục được theo dõi.
 
 Trong phạm vi core ưu tiên, hoãn UC chi tiết cho wishlist, NCC/đơn mua, cảnh báo tồn, review và thông báo tự động.5 FR nguồn vẫn trong catalogue/SRS/FRD, không xóa chức năng hoặc đổi release. P04-04 thêm42 scenario Gherkin dự thảo (lũy kế81), chưa phải test sản phẩm đã chạy.

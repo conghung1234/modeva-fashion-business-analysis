@@ -1,5 +1,13 @@
 # Kế hoạch thực hiện MODEVA
 
+**P09-02 hoàn thành core local (2026-12-21): tài khoản và sáu vai trò.** Đã có UI + server session/registration/login/logout, profile/addresses, staff/state/grants và assigned customer contacts/create. Authority binding mô phỏng trong MongoDB hiện có; giữ24collections/368fields/Design System. [Guide](docs/09-development/ACCOUNT_GUIDE.md), [review](docs/project-control/REVIEW_P09_02.md).
+
+Kiểm runtime30unit/22Mongo/14browser +lint/typecheck/build/peers/audit prod Passed; [receipts100source hashes/11ảnh](docs/09-development/evidence/p09-02/validation.json). A[d172bcd](https://github.com/conghung1234/modeva-fashion-commerce/commit/d172bcd4e2d9077bb5b83da457fbacd64775f77a), B[a6cace7](https://github.com/conghung1234/modeva-fashion-commerce/commit/a6cace77ce722c4e030c9eca23f5790d32adc8f7) đã push riêng; C bàn giao sau kiểm. GitHub CI theo [run code B](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/50741672799) và receipt thực, không suy Passed từ workflow.
+
+**Tiếp P09-03 theo bản chia khi được giao; chưa tự bắt đầu.** Giữ current server grants/scope/authority/fence/version/idempotency, Admin chỉ kỹ thuật, Guest không account. Chưa web core thương mại/cart/order/POS/payment/report/deploy/fullUAT/load/restore. Năm account/two contacts/three enquiries là mô phỏng, không proof người thật hoặc datafull. Secrets ở local ignored. ID tiếp DOC-SPEC-171/DEC-119/CTRL-REVIEW-042/API-113 khi thực sự cần.
+
+## Lịch sử bàn giao P09-01
+
 **P09-01 hoàn thành nền tảng chạy local (2026-12-21).** Next.js/TypeScript/Node.js, MongoDB replica set, migration/validator/index cho24collections, seed tối thiểu2categories/2products/6SKUs. Trang chủ đọc DB thật, giữ Design System/Lora/Be Vietnam Pro/ảnhAI; trang trạng thái gọi hai health endpoints. Mở [web local](http://127.0.0.1:3000), [trạng thái](http://127.0.0.1:3000/trang-thai), [hướng dẫn Windows](docs/11-deployment/LOCAL_SETUP.md), [ADR](docs/09-development/ADR-001-FOUNDATION.md), [review](docs/project-control/REVIEW_P09_01.md).
 
 Lint/typecheck/production build Passed;17unit/6Mongo integration/4browser cases Passed, có [receipts/61source hashes/4ảnh runtime](docs/09-development/evidence/p09-01/validation.json). Đã thử tắt DB thật: ready503/không fallback catalogue, bật lại phục hồi200. Seed/migration chạy lại không nhân dữ liệu; kiểm BSON/unique SKU/Q≥R/rollback transaction/no-overwrite trên DB test.42source/design gate checks vẫn Passed; không dùng chúng thay app tests.

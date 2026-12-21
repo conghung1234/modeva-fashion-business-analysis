@@ -4,9 +4,9 @@ A **simulated Developer Intern + Business Analyst Intern portfolio project** for
 
 [Tiếng Việt](README.vi.md) · [Current progress](PROGRESS.md) · [Next steps](NEXT_STEPS.md)
 
-## Run the local foundation
+## Run the local web
 
-**P09-01 now runs locally:** a Next.js storefront foundation reads a minimal simulated catalogue from MongoDB; the status page calls real health endpoints. Keep Docker Desktop running, install Node24/pnpm11.25, then follow [Windows/local setup](docs/11-deployment/LOCAL_SETUP.md).
+**P09-02 runs locally:** Next.js/TypeScript, Node.js and MongoDB, with registration/login/logout, own profile/addresses, assigned customer contacts, staff identities and six-role server authorization. The MODEVA cream/black Design System is preserved. Keep Docker Desktop running and install Node24/pnpm11.25; follow [Windows/local setup](docs/11-deployment/LOCAL_SETUP.md).
 
 ```powershell
 pnpm install --frozen-lockfile
@@ -14,14 +14,17 @@ if (-not (Test-Path -LiteralPath .env.local)) { Copy-Item -LiteralPath .env.exam
 pnpm db:up
 pnpm db:migrate
 pnpm db:seed
+pnpm auth:bootstrap
 pnpm dev
 ```
 
-Open [localhost](http://127.0.0.1:3000) and [connection status](http://127.0.0.1:3000/trang-thai). The starter has no login, cart, checkout or payment yet. It is a simulated portfolio, not an operating store. [Foundation ADR](docs/09-development/ADR-001-FOUNDATION.md).
+Open [storefront](http://127.0.0.1:3000), [login](http://127.0.0.1:3000/dang-nhap) or [workspace](http://127.0.0.1:3000/van-hanh). Bootstrap generates five distinct local passwords in `.credentials/p09-02.local.json` and a session secret in `.env.local`; both are Git ignored. Guest has no account. Admin manages technical identities/permissions; Manager/Sales see assigned contacts; Customer manages own information. [Account/demo guide](docs/09-development/ACCOUNT_GUIDE.md). No cart, checkout, POS or payment runtime yet; all data is simulated.
 
-[Local test receipts](docs/09-development/evidence/p09-01/validation.json) · [Verified GitHub CI run](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/50736745005) · [P09-01 review](docs/project-control/REVIEW_P09_01.md)
+[Current local receipts:30unit/22Mongo/14browser](docs/09-development/evidence/p09-02/validation.json) · [GitHub Actions](https://github.com/conghung1234/modeva-fashion-commerce/actions/workflows/foundation.yml) · [P09-02 review](docs/project-control/REVIEW_P09_02.md). Run `pnpm verify:accounts`; it also checks build, peers and production dependency audit. [P09-01 snapshot](docs/project-control/REVIEW_P09_01.md) remains historical evidence. These checks do not claim full business UAT or deployment acceptance.
 
-![Running MODEVA foundation, simulated](docs/09-development/evidence/p09-01/home-1440.png)
+![MODEVA login, simulated portfolio](docs/09-development/evidence/p09-02/login-1440.png)
+
+![MODEVA technical Admin workspace, simulated](docs/09-development/evidence/p09-02/workspace-1440.png)
 
 ## What the project addresses
 
@@ -34,13 +37,13 @@ These are proposed outcomes, **not measured business improvements**. MODEVA, sta
 
 ## API design and development gate
 
-**The P08-01 review now marks the simulated core Ready for Development. The application foundation now runs locally; business workflows remain for later parts.** The [gate report](docs/04-requirements-specification/REQUIREMENTS_REVIEW.md) records 12 design criteria, closure of seven previous findings, and 42 completed source/document/contract checks. The [acceptance baseline](docs/04-requirements-specification/CORE_GATE_BASELINE.md) explains exact criterion relevance and supporting trace paths; core business acceptance tests remain Not Run; the P09-01 foundation has17unit/6MongoDB/4browser cases Passed.
+**P08-01 marked the simulated core Ready for Development; P09-01/P09-02 now run locally.** The [gate report](docs/04-requirements-specification/REQUIREMENTS_REVIEW.md) records12design criteria,7finding closures and42source checks; the [acceptance baseline](docs/04-requirements-specification/CORE_GATE_BASELINE.md) preserves trace. Current runtime has30unit/22Mongo/14browser checks for accounts/foundation; full business acceptance remains pending.
 
-The [OpenAPI contract](docs/06-system-design/api/openapi.yaml) has 112 operations for foundation and core commerce, including two read DTOs added during review. [Versioned simulated policies](docs/06-system-design/COMMERCE_DECISIONS.md), [system review](docs/06-system-design/SYSTEM_DESIGN_REVIEW.md) and [RTM/Excel](docs/04-requirements-specification/RTM.md) support the next implementation step. The starter health APIs and minimal catalogue reads execute locally; business APIs and deployment remain pending.
+The [OpenAPI contract](docs/06-system-design/api/openapi.yaml) has112design operations. [Versioned simulated policies](docs/06-system-design/COMMERCE_DECISIONS.md), [system review](docs/06-system-design/SYSTEM_DESIGN_REVIEW.md) and [RTM/Excel](docs/04-requirements-specification/RTM.md) remain contract sources. Runtime supports18account/staff/contact route-method pairs within the [implementation scope](docs/09-development/ACCOUNT_GUIDE.md); API047 supports profile/grant only. Commerce/deployment remain pending.
 
 ## Current delivery
 
-**Completed internal documentation: Phase 1–3, P04-01…07, P05-01…04 and P06-01…06 within the prioritized core scope. P07-01 Design System and P07-02…05 provide44 core Screen IDs in low/high fidelity as Draft-Proposed, including customer purchases, POS, operations, inventory, promotions, returns/refunds, reports and scoped access. The installed foundation uses one Next.js/TypeScript application with MongoDB. The application foundation now runs locally; business workflows remain for later parts. There is no deployed website yet.**
+**Core business/design materials cover Phase1–8, and local web implementation covers P09-01/P09-02.** The44low/high-fidelity Screen IDs are Draft-Proposed design artifacts; current Next.js/TypeScript/Node.js/MongoDB runtime implements the foundation and accounts/authorization. Commerce screens and deployment remain for later parts. Table entries below preserve each document phase's scope; current runtime status is at the top of this README.
 
 | Area | Available evidence |
 |---|---|
@@ -140,12 +143,12 @@ Server-side checks must cover role/capability, ownership/assignment, field, stag
 | Demo hosting | Vercel for Next.js and MongoDB Atlas proposed; configuration/access/limits still to verify before deployment |
 | Backend structure | Start with application/API modules in Next.js; a separate NestJS service is not currently planned |
 
-P09-01 has installed and verified the local foundation. Hosting access/limits/costs and auth/business libraries must still be checked in their implementation/deployment parts. Payment/carrier workflows remain future mocked features; no paid service is activated here.
+P09-01/P09-02 have verified the local foundation and account runtime, including iron-session and argon2 on Node24/Windows and CI Linux. Hosting access/limits/costs remain for deployment. Payment/carrier workflows remain future mocked features; no paid service is activated here.
 
 ## Repository and next delivery
 
 `docs/` holds business/specification/review materials; `diagrams/` holds editable models and previews; `scripts/` contains documentation tools and local setup helpers; `src/` and `database/` contain the application foundation. Edit source CSV/JSON and regenerate views; instructions are linked from each register/review. All previous source/interview content remains available in Git.
 
-Next part, when requested: **P09-02 accounts, sessions, profiles and six-role server authorization**, using the existing foundation. Deferred full-scope features remain in the backlog; checked groups are committed and pushed separately.
+Next part, when requested: **P09-03 according to the split prompt**, using the current server authorization and Design System. Deferred full-scope features remain in the backlog; checked groups are committed and pushed separately.
 
 Within the prioritized core, detailed UCs for wishlist, supplier/purchasing, stock alerts, product reviews and automatic notifications are deferred explicitly. Their five source requirements remain in the catalogue/SRS/FRD; no feature or release decision was deleted. P04-04 adds42 draft Gherkin scenarios (81 total), not executed product tests.

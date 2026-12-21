@@ -1,6 +1,6 @@
 # Checklist phần hiện hành
 
-**Hiện hành: P09-01 hoàn thành nền tảng app/MongoDB local; tiếp P09-02 khi được giao.** Checklist cũ giữ trạng thái tại thời điểm bàn giao.
+**Hiện hành: P09-02 hoàn thành tài khoản/phân quyền core local; tiếp P09-03 theo bản chia khi được giao.** Checklist cũ giữ trạng thái tại thời điểm bàn giao.
 
 ## P01-01 — Hoàn thành đầu ra và review nội bộ
 
@@ -380,3 +380,16 @@ Bản ghi review/README/trạng thái là nhóm riêng sau hai nhóm nghiệp v�
 - [x]CI checkout mới +unit/DB/build/browser/artifacts; receipts61source hashes/4runtime screenshots, .env.example/LOCAL_SETUP168 và asset licenses.
 - [x]A8c37cc1/Baaf6da1 push riêng/mainkhớp; README/review/tracking C sau kiểm. Gate42checks đã refresh sau checker bỏ qua dependencies/build artifacts.
 - [ ]P09-02 auth/session/account/staff/RBAC, các business APIs/cart/order/POS/payment/refund/reporting và deploy chưa làm.
+
+## P09-02 — Tài khoản và phân quyền sáu vai trò
+
+- [x]Thư viện iron-session/argon2 khóa phiên bản, native Node24/build/peer/audit kiểm thực.
+- [x]Register Customer generic202/no merge/no auto-login; login/logout, cookie8h, DB session/expiry/revocation/authVersion.
+- [x]Origin/header/JSON/body limits/strict validation/duplicate keys và durable throttle có transaction fence.
+- [x]Own contact/addresses/ETag; stafflocked/state/grants/self-same-person denial;6roles/server scopes/current authority và audit before-after.
+- [x]Assigned-only customer contacts/update/create từ request đang giao; reassignment chặn cả replay.
+- [x]UI theo MODEVA Design System: auth/profile/address/workspace/staff/role matrix/customer-work, responsive và các trạng thái lỗi/chờ/rỗng/denied.
+- [x]Bootstrap local không reset, mỗi account password riêng giữ ignored; staff provisioning giữ locked; auth audit prune không xóa business history.
+- [x]30unit/22Mongo/14browser +lint/typecheck/build/peer/audit Passed;100source hashes/11ảnh; old foundation/design snapshots giữ.
+- [x]A d172bcd/B a6cace7 đã push riêng; README/tiến độ/review/CI receipt C sau kiểm.
+- [ ]P09-03 và các phần sau chưa thực hiện; chưa full business UAT/120AC/load/restore/deploy.

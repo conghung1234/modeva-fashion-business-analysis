@@ -1,5 +1,17 @@
 # Điểm tiếp tục
 
+**P09-02 hoàn thành core tài khoản/phân quyền local (2026-12-21).** Đăng ký/đăng nhập/đăng xuất, phiên8h kiểm DB, hồ sơ/sổ địa chỉ, stafflocked/state/grants, contact khách theo assignment và tạo unverified từ request được giao. Giữ giao diện MODEVA và MongoDB. [Guide/demo accounts](docs/09-development/ACCOUNT_GUIDE.md), [ADR169](docs/09-development/ADR-002-ACCOUNTS.md), [review](docs/project-control/REVIEW_P09_02.md).
+
+Mở [đăng nhập](http://127.0.0.1:3000/dang-nhap). `pnpm auth:bootstrap` đã chạy local; năm mật khẩu riêng ở .credentials/p09-02.local.json, secret trong .env.local, cả hai Git ignored. Guest không account. Admin chỉ kỹ thuật; Manager/Sales chỉ contact trong việc được giao; Customer chỉ own. Dữ liệu/ảnh/identity/enquiry đều mô phỏng.
+
+Lint/typecheck/build/peer/audit prod Passed;30unit/22Mongo integration/14browser Passed. [Receipts100source hashes/11ảnh](docs/09-development/evidence/p09-02/validation.json), `pnpm verify:accounts-evidence` kiểm freshness. Test namespace riêng; outage nền tảng vẫn ready503/live200/no fallback/recovery. Snapshot P09-01 và toàn bộ UML/316ảnh thiết kế cũ được giữ. API runtime18route-method pairs trong scope, API047 mới kind profile/grant; không toàn112API/120AC.
+
+Đã push riêng A[d172bcd](https://github.com/conghung1234/modeva-fashion-commerce/commit/d172bcd4e2d9077bb5b83da457fbacd64775f77a) và B[a6cace7](https://github.com/conghung1234/modeva-fashion-commerce/commit/a6cace77ce722c4e030c9eca23f5790d32adc8f7). C README/tiến độ/review/CI receipt sau kiểm; hash cuối theo Git log. [CI code B](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/50741672799), trạng thái theo run thực/receipt bàn giao.
+
+**Tiếp P09-03 theo trình tự prompt đã chia khi được giao; chưa tự bắt đầu.** Giữ auth/session/current-grant guards, version/idempotency/fence, role Admin kỹ thuật tách business authority và Design System. Chưa cart/checkout/order/POS/payment/refund/report runtime/UAT/load/restore/deploy. Trusted-IP adapter trước triển khai nhiều người dùng; auth retention CLI thủ công, chưa scheduler. ID tiếp DOC-SPEC-171/DEC-119/CTRL-REVIEW-042/API-113 nếu thực sự cần cấp mới.
+
+## Lịch sử bàn giao P09-01
+
 **P09-01 hoàn thành nền tảng chạy local (2026-12-21).** Next.js/TypeScript/Node.js, MongoDB replica set, migration/validator/index cho24collections, seed tối thiểu2categories/2products/6SKUs. Trang chủ đọc DB thật, giữ Design System/Lora/Be Vietnam Pro/ảnhAI; trang trạng thái gọi hai health endpoints. Mở [web local](http://127.0.0.1:3000), [trạng thái](http://127.0.0.1:3000/trang-thai), [hướng dẫn Windows](docs/11-deployment/LOCAL_SETUP.md), [ADR](docs/09-development/ADR-001-FOUNDATION.md), [review](docs/project-control/REVIEW_P09_01.md).
 
 Lint/typecheck/production build Passed;17unit/6Mongo integration/4browser cases Passed, có [receipts/61source hashes/4ảnh runtime](docs/09-development/evidence/p09-01/validation.json). Đã thử tắt DB thật: ready503/không fallback catalogue, bật lại phục hồi200. Seed/migration chạy lại không nhân dữ liệu; kiểm BSON/unique SKU/Q≥R/rollback transaction/no-overwrite trên DB test.42source/design gate checks vẫn Passed; không dùng chúng thay app tests.
