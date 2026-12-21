@@ -1,10 +1,10 @@
 {
   "part": "P08-01",
   "evidence_type": "Simulated",
-  "version": "0.1",
+  "version": "0.2-SIM-GATE-1",
   "review_date": "2026-12-21",
   "document_id": "DOC-SPEC-159",
-  "baseline_commit": "a8db6b5fa7924438cef80eed1bcce47417a3fa68",
+  "baseline_commit": "e8fb83b0765deeafaab29d744167e93d69716fb3",
   "product_test": "Not Run",
   "customer_signoff": "Not obtained; fictional portfolio, no real customer approval",
   "development_authorized": false,
@@ -13,7 +13,7 @@
       "id": "G01",
       "item": "BRD",
       "status": "Passed",
-      "evidence": "10 BR có owner, BO, nguồn, ranh giới,30 tình huống và cách đo; nhu cầu/giá trị giữ nhãn mô phỏng.",
+      "evidence": "BRD10BR/30scenario và measurement plan có nguồn; baseline kinh doanh vẫn mô phỏng, không claim BO đạt.",
       "sources": [
         "docs/04-requirements-specification/BRD.md",
         "docs/04-requirements-specification/business-requirements.json"
@@ -22,18 +22,20 @@
     {
       "id": "G02",
       "item": "SRS",
-      "status": "Blocked",
-      "evidence": "41 FR/15 NFR có tiêu chí kiểm; tham số policy và NFR-010/011 chưa đủ để baseline triển khai.",
+      "status": "Passed",
+      "evidence": "SRS15NFR đã đồng bộ SIM-FND-1/SIM-COM-1; NFR010/011 có targets demo cụ thể, chưa đo tải/restore.",
       "sources": [
         "docs/04-requirements-specification/SRS.md",
-        "docs/04-requirements-specification/system-requirements.json"
+        "docs/04-requirements-specification/system-requirements.json",
+        "docs/04-requirements-specification/CORE_GATE_BASELINE.md",
+        "docs/04-requirements-specification/core-gate-baseline.json"
       ]
     },
     {
       "id": "G03",
       "item": "AS-IS / TO-BE",
       "status": "Passed",
-      "evidence": "15 quy trình,30 BPMN và60 preview; AS-IS thủ công khác TO-BE. Kiểm structural không thực thi workflow.",
+      "evidence": "15process/30BPMN có source/previews; structural/reachability không execution hoặc editor sign-off.",
       "sources": [
         "docs/03-business-process-analysis/PROCESS_REGISTER.md",
         "diagrams/bpmn"
@@ -42,38 +44,44 @@
     {
       "id": "G04",
       "item": "Business Rules",
-      "status": "Blocked",
-      "evidence": "38 BRL phủ81 UC/Rn; còn10 đường core thiếu rule trực tiếp trong6 FR, gồm FR-004. Không suy từ cùng UC.",
+      "status": "Passed",
+      "evidence": "39BRL/82local clauses; BRL039/UC015-R4 quy định request;9/10core BRL gap sửa,1handoff dependency có disposition.",
       "sources": [
         "docs/04-requirements-specification/BUSINESS_RULES_CATALOGUE.md",
-        "docs/04-requirements-specification/RTM.md"
+        "docs/04-requirements-specification/RTM.md",
+        "docs/04-requirements-specification/CORE_GATE_BASELINE.md",
+        "docs/04-requirements-specification/core-gate-baseline.json"
       ]
     },
     {
       "id": "G05",
       "item": "Use Case / trạng thái",
-      "status": "Blocked",
-      "evidence": "27 UC/Activity–Sequence đúng mẫu;12 cạnh order còn guard/policy conditional, chưa đủ mapping executable cho POS/hủy/hoàn tất.",
+      "status": "Passed",
+      "evidence": "27UC/Activity/37Sequence giữ mẫu;8states/12edges có guard SIM-COM-04/08, source/posting/physical không gộp.",
       "sources": [
         "docs/04-requirements-specification/use-cases.json",
-        "docs/06-system-design/STATE_DESIGN.md"
+        "docs/06-system-design/STATE_DESIGN.md",
+        "docs/04-requirements-specification/CORE_GATE_BASELINE.md",
+        "docs/04-requirements-specification/core-gate-baseline.json"
       ]
     },
     {
       "id": "G06",
       "item": "User Stories / AC",
-      "status": "Blocked",
-      "evidence": "40 stories/120 AC có ca thuận/âm/biên, nhưng Given policy/authority chưa baseline; không đổi120 AC thành120 TC.",
+      "status": "Passed",
+      "evidence": "40US/120AC nguồn giữ nguyên;31FR có FRD positive/negative/boundary và exact AC selection/policy refs, không tích chéo mọiAC/FR.",
       "sources": [
         "docs/04-requirements-specification/web-core-stories.json",
-        "docs/04-requirements-specification/ACCEPTANCE_CRITERIA.md"
+        "docs/04-requirements-specification/ACCEPTANCE_CRITERIA.md",
+        "docs/04-requirements-specification/CORE_GATE_BASELINE.md",
+        "docs/04-requirements-specification/core-gate-baseline.json"
       ]
     },
     {
       "id": "G07",
       "item": "Database Design",
       "status": "Passed",
-      "evidence": "MongoDB24 collections/21 shapes/368 field definitions, snapshot/key/index/transaction/fence có thiết kế. Migration/seed/runtime tests thực hiện sau code, không đòi chạy DB trước gate.",
+      "evidence": "MongoDB24collections/21shapes/368fields, keys/snapshots/immutability/transaction fence có thiết kế; chưa DB execution.",
       "sources": [
         "docs/06-system-design/DATABASE_DESIGN.md",
         "docs/06-system-design/mongo-data-model.json"
@@ -83,7 +91,7 @@
       "id": "G08",
       "item": "UI/UX Design",
       "status": "Passed",
-      "evidence": "44 Screen IDs low/high và3 staff refinements,173 partial Screen–AC links/120 AC có điểm UI. Chỉ review design; UI projection không là server RBAC.",
+      "evidence": "44Screen IDs/316ảnh có evidence, Design System và role-field projections; current API handoff quy định updatefield/masks khi code, chưa UI-server authz.",
       "sources": [
         "docs/07-ui-ux-design/UI_REVIEW.md",
         "designs/mockups/admin-operations/qa-evidence.json"
@@ -92,28 +100,32 @@
     {
       "id": "G09",
       "item": "RTM và API handoff",
-      "status": "Blocked",
-      "evidence": "RTM103 paths/39 nonFR,80 paths có Screen support;13 core paths chưa exact Screen mapping. Chưa OpenAPI/API IDs, chưa contract errors/validation/pagination/auth/idempotency.",
+      "status": "Passed",
+      "evidence": "112API/199schemas/896exactlinks, RTM/Excel83/103API paths.17pre-review gap paths đã review; rawPlanned giữ ởsupporting/noncore branches, không join giả.",
       "sources": [
         "docs/04-requirements-specification/RTM.md",
-        "scripts/traceability_pipeline.py"
+        "scripts/traceability_pipeline.py",
+        "docs/04-requirements-specification/CORE_GATE_BASELINE.md",
+        "docs/04-requirements-specification/core-gate-baseline.json"
       ]
     },
     {
       "id": "G10",
       "item": "Mâu thuẫn và quyết định mở",
-      "status": "Blocked",
-      "evidence": "Snapshot SQL→MongoDB và11→12 cạnh đã có hướng nguồn hiện hành.24 OQ vẫn8partial/16Open/0Closed; không coi ví dụ UI là quyết định policy.",
+      "status": "Passed",
+      "evidence": "SIM-FND-1/SIM-COM-1/12state guards và24OQ dispositions theo từng phạm vi; không đóngOQ giả hoặc dùng P05legacy recognition cho definition mới.",
       "sources": [
         "docs/02-requirement-elicitation/OPEN_QUESTIONS_LOG.md",
-        "docs/05-business-rules/BUSINESS_RULES_REVIEW.md"
+        "docs/05-business-rules/BUSINESS_RULES_REVIEW.md",
+        "docs/04-requirements-specification/CORE_GATE_BASELINE.md",
+        "docs/04-requirements-specification/core-gate-baseline.json"
       ]
     },
     {
       "id": "G11",
       "item": "MVP / phạm vi phát triển",
       "status": "Passed",
-      "evidence": "31 FR core (30 Must/1 Should),10 FR ngoài core/conditional giữ backlog; không mở dashboard/export/full exchange để lấp checklist. Chưa cam kết effort/capacity.",
+      "evidence": "Giữ31FR core/30Must+1Should,10FR aftercore/conditional và core dependencies; không full exchange/PO/dashboard/review/export/stacking.",
       "sources": [
         "docs/04-requirements-specification/MVP_SCOPE.md",
         "docs/08-product-backlog/PRODUCT_BACKLOG.md"
@@ -122,12 +134,14 @@
     {
       "id": "G12",
       "item": "Tiêu chí nghiệm thu từng Must Have",
-      "status": "Blocked",
-      "evidence": "Rà riêng68 Must:30 FR,15 NFR,10 BR,9 SHR,4 TR. Có nguồn kiểm/criteria theo tầng, không chỉ đếm story; NFR010/011 thiếu giá trị định lượng, SHR/TR còn roll-up/verification plan, chưa toàn bộ testable baseline.",
+      "status": "Passed",
+      "evidence": "68Must theo5tầng có criterion/input/outcome/verification plan và core child roll-up; product NotRun, không120AC Passed hoặc real acceptance.",
       "sources": [
         "docs/02-requirement-elicitation/requirements-catalogue.csv",
         "docs/04-requirements-specification/functional-details.json",
-        "docs/04-requirements-specification/system-requirements.json"
+        "docs/04-requirements-specification/system-requirements.json",
+        "docs/04-requirements-specification/CORE_GATE_BASELINE.md",
+        "docs/04-requirements-specification/core-gate-baseline.json"
       ]
     }
   ],
@@ -136,20 +150,27 @@
       "id": "GATE-001",
       "title": "Thiếu OpenAPI và contract core",
       "priority": "P0",
-      "status": "Open",
+      "status": "Resolved-for-core-design",
       "refs": [
         "docs/06-system-design/SYSTEM_ARCHITECTURE.md",
         "docs/06-system-design/NAVIGATION_DESIGN.md"
       ],
       "owner": "TECH + BA (vai trò dự án mô phỏng)",
       "exit_criteria": "P06-05/06: OpenAPI3.x có schema/DTO tối thiểu, field bounds, errors, phân trang, action/object/field auth, version/idempotency; API ID nối đúng Screen/US/AC/FR; lint/schema và semantic review có evidence. Cần core, không NCC/PO/wishlist/review/export ngoài scope.",
-      "questions": []
+      "questions": [],
+      "resolution": "P06-05/P06-06 và hai read DTO gate bổ sung đã có OpenAPI lint/schema/projection/trace; version/CSRF/error/key/scope rõ.",
+      "resolution_sources": [
+        "docs/06-system-design/api/openapi.yaml",
+        "docs/06-system-design/api/commerce-validation-evidence.json",
+        "docs/06-system-design/TRANSACTION_API_GUIDE.md"
+      ],
+      "product_test": "Not Run"
     },
     {
       "id": "GATE-002",
       "title": "Policy triển khai chưa có quyết định nhất quán",
       "priority": "P0",
-      "status": "Open",
+      "status": "Resolved-for-core-design",
       "refs": [
         "docs/05-business-rules/ORDER_STATE_RULES.md",
         "docs/04-requirements-specification/ROLE_PERMISSION_MATRIX.md"
@@ -170,13 +191,20 @@
         "OQ-014",
         "OQ-019",
         "OQ-020"
-      ]
+      ],
+      "resolution": "22SIM-FND/COM decisions và SIM-GATE state guard/criterion clarification chốt demo policy; full-scope và runtime evidence tách.",
+      "resolution_sources": [
+        "docs/06-system-design/api/foundation-decisions.json",
+        "docs/06-system-design/api/commerce-decisions.json",
+        "docs/04-requirements-specification/core-gate-baseline.json"
+      ],
+      "product_test": "Not Run"
     },
     {
       "id": "GATE-003",
       "title": "Identity / Guest proof và field scope chưa đủ contract",
       "priority": "P0",
-      "status": "Open",
+      "status": "Resolved-for-core-design",
       "refs": [
         "docs/06-system-design/DATABASE_DESIGN.md",
         "docs/04-requirements-specification/access-policy.json"
@@ -186,26 +214,40 @@
       "questions": [
         "OQ-006",
         "OQ-018"
-      ]
+      ],
+      "resolution": "Auth library/session8h/Guest24h riêng, no merge/accountlink, per-field DTO và current grants/deny rõ; compatibility test sau cài app.",
+      "resolution_sources": [
+        "docs/06-system-design/FOUNDATION_DECISIONS.md",
+        "docs/06-system-design/COMMERCE_DECISIONS.md",
+        "docs/06-system-design/api/openapi.yaml"
+      ],
+      "product_test": "Not Run"
     },
     {
       "id": "GATE-004",
       "title": "Các nhánh trace core chưa được giải trình đến tiêu chí cụ thể",
       "priority": "P1",
-      "status": "Open",
+      "status": "Resolved-for-core-design",
       "refs": [
         "docs/04-requirements-specification/RTM.md",
         "docs/07-ui-ux-design/UI_REVIEW.md"
       ],
       "owner": "BA + TECH",
       "exit_criteria": "Rà10 core BRL-gap paths/6 FR và13 core Screen-gap paths. Với mỗi nhánh: bổ sung clause/mapping đúng nội dung hoặc ghi vai trò hỗ trợ/non-user-facing có căn cứ; không tạo story/screen/rule trùng để hết ô trống. FR-004 phải có rule trực tiếp cho request/link/assignment trước code. Chỉ refresh RTM/Excel nếu dataset thật đổi.",
-      "questions": []
+      "questions": [],
+      "resolution": "17path thiếu trực tiếp trước review có decision riêng;9coreBRL gaps sửa bằng clause đúng;1BRL coredependency và13Screen/10API rawPlanned không giảlink. FR004 cóBRL039.",
+      "resolution_sources": [
+        "docs/04-requirements-specification/core-gate-baseline.json",
+        "docs/04-requirements-specification/BUSINESS_RULES_CATALOGUE.md",
+        "docs/04-requirements-specification/RTM.md"
+      ],
+      "product_test": "Not Run"
     },
     {
       "id": "GATE-005",
       "title": "Thiếu mục tiêu đo hiệu năng và khôi phục",
       "priority": "P1",
-      "status": "Open",
+      "status": "Resolved-for-core-design",
       "refs": [
         "docs/04-requirements-specification/system-requirements.json",
         "docs/02-requirement-elicitation/OPEN_QUESTIONS_LOG.md"
@@ -215,13 +257,19 @@
       "questions": [
         "OQ-021",
         "OQ-022"
-      ]
+      ],
+      "resolution": "SRS NFR010/011 +SIM-COM12 nêu workload/percentile/window/error/restore scope/RPO/RTO/retention; mục tiêu mô phỏng chưa đo.",
+      "resolution_sources": [
+        "docs/04-requirements-specification/system-requirements.json",
+        "docs/06-system-design/api/commerce-decisions.json"
+      ],
+      "product_test": "Not Run"
     },
     {
       "id": "GATE-006",
       "title": "Acceptance theo tầng chưa đủ baseline kiểm độc lập",
       "priority": "P1",
-      "status": "Open",
+      "status": "Resolved-for-core-design",
       "refs": [
         "docs/04-requirements-specification/REQUIREMENT_VALIDATION.md",
         "docs/04-requirements-specification/web-core-stories.json"
@@ -232,20 +280,34 @@
         "OQ-002",
         "OQ-015",
         "OQ-016"
-      ]
+      ],
+      "resolution": "31FR exactAC relevance +FRD3criteria,9SHR input/expected/negative,BR corechild+businessmeasurement và4TR deliverable/verification;68Must roll-up có nguồn.",
+      "resolution_sources": [
+        "docs/04-requirements-specification/core-gate-baseline.json",
+        "docs/04-requirements-specification/functional-details.json",
+        "docs/04-requirements-specification/business-requirements.json"
+      ],
+      "product_test": "Not Run"
     },
     {
       "id": "GATE-007",
       "title": "Cần review lại thiết kế tích hợp sau khi có contract",
       "priority": "P1",
-      "status": "Open",
+      "status": "Resolved-for-core-design",
       "refs": [
         "docs/06-system-design/DATABASE_DESIGN.md",
         "docs/07-ui-ux-design/UI_REVIEW.md"
       ],
       "owner": "TECH + BA + QA",
       "exit_criteria": "P06-06 đối chiếu15 loại sơ đồ theo scope; kiểm API↔Mongo field/money DTO↔UI và mock intent/source/posting, Q/R/H/I, quota/refund/cancel fence. Chạy lại gate, không dùng37 source checks để suy API/DB integration đã Passed.",
-      "questions": []
+      "questions": [],
+      "resolution": "P06-06 review15types/44Screen bridges; gate sửa hai read DTO còn thiếu, chạy current source/contract/diagram checks; không nhận là integration runtime tests.",
+      "resolution_sources": [
+        "docs/06-system-design/SYSTEM_DESIGN_REVIEW.md",
+        "docs/06-system-design/system-design-review.json",
+        "docs/06-system-design/TRANSACTION_API_GUIDE.md"
+      ],
+      "product_test": "Not Run"
     }
   ],
   "question_triage": [
@@ -327,5 +389,46 @@
     "Clean setup / migration / seed / runbook",
     "Usability / accessibility review / Simulated UAT / deploy"
   ],
-  "next_instruction": "Tiếp tục P06-05 theo core: API xác thực/tài khoản/quyền, catalogue/SKU/tìm kiếm và kho; chốt các quyết định thiết kế mô phỏng cần cho contract. Sau P06-06 chạy lại P08-01; chưa làm P09-01 hoặc code ứng dụng."
+  "next_instruction": "Tiếp tục P09-01 theo core và bộ prompt đã chia: khởi tạo nền tảng ứng dụng MODEVA theo kiến trúc Next.js/Node.js/MongoDB và Design System đã chốt; chỉ đúng phạm vi P09-01, ghi rõ mô phỏng và commit, push từng nhóm đã kiểm. Chỉ thực hiện khi người dùng giao lượt đó.",
+  "previous_review": {
+    "version": "0.1",
+    "gate": "Blocked",
+    "basis": "Before P06-05/P06-06 contracts",
+    "commit": "5a55f8dcae36c761ce8477ce220f6840f1a22341",
+    "checklist_passed": 5,
+    "blocked": 7,
+    "source_checks": 37
+  },
+  "scope": "Core simulated portfolio only, not full-scope or product acceptance",
+  "review_decision": "Compute readiness from current checks, acceptance basis and finding dispositions; no application work in this turn",
+  "recheck_history": [
+    {
+      "result": "Blocked",
+      "cause": "Three generated UI documentation views stale after canonical BRL/trace refinement; not runtime failures",
+      "failed_checks": [
+        {
+          "id": "ux44",
+          "exit_code": 1,
+          "result": "Failed",
+          "output": "Traceback (most recent call last):\n  File \"D:\\web\\modeva-fashion-commerce\\scripts\\ux_foundation_pipeline.py\", line 217, in <module>\n    if __name__=='__main__':main()\n                            ~~~~^^\n  File \"D:\\web\\modeva-fashion-commerce\\scripts\\ux_foundation_pipeline.py\", line 213, in main\n    else:require(path.exists() and path.read_bytes().replace(b'\\r\\n',b'\\n')==content.replace(b'\\r\\n',b'\\n'),'Stale UX source/view: '+str(path))\n         ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\web\\modeva-fashion-commerce\\scripts\\interaction_pipeline.py\", line 18, in require\n    if not ok:raise ValueError(message)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: Stale UX source/view: D:\\web\\modeva-fashion-commerce\\docs\\07-ui-ux-design\\SCREEN_REGISTER.md",
+          "at_utc": "2026-12-21T03:07:58.056784+00:00"
+        },
+        {
+          "id": "ui-admin",
+          "exit_code": 1,
+          "result": "Failed",
+          "output": "Traceback (most recent call last):\n  File \"D:\\web\\modeva-fashion-commerce\\scripts\\admin_data_pipeline.py\", line 176, in <module>\n    if __name__=='__main__':main()\n                            ~~~~^^\n  File \"D:\\web\\modeva-fashion-commerce\\scripts\\admin_data_pipeline.py\", line 172, in main\n    else:require(path.exists() and path.read_bytes().replace(b'\\r\\n',b'\\n')==content,'Stale admin design view '+str(path))\n         ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\web\\modeva-fashion-commerce\\scripts\\interaction_pipeline.py\", line 18, in require\n    if not ok:raise ValueError(message)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: Stale admin design view D:\\web\\modeva-fashion-commerce\\docs\\07-ui-ux-design\\screens\\SCR-025.md",
+          "at_utc": "2026-12-21T03:07:58.154395+00:00"
+        },
+        {
+          "id": "ui-operations",
+          "exit_code": 1,
+          "result": "Failed",
+          "output": "Traceback (most recent call last):\n  File \"D:\\web\\modeva-fashion-commerce\\scripts\\admin_operations_pipeline.py\", line 119, in <module>\n    if __name__=='__main__':main()\n                            ~~~~^^\n  File \"D:\\web\\modeva-fashion-commerce\\scripts\\admin_operations_pipeline.py\", line 116, in main\n    else:require(path.exists() and path.read_bytes().replace(b'\\r\\n',b'\\n')==b,'Stale '+str(path))\n         ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\web\\modeva-fashion-commerce\\scripts\\interaction_pipeline.py\", line 18, in require\n    if not ok:raise ValueError(message)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: Stale D:\\web\\modeva-fashion-commerce\\docs\\07-ui-ux-design\\screens\\SCR-018.md",
+          "at_utc": "2026-12-21T03:07:58.514504+00:00"
+        }
+      ],
+      "corrective_action": "Regenerate documentation views using UX/admin pipelines, retain native UI sources/screenshots, rerun all checks."
+    }
+  ]
 }
