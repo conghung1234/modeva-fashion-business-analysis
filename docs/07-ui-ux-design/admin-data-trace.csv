@@ -1,0 +1,31 @@
+Screen,AC,US,FR_intersection,Design_coverage,Rationale_and_server_dependency,API,TC,Implementation,Product_test
+SCR-025,AC-100,US-034,FR-024;FR-025,Partial-UI,"Mốc/số sổ và nguồn phục vụ kiểm kê, chưa lưu count hoặc balance.",Planned,Planned,Not Started,Not Run
+SCR-025,AC-101,US-034,FR-024;FR-025,Partial-UI,Không control sửa/xóa movement hoặc self-approve; server guard chưa có.,Planned,Planned,Not Started,Not Run
+SCR-025,AC-102,US-034,FR-024;FR-025,Partial-UI,Movement/mốc tách để so đúng kỳ; chưa xử lý xuất đồng thời trên DB.,Planned,Planned,Not Started,Not Run
+SCR-026,AC-097,US-033,FR-023;FR-025;FR-028,Partial-UI,"Nguồn phiếu/lượng dự kiến/thiếu-lỗi phục vụ nhận, chưa journal tồn.",Planned,Planned,Not Started,Not Run
+SCR-026,AC-098,US-033,FR-023;FR-025;FR-028,Partial-UI,"Không coi expected là actual, chưa xác minh hàng thực hoặc mã ở server.",Planned,Planned,Not Started,Not Run
+SCR-026,AC-099,US-033,FR-023;FR-025;FR-028,Partial-UI,Key lần nhận/replay/đợt mới tách; dedup/effect DB chưa thực hiện.,Planned,Planned,Not Started,Not Run
+SCR-027,AC-097,US-033,FR-023;FR-025;FR-028,Partial-UI,"Có ca Q/R/H0 I10, nhận9/8đạt1lỗi →previewQ8/H1/I1; không journal/effect thật.",Planned,Planned,Not Started,Not Run
+SCR-027,AC-098,US-033,FR-023;FR-025;FR-028,Partial-UI,"Không nhập expected10 khi căn cứ thực9; unknown SKU không vào Q, server/source validation Not Run.",Planned,Planned,Not Started,Not Run
+SCR-027,AC-099,US-033,FR-023;FR-025;FR-028,Partial-UI,"Lặp tra cùng ref, view đợt mới1 có nguồn riêng; atomic dedup/replay chưa có.",Planned,Planned,Not Started,Not Run
+SCR-028,AC-088,US-030,FR-020;FR-023,Partial-UI,Nhận2/1đạt1lỗi tách từng phần; không kết luận eligibility hoặc money từ tình trạng kho.,Planned,Planned,Not Started,Not Run
+SCR-028,AC-089,US-030,FR-020;FR-023,Partial-UI,Không approve/execute refund cho Kho; policy thời hạn/phí chưa chốt giữ chờ.,Planned,Planned,Not Started,Not Run
+SCR-028,AC-090,US-030,FR-020;FR-023,Partial-UI,"Receive→H và qualifyH→Q là hai effect, carrier-only không đủ; server exactly-once Not Run.",Planned,Planned,Not Started,Not Run
+SCR-029,AC-100,US-034,FR-024;FR-025,Partial-UI,Giữ số kiểm/mốc/lý do và delta đề nghị; chưa stock write.,Planned,Planned,Not Started,Not Run
+SCR-029,AC-101,US-034,FR-024;FR-025,Partial-UI,"Warehouse chỉ count/request, không approve hoặc direct movement edit.",Planned,Planned,Not Started,Not Run
+SCR-029,AC-102,US-034,FR-024;FR-025,Partial-UI,"BridgeT0/T1 có movement rõ, không ép tổng; xuất/mutation đồng thời Not Run.",Planned,Planned,Not Started,Not Run
+SCR-030,AC-103,US-035,FR-024;FR-025,Deferred-server,"Có confirmation trước/sau/nguồn, chưa journal hoặc exactly-once apply thật.",Planned,Planned,Not Started,Not Run
+SCR-030,AC-104,US-035,FR-024;FR-025,Partial-UI,Kho không approve; cùng personKey dù2 account vẫn không reviewer độc lập.,Planned,Planned,Not Started,Not Run
+SCR-030,AC-105,US-035,FR-024;FR-025,Partial-UI,Version/unknown giữ chờ và same operation; CAS/fence/ledger thật chưa chạy.,Planned,Planned,Not Started,Not Run
+SCR-038,AC-061,US-021,FR-001;FR-031,Partial-UI,"Có5 tổ hợp fixture/ảnh/guide/source, khác bộ3 của AC; chưa master/publish/audit server.",Planned,Planned,Not Started,Not Run
+SCR-038,AC-062,US-021,FR-001;FR-031,Partial-UI,"Kho proposal-only, master/giá/C publish chưa đủ thì chờ; không direct set stock.",Planned,Planned,Not Started,Not Run
+SCR-038,AC-063,US-021,FR-001;FR-031,Partial-UI,Duplicate/retire/version có phản hồi và nhắc giữ lịch sử; unique index/cascade guard thật chưa chạy.,Planned,Planned,Not Started,Not Run
+SCR-039,AC-118,US-040,FR-030,Partial-UI,"4 account/3 người mẫu là tập con, không đổi owner+5 headcount; giữ ref/audit và ORD subset.",Planned,Planned,Not Started,Not Run
+SCR-039,AC-119,US-040,FR-030,Partial-UI,"Không self-role grant/technicalAdmin businessapprove, identity form không nâng role.",Planned,Planned,Not Started,Not Run
+SCR-039,AC-120,US-040,FR-030,Partial-UI,"Cùng owner/proof và changed/revoked có view, authVersion revoke/recheck server Not Run.",Planned,Planned,Not Started,Not Run
+SCR-040,AC-118,US-040,FR-030,Partial-UI,"Diff role/subset/scope/authVersion có source, chưa ghi grant/audit hoặc thu phiên thật.",Planned,Planned,Not Started,Not Run
+SCR-040,AC-119,US-040,FR-030,Partial-UI,"Ma trận readonly, không tự cấp businessapprove choAdmin/Kho, không client role authority.",Planned,Planned,Not Started,Not Run
+SCR-040,AC-120,US-040,FR-030,Deferred-server,Có revoked/same-person guardUI nhưng revoke giữa phiên/common fence thực cần server.,Planned,Planned,Not Started,Not Run
+SCR-041,AC-118,US-040,FR-030,Partial-UI,"Actor/audit history readonly đúng scope, chưa persistence hoặc grant audit thật.",Planned,Planned,Not Started,Not Run
+SCR-041,AC-119,US-040,FR-030,Partial-UI,"Admin không businessscope tự do, không sửa/xóa/export lịch sử qua UI.",Planned,Planned,Not Started,Not Run
+SCR-041,AC-120,US-040,FR-030,Partial-UI,"Revoked view không render dữ liệu, server authVersion/reviewer/session fence Not Run.",Planned,Planned,Not Started,Not Run

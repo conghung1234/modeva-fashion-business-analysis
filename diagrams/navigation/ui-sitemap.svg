@@ -191,6 +191,6 @@
 <text x="2450" y="1187.5" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">SCR-044 / dialog</text>
 <text x="2450" y="1212.5" font-family="Segoe UI,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="central">Thoát phiên hiện tại</text>
 <text x="1400.0" y="2406.0" font-family="Segoe UI,sans-serif" font-size="21" font-weight="400" text-anchor="middle" dominant-baseline="central">Một screen chỉ cung cấp action/field đúng actor; các role của screen không được hợp thành mọi quyền.</text>
-<text x="1400.0" y="2434.0" font-family="Segoe UI,sans-serif" font-size="21" font-weight="400" text-anchor="middle" dominant-baseline="central">P07-02/03:20 low/high customer/shared Designed-Draft,24 vận hành Planned; implementation Not Started.</text>
+<text x="1400.0" y="2434.0" font-family="Segoe UI,sans-serif" font-size="21" font-weight="400" text-anchor="middle" dominant-baseline="central">P07-02…04:30 low/high Designed-Draft,14 màn còn Planned; mọi implementation Not Started.</text>
 <text x="1400.0" y="2510.0" font-family="Segoe UI,sans-serif" font-size="20" font-weight="400" text-anchor="middle" dominant-baseline="central">Nguồn ux-model.json · xem Screen Register để đọc fields/validation/states/permission/trace.</text>
 </svg>
