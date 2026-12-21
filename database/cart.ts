@@ -28,7 +28,7 @@ export async function buyer(db: Db, ctx: BuyerContext, quote = false, s?: Client
 function owner(b: Buyer) { return b.userId ? { ownerKind: "account", userId: b.userId } : { ownerKind: "guest", guestContextKey: b.guestKey }; }
 export async function currentCart(db: Db, ctx: BuyerContext) { const b = await buyer(db, ctx); const d = await db.collection("carts").findOne({ ...owner(b), state: "active" }, { sort: { _id: -1 } }); return d ? cartView(d) : null; }
 async function owned(db: Db, b: Buyer, id: string, s?: ClientSession) { const d = await db.collection("carts").findOne({ _id: objectId(id), ...owner(b) }, { session: s }); requireCondition(d, 404, "NOT_FOUND"); return d; }
-export function cartView(d: Document) { return { id: d._id.toHexString() as string, version: d.version.toString() as string, state: d.state as "active" | "closed", lines: d.lines.map((l: Document) => ({ skuId: l.skuId.toHexString() as string, qty: l.qty as number })), requestedCouponCode: d.requestedCouponCode as string | null, reservationCreated: "none" as const }; }
+export function cartView(d: Document) { return { id: d._id.toHexString() as string, version: d.version.toString() as string, state: d.state as "active" | "closed", lines: (d.lines as Document[]).map(l => ({ skuId: l.skuId.toHexString() as string, qty: l.qty as number })), requestedCouponCode: d.requestedCouponCode as string | null, reservationCreated: "none" as const }; }
 export async function readCart(db: Db, ctx: BuyerContext, id: string) { return cartView(await owned(db, await buyer(db, ctx), id)); }
 export function commerceView(o: Document) { const ref = /^(cart|quote):([a-f0-9]{24})$/.exec(o.resultRef ?? ""); return { id: o._id.toHexString(), version: o.version.toString(), kind: "cart", state: o.state, resultType: ref?.[1] ?? null, resultId: ref?.[2] ?? null, nextAction: o.nextAction }; }
 export async function readCartOperation(db: Db, ctx: BuyerContext, id: string) {
@@ -56,7 +56,7 @@ async function preview(db: Db, b: Buyer, cart: Document, input: ReturnType<typeo
   const discounts = await db.collection("promotions").find({ kind: "product_discount", state: "active" }, { session: s }).limit(101).toArray(); requireCondition(discounts.length <= 100, 409, "COVERAGE_REQUIRED");
   const affected = new Set<string>();
   for (const d of discounts) {
-    const p = await promotionRule(db, d, s), r = p.rules; requireCondition(r.quotaMode === "none", 409, "COVERAGE_REQUIRED");
+    const p = await promotionRule(db, d, s); if (!p) continue; const r = p.rules; requireCondition(r.quotaMode === "none", 409, "COVERAGE_REQUIRED");
     const chosen = lines.filter(l => r.eligibilityMode === "all_skus" || r.eligibleSkuIds.some((x: ObjectId) => x.toHexString() === l.skuId)); if (!chosen.length) continue;
     requireCondition(chosen.every(l => !affected.has(l.skuId)), 409, "COVERAGE_REQUIRED"); const basis = chosen.reduce((n,l) => n + BigInt(l.lineNetVnd), 0n);
     if (basis < BigInt(r.minimumVnd.toString())) continue;
@@ -67,8 +67,9 @@ async function preview(db: Db, b: Buyer, cart: Document, input: ReturnType<typeo
   let couponOutcome = cart.requestedCouponCode ? "rejected" : "none";
   if (cart.requestedCouponCode) {
     const promo = await db.collection("promotions").findOne({ kind: "order_coupon", state: "active", couponCode: cart.requestedCouponCode }, { session: s });
-    if (promo) {
-      const p = await promotionRule(db, promo, s), r = p.rules;
+    const p = promo && await promotionRule(db, promo, s);
+    if (promo && p) {
+      const r = p.rules;
       const chosen = lines.filter(l => r.eligibilityMode === "all_skus" || r.eligibleSkuIds.some((x: ObjectId) => x.toHexString() === l.skuId)); const basis = chosen.reduce((n,l) => n + BigInt(l.lineNetVnd), 0n);
       const uses = await db.collection("couponUsages").countDocuments({ promotionId: promo._id, holdsQuota: true }, { session: s }); requireCondition(promo.committedUses.toString() === String(uses), 409, "COVERAGE_REQUIRED");
       const profile = b.userId && await db.collection("customers").findOne({ userId: b.userId }, { session: s });

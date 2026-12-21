@@ -5,7 +5,7 @@ import { loadLocalEnvironment, assertLocalDemoSetup } from "../../database/envir
 import { initializeZeroStock } from "../../database/stock";
 import type { Db } from "mongodb";
 const origin = "http://127.0.0.1:3400", sku = "300000000000000000000001", unknown = "300000000000000000000003";
-const evidence = "docs/09-development/evidence/p09-05";
+const evidence = process.env.MODEVA_INVENTORY_EVIDENCE ?? "docs/09-development/evidence/p09-05";
 const headers = { Origin: origin, "X-Modeva-Intent": "web", "Content-Type": "application/json" };
 const contexts = new Map<string, APIRequestContext>(); const ctx = (role = "Warehouse Staff") => contexts.get(role)!;
 const tick = () => new Promise(resolve => setTimeout(resolve, 3)); let sequence = 0;

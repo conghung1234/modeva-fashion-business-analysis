@@ -17,8 +17,9 @@ export async function cartContext(create = false): Promise<{ ctx: BuyerContext; 
   return { ctx: proof.ref ? { guestKey: opaqueBucket("guest-cart", proof.ref, config.secret), guestExpiresAt: proof.until } : {}, save: async () => { if (proof.ref && proof.until) jar.set(name, await sealData(proof, { password: config.secret, ttl: 86400 }), { httpOnly: true, secure: config.secure, sameSite: "lax", path: "/", expires: new Date(proof.until), maxAge: Math.max(0, Math.floor((new Date(proof.until).getTime() - Date.now()) / 1000)) }); } };
 }
 export async function pageCart() {
-  try { const { ctx } = await cartContext(); return { cart: await currentCart(await getDatabase(), ctx), error: null }; }
-  catch (e) { if (e instanceof AccountError && e.status === 401) return { cart: null, error: null }; return { cart: null, error: e instanceof AccountError && e.status === 403 ? "Giỏ dành cho Guest hoặc Customer. Tài khoản nhân viên dùng phần việc riêng." : "Chưa đọc được giỏ. Vui lòng thử tải lại." }; }
+  let account = false;
+  try { const { ctx } = await cartContext(); account = !!ctx.sessionRef; return { cart: await currentCart(await getDatabase(), ctx), error: null }; }
+  catch (e) { if (e instanceof AccountError && e.status === 401) return { cart: null, error: account ? "Phiên tài khoản đã hết hạn. Vui lòng đăng nhập lại để xem giỏ riêng." : null }; return { cart: null, error: e instanceof AccountError && e.status === 403 ? "Giỏ dành cho Guest hoặc Customer. Tài khoản nhân viên dùng phần việc riêng." : "Chưa đọc được giỏ. Vui lòng thử tải lại." }; }
 }
 export async function cartRoute(request: Request, segments: string[]) {
   const requestId = crypto.randomUUID(); const respond = (data: unknown, status = 200, version?: string) => Response.json({ data, meta: { requestId, evidenceType: "simulated" } }, { status, headers: { "Cache-Control": "no-store", "X-Request-Id": requestId, ...(version ? { ETag: `"v${version}"` } : {}) } });

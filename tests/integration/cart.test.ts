@@ -72,6 +72,28 @@ describe("owned carts and noncommitting price snapshots",()=>{
   });
   it("rejects unknown/stopped coupons explicitly and permits removing them",async()=>{
     const g=guest();let c=await filled(g);c=await coupon(g,c,"SIM-NOT-FOUND");expect((await q(g,c)).couponOutcome).toBe("rejected");c=await coupon(g,c,null);expect((await q(g,c)).couponOutcome).toBe("none");
+    c=await coupon(g,c);await db.collection("promotions").updateOne({_id:demoCouponId},{$set:{state:"stopped"}});try{expect((await q(g,c)).couponOutcome).toBe("rejected");}finally{await db.collection("promotions").updateOne({_id:demoCouponId},{$set:{state:"active"}});}
+  });
+  it("distinguishes expired/not-yet-active offers from missing time evidence and uses only the eligible threshold basis",async()=>{
+    const g=guest(),c=await coupon(g,await filled(g,[sku,other])),p=(await db.collection("policies").findOne({_id:couponPolicyId}))!;
+    try{
+      await db.collection("policies").updateOne({_id:couponPolicyId},{$set:{effectiveTo:new Date("2026-01-02T00:00:00Z")}});expect((await q(g,c)).couponOutcome).toBe("rejected");
+      await db.collection("policies").updateOne({_id:couponPolicyId},{$set:{effectiveFrom:new Date("2029-01-01T00:00:00Z"),effectiveTo:p.effectiveTo}});expect((await q(g,c)).couponOutcome).toBe("rejected");
+      await db.collection("policies").updateOne({_id:couponPolicyId},{$set:{effectiveFrom:null}});await expect(q(g,c)).rejects.toMatchObject({status:409});
+      await db.collection("policies").updateOne({_id:couponPolicyId},{$set:{effectiveFrom:p.effectiveFrom,"rules.eligibilityMode":"selected_skus","rules.eligibleSkuIds":[new ObjectId(sku)],"rules.minimumVnd":Long.fromNumber(500000)}});expect((await q(g,c)).couponOutcome).toBe("rejected");
+    }finally{await db.collection("policies").updateOne({_id:couponPolicyId},{$set:{effectiveFrom:p.effectiveFrom,effectiveTo:p.effectiveTo,rules:p.rules}});}
+  });
+  it("reads exhausted total/per-customer holds, including pending-review usage, without consuming or restoring a slot",async()=>{
+    // Synthetic future-checkout usage fixture, owned test DB only; no claim of order runtime.
+    const policy=new ObjectId(),promotion=new ObjectId(),usage=new ObjectId(),base=(await db.collection("policies").findOne({_id:couponPolicyId}))!,customer=(await db.collection("customers").findOne({userId:{$ne:null}}))!;
+    await db.collection("policies").insertOne({...base,_id:policy,policyKey:"SIM-TEST:quota",rules:{...demoCouponRules(),quotaMode:"both",totalUsageLimit:Long.ONE,perCustomerLimit:Long.ONE,identityPolicyRef:"SIM-COM-03:account-profile"}});
+    await db.collection("promotions").insertOne({...record("SIM-TEST:quota",null,promotion),name:"SIM quota",kind:"order_coupon",couponCode:"SIM-QUOTA",policyId:policy,state:"active",committedUses:Long.ONE,quotaRevision:Long.ONE});
+    await db.collection("couponUsages").insertOne({...record("SIM-TEST:future-checkout-hold",null,usage),promotionId:promotion,policyId:policy,orderId:new ObjectId(),customerId:customer._id,eligibilityRef:"SIM-TEST:owned-profile",state:"pending_review",claimOperationId:new ObjectId(),restoreOperationId:null,holdsQuota:true});
+    const a=actors.get("customer")!,c=await coupon(a,await filled(a),"SIM-QUOTA");
+    try{const before=await unchanged();expect((await q(a,c)).couponOutcome).toBe("rejected");expect(await unchanged()).toEqual(before);
+      await db.collection("policies").updateOne({_id:policy},{$set:{"rules.totalUsageLimit":Long.fromNumber(2)}});expect((await q(a,c)).couponOutcome).toBe("rejected");
+      await db.collection("couponUsages").updateOne({_id:usage},{$set:{state:"restored",holdsQuota:false}});await db.collection("promotions").updateOne({_id:promotion},{$set:{committedUses:Long.ZERO},$inc:{quotaRevision:Long.ONE}});expect((await q(a,c)).couponOutcome).toBe("eligible");
+    }finally{await db.collection("couponUsages").deleteOne({_id:usage});await db.collection("promotions").updateOne({_id:promotion},{$set:{state:"stopped",committedUses:Long.ZERO}});}
   });
   it("requires real account/profile ownership for a per-customer coupon; Guest receives identity_required",async()=>{
     const id=new ObjectId(),p=new ObjectId();const base=(await db.collection("policies").findOne({_id:couponPolicyId}))!;

@@ -25,7 +25,9 @@ export async function pricingPolicy(db: Db, s?: ClientSession) {
   requireCondition(p && p.contentText === JSON.stringify(priceRules), 409, "COVERAGE_REQUIRED"); return p;
 }
 export async function promotionRule(db: Db, promotion: Document, s: ClientSession) {
-  const p = await db.collection("policies").findOne({ _id: promotion.policyId, kind: "promotion", coverage: "complete", authorityRef: "SIM-COM-1", state: "proposed", effectiveFrom: { $lte: new Date() }, effectiveTo: { $gt: new Date() } }, { session: s });
+  const p = await db.collection("policies").findOne({ _id: promotion.policyId, kind: "promotion", coverage: "complete", authorityRef: "SIM-COM-1", state: "proposed" }, { session: s });
+  requireCondition(p && p.effectiveFrom instanceof Date && p.effectiveTo instanceof Date && p.effectiveFrom < p.effectiveTo, 409, "COVERAGE_REQUIRED");
+  if (p.effectiveFrom > new Date() || p.effectiveTo <= new Date()) return null;
   const r = p?.rules;
   requireCondition(r && ["all_skus", "selected_skus"].includes(r.eligibilityMode) && (r.eligibilityMode !== "selected_skus" || r.eligibleSkuIds.length) && r.minimumVnd !== null && r.basisCode === priceRules.basis && r.roundingPolicyRef === "SIM-COM-02" && ["none", "total", "per_customer", "both"].includes(r.quotaMode) && r.compatibility !== "unknown", 409, "COVERAGE_REQUIRED");
   discountAmount(0n, r);

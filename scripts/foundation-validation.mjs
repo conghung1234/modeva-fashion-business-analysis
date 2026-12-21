@@ -6,13 +6,15 @@ import { spawnSync, execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const inventory = process.env.MODEVA_VALIDATION_PART === "P09-05";
+const cart = process.env.MODEVA_VALIDATION_PART === "P09-06";
+const inventory = cart || process.env.MODEVA_VALIDATION_PART === "P09-05";
 const stock = inventory || process.env.MODEVA_VALIDATION_PART === "P09-04";
 const catalogue = stock || process.env.MODEVA_VALIDATION_PART === "P09-03";
 const accounts = catalogue || process.env.MODEVA_VALIDATION_PART === "P09-02";
-const part = inventory ? "P09-05" : stock ? "P09-04" : catalogue ? "P09-03" : accounts ? "P09-02" : "P09-01";
+const part = cart ? "P09-06" : inventory ? "P09-05" : stock ? "P09-04" : catalogue ? "P09-03" : accounts ? "P09-02" : "P09-01";
 const evidenceFolder = `docs/09-development/evidence/${part.toLowerCase()}`;
 const evidencePath = path.join(root, evidenceFolder, "validation.json");
+if (cart) process.env.MODEVA_INVENTORY_EVIDENCE = `${evidenceFolder}/inventory`;
 if (inventory) process.env.MODEVA_STOCK_EVIDENCE = `${evidenceFolder}/stock`;
 if (stock) process.env.MODEVA_CATALOGUE_EVIDENCE = `${evidenceFolder}/catalogue`;
 if (catalogue) process.env.MODEVA_ACCOUNT_EVIDENCE = `${evidenceFolder}/accounts`;
@@ -33,6 +35,7 @@ for (const name of ["BeVietnamPro-Regular.ttf", "BeVietnamPro-Medium.ttf", "BeVi
 if (catalogue) files.push("scripts/catalogue-validation.mjs");
 if (stock) files.push("scripts/stock-validation.mjs", "playwright.stock.config.ts");
 if (inventory) files.push("scripts/inventory-validation.mjs", "playwright.inventory.config.ts");
+if (cart) files.push("scripts/cart-validation.mjs", "playwright.cart.config.ts", "docs/06-system-design/api/commerce-decisions.json");
 files.sort();
 const binary = new Set([".png", ".ttf", ".jpg", ".woff", ".woff2"]);
 function hash(name) {
@@ -46,7 +49,8 @@ if (catalogue) screenshots.push(...["catalogue-390.png", "catalogue-1440.png", "
 
 if (stock) screenshots.push(...["receipt-applied-1440.png", "stockroom-390.png", "stockroom-1440.png", "ledger-1440.png"].map(name => `${process.env.MODEVA_STOCK_EVIDENCE ?? evidenceFolder}/${name}`));
 
-if (inventory) screenshots.push(...["approved-1440.png", "applied-1440.png", "inventory-390.png", "inventory-1440.png"].map(name => `${evidenceFolder}/${name}`));
+if (inventory) screenshots.push(...["approved-1440.png", "applied-1440.png", "inventory-390.png", "inventory-1440.png"].map(name => `${process.env.MODEVA_INVENTORY_EVIDENCE ?? evidenceFolder}/${name}`));
+if (cart) screenshots.push(...["quote-delivery-1440.png", "cart-390.png", "cart-1440.png"].map(name => `${evidenceFolder}/${name}`));
 
 if (process.argv.includes("--check")) {
   const evidence = JSON.parse(fs.readFileSync(evidencePath, "utf8"));
@@ -61,7 +65,7 @@ if (process.argv.includes("--check")) {
   const cli = process.env.npm_execpath;
   if (!cli || !fs.existsSync(cli)) throw new Error("RUN_USING_PNPM_VERIFY_FOUNDATION");
   const isNodeCli = /\.(?:c?js|mjs)$/.test(cli);
-  for (const args of [["check"], ["test:integration"], ["build"], ["test:e2e"], ...(accounts ? [["test:accounts"]] : []), ...(stock ? [["test:stock"]] : []), ...(inventory ? [["test:inventory"]] : []), ["peers", "check"], ["audit", "--prod", "--audit-level", "high"]]) {
+  for (const args of [["check"], ["test:integration"], ["build"], ["test:e2e"], ...(accounts ? [["test:accounts"]] : []), ...(stock ? [["test:stock"]] : []), ...(inventory ? [["test:inventory"]] : []), ...(cart ? [["test:cart"]] : []), ["peers", "check"], ["audit", "--prod", "--audit-level", "high"]]) {
     const startedAt = new Date().toISOString();
     const result = spawnSync(isNodeCli ? process.execPath : cli, isNodeCli ? [cli, ...args] : args, { cwd: root, encoding: "utf8", windowsHide: true, maxBuffer: 10 * 1024 * 1024 });
     const output = `${result.stdout || ""}${result.stderr || ""}`.replace(/\x1b\[[0-9;]*m/g, "");
@@ -77,6 +81,8 @@ if (process.argv.includes("--check")) {
   if (stockReport && (stockReport.stats.expected !== 8 || stockReport.stats.unexpected || stockReport.stats.skipped || stockReport.stats.flaky)) throw new Error("STOCK_BROWSER_CASES_NOT_ALL_PASSED");
   const inventoryReport = inventory ? JSON.parse(fs.readFileSync(path.join(root, "test-results/inventory-e2e.json"), "utf8")) : null;
   if (inventoryReport && (inventoryReport.stats.expected !== 8 || inventoryReport.stats.unexpected || inventoryReport.stats.skipped || inventoryReport.stats.flaky)) throw new Error("INVENTORY_BROWSER_CASES_NOT_ALL_PASSED");
+  const cartReport = cart ? JSON.parse(fs.readFileSync(path.join(root, "test-results/cart-e2e.json"), "utf8")) : null;
+  if (cartReport && (cartReport.stats.expected !== 12 || cartReport.stats.unexpected || cartReport.stats.skipped || cartReport.stats.flaky)) throw new Error("CART_BROWSER_CASES_NOT_ALL_PASSED");
   const unitTests = Number(runs.find((run) => run.command === "pnpm check").output.match(/\bTests\s+(\d+)\s+passed/)?.[1]);
   const mongoIntegrationTests = Number(runs.find((run) => run.command === "pnpm test:integration").output.match(/\bTests\s+(\d+)\s+passed/)?.[1]);
   if (!unitTests || !mongoIntegrationTests) throw new Error("MISSING_EXECUTED_TEST_COUNTS");
@@ -85,10 +91,11 @@ if (process.argv.includes("--check")) {
   if (JSON.stringify(before) !== JSON.stringify(after)) throw new Error("SOURCE_CHANGED_DURING_VALIDATION_NO_PASSED_EVIDENCE");
   const evidence = {
     part, result: "Passed", businessData: "Simulated", createdAt: new Date().toISOString(),
-    scope: inventory ? "Count book/time snapshots, supported movement bridges, independent adjustment request/approval/assigned execution and scoped source journal; foundation/account/catalogue/receipt regression. Not unknown opening/rejection/return-receipt/checkout/order/payment/POS/report/UAT/load/restore/deploy acceptance." : stock ? "Scoped stock reads, receipt creation/count/accept/held qualification, sourced immutable movements and opening-zero guard; account/catalogue/foundation regression. Not count-adjustment/return-receipt/checkout/order/payment/POS/report/UAT/load/restore/deploy acceptance." : catalogue ? "Catalogue master/identity/proposals, published search/filter/SKU/availability and account/foundation regression. Not cart/stock receiving/orders/payment/POS/report/UAT/load/restore/deploy acceptance." : accounts ? "Account/session/profile/address/staff/assigned-contact/six-role checks and foundation regression. Not all business ACs, commerce/UAT/load/restore/deployment acceptance." : "Application foundation only. Not commerce/auth/RBAC/UAT/load/restore/deployment acceptance.",
+    scope: cart ? "Guest/Customer owned carts and versioned noncommitting five-minute price quotes; catalogue/stock/policy sources, integer discounts, identity/expiry/replay/race and actual UI with prior phase regression. Not checkout/order/reservation/payment/POS/promotion management/UAT/load/restore/deploy acceptance." : inventory ? "Count book/time snapshots, supported movement bridges, independent adjustment request/approval/assigned execution and scoped source journal; foundation/account/catalogue/receipt regression. Not unknown opening/rejection/return-receipt/checkout/order/payment/POS/report/UAT/load/restore/deploy acceptance." : stock ? "Scoped stock reads, receipt creation/count/accept/held qualification, sourced immutable movements and opening-zero guard; account/catalogue/foundation regression. Not count-adjustment/return-receipt/checkout/order/payment/POS/report/UAT/load/restore/deploy acceptance." : catalogue ? "Catalogue master/identity/proposals, published search/filter/SKU/availability and account/foundation regression. Not cart/stock receiving/orders/payment/POS/report/UAT/load/restore/deploy acceptance." : accounts ? "Account/session/profile/address/staff/assigned-contact/six-role checks and foundation regression. Not all business ACs, commerce/UAT/load/restore/deployment acceptance." : "Application foundation only. Not commerce/auth/RBAC/UAT/load/restore/deployment acceptance.",
     runtime: { node: process.version, platform: process.platform, browser: process.env.CI ? "Playwright Chromium" : "Installed Chrome", mongo },
     baseCommit: execFileSync("git", ["rev-parse", "HEAD"], { cwd: root, encoding: "utf8" }).trim(),
-    unitTests, mongoIntegrationTests, browserTests: report.stats.expected + (authReport?.stats.expected ?? 0) + (stockReport?.stats.expected ?? 0) + (inventoryReport?.stats.expected ?? 0),
+    unitTests, mongoIntegrationTests, browserTests: report.stats.expected + (authReport?.stats.expected ?? 0) + (stockReport?.stats.expected ?? 0) + (inventoryReport?.stats.expected ?? 0) + (cartReport?.stats.expected ?? 0),
+    ...(cart ? { cartBrowserTests: cartReport.stats.expected } : {}),
     ...(accounts ? { foundationBrowserTests: report.stats.expected, accountBrowserTests: catalogue ? 10 : authReport.stats.expected, ...(catalogue ? { catalogueBrowserTests: 8, ...(stock ? { stockBrowserTests: 8, ...(inventory ? { inventoryBrowserTests: 8 } : {}) } : {}) } : {}) } : {}),
     runs, hashPolicy: "Text normalized to LF, binary raw; environment secrets/build outputs excluded",
     sourceSha256: after,
