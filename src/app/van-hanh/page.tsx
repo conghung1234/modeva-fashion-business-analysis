@@ -1,0 +1,16 @@
+import Link from "next/link";
+import { ArrowUpRight, ShieldCheck, UsersRound, UserRound, PackageCheck } from "lucide-react";
+import { workspaceAccount } from "@/lib/server/account-pages";
+import { AccountShell, AccessDenied } from "@/components/account-shell";
+import { roleLabels } from "@/lib/account-ui";
+export const metadata = { title: "Không gian làm việc" };
+export const dynamic = "force-dynamic";
+export default async function WorkspacePage() {
+  const current = await workspaceAccount(); const { account, staff, customers, isStaff } = current;
+  if (!isStaff) return <AccessDenied />;
+  return <AccountShell workspace staff={staff} customers={customers} active="/van-hanh" email={account.displayLogin}><div className="page-heading"><p className="eyebrow">MODEVA WORKSPACE</p><h1>Một ngày làm việc<br /><em>gọn gàng hơn.</em></h1><p>{account.roles.map(r => roleLabels[r]).join(" · ")}</p></div><div className="workspace-banner"><ShieldCheck size={22} /><div><strong>Đúng vai trò. Đúng phần việc.</strong><p>Quyền truy cập dựa trên phân công hiện tại của tài khoản.</p></div><span className="badge">Mô phỏng</span></div><div className="workspace-cards">
+    {staff && <><Link className="workspace-card" href="/van-hanh/nhan-vien"><UsersRound size={25} /><h2>Nhân viên</h2><p>Danh tính, trạng thái và kiểm soát truy cập của nhân viên.</p><span>Quản lý nhân viên <ArrowUpRight size={19} /></span></Link><Link className="workspace-card" href="/van-hanh/phan-quyen"><ShieldCheck size={25} /><h2>Phân quyền</h2><p>Rà soát ma trận sáu vai trò và phạm vi quyền được cấp.</p><span>Quản lý quyền <ArrowUpRight size={19} /></span></Link></>}
+    {customers && <Link className="workspace-card" href="/van-hanh/khach-hang"><UserRound size={25} /><h2>Khách được giao</h2><p>Thông tin khách hàng trong yêu cầu hoặc đơn đang phụ trách.</p><span>Xem phần việc <ArrowUpRight size={19} /></span></Link>}
+    {!staff && !customers && <div className="panel workspace-placeholder"><PackageCheck size={30} /><h2>Không gian đã sẵn sàng</h2><p>Tài khoản kho đã được nhận diện. Các màn hình kho sẽ được bổ sung ở phần triển khai nghiệp vụ tiếp theo.</p></div>}
+    </div><div className="workspace-note"><p className="eyebrow">PHẠM VI BẢN DEMO HIỆN TẠI</p><p>Tài khoản, thông tin khách hàng và phân quyền. Dữ liệu hoàn toàn mô phỏng.</p></div></AccountShell>;
+}

@@ -16,6 +16,9 @@ export async function pageAccount() {
   const actor = await resolveActor(await getDatabase(), session.sessionRef);
   return { actor, account: accountView(actor) };
 }
+export async function listCursor(actor: Actor, resource: string, after: string) {
+  return sealData({ scope: `${actor.user._id.toHexString()}:${actor.user.authVersion.toString()}:${resource}`, after }, { password: authConfiguration().secret, ttl: 900 });
+}
 const messages: Record<string, string> = {
   BAD_REQUEST: "Yêu cầu không hợp lệ.", UNAUTHENTICATED: "Email hoặc mật khẩu không đúng, tài khoản bị khóa hoặc phiên đã hết hạn.", FORBIDDEN: "Bạn chưa được cấp quyền cho thao tác này.", ORIGIN_REJECTED: "Yêu cầu phải được gửi từ trang MODEVA hiện tại.", NOT_FOUND: "Không tìm thấy nội dung trong phạm vi được phép.",
   VALIDATION_FAILED: "Vui lòng kiểm tra các trường thông tin.", COVERAGE_REQUIRED: "Nhân viên chưa có thông tin định danh và thông tin đăng nhập qua bootstrap.", STATE_CONFLICT: "Trạng thái hiện tại không cho phép thao tác này.", PRECONDITION_FAILED: "Dữ liệu đã thay đổi. Hãy tải lại trước khi lưu.", PRECONDITION_REQUIRED: "Cần phiên bản dữ liệu trước khi lưu.", IDEMPOTENCY_CONFLICT: "Mã gửi lại đã được dùng cho nội dung khác.", RATE_LIMITED: "Bạn đã thử quá nhiều lần. Vui lòng chờ rồi thử lại.", PAYLOAD_TOO_LARGE: "Nội dung vượt quá giới hạn.", UNSUPPORTED_MEDIA_TYPE: "Chỉ nhận JSON.", UNAVAILABLE: "Dịch vụ tài khoản chưa sẵn sàng. Vui lòng thử lại.",

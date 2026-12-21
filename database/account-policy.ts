@@ -1,6 +1,6 @@
 import { type Db, type ClientSession, type Document, ObjectId, Long } from "mongodb";
-import policy from "../docs/04-requirements-specification/access-policy.json";
-import decisions from "../docs/06-system-design/api/foundation-decisions.json";
+import policy from "../docs/04-requirements-specification/access-policy.json" with { type: "json" };
+import decisions from "../docs/06-system-design/api/foundation-decisions.json" with { type: "json" };
 import { commonDocument, storeId } from "./common";
 import { requireCondition, type Role, type GrantInput } from "./account-input";
 

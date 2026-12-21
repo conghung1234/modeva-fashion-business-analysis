@@ -1,6 +1,7 @@
 import { execFileSync } from "node:child_process";
 import { mkdir } from "node:fs/promises";
 import { expect, test } from "@playwright/test";
+const evidence = process.env.MODEVA_FOUNDATION_EVIDENCE ?? "docs/09-development/evidence/p09-01";
 
 test("home reads the seeded catalogue, navigation and disclosure work", async ({ page, request }) => {
   const errors: string[] = [];
@@ -26,7 +27,7 @@ test("home reads the seeded catalogue, navigation and disclosure work", async ({
 });
 
 test("desktop and mobile layout preserve the design system", async ({ page }) => {
-  await mkdir("docs/09-development/evidence/p09-01", { recursive: true });
+  await mkdir(evidence, { recursive: true });
   for (const width of [320, 390, 768, 1440]) {
     await page.setViewportSize({ width, height: 1000 });
     await page.goto("/");
@@ -34,7 +35,7 @@ test("desktop and mobile layout preserve the design system", async ({ page }) =>
     await page.evaluate(() => document.fonts.ready);
     await expect.poll(() => page.locator("img").evaluateAll((images) => images.every((image) => image instanceof HTMLImageElement && image.complete && image.naturalWidth > 0))).toBe(true);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
-    if (width === 390 || width === 1440) await page.screenshot({ path: `docs/09-development/evidence/p09-01/home-${width}.png`, fullPage: true });
+    if (width === 390 || width === 1440) await page.screenshot({ path: `${evidence}/home-${width}.png`, fullPage: true });
   }
 });
 
@@ -43,7 +44,7 @@ test("status page queries the API and keyboard navigation has a visible skip lin
   await expect(page.getByRole("heading", { name: "Nền tảng đã kết nối" })).toBeVisible();
   await page.getByRole("button", { name: "Kiểm tra lại" }).click();
   await expect(page.getByRole("heading", { name: "Nền tảng đã kết nối" })).toBeVisible();
-  await page.screenshot({ path: "docs/09-development/evidence/p09-01/status-ready.png", fullPage: true });
+  await page.screenshot({ path: `${evidence}/status-ready.png`, fullPage: true });
   await page.goto("/");
   await page.keyboard.press("Tab");
   await expect(page.getByRole("link", { name: "Đến nội dung chính" })).toBeFocused();
@@ -63,7 +64,7 @@ test("real database outage returns503 without fake catalogue; recovery succeeds"
     expect((await request.get("/api/health/live")).status()).toBe(200);
     await page.goto("/trang-thai");
     await expect(page.getByRole("heading", { name: "Chưa kết nối được dữ liệu" })).toBeVisible({ timeout: 15000 });
-    await page.screenshot({ path: "docs/09-development/evidence/p09-01/status-unavailable.png", fullPage: true });
+    await page.screenshot({ path: `${evidence}/status-unavailable.png`, fullPage: true });
     await page.goto("/");
     await expect(page.getByRole("heading", { name: "Chưa tải được bộ sưu tập mẫu" })).toBeVisible({ timeout: 15000 });
     await expect(page.getByRole("heading", { name: "Sơ mi linen phom thoải mái" })).toHaveCount(0);

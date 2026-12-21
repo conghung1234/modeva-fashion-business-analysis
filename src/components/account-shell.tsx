@@ -1,0 +1,9 @@
+import Link from "next/link";
+import { ArrowLeft, UserRound, MapPin, ShieldCheck, UsersRound, LayoutDashboard } from "lucide-react";
+import { LogoutButton } from "./logout-button";
+
+export function AccountShell({ children, workspace = false, staff = false, customers = false, active, email }: { children: React.ReactNode; workspace?: boolean; staff?: boolean; customers?: boolean; active: string; email: string }) {
+  const links = workspace ? [{ href: "/van-hanh", label: "Tổng quan", icon: LayoutDashboard }, ...(staff ? [{ href: "/van-hanh/nhan-vien", label: "Nhân viên", icon: UsersRound }, { href: "/van-hanh/phan-quyen", label: "Phân quyền", icon: ShieldCheck }] : []), ...(customers ? [{ href: "/van-hanh/khach-hang", label: "Khách được giao", icon: UserRound }] : [])] : [{ href: "/tai-khoan", label: "Thông tin cá nhân", icon: UserRound }, { href: "/tai-khoan#dia-chi", label: "Sổ địa chỉ", icon: MapPin }];
+  return <div className="container account-layout"><aside className="account-sidebar"><Link href="/" className="back-link"><ArrowLeft size={16} />Về cửa hàng</Link><p className="eyebrow">{workspace ? "MODEVA WORKSPACE" : "GÓC RIÊNG CỦA BẠN"}</p><p className="sidebar-email">{email}</p><nav aria-label={workspace ? "Điều hướng vận hành" : "Điều hướng tài khoản"}>{links.map(({ href, label, icon: Icon }) => <Link key={href} href={href} aria-current={active === href ? "page" : undefined}><Icon size={18} />{label}</Link>)}</nav><div className="sidebar-bottom"><span className="badge">Môi trường mô phỏng</span><LogoutButton /></div></aside><section className="account-main">{children}</section></div>;
+}
+export function AccessDenied() { return <div className="empty-state"><ShieldCheck size={28} /><h1>Chưa có quyền truy cập</h1><p>Tài khoản của bạn chưa được cấp quyền cho phần việc này.</p><Link className="button button-primary" href="/tai-khoan">Về tài khoản</Link></div>; }

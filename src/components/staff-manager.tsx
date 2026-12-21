@@ -1,0 +1,26 @@
+"use client";
+import { useState, type FormEvent } from "react";
+import { Plus, ShieldCheck, UsersRound } from "lucide-react";
+import { type Staff, type Operation, roleLabels } from "@/lib/account-ui";
+import { accountFetch, ApiError, useAccountMutation } from "./account-api";
+import { AccountFeedback } from "./account-feedback";
+
+const stateLabel = { active: "Đang hoạt động", locked: "Đã khóa", retired: "Đã ngừng" };
+export function StaffManager({ initial, selfId, initialCursor }: { initial: Staff[]; selfId: string; initialCursor: string | null }) {
+  const [staff, setStaff] = useState(initial); const [cursor, setCursor] = useState(initialCursor); const [selectedId, setSelected] = useState(""); const [state, setState] = useState("locked"); const [reason, setReason] = useState(""); const [email, setEmail] = useState(""); const [loadError, setLoadError] = useState<ApiError | null>(null); const [loading, setLoading] = useState(false);
+  const create = useAccountMutation(); const update = useAccountMutation(); const selected = staff.find(u => u.id === selectedId);
+  async function refresh() { const page = await accountFetch<{ items: Staff[]; nextCursor: string | null }>("ops/staff?limit=50"); setStaff(page.items); setCursor(page.nextCursor); }
+  async function add(e: FormEvent) {
+    e.preventDefault(); const result = await create.submit<Operation>("ops/staff", "POST", { loginKey: email, reason });
+    if (result) { setEmail(""); setReason(""); try { await refresh(); } catch { setLoadError(new ApiError("Đã tạo nhân viên. Hãy tải lại danh sách để xem.")); } }
+  }
+  async function save(e: FormEvent) {
+    e.preventDefault(); if (!selected) return;
+    const result = await update.submit<Operation>(`ops/staff/${selected.id}`, "PATCH", { state, reason }, selected.version);
+    if (result) { setSelected(""); setReason(""); try { await refresh(); } catch { setLoadError(new ApiError("Đã thay đổi trạng thái. Hãy tải lại danh sách.")); } }
+  }
+  return <><div className="panel"><div className="panel-heading"><span className="icon-tile"><UsersRound size={21} /></span><div><h2>Danh sách nhân viên</h2><p>Khóa hoặc đổi quyền sẽ kết thúc các phiên hiện có của nhân viên.</p></div></div><div className="staff-list">{staff.map(u => <article className="staff-row" key={u.id}><div className="avatar" aria-hidden="true">{u.loginKey.slice(0, 1).toUpperCase()}</div><div className="staff-identity"><h3>{u.loginKey}</h3><p>{u.roles.map(r => roleLabels[r]).join(" · ") || "Chưa cấp vai trò"}</p>{(!u.credentialReady || !u.identityEvidencePresent) && <p className="warning-text">Chờ thiết lập định danh an toàn</p>}</div><span className={`badge ${u.state === "active" ? "badge-success" : ""}`}>{stateLabel[u.state]}</span>{u.id === selfId ? <span className="field-hint">Bạn</span> : <button className="button button-secondary compact-button" onClick={() => { setSelected(u.id); setState(u.state); setReason(""); }}>Đổi trạng thái</button>}</article>)}</div>{cursor && <button disabled={loading} className="button button-secondary" onClick={async () => { setLoading(true); try { const next = await accountFetch<{ items: Staff[]; nextCursor: string | null }>(`ops/staff?limit=50&cursor=${encodeURIComponent(cursor)}`); setStaff([...staff, ...next.items]); setCursor(next.nextCursor); } catch { setLoadError(new ApiError("Chưa tải được trang tiếp theo.")); } finally { setLoading(false); } }}>Xem thêm nhân viên</button>}<AccountFeedback error={loadError} /></div>
+    {selected && <form className="panel stack-form" onSubmit={save} aria-label="Đổi trạng thái nhân viên"><div className="panel-heading"><ShieldCheck size={22} /><div><h2>Trạng thái tài khoản</h2><p>{selected.loginKey}</p></div></div><div className="form-grid"><label>Trạng thái mới<select value={state} onChange={e => setState(e.target.value)}><option value="active">Đang hoạt động</option><option value="locked">Đã khóa</option><option value="retired">Đã ngừng (không mở lại)</option></select></label><label>Lý do thay đổi<input required maxLength={500} value={reason} onChange={e => setReason(e.target.value)} /></label></div><p className="field-hint">Nhân viên chỉ có thể được kích hoạt sau khi đã thiết lập định danh và thông tin đăng nhập qua quy trình an toàn.</p><AccountFeedback error={update.error} notice={update.notice} /><div className="form-actions"><button type="button" className="button button-secondary" onClick={() => setSelected("")}>Hủy</button><button className="button button-primary" disabled={update.busy}>Lưu trạng thái</button></div></form>}
+    <form className="panel stack-form" onSubmit={add} aria-label="Tạo nhân viên"><div className="panel-heading"><Plus size={22} /><div><h2>Thêm nhân viên</h2><p>Tài khoản mới bắt đầu ở trạng thái đã khóa, chưa được cấp quyền.</p></div></div><div className="form-grid"><label>Email đăng nhập<input type="email" required maxLength={254} value={email} onChange={e => setEmail(e.target.value)} /></label><label>Lý do tạo<input required maxLength={500} value={reason} onChange={e => setReason(e.target.value)} /></label></div><AccountFeedback error={create.error} notice={create.notice} /><div className="form-actions"><button disabled={create.busy} className="button button-primary">Tạo tài khoản chờ thiết lập</button></div></form>
+  </>;
+}

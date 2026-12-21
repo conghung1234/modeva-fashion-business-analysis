@@ -1,0 +1,15 @@
+import "server-only";
+import { redirect } from "next/navigation";
+import { AccountError } from "../../../database/account-input";
+import { pageAccount } from "./accounts";
+import { permits } from "../../../database/account-policy";
+import { getDatabase } from "../../../database/client";
+
+export async function requirePageAccount() {
+  try { return await pageAccount(); }
+  catch (error) { if (error instanceof AccountError && error.status === 401) redirect("/dang-nhap"); throw error; }
+}
+export async function workspaceAccount() {
+  const current = await requirePageAccount(); const db = await getDatabase();
+  return { ...current, staff: await permits(db, current.actor.user, "staff.manage_identity", "technical"), customers: await permits(db, current.actor.user, "profile.read_scope", "assigned"), isStaff: current.account.roles.some(r => ["Admin", "Store Manager", "Sales Staff", "Warehouse Staff"].includes(r)) };
+}

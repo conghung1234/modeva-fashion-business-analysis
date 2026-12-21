@@ -3,9 +3,17 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-SPEC-168 |
-| Phần | P09-01 / local development / MÔ PHỎNG |
+| Phần | P09-01/P09-02 / local development / MÔ PHỎNG |
 
-Đã có trang chủ Next.js đọc hai sản phẩm mẫu từ MongoDB, trang trạng thái và API health. Chưa đăng nhập/RBAC/cart/checkout/POS/thu–hoàn hoặc112 business APIs. Ảnh AI, dữ liệu và giá là mô phỏng; chưa deploy Vercel/Atlas.
+Đã có trang chủ Next.js đọc hai sản phẩm mẫu từ MongoDB, tài khoản/phiên, hồ sơ/địa chỉ và phân quyền sáu vai trò. Ảnh AI, dữ liệu và giá là mô phỏng; chưa cart/checkout/POS/thu–hoàn hoặc deploy Vercel/Atlas. Phần dưới giữ hướng dẫn nền tảng; hướng dẫn tài khoản hiện hành ở ngay đây và [ACCOUNT_GUIDE](../09-development/ACCOUNT_GUIDE.md).
+
+## Tài khoản P09-02
+
+Sau seed nền tảng, chạy `pnpm auth:bootstrap` trước `pnpm dev`. Secret tự sinh trong .env.local khi thiếu; mật khẩu riêng cho năm account mô phỏng ở .credentials/p09-02.local.json (Git ignored). Mở file local để xem, không đưa mật khẩu lên GitHub. Guest không account. Bootstrap lặp không reset quyền/trạng thái/profile/password hoặc công việc đã sửa. Nếu dev đã chạy trước khi sinh secret, khởi động lại app.
+
+Mở [đăng nhập](http://127.0.0.1:3000/dang-nhap). Email mô phỏng: admin@modeva.test, manager@modeva.test, sales@modeva.test, warehouse@modeva.test, customer@modeva.test. Admin chỉ kỹ thuật; Manager/Sales hồ sơ trong việc được giao; Customer chỉ own. [Luồng demo và staff provisioning](../09-development/ACCOUNT_GUIDE.md).
+
+Kiểm hiện hành: `pnpm verify:accounts`,30unit/22Mongo integration/14browser, evidence tại docs/09-development/evidence/p09-02. `pnpm verify:accounts-evidence` kiểm hash, không chạy tests. CI hiện chạy bộ này. Bộ verify:foundation/verify:evidence và số17/6/4 phía dưới là công cụ/snapshot P09-01; không dùng freshness cũ để xác nhận app P09-02.
 
 ## Chuẩn bị một lần
 

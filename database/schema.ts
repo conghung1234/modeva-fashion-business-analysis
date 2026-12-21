@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import type { Document } from "mongodb";
-import model from "../docs/06-system-design/mongo-data-model.json";
+import model from "../docs/06-system-design/mongo-data-model.json" with { type: "json" };
 
 type Field = { name: string; type: string; presence: string };
 const shapes = new Map(model.shapes.map((shape) => [shape.name, shape.fields]));

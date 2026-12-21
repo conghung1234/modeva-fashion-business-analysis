@@ -4,6 +4,7 @@ import { createDatabaseClient } from "./client";
 import { loadLocalEnvironment, assertLocalDemoSetup } from "./environment";
 import { bootstrapAccounts, demoIdentities } from "./account-bootstrap";
 import { migrateDatabase } from "./migrations";
+import { bootstrapDemoWork } from "./account-demo-work";
 
 loadLocalEnvironment();
 const environment = assertLocalDemoSetup();
@@ -22,7 +23,8 @@ try {
   await client.connect(); const db = client.db(environment.name);
   await migrateDatabase(client, db, true);
   const result = await bootstrapAccounts(client, db, credentials.accounts);
-  console.log(JSON.stringify({ ...result, credentialsFile: file, note: "Local credentials kept in ignored file; no password was printed. Restart dev server after first secret setup." }));
+  const work = await bootstrapDemoWork(client, db);
+  console.log(JSON.stringify({ ...result, work, credentialsFile: file, note: "Local credentials kept in ignored file; no password was printed. Restart dev server after first secret setup." }));
 } catch {
   console.error("AUTH_BOOTSTRAP_FAILED_NO_OVERWRITE: check local database/configuration; no credentials printed."); process.exitCode = 1;
 } finally { await client.close(); }

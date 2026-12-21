@@ -1,6 +1,6 @@
 import * as argon2 from "argon2";
 import { Long, type Db, type MongoClient } from "mongodb";
-import decisions from "../docs/06-system-design/api/foundation-decisions.json";
+import decisions from "../docs/06-system-design/api/foundation-decisions.json" with { type: "json" };
 import { storeId } from "./common";
 import { authorityId, authorityKey, authorityRef, shopScope, record, fence, audit, defaultGrant } from "./account-policy";
 import { contactRecord } from "./account-auth";

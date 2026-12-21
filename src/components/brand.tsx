@@ -13,6 +13,7 @@ export function SiteHeader() {
       <nav aria-label="Điều hướng chính">
         <Link href="/#bo-suu-tap">Bộ sưu tập</Link>
         <Link href="/#cau-chuyen">Câu chuyện MODEVA</Link>
+        <Link href="/tai-khoan">Tài khoản</Link>
         <Link href="/trang-thai" className="nav-status"><span className="status-dot" aria-hidden="true" />Trạng thái demo</Link>
       </nav>
     </header>

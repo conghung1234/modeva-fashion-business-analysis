@@ -1,0 +1,3 @@
+import { AuthForm } from "@/components/auth-form";
+export const metadata = { title: "Tạo tài khoản" };
+export default function RegisterPage() { return <div className="container register-layout"><section className="auth-content"><AuthForm register /></section><aside className="register-note"><span className="eyebrow">MODEVA MEMBERS</span><h2>Đơn giản hơn,<br />mỗi lần ghé lại.</h2><p>Một tài khoản dành riêng cho thông tin liên hệ và sổ địa chỉ của bạn.</p><div className="small-rule" /><p>Thông tin tự khai trong bản demo được ghi nhận là chưa xác minh.</p><p className="field-hint">Dự án portfolio mô phỏng Dev &amp; BA.</p></aside></div>; }

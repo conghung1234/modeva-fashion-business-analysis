@@ -8,6 +8,7 @@ import { bootstrapAccounts, demoIdentities } from "../../database/account-bootst
 import { startSession, endSession, resolveActor, registerCustomer, throttle } from "../../database/account-auth";
 import { defaultGrant, permits, record, type Actor } from "../../database/account-policy";
 import { ownProfile, profileView, updateOwn, changeStaff, changeCustomer, assignedCustomer, listCustomers, listStaff, readOperation } from "../../database/account-service";
+import { pruneAuthAudit } from "../../database/auth-maintenance";
 
 describe("MongoDB account lifecycle and authorization", () => {
   const name = `modeva_test_${randomBytes(8).toString("hex")}`; const secret = randomBytes(48).toString("hex");
@@ -143,5 +144,13 @@ describe("MongoDB account lifecycle and authorization", () => {
     expect(logs).toHaveLength(20); expect(JSON.stringify(logs)).not.toMatch(/private@example|192\.0\.2\.10/);
     const snapshots = await db.collection("operations").find().toArray();
     for (const c of credentials) expect(JSON.stringify(snapshots)).not.toContain(c.password);
+  });
+  it("prunes only old auth audit, preserving recent auth and business history", async () => {
+    const old = new Date(Date.now() - 8 * 86400000);
+    const base = { ...record("SIM-P09-02:audit"), operationId: null, action: "auth.login", subjectType: "session", subjectKey: "simulated", result: "applied", reason: "SIM", changes: [], correlationRef: "SIM-retention" };
+    await db.collection("auditLogs").insertMany([{ ...base, recordedAt: old }, { ...base, _id: new ObjectId(), recordedAt: old, action: "staff.grants" }]);
+    expect((await pruneAuthAudit(db)).deleted).toBe(1);
+    expect(await db.collection("auditLogs").countDocuments({ action: "staff.grants", recordedAt: old })).toBe(1);
+    expect(await db.collection("auditLogs").countDocuments({ action: "auth.login", recordedAt: { $gte: old } })).toBeGreaterThan(0);
   });
 });
