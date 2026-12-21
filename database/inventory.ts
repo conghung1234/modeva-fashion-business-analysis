@@ -102,7 +102,7 @@ export async function writeInventory(client: MongoClient, db: Db, ref: string, i
       }
       await db.collection("stockDocuments").insertOne(d, { session: s }); return { type: "stockDocument", id: d._id, registryState: "requested", view: inventoryDocumentView(d), nextAction: "Chờ Manager độc lập xét nguồn và duyệt. Chưa thay đổi tồn kho." };
     }
-    const d = await db.collection("stockDocuments").findOne({ _id: objectId(intent.target), kind: action.startsWith("inventory_count.") ? "count" : "adjustment" }, { session: s }); requireCondition(d, 404, "NOT_FOUND"); checkVersion(d, intent.expected); const before = JSON.stringify(d.lines); let extra: Document = {}; let assignedTo: ObjectId | undefined;
+    const d = await db.collection("stockDocuments").findOne({ _id: objectId(intent.target), kind: action.startsWith("inventory_count.") ? "count" : "adjustment" }, { session: s }); requireCondition(d, 404, "NOT_FOUND"); checkVersion(d, intent.expected); const before = JSON.stringify(d.lines); const beforeApproval = JSON.stringify(d.approval); let extra: Document = {}; let assignedTo: ObjectId | undefined;
     if (action === "inventory_count.record") {
       requireCondition(d.state === "draft" && input.lines.length === d.lines.length, 409, "STATE_CONFLICT"); const countAt = new Date(input.countAt); requireCondition(countAt >= d.recordedAt, 422, "VALIDATION_FAILED"); const proof = await countProof(db, d, s); const anchors: Anchor[] = [];
       d.lines = await Promise.all(d.lines.map(async (l: Document) => {
@@ -138,7 +138,7 @@ export async function writeInventory(client: MongoClient, db: Db, ref: string, i
       } else { d.state = "applied"; d.appliedOperationId = operationId; /* approval version is retained as evidence */ }
     }
     await db.collection("stockDocuments").updateOne({ _id: d._id, version: d.version }, { $set: { lines: d.lines, state: d.state, occurredAt: d.occurredAt ?? null, actorId: d.actorId, approval: d.approval, appliedOperationId: d.appliedOperationId }, $inc: { version: Long.ONE } }, { session: s }); d.version = d.version.add(Long.ONE);
-    return { type: "stockDocument", id: d._id, assignedTo, view: { ...inventoryDocumentView(d), ...extra }, changes: [{ fieldPath: "lines", beforeText: before, afterText: JSON.stringify(d.lines) }, { fieldPath: "inventory_action", beforeText: intent.expected, afterText: JSON.stringify({ action, reason: input.reason, state: d.state }) }], nextAction: action === "inventory_adjustment.approve" ? "Đã duyệt. Chỉ người được giao và còn quyền mới áp kho." : "" };
+    return { type: "stockDocument", id: d._id, assignedTo, view: { ...inventoryDocumentView(d), ...extra }, changes: [{ fieldPath: "lines", beforeText: before, afterText: JSON.stringify(d.lines) }, { fieldPath: "approval", beforeText: beforeApproval, afterText: JSON.stringify(d.approval) }, { fieldPath: "inventory_action", beforeText: intent.expected, afterText: JSON.stringify({ action, reason: input.reason, state: d.state }) }], nextAction: action === "inventory_adjustment.approve" ? "Đã duyệt. Chỉ người được giao và còn quyền mới áp kho." : "" };
   });
 }
 export async function inventoryOperation(db: Db, a: Actor, id: string) {

@@ -86,7 +86,7 @@ describe("physical count, supported drift and independent adjustment decisions",
   });
   it("requires reapproval after a known post-approval stock movement", async () => {
     const id = await create(); await observe(id); await submit(id); const adj = await request(id); await approve(adj); await receipt(sku, 1);
-    await expect(apply(adj)).rejects.toMatchObject({ status: 412 }); await approve(adj); const before = (await b()).q; await apply(adj); expect((await b()).q).toBe(before - 1);
+    await expect(apply(adj)).rejects.toMatchObject({ status: 412 }); const beforeApproval = (await doc(adj)).approval; await approve(adj); const audit = await db.collection("auditLogs").find({ action: "inventory_adjustment.approve", subjectKey: adj }).sort({ recordedAt: -1, _id: -1 }).limit(1).next(); expect(audit!.changes.find((c: Document) => c.fieldPath === "approval").beforeText).toBe(JSON.stringify(beforeApproval)); const before = (await b()).q; await apply(adj); expect((await b()).q).toBe(before - 1);
   });
   it("keeps discrepancies from breaking reserved commitments", async () => {
     const id = await create([other]); await observe(id, -10); await tick(); await movement(other, 2); await submit(id); const adj = await request(id);
