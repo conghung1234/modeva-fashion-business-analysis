@@ -184,3 +184,10 @@ Sổ gồm quyết định quản lý thực thi và đề xuất nghiệp vụ 
 | DEC-117 |2026-12-21|P09-02 hiện thực auth/session/profile/address/staff/grants và assigned contacts theo SIM-FND-1; authority binding trong schema hiện có, iron-session9.1.1/argon2 0.45.3. A[d172bcd](https://github.com/conghung1234/modeva-fashion-commerce/commit/d172bcd4e2d9077bb5b83da457fbacd64775f77a) đã push.|Admin chỉ technical, Guest không account; staff mới locked, proof/credentials mô phỏng qua CLI local, không shared password/secret trên Git. Chưa OTP/reset/MFA/email service hoặc production trusted-IP adapter.|
 
 | DEC-118 |2026-12-21|UI MODEVA/6roles,30unit/22Mongo/14browser Passed,100source hashes/11ảnh runtime và CI mới. B[a6cace7](https://github.com/conghung1234/modeva-fashion-commerce/commit/a6cace77ce722c4e030c9eca23f5790d32adc8f7) đã push; C README/tracking/review/CI receipt sau kiểm.|18route-method pairs theo scope, API047 chỉ profile/grant; không112API/120AC hoàn tất. Giữ316ảnh thiết kế/P09-01 snapshots, authority data toàn mô phỏng. Chưa P09-03/corecommerce/UAT/load/restore/deploy.|
+
+
+| DEC-119 |2026-12-21|Người dùng giao P09-03 (gõ P90-03); tiếp catalogue/SKU/discovery từ master/backlog/contracts hiện hành, không tìm thấy prompt con nguyên văn. Giữ stack/quyền/Design System và schema0001.|Không tự tạo tồn/giữ hàng từ catalogue; Warehouse proposal khác Manager master; policy text immutable và không thay business rule engine.|
+
+| DEC-120 |2026-12-21|Kiểm runtime và evidence mới nằm P09-03; snapshots P09-01/P09-02 và316ảnh thiết kế giữ nguyên. P09-04 kho nhập/kiểm nhận là đề xuất kế tiếp theo dependency.|Chỉ chốt Passed theo pnpm verify:catalogue hoàn tất; không gọi catalogue là hoàn thành toànMVP/UAT/deploy hoặc Phase10.|
+
+P09-03 evidence chốt:33unit/35Mongo/22browser,116hashes/18ảnh; CI codeA2f3ae04 và codeB0b81482 đều success. Bản sửa pagination có test hơn20mẫu trong DBtest riêng, không tăng seed demo thật.

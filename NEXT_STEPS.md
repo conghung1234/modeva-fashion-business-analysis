@@ -1,5 +1,17 @@
 # Điểm tiếp tục
 
+**P09-03 hoàn thành core catalogue/SKU và khám phá sản phẩm local (2026-12-21).** Danh mục, product draft/publish/retire, SKU, ảnh core/size guide; public search/filter/sort/keyset/detail/availability; Warehouse proposal; immutable publication policies. Giữ sáu vai trò/Next.js/TypeScript/Node.js/MongoDB và Design System. [Hướng dẫn](docs/09-development/CATALOGUE_GUIDE.md), [review](docs/project-control/REVIEW_P09_03.md).
+
+Runtime mới: /san-pham, /san-pham/[productId], /van-hanh/san-pham, /thong-tin và /thong-tin/[policyKey].22route-method pairs mới, tổng40business routes theo scope; không112API đã hoàn thành. Dữ liệu/ảnh/giá và nguồn giả lập đều mô phỏng. Seed vẫn2mẫu/6SKU, tồn chưa có chứng từ nên unknown; không set tồn qua catalogue. Chưa commerce checkout/order/POS/payment/refund/report hoặc deploy.
+
+pnpm verify:catalogue Passed:33unit/35Mongo/22browser, lint/typecheck/build/peer/auditprod;116source hashes/18ảnh runtime riêng P09-03. Freshness/document/gate checks Passed; snapshot cũ giữ nguyên. Code [2f3ae04](https://github.com/conghung1234/modeva-fashion-commerce/commit/2f3ae0490388ac1e64a80311818418fd861194e2) đã push main. CI code A đã success trên Ubuntu/Chromium. Bản sửa giữ mẫu khi phân trang [0b81482](https://github.com/conghung1234/modeva-fashion-commerce/commit/0b81482) đã kiểm lại toàn bộ33/35/22 và push riêng; CI bản sửa cũng [success trên Ubuntu/Chromium](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/50747176186), [receipt thật](docs/09-development/evidence/p09-03/ci.json). Nhóm C chỉ tài liệu/receipt, hash cuối theo Git log. Tiếp P09-04 **đề xuất** kho core đọc tồn/nhập–kiểm nhận/chứng từ nguồn; chưa thực hiện. Chi tiết các ca kiểm và giới hạn workflow theo guide/review. ID tiếp DOC-SPEC-173/DEC-121/CTRL-REVIEW-043 nếu cần thật.
+
+**Prompt tiếp tục đề xuất (chưa thực hiện):**
+
+> Tiếp tục P09-04 — triển khai kho core: xem tồn theo quyền, nhập hàng và kiểm nhận có chứng từ/nguồn, tính Q/R/A/H/I và ghi stock movements thật trong MongoDB. Đọc contract/quy tắc kho và đối chiếu phạm vi trước code; giữ current grants, version/idempotency/fence và Design System. Không reset dữ liệu, không set tồn qua catalogue; kiểm thử và commit/push từng nhóm hoàn thành. Dừng sau phạm vi phần này. Mã/phạm vi P09-04 là đề xuất nối tiếp từ backlog, chưa tìm thấy bản chia prompt gốc.
+
+## Lịch sử đến P09-02
+
 **P09-02 hoàn thành core tài khoản/phân quyền local (2026-12-21).** Đăng ký/đăng nhập/đăng xuất, phiên8h kiểm DB, hồ sơ/sổ địa chỉ, stafflocked/state/grants, contact khách theo assignment và tạo unverified từ request được giao. Giữ giao diện MODEVA và MongoDB. [Guide/demo accounts](docs/09-development/ACCOUNT_GUIDE.md), [ADR169](docs/09-development/ADR-002-ACCOUNTS.md), [review](docs/project-control/REVIEW_P09_02.md).
 
 Mở [đăng nhập](http://127.0.0.1:3000/dang-nhap). `pnpm auth:bootstrap` đã chạy local; năm mật khẩu riêng ở .credentials/p09-02.local.json, secret trong .env.local, cả hai Git ignored. Guest không account. Admin chỉ kỹ thuật; Manager/Sales chỉ contact trong việc được giao; Customer chỉ own. Dữ liệu/ảnh/identity/enquiry đều mô phỏng.

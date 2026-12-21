@@ -1,5 +1,7 @@
 # MODEVA — Fashion Commerce & Store Operations
 
+**Trạng thái runtime hiện hành: P09-03 đã triển khai local; chưa deploy.** Xem [tiến độ](PROGRESS.md) và [catalogue guide](docs/09-development/CATALOGUE_GUIDE.md). Các mô tả giai đoạn thiết kế bên dưới giữ bối cảnh lúc đổi tên P06-04.
+
 Tên hiện hành được người dùng chọn ở P06-04: **MODEVA — Fashion Commerce & Store Operations**. Repository: [modeva-fashion-commerce](https://github.com/conghung1234/modeva-fashion-commerce). Định hướng: portfolio **Developer Intern và Business Analyst Intern**.
 
 MODEVA mô phỏng một shop thời trang bán web/quầy với nguồn tồn SKU chung; mọi stakeholder, khảo sát, cuộc phỏng vấn và tình huống kinh doanh đều phục vụ học tập. Không có khách hàng, giao dịch tiền hoặc số liệu kinh doanh thật.

@@ -19,7 +19,7 @@
 
 ## Kiểm thực thi và phát hiện
 
-pnpm verify:catalogue Passed: lint/typecheck,33unit/35Mongo integration/22browser (4foundation+10account+8catalogue), production build, peer check và audit prod. Receipt lưu116source hashes/18ảnh runtime. Freshness, document links/UTF-8/limited secrets và design gate freshness đều Passed. Trang local /san-pham trả200. CI sẽ được xác minh riêng sau push; không lấy local Passed làm CI Passed. Snapshot P09-01/P09-02 được giữ, không ghi đè để tạo test mới. Số đo/ảnh/hồ sơ đều MÔ PHỎNG.
+pnpm verify:catalogue Passed: lint/typecheck,33unit/35Mongo integration/22browser (4foundation+10account+8catalogue), production build, peer check và audit prod. Receipt lưu116source hashes/18ảnh runtime. Freshness, document links/UTF-8/limited secrets và design gate freshness đều Passed. Trang local /san-pham trả200. CI code A và code B sửa pagination đều success trên Ubuntu/Chromium từ checkout sạch; [receipt code B](../09-development/evidence/p09-03/ci.json). Không dùng local Passed thay CI. Snapshot P09-01/P09-02 được giữ, không ghi đè để tạo test mới. Số đo/ảnh/hồ sơ đều MÔ PHỎNG.
 
 Đã bổ sung positive/negative/boundary input, Mongo transaction/parallel replay/rollback/conflict/current authority, draft/public isolation, same-SKU filter, cursor query binding, public field masks, missing/incomplete stock, category cycle, duplicate SKU, evidence-before-publish, immutable policy và sáu role. Browser kiểm luồng Manager từ SKU tới ảnh/guide/publish/retire và policy, Warehouse proposal, public filters/detail và viewport320/390/768/1440.
 
@@ -30,3 +30,8 @@ Trong quá trình kiểm, sửa typecheck ở optional document và typed image 
 Seed vẫn2mẫu/6SKU, chưa Phase10. Hai mẫu seed chưa guide và chưa có nguồn kho: UI hiển thị thiếu guide/unknown đúng sự thật; Manager có thể nhập guide mô phỏng. Hàng đợi Manager duyệt proposal riêng chưa có contract/runtime, proposal không tự thay master. Editor ảnh core một ảnh mỗi lần, API cho tối đa6; full collections/media ngoài core. Không giỏ/checkout/đơn/payment/POS/nhập kho/report/UAT tổng/load/restore/deploy. Kiểm thử foundation vẫn có DBoutage thật; không chạy khi đang có tác vụ demo ghi.
 
 Bước tiếp đề xuất P09-04: đọc tồn và nhập/kiểm nhận core có chứng từ, Q/R/A/H/I và movement nguồn, theo phụ thuộc trước giỏ/checkout. Đây là đề xuất tiếp tục theo backlog, không bản chia prompt gốc tìm lại. Dừng sau P09-03 cho đến yêu cầu mới.
+
+
+## Git và CI
+
+Code/tests/UI/tooling/evidence đã push riêng ở [2f3ae04](https://github.com/conghung1234/modeva-fashion-commerce/commit/2f3ae0490388ac1e64a80311818418fd861194e2), main. CI code A đã success tại [run50746449524](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/50746449524); receipt baseline từ API được giữ riêng. Bản sửa phân trang [0b81482](https://github.com/conghung1234/modeva-fashion-commerce/commit/0b81482) giữ selection ngoài trang đầu, dedup khi tải thêm; đã chạy lại toàn verify33/35/22 với hơn20mẫu test, push riêng. CI bản sửa [run50747176186](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/50747176186) đã success; receipt API thực giữ riêng, không dùng success A thay thế. Nhóm C README/tracking/CI receipt commit/push sau kiểm; hash cuối theo Git log.

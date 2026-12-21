@@ -1,5 +1,10 @@
 # MODEVA — Fashion Commerce & Store Operations
 
+**Cập nhật P09-03:** Đã có catalogue/SKU, tìm kiếm–lọc–sắp xếp–chi tiết chọn size/màu, quản trị công bố và nội dung chính sách từ MongoDB. [Hướng dẫn demo](docs/09-development/CATALOGUE_GUIDE.md) · [Review](docs/project-control/REVIEW_P09_03.md). Chạy `pnpm verify:catalogue` cho build hiện hành. Các mục P09-01/P09-02 phía dưới giữ lịch sử nền tảng/tài khoản; trạng thái mới nhất ở đây. Chưa có chứng từ kho nên availability có thể chưa xác định; toàn bộ là mô phỏng, chưa deploy.
+
+![Catalogue MODEVA — runtime P09-03](docs/09-development/evidence/p09-03/catalogue-1440.png)
+
+
 Dự án **mô phỏng phục vụ học tập và portfolio Developer Intern + Business Analyst Intern**, dành cho một cửa hàng thời trang Việt Nam bán online và tại cửa hàng. MODEVA kết nối hành trình mua hàng với vận hành đơn và nguồn tồn chung theo size/màu.
 
 [English](README.md) · [Tiến độ](PROGRESS.md) · [Điểm tiếp tục](NEXT_STEPS.md)

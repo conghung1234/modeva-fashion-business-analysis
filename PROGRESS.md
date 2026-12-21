@@ -1,5 +1,13 @@
 # Tiến độ MODEVA
 
+**P09-03 hoàn thành core catalogue/SKU và khám phá sản phẩm local (2026-12-21).** Danh mục, product draft/publish/retire, SKU, ảnh core/size guide; public search/filter/sort/keyset/detail/availability; Warehouse proposal; immutable publication policies. Giữ sáu vai trò/Next.js/TypeScript/Node.js/MongoDB và Design System. [Hướng dẫn](docs/09-development/CATALOGUE_GUIDE.md), [review](docs/project-control/REVIEW_P09_03.md).
+
+Runtime mới: /san-pham, /san-pham/[productId], /van-hanh/san-pham, /thong-tin và /thong-tin/[policyKey].22route-method pairs mới, tổng40business routes theo scope; không112API đã hoàn thành. Dữ liệu/ảnh/giá và nguồn giả lập đều mô phỏng. Seed vẫn2mẫu/6SKU, tồn chưa có chứng từ nên unknown; không set tồn qua catalogue. Chưa commerce checkout/order/POS/payment/refund/report hoặc deploy.
+
+pnpm verify:catalogue Passed:33unit/35Mongo/22browser, lint/typecheck/build/peer/auditprod;116source hashes/18ảnh runtime riêng P09-03. Freshness/document/gate checks Passed; snapshot cũ giữ nguyên. Code [2f3ae04](https://github.com/conghung1234/modeva-fashion-commerce/commit/2f3ae0490388ac1e64a80311818418fd861194e2) đã push main. CI code A đã success trên Ubuntu/Chromium. Bản sửa giữ mẫu khi phân trang [0b81482](https://github.com/conghung1234/modeva-fashion-commerce/commit/0b81482) đã kiểm lại toàn bộ33/35/22 và push riêng; CI bản sửa cũng [success trên Ubuntu/Chromium](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/50747176186), [receipt thật](docs/09-development/evidence/p09-03/ci.json). Nhóm C chỉ tài liệu/receipt, hash cuối theo Git log. Tiếp P09-04 **đề xuất** kho core đọc tồn/nhập–kiểm nhận/chứng từ nguồn; chưa thực hiện. Chi tiết các ca kiểm và giới hạn workflow theo guide/review. ID tiếp DOC-SPEC-173/DEC-121/CTRL-REVIEW-043 nếu cần thật.
+
+## Lịch sử đến P09-02
+
 **P09-02 hoàn thành core tài khoản/phân quyền local (2026-12-21).** Có UI đăng ký/đăng nhập/đăng xuất, hồ sơ/sổ địa chỉ, workspace theo vai trò, staff/state/grants, ma trận6role và contact theo việc được giao. Server kiểm session DB/current authority/object/field/scope; đổi quyền/khóa thu phiên. Admin kỹ thuật không có businessC mặc định, Guest không account. [Guide](docs/09-development/ACCOUNT_GUIDE.md), [review](docs/project-control/REVIEW_P09_02.md).
 
 Đã chạy `pnpm verify:accounts`: lint/typecheck/build/peers/audit prod,30unit/22Mongo integration/14browser Passed. [100source hashes/11ảnh runtime](docs/09-development/evidence/p09-02/validation.json); giữ snapshot P09-01 và316ảnh thiết kế cũ. 18route-method pairs trong scope, API047 chỉ profile/grant; không toàn112API/120AC. CI code B [run thực](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/50741672799), trạng thái theo receipt bàn giao.

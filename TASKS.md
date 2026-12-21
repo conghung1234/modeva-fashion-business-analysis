@@ -393,3 +393,13 @@ Bản ghi review/README/trạng thái là nhóm riêng sau hai nhóm nghiệp v�
 - [x]30unit/22Mongo/14browser +lint/typecheck/build/peer/audit Passed;100source hashes/11ảnh; old foundation/design snapshots giữ.
 - [x]A d172bcd/B a6cace7 đã push riêng; README/tiến độ/review/CI receipt C sau kiểm.
 - [ ]P09-03 và các phần sau chưa thực hiện; chưa full business UAT/120AC/load/restore/deploy.
+
+
+## P09-03 — Catalogue/SKU và khám phá sản phẩm
+
+- [x] Catalogue/category/product/SKU, nguồn ảnh/guide, publish/retire đúng authority/server scopes.
+- [x] Public search/filter/sort/keyset và detail/real SKU/public availability; không giữ hàng hoặc fake stock.
+- [x] Publication policy append/bindingVersion, public pages; Warehouse identity-only/proposal registry.
+- [x] Unit/Mongo/HTTP/browser tests và validation runner riêng; regression account/foundation, ảnh desktop/mobile.
+- [x] Chốt receipt Passed (33unit/35Mongo/22browser), freshness/document/gate; code A2f3ae04 đã push main. Bản sửa pagination0b81482 kiểm lại toàn bộ và push riêng; CI A/B đều success trên Ubuntu/Chromium; nhóm C README/tracking/CI receipt bàn giao sau kiểm.
+- [ ] P09-04 kho core theo đề xuất backlog; chưa thực hiện. Full commerce/UAT/load/restore/deploy còn lại.

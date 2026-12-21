@@ -1,5 +1,10 @@
 # MODEVA — Fashion Commerce & Store Operations
 
+**P09-03 update:** MongoDB-backed catalogue/SKU management, public search/filter/sort, real variant selection, size guides, public availability and versioned storefront policy publication are implemented locally. [Demo guide](docs/09-development/CATALOGUE_GUIDE.md) · [Review](docs/project-control/REVIEW_P09_03.md). Use `pnpm verify:catalogue` for current checks. P09-01/P09-02 sections below describe earlier foundation/account snapshots. All data is simulated; missing stock evidence remains unknown. Not deployed.
+
+![MODEVA catalogue — P09-03 runtime](docs/09-development/evidence/p09-03/catalogue-1440.png)
+
+
 A **simulated Developer Intern + Business Analyst Intern portfolio project** for a Vietnamese fashion store selling online and at one physical location. The project connects customer purchases, store operations and shared inventory by size/color.
 
 [Tiếng Việt](README.vi.md) · [Current progress](PROGRESS.md) · [Next steps](NEXT_STEPS.md)
