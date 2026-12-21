@@ -465,3 +465,5 @@ Bản ghi review/README/trạng thái là nhóm riêng sau hai nhóm nghiệp v�
 - [x] Nhóm A backend đã kiểm lint/typecheck/build,48unit/118Mongo Passed; commit/push riêng trước UI (hash theo Git log).
 
 - [x] Nhóm B UI/HTTP/recovery/authorization/fault/runner và bằng chứng đã kiểm48unit/119Mongo/78browser,182hashes/40ảnh. Chờ CI đúng code B sau push trước chốt README/bàn giao C.
+
+- [x] Rà sau B: sửa payment/checkout unknown commit replay giữ operation ID/version gốc, thêm3ca ACK-loss sau Mongo commit thật. Nhóm C chốt lại full verify/CI source mới; D bàn giao.
