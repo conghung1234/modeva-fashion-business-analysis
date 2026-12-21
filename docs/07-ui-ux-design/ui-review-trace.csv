@@ -1,0 +1,174 @@
+Part,Screen,AC,Design_coverage,Reason_and_server_dependency,API,TC,Implementation,Product_test
+P07-02,SCR-001,AC-013,Partial-UI,"Bố cục public/card/đường tới chi tiết. Fixture riêng có 2 mẫu, không tái hiện bộ SIM-CAT 3 public +1 draft; lọc draft và không reserve cần server.",Planned,Planned,Not Started,Not Run
+P07-02,SCR-001,AC-014,Partial-UI,Có thông điệp không công bố/không đủ quyền; chưa có route/media guard server.,Planned,Planned,Not Started,Not Run
+P07-02,SCR-001,AC-015,Partial-UI,Có view rỗng đã xác minh; quyền xác nhận tập rỗng cần query server thành công.,Planned,Planned,Not Started,Not Run
+P07-02,SCR-002,AC-013,Partial-UI,Card public và link chi tiết; chưa server lọc draft/đảm bảo không reserve.,Planned,Planned,Not Started,Not Run
+P07-02,SCR-002,AC-014,Partial-UI,Có permission/error copy; chưa bảo vệ đoán URL nội dung chưa công bố.,Planned,Planned,Not Started,Not Run
+P07-02,SCR-002,AC-015,Partial-UI,View rỗng có nhãn đọc thành công; backend xác minh tập dữ liệu còn Planned.,Planned,Planned,Not Started,Not Run
+P07-02,SCR-002,AC-016,Partial-UI,"Fixture đen-M, filter giữ qua sort/trang; chưa query thật/normalization policy cuối cùng.",Planned,Planned,Not Started,Not Run
+P07-02,SCR-002,AC-017,Partial-UI,"Có validation 500k→300k, không áp dụng criteria sai; server chống payload sửa sai Not Run.",Planned,Planned,Not Started,Not Run
+P07-02,SCR-002,AC-018,Partial-UI,"Phân biệt empty, error, loading; nguồn có thật và recovery server chưa chạy.",Planned,Planned,Not Started,Not Run
+P07-02,SCR-003,AC-019,Partial-UI,Đúng SKU/bảng đo và public availability; không mang raw Q/R/H/I vào fixture. Chưa kiểm phép A=Q−R từ DB.,Planned,Planned,Not Started,Not Run
+P07-02,SCR-003,AC-020,Partial-UI,"Tổ hợp không kinh doanh bị vô hiệu hóa, không thay SKU; guard và DTO không lộ reservation cần server.",Planned,Planned,Not Started,Not Run
+P07-02,SCR-003,AC-021,Partial-UI,Nhắc xem chưa giữ và handoff phải recheck. Race SKU cuối/commit chung Not Run.,Planned,Planned,Not Started,Not Run
+P07-02,SCR-008,AC-001,Deferred-server,"Form concept và định dạng có thật trong prototype; tạo Customer/session sau proof chưa có, không tuyên bố AC đạt.",Planned,Planned,Not Started,Not Run
+P07-02,SCR-008,AC-002,Partial-UI,Không role/verified selector; server không tin payload client chưa được kiểm.,Planned,Planned,Not Started,Not Run
+P07-02,SCR-008,AC-003,Partial-UI,Pending không báo success hoặc tự retry; tra intent gốc/dedup/không merge cần server và policy.,Planned,Planned,Not Started,Not Run
+P07-02,SCR-009,AC-004,Deferred-server,Có form concept; phiên/danh tính/grant và không tự link đơn chưa thực hiện.,Planned,Planned,Not Started,Not Run
+P07-02,SCR-009,AC-005,Partial-UI,"Không role switch trong UX, denied có thông báo; chống forged role và data guard cần server.",Planned,Planned,Not Started,Not Run
+P07-02,SCR-009,AC-006,Partial-UI,"Có trạng thái không đủ quyền; recheck quyền hiện hành sau login và không auto-merge giỏ Guest chưa policy cần server, Not Run.",Planned,Planned,Not Started,Not Run
+P07-02,SCR-010,AC-010,Partial-UI,Form địa chỉ hiện hành và nhắc snapshot cũ giữ nguyên; persistence A2/A0 cần server.,Planned,Planned,Not Started,Not Run
+P07-02,SCR-010,AC-011,Partial-UI,Denied không render PII fixture; object ownership guard/tamper profile ID cần server.,Planned,Planned,Not Started,Not Run
+P07-02,SCR-010,AC-012,Partial-UI,Có conflict view và đường đọc lại bản mẫu; hai tab/v1→v2/version CAS thật Not Run.,Planned,Planned,Not Started,Not Run
+P07-03,SCR-004,AC-022,Partial-UI,Quantity đích/tổng dự kiến hoạt động trên fixture; không kiểm cart persistence hoặc R/usage server.,Planned,Planned,Not Started,Not Run
+P07-03,SCR-004,AC-023,Partial-UI,Quantity âm/sai bị chặn ở UI; chống đổi cart ID và field ownership cần server.,Planned,Planned,Not Started,Not Run
+P07-03,SCR-004,AC-024,Partial-UI,"Bỏ dòng cuối cho empty, không thay fixture đơn; chưa kiểm dữ liệu giao dịch đã lưu.",Planned,Planned,Not Started,Not Run
+P07-03,SCR-004,AC-025,Partial-UI,"Một mã15% cap50k có breakdown; dùng giỏ708k riêng, không tuyên bố tái hiện fixture400k của AC.",Planned,Planned,Not Started,Not Run
+P07-03,SCR-004,AC-026,Partial-UI,Không cộng hai mã/không cho nhập tổng; chống sửa payload/giá cần server.,Planned,Planned,Not Started,Not Run
+P07-03,SCR-004,AC-027,Partial-UI,Có kịch bản hết lượt và đồng ý phương án mới; quota race/atomic commit Not Run.,Planned,Planned,Not Started,Not Run
+P07-03,SCR-005,AC-028,Partial-UI,"Preview đúng dữ liệu nhận hiện hành trong DOM, không sửa snapshot cũ; lưu/order ownership chưa có.",Planned,Planned,Not Started,Not Run
+P07-03,SCR-005,AC-029,Partial-UI,"Proof-missing không hiện profile/address nguồn, không autofill bằng số; backend guard Not Run.",Planned,Planned,Not Started,Not Run
+P07-03,SCR-005,AC-030,Partial-UI,"Đổi địa chỉ/phương thức/scenario làm mất consent; yêu cầu xem bản mới, server version fence chưa có.",Planned,Planned,Not Started,Not Run
+P07-03,SCR-005,AC-031,Deferred-server,Có bản xem tổng trước gửi; không tạo đơn/cam kết/snapshot transaction như Then của AC.,Planned,Planned,Not Started,Not Run
+P07-03,SCR-005,AC-032,Partial-UI,Proof thiếu/stock thiếu/phí chưa biết chặn tiếp tục; chống forged owner/price cần server.,Planned,Planned,Not Started,Not Run
+P07-03,SCR-005,AC-033,Partial-UI,Chỉ đi tới tra cùng ý định trong kịch bản unknown; atomic SKU/quota/idempotency chưa thực hiện.,Planned,Planned,Not Started,Not Run
+P07-03,SCR-005,AC-034,Partial-UI,COD hiển thị nghĩa vụ và chưa xác nhận thu; không paid từ chọn phương thức.,Planned,Planned,Not Started,Not Run
+P07-03,SCR-005,AC-035,Partial-UI,Không có paid flag hoặc action ghi tiền nội bộ cho khách; backend authorization Not Run.,Planned,Planned,Not Started,Not Run
+P07-03,SCR-005,AC-036,Partial-UI,Handoff có fixture COD đã giao350k/thu chưa rõ; actual carrier/source/posting chưa có.,Planned,Planned,Not Started,Not Run
+P07-03,SCR-006,AC-037,Deferred-server,Có view nguồn đã đối chiếu riêng với ghi nhận; không có callback dedup hoặc one money effect thật.,Planned,Planned,Not Started,Not Run
+P07-03,SCR-006,AC-038,Partial-UI,"Return-success chỉ chờ xác minh, không Paid theo query hoặc nút khách.",Planned,Planned,Not Started,Not Run
+P07-03,SCR-006,AC-039,Partial-UI,"Late-source giữ nghĩa vụ/việc tra, không hồi đơn/SKU hoặc auto-refund; event processing Not Run.",Planned,Planned,Not Started,Not Run
+P07-03,SCR-007,AC-031,Partial-UI,"Known-result là fixture có sẵn, không order commit sau nút checkout.",Planned,Planned,Not Started,Not Run
+P07-03,SCR-007,AC-032,Partial-UI,Thiếu proof/permission không lộ thông tin; server không nhận forged payload chưa có.,Planned,Planned,Not Started,Not Run
+P07-03,SCR-007,AC-033,Partial-UI,"Tra lại giữ intent, không tự tạo orderId khi unknown; race/idempotency chưa có.",Planned,Planned,Not Started,Not Run
+P07-03,SCR-007,AC-034,Partial-UI,"COD350k fixture hiển thị nghĩa vụ/chưa xác nhận thu, không Paid.",Planned,Planned,Not Started,Not Run
+P07-03,SCR-007,AC-035,Partial-UI,Không action ghi paid/cash cho khách; actual server guard chưa chạy.,Planned,Planned,Not Started,Not Run
+P07-03,SCR-007,AC-036,Partial-UI,"Delivered/thu/settled tách, không coi carrier report là shop nhận tiền.",Planned,Planned,Not Started,Not Run
+P07-03,SCR-007,AC-037,Partial-UI,Nguồn verified và ghi nhận tách; không kiểm one-effect ledger.,Planned,Planned,Not Started,Not Run
+P07-03,SCR-007,AC-038,Partial-UI,"Query success không được đọc làm căn cứ, return-success giữ chờ.",Planned,Planned,Not Started,Not Run
+P07-03,SCR-007,AC-039,Partial-UI,Late capture không hồi order/cam kết SKU hoặc auto-refund.,Planned,Planned,Not Started,Not Run
+P07-03,SCR-007,AC-046,Partial-UI,"Known order giữ snapshot và trạng thái riêng, view fixture không persistence thật.",Planned,Planned,Not Started,Not Run
+P07-03,SCR-007,AC-047,Partial-UI,Không tự tra bằng số liên hệ/Order ID đơn thuần; proof và DTO guard cần server.,Planned,Planned,Not Started,Not Run
+P07-03,SCR-007,AC-048,Partial-UI,Không bịa giờ thực/paid khi nguồn thiếu; timeline nguồn server chưa có.,Planned,Planned,Not Started,Not Run
+P07-03,SCR-011,AC-043,Partial-UI,"Fixture riêng có3 đơn, filter/trang/link đúng; không tái hiện đúng bộ2+1 của AC hoặc server ownership.",Planned,Planned,Not Started,Not Run
+P07-03,SCR-011,AC-044,Partial-UI,Không input accountID hoặc tổng người khác; backend chống đổi ID/filter chưa có.,Planned,Planned,Not Started,Not Run
+P07-03,SCR-011,AC-045,Partial-UI,"Empty own rõ ràng, không auto-merge theo contact; query/ownership thật Not Run.",Planned,Planned,Not Started,Not Run
+P07-03,SCR-012,AC-046,Partial-UI,A snapshot450k; COD riêng350k trạng thái giao/tiền tách. Không tái hiện toàn bộ bộ450→470 của AC hoặc DB.,Planned,Planned,Not Started,Not Run
+P07-03,SCR-012,AC-047,Partial-UI,Order lạ/permission không render snapshot hoặc PII; ownership/Guest proof server Not Run.,Planned,Planned,Not Started,Not Run
+P07-03,SCR-012,AC-048,Partial-UI,"Occurred null khác recorded, dispute giữ hai nguồn; nhận event/out-of-order thật chưa có.",Planned,Planned,Not Started,Not Run
+P07-03,SCR-013,AC-049,Partial-UI,Có preview request và đường theo dõi; chưa nhận ref thật hoặc chuyển Cancelled.,Planned,Planned,Not Started,Not Run
+P07-03,SCR-013,AC-050,Partial-UI,Context unknown/proof thiếu không render đơn; server request authorization chưa có.,Planned,Planned,Not Started,Not Run
+P07-03,SCR-013,AC-051,Partial-UI,"Handoff/ACK chỉ chờ, không hứa chặn hoặc tự nhả/hoàn; actual fence/race Not Run.",Planned,Planned,Not Started,Not Run
+P07-03,SCR-014,AC-052,Partial-UI,Form/preview/case mẫu giữ request; chưa tạo case hoặc persistence lịch sử.,Planned,Planned,Not Started,Not Run
+P07-03,SCR-014,AC-053,Partial-UI,"UI chặn vượt lượng, không có eligible flag; server kiểm lượng/policy thật Not Run.",Planned,Planned,Not Started,Not Run
+P07-03,SCR-014,AC-054,Partial-UI,"Case chờ kiểm nhận, không từ ảnh/carrier suy kho đã nhận/sẵn bán/đã hoàn.",Planned,Planned,Not Started,Not Run
+P07-03,SCR-015,AC-052,Partial-UI,Case mẫu giữ yêu cầu/ref/timeline kể cả rejected; chưa scope/persistence thật.,Planned,Planned,Not Started,Not Run
+P07-03,SCR-015,AC-053,Partial-UI,"Không client quyết eligibility; phần chờ kiểm rõ, server case policy Not Run.",Planned,Planned,Not Started,Not Run
+P07-03,SCR-015,AC-054,Partial-UI,Carrier báo về khác nhận/kiểm thực và hoàn; không tăng stock/ghi tiền.,Planned,Planned,Not Started,Not Run
+P07-03,SCR-016,AC-055,Partial-UI,"Có đề nghị/amount/reason preview, không tạo ref tiếp nhận thật hoặc hoàn.",Planned,Planned,Not Started,Not Run
+P07-03,SCR-016,AC-056,Partial-UI,"Không nút approve/execute, request-only; server chống forged authority Not Run.",Planned,Planned,Not Started,Not Run
+P07-03,SCR-016,AC-057,Partial-UI,"Unknown giữ pending, cùng ref/P; không coi thiếu nguồn là0 hoặc hoàn lại.",Planned,Planned,Not Started,Not Run
+P07-03,SCR-017,AC-058,Partial-UI,"Preview giữ claim và nguồn carrier/công việc chờ, không ticket/ref thực hoặc tự bác khách.",Planned,Planned,Not Started,Not Run
+P07-03,SCR-017,AC-059,Partial-UI,Proof thiếu/unknown order không render PII; server ownership chưa có.,Planned,Planned,Not Started,Not Run
+P07-03,SCR-017,AC-060,Partial-UI,"Duplicate scenario giữ case/ref và mốc thực chưa rõ, không đổi tiền; dedup event Not Run.",Planned,Planned,Not Started,Not Run
+P07-03,SCR-042,AC-005,Partial-UI,"Không role switch và có recovery denied, không kiểm forged payload/session guard.",Planned,Planned,Not Started,Not Run
+P07-03,SCR-042,AC-006,Partial-UI,Thông điệp phiên/quyền hiện hành và xác thực lại; revoke/recheck/no-auto-merge server Not Run.,Planned,Planned,Not Started,Not Run
+P07-03,SCR-043,AC-040,Partial-UI,"Đọc đúng bản mô phỏng/version/tab/contact invalid, chưa CMS/publication server.",Planned,Planned,Not Started,Not Run
+P07-03,SCR-043,AC-041,Partial-UI,Không nội dung draft trong fixture và có denied state; server bảo vệ draft URL/media Not Run.,Planned,Planned,Not Started,Not Run
+P07-03,SCR-043,AC-042,Partial-UI,"Nêu fee/window/SLA chưa xác định, không hứa7/30 ngày hoặc miễn phí.",Planned,Planned,Not Started,Not Run
+P07-03,SCR-044,AC-007,Deferred-server,"Có confirmation/recovery concept, chưa session thật/server revoke hoặc test private requests sau logout.",Planned,Planned,Not Started,Not Run
+P07-03,SCR-044,AC-008,Partial-UI,Không field chọn phiên khác; server chống forged session chưa có.,Planned,Planned,Not Started,Not Run
+P07-03,SCR-044,AC-009,Partial-UI,Unknown hiện đúng và không claim logout toàn bộ; idempotent same-session cần server.,Planned,Planned,Not Started,Not Run
+P07-04,SCR-025,AC-100,Partial-UI,"Mốc/số sổ và nguồn phục vụ kiểm kê, chưa lưu count hoặc balance.",Planned,Planned,Not Started,Not Run
+P07-04,SCR-025,AC-101,Partial-UI,Không control sửa/xóa movement hoặc self-approve; server guard chưa có.,Planned,Planned,Not Started,Not Run
+P07-04,SCR-025,AC-102,Partial-UI,Movement/mốc tách để so đúng kỳ; chưa xử lý xuất đồng thời trên DB.,Planned,Planned,Not Started,Not Run
+P07-04,SCR-026,AC-097,Partial-UI,"Nguồn phiếu/lượng dự kiến/thiếu-lỗi phục vụ nhận, chưa journal tồn.",Planned,Planned,Not Started,Not Run
+P07-04,SCR-026,AC-098,Partial-UI,"Không coi expected là actual, chưa xác minh hàng thực hoặc mã ở server.",Planned,Planned,Not Started,Not Run
+P07-04,SCR-026,AC-099,Partial-UI,Key lần nhận/replay/đợt mới tách; dedup/effect DB chưa thực hiện.,Planned,Planned,Not Started,Not Run
+P07-04,SCR-027,AC-097,Partial-UI,"Có ca Q/R/H0 I10, nhận9/8đạt1lỗi →previewQ8/H1/I1; không journal/effect thật.",Planned,Planned,Not Started,Not Run
+P07-04,SCR-027,AC-098,Partial-UI,"Không nhập expected10 khi căn cứ thực9; unknown SKU không vào Q, server/source validation Not Run.",Planned,Planned,Not Started,Not Run
+P07-04,SCR-027,AC-099,Partial-UI,"Lặp tra cùng ref, view đợt mới1 có nguồn riêng; atomic dedup/replay chưa có.",Planned,Planned,Not Started,Not Run
+P07-04,SCR-028,AC-088,Partial-UI,Nhận2/1đạt1lỗi tách từng phần; không kết luận eligibility hoặc money từ tình trạng kho.,Planned,Planned,Not Started,Not Run
+P07-04,SCR-028,AC-089,Partial-UI,Không approve/execute refund cho Kho; policy thời hạn/phí chưa chốt giữ chờ.,Planned,Planned,Not Started,Not Run
+P07-04,SCR-028,AC-090,Partial-UI,"Receive→H và qualifyH→Q là hai effect, carrier-only không đủ; server exactly-once Not Run.",Planned,Planned,Not Started,Not Run
+P07-04,SCR-029,AC-100,Partial-UI,Giữ số kiểm/mốc/lý do và delta đề nghị; chưa stock write.,Planned,Planned,Not Started,Not Run
+P07-04,SCR-029,AC-101,Partial-UI,"Warehouse chỉ count/request, không approve hoặc direct movement edit.",Planned,Planned,Not Started,Not Run
+P07-04,SCR-029,AC-102,Partial-UI,"BridgeT0/T1 có movement rõ, không ép tổng; xuất/mutation đồng thời Not Run.",Planned,Planned,Not Started,Not Run
+P07-04,SCR-030,AC-103,Deferred-server,"Có confirmation trước/sau/nguồn, chưa journal hoặc exactly-once apply thật.",Planned,Planned,Not Started,Not Run
+P07-04,SCR-030,AC-104,Partial-UI,Kho không approve; cùng personKey dù2 account vẫn không reviewer độc lập.,Planned,Planned,Not Started,Not Run
+P07-04,SCR-030,AC-105,Partial-UI,Version/unknown giữ chờ và same operation; CAS/fence/ledger thật chưa chạy.,Planned,Planned,Not Started,Not Run
+P07-04,SCR-038,AC-061,Partial-UI,"Có5 tổ hợp fixture/ảnh/guide/source, khác bộ3 của AC; chưa master/publish/audit server.",Planned,Planned,Not Started,Not Run
+P07-04,SCR-038,AC-062,Partial-UI,"Kho proposal-only, master/giá/C publish chưa đủ thì chờ; không direct set stock.",Planned,Planned,Not Started,Not Run
+P07-04,SCR-038,AC-063,Partial-UI,Duplicate/retire/version có phản hồi và nhắc giữ lịch sử; unique index/cascade guard thật chưa chạy.,Planned,Planned,Not Started,Not Run
+P07-04,SCR-039,AC-118,Partial-UI,"4 account/3 người mẫu là tập con, không đổi owner+5 headcount; giữ ref/audit và ORD subset.",Planned,Planned,Not Started,Not Run
+P07-04,SCR-039,AC-119,Partial-UI,"Không self-role grant/technicalAdmin businessapprove, identity form không nâng role.",Planned,Planned,Not Started,Not Run
+P07-04,SCR-039,AC-120,Partial-UI,"Cùng owner/proof và changed/revoked có view, authVersion revoke/recheck server Not Run.",Planned,Planned,Not Started,Not Run
+P07-04,SCR-040,AC-118,Partial-UI,"Diff role/subset/scope/authVersion có source, chưa ghi grant/audit hoặc thu phiên thật.",Planned,Planned,Not Started,Not Run
+P07-04,SCR-040,AC-119,Partial-UI,"Ma trận readonly, không tự cấp businessapprove choAdmin/Kho, không client role authority.",Planned,Planned,Not Started,Not Run
+P07-04,SCR-040,AC-120,Deferred-server,Có revoked/same-person guardUI nhưng revoke giữa phiên/common fence thực cần server.,Planned,Planned,Not Started,Not Run
+P07-04,SCR-041,AC-118,Partial-UI,"Actor/audit history readonly đúng scope, chưa persistence hoặc grant audit thật.",Planned,Planned,Not Started,Not Run
+P07-04,SCR-041,AC-119,Partial-UI,"Admin không businessscope tự do, không sửa/xóa/export lịch sử qua UI.",Planned,Planned,Not Started,Not Run
+P07-04,SCR-041,AC-120,Partial-UI,"Revoked view không render dữ liệu, server authVersion/reviewer/session fence Not Run.",Planned,Planned,Not Started,Not Run
+P07-05,SCR-015,AC-088,Partial-UI,"Thiết kế: giữ tình trạng/quyết định từng phần; hàng lỗi có thể đủ xét hoàn nhưng chưa sẵn bán Chỉ projection/preview/ca Given; server authorization, dedup, version, concurrency và lưu dữ liệu chưa kiểm.",Planned,Planned,Not Started,Not Run
+P07-05,SCR-015,AC-089,Partial-UI,"Thiết kế: không tạo authority/hoàn thành công, giữ chờ phần cần nguồn Chỉ projection/preview/ca Given; server authorization, dedup, version, concurrency và lưu dữ liệu chưa kiểm.",Planned,Planned,Not Started,Not Run
+P07-05,SCR-015,AC-090,Partial-UI,"Thiết kế: không nhận khống/tăng Q hai lần; nhận vật lý và H→Q phải theo loại tác động có nguồn Chỉ projection/preview/ca Given; server authorization, dedup, version, concurrency và lưu dữ liệu chưa kiểm.",Planned,Planned,Not Started,Not Run
+P07-05,SCR-016,AC-091,Partial-UI,"Thiết kế: chỉ còn tối đa200k để xét; lưu quyết định/lý do, chưa báo tiền đã hoàn Chỉ projection/preview/ca Given; server authorization, dedup, version, concurrency và lưu dữ liệu chưa kiểm.",Planned,Planned,Not Started,Not Run
+P07-05,SCR-016,AC-092,Partial-UI,"Thiết kế: từ chối quyền sai, không dùng account khác cùng người để giả reviewer Chỉ projection/preview/ca Given; server authorization, dedup, version, concurrency và lưu dữ liệu chưa kiểm.",Planned,Planned,Not Started,Not Run
+P07-05,SCR-016,AC-093,Partial-UI,"Thiết kế: kiểm nghĩa vụ hiện hành theo policy; nhận thực hiện còn phải kiểm trần nhất quán, unknown không gán0 Chỉ projection/preview/ca Given; server authorization, dedup, version, concurrency và lưu dữ liệu chưa kiểm.",Planned,Planned,Not Started,Not Run
+P07-05,SCR-017,AC-064,Partial-UI,"Thiết kế: giữ cả hai nguồn, mốc/người/việc tiếp; hậu mãi qua action riêng Chỉ projection/preview/ca Given; server authorization, dedup, version, concurrency và lưu dữ liệu chưa kiểm.",Planned,Planned,Not Started,Not Run
+P07-05,SCR-017,AC-065,Partial-UI,"Thiết kế: chặn phần sai, giữ case/nguồn và việc người đủ quyền xử lý Chỉ projection/preview/ca Given; server authorization, dedup, version, concurrency và lưu dữ liệu chưa kiểm.",Planned,Planned,Not Started,Not Run
+P07-05,SCR-017,AC-066,Partial-UI,"Thiết kế: không nhân case/tiền hoặc bịa giờ giao, còn thiếu nguồn thì pending Chỉ projection/preview/ca Given; server authorization, dedup, version, concurrency và lưu dữ liệu chưa kiểm.",Planned,Planned,Not Started,Not Run
+P07-05,SCR-018,AC-067,Partial-UI,"Thiết kế: request được giữ với phần thiếu và tham chiếu, chưa giả đã tạo đơn Chỉ projection/preview/ca Given; server authorization, dedup, version, concurrency và lưu dữ liệu chưa kiểm.",Planned,Planned,Not Started,Not Run
+P07-05,SCR-018,AC-068,Partial-UI,"Thiết kế: không auto-merge hoặc mở dữ liệu ngoài scope Chỉ projection/preview/ca Given; server authorization, dedup, version, concurrency và lưu dữ liệu chưa kiểm.",Planned,Planned,Not Started,Not Run
+P07-05,SCR-018,AC-069,Partial-UI,"Thiết kế: không mặc định nhiều request hợp lệ; key khác nội dung phải giữ kiểm Chỉ projection/preview/ca Given; server authorization, dedup, version, concurrency và lưu dữ liệu chưa kiểm.",Planned,Planned,Not Started,Not Run
+P07-05,SCR-018,AC-070,Partial-UI,"Thiết kế: B là người xử lý hiện hành, giữ A và phần thiếu/bước tiếp trong lịch sử Chỉ projection/preview/ca Given; server authorization, dedup, version, concurrency và lưu dữ liệu chưa kiểm.",Planned,Planned,Not Started,Not Run
+P07-05,SCR-018,AC-071,Partial-UI,"Thiết kế: từ chối phạm vi sai và không tạo business authority Chỉ projection/preview/ca Given; server authorization, dedup, version, concurrency và lưu dữ liệu chưa kiểm.",Planned,Planned,Not Started,Not Run
+P07-05,SCR-018,AC-072,Partial-UI,"Thiết kế: giữ chờ/người chịu trách nhiệm/giới hạn, không đóng nghĩa vụ hoặc mượn account Chỉ projection/preview/ca Given; server authorization, dedup, version, concurrency và lưu dữ liệu chưa kiểm.",Planned,Planned,Not Started,Not Run
+P07-05,SCR-019,AC-067,Partial-UI,"Thiết kế: request được giữ với phần thiếu và tham chiếu, chưa giả đã tạo đơn Chỉ projection/preview/ca Given; server authorization, dedup, version, concurrency và lưu dữ liệu chưa kiểm.",Planned,Planned,Not Started,Not Run
+P07-05,SCR-019,AC-068,Partial-UI,"Thiết kế: không auto-merge hoặc mở dữ liệu ngoài scope Chỉ projection/preview/ca Given; server authorization, dedup, version, concurrency và lưu dữ liệu chưa kiểm.",Planned,Planned,Not Started,Not Run
+P07-05,SCR-019,AC-069,Partial-UI,"Thiết kế: không mặc định nhiều request hợp lệ; key khác nội dung phải giữ kiểm Chỉ projection/preview/ca Given; server authorization, dedup, version, concurrency và lưu dữ liệu chưa kiểm.",Planned,Planned,Not Started,Not Run
+P07-05,SCR-019,AC-070,Partial-UI,"Thiết kế: B là người xử lý hiện hành, giữ A và phần thiếu/bước tiếp trong lịch sử Chỉ projection/preview/ca Given; server authorization, dedup, version, concurrency và lưu dữ liệu chưa kiểm.",Planned,Planned,Not Started,Not Run
+P07-05,SCR-019,AC-071,Partial-UI,"Thiết kế: từ chối phạm vi sai và không tạo business authority Chỉ projection/preview/ca Given; server authorization, dedup, version, concurrency và lưu dữ liệu chưa kiểm.",Planned,Planned,Not Started,Not Run
+P07-05,SCR-019,AC-072,Partial-UI,"Thiết kế: giữ chờ/người chịu trách nhiệm/giới hạn, không đóng nghĩa vụ hoặc mượn account Chỉ projection/preview/ca Given; server authorization, dedup, version, concurrency và lưu dữ liệu chưa kiểm.",Planned,Planned,Not Started,Not Run
+P07-05,SCR-020,AC-073,Partial-UI,"Thiết kế: áp đúng hành động/bản, lưu lịch sử và phần việc còn trong tám state nguồn Chỉ projection/preview/ca Given; server authorization, dedup, version, concurrency và lưu dữ liệu chưa kiểm.",Planned,Planned,Not Started,Not Run
+P07-05,SCR-020,AC-074,Partial-UI,"Thiết kế: server chặn phần trái quyền, không tự Completed/paid Chỉ projection/preview/ca Given; server authorization, dedup, version, concurrency và lưu dữ liệu chưa kiểm.",Planned,Planned,Not Started,Not Run
+P07-05,SCR-020,AC-075,Partial-UI,"Thiết kế: giữ khả năng hàng đã ra shop, tra nguồn trước tác động nhả/giao hoặc đổi state Chỉ projection/preview/ca Given; server authorization, dedup, version, concurrency và lưu dữ liệu chưa kiểm.",Planned,Planned,Not Started,Not Run
+P07-05,SCR-021,AC-076,Partial-UI,"Thiết kế: giữ trước/sau/lý do và cập nhật phần liên quan nhất quán, không đổi snapshot từ giá catalogue mới Chỉ projection/preview/ca Given; server authorization, dedup, version, concurrency và lưu dữ liệu chưa kiểm.",Planned,Planned,Not Started,Not Run
+P07-05,SCR-021,AC-077,Partial-UI,"Thiết kế: không áp thay đổi, giữ đề nghị/lý do đúng scope Chỉ projection/preview/ca Given; server authorization, dedup, version, concurrency và lưu dữ liệu chưa kiểm.",Planned,Planned,Not Started,Not Run
+P07-05,SCR-021,AC-078,Partial-UI,"Thiết kế: không overwrite; tải/tra bản và mốc hiện hành để xét lại Chỉ projection/preview/ca Given; server authorization, dedup, version, concurrency và lưu dữ liệu chưa kiểm.",Planned,Planned,Not Started,Not Run
+P07-05,SCR-022,AC-079,Partial-UI,"Thiết kế: ghi đúng SKU/lượng/mốc có nguồn, chưa coi là bàn giao hoặc COD về Chỉ projection/preview/ca Given; server authorization, dedup, version, concurrency và lưu dữ liệu chưa kiểm.",Planned,Planned,Not Started,Not Run
+P07-05,SCR-022,AC-080,Partial-UI,"Thiết kế: không lộ field dư hay đổi SKU khi chưa consent/quyền Chỉ projection/preview/ca Given; server authorization, dedup, version, concurrency và lưu dữ liệu chưa kiểm.",Planned,Planned,Not Started,Not Run
+P07-05,SCR-022,AC-081,Partial-UI,"Thiết kế: giữ lệch/người xử lý và chưa báo giao/xuất xong Chỉ projection/preview/ca Given; server authorization, dedup, version, concurrency và lưu dữ liệu chưa kiểm.",Planned,Planned,Not Started,Not Run
+P07-05,SCR-022,AC-082,Partial-UI,"Thiết kế: chỉ một lần xuất/kết thúc giữ, Q0/R0 có nguồn và mốc; không coi giao là COD về Chỉ projection/preview/ca Given; server authorization, dedup, version, concurrency và lưu dữ liệu chưa kiểm.",Planned,Planned,Not Started,Not Run
+P07-05,SCR-022,AC-083,Partial-UI,"Thiết kế: chặn phần sai, không sửa StockMovement lịch sử Chỉ projection/preview/ca Given; server authorization, dedup, version, concurrency và lưu dữ liệu chưa kiểm.",Planned,Planned,Not Started,Not Run
+P07-05,SCR-022,AC-084,Partial-UI,"Thiết kế: không áp tác động trái nhau/giao lại/nhả phần có thể đã xuất, giữ việc xác minh Chỉ projection/preview/ca Given; server authorization, dedup, version, concurrency và lưu dữ liệu chưa kiểm.",Planned,Planned,Not Started,Not Run
+P07-05,SCR-023,AC-112,Partial-UI,"Thiết kế: áp250k, một đơn/snapshot và một effect xuất/giữ; không cộng nhận/trả thành350k Chỉ projection/preview/ca Given; server authorization, dedup, version, concurrency và lưu dữ liệu chưa kiểm.",Planned,Planned,Not Started,Not Run
+P07-05,SCR-023,AC-113,Partial-UI,"Thiết kế: không tạo cam kết trái policy/nguồn, không mặc định quầy thắng online Chỉ projection/preview/ca Given; server authorization, dedup, version, concurrency và lưu dữ liệu chưa kiểm.",Planned,Planned,Not Started,Not Run
+P07-05,SCR-023,AC-114,Partial-UI,"Thiết kế: không hai cam kết thắng hoặc thu/giao/nhả thêm khi kết quả chưa rõ Chỉ projection/preview/ca Given; server authorization, dedup, version, concurrency và lưu dữ liệu chưa kiểm.",Planned,Planned,Not Started,Not Run
+P07-05,SCR-024,AC-085,Partial-UI,"Thiết kế: kết quả có nguồn, nhả R thành0 mà Q vẫn1; quota xét đúng policy, không tự hoàn Chỉ projection/preview/ca Given; server authorization, dedup, version, concurrency và lưu dữ liệu chưa kiểm.",Planned,Planned,Not Started,Not Run
+P07-05,SCR-024,AC-086,Partial-UI,"Thiết kế: không nâng request thành approve hoặc áp tác động nhạy cảm Chỉ projection/preview/ca Given; server authorization, dedup, version, concurrency và lưu dữ liệu chưa kiểm.",Planned,Planned,Not Started,Not Run
+P07-05,SCR-024,AC-087,Partial-UI,"Thiết kế: giữ chờ hoặc thất bại theo nguồn, không ép Cancelled/nhả hàng đã xuất; hậu mãi hợp lệ xử lý riêng Chỉ projection/preview/ca Given; server authorization, dedup, version, concurrency và lưu dữ liệu chưa kiểm.",Planned,Planned,Not Started,Not Run
+P07-05,SCR-031,AC-088,Partial-UI,"Thiết kế: giữ tình trạng/quyết định từng phần; hàng lỗi có thể đủ xét hoàn nhưng chưa sẵn bán Chỉ projection/preview/ca Given; server authorization, dedup, version, concurrency và lưu dữ liệu chưa kiểm.",Planned,Planned,Not Started,Not Run
+P07-05,SCR-031,AC-089,Partial-UI,"Thiết kế: không tạo authority/hoàn thành công, giữ chờ phần cần nguồn Chỉ projection/preview/ca Given; server authorization, dedup, version, concurrency và lưu dữ liệu chưa kiểm.",Planned,Planned,Not Started,Not Run
+P07-05,SCR-031,AC-090,Partial-UI,"Thiết kế: không nhận khống/tăng Q hai lần; nhận vật lý và H→Q phải theo loại tác động có nguồn Chỉ projection/preview/ca Given; server authorization, dedup, version, concurrency và lưu dữ liệu chưa kiểm.",Planned,Planned,Not Started,Not Run
+P07-05,SCR-032,AC-091,Partial-UI,"Thiết kế: chỉ còn tối đa200k để xét; lưu quyết định/lý do, chưa báo tiền đã hoàn Chỉ projection/preview/ca Given; server authorization, dedup, version, concurrency và lưu dữ liệu chưa kiểm.",Planned,Planned,Not Started,Not Run
+P07-05,SCR-032,AC-092,Partial-UI,"Thiết kế: từ chối quyền sai, không dùng account khác cùng người để giả reviewer Chỉ projection/preview/ca Given; server authorization, dedup, version, concurrency và lưu dữ liệu chưa kiểm.",Planned,Planned,Not Started,Not Run
+P07-05,SCR-032,AC-093,Partial-UI,"Thiết kế: kiểm nghĩa vụ hiện hành theo policy; nhận thực hiện còn phải kiểm trần nhất quán, unknown không gán0 Chỉ projection/preview/ca Given; server authorization, dedup, version, concurrency và lưu dữ liệu chưa kiểm.",Planned,Planned,Not Started,Not Run
+P07-05,SCR-033,AC-094,Partial-UI,"Thiết kế: ghi một kết quả hoàn có nguồn, không cộng hàng hoặc hoàn hai lần Chỉ projection/preview/ca Given; server authorization, dedup, version, concurrency và lưu dữ liệu chưa kiểm.",Planned,Planned,Not Started,Not Run
+P07-05,SCR-033,AC-095,Partial-UI,"Thiết kế: chặn trước tác động trái điều kiện và giữ lý do/việc cần xét lại Chỉ projection/preview/ca Given; server authorization, dedup, version, concurrency và lưu dữ liệu chưa kiểm.",Planned,Planned,Not Started,Not Run
+P07-05,SCR-033,AC-096,Partial-UI,"Thiết kế: tra cùng ý định, giữ nghĩa vụ pending và phục hồi đối chiếu theo thiết kế, không gửi hoàn mới Chỉ projection/preview/ca Given; server authorization, dedup, version, concurrency và lưu dữ liệu chưa kiểm.",Planned,Planned,Not Started,Not Run
+P07-05,SCR-034,AC-109,Partial-UI,"Thiết kế: giữ các mốc/khoản riêng, net325k không cộng gross+net thành675k hoặc giao thành đã thu Chỉ projection/preview/ca Given; server authorization, dedup, version, concurrency và lưu dữ liệu chưa kiểm.",Planned,Planned,Not Started,Not Run
+P07-05,SCR-034,AC-110,Partial-UI,"Thiết kế: từ chối phần ngoài quyền, giữ lịch sử gốc Chỉ projection/preview/ca Given; server authorization, dedup, version, concurrency và lưu dữ liệu chưa kiểm.",Planned,Planned,Not Started,Not Run
+P07-05,SCR-034,AC-111,Partial-UI,"Thiết kế: lặp không thêm tiền; hai khoản thật không tự gộp; thiếu nguồn giữ pending thay0 Chỉ projection/preview/ca Given; server authorization, dedup, version, concurrency và lưu dữ liệu chưa kiểm.",Planned,Planned,Not Started,Not Run
+P07-05,SCR-035,AC-115,Partial-UI,"Thiết kế: tiền vẫn350k, có nguồn/coverage/as-of đúng quyền và mốc thực/ghi phân biệt Chỉ projection/preview/ca Given; server authorization, dedup, version, concurrency và lưu dữ liệu chưa kiểm.",Planned,Planned,Not Started,Not Run
+P07-05,SCR-035,AC-116,Partial-UI,"Thiết kế: không lộ dữ liệu/file ngoài quyền, quyền đọc không tự quyền tải Chỉ projection/preview/ca Given; server authorization, dedup, version, concurrency và lưu dữ liệu chưa kiểm.",Planned,Planned,Not Started,Not Run
+P07-05,SCR-035,AC-117,Partial-UI,"Thiết kế: missing/pending khác0, giữ as-of/kỳ/bản có nguồn thay sửa lịch sử hoặc báo chốt cuối giả Chỉ projection/preview/ca Given; server authorization, dedup, version, concurrency và lưu dữ liệu chưa kiểm.",Planned,Planned,Not Started,Not Run
+P07-05,SCR-036,AC-115,Partial-UI,"Thiết kế: tiền vẫn350k, có nguồn/coverage/as-of đúng quyền và mốc thực/ghi phân biệt Chỉ projection/preview/ca Given; server authorization, dedup, version, concurrency và lưu dữ liệu chưa kiểm.",Planned,Planned,Not Started,Not Run
+P07-05,SCR-036,AC-116,Partial-UI,"Thiết kế: không lộ dữ liệu/file ngoài quyền, quyền đọc không tự quyền tải Chỉ projection/preview/ca Given; server authorization, dedup, version, concurrency và lưu dữ liệu chưa kiểm.",Planned,Planned,Not Started,Not Run
+P07-05,SCR-036,AC-117,Partial-UI,"Thiết kế: missing/pending khác0, giữ as-of/kỳ/bản có nguồn thay sửa lịch sử hoặc báo chốt cuối giả Chỉ projection/preview/ca Given; server authorization, dedup, version, concurrency và lưu dữ liệu chưa kiểm.",Planned,Planned,Not Started,Not Run
+P07-05,SCR-036,AC-109,Partial-UI,"Thiết kế: giữ các mốc/khoản riêng, net325k không cộng gross+net thành675k hoặc giao thành đã thu Chỉ projection/preview/ca Given; server authorization, dedup, version, concurrency và lưu dữ liệu chưa kiểm.",Planned,Planned,Not Started,Not Run
+P07-05,SCR-036,AC-110,Partial-UI,"Thiết kế: từ chối phần ngoài quyền, giữ lịch sử gốc Chỉ projection/preview/ca Given; server authorization, dedup, version, concurrency và lưu dữ liệu chưa kiểm.",Planned,Planned,Not Started,Not Run
+P07-05,SCR-036,AC-111,Partial-UI,"Thiết kế: lặp không thêm tiền; hai khoản thật không tự gộp; thiếu nguồn giữ pending thay0 Chỉ projection/preview/ca Given; server authorization, dedup, version, concurrency và lưu dữ liệu chưa kiểm.",Planned,Planned,Not Started,Not Run
+P07-05,SCR-037,AC-106,Partial-UI,"Thiết kế: giảm50k cho350k trước phí khác nếu có, chưa dùng lượt và đơn cũ giữ snapshot Chỉ projection/preview/ca Given; server authorization, dedup, version, concurrency và lưu dữ liệu chưa kiểm.",Planned,Planned,Not Started,Not Run
+P07-05,SCR-037,AC-107,Partial-UI,"Thiết kế: không công bố hoặc reset lượt để bỏ qua điều kiện Chỉ projection/preview/ca Given; server authorization, dedup, version, concurrency và lưu dữ liệu chưa kiểm.",Planned,Planned,Not Started,Not Run
+P07-05,SCR-037,AC-108,Partial-UI,"Thiết kế: không vượt/reset usage hoặc đổi giá đơn đã chốt, khôi phục chỉ theo kết quả/policy một lần Chỉ projection/preview/ca Given; server authorization, dedup, version, concurrency và lưu dữ liệu chưa kiểm.",Planned,Planned,Not Started,Not Run

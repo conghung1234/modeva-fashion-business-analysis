@@ -1,0 +1,1862 @@
+{
+  "part": "P07-05",
+  "status": "Designed-Draft-Proposed",
+  "simulation": true,
+  "implementation": "Not Started",
+  "product_test": "Not Run",
+  "overview_document": "DOC-SPEC-143",
+  "review_document": "DOC-SPEC-158",
+  "screens": [
+    {
+      "id": "SCR-015",
+      "document_id": "DOC-SPEC-124",
+      "label": "Hồ sơ trả & việc còn",
+      "kind": "page",
+      "default_role": "Warehouse Staff",
+      "purpose": "Tách hồ sơ, nhận thực tế, điều kiện trả và tiền; Kho chỉ phần nhận/kiểm, Sales việc được giao, Manager xét theo quyền.",
+      "layout": "Workspace kế thừa Design System MODEVA; tiêu đề/breadcrumb, nguồn/bản, hành động chính rõ nghĩa, bảng cuộn có tên, form/error summary và preview. Drawer bên phải cho SCR-021; dialog đề nghị cho SCR-016. Responsive320…1440px.",
+      "fields": [
+        [
+          "case/source",
+          "Hồ sơ và receipt",
+          "readonly",
+          "Có",
+          "Carrier-only không là physical receipt"
+        ],
+        [
+          "inspection/tasks",
+          "Phân loại và phần việc còn",
+          "readonly",
+          "Theo actor",
+          "Không tự H→Q hoặc hoàn từ nhận hàng"
+        ]
+      ],
+      "actions": [
+        [
+          "return.read_scope",
+          "Xem / đề nghị / preview theo capability; chưa ghi tác động",
+          "return.read_scope"
+        ]
+      ],
+      "collections": [
+        "returnCases",
+        "stockDocuments",
+        "refunds"
+      ],
+      "scenarios": {
+        "received": "Chứng cứ nhận thực tế đã có",
+        "carrier-only": "Chỉ carrier báo trả, shop chưa nhận"
+      },
+      "states": {
+        "loading": "Đọc nguồn đúng scope; chưa coi rỗng.",
+        "empty": "Đã đọc đủ scope và tập nguồn rỗng, không unknown thành0.",
+        "error": "Giữ intent/nguồn; lỗi không là chưa tác động.",
+        "validation": "Lỗi tại field có link/aria-invalid; không submit trước khi đủ.",
+        "permission": "Safe-deny trước render dữ liệu khi actor/scope/C chưa đủ.",
+        "conflict": "Đọc lại revision và mốc nguồn, không overwrite.",
+        "pending": "Giữ cùng intent để tra, chưa báo thực hiện thành công."
+      },
+      "ac": [
+        [
+          "AC-088",
+          "Partial-UI",
+          "Thiết kế: giữ tình trạng/quyết định từng phần; hàng lỗi có thể đủ xét hoàn nhưng chưa sẵn bán Chỉ projection/preview/ca Given; server authorization, dedup, version, concurrency và lưu dữ liệu chưa kiểm."
+        ],
+        [
+          "AC-089",
+          "Partial-UI",
+          "Thiết kế: không tạo authority/hoàn thành công, giữ chờ phần cần nguồn Chỉ projection/preview/ca Given; server authorization, dedup, version, concurrency và lưu dữ liệu chưa kiểm."
+        ],
+        [
+          "AC-090",
+          "Partial-UI",
+          "Thiết kế: không nhận khống/tăng Q hai lần; nhận vật lý và H→Q phải theo loại tác động có nguồn Chỉ projection/preview/ca Given; server authorization, dedup, version, concurrency và lưu dữ liệu chưa kiểm."
+        ]
+      ],
+      "gaps": "API/TC Planned. Authority/identity/normalization/TTL/fees/window/rounding/timezone/cut-off/reviewer chưa baseline; ca authorized chỉ Given mô phỏng, không đóng OQ."
+    },
+    {
+      "id": "SCR-016",
+      "document_id": "DOC-SPEC-125",
+      "label": "Đề nghị hoàn / nhân viên",
+      "kind": "dialog",
+      "default_role": "Sales Staff",
+      "purpose": "Nhân viên lập đề nghị có nguồn và lý do; request chưa là duyệt hoặc chuyển tiền.",
+      "layout": "Workspace kế thừa Design System MODEVA; tiêu đề/breadcrumb, nguồn/bản, hành động chính rõ nghĩa, bảng cuộn có tên, form/error summary và preview. Drawer bên phải cho SCR-021; dialog đề nghị cho SCR-016. Responsive320…1440px.",
+      "fields": [
+        [
+          "amountVnd",
+          "Số tiền đề nghị",
+          "integer VND",
+          "Có",
+          "Đề nghị không giữ ngân sách hoặc approve"
+        ],
+        [
+          "reason/source",
+          "Lý do và nguồn",
+          "text",
+          "Có",
+          "Chưa đủ căn cứ thì giữ chờ"
+        ]
+      ],
+      "actions": [
+        [
+          "refund.request",
+          "Xem / đề nghị / preview theo capability; chưa ghi tác động",
+          "refund.request"
+        ]
+      ],
+      "collections": [
+        "returnCases",
+        "refunds"
+      ],
+      "scenarios": {
+        "budget": "Có nguồn mẫu để đề nghị",
+        "uncollected": "COD xác minh chưa thu",
+        "unknown": "Chưa rõ nguồn thu"
+      },
+      "states": {
+        "loading": "Đọc nguồn đúng scope; chưa coi rỗng.",
+        "empty": "Đã đọc đủ scope và tập nguồn rỗng, không unknown thành0.",
+        "error": "Giữ intent/nguồn; lỗi không là chưa tác động.",
+        "validation": "Lỗi tại field có link/aria-invalid; không submit trước khi đủ.",
+        "permission": "Safe-deny trước render dữ liệu khi actor/scope/C chưa đủ.",
+        "conflict": "Đọc lại revision và mốc nguồn, không overwrite.",
+        "pending": "Giữ cùng intent để tra, chưa báo thực hiện thành công."
+      },
+      "ac": [
+        [
+          "AC-091",
+          "Partial-UI",
+          "Thiết kế: chỉ còn tối đa200k để xét; lưu quyết định/lý do, chưa báo tiền đã hoàn Chỉ projection/preview/ca Given; server authorization, dedup, version, concurrency và lưu dữ liệu chưa kiểm."
+        ],
+        [
+          "AC-092",
+          "Partial-UI",
+          "Thiết kế: từ chối quyền sai, không dùng account khác cùng người để giả reviewer Chỉ projection/preview/ca Given; server authorization, dedup, version, concurrency và lưu dữ liệu chưa kiểm."
+        ],
+        [
+          "AC-093",
+          "Partial-UI",
+          "Thiết kế: kiểm nghĩa vụ hiện hành theo policy; nhận thực hiện còn phải kiểm trần nhất quán, unknown không gán0 Chỉ projection/preview/ca Given; server authorization, dedup, version, concurrency và lưu dữ liệu chưa kiểm."
+        ]
+      ],
+      "gaps": "API/TC Planned. Authority/identity/normalization/TTL/fees/window/rounding/timezone/cut-off/reviewer chưa baseline; ca authorized chỉ Given mô phỏng, không đóng OQ."
+    },
+    {
+      "id": "SCR-017",
+      "document_id": "DOC-SPEC-126",
+      "label": "Xử lý phản ánh giao nhận",
+      "kind": "page",
+      "default_role": "Sales Staff",
+      "purpose": "Giữ lời khách và nguồn hãng song song; investigation khác kết luận có thẩm quyền.",
+      "layout": "Workspace kế thừa Design System MODEVA; tiêu đề/breadcrumb, nguồn/bản, hành động chính rõ nghĩa, bảng cuộn có tên, form/error summary và preview. Drawer bên phải cho SCR-021; dialog đề nghị cho SCR-016. Responsive320…1440px.",
+      "fields": [
+        [
+          "claim/carrier",
+          "Phản ánh / nguồn hãng",
+          "readonly",
+          "Có",
+          "Không xóa một phía để hợp kết luận"
+        ],
+        [
+          "finding/reason",
+          "Kết quả tìm hiểu và căn cứ",
+          "text ≤500",
+          "Có khi đề nghị",
+          "Mốc thực unknown khác giờ ghi"
+        ]
+      ],
+      "actions": [
+        [
+          "dispute.request",
+          "Xem / đề nghị / preview theo capability; chưa ghi tác động",
+          "dispute.request"
+        ],
+        [
+          "dispute.investigate",
+          "Xem / đề nghị / preview theo capability; chưa ghi tác động",
+          "dispute.investigate"
+        ],
+        [
+          "dispute.conclude",
+          "Xem / đề nghị / preview theo capability; chưa ghi tác động",
+          "dispute.conclude"
+        ]
+      ],
+      "collections": [
+        "operations",
+        "shipments",
+        "orders"
+      ],
+      "scenarios": {
+        "contradiction": "Hãng báo Delivered, khách nói chưa nhận",
+        "authorized": "Given đủ authority kết luận",
+        "duplicate": "Sự kiện giao lặp hoặc muộn"
+      },
+      "states": {
+        "loading": "Đọc nguồn đúng scope; chưa coi rỗng.",
+        "empty": "Đã đọc đủ scope và tập nguồn rỗng, không unknown thành0.",
+        "error": "Giữ intent/nguồn; lỗi không là chưa tác động.",
+        "validation": "Lỗi tại field có link/aria-invalid; không submit trước khi đủ.",
+        "permission": "Safe-deny trước render dữ liệu khi actor/scope/C chưa đủ.",
+        "conflict": "Đọc lại revision và mốc nguồn, không overwrite.",
+        "pending": "Giữ cùng intent để tra, chưa báo thực hiện thành công."
+      },
+      "ac": [
+        [
+          "AC-064",
+          "Partial-UI",
+          "Thiết kế: giữ cả hai nguồn, mốc/người/việc tiếp; hậu mãi qua action riêng Chỉ projection/preview/ca Given; server authorization, dedup, version, concurrency và lưu dữ liệu chưa kiểm."
+        ],
+        [
+          "AC-065",
+          "Partial-UI",
+          "Thiết kế: chặn phần sai, giữ case/nguồn và việc người đủ quyền xử lý Chỉ projection/preview/ca Given; server authorization, dedup, version, concurrency và lưu dữ liệu chưa kiểm."
+        ],
+        [
+          "AC-066",
+          "Partial-UI",
+          "Thiết kế: không nhân case/tiền hoặc bịa giờ giao, còn thiếu nguồn thì pending Chỉ projection/preview/ca Given; server authorization, dedup, version, concurrency và lưu dữ liệu chưa kiểm."
+        ]
+      ],
+      "gaps": "API/TC Planned. Authority/identity/normalization/TTL/fees/window/rounding/timezone/cut-off/reviewer chưa baseline; ca authorized chỉ Given mô phỏng, không đóng OQ."
+    },
+    {
+      "id": "SCR-018",
+      "document_id": "DOC-SPEC-144",
+      "label": "Hàng đợi công việc",
+      "kind": "page",
+      "default_role": "Sales Staff",
+      "purpose": "Một nơi bắt đầu ca: người tạo, người đang xử lý, thiếu gì, bước tiếp rõ ràng.",
+      "layout": "Workspace kế thừa Design System MODEVA; tiêu đề/breadcrumb, nguồn/bản, hành động chính rõ nghĩa, bảng cuộn có tên, form/error summary và preview. Drawer bên phải cho SCR-021; dialog đề nghị cho SCR-016. Responsive320…1440px.",
+      "fields": [
+        [
+          "query/status",
+          "Tìm việc trong scope",
+          "text/enum",
+          "Không",
+          "Không mở toàn shop từ ô tìm"
+        ],
+        [
+          "creator/assignee",
+          "Người tạo / phụ trách",
+          "readonly",
+          "Có",
+          "Hai vai trò khác nhau; thiếu người nhận giữ chờ"
+        ]
+      ],
+      "actions": [
+        [
+          "work.read_handoff",
+          "Xem / đề nghị / preview theo capability; chưa ghi tác động",
+          "work.read_handoff"
+        ],
+        [
+          "request.intake",
+          "Xem / đề nghị / preview theo capability; chưa ghi tác động",
+          "request.intake"
+        ],
+        [
+          "order.read_scope",
+          "Xem / đề nghị / preview theo capability; chưa ghi tác động",
+          "order.read_scope"
+        ],
+        [
+          "purchase.read_receipts",
+          "Xem / đề nghị / preview theo capability; chưa ghi tác động",
+          "purchase.read_receipts"
+        ]
+      ],
+      "collections": [
+        "purchaseRequests",
+        "orders"
+      ],
+      "scenarios": {
+        "assigned": "A tạo, B đang xử lý",
+        "no-receiver": "Chưa có người nhận ca hợp lệ"
+      },
+      "states": {
+        "loading": "Đọc nguồn đúng scope; chưa coi rỗng.",
+        "empty": "Đã đọc đủ scope và tập nguồn rỗng, không unknown thành0.",
+        "error": "Giữ intent/nguồn; lỗi không là chưa tác động.",
+        "validation": "Lỗi tại field có link/aria-invalid; không submit trước khi đủ.",
+        "permission": "Safe-deny trước render dữ liệu khi actor/scope/C chưa đủ.",
+        "conflict": "Đọc lại revision và mốc nguồn, không overwrite.",
+        "pending": "Giữ cùng intent để tra, chưa báo thực hiện thành công."
+      },
+      "ac": [
+        [
+          "AC-067",
+          "Partial-UI",
+          "Thiết kế: request được giữ với phần thiếu và tham chiếu, chưa giả đã tạo đơn Chỉ projection/preview/ca Given; server authorization, dedup, version, concurrency và lưu dữ liệu chưa kiểm."
+        ],
+        [
+          "AC-068",
+          "Partial-UI",
+          "Thiết kế: không auto-merge hoặc mở dữ liệu ngoài scope Chỉ projection/preview/ca Given; server authorization, dedup, version, concurrency và lưu dữ liệu chưa kiểm."
+        ],
+        [
+          "AC-069",
+          "Partial-UI",
+          "Thiết kế: không mặc định nhiều request hợp lệ; key khác nội dung phải giữ kiểm Chỉ projection/preview/ca Given; server authorization, dedup, version, concurrency và lưu dữ liệu chưa kiểm."
+        ],
+        [
+          "AC-070",
+          "Partial-UI",
+          "Thiết kế: B là người xử lý hiện hành, giữ A và phần thiếu/bước tiếp trong lịch sử Chỉ projection/preview/ca Given; server authorization, dedup, version, concurrency và lưu dữ liệu chưa kiểm."
+        ],
+        [
+          "AC-071",
+          "Partial-UI",
+          "Thiết kế: từ chối phạm vi sai và không tạo business authority Chỉ projection/preview/ca Given; server authorization, dedup, version, concurrency và lưu dữ liệu chưa kiểm."
+        ],
+        [
+          "AC-072",
+          "Partial-UI",
+          "Thiết kế: giữ chờ/người chịu trách nhiệm/giới hạn, không đóng nghĩa vụ hoặc mượn account Chỉ projection/preview/ca Given; server authorization, dedup, version, concurrency và lưu dữ liệu chưa kiểm."
+        ]
+      ],
+      "gaps": "API/TC Planned. Authority/identity/normalization/TTL/fees/window/rounding/timezone/cut-off/reviewer chưa baseline; ca authorized chỉ Given mô phỏng, không đóng OQ."
+    },
+    {
+      "id": "SCR-019",
+      "document_id": "DOC-SPEC-145",
+      "label": "Tiếp nhận yêu cầu mua",
+      "kind": "page",
+      "default_role": "Sales Staff",
+      "purpose": "Giữ yêu cầu chưa đủ địa chỉ, gom cùng ý định có nguồn, link khách chỉ khi có proof.",
+      "layout": "Workspace kế thừa Design System MODEVA; tiêu đề/breadcrumb, nguồn/bản, hành động chính rõ nghĩa, bảng cuộn có tên, form/error summary và preview. Drawer bên phải cho SCR-021; dialog đề nghị cho SCR-016. Responsive320…1440px.",
+      "fields": [
+        [
+          "contact/note",
+          "Liên hệ mẫu / nhu cầu",
+          "text ≤200/500",
+          "Có",
+          "Chỉ contact giả, không tự merge customer"
+        ],
+        [
+          "address/linkProof",
+          "Địa chỉ / căn cứ liên kết",
+          "text ≤300",
+          "Khi đủ nguồn",
+          "Thiếu giữ request, chưa tạo đơn"
+        ],
+        [
+          "handoff/receiver",
+          "Bước tiếp / người nhận",
+          "text",
+          "Khi bàn giao",
+          "Không đóng việc nếu chưa người nhận hợp lệ"
+        ]
+      ],
+      "actions": [
+        [
+          "request.intake",
+          "Xem / đề nghị / preview theo capability; chưa ghi tác động",
+          "request.intake"
+        ],
+        [
+          "request.update_assigned",
+          "Xem / đề nghị / preview theo capability; chưa ghi tác động",
+          "request.update_assigned"
+        ],
+        [
+          "profile.confirm_link",
+          "Xem / đề nghị / preview theo capability; chưa ghi tác động",
+          "profile.confirm_link"
+        ]
+      ],
+      "collections": [
+        "purchaseRequests",
+        "customers"
+      ],
+      "scenarios": {
+        "incomplete": "Yêu cầu còn thiếu địa chỉ",
+        "shared-contact": "Hai người dùng cùng liên hệ",
+        "retry": "Tra lại cùng ý định",
+        "no-receiver": "Chưa đủ người nhận ca"
+      },
+      "states": {
+        "loading": "Đọc nguồn đúng scope; chưa coi rỗng.",
+        "empty": "Đã đọc đủ scope và tập nguồn rỗng, không unknown thành0.",
+        "error": "Giữ intent/nguồn; lỗi không là chưa tác động.",
+        "validation": "Lỗi tại field có link/aria-invalid; không submit trước khi đủ.",
+        "permission": "Safe-deny trước render dữ liệu khi actor/scope/C chưa đủ.",
+        "conflict": "Đọc lại revision và mốc nguồn, không overwrite.",
+        "pending": "Giữ cùng intent để tra, chưa báo thực hiện thành công."
+      },
+      "ac": [
+        [
+          "AC-067",
+          "Partial-UI",
+          "Thiết kế: request được giữ với phần thiếu và tham chiếu, chưa giả đã tạo đơn Chỉ projection/preview/ca Given; server authorization, dedup, version, concurrency và lưu dữ liệu chưa kiểm."
+        ],
+        [
+          "AC-068",
+          "Partial-UI",
+          "Thiết kế: không auto-merge hoặc mở dữ liệu ngoài scope Chỉ projection/preview/ca Given; server authorization, dedup, version, concurrency và lưu dữ liệu chưa kiểm."
+        ],
+        [
+          "AC-069",
+          "Partial-UI",
+          "Thiết kế: không mặc định nhiều request hợp lệ; key khác nội dung phải giữ kiểm Chỉ projection/preview/ca Given; server authorization, dedup, version, concurrency và lưu dữ liệu chưa kiểm."
+        ],
+        [
+          "AC-070",
+          "Partial-UI",
+          "Thiết kế: B là người xử lý hiện hành, giữ A và phần thiếu/bước tiếp trong lịch sử Chỉ projection/preview/ca Given; server authorization, dedup, version, concurrency và lưu dữ liệu chưa kiểm."
+        ],
+        [
+          "AC-071",
+          "Partial-UI",
+          "Thiết kế: từ chối phạm vi sai và không tạo business authority Chỉ projection/preview/ca Given; server authorization, dedup, version, concurrency và lưu dữ liệu chưa kiểm."
+        ],
+        [
+          "AC-072",
+          "Partial-UI",
+          "Thiết kế: giữ chờ/người chịu trách nhiệm/giới hạn, không đóng nghĩa vụ hoặc mượn account Chỉ projection/preview/ca Given; server authorization, dedup, version, concurrency và lưu dữ liệu chưa kiểm."
+        ]
+      ],
+      "gaps": "API/TC Planned. Authority/identity/normalization/TTL/fees/window/rounding/timezone/cut-off/reviewer chưa baseline; ca authorized chỉ Given mô phỏng, không đóng OQ."
+    },
+    {
+      "id": "SCR-020",
+      "document_id": "DOC-SPEC-146",
+      "label": "Chi tiết đơn vận hành",
+      "kind": "page",
+      "default_role": "Sales Staff",
+      "purpose": "Đọc snapshot đúng bản và phần việc được giao; xác nhận không tự Paid hoặc tái giữ SKU.",
+      "layout": "Workspace kế thừa Design System MODEVA; tiêu đề/breadcrumb, nguồn/bản, hành động chính rõ nghĩa, bảng cuộn có tên, form/error summary và preview. Drawer bên phải cho SCR-021; dialog đề nghị cho SCR-016. Responsive320…1440px.",
+      "fields": [
+        [
+          "revision/state",
+          "Bản đơn và trạng thái",
+          "readonly",
+          "Có",
+          "Không cho patch enum tùy ý"
+        ],
+        [
+          "snapshot/source",
+          "SKU / tiền / giao theo scope",
+          "readonly",
+          "Theo actor",
+          "Kho pack DTO, không tiền/profiles"
+        ],
+        [
+          "reason",
+          "Lý do xác nhận",
+          "text ≤500",
+          "Có",
+          "Kiểm lại quyền/bản/tồn/tiền trước transition nguồn"
+        ]
+      ],
+      "actions": [
+        [
+          "order.read_scope",
+          "Xem / đề nghị / preview theo capability; chưa ghi tác động",
+          "order.read_scope"
+        ],
+        [
+          "work.read_handoff",
+          "Xem / đề nghị / preview theo capability; chưa ghi tác động",
+          "work.read_handoff"
+        ],
+        [
+          "order.confirm_process",
+          "Xem / đề nghị / preview theo capability; chưa ghi tác động",
+          "order.confirm_process"
+        ]
+      ],
+      "collections": [
+        "orders",
+        "payments",
+        "shipments"
+      ],
+      "scenarios": {
+        "ready": "Given đủ điều kiện xử lý thường lệ",
+        "may-left": "Có thể hàng đã rời shop, ACK chưa rõ",
+        "revoked": "Quyền vừa bị thu"
+      },
+      "states": {
+        "loading": "Đọc nguồn đúng scope; chưa coi rỗng.",
+        "empty": "Đã đọc đủ scope và tập nguồn rỗng, không unknown thành0.",
+        "error": "Giữ intent/nguồn; lỗi không là chưa tác động.",
+        "validation": "Lỗi tại field có link/aria-invalid; không submit trước khi đủ.",
+        "permission": "Safe-deny trước render dữ liệu khi actor/scope/C chưa đủ.",
+        "conflict": "Đọc lại revision và mốc nguồn, không overwrite.",
+        "pending": "Giữ cùng intent để tra, chưa báo thực hiện thành công."
+      },
+      "ac": [
+        [
+          "AC-073",
+          "Partial-UI",
+          "Thiết kế: áp đúng hành động/bản, lưu lịch sử và phần việc còn trong tám state nguồn Chỉ projection/preview/ca Given; server authorization, dedup, version, concurrency và lưu dữ liệu chưa kiểm."
+        ],
+        [
+          "AC-074",
+          "Partial-UI",
+          "Thiết kế: server chặn phần trái quyền, không tự Completed/paid Chỉ projection/preview/ca Given; server authorization, dedup, version, concurrency và lưu dữ liệu chưa kiểm."
+        ],
+        [
+          "AC-075",
+          "Partial-UI",
+          "Thiết kế: giữ khả năng hàng đã ra shop, tra nguồn trước tác động nhả/giao hoặc đổi state Chỉ projection/preview/ca Given; server authorization, dedup, version, concurrency và lưu dữ liệu chưa kiểm."
+        ]
+      ],
+      "gaps": "API/TC Planned. Authority/identity/normalization/TTL/fees/window/rounding/timezone/cut-off/reviewer chưa baseline; ca authorized chỉ Given mô phỏng, không đóng OQ."
+    },
+    {
+      "id": "SCR-021",
+      "document_id": "DOC-SPEC-147",
+      "label": "Sửa đơn có kiểm soát",
+      "kind": "drawer",
+      "default_role": "Sales Staff",
+      "purpose": "Drawer so sánh trước/sau và tác động; Sales chỉ note thường lệ được giao, nhạy cảm giữ đề nghị.",
+      "layout": "Workspace kế thừa Design System MODEVA; tiêu đề/breadcrumb, nguồn/bản, hành động chính rõ nghĩa, bảng cuộn có tên, form/error summary và preview. Drawer bên phải cho SCR-021; dialog đề nghị cho SCR-016. Responsive320…1440px.",
+      "fields": [
+        [
+          "note",
+          "Ghi chú giao mẫu",
+          "text ≤300",
+          "Có",
+          "Chỉ field/mốc đã được giao"
+        ],
+        [
+          "price/address",
+          "Giá và địa chỉ snapshot",
+          "readonly",
+          "Có",
+          "Không đổi theo catalogue/profile mới"
+        ],
+        [
+          "reason/consent",
+          "Lý do / căn cứ đồng ý",
+          "text/checkbox",
+          "Theo tác động",
+          "Không dùng tick UI thay proof server"
+        ]
+      ],
+      "actions": [
+        [
+          "order.change_fields",
+          "Xem / đề nghị / preview theo capability; chưa ghi tác động",
+          "order.change_fields"
+        ]
+      ],
+      "collections": [
+        "orders",
+        "operations",
+        "auditLogs"
+      ],
+      "scenarios": {
+        "routine": "Sửa ghi chú thường lệ ở bản v2",
+        "sensitive": "Đổi giá hoặc địa chỉ cần authority/consent",
+        "stale": "Bản nguồn đã đổi"
+      },
+      "states": {
+        "loading": "Đọc nguồn đúng scope; chưa coi rỗng.",
+        "empty": "Đã đọc đủ scope và tập nguồn rỗng, không unknown thành0.",
+        "error": "Giữ intent/nguồn; lỗi không là chưa tác động.",
+        "validation": "Lỗi tại field có link/aria-invalid; không submit trước khi đủ.",
+        "permission": "Safe-deny trước render dữ liệu khi actor/scope/C chưa đủ.",
+        "conflict": "Đọc lại revision và mốc nguồn, không overwrite.",
+        "pending": "Giữ cùng intent để tra, chưa báo thực hiện thành công."
+      },
+      "ac": [
+        [
+          "AC-076",
+          "Partial-UI",
+          "Thiết kế: giữ trước/sau/lý do và cập nhật phần liên quan nhất quán, không đổi snapshot từ giá catalogue mới Chỉ projection/preview/ca Given; server authorization, dedup, version, concurrency và lưu dữ liệu chưa kiểm."
+        ],
+        [
+          "AC-077",
+          "Partial-UI",
+          "Thiết kế: không áp thay đổi, giữ đề nghị/lý do đúng scope Chỉ projection/preview/ca Given; server authorization, dedup, version, concurrency và lưu dữ liệu chưa kiểm."
+        ],
+        [
+          "AC-078",
+          "Partial-UI",
+          "Thiết kế: không overwrite; tải/tra bản và mốc hiện hành để xét lại Chỉ projection/preview/ca Given; server authorization, dedup, version, concurrency và lưu dữ liệu chưa kiểm."
+        ]
+      ],
+      "gaps": "API/TC Planned. Authority/identity/normalization/TTL/fees/window/rounding/timezone/cut-off/reviewer chưa baseline; ca authorized chỉ Given mô phỏng, không đóng OQ."
+    },
+    {
+      "id": "SCR-022",
+      "document_id": "DOC-SPEC-148",
+      "label": "Soạn & bàn giao",
+      "kind": "page",
+      "default_role": "Warehouse Staff",
+      "purpose": "Đúng SKU và lượng; soạn xong, nhãn, ACK và bàn giao vật lý là các mốc khác nhau.",
+      "layout": "Workspace kế thừa Design System MODEVA; tiêu đề/breadcrumb, nguồn/bản, hành động chính rõ nghĩa, bảng cuộn có tên, form/error summary và preview. Drawer bên phải cho SCR-021; dialog đề nghị cho SCR-016. Responsive320…1440px.",
+      "fields": [
+        [
+          "sku/qty",
+          "SKU và lượng cần soạn",
+          "readonly + integer",
+          "Có",
+          "Không tự thay M bằng L"
+        ],
+        [
+          "physicalRef",
+          "Nguồn bàn giao thực tế",
+          "text ≤100",
+          "Khi bàn giao",
+          "Label/ACK không thay chứng cứ vật lý"
+        ],
+        [
+          "version",
+          "Bản chung hủy / xuất",
+          "readonly",
+          "Có",
+          "Q1/R1 → Q0/R0 một lần; không chạy trong UI"
+        ]
+      ],
+      "actions": [
+        [
+          "fulfillment.pack",
+          "Xem / đề nghị / preview theo capability; chưa ghi tác động",
+          "fulfillment.pack"
+        ],
+        [
+          "fulfillment.handoff",
+          "Xem / đề nghị / preview theo capability; chưa ghi tác động",
+          "fulfillment.handoff"
+        ],
+        [
+          "order.read_scope",
+          "Xem / đề nghị / preview theo capability; chưa ghi tác động",
+          "order.read_scope"
+        ]
+      ],
+      "collections": [
+        "orders",
+        "shipments",
+        "inventory",
+        "stockMovements",
+        "operations"
+      ],
+      "scenarios": {
+        "pack": "Đối chiếu SKU đen-M1",
+        "handoff": "Given chứng cứ bàn giao vật lý",
+        "shortage": "Thiếu hoặc sai biến thể",
+        "may-left": "ACK mất, có thể đã rời shop"
+      },
+      "states": {
+        "loading": "Đọc nguồn đúng scope; chưa coi rỗng.",
+        "empty": "Đã đọc đủ scope và tập nguồn rỗng, không unknown thành0.",
+        "error": "Giữ intent/nguồn; lỗi không là chưa tác động.",
+        "validation": "Lỗi tại field có link/aria-invalid; không submit trước khi đủ.",
+        "permission": "Safe-deny trước render dữ liệu khi actor/scope/C chưa đủ.",
+        "conflict": "Đọc lại revision và mốc nguồn, không overwrite.",
+        "pending": "Giữ cùng intent để tra, chưa báo thực hiện thành công."
+      },
+      "ac": [
+        [
+          "AC-079",
+          "Partial-UI",
+          "Thiết kế: ghi đúng SKU/lượng/mốc có nguồn, chưa coi là bàn giao hoặc COD về Chỉ projection/preview/ca Given; server authorization, dedup, version, concurrency và lưu dữ liệu chưa kiểm."
+        ],
+        [
+          "AC-080",
+          "Partial-UI",
+          "Thiết kế: không lộ field dư hay đổi SKU khi chưa consent/quyền Chỉ projection/preview/ca Given; server authorization, dedup, version, concurrency và lưu dữ liệu chưa kiểm."
+        ],
+        [
+          "AC-081",
+          "Partial-UI",
+          "Thiết kế: giữ lệch/người xử lý và chưa báo giao/xuất xong Chỉ projection/preview/ca Given; server authorization, dedup, version, concurrency và lưu dữ liệu chưa kiểm."
+        ],
+        [
+          "AC-082",
+          "Partial-UI",
+          "Thiết kế: chỉ một lần xuất/kết thúc giữ, Q0/R0 có nguồn và mốc; không coi giao là COD về Chỉ projection/preview/ca Given; server authorization, dedup, version, concurrency và lưu dữ liệu chưa kiểm."
+        ],
+        [
+          "AC-083",
+          "Partial-UI",
+          "Thiết kế: chặn phần sai, không sửa StockMovement lịch sử Chỉ projection/preview/ca Given; server authorization, dedup, version, concurrency và lưu dữ liệu chưa kiểm."
+        ],
+        [
+          "AC-084",
+          "Partial-UI",
+          "Thiết kế: không áp tác động trái nhau/giao lại/nhả phần có thể đã xuất, giữ việc xác minh Chỉ projection/preview/ca Given; server authorization, dedup, version, concurrency và lưu dữ liệu chưa kiểm."
+        ]
+      ],
+      "gaps": "API/TC Planned. Authority/identity/normalization/TTL/fees/window/rounding/timezone/cut-off/reviewer chưa baseline; ca authorized chỉ Given mô phỏng, không đóng OQ."
+    },
+    {
+      "id": "SCR-023",
+      "document_id": "DOC-SPEC-149",
+      "label": "Bán tại quầy",
+      "kind": "page",
+      "default_role": "Sales Staff",
+      "purpose": "Quầy bán dùng chung SKU/tồn/quota, không ép tài khoản; tách khách đưa, thối lại và tiền áp đơn.",
+      "layout": "Workspace kế thừa Design System MODEVA; tiêu đề/breadcrumb, nguồn/bản, hành động chính rõ nghĩa, bảng cuộn có tên, form/error summary và preview. Drawer bên phải cho SCR-021; dialog đề nghị cho SCR-016. Responsive320…1440px.",
+      "fields": [
+        [
+          "sku/quantity",
+          "SKU / số lượng",
+          "id / integer1…10",
+          "Có",
+          "Giới hạn UI mẫu, không policy tồn thật"
+        ],
+        [
+          "tenderVnd",
+          "Khách đưa",
+          "integer VND",
+          "Có",
+          "Ít nhất tổng; tiền thối=tender−total"
+        ],
+        [
+          "customer",
+          "Khách tại quầy",
+          "optional",
+          "Không",
+          "Không tạo tài khoản giả hoặc quyền ưu tiên"
+        ]
+      ],
+      "actions": [
+        [
+          "order.create",
+          "Xem / đề nghị / preview theo capability; chưa ghi tác động",
+          "order.create"
+        ],
+        [
+          "cash.record_mock",
+          "Xem / đề nghị / preview theo capability; chưa ghi tác động",
+          "cash.record_mock"
+        ],
+        [
+          "fulfillment.handoff",
+          "Xem / đề nghị / preview theo capability; chưa ghi tác động",
+          "fulfillment.handoff"
+        ],
+        [
+          "stock.read_operational",
+          "Xem / đề nghị / preview theo capability; chưa ghi tác động",
+          "stock.read_operational"
+        ],
+        [
+          "price.preview",
+          "Xem / đề nghị / preview theo capability; chưa ghi tác động",
+          "price.preview"
+        ]
+      ],
+      "collections": [
+        "orders",
+        "payments",
+        "inventory",
+        "promotions",
+        "operations"
+      ],
+      "scenarios": {
+        "cash": "Bán 250.000đ / khách đưa 300.000đ",
+        "last-unit": "Online và POS cùng tranh món cuối",
+        "unknown": "ACK chưa rõ, tra cùng intent"
+      },
+      "states": {
+        "loading": "Đọc nguồn đúng scope; chưa coi rỗng.",
+        "empty": "Đã đọc đủ scope và tập nguồn rỗng, không unknown thành0.",
+        "error": "Giữ intent/nguồn; lỗi không là chưa tác động.",
+        "validation": "Lỗi tại field có link/aria-invalid; không submit trước khi đủ.",
+        "permission": "Safe-deny trước render dữ liệu khi actor/scope/C chưa đủ.",
+        "conflict": "Đọc lại revision và mốc nguồn, không overwrite.",
+        "pending": "Giữ cùng intent để tra, chưa báo thực hiện thành công."
+      },
+      "ac": [
+        [
+          "AC-112",
+          "Partial-UI",
+          "Thiết kế: áp250k, một đơn/snapshot và một effect xuất/giữ; không cộng nhận/trả thành350k Chỉ projection/preview/ca Given; server authorization, dedup, version, concurrency và lưu dữ liệu chưa kiểm."
+        ],
+        [
+          "AC-113",
+          "Partial-UI",
+          "Thiết kế: không tạo cam kết trái policy/nguồn, không mặc định quầy thắng online Chỉ projection/preview/ca Given; server authorization, dedup, version, concurrency và lưu dữ liệu chưa kiểm."
+        ],
+        [
+          "AC-114",
+          "Partial-UI",
+          "Thiết kế: không hai cam kết thắng hoặc thu/giao/nhả thêm khi kết quả chưa rõ Chỉ projection/preview/ca Given; server authorization, dedup, version, concurrency và lưu dữ liệu chưa kiểm."
+        ]
+      ],
+      "gaps": "API/TC Planned. Authority/identity/normalization/TTL/fees/window/rounding/timezone/cut-off/reviewer chưa baseline; ca authorized chỉ Given mô phỏng, không đóng OQ."
+    },
+    {
+      "id": "SCR-024",
+      "document_id": "DOC-SPEC-150",
+      "label": "Xét yêu cầu hủy",
+      "kind": "page",
+      "default_role": "Sales Staff",
+      "purpose": "Xét trước/sau/có thể đã handoff với authority C, không tự refund khi hủy.",
+      "layout": "Workspace kế thừa Design System MODEVA; tiêu đề/breadcrumb, nguồn/bản, hành động chính rõ nghĩa, bảng cuộn có tên, form/error summary và preview. Drawer bên phải cho SCR-021; dialog đề nghị cho SCR-016. Responsive320…1440px.",
+      "fields": [
+        [
+          "request/reason",
+          "Yêu cầu / căn cứ",
+          "text",
+          "Có",
+          "Khách gửi yêu cầu chưa là quyết định"
+        ],
+        [
+          "handoff/source",
+          "Mốc giao / nguồn",
+          "readonly",
+          "Có",
+          "Trước giao chỉ nhảR; sau giao không cộngQ"
+        ],
+        [
+          "authority",
+          "Authority hủy",
+          "Given reference",
+          "Có khi xét",
+          "Sales chỉ khi đủ C, không mọi Sales được duyệt"
+        ]
+      ],
+      "actions": [
+        [
+          "cancel.assess_decide",
+          "Xem / đề nghị / preview theo capability; chưa ghi tác động",
+          "cancel.assess_decide"
+        ],
+        [
+          "cancel.request",
+          "Xem / đề nghị / preview theo capability; chưa ghi tác động",
+          "cancel.request"
+        ]
+      ],
+      "collections": [
+        "orders",
+        "shipments",
+        "inventory",
+        "operations"
+      ],
+      "scenarios": {
+        "authorized": "Given đủ authority, trước bàn giao",
+        "after": "Đã bàn giao vật lý",
+        "may-left": "Có thể đã rời shop, ACK dừng chưa đủ"
+      },
+      "states": {
+        "loading": "Đọc nguồn đúng scope; chưa coi rỗng.",
+        "empty": "Đã đọc đủ scope và tập nguồn rỗng, không unknown thành0.",
+        "error": "Giữ intent/nguồn; lỗi không là chưa tác động.",
+        "validation": "Lỗi tại field có link/aria-invalid; không submit trước khi đủ.",
+        "permission": "Safe-deny trước render dữ liệu khi actor/scope/C chưa đủ.",
+        "conflict": "Đọc lại revision và mốc nguồn, không overwrite.",
+        "pending": "Giữ cùng intent để tra, chưa báo thực hiện thành công."
+      },
+      "ac": [
+        [
+          "AC-085",
+          "Partial-UI",
+          "Thiết kế: kết quả có nguồn, nhả R thành0 mà Q vẫn1; quota xét đúng policy, không tự hoàn Chỉ projection/preview/ca Given; server authorization, dedup, version, concurrency và lưu dữ liệu chưa kiểm."
+        ],
+        [
+          "AC-086",
+          "Partial-UI",
+          "Thiết kế: không nâng request thành approve hoặc áp tác động nhạy cảm Chỉ projection/preview/ca Given; server authorization, dedup, version, concurrency và lưu dữ liệu chưa kiểm."
+        ],
+        [
+          "AC-087",
+          "Partial-UI",
+          "Thiết kế: giữ chờ hoặc thất bại theo nguồn, không ép Cancelled/nhả hàng đã xuất; hậu mãi hợp lệ xử lý riêng Chỉ projection/preview/ca Given; server authorization, dedup, version, concurrency và lưu dữ liệu chưa kiểm."
+        ]
+      ],
+      "gaps": "API/TC Planned. Authority/identity/normalization/TTL/fees/window/rounding/timezone/cut-off/reviewer chưa baseline; ca authorized chỉ Given mô phỏng, không đóng OQ."
+    },
+    {
+      "id": "SCR-031",
+      "document_id": "DOC-SPEC-151",
+      "label": "Xét điều kiện trả",
+      "kind": "page",
+      "default_role": "Store Manager",
+      "purpose": "Đối chiếu snapshot chính sách cũ và chứng cứ; eligible chưa là nhận kho, restock hoặc refund.",
+      "layout": "Workspace kế thừa Design System MODEVA; tiêu đề/breadcrumb, nguồn/bản, hành động chính rõ nghĩa, bảng cuộn có tên, form/error summary và preview. Drawer bên phải cho SCR-021; dialog đề nghị cho SCR-016. Responsive320…1440px.",
+      "fields": [
+        [
+          "policyVersion",
+          "Snapshot policy của đơn",
+          "readonly",
+          "Có",
+          "Không áp policy mới hồi tố"
+        ],
+        [
+          "reason/evidence",
+          "Lý do / chứng cứ",
+          "text ≤500",
+          "Có",
+          "Thiếu giữ chờ, không tự chọn window/phí"
+        ],
+        [
+          "choice",
+          "Lựa chọn trả / ghi nhu cầu đổi",
+          "enum",
+          "Có",
+          "Full exchange ngoài core"
+        ]
+      ],
+      "actions": [
+        [
+          "return.assess_eligibility",
+          "Xem / đề nghị / preview theo capability; chưa ghi tác động",
+          "return.assess_eligibility"
+        ],
+        [
+          "return.read_scope",
+          "Xem / đề nghị / preview theo capability; chưa ghi tác động",
+          "return.read_scope"
+        ],
+        [
+          "exchange.record_choice",
+          "Xem / đề nghị / preview theo capability; chưa ghi tác động",
+          "exchange.record_choice"
+        ]
+      ],
+      "collections": [
+        "returnCases",
+        "orders",
+        "policies"
+      ],
+      "scenarios": {
+        "authorized": "Given đủ authority và snapshot policy",
+        "policy-missing": "Chưa rõ window/phí/căn cứ policy",
+        "damaged": "Hàng lỗi: có thể eligible nhưng không resell"
+      },
+      "states": {
+        "loading": "Đọc nguồn đúng scope; chưa coi rỗng.",
+        "empty": "Đã đọc đủ scope và tập nguồn rỗng, không unknown thành0.",
+        "error": "Giữ intent/nguồn; lỗi không là chưa tác động.",
+        "validation": "Lỗi tại field có link/aria-invalid; không submit trước khi đủ.",
+        "permission": "Safe-deny trước render dữ liệu khi actor/scope/C chưa đủ.",
+        "conflict": "Đọc lại revision và mốc nguồn, không overwrite.",
+        "pending": "Giữ cùng intent để tra, chưa báo thực hiện thành công."
+      },
+      "ac": [
+        [
+          "AC-088",
+          "Partial-UI",
+          "Thiết kế: giữ tình trạng/quyết định từng phần; hàng lỗi có thể đủ xét hoàn nhưng chưa sẵn bán Chỉ projection/preview/ca Given; server authorization, dedup, version, concurrency và lưu dữ liệu chưa kiểm."
+        ],
+        [
+          "AC-089",
+          "Partial-UI",
+          "Thiết kế: không tạo authority/hoàn thành công, giữ chờ phần cần nguồn Chỉ projection/preview/ca Given; server authorization, dedup, version, concurrency và lưu dữ liệu chưa kiểm."
+        ],
+        [
+          "AC-090",
+          "Partial-UI",
+          "Thiết kế: không nhận khống/tăng Q hai lần; nhận vật lý và H→Q phải theo loại tác động có nguồn Chỉ projection/preview/ca Given; server authorization, dedup, version, concurrency và lưu dữ liệu chưa kiểm."
+        ]
+      ],
+      "gaps": "API/TC Planned. Authority/identity/normalization/TTL/fees/window/rounding/timezone/cut-off/reviewer chưa baseline; ca authorized chỉ Given mô phỏng, không đóng OQ."
+    },
+    {
+      "id": "SCR-032",
+      "document_id": "DOC-SPEC-152",
+      "label": "Xét đề nghị hoàn",
+      "kind": "page",
+      "default_role": "Store Manager",
+      "purpose": "C−Rf−P là trần khả dụng; authority/reviewer/version/source phải đủ, duyệt khác thực hiện.",
+      "layout": "Workspace kế thừa Design System MODEVA; tiêu đề/breadcrumb, nguồn/bản, hành động chính rõ nghĩa, bảng cuộn có tên, form/error summary và preview. Drawer bên phải cho SCR-021; dialog đề nghị cho SCR-016. Responsive320…1440px.",
+      "fields": [
+        [
+          "captured/refunded/pending",
+          "C / Rf / P",
+          "readonly VND",
+          "Có",
+          "450.000−100.000−150.000=200.000"
+        ],
+        [
+          "amountVnd",
+          "Số tiền đề nghị",
+          "integer VND",
+          "Có",
+          "Không vượt phần còn; recheck server khi race"
+        ],
+        [
+          "authority/reviewer",
+          "Căn cứ / reviewer",
+          "readonly Given",
+          "Có",
+          "Account khác không đủ nếu cùng người"
+        ]
+      ],
+      "actions": [
+        [
+          "refund.approve",
+          "Xem / đề nghị / preview theo capability; chưa ghi tác động",
+          "refund.approve"
+        ]
+      ],
+      "collections": [
+        "refunds",
+        "payments",
+        "returnCases",
+        "operations"
+      ],
+      "scenarios": {
+        "authorized": "Given đủ authority/reviewer độc lập",
+        "over-budget": "Hai đề nghị cùng dùng trần 200.000đ",
+        "same-person": "Hai account cùng owner",
+        "uncollected": "COD đã xác minh chưa thu",
+        "unknown": "Nguồn thu chưa rõ"
+      },
+      "states": {
+        "loading": "Đọc nguồn đúng scope; chưa coi rỗng.",
+        "empty": "Đã đọc đủ scope và tập nguồn rỗng, không unknown thành0.",
+        "error": "Giữ intent/nguồn; lỗi không là chưa tác động.",
+        "validation": "Lỗi tại field có link/aria-invalid; không submit trước khi đủ.",
+        "permission": "Safe-deny trước render dữ liệu khi actor/scope/C chưa đủ.",
+        "conflict": "Đọc lại revision và mốc nguồn, không overwrite.",
+        "pending": "Giữ cùng intent để tra, chưa báo thực hiện thành công."
+      },
+      "ac": [
+        [
+          "AC-091",
+          "Partial-UI",
+          "Thiết kế: chỉ còn tối đa200k để xét; lưu quyết định/lý do, chưa báo tiền đã hoàn Chỉ projection/preview/ca Given; server authorization, dedup, version, concurrency và lưu dữ liệu chưa kiểm."
+        ],
+        [
+          "AC-092",
+          "Partial-UI",
+          "Thiết kế: từ chối quyền sai, không dùng account khác cùng người để giả reviewer Chỉ projection/preview/ca Given; server authorization, dedup, version, concurrency và lưu dữ liệu chưa kiểm."
+        ],
+        [
+          "AC-093",
+          "Partial-UI",
+          "Thiết kế: kiểm nghĩa vụ hiện hành theo policy; nhận thực hiện còn phải kiểm trần nhất quán, unknown không gán0 Chỉ projection/preview/ca Given; server authorization, dedup, version, concurrency và lưu dữ liệu chưa kiểm."
+        ]
+      ],
+      "gaps": "API/TC Planned. Authority/identity/normalization/TTL/fees/window/rounding/timezone/cut-off/reviewer chưa baseline; ca authorized chỉ Given mô phỏng, không đóng OQ."
+    },
+    {
+      "id": "SCR-033",
+      "document_id": "DOC-SPEC-153",
+      "label": "Thực hiện & tra hoàn MOCK",
+      "kind": "page",
+      "default_role": "Store Manager",
+      "purpose": "Giữ cùng intent/P khi sourceconfirmed nhưng posting/ACK unknown; không hoàn mới khi timeout.",
+      "layout": "Workspace kế thừa Design System MODEVA; tiêu đề/breadcrumb, nguồn/bản, hành động chính rõ nghĩa, bảng cuộn có tên, form/error summary và preview. Drawer bên phải cho SCR-021; dialog đề nghị cho SCR-016. Responsive320…1440px.",
+      "fields": [
+        [
+          "intent/ref",
+          "Intent / nguồn hoàn",
+          "readonly",
+          "Có",
+          "Giữ P trước dispatch, bên ngoài transaction"
+        ],
+        [
+          "amountVnd",
+          "Tiền hoàn đã xét",
+          "readonly VND",
+          "Có",
+          "Recheck grant/budget/revision"
+        ],
+        [
+          "outcome",
+          "Kết quả nguồn / posting",
+          "readonly",
+          "Có",
+          "Lookup không phát refund mới"
+        ]
+      ],
+      "actions": [
+        [
+          "refund.execute_mock",
+          "Xem / đề nghị / preview theo capability; chưa ghi tác động",
+          "refund.execute_mock"
+        ]
+      ],
+      "collections": [
+        "refunds",
+        "payments",
+        "operations"
+      ],
+      "scenarios": {
+        "authorized": "Given quyết định còn hiệu lực",
+        "source-confirmed": "Given đủ authority: nguồn confirmed, posting chưa rõ",
+        "revoked": "Quyền thay đổi trước dispatch"
+      },
+      "states": {
+        "loading": "Đọc nguồn đúng scope; chưa coi rỗng.",
+        "empty": "Đã đọc đủ scope và tập nguồn rỗng, không unknown thành0.",
+        "error": "Giữ intent/nguồn; lỗi không là chưa tác động.",
+        "validation": "Lỗi tại field có link/aria-invalid; không submit trước khi đủ.",
+        "permission": "Safe-deny trước render dữ liệu khi actor/scope/C chưa đủ.",
+        "conflict": "Đọc lại revision và mốc nguồn, không overwrite.",
+        "pending": "Giữ cùng intent để tra, chưa báo thực hiện thành công."
+      },
+      "ac": [
+        [
+          "AC-094",
+          "Partial-UI",
+          "Thiết kế: ghi một kết quả hoàn có nguồn, không cộng hàng hoặc hoàn hai lần Chỉ projection/preview/ca Given; server authorization, dedup, version, concurrency và lưu dữ liệu chưa kiểm."
+        ],
+        [
+          "AC-095",
+          "Partial-UI",
+          "Thiết kế: chặn trước tác động trái điều kiện và giữ lý do/việc cần xét lại Chỉ projection/preview/ca Given; server authorization, dedup, version, concurrency và lưu dữ liệu chưa kiểm."
+        ],
+        [
+          "AC-096",
+          "Partial-UI",
+          "Thiết kế: tra cùng ý định, giữ nghĩa vụ pending và phục hồi đối chiếu theo thiết kế, không gửi hoàn mới Chỉ projection/preview/ca Given; server authorization, dedup, version, concurrency và lưu dữ liệu chưa kiểm."
+        ]
+      ],
+      "gaps": "API/TC Planned. Authority/identity/normalization/TTL/fees/window/rounding/timezone/cut-off/reviewer chưa baseline; ca authorized chỉ Given mô phỏng, không đóng OQ."
+    },
+    {
+      "id": "SCR-034",
+      "document_id": "DOC-SPEC-154",
+      "label": "Đối soát tiền & COD",
+      "kind": "page",
+      "default_role": "Store Manager",
+      "purpose": "Đối chiếu thu gộp, phí, thực về và posting; một nguồn chỉ một tác động, nguồn thật khác không gộp vì cùng tiền.",
+      "layout": "Workspace kế thừa Design System MODEVA; tiêu đề/breadcrumb, nguồn/bản, hành động chính rõ nghĩa, bảng cuộn có tên, form/error summary và preview. Drawer bên phải cho SCR-021; dialog đề nghị cho SCR-016. Responsive320…1440px.",
+      "fields": [
+        [
+          "gross/fee/net",
+          "Thu gộp / phí / thực về",
+          "readonly VND",
+          "Theo nguồn",
+          "350.000−25.000=325.000, không675.000"
+        ],
+        [
+          "source/effect",
+          "Nguồn kinh tế / effect / mốc",
+          "readonly",
+          "Có",
+          "Receipt khác posting, Delivered khác thu"
+        ],
+        [
+          "reason",
+          "Căn cứ đối chiếu",
+          "text ≤500",
+          "Có",
+          "C chưa đủ giữ deny, không direct edit sổ"
+        ]
+      ],
+      "actions": [
+        [
+          "cod.record_evidence",
+          "Xem / đề nghị / preview theo capability; chưa ghi tác động",
+          "cod.record_evidence"
+        ],
+        [
+          "money.reconcile",
+          "Xem / đề nghị / preview theo capability; chưa ghi tác động",
+          "money.reconcile"
+        ]
+      ],
+      "collections": [
+        "payments",
+        "refunds",
+        "orders",
+        "operations"
+      ],
+      "scenarios": {
+        "authorized": "Given có quyền đối soát COD",
+        "duplicate": "Lặp cùng settlement",
+        "distinct": "Hai nguồn thu thật cùng số tiền",
+        "unknown": "Chưa rõ shop đã nhận tiền"
+      },
+      "states": {
+        "loading": "Đọc nguồn đúng scope; chưa coi rỗng.",
+        "empty": "Đã đọc đủ scope và tập nguồn rỗng, không unknown thành0.",
+        "error": "Giữ intent/nguồn; lỗi không là chưa tác động.",
+        "validation": "Lỗi tại field có link/aria-invalid; không submit trước khi đủ.",
+        "permission": "Safe-deny trước render dữ liệu khi actor/scope/C chưa đủ.",
+        "conflict": "Đọc lại revision và mốc nguồn, không overwrite.",
+        "pending": "Giữ cùng intent để tra, chưa báo thực hiện thành công."
+      },
+      "ac": [
+        [
+          "AC-109",
+          "Partial-UI",
+          "Thiết kế: giữ các mốc/khoản riêng, net325k không cộng gross+net thành675k hoặc giao thành đã thu Chỉ projection/preview/ca Given; server authorization, dedup, version, concurrency và lưu dữ liệu chưa kiểm."
+        ],
+        [
+          "AC-110",
+          "Partial-UI",
+          "Thiết kế: từ chối phần ngoài quyền, giữ lịch sử gốc Chỉ projection/preview/ca Given; server authorization, dedup, version, concurrency và lưu dữ liệu chưa kiểm."
+        ],
+        [
+          "AC-111",
+          "Partial-UI",
+          "Thiết kế: lặp không thêm tiền; hai khoản thật không tự gộp; thiếu nguồn giữ pending thay0 Chỉ projection/preview/ca Given; server authorization, dedup, version, concurrency và lưu dữ liệu chưa kiểm."
+        ]
+      ],
+      "gaps": "API/TC Planned. Authority/identity/normalization/TTL/fees/window/rounding/timezone/cut-off/reviewer chưa baseline; ca authorized chỉ Given mô phỏng, không đóng OQ."
+    },
+    {
+      "id": "SCR-035",
+      "document_id": "DOC-SPEC-155",
+      "label": "Thống kê core",
+      "kind": "page",
+      "default_role": "Store Manager",
+      "purpose": "Chọn metric/kỳ/as-of/coverage rồi mở dòng nguồn; tính từ fixture P05-04, chưa query database.",
+      "layout": "Workspace kế thừa Design System MODEVA; tiêu đề/breadcrumb, nguồn/bản, hành động chính rõ nghĩa, bảng cuộn có tên, form/error summary và preview. Drawer bên phải cho SCR-021; dialog đề nghị cho SCR-016. Responsive320…1440px.",
+      "fields": [
+        [
+          "metric/period",
+          "Chỉ số / kỳ",
+          "enum [D1,D4)",
+          "Có",
+          "Định nghĩa/grain được ghi cạnh kết quả"
+        ],
+        [
+          "asOf/coverage",
+          "Biết đến / độ đủ nguồn",
+          "enum / readonly",
+          "Có",
+          "D3/D5 trừu tượng; không timezone/cut-off thật"
+        ],
+        [
+          "channel",
+          "Kênh",
+          "enum",
+          "Có",
+          "Web/Social/POS; Sales chỉ POS được giao trong ca Given"
+        ]
+      ],
+      "actions": [
+        [
+          "report.view_drilldown",
+          "Xem / đề nghị / preview theo capability; chưa ghi tác động",
+          "report.view_drilldown"
+        ]
+      ],
+      "collections": [
+        "orders",
+        "payments",
+        "refunds",
+        "inventory"
+      ],
+      "scenarios": {
+        "complete": "REP-S2: đủ coverage trong mô phỏng",
+        "partial": "REP-S1: chưa đủ điều chỉnh/trả",
+        "authorized": "Given Sales có scope báo cáo",
+        "query-error": "QueryError khác0"
+      },
+      "states": {
+        "loading": "Đọc nguồn đúng scope; chưa coi rỗng.",
+        "empty": "Đã đọc đủ scope và tập nguồn rỗng, không unknown thành0.",
+        "error": "Giữ intent/nguồn; lỗi không là chưa tác động.",
+        "validation": "Lỗi tại field có link/aria-invalid; không submit trước khi đủ.",
+        "permission": "Safe-deny trước render dữ liệu khi actor/scope/C chưa đủ.",
+        "conflict": "Đọc lại revision và mốc nguồn, không overwrite.",
+        "pending": "Giữ cùng intent để tra, chưa báo thực hiện thành công."
+      },
+      "ac": [
+        [
+          "AC-115",
+          "Partial-UI",
+          "Thiết kế: tiền vẫn350k, có nguồn/coverage/as-of đúng quyền và mốc thực/ghi phân biệt Chỉ projection/preview/ca Given; server authorization, dedup, version, concurrency và lưu dữ liệu chưa kiểm."
+        ],
+        [
+          "AC-116",
+          "Partial-UI",
+          "Thiết kế: không lộ dữ liệu/file ngoài quyền, quyền đọc không tự quyền tải Chỉ projection/preview/ca Given; server authorization, dedup, version, concurrency và lưu dữ liệu chưa kiểm."
+        ],
+        [
+          "AC-117",
+          "Partial-UI",
+          "Thiết kế: missing/pending khác0, giữ as-of/kỳ/bản có nguồn thay sửa lịch sử hoặc báo chốt cuối giả Chỉ projection/preview/ca Given; server authorization, dedup, version, concurrency và lưu dữ liệu chưa kiểm."
+        ]
+      ],
+      "gaps": "API/TC Planned. Authority/identity/normalization/TTL/fees/window/rounding/timezone/cut-off/reviewer chưa baseline; ca authorized chỉ Given mô phỏng, không đóng OQ."
+    },
+    {
+      "id": "SCR-036",
+      "document_id": "DOC-SPEC-156",
+      "label": "Dòng nguồn báo cáo",
+      "kind": "page",
+      "default_role": "Store Manager",
+      "purpose": "Giữ metric/kênh/kỳ/as-of từ báo cáo; đúng grain nguồn tiền, không nhân theo dòng hàng.",
+      "layout": "Workspace kế thừa Design System MODEVA; tiêu đề/breadcrumb, nguồn/bản, hành động chính rõ nghĩa, bảng cuộn có tên, form/error summary và preview. Drawer bên phải cho SCR-021; dialog đề nghị cho SCR-016. Responsive320…1440px.",
+      "fields": [
+        [
+          "filters",
+          "Ngữ cảnh từ SCR-035",
+          "readonly",
+          "Có",
+          "Recheck scope ở đích, không tin querystring actor"
+        ],
+        [
+          "source/amount",
+          "Dòng kinh tế / VNĐ",
+          "readonly",
+          "Có",
+          "Không SUM(DISTINCT amount); distinct theo true source"
+        ],
+        [
+          "coverage",
+          "Nguồn còn thiếu",
+          "readonly",
+          "Có",
+          "Không raw PII, audit rộng hoặc export"
+        ]
+      ],
+      "actions": [
+        [
+          "report.view_drilldown",
+          "Xem / đề nghị / preview theo capability; chưa ghi tác động",
+          "report.view_drilldown"
+        ],
+        [
+          "money.reconcile",
+          "Xem / đề nghị / preview theo capability; chưa ghi tác động",
+          "money.reconcile"
+        ]
+      ],
+      "collections": [
+        "orders",
+        "payments",
+        "refunds",
+        "operations"
+      ],
+      "scenarios": {
+        "complete": "Nguồn đã biết ở REP-S2",
+        "partial": "Thiếu coverage ở REP-S1",
+        "authorized": "Given Sales chỉ POS",
+        "duplicate": "Một receipt và hai dòng hàng"
+      },
+      "states": {
+        "loading": "Đọc nguồn đúng scope; chưa coi rỗng.",
+        "empty": "Đã đọc đủ scope và tập nguồn rỗng, không unknown thành0.",
+        "error": "Giữ intent/nguồn; lỗi không là chưa tác động.",
+        "validation": "Lỗi tại field có link/aria-invalid; không submit trước khi đủ.",
+        "permission": "Safe-deny trước render dữ liệu khi actor/scope/C chưa đủ.",
+        "conflict": "Đọc lại revision và mốc nguồn, không overwrite.",
+        "pending": "Giữ cùng intent để tra, chưa báo thực hiện thành công."
+      },
+      "ac": [
+        [
+          "AC-115",
+          "Partial-UI",
+          "Thiết kế: tiền vẫn350k, có nguồn/coverage/as-of đúng quyền và mốc thực/ghi phân biệt Chỉ projection/preview/ca Given; server authorization, dedup, version, concurrency và lưu dữ liệu chưa kiểm."
+        ],
+        [
+          "AC-116",
+          "Partial-UI",
+          "Thiết kế: không lộ dữ liệu/file ngoài quyền, quyền đọc không tự quyền tải Chỉ projection/preview/ca Given; server authorization, dedup, version, concurrency và lưu dữ liệu chưa kiểm."
+        ],
+        [
+          "AC-117",
+          "Partial-UI",
+          "Thiết kế: missing/pending khác0, giữ as-of/kỳ/bản có nguồn thay sửa lịch sử hoặc báo chốt cuối giả Chỉ projection/preview/ca Given; server authorization, dedup, version, concurrency và lưu dữ liệu chưa kiểm."
+        ],
+        [
+          "AC-109",
+          "Partial-UI",
+          "Thiết kế: giữ các mốc/khoản riêng, net325k không cộng gross+net thành675k hoặc giao thành đã thu Chỉ projection/preview/ca Given; server authorization, dedup, version, concurrency và lưu dữ liệu chưa kiểm."
+        ],
+        [
+          "AC-110",
+          "Partial-UI",
+          "Thiết kế: từ chối phần ngoài quyền, giữ lịch sử gốc Chỉ projection/preview/ca Given; server authorization, dedup, version, concurrency và lưu dữ liệu chưa kiểm."
+        ],
+        [
+          "AC-111",
+          "Partial-UI",
+          "Thiết kế: lặp không thêm tiền; hai khoản thật không tự gộp; thiếu nguồn giữ pending thay0 Chỉ projection/preview/ca Given; server authorization, dedup, version, concurrency và lưu dữ liệu chưa kiểm."
+        ]
+      ],
+      "gaps": "API/TC Planned. Authority/identity/normalization/TTL/fees/window/rounding/timezone/cut-off/reviewer chưa baseline; ca authorized chỉ Given mô phỏng, không đóng OQ."
+    },
+    {
+      "id": "SCR-037",
+      "document_id": "DOC-SPEC-157",
+      "label": "Khuyến mãi & mã core",
+      "kind": "page",
+      "default_role": "Store Manager",
+      "purpose": "Preview điều kiện/phiên bản/quota; xem không dùng quota, restore cần xét nguồn, full stacking hoãn.",
+      "layout": "Workspace kế thừa Design System MODEVA; tiêu đề/breadcrumb, nguồn/bản, hành động chính rõ nghĩa, bảng cuộn có tên, form/error summary và preview. Drawer bên phải cho SCR-021; dialog đề nghị cho SCR-016. Responsive320…1440px.",
+      "fields": [
+        [
+          "code/basis",
+          "Mã / cơ sở tính",
+          "text / VND",
+          "Có",
+          "Mẫu400.000, giảm15%, cap50.000 →350.000 trước phí"
+        ],
+        [
+          "min/rate/cap",
+          "Ngưỡng / % / trần",
+          "integer",
+          "Có",
+          "Preview không commit quota hoặc snapshot"
+        ],
+        [
+          "validity/quota/version",
+          "Hiệu lực / quota / bản",
+          "readonly",
+          "Có",
+          "Không tự chốt window/timezone/rounding/stacking"
+        ]
+      ],
+      "actions": [
+        [
+          "promotion.configure",
+          "Xem / đề nghị / preview theo capability; chưa ghi tác động",
+          "promotion.configure"
+        ],
+        [
+          "promotion.restore_assess",
+          "Xem / đề nghị / preview theo capability; chưa ghi tác động",
+          "promotion.restore_assess"
+        ],
+        [
+          "price.preview",
+          "Xem / đề nghị / preview theo capability; chưa ghi tác động",
+          "price.preview"
+        ]
+      ],
+      "collections": [
+        "promotions",
+        "orders",
+        "operations"
+      ],
+      "scenarios": {
+        "authorized": "Given đủ authority cấu hình",
+        "last-quota": "Hai phiên cùng quota cuối",
+        "restore": "Đề nghị khôi phục lượt cần nguồn hủy",
+        "retired": "Phiên bản ngừng bán mới"
+      },
+      "states": {
+        "loading": "Đọc nguồn đúng scope; chưa coi rỗng.",
+        "empty": "Đã đọc đủ scope và tập nguồn rỗng, không unknown thành0.",
+        "error": "Giữ intent/nguồn; lỗi không là chưa tác động.",
+        "validation": "Lỗi tại field có link/aria-invalid; không submit trước khi đủ.",
+        "permission": "Safe-deny trước render dữ liệu khi actor/scope/C chưa đủ.",
+        "conflict": "Đọc lại revision và mốc nguồn, không overwrite.",
+        "pending": "Giữ cùng intent để tra, chưa báo thực hiện thành công."
+      },
+      "ac": [
+        [
+          "AC-106",
+          "Partial-UI",
+          "Thiết kế: giảm50k cho350k trước phí khác nếu có, chưa dùng lượt và đơn cũ giữ snapshot Chỉ projection/preview/ca Given; server authorization, dedup, version, concurrency và lưu dữ liệu chưa kiểm."
+        ],
+        [
+          "AC-107",
+          "Partial-UI",
+          "Thiết kế: không công bố hoặc reset lượt để bỏ qua điều kiện Chỉ projection/preview/ca Given; server authorization, dedup, version, concurrency và lưu dữ liệu chưa kiểm."
+        ],
+        [
+          "AC-108",
+          "Partial-UI",
+          "Thiết kế: không vượt/reset usage hoặc đổi giá đơn đã chốt, khôi phục chỉ theo kết quả/policy một lần Chỉ projection/preview/ca Given; server authorization, dedup, version, concurrency và lưu dữ liệu chưa kiểm."
+        ]
+      ],
+      "gaps": "API/TC Planned. Authority/identity/normalization/TTL/fees/window/rounding/timezone/cut-off/reviewer chưa baseline; ca authorized chỉ Given mô phỏng, không đóng OQ."
+    }
+  ],
+  "fixtures": {
+    "order": {
+      "id": "SIM-OPS-O1",
+      "revision": 2,
+      "sku": "SIM-BASIC-TEE-BLK-M",
+      "qty": 1,
+      "amountVnd": 250000,
+      "creator": "SIM-SALES-A",
+      "assignee": "SIM-SALES-B",
+      "state": "Pending",
+      "payment": "Chưa xác minh thu",
+      "shipment": "Chưa bàn giao"
+    },
+    "refund": {
+      "capturedVnd": 450000,
+      "refundedVnd": 100000,
+      "pendingVnd": 150000,
+      "requestedVnd": 200000,
+      "intent": "SIM-OPS-RF-01"
+    },
+    "report": {
+      "evidence_type": "Simulated",
+      "status": "Draft/Proposed",
+      "version": "0.1",
+      "time_note": "D1…D5 là mốc số trừu tượng, không ngày/timezone/cut-off thật; kỳ fixture[start,end).",
+      "recognition_note": "Nguồn ghi nhận bán giả định đã đủ điều kiện của fixture,không suy từ Delivered/cash.",
+      "data": {
+        "orders": [
+          {
+            "id": "SIM-REP-O1",
+            "customer": "SIM-REP-C1",
+            "channel": "Web",
+            "created_at": 1,
+            "known_at": 1
+          },
+          {
+            "id": "SIM-REP-O2",
+            "customer": "SIM-REP-C2",
+            "channel": "Social",
+            "created_at": 1,
+            "known_at": 1
+          },
+          {
+            "id": "SIM-REP-O3",
+            "customer": "SIM-REP-C1",
+            "channel": "POS",
+            "created_at": 2,
+            "known_at": 2
+          },
+          {
+            "id": "SIM-REP-O4",
+            "customer": "SIM-REP-C2",
+            "channel": "Web",
+            "created_at": 2,
+            "known_at": 2
+          }
+        ],
+        "lines": [
+          {
+            "id": "SIM-REP-L11",
+            "order": "SIM-REP-O1",
+            "sku": "SIM-REP-SKU-A",
+            "qty": 1,
+            "unit_gross": 200000,
+            "discount": 25000
+          },
+          {
+            "id": "SIM-REP-L12",
+            "order": "SIM-REP-O1",
+            "sku": "SIM-REP-SKU-B",
+            "qty": 1,
+            "unit_gross": 200000,
+            "discount": 25000
+          },
+          {
+            "id": "SIM-REP-L3",
+            "order": "SIM-REP-O3",
+            "sku": "SIM-REP-SKU-A",
+            "qty": 1,
+            "unit_gross": 250000,
+            "discount": 0
+          },
+          {
+            "id": "SIM-REP-L4",
+            "order": "SIM-REP-O4",
+            "sku": "SIM-REP-SKU-A",
+            "qty": 1,
+            "unit_gross": 200000,
+            "discount": 20000
+          }
+        ],
+        "recognitions": [
+          {
+            "id": "SIM-REP-S1",
+            "order": "SIM-REP-O1",
+            "at": 1,
+            "known_at": 1
+          },
+          {
+            "id": "SIM-REP-S3",
+            "order": "SIM-REP-O3",
+            "at": 2,
+            "known_at": 2
+          },
+          {
+            "id": "SIM-REP-S4",
+            "order": "SIM-REP-O4",
+            "at": 2,
+            "known_at": 2
+          }
+        ],
+        "deliveries": [
+          {
+            "id": "SIM-REP-D1",
+            "order": "SIM-REP-O1",
+            "at": 1,
+            "known_at": 1
+          },
+          {
+            "id": "SIM-REP-D3",
+            "order": "SIM-REP-O3",
+            "at": 2,
+            "known_at": 2
+          },
+          {
+            "id": "SIM-REP-D4",
+            "order": "SIM-REP-O4",
+            "at": 3,
+            "known_at": 3
+          }
+        ],
+        "cancellations": [
+          {
+            "id": "SIM-REP-X2",
+            "order": "SIM-REP-O2",
+            "at": 2,
+            "known_at": 2
+          }
+        ],
+        "adjustments": [
+          {
+            "id": "SIM-REP-A1",
+            "order": "SIM-REP-O1",
+            "line": "SIM-REP-L12",
+            "sku": "SIM-REP-SKU-B",
+            "net_reduction": 175000,
+            "qty_reduction": 1,
+            "at": 3,
+            "known_at": 4,
+            "case": "SIM-REP-R1"
+          }
+        ],
+        "returns": [
+          {
+            "id": "SIM-REP-R1",
+            "order": "SIM-REP-O1",
+            "status": "Accepted",
+            "at": 3,
+            "known_at": 4,
+            "physical_received": false
+          },
+          {
+            "id": "SIM-REP-R2",
+            "order": "SIM-REP-O4",
+            "status": "Rejected",
+            "at": 3,
+            "known_at": 3,
+            "physical_received": false
+          }
+        ],
+        "cash": [
+          {
+            "id": "SIM-REP-COD1",
+            "order": "SIM-REP-O1",
+            "kind": "Receipt",
+            "net_shop": 325000,
+            "gross": 350000,
+            "fee": 25000,
+            "at": 3,
+            "known_at": 3
+          },
+          {
+            "id": "SIM-REP-CASH3",
+            "order": "SIM-REP-O3",
+            "kind": "Receipt",
+            "net_shop": 250000,
+            "gross": 250000,
+            "fee": 0,
+            "at": 2,
+            "known_at": 2
+          },
+          {
+            "id": "SIM-REP-ONLINE4",
+            "order": "SIM-REP-O4",
+            "kind": "Receipt",
+            "net_shop": 180000,
+            "gross": 180000,
+            "fee": 0,
+            "at": 2,
+            "known_at": 2
+          },
+          {
+            "id": "SIM-REP-REF1",
+            "order": "SIM-REP-O1",
+            "kind": "Refund",
+            "net_shop": 175000,
+            "gross": 175000,
+            "fee": 0,
+            "at": 4,
+            "known_at": 5
+          }
+        ],
+        "stock": [
+          {
+            "id": "SIM-REP-ST-A",
+            "sku": "SIM-REP-SKU-A",
+            "at": 3,
+            "known_at": 3,
+            "Q": 3,
+            "R": 1,
+            "H": 1,
+            "I": 2
+          },
+          {
+            "id": "SIM-REP-ST-B",
+            "sku": "SIM-REP-SKU-B",
+            "at": 3,
+            "known_at": 3,
+            "Q": 1,
+            "R": 1,
+            "H": 0,
+            "I": 0
+          }
+        ],
+        "usages": [
+          {
+            "id": "SIM-REP-U1",
+            "order": "SIM-REP-O1",
+            "campaign": "SIM-REP-PROMO-A",
+            "discount": 50000,
+            "at": 1,
+            "known_at": 1
+          },
+          {
+            "id": "SIM-REP-U4",
+            "order": "SIM-REP-O4",
+            "campaign": "SIM-REP-PROMO-B",
+            "discount": 20000,
+            "at": 2,
+            "known_at": 2
+          }
+        ]
+      },
+      "cases": [
+        {
+          "id": "REP-S1",
+          "start": 1,
+          "end": 4,
+          "as_of": 3,
+          "stock_at": 3,
+          "channels": [
+            "Web",
+            "POS",
+            "Social"
+          ],
+          "definition_complete": true,
+          "query_ok": true,
+          "adjustments_complete": false,
+          "returns_complete": false,
+          "history_complete": true,
+          "expected": {
+            "gross": 850000,
+            "discount": 70000,
+            "known_net": 780000,
+            "net": null,
+            "orders": 4,
+            "cancelled": 1,
+            "cancel_ratio": [
+              1,
+              4
+            ],
+            "delivered": 3,
+            "accepted_returns_known": 0,
+            "return_ratio": null,
+            "aov": [
+              780000,
+              3
+            ],
+            "net_units": null,
+            "stock": {
+              "SIM-REP-SKU-A": {
+                "Q": 3,
+                "R": 1,
+                "A": 2,
+                "H": 1,
+                "I": 2
+              },
+              "SIM-REP-SKU-B": {
+                "Q": 1,
+                "R": 1,
+                "A": 0,
+                "H": 0,
+                "I": 0
+              }
+            },
+            "returning_customers": 1,
+            "identified_customers": 2,
+            "anonymous_orders": 0,
+            "repeat_ratio": [
+              1,
+              2
+            ],
+            "promo_orders": 2,
+            "promo_discount": 70000,
+            "promo_before_returns": 530000,
+            "promo_after_returns": null,
+            "promo_share": [
+              2,
+              3
+            ],
+            "shop_receipts": 755000,
+            "shop_refunds": 0,
+            "shop_net": 755000
+          }
+        },
+        {
+          "id": "REP-S2",
+          "start": 1,
+          "end": 4,
+          "as_of": 5,
+          "stock_at": 3,
+          "channels": [
+            "Web",
+            "POS",
+            "Social"
+          ],
+          "definition_complete": true,
+          "query_ok": true,
+          "adjustments_complete": true,
+          "returns_complete": true,
+          "history_complete": true,
+          "expected": {
+            "gross": 850000,
+            "discount": 70000,
+            "known_net": 605000,
+            "net": 605000,
+            "orders": 4,
+            "cancelled": 1,
+            "cancel_ratio": [
+              1,
+              4
+            ],
+            "delivered": 3,
+            "accepted_returns_known": 1,
+            "return_ratio": [
+              1,
+              3
+            ],
+            "aov": [
+              780000,
+              3
+            ],
+            "net_units": {
+              "SIM-REP-SKU-A": 3,
+              "SIM-REP-SKU-B": 0
+            },
+            "stock": {
+              "SIM-REP-SKU-A": {
+                "Q": 3,
+                "R": 1,
+                "A": 2,
+                "H": 1,
+                "I": 2
+              },
+              "SIM-REP-SKU-B": {
+                "Q": 1,
+                "R": 1,
+                "A": 0,
+                "H": 0,
+                "I": 0
+              }
+            },
+            "returning_customers": 1,
+            "identified_customers": 2,
+            "anonymous_orders": 0,
+            "repeat_ratio": [
+              1,
+              2
+            ],
+            "promo_orders": 2,
+            "promo_discount": 70000,
+            "promo_before_returns": 530000,
+            "promo_after_returns": 355000,
+            "promo_share": [
+              2,
+              3
+            ],
+            "shop_receipts": 755000,
+            "shop_refunds": 0,
+            "shop_net": 755000
+          }
+        }
+      ]
+    }
+  }
+}

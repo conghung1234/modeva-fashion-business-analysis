@@ -22,6 +22,11 @@ def make_data():
             for parent in values(by[key]['Parent_Requirements']):
                 if parent not in result:result.add(parent);walk(parent)
         walk(rid);return sorted(result)
+    # Screen evidence is exact Screen–AC mapping from reviewed UI models, not all UC candidates.
+    ux={s['id']:s for s in json.loads((ROOT/'docs/07-ui-ux-design/ux-model.json').read_text(encoding='utf-8'))['screens']}
+    ui=[]
+    for name in ['customer-discovery','customer-purchase','admin-data','admin-operations']:
+        ui+=json.loads((ROOT/f'docs/07-ui-ux-design/{name}.json').read_text(encoding='utf-8'))['screens']
     paths=[]
     for fr in [r for r in reqs if r['Classification']=='FR']:
         fid=fr['Requirement_ID']; related=[u for u in uc.values() if fid in u['requirements']]
@@ -39,7 +44,14 @@ def make_data():
     assert {r[2] for r in paths}=={r['Requirement_ID'] for r in reqs if r['Classification']=='FR'}
     assert {r[5] for r in paths if r[5]!='Planned'}=={s['id'] for s in ss}
     assert {a for r in paths if r[6]!='Planned' for a in r[6].split(', ')}=={a['id'] for s in ss for a in s['criteria']}
-    assert all(r[7:12]==['Planned','Planned','Planned','Not Started','Not Run'] for r in paths)
+    for row in paths:
+        aids=set(row[6].split(', '))
+        matches=sorted({spec['id'] for spec in ui if row[2] in ux[spec['id']]['fr'] and row[4] in ux[spec['id']]['uc'] and any(a[0] in aids for a in spec['ac'])})
+        row[7]=', '.join(matches) or 'Planned'
+        if matches:row[15]+='; Screen Proposed / Partial-UI, chưa AC Passed'
+    assert all(r[8:12]==['Planned','Planned','Not Started','Not Run'] for r in paths)
+    assert {r[2] for r in paths if r[7]!='Planned'}=={r['Requirement_ID'] for r in reqs if r['Classification']=='FR' and r['Release_Scope']=='Core'}
+
     others=[]
     for r in reqs:
         if r['Classification']=='FR':continue
@@ -48,9 +60,9 @@ def make_data():
     assert len(others)==39
     core={r['Requirement_ID'] for r in reqs if r['Classification']=='FR' and r['Release_Scope']=='Core'}
     assert {r[2] for r in paths if r[5]!='Planned'}==core
-    sources=[['Business data','Mô phỏng / Draft-Proposed; chưa baseline'],['Grain','FR × UC × US. AC kế thừa qua story, không khẳng định từng AC kiểm mọi FR.'],['BRL join','Chỉ UC/Rn đúng FR và thuộc local_rules của story nếu có. Trống là gap thật.'],['BO / BR','BO trực tiếp từ catalogue. BR qua chuỗi Parent_Requirements (SHR trung gian giữ trong catalogue).'],['Downstream','Screen/API/TC Planned. Implementation Not Started. Product Test Not Run.'],['Non-core','Giữ FR và UC có thật, không tự tạo US/AC hoặc cấp ID giả.'],['Refresh','Chạy traceability_pipeline.py --write rồi build_requirements_workbooks.mjs theo hướng dẫn RTM.']]
-    source_url='https://github.com/conghung1234/modeva-fashion-business-analysis/blob/main/'
-    for label,path in [('Catalogue','docs/02-requirement-elicitation/requirements-catalogue.csv'),('Use cases','docs/04-requirements-specification/use-cases.json'),('Rules','docs/04-requirements-specification/business-rules.json'),('Stories and AC','docs/04-requirements-specification/web-core-stories.json')]:sources.append([label,source_url+path])
+    sources=[['Business data','Mô phỏng / Draft-Proposed; chưa baseline'],['Grain','FR × UC × US. AC kế thừa qua story, không khẳng định từng AC kiểm mọi FR.'],['BRL join','Chỉ UC/Rn đúng FR và thuộc local_rules của story nếu có. Trống là gap thật.'],['BO / BR','BO trực tiếp từ catalogue. BR qua chuỗi Parent_Requirements (SHR trung gian giữ trong catalogue).'],['Downstream','Screen IDs có partial UI evidence theo FR/UC/story/AC; không full AC coverage mỗi FR. API/TC Planned. Implementation Not Started. Product Test Not Run.'],['Non-core','Giữ FR và UC có thật, không tự tạo US/AC hoặc cấp ID giả.'],['Refresh','Chạy traceability_pipeline.py --write rồi build_requirements_workbooks.mjs theo hướng dẫn RTM.']]
+    source_url='https://github.com/conghung1234/modeva-fashion-commerce/blob/main/'
+    for label,path in [('Catalogue','docs/02-requirement-elicitation/requirements-catalogue.csv'),('Use cases','docs/04-requirements-specification/use-cases.json'),('Rules','docs/04-requirements-specification/business-rules.json'),('Stories and AC','docs/04-requirements-specification/web-core-stories.json'),('UI review','docs/07-ui-ux-design/UI_REVIEW.md'),('Screen register','docs/07-ui-ux-design/SCREEN_REGISTER.md')]:sources.append([label,source_url+path])
     return dict(trace_headers=HEADERS,trace=paths,other_headers=['Requirement','Type','BO','Parent requirements','Status','Release scope','Open questions','Direct UC','Implementation Status','Test Result'],others=others,catalogue_headers=list(reqs[0]),catalogue=[[r[k] for k in reqs[0]] for r in reqs],sources=sources),core
 
 
@@ -61,7 +73,7 @@ def render(data,core):
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-SPEC-086 |
-| Phần / trạng thái | P04-07; Draft/Proposed, mô phỏng |
+| Phần / trạng thái | P04-07, Screen refinement P07-05; Draft/Proposed, mô phỏng |
 | Phạm vi | 41 FR, {len(paths)} đường FR×UC×US; 39 BR/SHR/NFR/TR riêng; 80 yêu cầu nguồn |
 | Core | {len(core)} FR có story; 40 US/120 AC nguồn không đổi |
 
@@ -71,6 +83,10 @@ def render(data,core):
 - [Requirements Catalogue](../../exports/excel/Requirements_Catalogue.xlsx): 80 dòng/19 trường nguồn và Read_me.
 
 Mỗi bảng dữ liệu có filter và freeze tiêu đề/cột nhận diện. Workbook là snapshot sinh từ nguồn, không tự refresh khi sửa Git. Không tạo TC/Screen/API giả để lấp cột. NFR-010/011 định lượng vẫn Blocked theo OQ-021/022, product Test Result là Not Run.
+
+## UI refinement P07-05
+
+44/44 Screen IDs có low/high design, gồm staff views dùng chung; hợp4 UI models có120/120 AC được ghi điểm thiết kế Partial-UI/Deferred-server có lý do. Cột Screen chỉ nối khi FR+UC của đường trace khớp Screen và có exact AC thuộc đúng story ở4 model, không nối toàn bộ Screen cùng UC. Đây là hỗ trợ thiết kế trên đường FR×UC×US, không khẳng định từng AC trong ô đã chứng minh mọi FR. Xem [UI Review](../07-ui-ux-design/UI_REVIEW.md) và4 CSV trace; API/TC vẫn Planned, implementation Not Started/product Not Run. FR ngoài core còn Planned theo scope.15 đường thiếu BRL/11 FR không được che bởi UI.
 
 ## Ý nghĩa trace
 
@@ -95,7 +111,7 @@ Nguồn: [CSV](../02-requirement-elicitation/requirements-catalogue.csv), [UC JS
 2. Chạy Node với `scripts/build_requirements_workbooks.mjs` để tạo hai workbook ở exports/excel và reopen/kiểm dữ liệu, render xem trước trong tmp/p04-07. Cần package `@oai/artifact-tool` trong đường phân giải Node.
 3. Chạy pipeline `--check`, `scripts/check_documents.py` và kiểm file XLSX đã lưu. Đối chiếu dữ liệu/filters/panes với source; không coi kiểm tài liệu là product tests hoặc sign-off.
 
-Các khoảng trống được giữ rõ cho phần tiếp theo: rule trực tiếp cho một số đường FR–UC–story, semantics các state conditional, policy/proof/quota/authority, Screen/API/TC và AC→TC. [Checklist](REQUIREMENT_VALIDATION.md) là đầu vào thiết kế có điều kiện; chưa code trước gate8.
+Các khoảng trống được giữ rõ cho phần tiếp theo: rule trực tiếp cho một số đường FR–UC–story, semantics các state conditional, policy/proof/quota/authority, API/TC, hoàn thiện policy/AC→TC và validation UI theo từng FR. [Checklist](REQUIREMENT_VALIDATION.md) là đầu vào thiết kế có điều kiện; chưa code trước gate8.
 '''
     return text
 
@@ -104,10 +120,10 @@ def main():
     p=argparse.ArgumentParser();p.add_argument('--write',action='store_true');p.add_argument('--check',action='store_true');a=p.parse_args();assert a.write!=a.check
     data,core=make_data(); text=render(data,core);path=SPEC/'RTM.md'
     if a.write:
-        path.write_text(text,encoding='utf-8');temp=ROOT/'tmp/p04-07';temp.mkdir(parents=True,exist_ok=True)
-        (temp/'workbooks.json').write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+        path.write_bytes(text.encode('utf-8'));temp=ROOT/'tmp/p04-07';temp.mkdir(parents=True,exist_ok=True)
+        (temp/'workbooks.json').write_bytes((json.dumps(data,ensure_ascii=False,indent=2)+'\n').encode('utf-8'))
     else:assert path.read_text(encoding='utf-8')==text
-    print(f'Passed:41 FR/{len(data["trace"])} paths;39 other requirements;31 core FR/40 US/120 AC;missing downstream remains Planned/Not Started/Not Run.')
+    print(f'Passed:41 FR/{len(data["trace"])} paths;39 other requirements;31 core FR/40 US/120 AC;Screen support Proposed/Partial-UI; API/TC Planned, implementation Not Started, product Not Run.')
 
 
 if __name__=='__main__':main()

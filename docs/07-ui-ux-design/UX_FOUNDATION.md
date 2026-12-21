@@ -5,7 +5,7 @@
 | Document ID | DOC-SPEC-104 |
 | Phần / trạng thái | P07-01 / Draft-Proposed / MÔ PHỎNG phục vụ học tập |
 
-Mục tiêu: storefront thời trang thoáng/dễ mua và khu vận hành rõ việc, dùng cho portfolio Developer Intern +BA Intern. Kế thừa [27 chức năng](../../diagrams/uml/functions/README.md), [navigation P06-04](../06-system-design/NAVIGATION_DESIGN.md), [44 Screen ID Proposed](SCREEN_REGISTER.md) và [Design System](../../designs/design-system/DESIGN_SYSTEM.md). Đây là nền tảng P07-01. [P07-02](CUSTOMER_DISCOVERY.md) thêm6 và [P07-03](CUSTOMER_PURCHASE.md) thêm14 và [P07-04](ADMIN_DATA.md) thêm10 low/high-fidelity screens Draft; tổng30 view, chưa ứng dụng.
+Mục tiêu: storefront thời trang thoáng/dễ mua và khu vận hành rõ việc, dùng cho portfolio Developer Intern +BA Intern. Kế thừa [27 chức năng](../../diagrams/uml/functions/README.md), [navigation P06-04](../06-system-design/NAVIGATION_DESIGN.md), [44 Screen ID Proposed](SCREEN_REGISTER.md) và [Design System](../../designs/design-system/DESIGN_SYSTEM.md). Đây là nền tảng P07-01. [P07-02](CUSTOMER_DISCOVERY.md) thêm6 và [P07-03](CUSTOMER_PURCHASE.md) thêm14 và [P07-04](ADMIN_DATA.md) thêm10 low/high-fidelity screens Draft; [P07-05](ADMIN_OPERATIONS.md) thêm14 view và3 staff refinements; tổng44/44 Screen IDs có design, chưa ứng dụng.
 
 Theo yêu cầu ưu tiên sớm tới UI/UX, thực hiện concept/Draft trước khi API contracts P06-05/06 hoàn thành; các API vẫn Planned và là dependency cần bổ sung trước gate8/code. Không gọi prerequisite gốc hoặc toàn Phase6 đã đạt. Không tự lấp policy bằng nội dung UI.
 

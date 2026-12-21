@@ -101,12 +101,15 @@ async function saveAndVerify(filename,wb,items){
 }
 
 const rtm=Workbook.create({defaultFont:'Helvetica Neue'});
-const trace=records(rtm,'FR_trace',data.trace_headers,data.trace,[24,28,13,34,15,15,32,15,15,15,22,17,24,25,38,65,43],3);
+const trace=records(rtm,'FR_trace',data.trace_headers,data.trace,[24,28,13,34,15,15,32,46,15,15,22,17,24,25,38,65,43],3);
 const others=records(rtm,'Other_requirements',data.other_headers,data.others,[18,13,30,32,25,25,38,45,24,18],1);
 const rtmHelp=readMe(rtm,'41 FR /103 đường trace;39 yêu cầu khác.');
 await saveAndVerify('Requirements_Traceability_Matrix.xlsx',rtm,[trace,others,rtmHelp]);
 
+if(!process.argv.includes('--rtm-only')){
 const catalogue=Workbook.create({defaultFont:'Helvetica Neue'});
 const cat=records(catalogue,'Requirements',data.catalogue_headers,data.catalogue,[18,16,40,85,85,25,75,20,26,38,30,42,30,45,30,75,75,85,18],1);
 const catHelp=readMe(catalogue,'80 yêu cầu nguồn /19 trường, giữ nguyên giá trị.',true);
 await saveAndVerify('Requirements_Catalogue.xlsx',catalogue,[cat,catHelp]);
+
+}

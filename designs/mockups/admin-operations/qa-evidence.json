@@ -1,0 +1,4729 @@
+{
+  "scope": "P07-05 native offline design / MÔ PHỎNG",
+  "product_test": "Not Run",
+  "browser": "159.0.8154.110",
+  "layout": [
+    {
+      "screen": "SCR-015",
+      "fidelity": "high",
+      "width": 320,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-015",
+      "fidelity": "high",
+      "width": 390,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-015",
+      "fidelity": "high",
+      "width": 768,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-015",
+      "fidelity": "high",
+      "width": 1024,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-015",
+      "fidelity": "high",
+      "width": 1440,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-016",
+      "fidelity": "high",
+      "width": 320,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-016",
+      "fidelity": "high",
+      "width": 390,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-016",
+      "fidelity": "high",
+      "width": 768,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-016",
+      "fidelity": "high",
+      "width": 1024,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-016",
+      "fidelity": "high",
+      "width": 1440,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-017",
+      "fidelity": "high",
+      "width": 320,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-017",
+      "fidelity": "high",
+      "width": 390,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-017",
+      "fidelity": "high",
+      "width": 768,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-017",
+      "fidelity": "high",
+      "width": 1024,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-017",
+      "fidelity": "high",
+      "width": 1440,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-018",
+      "fidelity": "high",
+      "width": 320,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-018",
+      "fidelity": "high",
+      "width": 390,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-018",
+      "fidelity": "high",
+      "width": 768,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-018",
+      "fidelity": "high",
+      "width": 1024,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-018",
+      "fidelity": "high",
+      "width": 1440,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-019",
+      "fidelity": "high",
+      "width": 320,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-019",
+      "fidelity": "high",
+      "width": 390,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-019",
+      "fidelity": "high",
+      "width": 768,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-019",
+      "fidelity": "high",
+      "width": 1024,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-019",
+      "fidelity": "high",
+      "width": 1440,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-020",
+      "fidelity": "high",
+      "width": 320,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-020",
+      "fidelity": "high",
+      "width": 390,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-020",
+      "fidelity": "high",
+      "width": 768,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-020",
+      "fidelity": "high",
+      "width": 1024,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-020",
+      "fidelity": "high",
+      "width": 1440,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-021",
+      "fidelity": "high",
+      "width": 320,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-021",
+      "fidelity": "high",
+      "width": 390,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-021",
+      "fidelity": "high",
+      "width": 768,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-021",
+      "fidelity": "high",
+      "width": 1024,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-021",
+      "fidelity": "high",
+      "width": 1440,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-022",
+      "fidelity": "high",
+      "width": 320,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-022",
+      "fidelity": "high",
+      "width": 390,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-022",
+      "fidelity": "high",
+      "width": 768,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-022",
+      "fidelity": "high",
+      "width": 1024,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-022",
+      "fidelity": "high",
+      "width": 1440,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-023",
+      "fidelity": "high",
+      "width": 320,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-023",
+      "fidelity": "high",
+      "width": 390,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-023",
+      "fidelity": "high",
+      "width": 768,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-023",
+      "fidelity": "high",
+      "width": 1024,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-023",
+      "fidelity": "high",
+      "width": 1440,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-024",
+      "fidelity": "high",
+      "width": 320,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-024",
+      "fidelity": "high",
+      "width": 390,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-024",
+      "fidelity": "high",
+      "width": 768,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-024",
+      "fidelity": "high",
+      "width": 1024,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-024",
+      "fidelity": "high",
+      "width": 1440,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-031",
+      "fidelity": "high",
+      "width": 320,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-031",
+      "fidelity": "high",
+      "width": 390,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-031",
+      "fidelity": "high",
+      "width": 768,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-031",
+      "fidelity": "high",
+      "width": 1024,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-031",
+      "fidelity": "high",
+      "width": 1440,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-032",
+      "fidelity": "high",
+      "width": 320,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-032",
+      "fidelity": "high",
+      "width": 390,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-032",
+      "fidelity": "high",
+      "width": 768,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-032",
+      "fidelity": "high",
+      "width": 1024,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-032",
+      "fidelity": "high",
+      "width": 1440,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-033",
+      "fidelity": "high",
+      "width": 320,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-033",
+      "fidelity": "high",
+      "width": 390,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-033",
+      "fidelity": "high",
+      "width": 768,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-033",
+      "fidelity": "high",
+      "width": 1024,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-033",
+      "fidelity": "high",
+      "width": 1440,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-034",
+      "fidelity": "high",
+      "width": 320,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-034",
+      "fidelity": "high",
+      "width": 390,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-034",
+      "fidelity": "high",
+      "width": 768,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-034",
+      "fidelity": "high",
+      "width": 1024,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-034",
+      "fidelity": "high",
+      "width": 1440,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-035",
+      "fidelity": "high",
+      "width": 320,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-035",
+      "fidelity": "high",
+      "width": 390,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-035",
+      "fidelity": "high",
+      "width": 768,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-035",
+      "fidelity": "high",
+      "width": 1024,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-035",
+      "fidelity": "high",
+      "width": 1440,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-036",
+      "fidelity": "high",
+      "width": 320,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-036",
+      "fidelity": "high",
+      "width": 390,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-036",
+      "fidelity": "high",
+      "width": 768,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-036",
+      "fidelity": "high",
+      "width": 1024,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-036",
+      "fidelity": "high",
+      "width": 1440,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-037",
+      "fidelity": "high",
+      "width": 320,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-037",
+      "fidelity": "high",
+      "width": 390,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-037",
+      "fidelity": "high",
+      "width": 768,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-037",
+      "fidelity": "high",
+      "width": 1024,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-037",
+      "fidelity": "high",
+      "width": 1440,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-015",
+      "fidelity": "low",
+      "width": 320,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-015",
+      "fidelity": "low",
+      "width": 390,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-015",
+      "fidelity": "low",
+      "width": 768,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-015",
+      "fidelity": "low",
+      "width": 1024,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-015",
+      "fidelity": "low",
+      "width": 1440,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-016",
+      "fidelity": "low",
+      "width": 320,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-016",
+      "fidelity": "low",
+      "width": 390,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-016",
+      "fidelity": "low",
+      "width": 768,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-016",
+      "fidelity": "low",
+      "width": 1024,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-016",
+      "fidelity": "low",
+      "width": 1440,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-017",
+      "fidelity": "low",
+      "width": 320,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-017",
+      "fidelity": "low",
+      "width": 390,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-017",
+      "fidelity": "low",
+      "width": 768,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-017",
+      "fidelity": "low",
+      "width": 1024,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-017",
+      "fidelity": "low",
+      "width": 1440,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-018",
+      "fidelity": "low",
+      "width": 320,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-018",
+      "fidelity": "low",
+      "width": 390,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-018",
+      "fidelity": "low",
+      "width": 768,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-018",
+      "fidelity": "low",
+      "width": 1024,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-018",
+      "fidelity": "low",
+      "width": 1440,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-019",
+      "fidelity": "low",
+      "width": 320,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-019",
+      "fidelity": "low",
+      "width": 390,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-019",
+      "fidelity": "low",
+      "width": 768,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-019",
+      "fidelity": "low",
+      "width": 1024,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-019",
+      "fidelity": "low",
+      "width": 1440,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-020",
+      "fidelity": "low",
+      "width": 320,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-020",
+      "fidelity": "low",
+      "width": 390,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-020",
+      "fidelity": "low",
+      "width": 768,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-020",
+      "fidelity": "low",
+      "width": 1024,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-020",
+      "fidelity": "low",
+      "width": 1440,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-021",
+      "fidelity": "low",
+      "width": 320,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-021",
+      "fidelity": "low",
+      "width": 390,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-021",
+      "fidelity": "low",
+      "width": 768,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-021",
+      "fidelity": "low",
+      "width": 1024,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-021",
+      "fidelity": "low",
+      "width": 1440,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-022",
+      "fidelity": "low",
+      "width": 320,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-022",
+      "fidelity": "low",
+      "width": 390,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-022",
+      "fidelity": "low",
+      "width": 768,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-022",
+      "fidelity": "low",
+      "width": 1024,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-022",
+      "fidelity": "low",
+      "width": 1440,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-023",
+      "fidelity": "low",
+      "width": 320,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-023",
+      "fidelity": "low",
+      "width": 390,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-023",
+      "fidelity": "low",
+      "width": 768,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-023",
+      "fidelity": "low",
+      "width": 1024,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-023",
+      "fidelity": "low",
+      "width": 1440,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-024",
+      "fidelity": "low",
+      "width": 320,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-024",
+      "fidelity": "low",
+      "width": 390,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-024",
+      "fidelity": "low",
+      "width": 768,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-024",
+      "fidelity": "low",
+      "width": 1024,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-024",
+      "fidelity": "low",
+      "width": 1440,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-031",
+      "fidelity": "low",
+      "width": 320,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-031",
+      "fidelity": "low",
+      "width": 390,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-031",
+      "fidelity": "low",
+      "width": 768,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-031",
+      "fidelity": "low",
+      "width": 1024,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-031",
+      "fidelity": "low",
+      "width": 1440,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-032",
+      "fidelity": "low",
+      "width": 320,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-032",
+      "fidelity": "low",
+      "width": 390,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-032",
+      "fidelity": "low",
+      "width": 768,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-032",
+      "fidelity": "low",
+      "width": 1024,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-032",
+      "fidelity": "low",
+      "width": 1440,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-033",
+      "fidelity": "low",
+      "width": 320,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-033",
+      "fidelity": "low",
+      "width": 390,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-033",
+      "fidelity": "low",
+      "width": 768,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-033",
+      "fidelity": "low",
+      "width": 1024,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-033",
+      "fidelity": "low",
+      "width": 1440,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-034",
+      "fidelity": "low",
+      "width": 320,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-034",
+      "fidelity": "low",
+      "width": 390,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-034",
+      "fidelity": "low",
+      "width": 768,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-034",
+      "fidelity": "low",
+      "width": 1024,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-034",
+      "fidelity": "low",
+      "width": 1440,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-035",
+      "fidelity": "low",
+      "width": 320,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-035",
+      "fidelity": "low",
+      "width": 390,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-035",
+      "fidelity": "low",
+      "width": 768,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-035",
+      "fidelity": "low",
+      "width": 1024,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-035",
+      "fidelity": "low",
+      "width": 1440,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-036",
+      "fidelity": "low",
+      "width": 320,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-036",
+      "fidelity": "low",
+      "width": 390,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-036",
+      "fidelity": "low",
+      "width": 768,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-036",
+      "fidelity": "low",
+      "width": 1024,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-036",
+      "fidelity": "low",
+      "width": 1440,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-037",
+      "fidelity": "low",
+      "width": 320,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-037",
+      "fidelity": "low",
+      "width": 390,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-037",
+      "fidelity": "low",
+      "width": 768,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-037",
+      "fidelity": "low",
+      "width": 1024,
+      "body_overflow": false
+    },
+    {
+      "screen": "SCR-037",
+      "fidelity": "low",
+      "width": 1440,
+      "body_overflow": false
+    }
+  ],
+  "state_render": [
+    {
+      "screen": "SCR-015",
+      "fidelity": "high",
+      "state": "normal"
+    },
+    {
+      "screen": "SCR-015",
+      "fidelity": "high",
+      "state": "loading"
+    },
+    {
+      "screen": "SCR-015",
+      "fidelity": "high",
+      "state": "empty"
+    },
+    {
+      "screen": "SCR-015",
+      "fidelity": "high",
+      "state": "error"
+    },
+    {
+      "screen": "SCR-015",
+      "fidelity": "high",
+      "state": "validation"
+    },
+    {
+      "screen": "SCR-015",
+      "fidelity": "high",
+      "state": "permission"
+    },
+    {
+      "screen": "SCR-015",
+      "fidelity": "high",
+      "state": "conflict"
+    },
+    {
+      "screen": "SCR-015",
+      "fidelity": "high",
+      "state": "pending"
+    },
+    {
+      "screen": "SCR-016",
+      "fidelity": "high",
+      "state": "normal"
+    },
+    {
+      "screen": "SCR-016",
+      "fidelity": "high",
+      "state": "loading"
+    },
+    {
+      "screen": "SCR-016",
+      "fidelity": "high",
+      "state": "empty"
+    },
+    {
+      "screen": "SCR-016",
+      "fidelity": "high",
+      "state": "error"
+    },
+    {
+      "screen": "SCR-016",
+      "fidelity": "high",
+      "state": "validation"
+    },
+    {
+      "screen": "SCR-016",
+      "fidelity": "high",
+      "state": "permission"
+    },
+    {
+      "screen": "SCR-016",
+      "fidelity": "high",
+      "state": "conflict"
+    },
+    {
+      "screen": "SCR-016",
+      "fidelity": "high",
+      "state": "pending"
+    },
+    {
+      "screen": "SCR-017",
+      "fidelity": "high",
+      "state": "normal"
+    },
+    {
+      "screen": "SCR-017",
+      "fidelity": "high",
+      "state": "loading"
+    },
+    {
+      "screen": "SCR-017",
+      "fidelity": "high",
+      "state": "empty"
+    },
+    {
+      "screen": "SCR-017",
+      "fidelity": "high",
+      "state": "error"
+    },
+    {
+      "screen": "SCR-017",
+      "fidelity": "high",
+      "state": "validation"
+    },
+    {
+      "screen": "SCR-017",
+      "fidelity": "high",
+      "state": "permission"
+    },
+    {
+      "screen": "SCR-017",
+      "fidelity": "high",
+      "state": "conflict"
+    },
+    {
+      "screen": "SCR-017",
+      "fidelity": "high",
+      "state": "pending"
+    },
+    {
+      "screen": "SCR-018",
+      "fidelity": "high",
+      "state": "normal"
+    },
+    {
+      "screen": "SCR-018",
+      "fidelity": "high",
+      "state": "loading"
+    },
+    {
+      "screen": "SCR-018",
+      "fidelity": "high",
+      "state": "empty"
+    },
+    {
+      "screen": "SCR-018",
+      "fidelity": "high",
+      "state": "error"
+    },
+    {
+      "screen": "SCR-018",
+      "fidelity": "high",
+      "state": "validation"
+    },
+    {
+      "screen": "SCR-018",
+      "fidelity": "high",
+      "state": "permission"
+    },
+    {
+      "screen": "SCR-018",
+      "fidelity": "high",
+      "state": "conflict"
+    },
+    {
+      "screen": "SCR-018",
+      "fidelity": "high",
+      "state": "pending"
+    },
+    {
+      "screen": "SCR-019",
+      "fidelity": "high",
+      "state": "normal"
+    },
+    {
+      "screen": "SCR-019",
+      "fidelity": "high",
+      "state": "loading"
+    },
+    {
+      "screen": "SCR-019",
+      "fidelity": "high",
+      "state": "empty"
+    },
+    {
+      "screen": "SCR-019",
+      "fidelity": "high",
+      "state": "error"
+    },
+    {
+      "screen": "SCR-019",
+      "fidelity": "high",
+      "state": "validation"
+    },
+    {
+      "screen": "SCR-019",
+      "fidelity": "high",
+      "state": "permission"
+    },
+    {
+      "screen": "SCR-019",
+      "fidelity": "high",
+      "state": "conflict"
+    },
+    {
+      "screen": "SCR-019",
+      "fidelity": "high",
+      "state": "pending"
+    },
+    {
+      "screen": "SCR-020",
+      "fidelity": "high",
+      "state": "normal"
+    },
+    {
+      "screen": "SCR-020",
+      "fidelity": "high",
+      "state": "loading"
+    },
+    {
+      "screen": "SCR-020",
+      "fidelity": "high",
+      "state": "empty"
+    },
+    {
+      "screen": "SCR-020",
+      "fidelity": "high",
+      "state": "error"
+    },
+    {
+      "screen": "SCR-020",
+      "fidelity": "high",
+      "state": "validation"
+    },
+    {
+      "screen": "SCR-020",
+      "fidelity": "high",
+      "state": "permission"
+    },
+    {
+      "screen": "SCR-020",
+      "fidelity": "high",
+      "state": "conflict"
+    },
+    {
+      "screen": "SCR-020",
+      "fidelity": "high",
+      "state": "pending"
+    },
+    {
+      "screen": "SCR-021",
+      "fidelity": "high",
+      "state": "normal"
+    },
+    {
+      "screen": "SCR-021",
+      "fidelity": "high",
+      "state": "loading"
+    },
+    {
+      "screen": "SCR-021",
+      "fidelity": "high",
+      "state": "empty"
+    },
+    {
+      "screen": "SCR-021",
+      "fidelity": "high",
+      "state": "error"
+    },
+    {
+      "screen": "SCR-021",
+      "fidelity": "high",
+      "state": "validation"
+    },
+    {
+      "screen": "SCR-021",
+      "fidelity": "high",
+      "state": "permission"
+    },
+    {
+      "screen": "SCR-021",
+      "fidelity": "high",
+      "state": "conflict"
+    },
+    {
+      "screen": "SCR-021",
+      "fidelity": "high",
+      "state": "pending"
+    },
+    {
+      "screen": "SCR-022",
+      "fidelity": "high",
+      "state": "normal"
+    },
+    {
+      "screen": "SCR-022",
+      "fidelity": "high",
+      "state": "loading"
+    },
+    {
+      "screen": "SCR-022",
+      "fidelity": "high",
+      "state": "empty"
+    },
+    {
+      "screen": "SCR-022",
+      "fidelity": "high",
+      "state": "error"
+    },
+    {
+      "screen": "SCR-022",
+      "fidelity": "high",
+      "state": "validation"
+    },
+    {
+      "screen": "SCR-022",
+      "fidelity": "high",
+      "state": "permission"
+    },
+    {
+      "screen": "SCR-022",
+      "fidelity": "high",
+      "state": "conflict"
+    },
+    {
+      "screen": "SCR-022",
+      "fidelity": "high",
+      "state": "pending"
+    },
+    {
+      "screen": "SCR-023",
+      "fidelity": "high",
+      "state": "normal"
+    },
+    {
+      "screen": "SCR-023",
+      "fidelity": "high",
+      "state": "loading"
+    },
+    {
+      "screen": "SCR-023",
+      "fidelity": "high",
+      "state": "empty"
+    },
+    {
+      "screen": "SCR-023",
+      "fidelity": "high",
+      "state": "error"
+    },
+    {
+      "screen": "SCR-023",
+      "fidelity": "high",
+      "state": "validation"
+    },
+    {
+      "screen": "SCR-023",
+      "fidelity": "high",
+      "state": "permission"
+    },
+    {
+      "screen": "SCR-023",
+      "fidelity": "high",
+      "state": "conflict"
+    },
+    {
+      "screen": "SCR-023",
+      "fidelity": "high",
+      "state": "pending"
+    },
+    {
+      "screen": "SCR-024",
+      "fidelity": "high",
+      "state": "normal"
+    },
+    {
+      "screen": "SCR-024",
+      "fidelity": "high",
+      "state": "loading"
+    },
+    {
+      "screen": "SCR-024",
+      "fidelity": "high",
+      "state": "empty"
+    },
+    {
+      "screen": "SCR-024",
+      "fidelity": "high",
+      "state": "error"
+    },
+    {
+      "screen": "SCR-024",
+      "fidelity": "high",
+      "state": "validation"
+    },
+    {
+      "screen": "SCR-024",
+      "fidelity": "high",
+      "state": "permission"
+    },
+    {
+      "screen": "SCR-024",
+      "fidelity": "high",
+      "state": "conflict"
+    },
+    {
+      "screen": "SCR-024",
+      "fidelity": "high",
+      "state": "pending"
+    },
+    {
+      "screen": "SCR-031",
+      "fidelity": "high",
+      "state": "normal"
+    },
+    {
+      "screen": "SCR-031",
+      "fidelity": "high",
+      "state": "loading"
+    },
+    {
+      "screen": "SCR-031",
+      "fidelity": "high",
+      "state": "empty"
+    },
+    {
+      "screen": "SCR-031",
+      "fidelity": "high",
+      "state": "error"
+    },
+    {
+      "screen": "SCR-031",
+      "fidelity": "high",
+      "state": "validation"
+    },
+    {
+      "screen": "SCR-031",
+      "fidelity": "high",
+      "state": "permission"
+    },
+    {
+      "screen": "SCR-031",
+      "fidelity": "high",
+      "state": "conflict"
+    },
+    {
+      "screen": "SCR-031",
+      "fidelity": "high",
+      "state": "pending"
+    },
+    {
+      "screen": "SCR-032",
+      "fidelity": "high",
+      "state": "normal"
+    },
+    {
+      "screen": "SCR-032",
+      "fidelity": "high",
+      "state": "loading"
+    },
+    {
+      "screen": "SCR-032",
+      "fidelity": "high",
+      "state": "empty"
+    },
+    {
+      "screen": "SCR-032",
+      "fidelity": "high",
+      "state": "error"
+    },
+    {
+      "screen": "SCR-032",
+      "fidelity": "high",
+      "state": "validation"
+    },
+    {
+      "screen": "SCR-032",
+      "fidelity": "high",
+      "state": "permission"
+    },
+    {
+      "screen": "SCR-032",
+      "fidelity": "high",
+      "state": "conflict"
+    },
+    {
+      "screen": "SCR-032",
+      "fidelity": "high",
+      "state": "pending"
+    },
+    {
+      "screen": "SCR-033",
+      "fidelity": "high",
+      "state": "normal"
+    },
+    {
+      "screen": "SCR-033",
+      "fidelity": "high",
+      "state": "loading"
+    },
+    {
+      "screen": "SCR-033",
+      "fidelity": "high",
+      "state": "empty"
+    },
+    {
+      "screen": "SCR-033",
+      "fidelity": "high",
+      "state": "error"
+    },
+    {
+      "screen": "SCR-033",
+      "fidelity": "high",
+      "state": "validation"
+    },
+    {
+      "screen": "SCR-033",
+      "fidelity": "high",
+      "state": "permission"
+    },
+    {
+      "screen": "SCR-033",
+      "fidelity": "high",
+      "state": "conflict"
+    },
+    {
+      "screen": "SCR-033",
+      "fidelity": "high",
+      "state": "pending"
+    },
+    {
+      "screen": "SCR-034",
+      "fidelity": "high",
+      "state": "normal"
+    },
+    {
+      "screen": "SCR-034",
+      "fidelity": "high",
+      "state": "loading"
+    },
+    {
+      "screen": "SCR-034",
+      "fidelity": "high",
+      "state": "empty"
+    },
+    {
+      "screen": "SCR-034",
+      "fidelity": "high",
+      "state": "error"
+    },
+    {
+      "screen": "SCR-034",
+      "fidelity": "high",
+      "state": "validation"
+    },
+    {
+      "screen": "SCR-034",
+      "fidelity": "high",
+      "state": "permission"
+    },
+    {
+      "screen": "SCR-034",
+      "fidelity": "high",
+      "state": "conflict"
+    },
+    {
+      "screen": "SCR-034",
+      "fidelity": "high",
+      "state": "pending"
+    },
+    {
+      "screen": "SCR-035",
+      "fidelity": "high",
+      "state": "normal"
+    },
+    {
+      "screen": "SCR-035",
+      "fidelity": "high",
+      "state": "loading"
+    },
+    {
+      "screen": "SCR-035",
+      "fidelity": "high",
+      "state": "empty"
+    },
+    {
+      "screen": "SCR-035",
+      "fidelity": "high",
+      "state": "error"
+    },
+    {
+      "screen": "SCR-035",
+      "fidelity": "high",
+      "state": "validation"
+    },
+    {
+      "screen": "SCR-035",
+      "fidelity": "high",
+      "state": "permission"
+    },
+    {
+      "screen": "SCR-035",
+      "fidelity": "high",
+      "state": "conflict"
+    },
+    {
+      "screen": "SCR-035",
+      "fidelity": "high",
+      "state": "pending"
+    },
+    {
+      "screen": "SCR-036",
+      "fidelity": "high",
+      "state": "normal"
+    },
+    {
+      "screen": "SCR-036",
+      "fidelity": "high",
+      "state": "loading"
+    },
+    {
+      "screen": "SCR-036",
+      "fidelity": "high",
+      "state": "empty"
+    },
+    {
+      "screen": "SCR-036",
+      "fidelity": "high",
+      "state": "error"
+    },
+    {
+      "screen": "SCR-036",
+      "fidelity": "high",
+      "state": "validation"
+    },
+    {
+      "screen": "SCR-036",
+      "fidelity": "high",
+      "state": "permission"
+    },
+    {
+      "screen": "SCR-036",
+      "fidelity": "high",
+      "state": "conflict"
+    },
+    {
+      "screen": "SCR-036",
+      "fidelity": "high",
+      "state": "pending"
+    },
+    {
+      "screen": "SCR-037",
+      "fidelity": "high",
+      "state": "normal"
+    },
+    {
+      "screen": "SCR-037",
+      "fidelity": "high",
+      "state": "loading"
+    },
+    {
+      "screen": "SCR-037",
+      "fidelity": "high",
+      "state": "empty"
+    },
+    {
+      "screen": "SCR-037",
+      "fidelity": "high",
+      "state": "error"
+    },
+    {
+      "screen": "SCR-037",
+      "fidelity": "high",
+      "state": "validation"
+    },
+    {
+      "screen": "SCR-037",
+      "fidelity": "high",
+      "state": "permission"
+    },
+    {
+      "screen": "SCR-037",
+      "fidelity": "high",
+      "state": "conflict"
+    },
+    {
+      "screen": "SCR-037",
+      "fidelity": "high",
+      "state": "pending"
+    },
+    {
+      "screen": "SCR-015",
+      "fidelity": "low",
+      "state": "normal"
+    },
+    {
+      "screen": "SCR-015",
+      "fidelity": "low",
+      "state": "loading"
+    },
+    {
+      "screen": "SCR-015",
+      "fidelity": "low",
+      "state": "empty"
+    },
+    {
+      "screen": "SCR-015",
+      "fidelity": "low",
+      "state": "error"
+    },
+    {
+      "screen": "SCR-015",
+      "fidelity": "low",
+      "state": "validation"
+    },
+    {
+      "screen": "SCR-015",
+      "fidelity": "low",
+      "state": "permission"
+    },
+    {
+      "screen": "SCR-015",
+      "fidelity": "low",
+      "state": "conflict"
+    },
+    {
+      "screen": "SCR-015",
+      "fidelity": "low",
+      "state": "pending"
+    },
+    {
+      "screen": "SCR-016",
+      "fidelity": "low",
+      "state": "normal"
+    },
+    {
+      "screen": "SCR-016",
+      "fidelity": "low",
+      "state": "loading"
+    },
+    {
+      "screen": "SCR-016",
+      "fidelity": "low",
+      "state": "empty"
+    },
+    {
+      "screen": "SCR-016",
+      "fidelity": "low",
+      "state": "error"
+    },
+    {
+      "screen": "SCR-016",
+      "fidelity": "low",
+      "state": "validation"
+    },
+    {
+      "screen": "SCR-016",
+      "fidelity": "low",
+      "state": "permission"
+    },
+    {
+      "screen": "SCR-016",
+      "fidelity": "low",
+      "state": "conflict"
+    },
+    {
+      "screen": "SCR-016",
+      "fidelity": "low",
+      "state": "pending"
+    },
+    {
+      "screen": "SCR-017",
+      "fidelity": "low",
+      "state": "normal"
+    },
+    {
+      "screen": "SCR-017",
+      "fidelity": "low",
+      "state": "loading"
+    },
+    {
+      "screen": "SCR-017",
+      "fidelity": "low",
+      "state": "empty"
+    },
+    {
+      "screen": "SCR-017",
+      "fidelity": "low",
+      "state": "error"
+    },
+    {
+      "screen": "SCR-017",
+      "fidelity": "low",
+      "state": "validation"
+    },
+    {
+      "screen": "SCR-017",
+      "fidelity": "low",
+      "state": "permission"
+    },
+    {
+      "screen": "SCR-017",
+      "fidelity": "low",
+      "state": "conflict"
+    },
+    {
+      "screen": "SCR-017",
+      "fidelity": "low",
+      "state": "pending"
+    },
+    {
+      "screen": "SCR-018",
+      "fidelity": "low",
+      "state": "normal"
+    },
+    {
+      "screen": "SCR-018",
+      "fidelity": "low",
+      "state": "loading"
+    },
+    {
+      "screen": "SCR-018",
+      "fidelity": "low",
+      "state": "empty"
+    },
+    {
+      "screen": "SCR-018",
+      "fidelity": "low",
+      "state": "error"
+    },
+    {
+      "screen": "SCR-018",
+      "fidelity": "low",
+      "state": "validation"
+    },
+    {
+      "screen": "SCR-018",
+      "fidelity": "low",
+      "state": "permission"
+    },
+    {
+      "screen": "SCR-018",
+      "fidelity": "low",
+      "state": "conflict"
+    },
+    {
+      "screen": "SCR-018",
+      "fidelity": "low",
+      "state": "pending"
+    },
+    {
+      "screen": "SCR-019",
+      "fidelity": "low",
+      "state": "normal"
+    },
+    {
+      "screen": "SCR-019",
+      "fidelity": "low",
+      "state": "loading"
+    },
+    {
+      "screen": "SCR-019",
+      "fidelity": "low",
+      "state": "empty"
+    },
+    {
+      "screen": "SCR-019",
+      "fidelity": "low",
+      "state": "error"
+    },
+    {
+      "screen": "SCR-019",
+      "fidelity": "low",
+      "state": "validation"
+    },
+    {
+      "screen": "SCR-019",
+      "fidelity": "low",
+      "state": "permission"
+    },
+    {
+      "screen": "SCR-019",
+      "fidelity": "low",
+      "state": "conflict"
+    },
+    {
+      "screen": "SCR-019",
+      "fidelity": "low",
+      "state": "pending"
+    },
+    {
+      "screen": "SCR-020",
+      "fidelity": "low",
+      "state": "normal"
+    },
+    {
+      "screen": "SCR-020",
+      "fidelity": "low",
+      "state": "loading"
+    },
+    {
+      "screen": "SCR-020",
+      "fidelity": "low",
+      "state": "empty"
+    },
+    {
+      "screen": "SCR-020",
+      "fidelity": "low",
+      "state": "error"
+    },
+    {
+      "screen": "SCR-020",
+      "fidelity": "low",
+      "state": "validation"
+    },
+    {
+      "screen": "SCR-020",
+      "fidelity": "low",
+      "state": "permission"
+    },
+    {
+      "screen": "SCR-020",
+      "fidelity": "low",
+      "state": "conflict"
+    },
+    {
+      "screen": "SCR-020",
+      "fidelity": "low",
+      "state": "pending"
+    },
+    {
+      "screen": "SCR-021",
+      "fidelity": "low",
+      "state": "normal"
+    },
+    {
+      "screen": "SCR-021",
+      "fidelity": "low",
+      "state": "loading"
+    },
+    {
+      "screen": "SCR-021",
+      "fidelity": "low",
+      "state": "empty"
+    },
+    {
+      "screen": "SCR-021",
+      "fidelity": "low",
+      "state": "error"
+    },
+    {
+      "screen": "SCR-021",
+      "fidelity": "low",
+      "state": "validation"
+    },
+    {
+      "screen": "SCR-021",
+      "fidelity": "low",
+      "state": "permission"
+    },
+    {
+      "screen": "SCR-021",
+      "fidelity": "low",
+      "state": "conflict"
+    },
+    {
+      "screen": "SCR-021",
+      "fidelity": "low",
+      "state": "pending"
+    },
+    {
+      "screen": "SCR-022",
+      "fidelity": "low",
+      "state": "normal"
+    },
+    {
+      "screen": "SCR-022",
+      "fidelity": "low",
+      "state": "loading"
+    },
+    {
+      "screen": "SCR-022",
+      "fidelity": "low",
+      "state": "empty"
+    },
+    {
+      "screen": "SCR-022",
+      "fidelity": "low",
+      "state": "error"
+    },
+    {
+      "screen": "SCR-022",
+      "fidelity": "low",
+      "state": "validation"
+    },
+    {
+      "screen": "SCR-022",
+      "fidelity": "low",
+      "state": "permission"
+    },
+    {
+      "screen": "SCR-022",
+      "fidelity": "low",
+      "state": "conflict"
+    },
+    {
+      "screen": "SCR-022",
+      "fidelity": "low",
+      "state": "pending"
+    },
+    {
+      "screen": "SCR-023",
+      "fidelity": "low",
+      "state": "normal"
+    },
+    {
+      "screen": "SCR-023",
+      "fidelity": "low",
+      "state": "loading"
+    },
+    {
+      "screen": "SCR-023",
+      "fidelity": "low",
+      "state": "empty"
+    },
+    {
+      "screen": "SCR-023",
+      "fidelity": "low",
+      "state": "error"
+    },
+    {
+      "screen": "SCR-023",
+      "fidelity": "low",
+      "state": "validation"
+    },
+    {
+      "screen": "SCR-023",
+      "fidelity": "low",
+      "state": "permission"
+    },
+    {
+      "screen": "SCR-023",
+      "fidelity": "low",
+      "state": "conflict"
+    },
+    {
+      "screen": "SCR-023",
+      "fidelity": "low",
+      "state": "pending"
+    },
+    {
+      "screen": "SCR-024",
+      "fidelity": "low",
+      "state": "normal"
+    },
+    {
+      "screen": "SCR-024",
+      "fidelity": "low",
+      "state": "loading"
+    },
+    {
+      "screen": "SCR-024",
+      "fidelity": "low",
+      "state": "empty"
+    },
+    {
+      "screen": "SCR-024",
+      "fidelity": "low",
+      "state": "error"
+    },
+    {
+      "screen": "SCR-024",
+      "fidelity": "low",
+      "state": "validation"
+    },
+    {
+      "screen": "SCR-024",
+      "fidelity": "low",
+      "state": "permission"
+    },
+    {
+      "screen": "SCR-024",
+      "fidelity": "low",
+      "state": "conflict"
+    },
+    {
+      "screen": "SCR-024",
+      "fidelity": "low",
+      "state": "pending"
+    },
+    {
+      "screen": "SCR-031",
+      "fidelity": "low",
+      "state": "normal"
+    },
+    {
+      "screen": "SCR-031",
+      "fidelity": "low",
+      "state": "loading"
+    },
+    {
+      "screen": "SCR-031",
+      "fidelity": "low",
+      "state": "empty"
+    },
+    {
+      "screen": "SCR-031",
+      "fidelity": "low",
+      "state": "error"
+    },
+    {
+      "screen": "SCR-031",
+      "fidelity": "low",
+      "state": "validation"
+    },
+    {
+      "screen": "SCR-031",
+      "fidelity": "low",
+      "state": "permission"
+    },
+    {
+      "screen": "SCR-031",
+      "fidelity": "low",
+      "state": "conflict"
+    },
+    {
+      "screen": "SCR-031",
+      "fidelity": "low",
+      "state": "pending"
+    },
+    {
+      "screen": "SCR-032",
+      "fidelity": "low",
+      "state": "normal"
+    },
+    {
+      "screen": "SCR-032",
+      "fidelity": "low",
+      "state": "loading"
+    },
+    {
+      "screen": "SCR-032",
+      "fidelity": "low",
+      "state": "empty"
+    },
+    {
+      "screen": "SCR-032",
+      "fidelity": "low",
+      "state": "error"
+    },
+    {
+      "screen": "SCR-032",
+      "fidelity": "low",
+      "state": "validation"
+    },
+    {
+      "screen": "SCR-032",
+      "fidelity": "low",
+      "state": "permission"
+    },
+    {
+      "screen": "SCR-032",
+      "fidelity": "low",
+      "state": "conflict"
+    },
+    {
+      "screen": "SCR-032",
+      "fidelity": "low",
+      "state": "pending"
+    },
+    {
+      "screen": "SCR-033",
+      "fidelity": "low",
+      "state": "normal"
+    },
+    {
+      "screen": "SCR-033",
+      "fidelity": "low",
+      "state": "loading"
+    },
+    {
+      "screen": "SCR-033",
+      "fidelity": "low",
+      "state": "empty"
+    },
+    {
+      "screen": "SCR-033",
+      "fidelity": "low",
+      "state": "error"
+    },
+    {
+      "screen": "SCR-033",
+      "fidelity": "low",
+      "state": "validation"
+    },
+    {
+      "screen": "SCR-033",
+      "fidelity": "low",
+      "state": "permission"
+    },
+    {
+      "screen": "SCR-033",
+      "fidelity": "low",
+      "state": "conflict"
+    },
+    {
+      "screen": "SCR-033",
+      "fidelity": "low",
+      "state": "pending"
+    },
+    {
+      "screen": "SCR-034",
+      "fidelity": "low",
+      "state": "normal"
+    },
+    {
+      "screen": "SCR-034",
+      "fidelity": "low",
+      "state": "loading"
+    },
+    {
+      "screen": "SCR-034",
+      "fidelity": "low",
+      "state": "empty"
+    },
+    {
+      "screen": "SCR-034",
+      "fidelity": "low",
+      "state": "error"
+    },
+    {
+      "screen": "SCR-034",
+      "fidelity": "low",
+      "state": "validation"
+    },
+    {
+      "screen": "SCR-034",
+      "fidelity": "low",
+      "state": "permission"
+    },
+    {
+      "screen": "SCR-034",
+      "fidelity": "low",
+      "state": "conflict"
+    },
+    {
+      "screen": "SCR-034",
+      "fidelity": "low",
+      "state": "pending"
+    },
+    {
+      "screen": "SCR-035",
+      "fidelity": "low",
+      "state": "normal"
+    },
+    {
+      "screen": "SCR-035",
+      "fidelity": "low",
+      "state": "loading"
+    },
+    {
+      "screen": "SCR-035",
+      "fidelity": "low",
+      "state": "empty"
+    },
+    {
+      "screen": "SCR-035",
+      "fidelity": "low",
+      "state": "error"
+    },
+    {
+      "screen": "SCR-035",
+      "fidelity": "low",
+      "state": "validation"
+    },
+    {
+      "screen": "SCR-035",
+      "fidelity": "low",
+      "state": "permission"
+    },
+    {
+      "screen": "SCR-035",
+      "fidelity": "low",
+      "state": "conflict"
+    },
+    {
+      "screen": "SCR-035",
+      "fidelity": "low",
+      "state": "pending"
+    },
+    {
+      "screen": "SCR-036",
+      "fidelity": "low",
+      "state": "normal"
+    },
+    {
+      "screen": "SCR-036",
+      "fidelity": "low",
+      "state": "loading"
+    },
+    {
+      "screen": "SCR-036",
+      "fidelity": "low",
+      "state": "empty"
+    },
+    {
+      "screen": "SCR-036",
+      "fidelity": "low",
+      "state": "error"
+    },
+    {
+      "screen": "SCR-036",
+      "fidelity": "low",
+      "state": "validation"
+    },
+    {
+      "screen": "SCR-036",
+      "fidelity": "low",
+      "state": "permission"
+    },
+    {
+      "screen": "SCR-036",
+      "fidelity": "low",
+      "state": "conflict"
+    },
+    {
+      "screen": "SCR-036",
+      "fidelity": "low",
+      "state": "pending"
+    },
+    {
+      "screen": "SCR-037",
+      "fidelity": "low",
+      "state": "normal"
+    },
+    {
+      "screen": "SCR-037",
+      "fidelity": "low",
+      "state": "loading"
+    },
+    {
+      "screen": "SCR-037",
+      "fidelity": "low",
+      "state": "empty"
+    },
+    {
+      "screen": "SCR-037",
+      "fidelity": "low",
+      "state": "error"
+    },
+    {
+      "screen": "SCR-037",
+      "fidelity": "low",
+      "state": "validation"
+    },
+    {
+      "screen": "SCR-037",
+      "fidelity": "low",
+      "state": "permission"
+    },
+    {
+      "screen": "SCR-037",
+      "fidelity": "low",
+      "state": "conflict"
+    },
+    {
+      "screen": "SCR-037",
+      "fidelity": "low",
+      "state": "pending"
+    }
+  ],
+  "role_render": [
+    {
+      "screen": "SCR-015",
+      "fidelity": "high",
+      "role": "Admin"
+    },
+    {
+      "screen": "SCR-015",
+      "fidelity": "high",
+      "role": "Store Manager"
+    },
+    {
+      "screen": "SCR-015",
+      "fidelity": "high",
+      "role": "Sales Staff"
+    },
+    {
+      "screen": "SCR-015",
+      "fidelity": "high",
+      "role": "Warehouse Staff"
+    },
+    {
+      "screen": "SCR-015",
+      "fidelity": "high",
+      "role": "Customer"
+    },
+    {
+      "screen": "SCR-015",
+      "fidelity": "high",
+      "role": "Guest"
+    },
+    {
+      "screen": "SCR-016",
+      "fidelity": "high",
+      "role": "Admin"
+    },
+    {
+      "screen": "SCR-016",
+      "fidelity": "high",
+      "role": "Store Manager"
+    },
+    {
+      "screen": "SCR-016",
+      "fidelity": "high",
+      "role": "Sales Staff"
+    },
+    {
+      "screen": "SCR-016",
+      "fidelity": "high",
+      "role": "Warehouse Staff"
+    },
+    {
+      "screen": "SCR-016",
+      "fidelity": "high",
+      "role": "Customer"
+    },
+    {
+      "screen": "SCR-016",
+      "fidelity": "high",
+      "role": "Guest"
+    },
+    {
+      "screen": "SCR-017",
+      "fidelity": "high",
+      "role": "Admin"
+    },
+    {
+      "screen": "SCR-017",
+      "fidelity": "high",
+      "role": "Store Manager"
+    },
+    {
+      "screen": "SCR-017",
+      "fidelity": "high",
+      "role": "Sales Staff"
+    },
+    {
+      "screen": "SCR-017",
+      "fidelity": "high",
+      "role": "Warehouse Staff"
+    },
+    {
+      "screen": "SCR-017",
+      "fidelity": "high",
+      "role": "Customer"
+    },
+    {
+      "screen": "SCR-017",
+      "fidelity": "high",
+      "role": "Guest"
+    },
+    {
+      "screen": "SCR-018",
+      "fidelity": "high",
+      "role": "Admin"
+    },
+    {
+      "screen": "SCR-018",
+      "fidelity": "high",
+      "role": "Store Manager"
+    },
+    {
+      "screen": "SCR-018",
+      "fidelity": "high",
+      "role": "Sales Staff"
+    },
+    {
+      "screen": "SCR-018",
+      "fidelity": "high",
+      "role": "Warehouse Staff"
+    },
+    {
+      "screen": "SCR-018",
+      "fidelity": "high",
+      "role": "Customer"
+    },
+    {
+      "screen": "SCR-018",
+      "fidelity": "high",
+      "role": "Guest"
+    },
+    {
+      "screen": "SCR-019",
+      "fidelity": "high",
+      "role": "Admin"
+    },
+    {
+      "screen": "SCR-019",
+      "fidelity": "high",
+      "role": "Store Manager"
+    },
+    {
+      "screen": "SCR-019",
+      "fidelity": "high",
+      "role": "Sales Staff"
+    },
+    {
+      "screen": "SCR-019",
+      "fidelity": "high",
+      "role": "Warehouse Staff"
+    },
+    {
+      "screen": "SCR-019",
+      "fidelity": "high",
+      "role": "Customer"
+    },
+    {
+      "screen": "SCR-019",
+      "fidelity": "high",
+      "role": "Guest"
+    },
+    {
+      "screen": "SCR-020",
+      "fidelity": "high",
+      "role": "Admin"
+    },
+    {
+      "screen": "SCR-020",
+      "fidelity": "high",
+      "role": "Store Manager"
+    },
+    {
+      "screen": "SCR-020",
+      "fidelity": "high",
+      "role": "Sales Staff"
+    },
+    {
+      "screen": "SCR-020",
+      "fidelity": "high",
+      "role": "Warehouse Staff"
+    },
+    {
+      "screen": "SCR-020",
+      "fidelity": "high",
+      "role": "Customer"
+    },
+    {
+      "screen": "SCR-020",
+      "fidelity": "high",
+      "role": "Guest"
+    },
+    {
+      "screen": "SCR-021",
+      "fidelity": "high",
+      "role": "Admin"
+    },
+    {
+      "screen": "SCR-021",
+      "fidelity": "high",
+      "role": "Store Manager"
+    },
+    {
+      "screen": "SCR-021",
+      "fidelity": "high",
+      "role": "Sales Staff"
+    },
+    {
+      "screen": "SCR-021",
+      "fidelity": "high",
+      "role": "Warehouse Staff"
+    },
+    {
+      "screen": "SCR-021",
+      "fidelity": "high",
+      "role": "Customer"
+    },
+    {
+      "screen": "SCR-021",
+      "fidelity": "high",
+      "role": "Guest"
+    },
+    {
+      "screen": "SCR-022",
+      "fidelity": "high",
+      "role": "Admin"
+    },
+    {
+      "screen": "SCR-022",
+      "fidelity": "high",
+      "role": "Store Manager"
+    },
+    {
+      "screen": "SCR-022",
+      "fidelity": "high",
+      "role": "Sales Staff"
+    },
+    {
+      "screen": "SCR-022",
+      "fidelity": "high",
+      "role": "Warehouse Staff"
+    },
+    {
+      "screen": "SCR-022",
+      "fidelity": "high",
+      "role": "Customer"
+    },
+    {
+      "screen": "SCR-022",
+      "fidelity": "high",
+      "role": "Guest"
+    },
+    {
+      "screen": "SCR-023",
+      "fidelity": "high",
+      "role": "Admin"
+    },
+    {
+      "screen": "SCR-023",
+      "fidelity": "high",
+      "role": "Store Manager"
+    },
+    {
+      "screen": "SCR-023",
+      "fidelity": "high",
+      "role": "Sales Staff"
+    },
+    {
+      "screen": "SCR-023",
+      "fidelity": "high",
+      "role": "Warehouse Staff"
+    },
+    {
+      "screen": "SCR-023",
+      "fidelity": "high",
+      "role": "Customer"
+    },
+    {
+      "screen": "SCR-023",
+      "fidelity": "high",
+      "role": "Guest"
+    },
+    {
+      "screen": "SCR-024",
+      "fidelity": "high",
+      "role": "Admin"
+    },
+    {
+      "screen": "SCR-024",
+      "fidelity": "high",
+      "role": "Store Manager"
+    },
+    {
+      "screen": "SCR-024",
+      "fidelity": "high",
+      "role": "Sales Staff"
+    },
+    {
+      "screen": "SCR-024",
+      "fidelity": "high",
+      "role": "Warehouse Staff"
+    },
+    {
+      "screen": "SCR-024",
+      "fidelity": "high",
+      "role": "Customer"
+    },
+    {
+      "screen": "SCR-024",
+      "fidelity": "high",
+      "role": "Guest"
+    },
+    {
+      "screen": "SCR-031",
+      "fidelity": "high",
+      "role": "Admin"
+    },
+    {
+      "screen": "SCR-031",
+      "fidelity": "high",
+      "role": "Store Manager"
+    },
+    {
+      "screen": "SCR-031",
+      "fidelity": "high",
+      "role": "Sales Staff"
+    },
+    {
+      "screen": "SCR-031",
+      "fidelity": "high",
+      "role": "Warehouse Staff"
+    },
+    {
+      "screen": "SCR-031",
+      "fidelity": "high",
+      "role": "Customer"
+    },
+    {
+      "screen": "SCR-031",
+      "fidelity": "high",
+      "role": "Guest"
+    },
+    {
+      "screen": "SCR-032",
+      "fidelity": "high",
+      "role": "Admin"
+    },
+    {
+      "screen": "SCR-032",
+      "fidelity": "high",
+      "role": "Store Manager"
+    },
+    {
+      "screen": "SCR-032",
+      "fidelity": "high",
+      "role": "Sales Staff"
+    },
+    {
+      "screen": "SCR-032",
+      "fidelity": "high",
+      "role": "Warehouse Staff"
+    },
+    {
+      "screen": "SCR-032",
+      "fidelity": "high",
+      "role": "Customer"
+    },
+    {
+      "screen": "SCR-032",
+      "fidelity": "high",
+      "role": "Guest"
+    },
+    {
+      "screen": "SCR-033",
+      "fidelity": "high",
+      "role": "Admin"
+    },
+    {
+      "screen": "SCR-033",
+      "fidelity": "high",
+      "role": "Store Manager"
+    },
+    {
+      "screen": "SCR-033",
+      "fidelity": "high",
+      "role": "Sales Staff"
+    },
+    {
+      "screen": "SCR-033",
+      "fidelity": "high",
+      "role": "Warehouse Staff"
+    },
+    {
+      "screen": "SCR-033",
+      "fidelity": "high",
+      "role": "Customer"
+    },
+    {
+      "screen": "SCR-033",
+      "fidelity": "high",
+      "role": "Guest"
+    },
+    {
+      "screen": "SCR-034",
+      "fidelity": "high",
+      "role": "Admin"
+    },
+    {
+      "screen": "SCR-034",
+      "fidelity": "high",
+      "role": "Store Manager"
+    },
+    {
+      "screen": "SCR-034",
+      "fidelity": "high",
+      "role": "Sales Staff"
+    },
+    {
+      "screen": "SCR-034",
+      "fidelity": "high",
+      "role": "Warehouse Staff"
+    },
+    {
+      "screen": "SCR-034",
+      "fidelity": "high",
+      "role": "Customer"
+    },
+    {
+      "screen": "SCR-034",
+      "fidelity": "high",
+      "role": "Guest"
+    },
+    {
+      "screen": "SCR-035",
+      "fidelity": "high",
+      "role": "Admin"
+    },
+    {
+      "screen": "SCR-035",
+      "fidelity": "high",
+      "role": "Store Manager"
+    },
+    {
+      "screen": "SCR-035",
+      "fidelity": "high",
+      "role": "Sales Staff"
+    },
+    {
+      "screen": "SCR-035",
+      "fidelity": "high",
+      "role": "Warehouse Staff"
+    },
+    {
+      "screen": "SCR-035",
+      "fidelity": "high",
+      "role": "Customer"
+    },
+    {
+      "screen": "SCR-035",
+      "fidelity": "high",
+      "role": "Guest"
+    },
+    {
+      "screen": "SCR-036",
+      "fidelity": "high",
+      "role": "Admin"
+    },
+    {
+      "screen": "SCR-036",
+      "fidelity": "high",
+      "role": "Store Manager"
+    },
+    {
+      "screen": "SCR-036",
+      "fidelity": "high",
+      "role": "Sales Staff"
+    },
+    {
+      "screen": "SCR-036",
+      "fidelity": "high",
+      "role": "Warehouse Staff"
+    },
+    {
+      "screen": "SCR-036",
+      "fidelity": "high",
+      "role": "Customer"
+    },
+    {
+      "screen": "SCR-036",
+      "fidelity": "high",
+      "role": "Guest"
+    },
+    {
+      "screen": "SCR-037",
+      "fidelity": "high",
+      "role": "Admin"
+    },
+    {
+      "screen": "SCR-037",
+      "fidelity": "high",
+      "role": "Store Manager"
+    },
+    {
+      "screen": "SCR-037",
+      "fidelity": "high",
+      "role": "Sales Staff"
+    },
+    {
+      "screen": "SCR-037",
+      "fidelity": "high",
+      "role": "Warehouse Staff"
+    },
+    {
+      "screen": "SCR-037",
+      "fidelity": "high",
+      "role": "Customer"
+    },
+    {
+      "screen": "SCR-037",
+      "fidelity": "high",
+      "role": "Guest"
+    },
+    {
+      "screen": "SCR-015",
+      "fidelity": "low",
+      "role": "Admin"
+    },
+    {
+      "screen": "SCR-015",
+      "fidelity": "low",
+      "role": "Store Manager"
+    },
+    {
+      "screen": "SCR-015",
+      "fidelity": "low",
+      "role": "Sales Staff"
+    },
+    {
+      "screen": "SCR-015",
+      "fidelity": "low",
+      "role": "Warehouse Staff"
+    },
+    {
+      "screen": "SCR-015",
+      "fidelity": "low",
+      "role": "Customer"
+    },
+    {
+      "screen": "SCR-015",
+      "fidelity": "low",
+      "role": "Guest"
+    },
+    {
+      "screen": "SCR-016",
+      "fidelity": "low",
+      "role": "Admin"
+    },
+    {
+      "screen": "SCR-016",
+      "fidelity": "low",
+      "role": "Store Manager"
+    },
+    {
+      "screen": "SCR-016",
+      "fidelity": "low",
+      "role": "Sales Staff"
+    },
+    {
+      "screen": "SCR-016",
+      "fidelity": "low",
+      "role": "Warehouse Staff"
+    },
+    {
+      "screen": "SCR-016",
+      "fidelity": "low",
+      "role": "Customer"
+    },
+    {
+      "screen": "SCR-016",
+      "fidelity": "low",
+      "role": "Guest"
+    },
+    {
+      "screen": "SCR-017",
+      "fidelity": "low",
+      "role": "Admin"
+    },
+    {
+      "screen": "SCR-017",
+      "fidelity": "low",
+      "role": "Store Manager"
+    },
+    {
+      "screen": "SCR-017",
+      "fidelity": "low",
+      "role": "Sales Staff"
+    },
+    {
+      "screen": "SCR-017",
+      "fidelity": "low",
+      "role": "Warehouse Staff"
+    },
+    {
+      "screen": "SCR-017",
+      "fidelity": "low",
+      "role": "Customer"
+    },
+    {
+      "screen": "SCR-017",
+      "fidelity": "low",
+      "role": "Guest"
+    },
+    {
+      "screen": "SCR-018",
+      "fidelity": "low",
+      "role": "Admin"
+    },
+    {
+      "screen": "SCR-018",
+      "fidelity": "low",
+      "role": "Store Manager"
+    },
+    {
+      "screen": "SCR-018",
+      "fidelity": "low",
+      "role": "Sales Staff"
+    },
+    {
+      "screen": "SCR-018",
+      "fidelity": "low",
+      "role": "Warehouse Staff"
+    },
+    {
+      "screen": "SCR-018",
+      "fidelity": "low",
+      "role": "Customer"
+    },
+    {
+      "screen": "SCR-018",
+      "fidelity": "low",
+      "role": "Guest"
+    },
+    {
+      "screen": "SCR-019",
+      "fidelity": "low",
+      "role": "Admin"
+    },
+    {
+      "screen": "SCR-019",
+      "fidelity": "low",
+      "role": "Store Manager"
+    },
+    {
+      "screen": "SCR-019",
+      "fidelity": "low",
+      "role": "Sales Staff"
+    },
+    {
+      "screen": "SCR-019",
+      "fidelity": "low",
+      "role": "Warehouse Staff"
+    },
+    {
+      "screen": "SCR-019",
+      "fidelity": "low",
+      "role": "Customer"
+    },
+    {
+      "screen": "SCR-019",
+      "fidelity": "low",
+      "role": "Guest"
+    },
+    {
+      "screen": "SCR-020",
+      "fidelity": "low",
+      "role": "Admin"
+    },
+    {
+      "screen": "SCR-020",
+      "fidelity": "low",
+      "role": "Store Manager"
+    },
+    {
+      "screen": "SCR-020",
+      "fidelity": "low",
+      "role": "Sales Staff"
+    },
+    {
+      "screen": "SCR-020",
+      "fidelity": "low",
+      "role": "Warehouse Staff"
+    },
+    {
+      "screen": "SCR-020",
+      "fidelity": "low",
+      "role": "Customer"
+    },
+    {
+      "screen": "SCR-020",
+      "fidelity": "low",
+      "role": "Guest"
+    },
+    {
+      "screen": "SCR-021",
+      "fidelity": "low",
+      "role": "Admin"
+    },
+    {
+      "screen": "SCR-021",
+      "fidelity": "low",
+      "role": "Store Manager"
+    },
+    {
+      "screen": "SCR-021",
+      "fidelity": "low",
+      "role": "Sales Staff"
+    },
+    {
+      "screen": "SCR-021",
+      "fidelity": "low",
+      "role": "Warehouse Staff"
+    },
+    {
+      "screen": "SCR-021",
+      "fidelity": "low",
+      "role": "Customer"
+    },
+    {
+      "screen": "SCR-021",
+      "fidelity": "low",
+      "role": "Guest"
+    },
+    {
+      "screen": "SCR-022",
+      "fidelity": "low",
+      "role": "Admin"
+    },
+    {
+      "screen": "SCR-022",
+      "fidelity": "low",
+      "role": "Store Manager"
+    },
+    {
+      "screen": "SCR-022",
+      "fidelity": "low",
+      "role": "Sales Staff"
+    },
+    {
+      "screen": "SCR-022",
+      "fidelity": "low",
+      "role": "Warehouse Staff"
+    },
+    {
+      "screen": "SCR-022",
+      "fidelity": "low",
+      "role": "Customer"
+    },
+    {
+      "screen": "SCR-022",
+      "fidelity": "low",
+      "role": "Guest"
+    },
+    {
+      "screen": "SCR-023",
+      "fidelity": "low",
+      "role": "Admin"
+    },
+    {
+      "screen": "SCR-023",
+      "fidelity": "low",
+      "role": "Store Manager"
+    },
+    {
+      "screen": "SCR-023",
+      "fidelity": "low",
+      "role": "Sales Staff"
+    },
+    {
+      "screen": "SCR-023",
+      "fidelity": "low",
+      "role": "Warehouse Staff"
+    },
+    {
+      "screen": "SCR-023",
+      "fidelity": "low",
+      "role": "Customer"
+    },
+    {
+      "screen": "SCR-023",
+      "fidelity": "low",
+      "role": "Guest"
+    },
+    {
+      "screen": "SCR-024",
+      "fidelity": "low",
+      "role": "Admin"
+    },
+    {
+      "screen": "SCR-024",
+      "fidelity": "low",
+      "role": "Store Manager"
+    },
+    {
+      "screen": "SCR-024",
+      "fidelity": "low",
+      "role": "Sales Staff"
+    },
+    {
+      "screen": "SCR-024",
+      "fidelity": "low",
+      "role": "Warehouse Staff"
+    },
+    {
+      "screen": "SCR-024",
+      "fidelity": "low",
+      "role": "Customer"
+    },
+    {
+      "screen": "SCR-024",
+      "fidelity": "low",
+      "role": "Guest"
+    },
+    {
+      "screen": "SCR-031",
+      "fidelity": "low",
+      "role": "Admin"
+    },
+    {
+      "screen": "SCR-031",
+      "fidelity": "low",
+      "role": "Store Manager"
+    },
+    {
+      "screen": "SCR-031",
+      "fidelity": "low",
+      "role": "Sales Staff"
+    },
+    {
+      "screen": "SCR-031",
+      "fidelity": "low",
+      "role": "Warehouse Staff"
+    },
+    {
+      "screen": "SCR-031",
+      "fidelity": "low",
+      "role": "Customer"
+    },
+    {
+      "screen": "SCR-031",
+      "fidelity": "low",
+      "role": "Guest"
+    },
+    {
+      "screen": "SCR-032",
+      "fidelity": "low",
+      "role": "Admin"
+    },
+    {
+      "screen": "SCR-032",
+      "fidelity": "low",
+      "role": "Store Manager"
+    },
+    {
+      "screen": "SCR-032",
+      "fidelity": "low",
+      "role": "Sales Staff"
+    },
+    {
+      "screen": "SCR-032",
+      "fidelity": "low",
+      "role": "Warehouse Staff"
+    },
+    {
+      "screen": "SCR-032",
+      "fidelity": "low",
+      "role": "Customer"
+    },
+    {
+      "screen": "SCR-032",
+      "fidelity": "low",
+      "role": "Guest"
+    },
+    {
+      "screen": "SCR-033",
+      "fidelity": "low",
+      "role": "Admin"
+    },
+    {
+      "screen": "SCR-033",
+      "fidelity": "low",
+      "role": "Store Manager"
+    },
+    {
+      "screen": "SCR-033",
+      "fidelity": "low",
+      "role": "Sales Staff"
+    },
+    {
+      "screen": "SCR-033",
+      "fidelity": "low",
+      "role": "Warehouse Staff"
+    },
+    {
+      "screen": "SCR-033",
+      "fidelity": "low",
+      "role": "Customer"
+    },
+    {
+      "screen": "SCR-033",
+      "fidelity": "low",
+      "role": "Guest"
+    },
+    {
+      "screen": "SCR-034",
+      "fidelity": "low",
+      "role": "Admin"
+    },
+    {
+      "screen": "SCR-034",
+      "fidelity": "low",
+      "role": "Store Manager"
+    },
+    {
+      "screen": "SCR-034",
+      "fidelity": "low",
+      "role": "Sales Staff"
+    },
+    {
+      "screen": "SCR-034",
+      "fidelity": "low",
+      "role": "Warehouse Staff"
+    },
+    {
+      "screen": "SCR-034",
+      "fidelity": "low",
+      "role": "Customer"
+    },
+    {
+      "screen": "SCR-034",
+      "fidelity": "low",
+      "role": "Guest"
+    },
+    {
+      "screen": "SCR-035",
+      "fidelity": "low",
+      "role": "Admin"
+    },
+    {
+      "screen": "SCR-035",
+      "fidelity": "low",
+      "role": "Store Manager"
+    },
+    {
+      "screen": "SCR-035",
+      "fidelity": "low",
+      "role": "Sales Staff"
+    },
+    {
+      "screen": "SCR-035",
+      "fidelity": "low",
+      "role": "Warehouse Staff"
+    },
+    {
+      "screen": "SCR-035",
+      "fidelity": "low",
+      "role": "Customer"
+    },
+    {
+      "screen": "SCR-035",
+      "fidelity": "low",
+      "role": "Guest"
+    },
+    {
+      "screen": "SCR-036",
+      "fidelity": "low",
+      "role": "Admin"
+    },
+    {
+      "screen": "SCR-036",
+      "fidelity": "low",
+      "role": "Store Manager"
+    },
+    {
+      "screen": "SCR-036",
+      "fidelity": "low",
+      "role": "Sales Staff"
+    },
+    {
+      "screen": "SCR-036",
+      "fidelity": "low",
+      "role": "Warehouse Staff"
+    },
+    {
+      "screen": "SCR-036",
+      "fidelity": "low",
+      "role": "Customer"
+    },
+    {
+      "screen": "SCR-036",
+      "fidelity": "low",
+      "role": "Guest"
+    },
+    {
+      "screen": "SCR-037",
+      "fidelity": "low",
+      "role": "Admin"
+    },
+    {
+      "screen": "SCR-037",
+      "fidelity": "low",
+      "role": "Store Manager"
+    },
+    {
+      "screen": "SCR-037",
+      "fidelity": "low",
+      "role": "Sales Staff"
+    },
+    {
+      "screen": "SCR-037",
+      "fidelity": "low",
+      "role": "Warehouse Staff"
+    },
+    {
+      "screen": "SCR-037",
+      "fidelity": "low",
+      "role": "Customer"
+    },
+    {
+      "screen": "SCR-037",
+      "fidelity": "low",
+      "role": "Guest"
+    }
+  ],
+  "scenario_render": [
+    {
+      "screen": "SCR-015",
+      "fidelity": "high",
+      "scenario": "received"
+    },
+    {
+      "screen": "SCR-015",
+      "fidelity": "high",
+      "scenario": "carrier-only"
+    },
+    {
+      "screen": "SCR-016",
+      "fidelity": "high",
+      "scenario": "budget"
+    },
+    {
+      "screen": "SCR-016",
+      "fidelity": "high",
+      "scenario": "uncollected"
+    },
+    {
+      "screen": "SCR-016",
+      "fidelity": "high",
+      "scenario": "unknown"
+    },
+    {
+      "screen": "SCR-017",
+      "fidelity": "high",
+      "scenario": "contradiction"
+    },
+    {
+      "screen": "SCR-017",
+      "fidelity": "high",
+      "scenario": "authorized"
+    },
+    {
+      "screen": "SCR-017",
+      "fidelity": "high",
+      "scenario": "duplicate"
+    },
+    {
+      "screen": "SCR-018",
+      "fidelity": "high",
+      "scenario": "assigned"
+    },
+    {
+      "screen": "SCR-018",
+      "fidelity": "high",
+      "scenario": "no-receiver"
+    },
+    {
+      "screen": "SCR-019",
+      "fidelity": "high",
+      "scenario": "incomplete"
+    },
+    {
+      "screen": "SCR-019",
+      "fidelity": "high",
+      "scenario": "shared-contact"
+    },
+    {
+      "screen": "SCR-019",
+      "fidelity": "high",
+      "scenario": "retry"
+    },
+    {
+      "screen": "SCR-019",
+      "fidelity": "high",
+      "scenario": "no-receiver"
+    },
+    {
+      "screen": "SCR-020",
+      "fidelity": "high",
+      "scenario": "ready"
+    },
+    {
+      "screen": "SCR-020",
+      "fidelity": "high",
+      "scenario": "may-left"
+    },
+    {
+      "screen": "SCR-020",
+      "fidelity": "high",
+      "scenario": "revoked"
+    },
+    {
+      "screen": "SCR-021",
+      "fidelity": "high",
+      "scenario": "routine"
+    },
+    {
+      "screen": "SCR-021",
+      "fidelity": "high",
+      "scenario": "sensitive"
+    },
+    {
+      "screen": "SCR-021",
+      "fidelity": "high",
+      "scenario": "stale"
+    },
+    {
+      "screen": "SCR-022",
+      "fidelity": "high",
+      "scenario": "pack"
+    },
+    {
+      "screen": "SCR-022",
+      "fidelity": "high",
+      "scenario": "handoff"
+    },
+    {
+      "screen": "SCR-022",
+      "fidelity": "high",
+      "scenario": "shortage"
+    },
+    {
+      "screen": "SCR-022",
+      "fidelity": "high",
+      "scenario": "may-left"
+    },
+    {
+      "screen": "SCR-023",
+      "fidelity": "high",
+      "scenario": "cash"
+    },
+    {
+      "screen": "SCR-023",
+      "fidelity": "high",
+      "scenario": "last-unit"
+    },
+    {
+      "screen": "SCR-023",
+      "fidelity": "high",
+      "scenario": "unknown"
+    },
+    {
+      "screen": "SCR-024",
+      "fidelity": "high",
+      "scenario": "authorized"
+    },
+    {
+      "screen": "SCR-024",
+      "fidelity": "high",
+      "scenario": "after"
+    },
+    {
+      "screen": "SCR-024",
+      "fidelity": "high",
+      "scenario": "may-left"
+    },
+    {
+      "screen": "SCR-031",
+      "fidelity": "high",
+      "scenario": "authorized"
+    },
+    {
+      "screen": "SCR-031",
+      "fidelity": "high",
+      "scenario": "policy-missing"
+    },
+    {
+      "screen": "SCR-031",
+      "fidelity": "high",
+      "scenario": "damaged"
+    },
+    {
+      "screen": "SCR-032",
+      "fidelity": "high",
+      "scenario": "authorized"
+    },
+    {
+      "screen": "SCR-032",
+      "fidelity": "high",
+      "scenario": "over-budget"
+    },
+    {
+      "screen": "SCR-032",
+      "fidelity": "high",
+      "scenario": "same-person"
+    },
+    {
+      "screen": "SCR-032",
+      "fidelity": "high",
+      "scenario": "uncollected"
+    },
+    {
+      "screen": "SCR-032",
+      "fidelity": "high",
+      "scenario": "unknown"
+    },
+    {
+      "screen": "SCR-033",
+      "fidelity": "high",
+      "scenario": "authorized"
+    },
+    {
+      "screen": "SCR-033",
+      "fidelity": "high",
+      "scenario": "source-confirmed"
+    },
+    {
+      "screen": "SCR-033",
+      "fidelity": "high",
+      "scenario": "revoked"
+    },
+    {
+      "screen": "SCR-034",
+      "fidelity": "high",
+      "scenario": "authorized"
+    },
+    {
+      "screen": "SCR-034",
+      "fidelity": "high",
+      "scenario": "duplicate"
+    },
+    {
+      "screen": "SCR-034",
+      "fidelity": "high",
+      "scenario": "distinct"
+    },
+    {
+      "screen": "SCR-034",
+      "fidelity": "high",
+      "scenario": "unknown"
+    },
+    {
+      "screen": "SCR-035",
+      "fidelity": "high",
+      "scenario": "complete"
+    },
+    {
+      "screen": "SCR-035",
+      "fidelity": "high",
+      "scenario": "partial"
+    },
+    {
+      "screen": "SCR-035",
+      "fidelity": "high",
+      "scenario": "authorized"
+    },
+    {
+      "screen": "SCR-035",
+      "fidelity": "high",
+      "scenario": "query-error"
+    },
+    {
+      "screen": "SCR-036",
+      "fidelity": "high",
+      "scenario": "complete"
+    },
+    {
+      "screen": "SCR-036",
+      "fidelity": "high",
+      "scenario": "partial"
+    },
+    {
+      "screen": "SCR-036",
+      "fidelity": "high",
+      "scenario": "authorized"
+    },
+    {
+      "screen": "SCR-036",
+      "fidelity": "high",
+      "scenario": "duplicate"
+    },
+    {
+      "screen": "SCR-037",
+      "fidelity": "high",
+      "scenario": "authorized"
+    },
+    {
+      "screen": "SCR-037",
+      "fidelity": "high",
+      "scenario": "last-quota"
+    },
+    {
+      "screen": "SCR-037",
+      "fidelity": "high",
+      "scenario": "restore"
+    },
+    {
+      "screen": "SCR-037",
+      "fidelity": "high",
+      "scenario": "retired"
+    },
+    {
+      "screen": "SCR-015",
+      "fidelity": "low",
+      "scenario": "received"
+    },
+    {
+      "screen": "SCR-015",
+      "fidelity": "low",
+      "scenario": "carrier-only"
+    },
+    {
+      "screen": "SCR-016",
+      "fidelity": "low",
+      "scenario": "budget"
+    },
+    {
+      "screen": "SCR-016",
+      "fidelity": "low",
+      "scenario": "uncollected"
+    },
+    {
+      "screen": "SCR-016",
+      "fidelity": "low",
+      "scenario": "unknown"
+    },
+    {
+      "screen": "SCR-017",
+      "fidelity": "low",
+      "scenario": "contradiction"
+    },
+    {
+      "screen": "SCR-017",
+      "fidelity": "low",
+      "scenario": "authorized"
+    },
+    {
+      "screen": "SCR-017",
+      "fidelity": "low",
+      "scenario": "duplicate"
+    },
+    {
+      "screen": "SCR-018",
+      "fidelity": "low",
+      "scenario": "assigned"
+    },
+    {
+      "screen": "SCR-018",
+      "fidelity": "low",
+      "scenario": "no-receiver"
+    },
+    {
+      "screen": "SCR-019",
+      "fidelity": "low",
+      "scenario": "incomplete"
+    },
+    {
+      "screen": "SCR-019",
+      "fidelity": "low",
+      "scenario": "shared-contact"
+    },
+    {
+      "screen": "SCR-019",
+      "fidelity": "low",
+      "scenario": "retry"
+    },
+    {
+      "screen": "SCR-019",
+      "fidelity": "low",
+      "scenario": "no-receiver"
+    },
+    {
+      "screen": "SCR-020",
+      "fidelity": "low",
+      "scenario": "ready"
+    },
+    {
+      "screen": "SCR-020",
+      "fidelity": "low",
+      "scenario": "may-left"
+    },
+    {
+      "screen": "SCR-020",
+      "fidelity": "low",
+      "scenario": "revoked"
+    },
+    {
+      "screen": "SCR-021",
+      "fidelity": "low",
+      "scenario": "routine"
+    },
+    {
+      "screen": "SCR-021",
+      "fidelity": "low",
+      "scenario": "sensitive"
+    },
+    {
+      "screen": "SCR-021",
+      "fidelity": "low",
+      "scenario": "stale"
+    },
+    {
+      "screen": "SCR-022",
+      "fidelity": "low",
+      "scenario": "pack"
+    },
+    {
+      "screen": "SCR-022",
+      "fidelity": "low",
+      "scenario": "handoff"
+    },
+    {
+      "screen": "SCR-022",
+      "fidelity": "low",
+      "scenario": "shortage"
+    },
+    {
+      "screen": "SCR-022",
+      "fidelity": "low",
+      "scenario": "may-left"
+    },
+    {
+      "screen": "SCR-023",
+      "fidelity": "low",
+      "scenario": "cash"
+    },
+    {
+      "screen": "SCR-023",
+      "fidelity": "low",
+      "scenario": "last-unit"
+    },
+    {
+      "screen": "SCR-023",
+      "fidelity": "low",
+      "scenario": "unknown"
+    },
+    {
+      "screen": "SCR-024",
+      "fidelity": "low",
+      "scenario": "authorized"
+    },
+    {
+      "screen": "SCR-024",
+      "fidelity": "low",
+      "scenario": "after"
+    },
+    {
+      "screen": "SCR-024",
+      "fidelity": "low",
+      "scenario": "may-left"
+    },
+    {
+      "screen": "SCR-031",
+      "fidelity": "low",
+      "scenario": "authorized"
+    },
+    {
+      "screen": "SCR-031",
+      "fidelity": "low",
+      "scenario": "policy-missing"
+    },
+    {
+      "screen": "SCR-031",
+      "fidelity": "low",
+      "scenario": "damaged"
+    },
+    {
+      "screen": "SCR-032",
+      "fidelity": "low",
+      "scenario": "authorized"
+    },
+    {
+      "screen": "SCR-032",
+      "fidelity": "low",
+      "scenario": "over-budget"
+    },
+    {
+      "screen": "SCR-032",
+      "fidelity": "low",
+      "scenario": "same-person"
+    },
+    {
+      "screen": "SCR-032",
+      "fidelity": "low",
+      "scenario": "uncollected"
+    },
+    {
+      "screen": "SCR-032",
+      "fidelity": "low",
+      "scenario": "unknown"
+    },
+    {
+      "screen": "SCR-033",
+      "fidelity": "low",
+      "scenario": "authorized"
+    },
+    {
+      "screen": "SCR-033",
+      "fidelity": "low",
+      "scenario": "source-confirmed"
+    },
+    {
+      "screen": "SCR-033",
+      "fidelity": "low",
+      "scenario": "revoked"
+    },
+    {
+      "screen": "SCR-034",
+      "fidelity": "low",
+      "scenario": "authorized"
+    },
+    {
+      "screen": "SCR-034",
+      "fidelity": "low",
+      "scenario": "duplicate"
+    },
+    {
+      "screen": "SCR-034",
+      "fidelity": "low",
+      "scenario": "distinct"
+    },
+    {
+      "screen": "SCR-034",
+      "fidelity": "low",
+      "scenario": "unknown"
+    },
+    {
+      "screen": "SCR-035",
+      "fidelity": "low",
+      "scenario": "complete"
+    },
+    {
+      "screen": "SCR-035",
+      "fidelity": "low",
+      "scenario": "partial"
+    },
+    {
+      "screen": "SCR-035",
+      "fidelity": "low",
+      "scenario": "authorized"
+    },
+    {
+      "screen": "SCR-035",
+      "fidelity": "low",
+      "scenario": "query-error"
+    },
+    {
+      "screen": "SCR-036",
+      "fidelity": "low",
+      "scenario": "complete"
+    },
+    {
+      "screen": "SCR-036",
+      "fidelity": "low",
+      "scenario": "partial"
+    },
+    {
+      "screen": "SCR-036",
+      "fidelity": "low",
+      "scenario": "authorized"
+    },
+    {
+      "screen": "SCR-036",
+      "fidelity": "low",
+      "scenario": "duplicate"
+    },
+    {
+      "screen": "SCR-037",
+      "fidelity": "low",
+      "scenario": "authorized"
+    },
+    {
+      "screen": "SCR-037",
+      "fidelity": "low",
+      "scenario": "last-quota"
+    },
+    {
+      "screen": "SCR-037",
+      "fidelity": "low",
+      "scenario": "restore"
+    },
+    {
+      "screen": "SCR-037",
+      "fidelity": "low",
+      "scenario": "retired"
+    }
+  ],
+  "functional": [
+    "Queue search and creator/assignee stay distinct",
+    "Request incomplete and shared contact do not create order/autolink",
+    "Warehouse order masks all financial fields and cannot confirm/edit",
+    "Order preview does not change state/reserve/capture",
+    "Edit is a native drawer with before/after/reason and stale gate",
+    "Packing wrong variant blocks; packing alone is not physical handoff",
+    "POS cash250 tender300 change50 applied250; shortage and ACKunknown retain intent",
+    "Cancel is C-denied by default; Given preview only releases R and no automatic refund",
+    "Return warehouse view has no money proposal/approval; carrier is not receipt",
+    "Refund request validates and remains proposal only",
+    "Dispute keeps customer and carrier sources; Sales cannot conclude without C",
+    "Manager eligibility preview is not receipt/restock/refund",
+    "Refund budget200 bounds and separate approval/execution",
+    "Refund mock preserves intent and confirmed/unknown P",
+    "COD economic receipt350 fee25 net325, no double gross+net",
+    "Promo400 less15% cap50 gives350 preview and no quota consumption",
+    "Report full/partial as-of and channel recalculate from canonical fixture",
+    "Report Sales Given scope is POS only, no full-shop totals or export",
+    "Drilldown retains metric/filter/asof and distinct economic grain",
+    "Promo contribution drilldown excludes POS non-coupon lines",
+    "Unknown actor/revoked deep links safe deny without order/financial rows",
+    "Native confirmation Tab/ShiftTab/Escape stay within dialog and return focus"
+  ],
+  "hub": [
+    {
+      "width": 320,
+      "screen_count": 44,
+      "staff_POS_low_high": true
+    },
+    {
+      "width": 390,
+      "screen_count": 44,
+      "staff_POS_low_high": true
+    },
+    {
+      "width": 768,
+      "screen_count": 44,
+      "staff_POS_low_high": true
+    },
+    {
+      "width": 1440,
+      "screen_count": 44,
+      "staff_POS_low_high": true
+    },
+    {
+      "screen": "SCR-001",
+      "view": "customer-discovery",
+      "local_route_opened": true
+    },
+    {
+      "screen": "SCR-002",
+      "view": "customer-discovery",
+      "local_route_opened": true
+    },
+    {
+      "screen": "SCR-003",
+      "view": "customer-discovery",
+      "local_route_opened": true
+    },
+    {
+      "screen": "SCR-004",
+      "view": "customer-purchase",
+      "local_route_opened": true
+    },
+    {
+      "screen": "SCR-005",
+      "view": "customer-purchase",
+      "local_route_opened": true
+    },
+    {
+      "screen": "SCR-006",
+      "view": "customer-purchase",
+      "local_route_opened": true
+    },
+    {
+      "screen": "SCR-007",
+      "view": "customer-purchase",
+      "local_route_opened": true
+    },
+    {
+      "screen": "SCR-008",
+      "view": "customer-discovery",
+      "local_route_opened": true
+    },
+    {
+      "screen": "SCR-009",
+      "view": "customer-discovery",
+      "local_route_opened": true
+    },
+    {
+      "screen": "SCR-010",
+      "view": "customer-discovery",
+      "local_route_opened": true
+    },
+    {
+      "screen": "SCR-011",
+      "view": "customer-purchase",
+      "local_route_opened": true
+    },
+    {
+      "screen": "SCR-012",
+      "view": "customer-purchase",
+      "local_route_opened": true
+    },
+    {
+      "screen": "SCR-013",
+      "view": "customer-purchase",
+      "local_route_opened": true
+    },
+    {
+      "screen": "SCR-014",
+      "view": "customer-purchase",
+      "local_route_opened": true
+    },
+    {
+      "screen": "SCR-015",
+      "view": "customer-purchase",
+      "local_route_opened": true
+    },
+    {
+      "screen": "SCR-015",
+      "view": "admin-operations",
+      "local_route_opened": true
+    },
+    {
+      "screen": "SCR-016",
+      "view": "customer-purchase",
+      "local_route_opened": true
+    },
+    {
+      "screen": "SCR-016",
+      "view": "admin-operations",
+      "local_route_opened": true
+    },
+    {
+      "screen": "SCR-017",
+      "view": "customer-purchase",
+      "local_route_opened": true
+    },
+    {
+      "screen": "SCR-017",
+      "view": "admin-operations",
+      "local_route_opened": true
+    },
+    {
+      "screen": "SCR-018",
+      "view": "admin-operations",
+      "local_route_opened": true
+    },
+    {
+      "screen": "SCR-019",
+      "view": "admin-operations",
+      "local_route_opened": true
+    },
+    {
+      "screen": "SCR-020",
+      "view": "admin-operations",
+      "local_route_opened": true
+    },
+    {
+      "screen": "SCR-021",
+      "view": "admin-operations",
+      "local_route_opened": true
+    },
+    {
+      "screen": "SCR-022",
+      "view": "admin-operations",
+      "local_route_opened": true
+    },
+    {
+      "screen": "SCR-023",
+      "view": "admin-operations",
+      "local_route_opened": true
+    },
+    {
+      "screen": "SCR-024",
+      "view": "admin-operations",
+      "local_route_opened": true
+    },
+    {
+      "screen": "SCR-025",
+      "view": "admin-data",
+      "local_route_opened": true
+    },
+    {
+      "screen": "SCR-026",
+      "view": "admin-data",
+      "local_route_opened": true
+    },
+    {
+      "screen": "SCR-027",
+      "view": "admin-data",
+      "local_route_opened": true
+    },
+    {
+      "screen": "SCR-028",
+      "view": "admin-data",
+      "local_route_opened": true
+    },
+    {
+      "screen": "SCR-029",
+      "view": "admin-data",
+      "local_route_opened": true
+    },
+    {
+      "screen": "SCR-030",
+      "view": "admin-data",
+      "local_route_opened": true
+    },
+    {
+      "screen": "SCR-031",
+      "view": "admin-operations",
+      "local_route_opened": true
+    },
+    {
+      "screen": "SCR-032",
+      "view": "admin-operations",
+      "local_route_opened": true
+    },
+    {
+      "screen": "SCR-033",
+      "view": "admin-operations",
+      "local_route_opened": true
+    },
+    {
+      "screen": "SCR-034",
+      "view": "admin-operations",
+      "local_route_opened": true
+    },
+    {
+      "screen": "SCR-035",
+      "view": "admin-operations",
+      "local_route_opened": true
+    },
+    {
+      "screen": "SCR-036",
+      "view": "admin-operations",
+      "local_route_opened": true
+    },
+    {
+      "screen": "SCR-037",
+      "view": "admin-operations",
+      "local_route_opened": true
+    },
+    {
+      "screen": "SCR-038",
+      "view": "admin-data",
+      "local_route_opened": true
+    },
+    {
+      "screen": "SCR-039",
+      "view": "admin-data",
+      "local_route_opened": true
+    },
+    {
+      "screen": "SCR-040",
+      "view": "admin-data",
+      "local_route_opened": true
+    },
+    {
+      "screen": "SCR-041",
+      "view": "admin-data",
+      "local_route_opened": true
+    },
+    {
+      "screen": "SCR-042",
+      "view": "customer-purchase",
+      "local_route_opened": true
+    },
+    {
+      "screen": "SCR-043",
+      "view": "customer-purchase",
+      "local_route_opened": true
+    },
+    {
+      "screen": "SCR-044",
+      "view": "customer-purchase",
+      "local_route_opened": true
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "designs/mockups/admin-operations/previews/SCR-015-390.png",
+      "sha256": "88d423543955b573383adf953eea25544d4c1e0f161d5157e72722b1b5ba65a6"
+    },
+    {
+      "path": "designs/mockups/admin-operations/previews/SCR-015-768.png",
+      "sha256": "5b3cf96b366f585379c70992f78a30790a9683ca8013cecb3e97d363e021eff0"
+    },
+    {
+      "path": "designs/mockups/admin-operations/previews/SCR-015-1440.png",
+      "sha256": "a4c5033c6374ae945ea81f3d98877f802ddf0b16b3137d76455abfcb2e7851bc"
+    },
+    {
+      "path": "designs/mockups/admin-operations/previews/SCR-016-390.png",
+      "sha256": "a1080fdaeb3dbee831f0bdf9458107207eb77321522bf55901791eaed79bb50e"
+    },
+    {
+      "path": "designs/mockups/admin-operations/previews/SCR-016-768.png",
+      "sha256": "2654d6cfd2ea8d9f12ee7ce53507a2b811cfd24a91751d9ac7b90b7aaeebf820"
+    },
+    {
+      "path": "designs/mockups/admin-operations/previews/SCR-016-1440.png",
+      "sha256": "ee16c41e3ae02fcf8d29e6fd8cc65222bec00271a83579a1ca58e84ab146fd6f"
+    },
+    {
+      "path": "designs/mockups/admin-operations/previews/SCR-017-390.png",
+      "sha256": "0d337d6b07147823c7e782ae87055ceb6d55e23f893f8223686c29fd70fa304e"
+    },
+    {
+      "path": "designs/mockups/admin-operations/previews/SCR-017-768.png",
+      "sha256": "15b7d85e0878c62033d70d3a6a221ffb185158787e2bcb420e35a083cefdcda0"
+    },
+    {
+      "path": "designs/mockups/admin-operations/previews/SCR-017-1440.png",
+      "sha256": "fc4057d1e51cbb77e5b0ec509d709e4b3def256ce9212ee76e5e2c0b6a08e633"
+    },
+    {
+      "path": "designs/mockups/admin-operations/previews/SCR-018-390.png",
+      "sha256": "b3d1a388da25e7b569de9c24e615f4cbb43bd42ae0e3ca365a215b1289ee1779"
+    },
+    {
+      "path": "designs/mockups/admin-operations/previews/SCR-018-768.png",
+      "sha256": "7b320482400adb07b6dc1c2697883b0ab57d66f953e4328b6329cb318e722f2d"
+    },
+    {
+      "path": "designs/mockups/admin-operations/previews/SCR-018-1440.png",
+      "sha256": "d02ec0af6b5386c0812ac3e84a0620de96c870615c70cbf3361e3570c932af18"
+    },
+    {
+      "path": "designs/mockups/admin-operations/previews/SCR-019-390.png",
+      "sha256": "a9aaeeaf5eb63d997ab9975bd561dae2b6d5568e0d86a9092f730b680a291b88"
+    },
+    {
+      "path": "designs/mockups/admin-operations/previews/SCR-019-768.png",
+      "sha256": "ff6156bd268fbb554cc5e20cb402c701125abf945abdd4e8360dfa59f0b128c2"
+    },
+    {
+      "path": "designs/mockups/admin-operations/previews/SCR-019-1440.png",
+      "sha256": "8b0043f420f6db02df7004e0ca3738debecbdfda2e4b668e8f5cfad148717dad"
+    },
+    {
+      "path": "designs/mockups/admin-operations/previews/SCR-020-390.png",
+      "sha256": "9c344daf6887b6f1daeca60641a81490d437692533e317428c5e213cb1d83ea4"
+    },
+    {
+      "path": "designs/mockups/admin-operations/previews/SCR-020-768.png",
+      "sha256": "dc63fb57afb8220203581fcb4d9895c68884de96979676894349412dc3df11a1"
+    },
+    {
+      "path": "designs/mockups/admin-operations/previews/SCR-020-1440.png",
+      "sha256": "4b0281560abbf3739968ce3fd86395e1031c1fc45bc090fa1b25ba3a9b5f9094"
+    },
+    {
+      "path": "designs/mockups/admin-operations/previews/SCR-021-390.png",
+      "sha256": "1d1eea6e2027a28d941f4eea3523ac39f6b4a3f606cc5dc0e6b99c8474448651"
+    },
+    {
+      "path": "designs/mockups/admin-operations/previews/SCR-021-768.png",
+      "sha256": "8ea111cd902ad8370d7bd9d84fc64b04c5b7f81899f0905137f62da246c5dcbf"
+    },
+    {
+      "path": "designs/mockups/admin-operations/previews/SCR-021-1440.png",
+      "sha256": "a59c3a812536fbea648f27742fa8eeccc5a762273a8577b011d8395a84a163c6"
+    },
+    {
+      "path": "designs/mockups/admin-operations/previews/SCR-022-390.png",
+      "sha256": "d5d86959523927bb8393d667de8090569fb28316e7532c283a1c130777cc9825"
+    },
+    {
+      "path": "designs/mockups/admin-operations/previews/SCR-022-768.png",
+      "sha256": "d9ba9d3b4b628f66298d52cf16c25773d9bcf11ebe92ca9f97d704380fe0568e"
+    },
+    {
+      "path": "designs/mockups/admin-operations/previews/SCR-022-1440.png",
+      "sha256": "129b73cf67ac9bcbde2558a4674dabce530084e25b4820bd09160bb077c1bdfd"
+    },
+    {
+      "path": "designs/mockups/admin-operations/previews/SCR-023-390.png",
+      "sha256": "6257f3aa96d26dcae6f851b4a88a7c176f4b5e2730c08f88d6f46f0e84b4d77a"
+    },
+    {
+      "path": "designs/mockups/admin-operations/previews/SCR-023-768.png",
+      "sha256": "7121a4a4238bfaa9d91af3e00e0418e2f44944561700e82b9a23b4dfce73ca2c"
+    },
+    {
+      "path": "designs/mockups/admin-operations/previews/SCR-023-1440.png",
+      "sha256": "965747e39b9b66c00c4cf82687bd70f123b9b1ae7bf729254b1914f0d41e74f4"
+    },
+    {
+      "path": "designs/mockups/admin-operations/previews/SCR-024-390.png",
+      "sha256": "2b1faa2b0cf31fe1dab25547edd44368b9175a4871d025efa5f3aa3cd130448f"
+    },
+    {
+      "path": "designs/mockups/admin-operations/previews/SCR-024-768.png",
+      "sha256": "83c09cc8ad670183aacd80b9e076b31dbd29e2f97a26c3d1da589676c8824865"
+    },
+    {
+      "path": "designs/mockups/admin-operations/previews/SCR-024-1440.png",
+      "sha256": "bd855bafe0a9071acf59e7dda989f124d743d8bb220bdcf52c27780b4b8d337c"
+    },
+    {
+      "path": "designs/mockups/admin-operations/previews/SCR-031-390.png",
+      "sha256": "020bed3d1b663d3452c74f14cd1dc3fe3e3af0177eff43aba884ab6e7f5d5ec6"
+    },
+    {
+      "path": "designs/mockups/admin-operations/previews/SCR-031-768.png",
+      "sha256": "c509010e8f2e7a512fdf1aacd657910f71f7f80074867c8493a2344f0cb413ea"
+    },
+    {
+      "path": "designs/mockups/admin-operations/previews/SCR-031-1440.png",
+      "sha256": "bd787cceb22d06b0facf5bab9f403b7fddde9b0b3df617a3390655e14239ea7c"
+    },
+    {
+      "path": "designs/mockups/admin-operations/previews/SCR-032-390.png",
+      "sha256": "118cb1f69c5a952a16d114d682867cf501d66004aa4129a542f4a50937ee4427"
+    },
+    {
+      "path": "designs/mockups/admin-operations/previews/SCR-032-768.png",
+      "sha256": "ffaa102ec262b8c13a62b9ad2f0a5108f76092c3f63e64e7672896ce586f65f2"
+    },
+    {
+      "path": "designs/mockups/admin-operations/previews/SCR-032-1440.png",
+      "sha256": "c650f12d52fef3fb2b740ef4d5df89cb165b2b9ad21afae6eb47f3028ecae19d"
+    },
+    {
+      "path": "designs/mockups/admin-operations/previews/SCR-033-390.png",
+      "sha256": "84e94814357ee4214ea49da19dfc7f1ea074fd155141e090b304e85489f98cc1"
+    },
+    {
+      "path": "designs/mockups/admin-operations/previews/SCR-033-768.png",
+      "sha256": "378837d9ca0d2a44816ac18aa570ddc1958c824816a69eb2db44604657baf68e"
+    },
+    {
+      "path": "designs/mockups/admin-operations/previews/SCR-033-1440.png",
+      "sha256": "f7a125f530c06b7f9554c96da0f365db0f1d7ad1adb118a65ab3abdd14b9f53c"
+    },
+    {
+      "path": "designs/mockups/admin-operations/previews/SCR-034-390.png",
+      "sha256": "d7dbb29f297dc5add43556643e203ff9b22889d8d4f5fe36bd6fb306817058f0"
+    },
+    {
+      "path": "designs/mockups/admin-operations/previews/SCR-034-768.png",
+      "sha256": "eda2306e4eef8204dfac69e5ea5dce4df70b1ded67ccb7515548fddb0260bec5"
+    },
+    {
+      "path": "designs/mockups/admin-operations/previews/SCR-034-1440.png",
+      "sha256": "c096eb5a8186f36049912c2e77d8b0f326d19e49ad20bfc9f02424a188cc1163"
+    },
+    {
+      "path": "designs/mockups/admin-operations/previews/SCR-035-390.png",
+      "sha256": "8bdb8a6a2d86d594bce9c45930ee11f69f18ba3c39868a0cb527d4ffe30fefa8"
+    },
+    {
+      "path": "designs/mockups/admin-operations/previews/SCR-035-768.png",
+      "sha256": "ce0f747d75174246b239bfc838f8b3c130bedb96e2adcd3e22010590a21629df"
+    },
+    {
+      "path": "designs/mockups/admin-operations/previews/SCR-035-1440.png",
+      "sha256": "89894616dca62312acbcff1721551aab5e7bb109b145b5c98f955e1eb9307ce7"
+    },
+    {
+      "path": "designs/mockups/admin-operations/previews/SCR-036-390.png",
+      "sha256": "9a4f967ed7acb8f618442dfa636f4f62627bd36e8070bd33d8328b50992ebeb1"
+    },
+    {
+      "path": "designs/mockups/admin-operations/previews/SCR-036-768.png",
+      "sha256": "6e0fc8e116f88ea7e027f4dffa07ffffff651aa662b33711ba0677ac34104516"
+    },
+    {
+      "path": "designs/mockups/admin-operations/previews/SCR-036-1440.png",
+      "sha256": "de2ce075e555ecd0e156979de41be872f30a8a88987c9d143e87230c736ab18b"
+    },
+    {
+      "path": "designs/mockups/admin-operations/previews/SCR-037-390.png",
+      "sha256": "6da6d6af7c8f1c1277b338b48fca27070e74338975846d7138c78a47ccf7aad6"
+    },
+    {
+      "path": "designs/mockups/admin-operations/previews/SCR-037-768.png",
+      "sha256": "d62847e81976bce22deed225c2545b33de7f8d3626fa73881fe174e171246d77"
+    },
+    {
+      "path": "designs/mockups/admin-operations/previews/SCR-037-1440.png",
+      "sha256": "1f325470389f30b13cdb89fc1d716467454f265d96c9df3cd919972d0ae94717"
+    },
+    {
+      "path": "designs/wireframes/admin-operations/previews/SCR-015-390.png",
+      "sha256": "ade2472c887607f55777114e6f733f686fc5dc61320033b2fa5946fd181ad399"
+    },
+    {
+      "path": "designs/wireframes/admin-operations/previews/SCR-015-768.png",
+      "sha256": "40b289b9e4aec99e07ddd3069c107ebfa0f8e7cb55b611ef75116e11e8ab91bd"
+    },
+    {
+      "path": "designs/wireframes/admin-operations/previews/SCR-015-1440.png",
+      "sha256": "4440619f867b31b40452a77089efd34fd0e8e0aeeb2a242c9599f83a1e77dfb4"
+    },
+    {
+      "path": "designs/wireframes/admin-operations/previews/SCR-016-390.png",
+      "sha256": "e422a3b15d9e359391a8a99973c8647f718120ea0b61fa3bec33b7949ac3fdbd"
+    },
+    {
+      "path": "designs/wireframes/admin-operations/previews/SCR-016-768.png",
+      "sha256": "fa5b276eaed641ec05bcbb2ce0f09330465d1e8c3c924250c05844073c19dff0"
+    },
+    {
+      "path": "designs/wireframes/admin-operations/previews/SCR-016-1440.png",
+      "sha256": "25a184377cb4b01541150604436aff7cf77c43138feb6a42ed97a0e53a89f3ed"
+    },
+    {
+      "path": "designs/wireframes/admin-operations/previews/SCR-017-390.png",
+      "sha256": "8e1c5cda4a99a56ae8042dcd93a124b7794545b2382c68baa1875075e08763cb"
+    },
+    {
+      "path": "designs/wireframes/admin-operations/previews/SCR-017-768.png",
+      "sha256": "985ab5be282f466e6c576cc5d244581094b3c57be2e5fef63b1f6b4b548d200b"
+    },
+    {
+      "path": "designs/wireframes/admin-operations/previews/SCR-017-1440.png",
+      "sha256": "faf663d034eab7e7d7a0f1da55891a18a16258b2af221f43a818c116c842088e"
+    },
+    {
+      "path": "designs/wireframes/admin-operations/previews/SCR-018-390.png",
+      "sha256": "5418013158469f67e8978fcc3fd1ad6b2f1adb2c7ce48251945bb4d60935eaae"
+    },
+    {
+      "path": "designs/wireframes/admin-operations/previews/SCR-018-768.png",
+      "sha256": "b840f278b97123149d924795618d2aee4c3ca54b73f2ed375d47519087e17e55"
+    },
+    {
+      "path": "designs/wireframes/admin-operations/previews/SCR-018-1440.png",
+      "sha256": "cf246ac1753d3fd84bc124f2707d6a4fc6a15cfde1b810d3a6b1847c5b3ca455"
+    },
+    {
+      "path": "designs/wireframes/admin-operations/previews/SCR-019-390.png",
+      "sha256": "8e5eea92d00467261837943ca8d9c07be8820631ff1e55173f43e10b125e0f78"
+    },
+    {
+      "path": "designs/wireframes/admin-operations/previews/SCR-019-768.png",
+      "sha256": "e15bd74c0607094bb8150ec07708613c63e660201b81ecfbe11117e0a77d912d"
+    },
+    {
+      "path": "designs/wireframes/admin-operations/previews/SCR-019-1440.png",
+      "sha256": "305883dd293430864502553829284b051c533cb9f41e3f27701cfd9873b26952"
+    },
+    {
+      "path": "designs/wireframes/admin-operations/previews/SCR-020-390.png",
+      "sha256": "c3d47bc7b7b5cd6ae56af082f684d51956a027ff556eeefbf2924b5057b45208"
+    },
+    {
+      "path": "designs/wireframes/admin-operations/previews/SCR-020-768.png",
+      "sha256": "b847bfd0c07e6371dc699a891f0e94a0fe3fb728b66421987345cd0886b8223a"
+    },
+    {
+      "path": "designs/wireframes/admin-operations/previews/SCR-020-1440.png",
+      "sha256": "05a9b99897f45e0dda91c077a8b9cec4aeaface6602e4f33540ef7ade932e15f"
+    },
+    {
+      "path": "designs/wireframes/admin-operations/previews/SCR-021-390.png",
+      "sha256": "91759972d42420a051d892553f44ced6211fda36cc9433dd084d2de053fd70c5"
+    },
+    {
+      "path": "designs/wireframes/admin-operations/previews/SCR-021-768.png",
+      "sha256": "1bdda57380c6301d13265213796a29be887665e97640fc296c6e1994d2977e48"
+    },
+    {
+      "path": "designs/wireframes/admin-operations/previews/SCR-021-1440.png",
+      "sha256": "1efe6d87f56848373a673a2fae7387f71981c3ea28c0c8d0d57bdcc9dc23edba"
+    },
+    {
+      "path": "designs/wireframes/admin-operations/previews/SCR-022-390.png",
+      "sha256": "609dfe64c4d199947dabe99d4a4bdecfa5b9e21f579dc6d2bb601b95ffbe96e1"
+    },
+    {
+      "path": "designs/wireframes/admin-operations/previews/SCR-022-768.png",
+      "sha256": "b1b5dfded454b6984e460838c4090b50100b0ace9c1b42dd353e7a5d17a239eb"
+    },
+    {
+      "path": "designs/wireframes/admin-operations/previews/SCR-022-1440.png",
+      "sha256": "975ad565e288d7c423e581292081b570d6479cf8b310801c276d9100f3ba8352"
+    },
+    {
+      "path": "designs/wireframes/admin-operations/previews/SCR-023-390.png",
+      "sha256": "00346fa2f8f4100d770a3e305364c9baf2236d8ece61f601c20c664a943e2472"
+    },
+    {
+      "path": "designs/wireframes/admin-operations/previews/SCR-023-768.png",
+      "sha256": "0a46ee9f7e96635cadc111ca17675ebfbb06a2bb548db4b49bce6543a89e2e0d"
+    },
+    {
+      "path": "designs/wireframes/admin-operations/previews/SCR-023-1440.png",
+      "sha256": "1039056225869a6f6ee6a087cd030bde55121b7ad4589b470613cc82f2646b33"
+    },
+    {
+      "path": "designs/wireframes/admin-operations/previews/SCR-024-390.png",
+      "sha256": "dd3b48107c4e40cee7a0ba155bfd291d94c95bac8532987f4d3a8875985c3cc0"
+    },
+    {
+      "path": "designs/wireframes/admin-operations/previews/SCR-024-768.png",
+      "sha256": "f8330a6be4afe32e1d7cc78d81919dd0388b5ae52271bc9e45856d6c5d0488f9"
+    },
+    {
+      "path": "designs/wireframes/admin-operations/previews/SCR-024-1440.png",
+      "sha256": "22a5f4d97cdc24fe675a1b557fcc55ccd9b9dc896ed286e5e69b3483784a037a"
+    },
+    {
+      "path": "designs/wireframes/admin-operations/previews/SCR-031-390.png",
+      "sha256": "1b6bb3046224e4d3aab9d1f87251d0d2712e42927fc4e8144582ed5a4614473d"
+    },
+    {
+      "path": "designs/wireframes/admin-operations/previews/SCR-031-768.png",
+      "sha256": "37622be672f32404ce0d5df67efaa59ec2e8846ea16e8f7704624e198348df1a"
+    },
+    {
+      "path": "designs/wireframes/admin-operations/previews/SCR-031-1440.png",
+      "sha256": "c722386ab84964b82cfa64c7475693fe63b29abb956418c34c16dd90741b0f76"
+    },
+    {
+      "path": "designs/wireframes/admin-operations/previews/SCR-032-390.png",
+      "sha256": "44398b8c93be0a939553bcc711a29d000230cdfed9ec3c5acc967f9eafe86ccf"
+    },
+    {
+      "path": "designs/wireframes/admin-operations/previews/SCR-032-768.png",
+      "sha256": "53fa4ea0505a3c452754e07f0f102938f519de3dd2945b25c3a003d3b53e1408"
+    },
+    {
+      "path": "designs/wireframes/admin-operations/previews/SCR-032-1440.png",
+      "sha256": "08646f9fe94f5094ad7084b67af3a47ec17a3fa967bcffe6f85a7d396fc78958"
+    },
+    {
+      "path": "designs/wireframes/admin-operations/previews/SCR-033-390.png",
+      "sha256": "d9bbfd2a35e3786ebcd2954492f6bf511d33376412730d5a2842981b29534eab"
+    },
+    {
+      "path": "designs/wireframes/admin-operations/previews/SCR-033-768.png",
+      "sha256": "95cd72da07e2f7ef3d6a6e1fc0bafad0ad656780146902b93f3c50917c5619b0"
+    },
+    {
+      "path": "designs/wireframes/admin-operations/previews/SCR-033-1440.png",
+      "sha256": "6d5e7c07d34044f5303543d04a69cf85c9284931d2e73f53bc5e559ba8c49499"
+    },
+    {
+      "path": "designs/wireframes/admin-operations/previews/SCR-034-390.png",
+      "sha256": "0fb069141c639de2b1516584f60051b102af937ee6e719359a115fbce6556ac5"
+    },
+    {
+      "path": "designs/wireframes/admin-operations/previews/SCR-034-768.png",
+      "sha256": "d40c4b4bb6a5dc7d88d0d7b1808646e034e727ad84154672cd0e48e7eab59d23"
+    },
+    {
+      "path": "designs/wireframes/admin-operations/previews/SCR-034-1440.png",
+      "sha256": "1714ae8425a300e08062922f7666c83a4b0e21ee0498694346bea805093ccd51"
+    },
+    {
+      "path": "designs/wireframes/admin-operations/previews/SCR-035-390.png",
+      "sha256": "6c0eb3b2fb68425c3c97176e71821d6f99c3ed5900bbb646461f7ebac9327de1"
+    },
+    {
+      "path": "designs/wireframes/admin-operations/previews/SCR-035-768.png",
+      "sha256": "db220d3984dc753a7b8e5191d04163049c28c6ec6376abfb85f2ff8eb613576a"
+    },
+    {
+      "path": "designs/wireframes/admin-operations/previews/SCR-035-1440.png",
+      "sha256": "352d018e7173c0f1611505d2568c86ab995e3739aef727d1f4b599e0eadd732d"
+    },
+    {
+      "path": "designs/wireframes/admin-operations/previews/SCR-036-390.png",
+      "sha256": "faac06018b252203be6fd680889e6565706092cd695622c6a1f394c6e8afc367"
+    },
+    {
+      "path": "designs/wireframes/admin-operations/previews/SCR-036-768.png",
+      "sha256": "8c8e47ecf39526adc5b4e55a3df134f43b11cdd23dfe1067981fb0841fcc1428"
+    },
+    {
+      "path": "designs/wireframes/admin-operations/previews/SCR-036-1440.png",
+      "sha256": "accb9be4e128f9f8de0cae5fb889406dcada96684d6766421cef730cbeac8d02"
+    },
+    {
+      "path": "designs/wireframes/admin-operations/previews/SCR-037-390.png",
+      "sha256": "ac56c20084d7eb5ddb0ce54781b5a0a96273fd2ddf9d481b0f174db7c041bd1e"
+    },
+    {
+      "path": "designs/wireframes/admin-operations/previews/SCR-037-768.png",
+      "sha256": "47d25d2465c2bed3a79f1450c7f456cfe2047b0991ec7ba084218c76f03d1ce1"
+    },
+    {
+      "path": "designs/wireframes/admin-operations/previews/SCR-037-1440.png",
+      "sha256": "d99feba8a114875bab8e09a3c1ca50ffdf979e30d213d1adc54ceee9689021a8"
+    },
+    {
+      "path": "designs/mockups/admin-operations/previews/SCR-021-routine.png",
+      "sha256": "e9dfcef13e22aeb671d83faed8f04d035e06b4ac0ae36f10792194e404892d7e"
+    },
+    {
+      "path": "designs/mockups/admin-operations/previews/SCR-023-unknown.png",
+      "sha256": "ae9b96a6db7f7db5c91ba646d1aa2424e4c369d2ffa200f74aa40e7abb8cb8fd"
+    },
+    {
+      "path": "designs/mockups/admin-operations/previews/SCR-032-same-person.png",
+      "sha256": "6a723b7c97a7b3b74fb6e141e61acb55b55cf2f734df490f876bb880e8f2bc33"
+    },
+    {
+      "path": "designs/mockups/admin-operations/previews/SCR-033-source-confirmed.png",
+      "sha256": "16a43517ac86cdfa2a1c84478a09bee6e343d699e8c40b8ac64cec00cf74b4ce"
+    },
+    {
+      "path": "designs/mockups/admin-operations/previews/SCR-035-partial.png",
+      "sha256": "622719670255739ac136cb40945f83e498fbb884eb5c130627db5d0b76eb8bf5"
+    },
+    {
+      "path": "designs/mockups/admin-operations/previews/SCR-024-may-left.png",
+      "sha256": "828a69077913144c39bd9f4decf3ca8c72ad1987f73eef8643a463347030af29"
+    },
+    {
+      "path": "designs/prototypes/previews/index-390.png",
+      "sha256": "9a9a4f42937beaf211c9ea0c3d0b2026f2bb3e5a2866c49b7ce169b52ce2ecff"
+    },
+    {
+      "path": "designs/prototypes/previews/index-1440.png",
+      "sha256": "2e4fa14884c7a37f098ccd6229d547807053f64ef2c985b1e7c23d2c659b6ae8"
+    }
+  ],
+  "source_sha256": {
+    "designs/mockups/admin-operations/index.html": "ace9c57a7b5bde63ea4df71ed9f7ea7bf3111215c518e856b7c399b5398c3881",
+    "designs/mockups/admin-operations/operations.css": "a30dcda04320f9e3f94ac371b0ae4949f31ea1cca8ea4913a228f9b5ee4a168c",
+    "designs/mockups/admin-operations/operations.js": "f39a90c944c71939b5ed741cbc41df7315c1631884fa5fb924225be429b423b8",
+    "designs/mockups/admin-operations/operations-data.js": "b874859fd2c21906723f644b5dbc514a7e50ee3acd1bc0652cf7f81d801e47ea",
+    "designs/wireframes/admin-operations/index.html": "7e28dc7f4a8e86a190c4e2f952226506bdc466c4667de393b94c6dd4d5c9b7ff",
+    "docs/07-ui-ux-design/admin-operations.json": "13e9351cc70b9e0c2949c305f1c672107ee52861787159d17ec69e01eeae515a",
+    "scripts/admin_operations_qa.cjs": "2392b621417cf72f9f0e2ae1b774db525289ca52834f84d54b9a9d701f92a9a2",
+    "designs/mockups/admin-data/admin.css": "6787682053248fd1ed9939ab2b783be7851b99567872004868557a1630c71d7b",
+    "designs/mockups/customer-discovery/prototype.css": "31c524f2868e1104becbb9538d19aac5e683969d29a5e7af9ec2525b78143e74",
+    "designs/mockups/customer-discovery/assets/fashion-triptych.png": "33a0a3814e5016e87c6f72d3e5b32bad760c969862b4e242b95854bb6c8c92b1",
+    "designs/design-system/tokens.css": "e1b116c0d011c41d88122d3d1d22631e27c0aeb0e9863664dd6a34a91bd8f99a",
+    "designs/design-system/assets/logo-reverse.svg": "e794dfa2ff581dcc71878a19f5006146c23c0868fcbb3a1acf55582dd03311d0",
+    "designs/design-system/assets/logo-ink.svg": "3e8fdbcfc27b2a2f06628ffdb62b81e053608385166d2a6e7747555f4a5c63d9",
+    "designs/design-system/assets/fonts/BeVietnamPro-Regular.ttf": "cd1ef6e9d7db28ad5cdb88a65ccbe693870e60d340b791f349d248342b4fe4c3",
+    "designs/design-system/assets/fonts/BeVietnamPro-SemiBold.ttf": "bd8e27eb02720b9d91e59e4f10a90878643219f25ce6a8d9a4f06a8a88d3bb71",
+    "designs/design-system/assets/fonts/Lora-Variable.ttf": "822a6621ccbe8d97d20ac88c1c41f5615c9c2c202eaa75f272cd452aac6475a7",
+    "designs/prototypes/index.html": "8ae276e4bc534ea8987e17fc4b8f5e8ab11ec8363d77b888ffcc0c9db8c4a198",
+    "designs/prototypes/hub.css": "6257aae9b21a22a280efd5c9522cc0f98fbc83f190fcd7acec92cd0e02ffa505",
+    "designs/prototypes/hub.js": "a41e63153508d4461012d6cdbc388f776250c38077adcf40b841b0b023734416",
+    "designs/prototypes/hub-data.js": "0f0159a7a764046760bc5334fafbe93a6c11a9103de34bdbcee69ade01fd0815"
+  },
+  "result": "Passed"
+}

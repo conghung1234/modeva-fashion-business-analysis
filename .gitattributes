@@ -34,3 +34,12 @@ designs/mockups/admin-data/*.css text eol=lf
 designs/mockups/admin-data/*.js text eol=lf
 designs/wireframes/admin-data/*.html text eol=lf
 scripts/admin_data_qa.cjs text eol=lf
+
+designs/mockups/admin-operations/*.html text eol=lf
+designs/mockups/admin-operations/*.css text eol=lf
+designs/mockups/admin-operations/*.js text eol=lf
+designs/wireframes/admin-operations/*.html text eol=lf
+designs/prototypes/*.html text eol=lf
+designs/prototypes/*.css text eol=lf
+designs/prototypes/*.js text eol=lf
+scripts/admin_operations_qa.cjs text eol=lf

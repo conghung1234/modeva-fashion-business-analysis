@@ -56,3 +56,7 @@ Asset AI/font/logo kế thừa [P07-02 credits](../../designs/mockups/customer-d
 ## Cập nhật sau P07-04
 
 Số lượng20 màn/24 Planned ở trên là snapshot phạm vi P07-03. [P07-04](ADMIN_DATA.md) đã thêm10 màn catalogue/kho/identity/grant/audit: hiện30/44 Screen ID có low/high design,14 màn còn Planned; staff-specific views SCR-015/016/017 vẫn cần phần vận hành. API/TC/implementation/Product Test không được nâng trạng thái bởi bản mẫu mới.
+
+## Cập nhật P07-05
+
+[Operations](ADMIN_OPERATIONS.md) hoàn tất14 screen IDs còn lại và3 staff views trong cùng spec. Tổng44/44 low/high Designed-Draft. Xem [UI Review](UI_REVIEW.md) để đọc trace120 AC có lý do thiết kế; không nghiệm thu sản phẩm.
