@@ -1,0 +1,2045 @@
+{
+  "part": "P06-05",
+  "evidence_type": "Simulated",
+  "implementation": "Not Started",
+  "product_test": "Not Run",
+  "operations": [
+    {
+      "id": "API-001",
+      "operationId": "registerCustomer",
+      "method": "post",
+      "path": "/auth/registrations",
+      "summary": "Đăng ký Customer, phản hồi generic202",
+      "actions": [
+        "auth.start"
+      ],
+      "request": "RegisterRequest",
+      "response": "RegistrationAcceptedResponse",
+      "uc": [
+        "UC-001"
+      ],
+      "fr": [
+        "FR-029"
+      ],
+      "ac": [
+        "AC-001",
+        "AC-002",
+        "AC-003"
+      ],
+      "screens": [
+        "SCR-008"
+      ],
+      "collections": [
+        "users",
+        "customers",
+        "auditLogs",
+        "storeConfig"
+      ],
+      "mode": "public",
+      "concurrency": false,
+      "kind": null
+    },
+    {
+      "id": "API-002",
+      "operationId": "startSession",
+      "method": "post",
+      "path": "/auth/session",
+      "summary": "Đăng nhập và đặt cookie phiên8h",
+      "actions": [
+        "auth.start"
+      ],
+      "request": "LoginRequest",
+      "response": "AccountSelfResponse",
+      "uc": [
+        "UC-002"
+      ],
+      "fr": [
+        "FR-029"
+      ],
+      "ac": [
+        "AC-004",
+        "AC-005",
+        "AC-006"
+      ],
+      "screens": [
+        "SCR-009"
+      ],
+      "collections": [
+        "users",
+        "sessions",
+        "auditLogs",
+        "storeConfig"
+      ],
+      "mode": "public",
+      "concurrency": false,
+      "kind": null
+    },
+    {
+      "id": "API-003",
+      "operationId": "endOwnSession",
+      "method": "post",
+      "path": "/auth/session/logout",
+      "summary": "Thu đúng phiên hiện tại, kể cả đã rỗng",
+      "actions": [
+        "auth.end_own_session"
+      ],
+      "request": "EmptyRequest",
+      "response": null,
+      "uc": [
+        "UC-003"
+      ],
+      "fr": [
+        "FR-029"
+      ],
+      "ac": [
+        "AC-007",
+        "AC-008",
+        "AC-009"
+      ],
+      "screens": [
+        "SCR-044"
+      ],
+      "collections": [
+        "users",
+        "sessions",
+        "auditLogs"
+      ],
+      "mode": "own-session-or-empty",
+      "concurrency": false,
+      "kind": null
+    },
+    {
+      "id": "API-004",
+      "operationId": "getOwnAccount",
+      "method": "get",
+      "path": "/me/account",
+      "summary": "Thông tin phiên/account tối thiểu",
+      "actions": [
+        "account.inspect_scope"
+      ],
+      "request": null,
+      "response": "AccountSelfResponse",
+      "uc": [
+        "UC-002",
+        "UC-025"
+      ],
+      "fr": [
+        "FR-029",
+        "FR-030"
+      ],
+      "ac": [
+        "AC-004",
+        "AC-118",
+        "AC-120"
+      ],
+      "screens": [
+        "SCR-009",
+        "SCR-039",
+        "SCR-040"
+      ],
+      "collections": [
+        "users",
+        "sessions"
+      ],
+      "mode": "protected",
+      "concurrency": true,
+      "kind": null
+    },
+    {
+      "id": "API-005",
+      "operationId": "getOwnProfile",
+      "method": "get",
+      "path": "/me/profile",
+      "summary": "Profile/địa chỉ thuộc account",
+      "actions": [
+        "profile.read_scope"
+      ],
+      "request": null,
+      "response": "ProfileViewResponse",
+      "uc": [
+        "UC-004"
+      ],
+      "fr": [
+        "FR-005",
+        "FR-029"
+      ],
+      "ac": [
+        "AC-010",
+        "AC-011",
+        "AC-012"
+      ],
+      "screens": [
+        "SCR-010"
+      ],
+      "collections": [
+        "customers"
+      ],
+      "mode": "protected",
+      "concurrency": true,
+      "kind": null
+    },
+    {
+      "id": "API-006",
+      "operationId": "updateOwnProfile",
+      "method": "patch",
+      "path": "/me/profile",
+      "summary": "Cập nhật contact hiện hành, không sửa đơn cũ",
+      "actions": [
+        "profile.update_current"
+      ],
+      "request": "OwnProfilePatch",
+      "response": "ProfileViewResponse",
+      "uc": [
+        "UC-004"
+      ],
+      "fr": [
+        "FR-005",
+        "FR-029"
+      ],
+      "ac": [
+        "AC-010",
+        "AC-011",
+        "AC-012"
+      ],
+      "screens": [
+        "SCR-010"
+      ],
+      "collections": [
+        "customers",
+        "operations",
+        "auditLogs",
+        "storeConfig"
+      ],
+      "mode": "protected",
+      "concurrency": true,
+      "kind": "profile"
+    },
+    {
+      "id": "API-007",
+      "operationId": "replaceOwnAddresses",
+      "method": "put",
+      "path": "/me/addresses",
+      "summary": "Thay danh sách địa chỉ, tối đa1default",
+      "actions": [
+        "profile.update_current"
+      ],
+      "request": "OwnAddressesReplace",
+      "response": "ProfileViewResponse",
+      "uc": [
+        "UC-004"
+      ],
+      "fr": [
+        "FR-005",
+        "FR-029"
+      ],
+      "ac": [
+        "AC-010",
+        "AC-011",
+        "AC-012"
+      ],
+      "screens": [
+        "SCR-010"
+      ],
+      "collections": [
+        "customers",
+        "operations",
+        "auditLogs",
+        "storeConfig"
+      ],
+      "mode": "protected",
+      "concurrency": true,
+      "kind": "profile"
+    },
+    {
+      "id": "API-008",
+      "operationId": "listPublicCategories",
+      "method": "get",
+      "path": "/catalogue/categories",
+      "summary": "Danh mục đã công bố",
+      "actions": [
+        "catalogue.read_public"
+      ],
+      "request": null,
+      "response": "CategoryViewPage",
+      "uc": [
+        "UC-005"
+      ],
+      "fr": [
+        "FR-002"
+      ],
+      "ac": [
+        "AC-013",
+        "AC-014",
+        "AC-015"
+      ],
+      "screens": [
+        "SCR-001",
+        "SCR-002"
+      ],
+      "collections": [
+        "categories"
+      ],
+      "mode": "public",
+      "concurrency": true,
+      "kind": null
+    },
+    {
+      "id": "API-009",
+      "operationId": "searchPublicProducts",
+      "method": "get",
+      "path": "/catalogue/products",
+      "summary": "Tìm/lọc/sắp xếp/phân trang catalogue",
+      "actions": [
+        "catalogue.read_public"
+      ],
+      "request": null,
+      "response": "PublicProductPage",
+      "uc": [
+        "UC-005",
+        "UC-006"
+      ],
+      "fr": [
+        "FR-002"
+      ],
+      "ac": [
+        "AC-013",
+        "AC-014",
+        "AC-015",
+        "AC-016",
+        "AC-017",
+        "AC-018"
+      ],
+      "screens": [
+        "SCR-001",
+        "SCR-002"
+      ],
+      "collections": [
+        "categories",
+        "products",
+        "skus",
+        "inventory"
+      ],
+      "mode": "public",
+      "concurrency": true,
+      "kind": null
+    },
+    {
+      "id": "API-010",
+      "operationId": "getPublicProduct",
+      "method": "get",
+      "path": "/catalogue/products/{productId}",
+      "summary": "Chi tiết SKU/media/size guide đúng mẫu",
+      "actions": [
+        "catalogue.read_public",
+        "stock.query_public"
+      ],
+      "request": null,
+      "response": "PublicProductResponse",
+      "uc": [
+        "UC-007"
+      ],
+      "fr": [
+        "FR-002",
+        "FR-003"
+      ],
+      "ac": [
+        "AC-019",
+        "AC-020",
+        "AC-021"
+      ],
+      "screens": [
+        "SCR-003"
+      ],
+      "collections": [
+        "products",
+        "skus",
+        "inventory"
+      ],
+      "mode": "public",
+      "concurrency": true,
+      "kind": null
+    },
+    {
+      "id": "API-011",
+      "operationId": "getPublicAvailability",
+      "method": "get",
+      "path": "/catalogue/skus/{skuId}/availability",
+      "summary": "Availability không rawQ/R/H/I, không giữ",
+      "actions": [
+        "stock.query_public"
+      ],
+      "request": null,
+      "response": "AvailabilityResponse",
+      "uc": [
+        "UC-007"
+      ],
+      "fr": [
+        "FR-003"
+      ],
+      "ac": [
+        "AC-019",
+        "AC-020",
+        "AC-021"
+      ],
+      "screens": [
+        "SCR-003"
+      ],
+      "collections": [
+        "skus",
+        "products",
+        "inventory"
+      ],
+      "mode": "public",
+      "concurrency": true,
+      "kind": null
+    },
+    {
+      "id": "API-012",
+      "operationId": "getPublicPolicy",
+      "method": "get",
+      "path": "/catalogue/policies/{policyKey}",
+      "summary": "Nội dung publication hiện hành",
+      "actions": [
+        "catalogue.read_public"
+      ],
+      "request": null,
+      "response": "PublicationViewResponse",
+      "uc": [
+        "UC-005"
+      ],
+      "fr": [
+        "FR-031"
+      ],
+      "ac": [
+        "AC-040",
+        "AC-041",
+        "AC-042"
+      ],
+      "screens": [
+        "SCR-043"
+      ],
+      "collections": [
+        "policies",
+        "storeConfig"
+      ],
+      "mode": "public",
+      "concurrency": true,
+      "kind": null
+    },
+    {
+      "id": "API-013",
+      "operationId": "listWorkProducts",
+      "method": "get",
+      "path": "/ops/catalogue/products",
+      "summary": "IdentityDTO cho Kho; MasterDTO khi đủC",
+      "actions": [
+        "catalogue.propose_identity",
+        "catalogue.write_master"
+      ],
+      "request": null,
+      "response": "CatalogueViewPage",
+      "uc": [
+        "UC-014"
+      ],
+      "fr": [
+        "FR-001"
+      ],
+      "ac": [
+        "AC-061",
+        "AC-062",
+        "AC-063"
+      ],
+      "screens": [
+        "SCR-038"
+      ],
+      "collections": [
+        "products",
+        "skus"
+      ],
+      "mode": "protected",
+      "concurrency": true,
+      "kind": null
+    },
+    {
+      "id": "API-014",
+      "operationId": "getWorkProduct",
+      "method": "get",
+      "path": "/ops/catalogue/products/{productId}",
+      "summary": "Chi tiết catalogue theo field scope",
+      "actions": [
+        "catalogue.propose_identity",
+        "catalogue.write_master"
+      ],
+      "request": null,
+      "response": "CatalogueViewResponse",
+      "uc": [
+        "UC-014"
+      ],
+      "fr": [
+        "FR-001"
+      ],
+      "ac": [
+        "AC-061",
+        "AC-062",
+        "AC-063"
+      ],
+      "screens": [
+        "SCR-038"
+      ],
+      "collections": [
+        "products",
+        "skus",
+        "categories"
+      ],
+      "mode": "protected",
+      "concurrency": true,
+      "kind": null
+    },
+    {
+      "id": "API-015",
+      "operationId": "createCategory",
+      "method": "post",
+      "path": "/ops/categories",
+      "summary": "Tạo danh mục draft",
+      "actions": [
+        "catalogue.write_master"
+      ],
+      "request": "CategoryCreate",
+      "response": "OperationViewResponse",
+      "uc": [
+        "UC-014"
+      ],
+      "fr": [
+        "FR-001"
+      ],
+      "ac": [
+        "AC-061",
+        "AC-062",
+        "AC-063"
+      ],
+      "screens": [
+        "SCR-038"
+      ],
+      "collections": [
+        "categories",
+        "products",
+        "skus",
+        "operations",
+        "auditLogs",
+        "storeConfig"
+      ],
+      "mode": "protected",
+      "concurrency": true,
+      "kind": "catalogue"
+    },
+    {
+      "id": "API-016",
+      "operationId": "updateCategory",
+      "method": "patch",
+      "path": "/ops/categories/{categoryId}",
+      "summary": "Sửa/lifecycle danh mục, không cycle",
+      "actions": [
+        "catalogue.write_master"
+      ],
+      "request": "CategoryPatch",
+      "response": "OperationViewResponse",
+      "uc": [
+        "UC-014"
+      ],
+      "fr": [
+        "FR-001"
+      ],
+      "ac": [
+        "AC-061",
+        "AC-062",
+        "AC-063"
+      ],
+      "screens": [
+        "SCR-038"
+      ],
+      "collections": [
+        "categories",
+        "products",
+        "skus",
+        "operations",
+        "auditLogs",
+        "storeConfig"
+      ],
+      "mode": "protected",
+      "concurrency": true,
+      "kind": "catalogue"
+    },
+    {
+      "id": "API-017",
+      "operationId": "createProduct",
+      "method": "post",
+      "path": "/ops/products",
+      "summary": "Tạo mẫu draft, chưa tự sinh SKU",
+      "actions": [
+        "catalogue.write_master"
+      ],
+      "request": "ProductCreate",
+      "response": "OperationViewResponse",
+      "uc": [
+        "UC-014"
+      ],
+      "fr": [
+        "FR-001"
+      ],
+      "ac": [
+        "AC-061",
+        "AC-062",
+        "AC-063"
+      ],
+      "screens": [
+        "SCR-038"
+      ],
+      "collections": [
+        "categories",
+        "products",
+        "skus",
+        "operations",
+        "auditLogs",
+        "storeConfig"
+      ],
+      "mode": "protected",
+      "concurrency": true,
+      "kind": "catalogue"
+    },
+    {
+      "id": "API-018",
+      "operationId": "updateProduct",
+      "method": "patch",
+      "path": "/ops/products/{productId}",
+      "summary": "Sửa master đúng version",
+      "actions": [
+        "catalogue.write_master"
+      ],
+      "request": "ProductPatch",
+      "response": "OperationViewResponse",
+      "uc": [
+        "UC-014"
+      ],
+      "fr": [
+        "FR-001"
+      ],
+      "ac": [
+        "AC-061",
+        "AC-062",
+        "AC-063"
+      ],
+      "screens": [
+        "SCR-038"
+      ],
+      "collections": [
+        "categories",
+        "products",
+        "skus",
+        "operations",
+        "auditLogs",
+        "storeConfig"
+      ],
+      "mode": "protected",
+      "concurrency": true,
+      "kind": "catalogue"
+    },
+    {
+      "id": "API-019",
+      "operationId": "publishProduct",
+      "method": "post",
+      "path": "/ops/products/{productId}/publish",
+      "summary": "Công bố khi đủ SKU/asset/guide/source",
+      "actions": [
+        "catalogue.write_master"
+      ],
+      "request": "ReasonRequest",
+      "response": "OperationViewResponse",
+      "uc": [
+        "UC-014"
+      ],
+      "fr": [
+        "FR-001"
+      ],
+      "ac": [
+        "AC-061",
+        "AC-062",
+        "AC-063"
+      ],
+      "screens": [
+        "SCR-038"
+      ],
+      "collections": [
+        "categories",
+        "products",
+        "skus",
+        "operations",
+        "auditLogs",
+        "storeConfig"
+      ],
+      "mode": "protected",
+      "concurrency": true,
+      "kind": "catalogue"
+    },
+    {
+      "id": "API-020",
+      "operationId": "retireProduct",
+      "method": "post",
+      "path": "/ops/products/{productId}/retire",
+      "summary": "Ngừng bán mới, giữ nghĩa vụ/lịch sử",
+      "actions": [
+        "catalogue.archive"
+      ],
+      "request": "ReasonRequest",
+      "response": "OperationViewResponse",
+      "uc": [
+        "UC-014"
+      ],
+      "fr": [
+        "FR-001"
+      ],
+      "ac": [
+        "AC-063"
+      ],
+      "screens": [
+        "SCR-038"
+      ],
+      "collections": [
+        "products",
+        "skus",
+        "operations",
+        "auditLogs",
+        "storeConfig"
+      ],
+      "mode": "protected",
+      "concurrency": true,
+      "kind": "catalogue"
+    },
+    {
+      "id": "API-021",
+      "operationId": "createSku",
+      "method": "post",
+      "path": "/ops/products/{productId}/skus",
+      "summary": "Tạo tổ hợp thực bán, code unique bất biến",
+      "actions": [
+        "catalogue.write_master"
+      ],
+      "request": "SkuCreate",
+      "response": "OperationViewResponse",
+      "uc": [
+        "UC-014"
+      ],
+      "fr": [
+        "FR-001"
+      ],
+      "ac": [
+        "AC-061",
+        "AC-062",
+        "AC-063"
+      ],
+      "screens": [
+        "SCR-038"
+      ],
+      "collections": [
+        "products",
+        "skus",
+        "inventory",
+        "operations",
+        "auditLogs",
+        "storeConfig"
+      ],
+      "mode": "protected",
+      "concurrency": true,
+      "kind": "catalogue"
+    },
+    {
+      "id": "API-022",
+      "operationId": "updateSku",
+      "method": "patch",
+      "path": "/ops/skus/{skuId}",
+      "summary": "Sửa giá/state, không code hoặc stock",
+      "actions": [
+        "catalogue.write_master"
+      ],
+      "request": "SkuPatch",
+      "response": "OperationViewResponse",
+      "uc": [
+        "UC-014"
+      ],
+      "fr": [
+        "FR-001"
+      ],
+      "ac": [
+        "AC-061",
+        "AC-062",
+        "AC-063"
+      ],
+      "screens": [
+        "SCR-038"
+      ],
+      "collections": [
+        "products",
+        "skus",
+        "inventory",
+        "operations",
+        "auditLogs",
+        "storeConfig"
+      ],
+      "mode": "protected",
+      "concurrency": true,
+      "kind": "catalogue"
+    },
+    {
+      "id": "API-023",
+      "operationId": "replaceProductMedia",
+      "method": "put",
+      "path": "/ops/products/{productId}/media",
+      "summary": "Chọn asset có quyền từ registry, không upload",
+      "actions": [
+        "catalogue.write_master"
+      ],
+      "request": "MediaReplace",
+      "response": "OperationViewResponse",
+      "uc": [
+        "UC-014"
+      ],
+      "fr": [
+        "FR-001"
+      ],
+      "ac": [
+        "AC-061",
+        "AC-062",
+        "AC-063"
+      ],
+      "screens": [
+        "SCR-038"
+      ],
+      "collections": [
+        "products",
+        "skus",
+        "inventory",
+        "operations",
+        "auditLogs",
+        "storeConfig"
+      ],
+      "mode": "protected",
+      "concurrency": true,
+      "kind": "catalogue"
+    },
+    {
+      "id": "API-024",
+      "operationId": "replaceSizeGuide",
+      "method": "put",
+      "path": "/ops/products/{productId}/size-guide",
+      "summary": "Bảng đo đúng nguồn, đơn vịcm",
+      "actions": [
+        "catalogue.write_master"
+      ],
+      "request": "GuideReplace",
+      "response": "OperationViewResponse",
+      "uc": [
+        "UC-014"
+      ],
+      "fr": [
+        "FR-001"
+      ],
+      "ac": [
+        "AC-061",
+        "AC-062",
+        "AC-063"
+      ],
+      "screens": [
+        "SCR-038"
+      ],
+      "collections": [
+        "products",
+        "skus",
+        "inventory",
+        "operations",
+        "auditLogs",
+        "storeConfig"
+      ],
+      "mode": "protected",
+      "concurrency": true,
+      "kind": "catalogue"
+    },
+    {
+      "id": "API-025",
+      "operationId": "proposeCatalogueIdentity",
+      "method": "post",
+      "path": "/ops/catalogue/proposals",
+      "summary": "Kho đề xuất định danh, không master/giá/tồn",
+      "actions": [
+        "catalogue.propose_identity"
+      ],
+      "request": "IdentityProposal",
+      "response": "OperationViewResponse",
+      "uc": [
+        "UC-014"
+      ],
+      "fr": [
+        "FR-001"
+      ],
+      "ac": [
+        "AC-062"
+      ],
+      "screens": [
+        "SCR-038"
+      ],
+      "collections": [
+        "operations",
+        "auditLogs",
+        "storeConfig"
+      ],
+      "mode": "protected",
+      "concurrency": true,
+      "kind": "catalogue"
+    },
+    {
+      "id": "API-026",
+      "operationId": "listStaff",
+      "method": "get",
+      "path": "/ops/staff",
+      "summary": "Đọc identity staff đúng quyền kỹ thuật",
+      "actions": [
+        "staff.manage_identity"
+      ],
+      "request": null,
+      "response": "StaffViewPage",
+      "uc": [
+        "UC-025"
+      ],
+      "fr": [
+        "FR-030"
+      ],
+      "ac": [
+        "AC-118",
+        "AC-119",
+        "AC-120"
+      ],
+      "screens": [
+        "SCR-039"
+      ],
+      "collections": [
+        "users"
+      ],
+      "mode": "protected",
+      "concurrency": true,
+      "kind": null
+    },
+    {
+      "id": "API-027",
+      "operationId": "getStaff",
+      "method": "get",
+      "path": "/ops/staff/{userId}",
+      "summary": "Đọc identity staff đúng quyền kỹ thuật",
+      "actions": [
+        "staff.manage_identity"
+      ],
+      "request": null,
+      "response": "StaffViewResponse",
+      "uc": [
+        "UC-025"
+      ],
+      "fr": [
+        "FR-030"
+      ],
+      "ac": [
+        "AC-118",
+        "AC-119",
+        "AC-120"
+      ],
+      "screens": [
+        "SCR-039"
+      ],
+      "collections": [
+        "users"
+      ],
+      "mode": "protected",
+      "concurrency": true,
+      "kind": null
+    },
+    {
+      "id": "API-028",
+      "operationId": "createLockedStaff",
+      "method": "post",
+      "path": "/ops/staff",
+      "summary": "Tạo stafflocked/no credential/grant active",
+      "actions": [
+        "staff.manage_identity"
+      ],
+      "request": "StaffCreate",
+      "response": "OperationViewResponse",
+      "uc": [
+        "UC-025"
+      ],
+      "fr": [
+        "FR-030"
+      ],
+      "ac": [
+        "AC-118",
+        "AC-119"
+      ],
+      "screens": [
+        "SCR-039"
+      ],
+      "collections": [
+        "users",
+        "operations",
+        "auditLogs",
+        "storeConfig"
+      ],
+      "mode": "protected",
+      "concurrency": true,
+      "kind": "grant"
+    },
+    {
+      "id": "API-029",
+      "operationId": "updateStaffState",
+      "method": "patch",
+      "path": "/ops/staff/{userId}",
+      "summary": "Đổi state/tăngauthVersion, khôngselflock",
+      "actions": [
+        "staff.manage_identity"
+      ],
+      "request": "StaffPatch",
+      "response": "OperationViewResponse",
+      "uc": [
+        "UC-025"
+      ],
+      "fr": [
+        "FR-030"
+      ],
+      "ac": [
+        "AC-118",
+        "AC-119",
+        "AC-120"
+      ],
+      "screens": [
+        "SCR-039"
+      ],
+      "collections": [
+        "users",
+        "sessions",
+        "operations",
+        "auditLogs",
+        "storeConfig"
+      ],
+      "mode": "protected",
+      "concurrency": true,
+      "kind": "grant"
+    },
+    {
+      "id": "API-030",
+      "operationId": "readRoleMatrix",
+      "method": "get",
+      "path": "/ops/role-matrix",
+      "summary": "Ma trận canonical readonly, khôngbusinessgrant",
+      "actions": [
+        "role.manage_grant"
+      ],
+      "request": null,
+      "response": "MatrixRowPage",
+      "uc": [
+        "UC-025"
+      ],
+      "fr": [
+        "FR-030"
+      ],
+      "ac": [
+        "AC-118",
+        "AC-119"
+      ],
+      "screens": [
+        "SCR-040"
+      ],
+      "collections": [
+        "users"
+      ],
+      "mode": "protected",
+      "concurrency": true,
+      "kind": null
+    },
+    {
+      "id": "API-031",
+      "operationId": "replaceStaffGrants",
+      "method": "put",
+      "path": "/ops/staff/{userId}/grants",
+      "summary": "Diffquyền, scope bắt buộc, tăngauthVersion",
+      "actions": [
+        "role.manage_grant"
+      ],
+      "request": "GrantsReplace",
+      "response": "OperationViewResponse",
+      "uc": [
+        "UC-025"
+      ],
+      "fr": [
+        "FR-030"
+      ],
+      "ac": [
+        "AC-118",
+        "AC-119",
+        "AC-120"
+      ],
+      "screens": [
+        "SCR-040"
+      ],
+      "collections": [
+        "users",
+        "sessions",
+        "operations",
+        "auditLogs",
+        "storeConfig"
+      ],
+      "mode": "protected",
+      "concurrency": true,
+      "kind": "grant"
+    },
+    {
+      "id": "API-032",
+      "operationId": "listScopedStock",
+      "method": "get",
+      "path": "/ops/stock",
+      "summary": "Kho/ManagerQ/R/A/H/I; Salesassigned availability",
+      "actions": [
+        "stock.read_operational"
+      ],
+      "request": null,
+      "response": "StockViewPage",
+      "uc": [
+        "UC-007",
+        "UC-021"
+      ],
+      "fr": [
+        "FR-003",
+        "FR-024",
+        "FR-025"
+      ],
+      "ac": [
+        "AC-019",
+        "AC-100",
+        "AC-101",
+        "AC-102"
+      ],
+      "screens": [
+        "SCR-025"
+      ],
+      "collections": [
+        "skus",
+        "inventory",
+        "stockMovements"
+      ],
+      "mode": "protected",
+      "concurrency": true,
+      "kind": null
+    },
+    {
+      "id": "API-033",
+      "operationId": "getScopedStock",
+      "method": "get",
+      "path": "/ops/stock/{skuId}",
+      "summary": "Kho/ManagerQ/R/A/H/I; Salesassigned availability",
+      "actions": [
+        "stock.read_operational"
+      ],
+      "request": null,
+      "response": "StockViewResponse",
+      "uc": [
+        "UC-007",
+        "UC-021"
+      ],
+      "fr": [
+        "FR-003",
+        "FR-024",
+        "FR-025"
+      ],
+      "ac": [
+        "AC-019",
+        "AC-100",
+        "AC-101",
+        "AC-102"
+      ],
+      "screens": [
+        "SCR-025"
+      ],
+      "collections": [
+        "skus",
+        "inventory",
+        "stockMovements"
+      ],
+      "mode": "protected",
+      "concurrency": true,
+      "kind": null
+    },
+    {
+      "id": "API-034",
+      "operationId": "listStockMovements",
+      "method": "get",
+      "path": "/ops/stock/{skuId}/movements",
+      "summary": "Kho/ManagerQ/R/A/H/I; Salesassigned availability",
+      "actions": [
+        "stock.read_operational"
+      ],
+      "request": null,
+      "response": "MovementViewPage",
+      "uc": [
+        "UC-007",
+        "UC-021"
+      ],
+      "fr": [
+        "FR-003",
+        "FR-024",
+        "FR-025"
+      ],
+      "ac": [
+        "AC-019",
+        "AC-100",
+        "AC-101",
+        "AC-102"
+      ],
+      "screens": [
+        "SCR-025"
+      ],
+      "collections": [
+        "skus",
+        "inventory",
+        "stockMovements"
+      ],
+      "mode": "protected",
+      "concurrency": true,
+      "kind": null
+    },
+    {
+      "id": "API-035",
+      "operationId": "listStockDocuments",
+      "method": "get",
+      "path": "/ops/stock-documents",
+      "summary": "Đọc phiếu đúngkind/scope, không unionmọiquyền",
+      "actions": [
+        "purchase.read_receipts",
+        "return.read_scope",
+        "inventory.record_count",
+        "inventory.adjust_request",
+        "inventory.adjust_approve",
+        "inventory.adjust_apply"
+      ],
+      "request": null,
+      "response": "StockDocumentViewPage",
+      "uc": [
+        "UC-018",
+        "UC-020",
+        "UC-021"
+      ],
+      "fr": [
+        "FR-020",
+        "FR-023",
+        "FR-024",
+        "FR-025",
+        "FR-028"
+      ],
+      "ac": [
+        "AC-088",
+        "AC-090",
+        "AC-097",
+        "AC-100",
+        "AC-103"
+      ],
+      "screens": [
+        "SCR-026",
+        "SCR-028",
+        "SCR-029",
+        "SCR-030"
+      ],
+      "collections": [
+        "stockDocuments",
+        "returnCases",
+        "inventory"
+      ],
+      "mode": "protected",
+      "concurrency": true,
+      "kind": null
+    },
+    {
+      "id": "API-036",
+      "operationId": "getStockDocument",
+      "method": "get",
+      "path": "/ops/stock-documents/{documentId}",
+      "summary": "Đọc phiếu đúngkind/scope, không unionmọiquyền",
+      "actions": [
+        "purchase.read_receipts",
+        "return.read_scope",
+        "inventory.record_count",
+        "inventory.adjust_request",
+        "inventory.adjust_approve",
+        "inventory.adjust_apply"
+      ],
+      "request": null,
+      "response": "StockDocumentViewResponse",
+      "uc": [
+        "UC-018",
+        "UC-020",
+        "UC-021"
+      ],
+      "fr": [
+        "FR-020",
+        "FR-023",
+        "FR-024",
+        "FR-025",
+        "FR-028"
+      ],
+      "ac": [
+        "AC-088",
+        "AC-090",
+        "AC-097",
+        "AC-100",
+        "AC-103"
+      ],
+      "screens": [
+        "SCR-026",
+        "SCR-028",
+        "SCR-029",
+        "SCR-030"
+      ],
+      "collections": [
+        "stockDocuments",
+        "returnCases",
+        "inventory"
+      ],
+      "mode": "protected",
+      "concurrency": true,
+      "kind": null
+    },
+    {
+      "id": "API-037",
+      "operationId": "createReceiptDraft",
+      "method": "post",
+      "path": "/ops/stock-documents/receipts",
+      "summary": "Lập phiếu core có nguồn, chưaapply",
+      "actions": [
+        "receipt.record_count"
+      ],
+      "request": "ReceiptCreate",
+      "response": "OperationViewResponse",
+      "uc": [
+        "UC-020"
+      ],
+      "fr": [
+        "FR-023",
+        "FR-025",
+        "FR-028"
+      ],
+      "ac": [
+        "AC-097",
+        "AC-098",
+        "AC-099"
+      ],
+      "screens": [
+        "SCR-026",
+        "SCR-027"
+      ],
+      "collections": [
+        "stockDocuments",
+        "inventory",
+        "operations",
+        "auditLogs",
+        "storeConfig"
+      ],
+      "mode": "protected",
+      "concurrency": true,
+      "kind": "stock_document"
+    },
+    {
+      "id": "API-038",
+      "operationId": "createReturnReceiptDraft",
+      "method": "post",
+      "path": "/ops/stock-documents/return-receipts",
+      "summary": "Lập phiếu core có nguồn, chưaapply",
+      "actions": [
+        "return.inspect_goods",
+        "receipt.record_count"
+      ],
+      "request": "ReturnReceiptCreate",
+      "response": "OperationViewResponse",
+      "uc": [
+        "UC-018",
+        "UC-020"
+      ],
+      "fr": [
+        "FR-020",
+        "FR-023",
+        "FR-025",
+        "FR-028"
+      ],
+      "ac": [
+        "AC-088",
+        "AC-089",
+        "AC-090"
+      ],
+      "screens": [
+        "SCR-028"
+      ],
+      "collections": [
+        "stockDocuments",
+        "inventory",
+        "operations",
+        "auditLogs",
+        "storeConfig"
+      ],
+      "mode": "protected",
+      "concurrency": true,
+      "kind": "stock_document"
+    },
+    {
+      "id": "API-039",
+      "operationId": "createCountDraft",
+      "method": "post",
+      "path": "/ops/stock-documents/counts",
+      "summary": "Lập phiếu core có nguồn, chưaapply",
+      "actions": [
+        "inventory.record_count"
+      ],
+      "request": "CountCreate",
+      "response": "OperationViewResponse",
+      "uc": [
+        "UC-021"
+      ],
+      "fr": [
+        "FR-024",
+        "FR-025"
+      ],
+      "ac": [
+        "AC-100",
+        "AC-101",
+        "AC-102"
+      ],
+      "screens": [
+        "SCR-029"
+      ],
+      "collections": [
+        "stockDocuments",
+        "inventory",
+        "operations",
+        "auditLogs",
+        "storeConfig"
+      ],
+      "mode": "protected",
+      "concurrency": true,
+      "kind": "stock_document"
+    },
+    {
+      "id": "API-040",
+      "operationId": "requestStockAdjustment",
+      "method": "post",
+      "path": "/ops/stock-documents/adjustments",
+      "summary": "Lập phiếu core có nguồn, chưaapply",
+      "actions": [
+        "inventory.adjust_request"
+      ],
+      "request": "AdjustmentCreate",
+      "response": "OperationViewResponse",
+      "uc": [
+        "UC-021"
+      ],
+      "fr": [
+        "FR-024",
+        "FR-025"
+      ],
+      "ac": [
+        "AC-100",
+        "AC-101",
+        "AC-102"
+      ],
+      "screens": [
+        "SCR-030"
+      ],
+      "collections": [
+        "stockDocuments",
+        "inventory",
+        "operations",
+        "auditLogs",
+        "storeConfig"
+      ],
+      "mode": "protected",
+      "concurrency": true,
+      "kind": "stock_document"
+    },
+    {
+      "id": "API-041",
+      "operationId": "recordPhysicalOrInventoryCount",
+      "method": "post",
+      "path": "/ops/stock-documents/{documentId}/record-count",
+      "summary": "Action riêng theo nguồn/mốc/authority",
+      "actions": [
+        "receipt.record_count",
+        "inventory.record_count"
+      ],
+      "request": "RecordCount",
+      "response": "OperationViewResponse",
+      "uc": [
+        "UC-020",
+        "UC-021"
+      ],
+      "fr": [
+        "FR-023",
+        "FR-024",
+        "FR-025",
+        "FR-028"
+      ],
+      "ac": [
+        "AC-097",
+        "AC-098",
+        "AC-100",
+        "AC-102"
+      ],
+      "screens": [
+        "SCR-027",
+        "SCR-029"
+      ],
+      "collections": [
+        "stockDocuments",
+        "inventory",
+        "stockMovements",
+        "operations",
+        "auditLogs",
+        "storeConfig"
+      ],
+      "mode": "protected",
+      "concurrency": true,
+      "kind": "stock_document"
+    },
+    {
+      "id": "API-042",
+      "operationId": "acceptReceipt",
+      "method": "post",
+      "path": "/ops/stock-documents/{documentId}/accept-receipt",
+      "summary": "Action riêng theo nguồn/mốc/authority",
+      "actions": [
+        "receipt.accept_qualified"
+      ],
+      "request": "ReceiptAccept",
+      "response": "OperationViewResponse",
+      "uc": [
+        "UC-018",
+        "UC-020"
+      ],
+      "fr": [
+        "FR-020",
+        "FR-023",
+        "FR-025",
+        "FR-028"
+      ],
+      "ac": [
+        "AC-088",
+        "AC-090",
+        "AC-097",
+        "AC-098",
+        "AC-099"
+      ],
+      "screens": [
+        "SCR-027",
+        "SCR-028"
+      ],
+      "collections": [
+        "stockDocuments",
+        "inventory",
+        "stockMovements",
+        "operations",
+        "auditLogs",
+        "storeConfig"
+      ],
+      "mode": "protected",
+      "concurrency": true,
+      "kind": "stock_apply"
+    },
+    {
+      "id": "API-043",
+      "operationId": "qualifyHeldGoods",
+      "method": "post",
+      "path": "/ops/stock-documents/{documentId}/qualify-held",
+      "summary": "Action riêng theo nguồn/mốc/authority",
+      "actions": [
+        "receipt.accept_qualified"
+      ],
+      "request": "QualifyHeld",
+      "response": "OperationViewResponse",
+      "uc": [
+        "UC-018",
+        "UC-020"
+      ],
+      "fr": [
+        "FR-020",
+        "FR-023",
+        "FR-025"
+      ],
+      "ac": [
+        "AC-088",
+        "AC-090",
+        "AC-097"
+      ],
+      "screens": [
+        "SCR-027",
+        "SCR-028"
+      ],
+      "collections": [
+        "stockDocuments",
+        "inventory",
+        "stockMovements",
+        "operations",
+        "auditLogs",
+        "storeConfig"
+      ],
+      "mode": "protected",
+      "concurrency": true,
+      "kind": "stock_apply"
+    },
+    {
+      "id": "API-044",
+      "operationId": "submitInventoryCount",
+      "method": "post",
+      "path": "/ops/stock-documents/{documentId}/submit-count",
+      "summary": "Action riêng theo nguồn/mốc/authority",
+      "actions": [
+        "inventory.record_count"
+      ],
+      "request": "ReasonRequest",
+      "response": "OperationViewResponse",
+      "uc": [
+        "UC-021"
+      ],
+      "fr": [
+        "FR-024",
+        "FR-025"
+      ],
+      "ac": [
+        "AC-100",
+        "AC-101",
+        "AC-102"
+      ],
+      "screens": [
+        "SCR-029"
+      ],
+      "collections": [
+        "stockDocuments",
+        "inventory",
+        "stockMovements",
+        "operations",
+        "auditLogs",
+        "storeConfig"
+      ],
+      "mode": "protected",
+      "concurrency": true,
+      "kind": "stock_document"
+    },
+    {
+      "id": "API-045",
+      "operationId": "approveStockAdjustment",
+      "method": "post",
+      "path": "/ops/stock-documents/{documentId}/approve-adjustment",
+      "summary": "Action riêng theo nguồn/mốc/authority",
+      "actions": [
+        "inventory.adjust_approve"
+      ],
+      "request": "ReasonRequest",
+      "response": "OperationViewResponse",
+      "uc": [
+        "UC-021"
+      ],
+      "fr": [
+        "FR-024",
+        "FR-025"
+      ],
+      "ac": [
+        "AC-103",
+        "AC-104",
+        "AC-105"
+      ],
+      "screens": [
+        "SCR-030"
+      ],
+      "collections": [
+        "stockDocuments",
+        "inventory",
+        "stockMovements",
+        "operations",
+        "auditLogs",
+        "storeConfig"
+      ],
+      "mode": "protected",
+      "concurrency": true,
+      "kind": "stock_document"
+    },
+    {
+      "id": "API-046",
+      "operationId": "applyStockAdjustment",
+      "method": "post",
+      "path": "/ops/stock-documents/{documentId}/apply-adjustment",
+      "summary": "Action riêng theo nguồn/mốc/authority",
+      "actions": [
+        "inventory.adjust_apply"
+      ],
+      "request": "ReasonRequest",
+      "response": "OperationViewResponse",
+      "uc": [
+        "UC-021"
+      ],
+      "fr": [
+        "FR-024",
+        "FR-025"
+      ],
+      "ac": [
+        "AC-103",
+        "AC-104",
+        "AC-105"
+      ],
+      "screens": [
+        "SCR-030"
+      ],
+      "collections": [
+        "stockDocuments",
+        "inventory",
+        "stockMovements",
+        "operations",
+        "auditLogs",
+        "storeConfig"
+      ],
+      "mode": "protected",
+      "concurrency": true,
+      "kind": "stock_apply"
+    },
+    {
+      "id": "API-047",
+      "operationId": "readFoundationOperation",
+      "method": "get",
+      "path": "/ops/operations/{operationId}",
+      "summary": "Tra cùng operationfoundation, reauthorize actiongốc",
+      "actions": [
+        "profile.read_scope",
+        "catalogue.propose_identity",
+        "catalogue.write_master",
+        "staff.manage_identity",
+        "role.manage_grant",
+        "receipt.record_count",
+        "receipt.accept_qualified",
+        "inventory.record_count",
+        "inventory.adjust_request",
+        "inventory.adjust_approve",
+        "inventory.adjust_apply"
+      ],
+      "request": null,
+      "response": "OperationViewResponse",
+      "uc": [
+        "UC-004",
+        "UC-014",
+        "UC-020",
+        "UC-021",
+        "UC-025"
+      ],
+      "fr": [
+        "FR-001",
+        "FR-005",
+        "FR-023",
+        "FR-024",
+        "FR-025",
+        "FR-029",
+        "FR-030"
+      ],
+      "ac": [
+        "AC-012",
+        "AC-063",
+        "AC-099",
+        "AC-102",
+        "AC-105",
+        "AC-120"
+      ],
+      "screens": [
+        "SCR-010",
+        "SCR-027",
+        "SCR-029",
+        "SCR-030",
+        "SCR-038",
+        "SCR-039",
+        "SCR-040"
+      ],
+      "collections": [
+        "operations",
+        "users"
+      ],
+      "mode": "protected",
+      "concurrency": true,
+      "kind": null
+    },
+    {
+      "id": "API-048",
+      "operationId": "listPolicyPublications",
+      "method": "get",
+      "path": "/ops/policies/publications",
+      "summary": "Đọc các bản publication theo quyền",
+      "actions": [
+        "policy.edit_publication"
+      ],
+      "request": null,
+      "response": "PublicationViewPage",
+      "uc": [
+        "UC-014"
+      ],
+      "fr": [
+        "FR-001",
+        "FR-031"
+      ],
+      "ac": [
+        "AC-061",
+        "AC-062",
+        "AC-063"
+      ],
+      "screens": [
+        "SCR-038"
+      ],
+      "collections": [
+        "policies",
+        "storeConfig"
+      ],
+      "mode": "protected",
+      "concurrency": true,
+      "kind": null
+    },
+    {
+      "id": "API-049",
+      "operationId": "publishPolicyText",
+      "method": "post",
+      "path": "/ops/policies/publications",
+      "summary": "Appendbản nội dung công bố, không tự rulewindow/phí",
+      "actions": [
+        "policy.edit_publication"
+      ],
+      "request": "PublicationCreate",
+      "response": "OperationViewResponse",
+      "uc": [
+        "UC-014"
+      ],
+      "fr": [
+        "FR-001",
+        "FR-031"
+      ],
+      "ac": [
+        "AC-061",
+        "AC-062",
+        "AC-063"
+      ],
+      "screens": [
+        "SCR-038"
+      ],
+      "collections": [
+        "policies",
+        "operations",
+        "auditLogs",
+        "storeConfig"
+      ],
+      "mode": "protected",
+      "concurrency": true,
+      "kind": "catalogue"
+    },
+    {
+      "id": "API-050",
+      "operationId": "listWorkCategories",
+      "method": "get",
+      "path": "/ops/categories",
+      "summary": "Danh mục draft/ETag theo scope catalogue",
+      "actions": [
+        "catalogue.propose_identity",
+        "catalogue.write_master"
+      ],
+      "request": null,
+      "response": "CategoryAdminPage",
+      "uc": [
+        "UC-014"
+      ],
+      "fr": [
+        "FR-001"
+      ],
+      "ac": [
+        "AC-061",
+        "AC-062",
+        "AC-063"
+      ],
+      "screens": [
+        "SCR-038"
+      ],
+      "collections": [
+        "categories"
+      ],
+      "mode": "protected",
+      "concurrency": true,
+      "kind": null
+    },
+    {
+      "id": "API-051",
+      "operationId": "getWorkCategory",
+      "method": "get",
+      "path": "/ops/categories/{categoryId}",
+      "summary": "Danh mục draft/ETag theo scope catalogue",
+      "actions": [
+        "catalogue.propose_identity",
+        "catalogue.write_master"
+      ],
+      "request": null,
+      "response": "CategoryAdminResponse",
+      "uc": [
+        "UC-014"
+      ],
+      "fr": [
+        "FR-001"
+      ],
+      "ac": [
+        "AC-061",
+        "AC-062",
+        "AC-063"
+      ],
+      "screens": [
+        "SCR-038"
+      ],
+      "collections": [
+        "categories"
+      ],
+      "mode": "protected",
+      "concurrency": true,
+      "kind": null
+    },
+    {
+      "id": "API-052",
+      "operationId": "listAssignedCustomers",
+      "method": "get",
+      "path": "/ops/customers",
+      "summary": "Customer contact chỉ phần việc đang assigned; không link account",
+      "actions": [
+        "profile.read_scope"
+      ],
+      "request": null,
+      "response": "CustomerWorkViewPage",
+      "uc": [
+        "UC-015"
+      ],
+      "fr": [
+        "FR-005"
+      ],
+      "ac": [
+        "AC-067",
+        "AC-068",
+        "AC-069"
+      ],
+      "screens": [],
+      "collections": [
+        "customers",
+        "purchaseRequests",
+        "operations",
+        "auditLogs",
+        "storeConfig"
+      ],
+      "mode": "protected",
+      "concurrency": true,
+      "kind": null
+    },
+    {
+      "id": "API-053",
+      "operationId": "getAssignedCustomer",
+      "method": "get",
+      "path": "/ops/customers/{customerId}",
+      "summary": "Customer contact chỉ phần việc đang assigned; không link account",
+      "actions": [
+        "profile.read_scope"
+      ],
+      "request": null,
+      "response": "CustomerWorkViewResponse",
+      "uc": [
+        "UC-015"
+      ],
+      "fr": [
+        "FR-005"
+      ],
+      "ac": [
+        "AC-067",
+        "AC-068",
+        "AC-069"
+      ],
+      "screens": [],
+      "collections": [
+        "customers",
+        "purchaseRequests",
+        "operations",
+        "auditLogs",
+        "storeConfig"
+      ],
+      "mode": "protected",
+      "concurrency": true,
+      "kind": null
+    },
+    {
+      "id": "API-054",
+      "operationId": "createUnverifiedCustomer",
+      "method": "post",
+      "path": "/ops/customers",
+      "summary": "Customer contact chỉ phần việc đang assigned; không link account",
+      "actions": [
+        "profile.update_current",
+        "request.update_assigned"
+      ],
+      "request": "CustomerCreate",
+      "response": "OperationViewResponse",
+      "uc": [
+        "UC-015"
+      ],
+      "fr": [
+        "FR-005"
+      ],
+      "ac": [
+        "AC-067",
+        "AC-068",
+        "AC-069"
+      ],
+      "screens": [],
+      "collections": [
+        "customers",
+        "purchaseRequests",
+        "operations",
+        "auditLogs",
+        "storeConfig"
+      ],
+      "mode": "protected",
+      "concurrency": true,
+      "kind": "profile"
+    },
+    {
+      "id": "API-055",
+      "operationId": "updateAssignedCustomer",
+      "method": "patch",
+      "path": "/ops/customers/{customerId}",
+      "summary": "Customer contact chỉ phần việc đang assigned; không link account",
+      "actions": [
+        "profile.update_current"
+      ],
+      "request": "ProfilePatch",
+      "response": "CustomerWorkViewResponse",
+      "uc": [
+        "UC-015"
+      ],
+      "fr": [
+        "FR-005"
+      ],
+      "ac": [
+        "AC-067",
+        "AC-068",
+        "AC-069"
+      ],
+      "screens": [],
+      "collections": [
+        "customers",
+        "purchaseRequests",
+        "operations",
+        "auditLogs",
+        "storeConfig"
+      ],
+      "mode": "protected",
+      "concurrency": true,
+      "kind": "profile"
+    }
+  ]
+}

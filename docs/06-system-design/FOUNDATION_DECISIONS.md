@@ -48,7 +48,7 @@ Storage: MongoDB ObjectId/version/MoneyVND/Qty; products/skus/customers. FR: FR-
 
 ### SIM-FND-07 — Đọc catalogue / availability / media
 
-Public chỉpublished và SKUactive thuộc mẫu published. Public DTO có availability in_stock/out_of_stock/unknown, không Q/R/H/I/reservation/sourceprivate; unknown khôngout_of_stock. Xem không giữ hàng/quota/giá. Searchtext plain1…80, filtercategory/size/color/minmaxprice; sort stableprice/name/id, pagination keyset limit mặc định20/max50, cursor opaque gắnquery/scope, không snapshot hoặc ownershipproof. Assetkey relative từ asset registry có credit/rights/alt, không URLupload/remote arbitrary; max6ảnh/mẫu, mỗi ảnh đúngmẫu. Guide tối đa20rows/10measurements cóđơnvịcm vànguồn; publish thiếuasset-rights/guide-source bị422. Fullmedia manager/PO/cảnhbáo hoãn.
+Public chỉpublished và SKUactive thuộc mẫu published. Public DTO có availability in_stock/out_of_stock/unknown, không Q/R/H/I/reservation/sourceprivate; unknown khôngout_of_stock. Xem không giữ hàng/quota/giá. Searchtext plain1…80, filtercategory/size/color/minmaxprice; sort stableprice/name/id, pagination keyset limit mặc định20/max50, cursor opaque gắnquery/scope, không snapshot hoặc ownershipproof. Assetkey relative từ asset registry có credit/rights/alt, không URLupload/remote arbitrary; max6ảnh/mẫu, mỗi ảnh đúngmẫu. Guide tối đa20size×10thôngsố,200measurementrows cóđơnvịcm vànguồn; publish thiếuasset-rights/guide-source bị422. Fullmedia manager/PO/cảnhbáo hoãn.
 
 Storage: products/categories/skus/inventory; Media/SizeGuide. FR: FR-001, FR-002, FR-003. Liên quan: OQ-001, OQ-017.
 

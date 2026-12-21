@@ -1,0 +1,30 @@
+{
+  "tool_versions": {
+    "openapi-spec-validator": "0.9.0",
+    "PyYAML": "6.0.5",
+    "jsonschema": "4.26.0"
+  },
+  "result": "Passed",
+  "scope": "OpenAPI/schema/trace/fixture design validation only",
+  "evidence_type": "Simulated",
+  "implementation": "Not Started",
+  "product_test": "Not Run",
+  "operations": 55,
+  "schemas": 106,
+  "valid_examples": 13,
+  "invalid_examples": 23,
+  "exact_trace_links": 281,
+  "source_hash_policy": "text CRLF normalized to LF",
+  "source_sha256": {
+    "docs/06-system-design/api/openapi.yaml": "28ab52ccea0947f2c811ebdb70e77a9387586c289fafb7b5cfd25ef55688b097",
+    "docs/06-system-design/api/api-register.json": "aa54966862bf724db573fc1a353718b031707cebe50319424a30453e3618975a",
+    "docs/06-system-design/api/foundation-decisions.json": "f5faf121833a84c3a7c689df528ab4665e508eec221b96f0755f8b617d00a339",
+    "docs/06-system-design/api/api-trace.json": "3afa3f7bd2027fac2dc7304543006e255d8aa3f80e596a7a01d4a0feb5753483",
+    "docs/06-system-design/api/validation-requirements.txt": "05e78a47e0fca5165dfac2feb873723953830ba17191dfe2dd28cadb20b72abd",
+    "scripts/foundation_api_pipeline.py": "3220975c51dfe8f769443b58aa1b5f215aee4a3f35eb00a97c78bb06b4dbf21b",
+    "scripts/check_foundation_api.py": "aa961c462299686cf75ec609b33d9cbe110571abaf848e58cea64b167d4cda82",
+    "docs/06-system-design/mongo-data-model.json": "c87e57a37879e94519e60cb8a44f273336d5a085f6c847b802a657d1f6540001",
+    "docs/04-requirements-specification/access-policy.json": "dd92fa6309fe8993c213e7f23a0b55cac3a7565834864d1179ad265818d0df4e",
+    "docs/06-system-design/API_DESIGN_GUIDE.md": "3135576ee23d4f7eafc7df738a6d661e23c49454943872562dc33bce85d578c1"
+  }
+}

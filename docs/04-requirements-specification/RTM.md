@@ -3,7 +3,7 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-SPEC-086 |
-| Phần / trạng thái | P04-07, Screen refinement P07-05; Draft/Proposed, mô phỏng |
+| Phần / trạng thái | P04-07, Screen refinement P07-05/API foundation P06-05; Draft/Proposed, mô phỏng |
 | Phạm vi | 41 FR, 103 đường FR×UC×US; 39 BR/SHR/NFR/TR riêng; 80 yêu cầu nguồn |
 | Core | 31 FR có story; 40 US/120 AC nguồn không đổi |
 
@@ -16,7 +16,7 @@ Mỗi bảng dữ liệu có filter và freeze tiêu đề/cột nhận diện. 
 
 ## UI refinement P07-05
 
-44/44 Screen IDs có low/high design, gồm staff views dùng chung; hợp4 UI models có120/120 AC được ghi điểm thiết kế Partial-UI/Deferred-server có lý do. Cột Screen chỉ nối khi FR+UC của đường trace khớp Screen và có exact AC thuộc đúng story ở4 model, không nối toàn bộ Screen cùng UC. Đây là hỗ trợ thiết kế trên đường FR×UC×US, không khẳng định từng AC trong ô đã chứng minh mọi FR. Xem [UI Review](../07-ui-ux-design/UI_REVIEW.md) và4 CSV trace; API/TC vẫn Planned, implementation Not Started/product Not Run. FR ngoài core còn Planned theo scope.15 đường thiếu BRL/11 FR không được che bởi UI.
+44/44 Screen IDs có low/high design, gồm staff views dùng chung; hợp4 UI models có120/120 AC được ghi điểm thiết kế Partial-UI/Deferred-server có lý do. Cột Screen chỉ nối khi FR+UC của đường trace khớp Screen và có exact AC thuộc đúng story ở4 model, không nối toàn bộ Screen cùng UC. Đây là hỗ trợ thiết kế trên đường FR×UC×US, không khẳng định từng AC trong ô đã chứng minh mọi FR. Xem [UI Review](../07-ui-ux-design/UI_REVIEW.md) và4 CSV trace; API foundation P06-05 có exact contract IDs ởcột API, các nhánh còn lại Planned; TC Planned, implementation Not Started/product Not Run. FR ngoài core còn Planned theo scope.15 đường thiếu BRL/11 FR không được che bởi UI.
 
 ## Ý nghĩa trace
 
@@ -77,3 +77,22 @@ Nguồn: [CSV](../02-requirement-elicitation/requirements-catalogue.csv), [UC JS
 3. Chạy pipeline `--check`, `scripts/check_documents.py` và kiểm file XLSX đã lưu. Đối chiếu dữ liệu/filters/panes với source; không coi kiểm tài liệu là product tests hoặc sign-off.
 
 Các khoảng trống được giữ rõ cho phần tiếp theo: rule trực tiếp cho một số đường FR–UC–story, semantics các state conditional, policy/proof/quota/authority, API/TC, hoàn thiện policy/AC→TC và validation UI theo từng FR. [Checklist](REQUIREMENT_VALIDATION.md) là đầu vào thiết kế có điều kiện; chưa code trước gate8.
+
+## API foundation P06-05
+
+23/103 paths có API contract support qua đúng FR+UC+US+AC; không toàn bộcore API đã có. API ID là thiết kế, chưa endpoint chạy. [Guide](../06-system-design/API_DESIGN_GUIDE.md), [registry](../06-system-design/API_TRACEABILITY.md), [exact trace](../06-system-design/api/api-trace.json). P06-06 còn Planned, không lấp ô bằng API cùng UC. 15BRL-gap paths/13coreScreen-gap paths giữ nguyên.
+
+| FR có contract foundation | API IDs (Draft-Simulated) |
+|---|---|
+| FR-001 | API-013, API-014, API-015, API-016, API-017, API-018, API-019, API-020, API-021, API-022, API-023, API-024, API-025, API-047, API-048, API-049, API-050, API-051 |
+| FR-002 | API-008, API-009, API-010 |
+| FR-003 | API-010, API-011, API-032, API-033, API-034 |
+| FR-005 | API-005, API-006, API-007, API-047, API-052, API-053, API-054, API-055 |
+| FR-020 | API-035, API-036, API-038, API-042, API-043 |
+| FR-023 | API-035, API-036, API-037, API-038, API-041, API-042, API-043, API-047 |
+| FR-024 | API-032, API-033, API-034, API-035, API-036, API-039, API-040, API-041, API-044, API-045, API-046, API-047 |
+| FR-025 | API-032, API-033, API-034, API-035, API-036, API-037, API-039, API-040, API-041, API-042, API-043, API-044, API-045, API-046, API-047 |
+| FR-028 | API-035, API-036, API-037, API-041, API-042 |
+| FR-029 | API-001, API-002, API-003, API-004, API-005, API-006, API-007, API-047 |
+| FR-030 | API-004, API-026, API-027, API-028, API-029, API-030, API-031, API-047 |
+| FR-031 | API-012, API-048, API-049 |

@@ -49,7 +49,18 @@ def make_data():
         matches=sorted({spec['id'] for spec in ui if row[2] in ux[spec['id']]['fr'] and row[4] in ux[spec['id']]['uc'] and any(a[0] in aids for a in spec['ac'])})
         row[7]=', '.join(matches) or 'Planned'
         if matches:row[15]+='; Screen Proposed / Partial-UI, chưa AC Passed'
-    assert all(r[8:12]==['Planned','Planned','Not Started','Not Run'] for r in paths)
+    api_path=ROOT/'docs/06-system-design/api/api-trace.json'
+    api_links=json.loads(api_path.read_text(encoding='utf-8'))['links'] if api_path.exists() else []
+    if api_links:
+        registry=json.loads((ROOT/'docs/06-system-design/api/api-register.json').read_text(encoding='utf-8'))
+        api_ids={o['id'] for o in registry['operations']}
+        assert registry['implementation']=='Not Started' and registry['product_test']=='Not Run'
+        assert all(a['api'] in api_ids and a['product_test']=='Not Run' and a['implementation']=='Not Started' for a in api_links)
+    for row in paths:
+        ids=sorted({a['api'] for a in api_links if a['fr']==row[2] and a['uc']==row[4] and a['us']==row[5] and a['ac'] in row[6].split(', ')})
+        row[8]=', '.join(ids) or 'Planned'
+        if ids:row[15]+='; API Contract-Draft-Simulated, chưa API execution'
+    assert all(r[9:12]==['Planned','Not Started','Not Run'] for r in paths)
     assert {r[2] for r in paths if r[7]!='Planned'}=={r['Requirement_ID'] for r in reqs if r['Classification']=='FR' and r['Release_Scope']=='Core'}
 
     others=[]
@@ -60,9 +71,9 @@ def make_data():
     assert len(others)==39
     core={r['Requirement_ID'] for r in reqs if r['Classification']=='FR' and r['Release_Scope']=='Core'}
     assert {r[2] for r in paths if r[5]!='Planned'}==core
-    sources=[['Business data','Mô phỏng / Draft-Proposed; chưa baseline'],['Grain','FR × UC × US. AC kế thừa qua story, không khẳng định từng AC kiểm mọi FR.'],['BRL join','Chỉ UC/Rn đúng FR và thuộc local_rules của story nếu có. Trống là gap thật.'],['BO / BR','BO trực tiếp từ catalogue. BR qua chuỗi Parent_Requirements (SHR trung gian giữ trong catalogue).'],['Downstream','Screen IDs có partial UI evidence theo FR/UC/story/AC; không full AC coverage mỗi FR. API/TC Planned. Implementation Not Started. Product Test Not Run.'],['Non-core','Giữ FR và UC có thật, không tự tạo US/AC hoặc cấp ID giả.'],['Refresh','Chạy traceability_pipeline.py --write rồi build_requirements_workbooks.mjs theo hướng dẫn RTM.']]
+    sources=[['Business data','Mô phỏng / Draft-Proposed; chưa baseline'],['Grain','FR × UC × US. AC kế thừa qua story, không khẳng định từng AC kiểm mọi FR.'],['BRL join','Chỉ UC/Rn đúng FR và thuộc local_rules của story nếu có. Trống là gap thật.'],['BO / BR','BO trực tiếp từ catalogue. BR qua chuỗi Parent_Requirements (SHR trung gian giữ trong catalogue).'],['Downstream','Screen IDs có partial UI evidence theo FR/UC/story/AC; không full AC coverage mỗi FR. API có exact contract trace ởP06-05, phần chưa có Planned; TC Planned. Implementation Not Started. Product Test Not Run.'],['Non-core','Giữ FR và UC có thật, không tự tạo US/AC hoặc cấp ID giả.'],['Refresh','Chạy traceability_pipeline.py --write rồi build_requirements_workbooks.mjs theo hướng dẫn RTM.']]
     source_url='https://github.com/conghung1234/modeva-fashion-commerce/blob/main/'
-    for label,path in [('Catalogue','docs/02-requirement-elicitation/requirements-catalogue.csv'),('Use cases','docs/04-requirements-specification/use-cases.json'),('Rules','docs/04-requirements-specification/business-rules.json'),('Stories and AC','docs/04-requirements-specification/web-core-stories.json'),('UI review','docs/07-ui-ux-design/UI_REVIEW.md'),('Screen register','docs/07-ui-ux-design/SCREEN_REGISTER.md')]:sources.append([label,source_url+path])
+    for label,path in [('Catalogue','docs/02-requirement-elicitation/requirements-catalogue.csv'),('Use cases','docs/04-requirements-specification/use-cases.json'),('Rules','docs/04-requirements-specification/business-rules.json'),('Stories and AC','docs/04-requirements-specification/web-core-stories.json'),('UI review','docs/07-ui-ux-design/UI_REVIEW.md'),('Screen register','docs/07-ui-ux-design/SCREEN_REGISTER.md'),('API contracts','docs/06-system-design/api/openapi.yaml'),('API exact trace','docs/06-system-design/api/api-trace.json')]:sources.append([label,source_url+path])
     return dict(trace_headers=HEADERS,trace=paths,other_headers=['Requirement','Type','BO','Parent requirements','Status','Release scope','Open questions','Direct UC','Implementation Status','Test Result'],others=others,catalogue_headers=list(reqs[0]),catalogue=[[r[k] for k in reqs[0]] for r in reqs],sources=sources),core
 
 
@@ -73,7 +84,7 @@ def render(data,core):
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-SPEC-086 |
-| Phần / trạng thái | P04-07, Screen refinement P07-05; Draft/Proposed, mô phỏng |
+| Phần / trạng thái | P04-07, Screen refinement P07-05/API foundation P06-05; Draft/Proposed, mô phỏng |
 | Phạm vi | 41 FR, {len(paths)} đường FR×UC×US; 39 BR/SHR/NFR/TR riêng; 80 yêu cầu nguồn |
 | Core | {len(core)} FR có story; 40 US/120 AC nguồn không đổi |
 
@@ -86,7 +97,7 @@ Mỗi bảng dữ liệu có filter và freeze tiêu đề/cột nhận diện. 
 
 ## UI refinement P07-05
 
-44/44 Screen IDs có low/high design, gồm staff views dùng chung; hợp4 UI models có120/120 AC được ghi điểm thiết kế Partial-UI/Deferred-server có lý do. Cột Screen chỉ nối khi FR+UC của đường trace khớp Screen và có exact AC thuộc đúng story ở4 model, không nối toàn bộ Screen cùng UC. Đây là hỗ trợ thiết kế trên đường FR×UC×US, không khẳng định từng AC trong ô đã chứng minh mọi FR. Xem [UI Review](../07-ui-ux-design/UI_REVIEW.md) và4 CSV trace; API/TC vẫn Planned, implementation Not Started/product Not Run. FR ngoài core còn Planned theo scope.15 đường thiếu BRL/11 FR không được che bởi UI.
+44/44 Screen IDs có low/high design, gồm staff views dùng chung; hợp4 UI models có120/120 AC được ghi điểm thiết kế Partial-UI/Deferred-server có lý do. Cột Screen chỉ nối khi FR+UC của đường trace khớp Screen và có exact AC thuộc đúng story ở4 model, không nối toàn bộ Screen cùng UC. Đây là hỗ trợ thiết kế trên đường FR×UC×US, không khẳng định từng AC trong ô đã chứng minh mọi FR. Xem [UI Review](../07-ui-ux-design/UI_REVIEW.md) và4 CSV trace; API foundation P06-05 có exact contract IDs ởcột API, các nhánh còn lại Planned; TC Planned, implementation Not Started/product Not Run. FR ngoài core còn Planned theo scope.15 đường thiếu BRL/11 FR không được che bởi UI.
 
 ## Ý nghĩa trace
 
@@ -113,6 +124,11 @@ Nguồn: [CSV](../02-requirement-elicitation/requirements-catalogue.csv), [UC JS
 
 Các khoảng trống được giữ rõ cho phần tiếp theo: rule trực tiếp cho một số đường FR–UC–story, semantics các state conditional, policy/proof/quota/authority, API/TC, hoàn thiện policy/AC→TC và validation UI theo từng FR. [Checklist](REQUIREMENT_VALIDATION.md) là đầu vào thiết kế có điều kiện; chưa code trước gate8.
 '''
+    mapped=[r for r in paths if r[8]!='Planned']
+    text+='\n## API foundation P06-05\n\n'
+    text+=f'{len(mapped)}/{len(paths)} paths có API contract support qua đúng FR+UC+US+AC; không toàn bộcore API đã có. API ID là thiết kế, chưa endpoint chạy. [Guide](../06-system-design/API_DESIGN_GUIDE.md), [registry](../06-system-design/API_TRACEABILITY.md), [exact trace](../06-system-design/api/api-trace.json). P06-06 còn Planned, không lấp ô bằng API cùng UC. 15BRL-gap paths/13coreScreen-gap paths giữ nguyên.\n\n'
+    text+='| FR có contract foundation | API IDs (Draft-Simulated) |\n|---|---|\n'
+    for fid in sorted({r[2] for r in mapped}):text+='| '+fid+' | '+', '.join(sorted({a for r in mapped if r[2]==fid for a in r[8].split(', ')}))+' |\n'
     return text
 
 
@@ -123,7 +139,7 @@ def main():
         path.write_bytes(text.encode('utf-8'));temp=ROOT/'tmp/p04-07';temp.mkdir(parents=True,exist_ok=True)
         (temp/'workbooks.json').write_bytes((json.dumps(data,ensure_ascii=False,indent=2)+'\n').encode('utf-8'))
     else:assert path.read_text(encoding='utf-8')==text
-    print(f'Passed:41 FR/{len(data["trace"])} paths;39 other requirements;31 core FR/40 US/120 AC;Screen support Proposed/Partial-UI; API/TC Planned, implementation Not Started, product Not Run.')
+    print(f'Passed:41 FR/{len(data["trace"])} paths;39 other requirements;31 core FR/40 US/120 AC;Screen support Proposed/Partial-UI; API foundation Contract-Draft-Simulated/remaining Planned; TC Planned, implementation Not Started, product Not Run.')
 
 
 if __name__=='__main__':main()

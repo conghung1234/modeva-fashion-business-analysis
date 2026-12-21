@@ -1,0 +1,3971 @@
+{
+  "part": "P06-05",
+  "evidence_type": "Simulated",
+  "links": [
+    {
+      "api": "API-001",
+      "operationId": "registerCustomer",
+      "fr": "FR-029",
+      "uc": "UC-001",
+      "us": "US-001",
+      "ac": "AC-001",
+      "screens": [
+        "SCR-008"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-001",
+      "operationId": "registerCustomer",
+      "fr": "FR-029",
+      "uc": "UC-001",
+      "us": "US-001",
+      "ac": "AC-002",
+      "screens": [
+        "SCR-008"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-001",
+      "operationId": "registerCustomer",
+      "fr": "FR-029",
+      "uc": "UC-001",
+      "us": "US-001",
+      "ac": "AC-003",
+      "screens": [
+        "SCR-008"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-002",
+      "operationId": "startSession",
+      "fr": "FR-029",
+      "uc": "UC-002",
+      "us": "US-002",
+      "ac": "AC-004",
+      "screens": [
+        "SCR-009"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-002",
+      "operationId": "startSession",
+      "fr": "FR-029",
+      "uc": "UC-002",
+      "us": "US-002",
+      "ac": "AC-005",
+      "screens": [
+        "SCR-009"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-002",
+      "operationId": "startSession",
+      "fr": "FR-029",
+      "uc": "UC-002",
+      "us": "US-002",
+      "ac": "AC-006",
+      "screens": [
+        "SCR-009"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-003",
+      "operationId": "endOwnSession",
+      "fr": "FR-029",
+      "uc": "UC-003",
+      "us": "US-003",
+      "ac": "AC-007",
+      "screens": [
+        "SCR-044"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-003",
+      "operationId": "endOwnSession",
+      "fr": "FR-029",
+      "uc": "UC-003",
+      "us": "US-003",
+      "ac": "AC-008",
+      "screens": [
+        "SCR-044"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-003",
+      "operationId": "endOwnSession",
+      "fr": "FR-029",
+      "uc": "UC-003",
+      "us": "US-003",
+      "ac": "AC-009",
+      "screens": [
+        "SCR-044"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-004",
+      "operationId": "getOwnAccount",
+      "fr": "FR-029",
+      "uc": "UC-002",
+      "us": "US-002",
+      "ac": "AC-004",
+      "screens": [
+        "SCR-009"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-004",
+      "operationId": "getOwnAccount",
+      "fr": "FR-030",
+      "uc": "UC-025",
+      "us": "US-040",
+      "ac": "AC-118",
+      "screens": [
+        "SCR-039",
+        "SCR-040"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-004",
+      "operationId": "getOwnAccount",
+      "fr": "FR-030",
+      "uc": "UC-025",
+      "us": "US-040",
+      "ac": "AC-120",
+      "screens": [
+        "SCR-039",
+        "SCR-040"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-005",
+      "operationId": "getOwnProfile",
+      "fr": "FR-005",
+      "uc": "UC-004",
+      "us": "US-004",
+      "ac": "AC-010",
+      "screens": [
+        "SCR-010"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-005",
+      "operationId": "getOwnProfile",
+      "fr": "FR-005",
+      "uc": "UC-004",
+      "us": "US-004",
+      "ac": "AC-011",
+      "screens": [
+        "SCR-010"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-005",
+      "operationId": "getOwnProfile",
+      "fr": "FR-005",
+      "uc": "UC-004",
+      "us": "US-004",
+      "ac": "AC-012",
+      "screens": [
+        "SCR-010"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-005",
+      "operationId": "getOwnProfile",
+      "fr": "FR-029",
+      "uc": "UC-004",
+      "us": "US-004",
+      "ac": "AC-010",
+      "screens": [
+        "SCR-010"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-005",
+      "operationId": "getOwnProfile",
+      "fr": "FR-029",
+      "uc": "UC-004",
+      "us": "US-004",
+      "ac": "AC-011",
+      "screens": [
+        "SCR-010"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-005",
+      "operationId": "getOwnProfile",
+      "fr": "FR-029",
+      "uc": "UC-004",
+      "us": "US-004",
+      "ac": "AC-012",
+      "screens": [
+        "SCR-010"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-006",
+      "operationId": "updateOwnProfile",
+      "fr": "FR-005",
+      "uc": "UC-004",
+      "us": "US-004",
+      "ac": "AC-010",
+      "screens": [
+        "SCR-010"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-006",
+      "operationId": "updateOwnProfile",
+      "fr": "FR-005",
+      "uc": "UC-004",
+      "us": "US-004",
+      "ac": "AC-011",
+      "screens": [
+        "SCR-010"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-006",
+      "operationId": "updateOwnProfile",
+      "fr": "FR-005",
+      "uc": "UC-004",
+      "us": "US-004",
+      "ac": "AC-012",
+      "screens": [
+        "SCR-010"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-006",
+      "operationId": "updateOwnProfile",
+      "fr": "FR-029",
+      "uc": "UC-004",
+      "us": "US-004",
+      "ac": "AC-010",
+      "screens": [
+        "SCR-010"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-006",
+      "operationId": "updateOwnProfile",
+      "fr": "FR-029",
+      "uc": "UC-004",
+      "us": "US-004",
+      "ac": "AC-011",
+      "screens": [
+        "SCR-010"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-006",
+      "operationId": "updateOwnProfile",
+      "fr": "FR-029",
+      "uc": "UC-004",
+      "us": "US-004",
+      "ac": "AC-012",
+      "screens": [
+        "SCR-010"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-007",
+      "operationId": "replaceOwnAddresses",
+      "fr": "FR-005",
+      "uc": "UC-004",
+      "us": "US-004",
+      "ac": "AC-010",
+      "screens": [
+        "SCR-010"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-007",
+      "operationId": "replaceOwnAddresses",
+      "fr": "FR-005",
+      "uc": "UC-004",
+      "us": "US-004",
+      "ac": "AC-011",
+      "screens": [
+        "SCR-010"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-007",
+      "operationId": "replaceOwnAddresses",
+      "fr": "FR-005",
+      "uc": "UC-004",
+      "us": "US-004",
+      "ac": "AC-012",
+      "screens": [
+        "SCR-010"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-007",
+      "operationId": "replaceOwnAddresses",
+      "fr": "FR-029",
+      "uc": "UC-004",
+      "us": "US-004",
+      "ac": "AC-010",
+      "screens": [
+        "SCR-010"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-007",
+      "operationId": "replaceOwnAddresses",
+      "fr": "FR-029",
+      "uc": "UC-004",
+      "us": "US-004",
+      "ac": "AC-011",
+      "screens": [
+        "SCR-010"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-007",
+      "operationId": "replaceOwnAddresses",
+      "fr": "FR-029",
+      "uc": "UC-004",
+      "us": "US-004",
+      "ac": "AC-012",
+      "screens": [
+        "SCR-010"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-008",
+      "operationId": "listPublicCategories",
+      "fr": "FR-002",
+      "uc": "UC-005",
+      "us": "US-005",
+      "ac": "AC-013",
+      "screens": [
+        "SCR-001",
+        "SCR-002"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-008",
+      "operationId": "listPublicCategories",
+      "fr": "FR-002",
+      "uc": "UC-005",
+      "us": "US-005",
+      "ac": "AC-014",
+      "screens": [
+        "SCR-001",
+        "SCR-002"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-008",
+      "operationId": "listPublicCategories",
+      "fr": "FR-002",
+      "uc": "UC-005",
+      "us": "US-005",
+      "ac": "AC-015",
+      "screens": [
+        "SCR-001",
+        "SCR-002"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-009",
+      "operationId": "searchPublicProducts",
+      "fr": "FR-002",
+      "uc": "UC-005",
+      "us": "US-005",
+      "ac": "AC-013",
+      "screens": [
+        "SCR-001",
+        "SCR-002"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-009",
+      "operationId": "searchPublicProducts",
+      "fr": "FR-002",
+      "uc": "UC-005",
+      "us": "US-005",
+      "ac": "AC-014",
+      "screens": [
+        "SCR-001",
+        "SCR-002"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-009",
+      "operationId": "searchPublicProducts",
+      "fr": "FR-002",
+      "uc": "UC-005",
+      "us": "US-005",
+      "ac": "AC-015",
+      "screens": [
+        "SCR-001",
+        "SCR-002"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-009",
+      "operationId": "searchPublicProducts",
+      "fr": "FR-002",
+      "uc": "UC-006",
+      "us": "US-006",
+      "ac": "AC-016",
+      "screens": [
+        "SCR-002"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-009",
+      "operationId": "searchPublicProducts",
+      "fr": "FR-002",
+      "uc": "UC-006",
+      "us": "US-006",
+      "ac": "AC-017",
+      "screens": [
+        "SCR-002"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-009",
+      "operationId": "searchPublicProducts",
+      "fr": "FR-002",
+      "uc": "UC-006",
+      "us": "US-006",
+      "ac": "AC-018",
+      "screens": [
+        "SCR-002"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-010",
+      "operationId": "getPublicProduct",
+      "fr": "FR-002",
+      "uc": "UC-007",
+      "us": "US-007",
+      "ac": "AC-019",
+      "screens": [
+        "SCR-003"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-010",
+      "operationId": "getPublicProduct",
+      "fr": "FR-002",
+      "uc": "UC-007",
+      "us": "US-007",
+      "ac": "AC-020",
+      "screens": [
+        "SCR-003"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-010",
+      "operationId": "getPublicProduct",
+      "fr": "FR-002",
+      "uc": "UC-007",
+      "us": "US-007",
+      "ac": "AC-021",
+      "screens": [
+        "SCR-003"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-010",
+      "operationId": "getPublicProduct",
+      "fr": "FR-003",
+      "uc": "UC-007",
+      "us": "US-007",
+      "ac": "AC-019",
+      "screens": [
+        "SCR-003"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-010",
+      "operationId": "getPublicProduct",
+      "fr": "FR-003",
+      "uc": "UC-007",
+      "us": "US-007",
+      "ac": "AC-020",
+      "screens": [
+        "SCR-003"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-010",
+      "operationId": "getPublicProduct",
+      "fr": "FR-003",
+      "uc": "UC-007",
+      "us": "US-007",
+      "ac": "AC-021",
+      "screens": [
+        "SCR-003"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-011",
+      "operationId": "getPublicAvailability",
+      "fr": "FR-003",
+      "uc": "UC-007",
+      "us": "US-007",
+      "ac": "AC-019",
+      "screens": [
+        "SCR-003"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-011",
+      "operationId": "getPublicAvailability",
+      "fr": "FR-003",
+      "uc": "UC-007",
+      "us": "US-007",
+      "ac": "AC-020",
+      "screens": [
+        "SCR-003"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-011",
+      "operationId": "getPublicAvailability",
+      "fr": "FR-003",
+      "uc": "UC-007",
+      "us": "US-007",
+      "ac": "AC-021",
+      "screens": [
+        "SCR-003"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-012",
+      "operationId": "getPublicPolicy",
+      "fr": "FR-031",
+      "uc": "UC-005",
+      "us": "US-014",
+      "ac": "AC-040",
+      "screens": [
+        "SCR-043"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-012",
+      "operationId": "getPublicPolicy",
+      "fr": "FR-031",
+      "uc": "UC-005",
+      "us": "US-014",
+      "ac": "AC-041",
+      "screens": [
+        "SCR-043"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-012",
+      "operationId": "getPublicPolicy",
+      "fr": "FR-031",
+      "uc": "UC-005",
+      "us": "US-014",
+      "ac": "AC-042",
+      "screens": [
+        "SCR-043"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-013",
+      "operationId": "listWorkProducts",
+      "fr": "FR-001",
+      "uc": "UC-014",
+      "us": "US-021",
+      "ac": "AC-061",
+      "screens": [
+        "SCR-038"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-013",
+      "operationId": "listWorkProducts",
+      "fr": "FR-001",
+      "uc": "UC-014",
+      "us": "US-021",
+      "ac": "AC-062",
+      "screens": [
+        "SCR-038"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-013",
+      "operationId": "listWorkProducts",
+      "fr": "FR-001",
+      "uc": "UC-014",
+      "us": "US-021",
+      "ac": "AC-063",
+      "screens": [
+        "SCR-038"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-014",
+      "operationId": "getWorkProduct",
+      "fr": "FR-001",
+      "uc": "UC-014",
+      "us": "US-021",
+      "ac": "AC-061",
+      "screens": [
+        "SCR-038"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-014",
+      "operationId": "getWorkProduct",
+      "fr": "FR-001",
+      "uc": "UC-014",
+      "us": "US-021",
+      "ac": "AC-062",
+      "screens": [
+        "SCR-038"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-014",
+      "operationId": "getWorkProduct",
+      "fr": "FR-001",
+      "uc": "UC-014",
+      "us": "US-021",
+      "ac": "AC-063",
+      "screens": [
+        "SCR-038"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-015",
+      "operationId": "createCategory",
+      "fr": "FR-001",
+      "uc": "UC-014",
+      "us": "US-021",
+      "ac": "AC-061",
+      "screens": [
+        "SCR-038"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-015",
+      "operationId": "createCategory",
+      "fr": "FR-001",
+      "uc": "UC-014",
+      "us": "US-021",
+      "ac": "AC-062",
+      "screens": [
+        "SCR-038"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-015",
+      "operationId": "createCategory",
+      "fr": "FR-001",
+      "uc": "UC-014",
+      "us": "US-021",
+      "ac": "AC-063",
+      "screens": [
+        "SCR-038"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-016",
+      "operationId": "updateCategory",
+      "fr": "FR-001",
+      "uc": "UC-014",
+      "us": "US-021",
+      "ac": "AC-061",
+      "screens": [
+        "SCR-038"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-016",
+      "operationId": "updateCategory",
+      "fr": "FR-001",
+      "uc": "UC-014",
+      "us": "US-021",
+      "ac": "AC-062",
+      "screens": [
+        "SCR-038"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-016",
+      "operationId": "updateCategory",
+      "fr": "FR-001",
+      "uc": "UC-014",
+      "us": "US-021",
+      "ac": "AC-063",
+      "screens": [
+        "SCR-038"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-017",
+      "operationId": "createProduct",
+      "fr": "FR-001",
+      "uc": "UC-014",
+      "us": "US-021",
+      "ac": "AC-061",
+      "screens": [
+        "SCR-038"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-017",
+      "operationId": "createProduct",
+      "fr": "FR-001",
+      "uc": "UC-014",
+      "us": "US-021",
+      "ac": "AC-062",
+      "screens": [
+        "SCR-038"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-017",
+      "operationId": "createProduct",
+      "fr": "FR-001",
+      "uc": "UC-014",
+      "us": "US-021",
+      "ac": "AC-063",
+      "screens": [
+        "SCR-038"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-018",
+      "operationId": "updateProduct",
+      "fr": "FR-001",
+      "uc": "UC-014",
+      "us": "US-021",
+      "ac": "AC-061",
+      "screens": [
+        "SCR-038"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-018",
+      "operationId": "updateProduct",
+      "fr": "FR-001",
+      "uc": "UC-014",
+      "us": "US-021",
+      "ac": "AC-062",
+      "screens": [
+        "SCR-038"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-018",
+      "operationId": "updateProduct",
+      "fr": "FR-001",
+      "uc": "UC-014",
+      "us": "US-021",
+      "ac": "AC-063",
+      "screens": [
+        "SCR-038"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-019",
+      "operationId": "publishProduct",
+      "fr": "FR-001",
+      "uc": "UC-014",
+      "us": "US-021",
+      "ac": "AC-061",
+      "screens": [
+        "SCR-038"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-019",
+      "operationId": "publishProduct",
+      "fr": "FR-001",
+      "uc": "UC-014",
+      "us": "US-021",
+      "ac": "AC-062",
+      "screens": [
+        "SCR-038"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-019",
+      "operationId": "publishProduct",
+      "fr": "FR-001",
+      "uc": "UC-014",
+      "us": "US-021",
+      "ac": "AC-063",
+      "screens": [
+        "SCR-038"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-020",
+      "operationId": "retireProduct",
+      "fr": "FR-001",
+      "uc": "UC-014",
+      "us": "US-021",
+      "ac": "AC-063",
+      "screens": [
+        "SCR-038"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-021",
+      "operationId": "createSku",
+      "fr": "FR-001",
+      "uc": "UC-014",
+      "us": "US-021",
+      "ac": "AC-061",
+      "screens": [
+        "SCR-038"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-021",
+      "operationId": "createSku",
+      "fr": "FR-001",
+      "uc": "UC-014",
+      "us": "US-021",
+      "ac": "AC-062",
+      "screens": [
+        "SCR-038"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-021",
+      "operationId": "createSku",
+      "fr": "FR-001",
+      "uc": "UC-014",
+      "us": "US-021",
+      "ac": "AC-063",
+      "screens": [
+        "SCR-038"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-022",
+      "operationId": "updateSku",
+      "fr": "FR-001",
+      "uc": "UC-014",
+      "us": "US-021",
+      "ac": "AC-061",
+      "screens": [
+        "SCR-038"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-022",
+      "operationId": "updateSku",
+      "fr": "FR-001",
+      "uc": "UC-014",
+      "us": "US-021",
+      "ac": "AC-062",
+      "screens": [
+        "SCR-038"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-022",
+      "operationId": "updateSku",
+      "fr": "FR-001",
+      "uc": "UC-014",
+      "us": "US-021",
+      "ac": "AC-063",
+      "screens": [
+        "SCR-038"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-023",
+      "operationId": "replaceProductMedia",
+      "fr": "FR-001",
+      "uc": "UC-014",
+      "us": "US-021",
+      "ac": "AC-061",
+      "screens": [
+        "SCR-038"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-023",
+      "operationId": "replaceProductMedia",
+      "fr": "FR-001",
+      "uc": "UC-014",
+      "us": "US-021",
+      "ac": "AC-062",
+      "screens": [
+        "SCR-038"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-023",
+      "operationId": "replaceProductMedia",
+      "fr": "FR-001",
+      "uc": "UC-014",
+      "us": "US-021",
+      "ac": "AC-063",
+      "screens": [
+        "SCR-038"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-024",
+      "operationId": "replaceSizeGuide",
+      "fr": "FR-001",
+      "uc": "UC-014",
+      "us": "US-021",
+      "ac": "AC-061",
+      "screens": [
+        "SCR-038"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-024",
+      "operationId": "replaceSizeGuide",
+      "fr": "FR-001",
+      "uc": "UC-014",
+      "us": "US-021",
+      "ac": "AC-062",
+      "screens": [
+        "SCR-038"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-024",
+      "operationId": "replaceSizeGuide",
+      "fr": "FR-001",
+      "uc": "UC-014",
+      "us": "US-021",
+      "ac": "AC-063",
+      "screens": [
+        "SCR-038"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-025",
+      "operationId": "proposeCatalogueIdentity",
+      "fr": "FR-001",
+      "uc": "UC-014",
+      "us": "US-021",
+      "ac": "AC-062",
+      "screens": [
+        "SCR-038"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-026",
+      "operationId": "listStaff",
+      "fr": "FR-030",
+      "uc": "UC-025",
+      "us": "US-040",
+      "ac": "AC-118",
+      "screens": [
+        "SCR-039"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-026",
+      "operationId": "listStaff",
+      "fr": "FR-030",
+      "uc": "UC-025",
+      "us": "US-040",
+      "ac": "AC-119",
+      "screens": [
+        "SCR-039"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-026",
+      "operationId": "listStaff",
+      "fr": "FR-030",
+      "uc": "UC-025",
+      "us": "US-040",
+      "ac": "AC-120",
+      "screens": [
+        "SCR-039"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-027",
+      "operationId": "getStaff",
+      "fr": "FR-030",
+      "uc": "UC-025",
+      "us": "US-040",
+      "ac": "AC-118",
+      "screens": [
+        "SCR-039"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-027",
+      "operationId": "getStaff",
+      "fr": "FR-030",
+      "uc": "UC-025",
+      "us": "US-040",
+      "ac": "AC-119",
+      "screens": [
+        "SCR-039"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-027",
+      "operationId": "getStaff",
+      "fr": "FR-030",
+      "uc": "UC-025",
+      "us": "US-040",
+      "ac": "AC-120",
+      "screens": [
+        "SCR-039"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-028",
+      "operationId": "createLockedStaff",
+      "fr": "FR-030",
+      "uc": "UC-025",
+      "us": "US-040",
+      "ac": "AC-118",
+      "screens": [
+        "SCR-039"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-028",
+      "operationId": "createLockedStaff",
+      "fr": "FR-030",
+      "uc": "UC-025",
+      "us": "US-040",
+      "ac": "AC-119",
+      "screens": [
+        "SCR-039"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-029",
+      "operationId": "updateStaffState",
+      "fr": "FR-030",
+      "uc": "UC-025",
+      "us": "US-040",
+      "ac": "AC-118",
+      "screens": [
+        "SCR-039"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-029",
+      "operationId": "updateStaffState",
+      "fr": "FR-030",
+      "uc": "UC-025",
+      "us": "US-040",
+      "ac": "AC-119",
+      "screens": [
+        "SCR-039"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-029",
+      "operationId": "updateStaffState",
+      "fr": "FR-030",
+      "uc": "UC-025",
+      "us": "US-040",
+      "ac": "AC-120",
+      "screens": [
+        "SCR-039"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-030",
+      "operationId": "readRoleMatrix",
+      "fr": "FR-030",
+      "uc": "UC-025",
+      "us": "US-040",
+      "ac": "AC-118",
+      "screens": [
+        "SCR-040"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-030",
+      "operationId": "readRoleMatrix",
+      "fr": "FR-030",
+      "uc": "UC-025",
+      "us": "US-040",
+      "ac": "AC-119",
+      "screens": [
+        "SCR-040"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-031",
+      "operationId": "replaceStaffGrants",
+      "fr": "FR-030",
+      "uc": "UC-025",
+      "us": "US-040",
+      "ac": "AC-118",
+      "screens": [
+        "SCR-040"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-031",
+      "operationId": "replaceStaffGrants",
+      "fr": "FR-030",
+      "uc": "UC-025",
+      "us": "US-040",
+      "ac": "AC-119",
+      "screens": [
+        "SCR-040"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-031",
+      "operationId": "replaceStaffGrants",
+      "fr": "FR-030",
+      "uc": "UC-025",
+      "us": "US-040",
+      "ac": "AC-120",
+      "screens": [
+        "SCR-040"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-032",
+      "operationId": "listScopedStock",
+      "fr": "FR-003",
+      "uc": "UC-007",
+      "us": "US-007",
+      "ac": "AC-019",
+      "screens": [
+        "SCR-025"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-032",
+      "operationId": "listScopedStock",
+      "fr": "FR-024",
+      "uc": "UC-021",
+      "us": "US-034",
+      "ac": "AC-100",
+      "screens": [
+        "SCR-025"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-032",
+      "operationId": "listScopedStock",
+      "fr": "FR-024",
+      "uc": "UC-021",
+      "us": "US-034",
+      "ac": "AC-101",
+      "screens": [
+        "SCR-025"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-032",
+      "operationId": "listScopedStock",
+      "fr": "FR-024",
+      "uc": "UC-021",
+      "us": "US-034",
+      "ac": "AC-102",
+      "screens": [
+        "SCR-025"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-032",
+      "operationId": "listScopedStock",
+      "fr": "FR-025",
+      "uc": "UC-021",
+      "us": "US-034",
+      "ac": "AC-100",
+      "screens": [
+        "SCR-025"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-032",
+      "operationId": "listScopedStock",
+      "fr": "FR-025",
+      "uc": "UC-021",
+      "us": "US-034",
+      "ac": "AC-101",
+      "screens": [
+        "SCR-025"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-032",
+      "operationId": "listScopedStock",
+      "fr": "FR-025",
+      "uc": "UC-021",
+      "us": "US-034",
+      "ac": "AC-102",
+      "screens": [
+        "SCR-025"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-033",
+      "operationId": "getScopedStock",
+      "fr": "FR-003",
+      "uc": "UC-007",
+      "us": "US-007",
+      "ac": "AC-019",
+      "screens": [
+        "SCR-025"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-033",
+      "operationId": "getScopedStock",
+      "fr": "FR-024",
+      "uc": "UC-021",
+      "us": "US-034",
+      "ac": "AC-100",
+      "screens": [
+        "SCR-025"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-033",
+      "operationId": "getScopedStock",
+      "fr": "FR-024",
+      "uc": "UC-021",
+      "us": "US-034",
+      "ac": "AC-101",
+      "screens": [
+        "SCR-025"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-033",
+      "operationId": "getScopedStock",
+      "fr": "FR-024",
+      "uc": "UC-021",
+      "us": "US-034",
+      "ac": "AC-102",
+      "screens": [
+        "SCR-025"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-033",
+      "operationId": "getScopedStock",
+      "fr": "FR-025",
+      "uc": "UC-021",
+      "us": "US-034",
+      "ac": "AC-100",
+      "screens": [
+        "SCR-025"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-033",
+      "operationId": "getScopedStock",
+      "fr": "FR-025",
+      "uc": "UC-021",
+      "us": "US-034",
+      "ac": "AC-101",
+      "screens": [
+        "SCR-025"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-033",
+      "operationId": "getScopedStock",
+      "fr": "FR-025",
+      "uc": "UC-021",
+      "us": "US-034",
+      "ac": "AC-102",
+      "screens": [
+        "SCR-025"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-034",
+      "operationId": "listStockMovements",
+      "fr": "FR-003",
+      "uc": "UC-007",
+      "us": "US-007",
+      "ac": "AC-019",
+      "screens": [
+        "SCR-025"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-034",
+      "operationId": "listStockMovements",
+      "fr": "FR-024",
+      "uc": "UC-021",
+      "us": "US-034",
+      "ac": "AC-100",
+      "screens": [
+        "SCR-025"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-034",
+      "operationId": "listStockMovements",
+      "fr": "FR-024",
+      "uc": "UC-021",
+      "us": "US-034",
+      "ac": "AC-101",
+      "screens": [
+        "SCR-025"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-034",
+      "operationId": "listStockMovements",
+      "fr": "FR-024",
+      "uc": "UC-021",
+      "us": "US-034",
+      "ac": "AC-102",
+      "screens": [
+        "SCR-025"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-034",
+      "operationId": "listStockMovements",
+      "fr": "FR-025",
+      "uc": "UC-021",
+      "us": "US-034",
+      "ac": "AC-100",
+      "screens": [
+        "SCR-025"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-034",
+      "operationId": "listStockMovements",
+      "fr": "FR-025",
+      "uc": "UC-021",
+      "us": "US-034",
+      "ac": "AC-101",
+      "screens": [
+        "SCR-025"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-034",
+      "operationId": "listStockMovements",
+      "fr": "FR-025",
+      "uc": "UC-021",
+      "us": "US-034",
+      "ac": "AC-102",
+      "screens": [
+        "SCR-025"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-035",
+      "operationId": "listStockDocuments",
+      "fr": "FR-020",
+      "uc": "UC-018",
+      "us": "US-030",
+      "ac": "AC-088",
+      "screens": [
+        "SCR-028"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-035",
+      "operationId": "listStockDocuments",
+      "fr": "FR-020",
+      "uc": "UC-018",
+      "us": "US-030",
+      "ac": "AC-090",
+      "screens": [
+        "SCR-028"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-035",
+      "operationId": "listStockDocuments",
+      "fr": "FR-020",
+      "uc": "UC-020",
+      "us": "US-030",
+      "ac": "AC-088",
+      "screens": [
+        "SCR-028"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-035",
+      "operationId": "listStockDocuments",
+      "fr": "FR-020",
+      "uc": "UC-020",
+      "us": "US-030",
+      "ac": "AC-090",
+      "screens": [
+        "SCR-028"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-035",
+      "operationId": "listStockDocuments",
+      "fr": "FR-023",
+      "uc": "UC-018",
+      "us": "US-030",
+      "ac": "AC-088",
+      "screens": [
+        "SCR-028"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-035",
+      "operationId": "listStockDocuments",
+      "fr": "FR-023",
+      "uc": "UC-018",
+      "us": "US-030",
+      "ac": "AC-090",
+      "screens": [
+        "SCR-028"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-035",
+      "operationId": "listStockDocuments",
+      "fr": "FR-023",
+      "uc": "UC-020",
+      "us": "US-030",
+      "ac": "AC-088",
+      "screens": [
+        "SCR-026",
+        "SCR-028"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-035",
+      "operationId": "listStockDocuments",
+      "fr": "FR-023",
+      "uc": "UC-020",
+      "us": "US-030",
+      "ac": "AC-090",
+      "screens": [
+        "SCR-026",
+        "SCR-028"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-035",
+      "operationId": "listStockDocuments",
+      "fr": "FR-023",
+      "uc": "UC-020",
+      "us": "US-033",
+      "ac": "AC-097",
+      "screens": [
+        "SCR-026",
+        "SCR-028"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-035",
+      "operationId": "listStockDocuments",
+      "fr": "FR-024",
+      "uc": "UC-021",
+      "us": "US-034",
+      "ac": "AC-100",
+      "screens": [
+        "SCR-029",
+        "SCR-030"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-035",
+      "operationId": "listStockDocuments",
+      "fr": "FR-024",
+      "uc": "UC-021",
+      "us": "US-035",
+      "ac": "AC-103",
+      "screens": [
+        "SCR-029",
+        "SCR-030"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-035",
+      "operationId": "listStockDocuments",
+      "fr": "FR-025",
+      "uc": "UC-020",
+      "us": "US-033",
+      "ac": "AC-097",
+      "screens": [
+        "SCR-026",
+        "SCR-028"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-035",
+      "operationId": "listStockDocuments",
+      "fr": "FR-025",
+      "uc": "UC-021",
+      "us": "US-034",
+      "ac": "AC-100",
+      "screens": [
+        "SCR-029",
+        "SCR-030"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-035",
+      "operationId": "listStockDocuments",
+      "fr": "FR-025",
+      "uc": "UC-021",
+      "us": "US-035",
+      "ac": "AC-103",
+      "screens": [
+        "SCR-029",
+        "SCR-030"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-035",
+      "operationId": "listStockDocuments",
+      "fr": "FR-028",
+      "uc": "UC-020",
+      "us": "US-033",
+      "ac": "AC-097",
+      "screens": [
+        "SCR-026",
+        "SCR-028"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-036",
+      "operationId": "getStockDocument",
+      "fr": "FR-020",
+      "uc": "UC-018",
+      "us": "US-030",
+      "ac": "AC-088",
+      "screens": [
+        "SCR-028"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-036",
+      "operationId": "getStockDocument",
+      "fr": "FR-020",
+      "uc": "UC-018",
+      "us": "US-030",
+      "ac": "AC-090",
+      "screens": [
+        "SCR-028"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-036",
+      "operationId": "getStockDocument",
+      "fr": "FR-020",
+      "uc": "UC-020",
+      "us": "US-030",
+      "ac": "AC-088",
+      "screens": [
+        "SCR-028"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-036",
+      "operationId": "getStockDocument",
+      "fr": "FR-020",
+      "uc": "UC-020",
+      "us": "US-030",
+      "ac": "AC-090",
+      "screens": [
+        "SCR-028"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-036",
+      "operationId": "getStockDocument",
+      "fr": "FR-023",
+      "uc": "UC-018",
+      "us": "US-030",
+      "ac": "AC-088",
+      "screens": [
+        "SCR-028"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-036",
+      "operationId": "getStockDocument",
+      "fr": "FR-023",
+      "uc": "UC-018",
+      "us": "US-030",
+      "ac": "AC-090",
+      "screens": [
+        "SCR-028"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-036",
+      "operationId": "getStockDocument",
+      "fr": "FR-023",
+      "uc": "UC-020",
+      "us": "US-030",
+      "ac": "AC-088",
+      "screens": [
+        "SCR-026",
+        "SCR-028"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-036",
+      "operationId": "getStockDocument",
+      "fr": "FR-023",
+      "uc": "UC-020",
+      "us": "US-030",
+      "ac": "AC-090",
+      "screens": [
+        "SCR-026",
+        "SCR-028"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-036",
+      "operationId": "getStockDocument",
+      "fr": "FR-023",
+      "uc": "UC-020",
+      "us": "US-033",
+      "ac": "AC-097",
+      "screens": [
+        "SCR-026",
+        "SCR-028"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-036",
+      "operationId": "getStockDocument",
+      "fr": "FR-024",
+      "uc": "UC-021",
+      "us": "US-034",
+      "ac": "AC-100",
+      "screens": [
+        "SCR-029",
+        "SCR-030"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-036",
+      "operationId": "getStockDocument",
+      "fr": "FR-024",
+      "uc": "UC-021",
+      "us": "US-035",
+      "ac": "AC-103",
+      "screens": [
+        "SCR-029",
+        "SCR-030"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-036",
+      "operationId": "getStockDocument",
+      "fr": "FR-025",
+      "uc": "UC-020",
+      "us": "US-033",
+      "ac": "AC-097",
+      "screens": [
+        "SCR-026",
+        "SCR-028"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-036",
+      "operationId": "getStockDocument",
+      "fr": "FR-025",
+      "uc": "UC-021",
+      "us": "US-034",
+      "ac": "AC-100",
+      "screens": [
+        "SCR-029",
+        "SCR-030"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-036",
+      "operationId": "getStockDocument",
+      "fr": "FR-025",
+      "uc": "UC-021",
+      "us": "US-035",
+      "ac": "AC-103",
+      "screens": [
+        "SCR-029",
+        "SCR-030"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-036",
+      "operationId": "getStockDocument",
+      "fr": "FR-028",
+      "uc": "UC-020",
+      "us": "US-033",
+      "ac": "AC-097",
+      "screens": [
+        "SCR-026",
+        "SCR-028"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-037",
+      "operationId": "createReceiptDraft",
+      "fr": "FR-023",
+      "uc": "UC-020",
+      "us": "US-033",
+      "ac": "AC-097",
+      "screens": [
+        "SCR-026",
+        "SCR-027"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-037",
+      "operationId": "createReceiptDraft",
+      "fr": "FR-023",
+      "uc": "UC-020",
+      "us": "US-033",
+      "ac": "AC-098",
+      "screens": [
+        "SCR-026",
+        "SCR-027"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-037",
+      "operationId": "createReceiptDraft",
+      "fr": "FR-023",
+      "uc": "UC-020",
+      "us": "US-033",
+      "ac": "AC-099",
+      "screens": [
+        "SCR-026",
+        "SCR-027"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-037",
+      "operationId": "createReceiptDraft",
+      "fr": "FR-025",
+      "uc": "UC-020",
+      "us": "US-033",
+      "ac": "AC-097",
+      "screens": [
+        "SCR-026",
+        "SCR-027"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-037",
+      "operationId": "createReceiptDraft",
+      "fr": "FR-025",
+      "uc": "UC-020",
+      "us": "US-033",
+      "ac": "AC-098",
+      "screens": [
+        "SCR-026",
+        "SCR-027"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-037",
+      "operationId": "createReceiptDraft",
+      "fr": "FR-025",
+      "uc": "UC-020",
+      "us": "US-033",
+      "ac": "AC-099",
+      "screens": [
+        "SCR-026",
+        "SCR-027"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-037",
+      "operationId": "createReceiptDraft",
+      "fr": "FR-028",
+      "uc": "UC-020",
+      "us": "US-033",
+      "ac": "AC-097",
+      "screens": [
+        "SCR-026",
+        "SCR-027"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-037",
+      "operationId": "createReceiptDraft",
+      "fr": "FR-028",
+      "uc": "UC-020",
+      "us": "US-033",
+      "ac": "AC-098",
+      "screens": [
+        "SCR-026",
+        "SCR-027"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-037",
+      "operationId": "createReceiptDraft",
+      "fr": "FR-028",
+      "uc": "UC-020",
+      "us": "US-033",
+      "ac": "AC-099",
+      "screens": [
+        "SCR-026",
+        "SCR-027"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-038",
+      "operationId": "createReturnReceiptDraft",
+      "fr": "FR-020",
+      "uc": "UC-018",
+      "us": "US-030",
+      "ac": "AC-088",
+      "screens": [
+        "SCR-028"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-038",
+      "operationId": "createReturnReceiptDraft",
+      "fr": "FR-020",
+      "uc": "UC-018",
+      "us": "US-030",
+      "ac": "AC-089",
+      "screens": [
+        "SCR-028"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-038",
+      "operationId": "createReturnReceiptDraft",
+      "fr": "FR-020",
+      "uc": "UC-018",
+      "us": "US-030",
+      "ac": "AC-090",
+      "screens": [
+        "SCR-028"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-038",
+      "operationId": "createReturnReceiptDraft",
+      "fr": "FR-020",
+      "uc": "UC-020",
+      "us": "US-030",
+      "ac": "AC-088",
+      "screens": [
+        "SCR-028"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-038",
+      "operationId": "createReturnReceiptDraft",
+      "fr": "FR-020",
+      "uc": "UC-020",
+      "us": "US-030",
+      "ac": "AC-089",
+      "screens": [
+        "SCR-028"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-038",
+      "operationId": "createReturnReceiptDraft",
+      "fr": "FR-020",
+      "uc": "UC-020",
+      "us": "US-030",
+      "ac": "AC-090",
+      "screens": [
+        "SCR-028"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-038",
+      "operationId": "createReturnReceiptDraft",
+      "fr": "FR-023",
+      "uc": "UC-018",
+      "us": "US-030",
+      "ac": "AC-088",
+      "screens": [
+        "SCR-028"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-038",
+      "operationId": "createReturnReceiptDraft",
+      "fr": "FR-023",
+      "uc": "UC-018",
+      "us": "US-030",
+      "ac": "AC-089",
+      "screens": [
+        "SCR-028"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-038",
+      "operationId": "createReturnReceiptDraft",
+      "fr": "FR-023",
+      "uc": "UC-018",
+      "us": "US-030",
+      "ac": "AC-090",
+      "screens": [
+        "SCR-028"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-038",
+      "operationId": "createReturnReceiptDraft",
+      "fr": "FR-023",
+      "uc": "UC-020",
+      "us": "US-030",
+      "ac": "AC-088",
+      "screens": [
+        "SCR-028"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-038",
+      "operationId": "createReturnReceiptDraft",
+      "fr": "FR-023",
+      "uc": "UC-020",
+      "us": "US-030",
+      "ac": "AC-089",
+      "screens": [
+        "SCR-028"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-038",
+      "operationId": "createReturnReceiptDraft",
+      "fr": "FR-023",
+      "uc": "UC-020",
+      "us": "US-030",
+      "ac": "AC-090",
+      "screens": [
+        "SCR-028"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-039",
+      "operationId": "createCountDraft",
+      "fr": "FR-024",
+      "uc": "UC-021",
+      "us": "US-034",
+      "ac": "AC-100",
+      "screens": [
+        "SCR-029"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-039",
+      "operationId": "createCountDraft",
+      "fr": "FR-024",
+      "uc": "UC-021",
+      "us": "US-034",
+      "ac": "AC-101",
+      "screens": [
+        "SCR-029"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-039",
+      "operationId": "createCountDraft",
+      "fr": "FR-024",
+      "uc": "UC-021",
+      "us": "US-034",
+      "ac": "AC-102",
+      "screens": [
+        "SCR-029"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-039",
+      "operationId": "createCountDraft",
+      "fr": "FR-025",
+      "uc": "UC-021",
+      "us": "US-034",
+      "ac": "AC-100",
+      "screens": [
+        "SCR-029"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-039",
+      "operationId": "createCountDraft",
+      "fr": "FR-025",
+      "uc": "UC-021",
+      "us": "US-034",
+      "ac": "AC-101",
+      "screens": [
+        "SCR-029"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-039",
+      "operationId": "createCountDraft",
+      "fr": "FR-025",
+      "uc": "UC-021",
+      "us": "US-034",
+      "ac": "AC-102",
+      "screens": [
+        "SCR-029"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-040",
+      "operationId": "requestStockAdjustment",
+      "fr": "FR-024",
+      "uc": "UC-021",
+      "us": "US-034",
+      "ac": "AC-100",
+      "screens": [
+        "SCR-030"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-040",
+      "operationId": "requestStockAdjustment",
+      "fr": "FR-024",
+      "uc": "UC-021",
+      "us": "US-034",
+      "ac": "AC-101",
+      "screens": [
+        "SCR-030"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-040",
+      "operationId": "requestStockAdjustment",
+      "fr": "FR-024",
+      "uc": "UC-021",
+      "us": "US-034",
+      "ac": "AC-102",
+      "screens": [
+        "SCR-030"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-040",
+      "operationId": "requestStockAdjustment",
+      "fr": "FR-025",
+      "uc": "UC-021",
+      "us": "US-034",
+      "ac": "AC-100",
+      "screens": [
+        "SCR-030"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-040",
+      "operationId": "requestStockAdjustment",
+      "fr": "FR-025",
+      "uc": "UC-021",
+      "us": "US-034",
+      "ac": "AC-101",
+      "screens": [
+        "SCR-030"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-040",
+      "operationId": "requestStockAdjustment",
+      "fr": "FR-025",
+      "uc": "UC-021",
+      "us": "US-034",
+      "ac": "AC-102",
+      "screens": [
+        "SCR-030"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-041",
+      "operationId": "recordPhysicalOrInventoryCount",
+      "fr": "FR-023",
+      "uc": "UC-020",
+      "us": "US-033",
+      "ac": "AC-097",
+      "screens": [
+        "SCR-027"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-041",
+      "operationId": "recordPhysicalOrInventoryCount",
+      "fr": "FR-023",
+      "uc": "UC-020",
+      "us": "US-033",
+      "ac": "AC-098",
+      "screens": [
+        "SCR-027"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-041",
+      "operationId": "recordPhysicalOrInventoryCount",
+      "fr": "FR-024",
+      "uc": "UC-021",
+      "us": "US-034",
+      "ac": "AC-100",
+      "screens": [
+        "SCR-029"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-041",
+      "operationId": "recordPhysicalOrInventoryCount",
+      "fr": "FR-024",
+      "uc": "UC-021",
+      "us": "US-034",
+      "ac": "AC-102",
+      "screens": [
+        "SCR-029"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-041",
+      "operationId": "recordPhysicalOrInventoryCount",
+      "fr": "FR-025",
+      "uc": "UC-020",
+      "us": "US-033",
+      "ac": "AC-097",
+      "screens": [
+        "SCR-027"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-041",
+      "operationId": "recordPhysicalOrInventoryCount",
+      "fr": "FR-025",
+      "uc": "UC-020",
+      "us": "US-033",
+      "ac": "AC-098",
+      "screens": [
+        "SCR-027"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-041",
+      "operationId": "recordPhysicalOrInventoryCount",
+      "fr": "FR-025",
+      "uc": "UC-021",
+      "us": "US-034",
+      "ac": "AC-100",
+      "screens": [
+        "SCR-029"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-041",
+      "operationId": "recordPhysicalOrInventoryCount",
+      "fr": "FR-025",
+      "uc": "UC-021",
+      "us": "US-034",
+      "ac": "AC-102",
+      "screens": [
+        "SCR-029"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-041",
+      "operationId": "recordPhysicalOrInventoryCount",
+      "fr": "FR-028",
+      "uc": "UC-020",
+      "us": "US-033",
+      "ac": "AC-097",
+      "screens": [
+        "SCR-027"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-041",
+      "operationId": "recordPhysicalOrInventoryCount",
+      "fr": "FR-028",
+      "uc": "UC-020",
+      "us": "US-033",
+      "ac": "AC-098",
+      "screens": [
+        "SCR-027"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-042",
+      "operationId": "acceptReceipt",
+      "fr": "FR-020",
+      "uc": "UC-018",
+      "us": "US-030",
+      "ac": "AC-088",
+      "screens": [
+        "SCR-028"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-042",
+      "operationId": "acceptReceipt",
+      "fr": "FR-020",
+      "uc": "UC-018",
+      "us": "US-030",
+      "ac": "AC-090",
+      "screens": [
+        "SCR-028"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-042",
+      "operationId": "acceptReceipt",
+      "fr": "FR-020",
+      "uc": "UC-020",
+      "us": "US-030",
+      "ac": "AC-088",
+      "screens": [
+        "SCR-028"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-042",
+      "operationId": "acceptReceipt",
+      "fr": "FR-020",
+      "uc": "UC-020",
+      "us": "US-030",
+      "ac": "AC-090",
+      "screens": [
+        "SCR-028"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-042",
+      "operationId": "acceptReceipt",
+      "fr": "FR-023",
+      "uc": "UC-018",
+      "us": "US-030",
+      "ac": "AC-088",
+      "screens": [
+        "SCR-028"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-042",
+      "operationId": "acceptReceipt",
+      "fr": "FR-023",
+      "uc": "UC-018",
+      "us": "US-030",
+      "ac": "AC-090",
+      "screens": [
+        "SCR-028"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-042",
+      "operationId": "acceptReceipt",
+      "fr": "FR-023",
+      "uc": "UC-020",
+      "us": "US-030",
+      "ac": "AC-088",
+      "screens": [
+        "SCR-027",
+        "SCR-028"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-042",
+      "operationId": "acceptReceipt",
+      "fr": "FR-023",
+      "uc": "UC-020",
+      "us": "US-030",
+      "ac": "AC-090",
+      "screens": [
+        "SCR-027",
+        "SCR-028"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-042",
+      "operationId": "acceptReceipt",
+      "fr": "FR-023",
+      "uc": "UC-020",
+      "us": "US-033",
+      "ac": "AC-097",
+      "screens": [
+        "SCR-027",
+        "SCR-028"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-042",
+      "operationId": "acceptReceipt",
+      "fr": "FR-023",
+      "uc": "UC-020",
+      "us": "US-033",
+      "ac": "AC-098",
+      "screens": [
+        "SCR-027",
+        "SCR-028"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-042",
+      "operationId": "acceptReceipt",
+      "fr": "FR-023",
+      "uc": "UC-020",
+      "us": "US-033",
+      "ac": "AC-099",
+      "screens": [
+        "SCR-027",
+        "SCR-028"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-042",
+      "operationId": "acceptReceipt",
+      "fr": "FR-025",
+      "uc": "UC-020",
+      "us": "US-033",
+      "ac": "AC-097",
+      "screens": [
+        "SCR-027",
+        "SCR-028"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-042",
+      "operationId": "acceptReceipt",
+      "fr": "FR-025",
+      "uc": "UC-020",
+      "us": "US-033",
+      "ac": "AC-098",
+      "screens": [
+        "SCR-027",
+        "SCR-028"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-042",
+      "operationId": "acceptReceipt",
+      "fr": "FR-025",
+      "uc": "UC-020",
+      "us": "US-033",
+      "ac": "AC-099",
+      "screens": [
+        "SCR-027",
+        "SCR-028"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-042",
+      "operationId": "acceptReceipt",
+      "fr": "FR-028",
+      "uc": "UC-020",
+      "us": "US-033",
+      "ac": "AC-097",
+      "screens": [
+        "SCR-027",
+        "SCR-028"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-042",
+      "operationId": "acceptReceipt",
+      "fr": "FR-028",
+      "uc": "UC-020",
+      "us": "US-033",
+      "ac": "AC-098",
+      "screens": [
+        "SCR-027",
+        "SCR-028"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-042",
+      "operationId": "acceptReceipt",
+      "fr": "FR-028",
+      "uc": "UC-020",
+      "us": "US-033",
+      "ac": "AC-099",
+      "screens": [
+        "SCR-027",
+        "SCR-028"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-043",
+      "operationId": "qualifyHeldGoods",
+      "fr": "FR-020",
+      "uc": "UC-018",
+      "us": "US-030",
+      "ac": "AC-088",
+      "screens": [
+        "SCR-028"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-043",
+      "operationId": "qualifyHeldGoods",
+      "fr": "FR-020",
+      "uc": "UC-018",
+      "us": "US-030",
+      "ac": "AC-090",
+      "screens": [
+        "SCR-028"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-043",
+      "operationId": "qualifyHeldGoods",
+      "fr": "FR-020",
+      "uc": "UC-020",
+      "us": "US-030",
+      "ac": "AC-088",
+      "screens": [
+        "SCR-028"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-043",
+      "operationId": "qualifyHeldGoods",
+      "fr": "FR-020",
+      "uc": "UC-020",
+      "us": "US-030",
+      "ac": "AC-090",
+      "screens": [
+        "SCR-028"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-043",
+      "operationId": "qualifyHeldGoods",
+      "fr": "FR-023",
+      "uc": "UC-018",
+      "us": "US-030",
+      "ac": "AC-088",
+      "screens": [
+        "SCR-028"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-043",
+      "operationId": "qualifyHeldGoods",
+      "fr": "FR-023",
+      "uc": "UC-018",
+      "us": "US-030",
+      "ac": "AC-090",
+      "screens": [
+        "SCR-028"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-043",
+      "operationId": "qualifyHeldGoods",
+      "fr": "FR-023",
+      "uc": "UC-020",
+      "us": "US-030",
+      "ac": "AC-088",
+      "screens": [
+        "SCR-027",
+        "SCR-028"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-043",
+      "operationId": "qualifyHeldGoods",
+      "fr": "FR-023",
+      "uc": "UC-020",
+      "us": "US-030",
+      "ac": "AC-090",
+      "screens": [
+        "SCR-027",
+        "SCR-028"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-043",
+      "operationId": "qualifyHeldGoods",
+      "fr": "FR-023",
+      "uc": "UC-020",
+      "us": "US-033",
+      "ac": "AC-097",
+      "screens": [
+        "SCR-027",
+        "SCR-028"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-043",
+      "operationId": "qualifyHeldGoods",
+      "fr": "FR-025",
+      "uc": "UC-020",
+      "us": "US-033",
+      "ac": "AC-097",
+      "screens": [
+        "SCR-027",
+        "SCR-028"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-044",
+      "operationId": "submitInventoryCount",
+      "fr": "FR-024",
+      "uc": "UC-021",
+      "us": "US-034",
+      "ac": "AC-100",
+      "screens": [
+        "SCR-029"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-044",
+      "operationId": "submitInventoryCount",
+      "fr": "FR-024",
+      "uc": "UC-021",
+      "us": "US-034",
+      "ac": "AC-101",
+      "screens": [
+        "SCR-029"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-044",
+      "operationId": "submitInventoryCount",
+      "fr": "FR-024",
+      "uc": "UC-021",
+      "us": "US-034",
+      "ac": "AC-102",
+      "screens": [
+        "SCR-029"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-044",
+      "operationId": "submitInventoryCount",
+      "fr": "FR-025",
+      "uc": "UC-021",
+      "us": "US-034",
+      "ac": "AC-100",
+      "screens": [
+        "SCR-029"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-044",
+      "operationId": "submitInventoryCount",
+      "fr": "FR-025",
+      "uc": "UC-021",
+      "us": "US-034",
+      "ac": "AC-101",
+      "screens": [
+        "SCR-029"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-044",
+      "operationId": "submitInventoryCount",
+      "fr": "FR-025",
+      "uc": "UC-021",
+      "us": "US-034",
+      "ac": "AC-102",
+      "screens": [
+        "SCR-029"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-045",
+      "operationId": "approveStockAdjustment",
+      "fr": "FR-024",
+      "uc": "UC-021",
+      "us": "US-035",
+      "ac": "AC-103",
+      "screens": [
+        "SCR-030"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-045",
+      "operationId": "approveStockAdjustment",
+      "fr": "FR-024",
+      "uc": "UC-021",
+      "us": "US-035",
+      "ac": "AC-104",
+      "screens": [
+        "SCR-030"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-045",
+      "operationId": "approveStockAdjustment",
+      "fr": "FR-024",
+      "uc": "UC-021",
+      "us": "US-035",
+      "ac": "AC-105",
+      "screens": [
+        "SCR-030"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-045",
+      "operationId": "approveStockAdjustment",
+      "fr": "FR-025",
+      "uc": "UC-021",
+      "us": "US-035",
+      "ac": "AC-103",
+      "screens": [
+        "SCR-030"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-045",
+      "operationId": "approveStockAdjustment",
+      "fr": "FR-025",
+      "uc": "UC-021",
+      "us": "US-035",
+      "ac": "AC-104",
+      "screens": [
+        "SCR-030"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-045",
+      "operationId": "approveStockAdjustment",
+      "fr": "FR-025",
+      "uc": "UC-021",
+      "us": "US-035",
+      "ac": "AC-105",
+      "screens": [
+        "SCR-030"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-046",
+      "operationId": "applyStockAdjustment",
+      "fr": "FR-024",
+      "uc": "UC-021",
+      "us": "US-035",
+      "ac": "AC-103",
+      "screens": [
+        "SCR-030"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-046",
+      "operationId": "applyStockAdjustment",
+      "fr": "FR-024",
+      "uc": "UC-021",
+      "us": "US-035",
+      "ac": "AC-104",
+      "screens": [
+        "SCR-030"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-046",
+      "operationId": "applyStockAdjustment",
+      "fr": "FR-024",
+      "uc": "UC-021",
+      "us": "US-035",
+      "ac": "AC-105",
+      "screens": [
+        "SCR-030"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-046",
+      "operationId": "applyStockAdjustment",
+      "fr": "FR-025",
+      "uc": "UC-021",
+      "us": "US-035",
+      "ac": "AC-103",
+      "screens": [
+        "SCR-030"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-046",
+      "operationId": "applyStockAdjustment",
+      "fr": "FR-025",
+      "uc": "UC-021",
+      "us": "US-035",
+      "ac": "AC-104",
+      "screens": [
+        "SCR-030"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-046",
+      "operationId": "applyStockAdjustment",
+      "fr": "FR-025",
+      "uc": "UC-021",
+      "us": "US-035",
+      "ac": "AC-105",
+      "screens": [
+        "SCR-030"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-047",
+      "operationId": "readFoundationOperation",
+      "fr": "FR-001",
+      "uc": "UC-014",
+      "us": "US-021",
+      "ac": "AC-063",
+      "screens": [
+        "SCR-038"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-047",
+      "operationId": "readFoundationOperation",
+      "fr": "FR-005",
+      "uc": "UC-004",
+      "us": "US-004",
+      "ac": "AC-012",
+      "screens": [
+        "SCR-010"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-047",
+      "operationId": "readFoundationOperation",
+      "fr": "FR-023",
+      "uc": "UC-020",
+      "us": "US-033",
+      "ac": "AC-099",
+      "screens": [
+        "SCR-027"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-047",
+      "operationId": "readFoundationOperation",
+      "fr": "FR-024",
+      "uc": "UC-021",
+      "us": "US-034",
+      "ac": "AC-102",
+      "screens": [
+        "SCR-029",
+        "SCR-030"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-047",
+      "operationId": "readFoundationOperation",
+      "fr": "FR-024",
+      "uc": "UC-021",
+      "us": "US-035",
+      "ac": "AC-105",
+      "screens": [
+        "SCR-029",
+        "SCR-030"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-047",
+      "operationId": "readFoundationOperation",
+      "fr": "FR-025",
+      "uc": "UC-020",
+      "us": "US-033",
+      "ac": "AC-099",
+      "screens": [
+        "SCR-027"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-047",
+      "operationId": "readFoundationOperation",
+      "fr": "FR-025",
+      "uc": "UC-021",
+      "us": "US-034",
+      "ac": "AC-102",
+      "screens": [
+        "SCR-029",
+        "SCR-030"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-047",
+      "operationId": "readFoundationOperation",
+      "fr": "FR-025",
+      "uc": "UC-021",
+      "us": "US-035",
+      "ac": "AC-105",
+      "screens": [
+        "SCR-029",
+        "SCR-030"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-047",
+      "operationId": "readFoundationOperation",
+      "fr": "FR-029",
+      "uc": "UC-004",
+      "us": "US-004",
+      "ac": "AC-012",
+      "screens": [
+        "SCR-010"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-047",
+      "operationId": "readFoundationOperation",
+      "fr": "FR-030",
+      "uc": "UC-025",
+      "us": "US-040",
+      "ac": "AC-120",
+      "screens": [
+        "SCR-039",
+        "SCR-040"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-048",
+      "operationId": "listPolicyPublications",
+      "fr": "FR-001",
+      "uc": "UC-014",
+      "us": "US-021",
+      "ac": "AC-061",
+      "screens": [
+        "SCR-038"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-048",
+      "operationId": "listPolicyPublications",
+      "fr": "FR-001",
+      "uc": "UC-014",
+      "us": "US-021",
+      "ac": "AC-062",
+      "screens": [
+        "SCR-038"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-048",
+      "operationId": "listPolicyPublications",
+      "fr": "FR-001",
+      "uc": "UC-014",
+      "us": "US-021",
+      "ac": "AC-063",
+      "screens": [
+        "SCR-038"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-048",
+      "operationId": "listPolicyPublications",
+      "fr": "FR-031",
+      "uc": "UC-014",
+      "us": "US-021",
+      "ac": "AC-061",
+      "screens": [
+        "SCR-038"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-048",
+      "operationId": "listPolicyPublications",
+      "fr": "FR-031",
+      "uc": "UC-014",
+      "us": "US-021",
+      "ac": "AC-062",
+      "screens": [
+        "SCR-038"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-048",
+      "operationId": "listPolicyPublications",
+      "fr": "FR-031",
+      "uc": "UC-014",
+      "us": "US-021",
+      "ac": "AC-063",
+      "screens": [
+        "SCR-038"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-049",
+      "operationId": "publishPolicyText",
+      "fr": "FR-001",
+      "uc": "UC-014",
+      "us": "US-021",
+      "ac": "AC-061",
+      "screens": [
+        "SCR-038"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-049",
+      "operationId": "publishPolicyText",
+      "fr": "FR-001",
+      "uc": "UC-014",
+      "us": "US-021",
+      "ac": "AC-062",
+      "screens": [
+        "SCR-038"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-049",
+      "operationId": "publishPolicyText",
+      "fr": "FR-001",
+      "uc": "UC-014",
+      "us": "US-021",
+      "ac": "AC-063",
+      "screens": [
+        "SCR-038"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-049",
+      "operationId": "publishPolicyText",
+      "fr": "FR-031",
+      "uc": "UC-014",
+      "us": "US-021",
+      "ac": "AC-061",
+      "screens": [
+        "SCR-038"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-049",
+      "operationId": "publishPolicyText",
+      "fr": "FR-031",
+      "uc": "UC-014",
+      "us": "US-021",
+      "ac": "AC-062",
+      "screens": [
+        "SCR-038"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-049",
+      "operationId": "publishPolicyText",
+      "fr": "FR-031",
+      "uc": "UC-014",
+      "us": "US-021",
+      "ac": "AC-063",
+      "screens": [
+        "SCR-038"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-050",
+      "operationId": "listWorkCategories",
+      "fr": "FR-001",
+      "uc": "UC-014",
+      "us": "US-021",
+      "ac": "AC-061",
+      "screens": [
+        "SCR-038"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-050",
+      "operationId": "listWorkCategories",
+      "fr": "FR-001",
+      "uc": "UC-014",
+      "us": "US-021",
+      "ac": "AC-062",
+      "screens": [
+        "SCR-038"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-050",
+      "operationId": "listWorkCategories",
+      "fr": "FR-001",
+      "uc": "UC-014",
+      "us": "US-021",
+      "ac": "AC-063",
+      "screens": [
+        "SCR-038"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-051",
+      "operationId": "getWorkCategory",
+      "fr": "FR-001",
+      "uc": "UC-014",
+      "us": "US-021",
+      "ac": "AC-061",
+      "screens": [
+        "SCR-038"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-051",
+      "operationId": "getWorkCategory",
+      "fr": "FR-001",
+      "uc": "UC-014",
+      "us": "US-021",
+      "ac": "AC-062",
+      "screens": [
+        "SCR-038"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-051",
+      "operationId": "getWorkCategory",
+      "fr": "FR-001",
+      "uc": "UC-014",
+      "us": "US-021",
+      "ac": "AC-063",
+      "screens": [
+        "SCR-038"
+      ],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-052",
+      "operationId": "listAssignedCustomers",
+      "fr": "FR-005",
+      "uc": "UC-015",
+      "us": "US-023",
+      "ac": "AC-067",
+      "screens": [],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-052",
+      "operationId": "listAssignedCustomers",
+      "fr": "FR-005",
+      "uc": "UC-015",
+      "us": "US-023",
+      "ac": "AC-068",
+      "screens": [],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-052",
+      "operationId": "listAssignedCustomers",
+      "fr": "FR-005",
+      "uc": "UC-015",
+      "us": "US-023",
+      "ac": "AC-069",
+      "screens": [],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-053",
+      "operationId": "getAssignedCustomer",
+      "fr": "FR-005",
+      "uc": "UC-015",
+      "us": "US-023",
+      "ac": "AC-067",
+      "screens": [],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-053",
+      "operationId": "getAssignedCustomer",
+      "fr": "FR-005",
+      "uc": "UC-015",
+      "us": "US-023",
+      "ac": "AC-068",
+      "screens": [],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-053",
+      "operationId": "getAssignedCustomer",
+      "fr": "FR-005",
+      "uc": "UC-015",
+      "us": "US-023",
+      "ac": "AC-069",
+      "screens": [],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-054",
+      "operationId": "createUnverifiedCustomer",
+      "fr": "FR-005",
+      "uc": "UC-015",
+      "us": "US-023",
+      "ac": "AC-067",
+      "screens": [],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-054",
+      "operationId": "createUnverifiedCustomer",
+      "fr": "FR-005",
+      "uc": "UC-015",
+      "us": "US-023",
+      "ac": "AC-068",
+      "screens": [],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-054",
+      "operationId": "createUnverifiedCustomer",
+      "fr": "FR-005",
+      "uc": "UC-015",
+      "us": "US-023",
+      "ac": "AC-069",
+      "screens": [],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-055",
+      "operationId": "updateAssignedCustomer",
+      "fr": "FR-005",
+      "uc": "UC-015",
+      "us": "US-023",
+      "ac": "AC-067",
+      "screens": [],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-055",
+      "operationId": "updateAssignedCustomer",
+      "fr": "FR-005",
+      "uc": "UC-015",
+      "us": "US-023",
+      "ac": "AC-068",
+      "screens": [],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "api": "API-055",
+      "operationId": "updateAssignedCustomer",
+      "fr": "FR-005",
+      "uc": "UC-015",
+      "us": "US-023",
+      "ac": "AC-069",
+      "screens": [],
+      "status": "Contract-Draft-Simulated",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    }
+  ]
+}
