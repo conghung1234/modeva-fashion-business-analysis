@@ -54,7 +54,7 @@ Q gồm R; A=Q−R; H ngoài Q; I ngoài hàng vật lý. I suy từ các nhóm 
 | Đọc tồn và sổ | FR-003/025, SCR-025, API-032…034 | Balance Manager/Kho, assigned availability Sales, opaque cursor và ledger |
 | Phiếu nhận | UC-020, US-033/AC-097…099, SCR-026/027, API-035…037 | List/detail chỉ kind receipt; tạo phiếu dự kiến có source |
 | Đếm/áp/kiểm lại | FR-023/025/028, API-041…043 | Chỉ receipt thường và H→Q từ receipt đó |
-| Recovery | API-047 | stock_document/stock_apply theo actor gốc, current action, không inputSnapshot hoặc opening CLI giả staff |
+| Recovery | API-047 | stock_document/stock_apply theo actor gốc, current action, OperationView chuẩn/resultId, không inputSnapshot hoặc opening CLI giả staff |
 
 Thêm9route-method pairs trong scope, tổng49business route-method pairs cùng2health; các route đa kind vẫn partial. Không gọi toàn112API đã chạy. Chưa return_receipt/count/adjustment, duyệt ngoại lệ receipt, cart/checkout/reservation/order/POS/tiền/report/deploy. Chưa full UAT hoặc100business test cases nghiệm thu.
 

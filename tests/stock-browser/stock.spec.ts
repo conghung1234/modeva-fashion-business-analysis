@@ -53,7 +53,7 @@ test("receipt HTTP validates CSRF/preconditions, replay and physical evidence wi
   const input = createInput("SIM-HTTP-RECEIPT", second); const key = crypto.randomUUID();
   expect((await ctx().post("/api/v1/ops/stock-documents/receipts", { data: input })).status()).toBe(403);
   expect((await post("ops/stock-documents/receipts", { ...input, q: 10 })).status()).toBe(422);
-  const r = await post("ops/stock-documents/receipts", input, undefined, ctx(), key); expect(r.status()).toBe(200); const operation = (await r.json()).data; const id = operation.result.id; expect(operation.result).toMatchObject({ appliedOperationId: null, physicalReceiptRef: null });
+  const r = await post("ops/stock-documents/receipts", input, undefined, ctx(), key); expect(r.status()).toBe(200); const operation = (await r.json()).data; const id = operation.resultId; expect(Object.keys(operation).sort()).toEqual(["id", "kind", "nextAction", "resultId", "resultType", "state", "version"]); const draft = (await (await ctx().get(`/api/v1/ops/stock-documents/${id}`)).json()).data; expect(draft).toMatchObject({ appliedOperationId: null, physicalReceiptRef: null });
   expect((await (await post("ops/stock-documents/receipts", input, undefined, ctx(), key)).json()).data.id).toBe(operation.id);
   expect((await post("ops/stock-documents/receipts", { ...input, reason: "Khác" }, undefined, ctx(), key)).status()).toBe(409);
   expect((await ctx().get(`/api/v1/ops/operations/${operation.id}`)).status()).toBe(200); expect((await ctx("Store Manager").get(`/api/v1/ops/operations/${operation.id}`)).status()).toBe(404);
@@ -89,7 +89,7 @@ test("Sales assignment exposes availability only and revocation removes the obje
   await ownDb(async db => { await db.collection("purchaseRequests").updateOne({ _id: requestId! }, { $set: { assignedTo: null } }); }); expect((await ctx("Sales Staff").get(`/api/v1/ops/stock/${sku}`)).status()).toBe(404);
 });
 test("unknown expected source remains pending and multi-line physical evidence cannot be applied as totals", async () => {
-  const r = await post("ops/stock-documents/receipts", createInput("SIM-UNKNOWN-UI", second, null)); const id = (await r.json()).data.result.id;
+  const r = await post("ops/stock-documents/receipts", createInput("SIM-UNKNOWN-UI", second, null)); const id = (await r.json()).data.resultId;
   await post(`ops/stock-documents/${id}/record-count`, count("SIM-UNKNOWN-UI-PHYSICAL", 2), "1"); const result = await post(`ops/stock-documents/${id}/accept-receipt`, accept(2, 0), "2", ctx("Store Manager")); expect((await result.json()).data).toMatchObject({ state: "needs_review" });
   expect((await (await ctx().get(`/api/v1/ops/stock/${second}`)).json()).data).toMatchObject({ q: null, h: null, incoming: null });
 });

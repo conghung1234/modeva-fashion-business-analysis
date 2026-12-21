@@ -135,7 +135,7 @@ export async function stockOperation(db: Db, a: Actor, id: string) {
   const op = await db.collection("operations").findOne({ _id: objectId(id), actorId: a.user._id, kind: { $in: ["stock_document", "stock_apply"] } }); requireCondition(op, 404, "NOT_FOUND");
   const saved = JSON.parse(op.inputSnapshot); await stockPermission(db, a, ["accept", "qualify"].includes(saved.action) ? "receipt.accept_qualified" : "receipt.record_count");
   if (saved.target !== "new") await documentFor(db, a, saved.target);
-  return { ...operationView(op), result: saved.view };
+  return operationView(op);
 }
 // Explicit local opening evidence only. Never called by an HTTP receipt or seed.
 export async function initializeZeroStock(client: MongoClient, db: Db, skuId: string, evidence: string) {

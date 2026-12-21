@@ -29,3 +29,5 @@ Sau rà cuối, siết opening chống khai rỗng khi đã có physical observa
 I dựa trên source expected có nguồn khai báo trong kịch bản mô phỏng; không xác minh NCC/kiểm kê doanh nghiệp thật. Baseline dương hoặc history chưa rõ phải chờ kiểm kê/điều chỉnh; không reset hoặc nhập số dư qua form catalogue. Pending receipts chưa vào projection và không chứng minh full reconciliation.
 
 Chưa count/adjustment/return_receipt/duyệt ngoại lệ/tiền/đơn/POS/report/deploy/fullUAT/load/restore. API đa kind ghi partial theo guide; không nhận112API/120AC đầy đủ. Đề xuất tiếp P09-05 kiểm kê–đề nghị–duyệt–áp điều chỉnh theo maker-checker rồi luồng giỏ/checkout, chỉ thực hiện khi được giao; chưa tìm thấy bản prompt con nguyên văn.
+
+Rà runtime contract đã chuẩn hóa phản hồi stock mutation/recovery thành OperationView, không thêm field result ngoài contract; UI dùng resultId và GET chứng từ hiện hành. Test HTTP kiểm tập field và nullable fields, bộ verify chạy lại sau thay đổi.

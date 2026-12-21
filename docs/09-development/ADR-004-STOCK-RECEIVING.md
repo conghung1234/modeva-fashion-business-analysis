@@ -33,3 +33,5 @@ P09-04 chỉ receipt thường, stock reads và qualify-held từ receipt đó. 
 Nhóm backend:37unit/48Mongo integration, lint/typecheck/build đã kiểm trước nhóm UI. Luồng Q8/H1/I1, replay, trùng physical source, vượt cumulative source, H→Q, six-role scope, thu quyền trước replay, rollback lô, opening no-reset và race hai lần nhận cùng phần dự kiến cuối có test DB thực. Kết quả full browser/CI theo receipt P09-04 sau khi hoàn thành UI; không lấy backend test làm full UAT.
 
 Vòng UI cuối:37unit/48Mongo/30browser, lint/typecheck/build/peer/auditprod Passed;128source hashes/22ảnh runtime trong receipt P09-04. Version DTO khi chưa có balance dùng version SKU chỉ đọc; quantity/coverage vẫn unknown, không tạo balance giả.
+
+Phản hồi mutation/recovery kho chỉ trả OperationView chuẩn (resultType/resultId/nextAction), không gộp snapshot phiếu vào DTO operation. UI đọc lại chứng từ hiện hành qua API036 sau kết quả đã biết; unknown202 vẫn giữ cùng ý định. Browser kiểm tập field operation theo contract và null của phiếu nháp.

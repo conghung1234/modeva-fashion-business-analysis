@@ -42,9 +42,9 @@ export function StockManager({ full, canRecord, canAccept, skuChoices }: { full:
   async function create(e: FormEvent<HTMLFormElement>) {
     e.preventDefault(); setNotice(""); setError(null); const form = new FormData(e.currentTarget);
     const input = { reference: form.get("reference"), supplierEvidenceRef: form.get("supplierEvidenceRef"), sourceReceiptKey: form.get("sourceReceiptKey"), lines: createLines.map(l => ({ lineId: l.lineId, skuId: l.skuId, expectedQty: form.get(`expected-${l.lineId}`) === "" ? null : Number(form.get(`expected-${l.lineId}`)) })), reason: form.get("reason") };
-    const op = await createMutation.submit<{ result: Receipt }>("ops/stock-documents/receipts", "POST", input);
+    const op = await createMutation.submit<{ resultId: string }>("ops/stock-documents/receipts", "POST", input);
     if (!op) return;
-    setLoading(true); try { setSelected(op.result.id); setAction("count"); await refresh(op.result.id); setNotice("Đã lưu phiếu nháp. Chưa cộng hàng vào tồn kho."); } catch (e) { setError(e as ApiError); } finally { setLoading(false); }
+    setLoading(true); try { setSelected(op.resultId); setAction("count"); await refresh(op.resultId); setNotice("Đã lưu phiếu nháp. Chưa cộng hàng vào tồn kho."); } catch (e) { setError(e as ApiError); } finally { setLoading(false); }
   }
   async function save(e: FormEvent<HTMLFormElement>) {
     e.preventDefault(); if (!receipt) return; setNotice(""); setError(null); const form = new FormData(e.currentTarget); const val = (key: string) => String(form.get(key) ?? "");
@@ -54,7 +54,7 @@ export function StockManager({ full, canRecord, canAccept, skuChoices }: { full:
     else input = { lines: receipt.lines.filter(l => Number(form.get(`qualify-${l.lineId}`)) > 0).map(l => ({ lineId: l.lineId, qualifiedQty: Number(form.get(`qualify-${l.lineId}`)), inspectionRef: val(`inspection-${l.lineId}`) })), reason: val("reason") };
     if (action !== "count" && !window.confirm(action === "accept" ? "Xác nhận thực nhận và phân loại? Hàng đạt vào Q, hàng cách ly vào H." : "Chuyển đúng phần hàng đã kiểm đạt từ H sang Q?")) return;
     const suffix = action === "count" ? "record-count" : action === "accept" ? "accept-receipt" : "qualify-held";
-    const op = await mutation.submit<{ state: string; nextAction: string; result: Receipt }>(`ops/stock-documents/${receipt.id}/${suffix}`, "POST", input, receipt.version);
+    const op = await mutation.submit<{ state: string; nextAction: string }>(`ops/stock-documents/${receipt.id}/${suffix}`, "POST", input, receipt.version);
     if (!op) return;
     setLoading(true); try { await refresh(); setNotice(op.state === "needs_review" ? `Chưa áp kho: ${op.nextAction}` : action === "count" ? "Đã lưu thực nhận. Chưa cộng hàng vào tồn kho." : "Đã ghi sổ và cập nhật tồn kho."); } catch (e) { setError(e as ApiError); } finally { setLoading(false); }
   }

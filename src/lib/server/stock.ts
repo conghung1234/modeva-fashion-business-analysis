@@ -43,7 +43,7 @@ export async function stockRoute(request: Request, segments: string[]) {
     const expected = create ? null : versionHeader(request.headers.get("if-match"));
     const action = create ? "create" : doc![2] === "record-count" ? "count" : doc![2] === "accept-receipt" ? "accept" : "qualify";
     const result = await writeStock(await getDatabaseClient(), db, envelope.sessionRef!, { action, target: create ? "new" : doc![1], key, expected, input: await jsonBody(request, false), secret: authConfiguration().secret });
-    return respond(result.unknown ? result.operation : { ...result.operation, result: result.view }, result.unknown ? 202 : 200);
+    return respond(result.operation, result.unknown ? 202 : 200);
   } catch (error) {
     const duplicate = error && typeof error === "object" && "code" in error && error.code === 11000;
     const known = error instanceof AccountError ? error : new AccountError(duplicate ? 409 : 503, duplicate ? "STATE_CONFLICT" : "UNAVAILABLE");
