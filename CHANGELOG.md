@@ -1,5 +1,12 @@
 # MODEVA — Changelog
 
+## P09-10 và cải tiến tham khảo — 2026-12-21
+
+- SRS generated reading/verification map, implementation contract, reference audit, portfolio case study và AI review protocol/AGENTS; giữ phần đã đủ, không đổi Mongo/schema/IDs.
+- Scoped packing + independent simulated physical receipts; Warehouse minimum projection; explicit Manager delegation; T03/T12 atomic Q/R issue-once, no COD/recognition.
+- Durable pack/physical recovery; source uncertainty increments target version; regression 52 unit / 157 Mongo / 98 browser, 208 source hashes / 50 runtime screenshots, exact CI 4a7fc4e success.
+- [Guide186](docs/09-development/FULFILLMENT_GUIDE.md), [review049](docs/project-control/REVIEW_P09_10.md); unfinished scopes remain explicit.
+
 Lịch sử chi tiết các phần trước được giữ trong Git, PROGRESS.md và các review tương ứng. File này bắt đầu ghi từ P09-03; không dựng lại ngày phát hành hoặc kết quả chưa kiểm chứng.
 
 ## P09-09 — 2026-12-21

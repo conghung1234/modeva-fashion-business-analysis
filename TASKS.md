@@ -1,6 +1,6 @@
 # Checklist phần hiện hành
 
-**Hiện hành: P09-02 hoàn thành tài khoản/phân quyền core local; tiếp P09-03 theo bản chia khi được giao.** Checklist cũ giữ trạng thái tại thời điểm bàn giao.
+**Hiện hành: P09-10 hoàn thành core local và cải tiến tài liệu theo4mục tiêu tham khảo.** Checklist cũ giữ trạng thái tại thời điểm bàn giao.
 
 ## P01-01 — Hoàn thành đầu ra và review nội bộ
 
@@ -481,3 +481,13 @@ Bản ghi review/README/trạng thái là nhóm riêng sau hai nhóm nghiệp v�
 - [x] Backend A đã kiểm50unit/146Mongo, lint/typecheck/build Passed; commit/push riêng trước UI, hash theo Git log.
 
 - [x] B UI/HTTP/recovery/runner/evidence đã kiểm50unit/146Mongo/90browser,197hashes/46ảnh; CI code B2bcd05f success run50820530064; tài liệu C đã chốt.
+
+## P09-10 — Hoàn thành và cải tiến theo tham khảo
+
+- [x] Rà P01…P09 theo4mục tiêu; giữ canonical IDs/stack/schema, bổ sung SRS map/contract/case study/review protocol/AGENTS.
+- [x]42design/document checks Passed, source-generated SRS và historical gate được kiểm lại.
+- [x] Pack/physical source/assigned Warehouse projection/explicit Manager C, T03/T12 Q/R once, no COD/recognition.
+- [x] Same-intent pack/physical recovery qua reload, source may-left order version, storage failure no dispatch, strict HTTP và responsive UI.
+- [x] 52 unit / 157 Mongo / 98 browser; 208 source hashes / 50 runtime screenshots, full regression/lint/typecheck/build/peers/audit Passed.
+- [x] A7471255/B8fd4bf8/C022e08b/D4a7fc4e đã commit/push; CI exact D success; README/tracking/review/guide/handoff chốt.
+- [ ] P09-11 và các phạm vi còn lại chỉ đề xuất/chưa thực hiện.

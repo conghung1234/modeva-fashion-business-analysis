@@ -230,3 +230,10 @@ P09-08 A a39971f/B679a8af/C29cb050 đã push riêng sau kiểm; 48unit/122Mongo/
 | DEC-132 |2026-12-21|UI queue/receiver/review và durable hint refs/binding/codes, không PII/secret/free text. Original purpose/current scope kiểm cả lookup/replay; người giao mất scope sau handoff.|B đã kiểm50unit/146Mongo/90browser,197hashes/46ảnh với full regression/peers/audit. Chốt CI đúng SHA B trước C tài liệu; không nhận physical fulfillment/fullUAT/deploy. Local policy và delegation Manager explicit đã áp, cần đăng nhập lại. |
 
 P09-09 A b1814ea/B 2bcd05f đã kiểm/push riêng: 50unit/146Mongo/90browser, 197hashes/46ảnh. CI mã cuối success run50820530064, head_sha2bcd05f8d46cbcf4e908f62808e5f2d54b3224c8. C chỉ tài liệu/bằng chứng bàn giao; không đổi source đã kiểm.
+
+## Quyết định P09-10 và tham khảo
+
+| ID | Ngày | Quyết định | Cơ sở và hệ quả |
+|---|---|---|---|
+| DEC-133 | 2026-12-21 | Áp dụng4mục tiêu tham khảo cho toàn project, giữ phần hoàn chỉnh và nguồn canonical. | Thêm SRS generated reading map, implementation contract, case study và review protocol;42checks thiết kế Passed. Không thấy bản02-schema/03-api/SaaS trong nguồn local nên không giả đã đọc. |
+| DEC-134 | 2026-12-21 | P09-10 pack và physical handoff có nguồn độc lập, conditional authority riêng, Q/R once. | ADR185/guide186; Warehouse assigned fulfillment DTO; nguồn may-left tăng order version, không issue; T03/T12 cùng cancel fence; 52 unit / 157 Mongo / 98 browser, exact CI 4a7fc4e success. |

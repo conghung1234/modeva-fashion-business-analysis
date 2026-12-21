@@ -37,7 +37,7 @@ Version2 là ví dụ, phải dùng user version hiện hành; delegation tăng 
 }
 ```
 
-ID/version/time chỉ minh họa, thay bằng nguồn mô phỏng thực tế. Adapter không nhận PII, email, secret hoặc payload provider tùy ý. Source ref phải SIM và giới hạn120ký tự. Nhập cùng ref/kind khác payload bị conflict; cùng payload replay nguồn cũ. Source label/ack chỉ để đối chiếu. `may_have_left` giữ handoff_unknown, không xuất/nhả/giao lại; khi có xác minh physical phải dùng cùng ref/time/order version. Nguồn mâu thuẫn cần rà, không tự chọn một nguồn thuận lợi.
+ID/version/time chỉ minh họa, thay bằng nguồn mô phỏng thực tế. Adapter không nhận PII, email, secret hoặc payload provider tùy ý. Source ref phải SIM và giới hạn120ký tự. Nhập cùng ref/kind khác payload bị conflict; cùng payload replay nguồn cũ. Source label/ack chỉ để đối chiếu. `may_have_left` tăng order version và giữ handoff_unknown, không xuất/nhả/giao lại; khi có xác minh physical phải dùng cùng ref/time/order version. Nguồn mâu thuẫn cần rà, không tự chọn một nguồn thuận lợi.
 
 ## API, guard và recovery
 
@@ -51,7 +51,7 @@ ID/version/time chỉ minh họa, thay bằng nguồn mô phỏng thực tế. A
 
 Thêm2route-method pairs, tổng74non-health+2health trong scope;112design operations vẫn chưa tất cả implemented/mode-complete. API084/085200trả OrderPackingView,202trả operation minimal khi commit chưa rõ. Source/pack/cancel/stock/money/permission/version thiếu chặn không effects; 401/403/404 hoặc network không chứng minh ý định cũ thất bại.
 
-Browser sessionStorage `modeva.fulfillment.pending.v1:{orderId}` chỉ action/target/expected/key/binding/SIMreference/time; không giá/contact/address/token/password. Ghi trước POST; storage lỗi không gửi; reload giữ cùng key/input. Sau known guard failure, bỏ hint no-effect, rà/tải lại target trước lần mới. Sau uncertainty giữ hint/khóa form, dùng Tra lại cùng thao tác. Đổi tài khoản không gửi lại context cũ. GET không xử lý nghiệp vụ.
+Browser sessionStorage `modeva.fulfillment.pending.v1:{orderId}` chỉ action/target/expected/key/binding/SIMreference/time và các dòng lineId/SKU/qty gốc khi pack; không giá/contact/address/token/password. Ghi trước POST; storage lỗi không gửi; reload giữ cùng key/input. Sau known guard failure, bỏ hint no-effect, rà/tải lại target trước lần mới. Sau uncertainty giữ hint/khóa form, dùng Tra lại cùng thao tác. Đổi tài khoản không gửi lại context cũ. GET không xử lý nghiệp vụ.
 
 ## Truy vết kiểm chứng
 
@@ -63,6 +63,14 @@ Browser sessionStorage `modeva.fulfillment.pending.v1:{orderId}` chỉ action/ta
 | NFR001/002 | current auth/source/audit, rollback | integration original purpose/revocation + audit failure |
 | NFR reliability, source decisions | unknown/label/ACK không effect | integration unknown physical source...; browser may-have-left/lost response/storage |
 
-Lệnh hiện hành: `pnpm verify:fulfillment`; freshness: `pnpm verify:fulfillment-evidence`. Runner chạy tất cả suite trước +8browser fulfillment, giữ evidence lịch sử, nguồn test DB có ownership/teardown. Kết quả cuối sẽ ghi sau khi local/CI thực sự hoàn tất; chưa dùng tài liệu này làm Passed. Nguồn kết quả: evidence/p09-10/validation.json và ci.json khi được tạo bởi checks.
+Lệnh hiện hành: `pnpm verify:fulfillment`; freshness: `pnpm verify:fulfillment-evidence`. Runner chạy tất cả suite trước +8browser fulfillment, giữ evidence lịch sử, nguồn test DB có ownership/teardown. Kết quả đã kiểm được ghi ở mục chốt bên dưới; giới hạn theo từng bộ kiểm. Nguồn kết quả: evidence/p09-10/validation.json và ci.json khi được tạo bởi checks.
 
 Chưa carrier delivery T04/COD settlement/Completed/cancel/returns/refunds/POS/social conversion/report/full UAT/load/restore/deploy. Hết hạn chỉ cần rà; không tự nhả R/quota. Không sửa dữ liệu demo để làm test xanh.
+
+## Kết quả chốt thực tế
+
+`pnpm verify:fulfillment` Passed **52 unit / 157 Mongo / 98 browser**, lint/typecheck/build/peers/auditprod; 208 source hashes / 50 runtime screenshots. [Receipt](evidence/p09-10/validation.json), [CI exact code D 4a7fc4e success](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/50827896819), [CI receipt](evidence/p09-10/ci.json).42design/document checks Passed, giữ kết luận gate historical; source/screenshot freshness Passed sau chốt. A7471255/B8fd4bf8/C022e08b/D4a7fc4e commit/push riêng; E tài liệu/evidence chỉ theo Git log.
+
+Local policy bootstrap đã thực hiện, ordersCreated/grantsChanged/countersReset đều false. Không tự áp Manager delegation, không tạo physical source hoặc đơn demo. Để demo dùng assignment Sales/Warehouse hiện hành hoặc delegation explicit trong guide. Nguồn/ảnh UI test là từ DB test có ownership đã teardown; không reset DB demo.
+
+ID tiếp DOC-SPEC-191/DEC-135/CTRL-REVIEW-050. Chỉ đề xuất P09-11 nguồn giao đến khách/T04 sau rà contract; dừng sau P09-10 theo yêu cầu.

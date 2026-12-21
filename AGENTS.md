@@ -15,3 +15,30 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+## MODEVA project context and review
+
+Read the latest entries in `PROGRESS.md` and `NEXT_STEPS.md`, then
+`docs/09-development/IMPLEMENTATION_CONTRACT.md` and the guide for the assigned
+phase before changing business behaviour. Historical snapshots remain historical;
+the user's latest instructions define the authorized scope.
+
+Keep requirement IDs, the Mongo data model, OpenAPI and permission matrix as the
+canonical sources for their respective concerns. Do not infer new fields,
+endpoints, business authority or source evidence from example payloads. Record a
+concrete conflict or missing policy and its impact instead of silently choosing a
+different contract.
+
+Use `docs/09-development/AI_REVIEW_PROTOCOL.md` when reviewing meaningful changes:
+trace a requirement to its consumer, challenge it with a counterexample, read the
+actual test assertions, and record the disposition. For critical writes, consider
+current authorization, assignment, source coverage, competing commands, rollback
+and response loss. Tests should observe behaviour or effects, not mirror source
+text. Self-review is not independent QA or business acceptance.
+
+Preserve existing data, original prompts, design sources and historical evidence.
+Use owned generated test databases for destructive fixtures. Keep secrets and
+credentials out of tracked files, logs and artifacts. Report documentation
+checks, runtime tests, CI and business outcomes separately; simulated targets are
+not measured business results. Complete the checks appropriate to the change and
+keep the bilingual README and progress accurate before reporting completion.

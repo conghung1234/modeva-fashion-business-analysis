@@ -38,8 +38,49 @@ def header(title,did):
 def srs(rows,model):
     from phase5_handoff import append_handoff
     by_id={r['Requirement_ID']:r for r in rows}
-    reading_map='## Hướng dẫn đọc hiện hành — bổ sung 2026-12-21\n\nSRS giữ nguyên yêu cầu/ID và snapshot phân tích P04; các câu “chưa code/Not Run” trong nội dung lịch sử là trạng thái tại mốc đó. Trạng thái triển khai hiện hành theo [README](../../README.vi.md), từng [guide/contract triển khai](../09-development/IMPLEMENTATION_CONTRACT.md) và receipts P09. Không coi một bộ runtime test là mọi FR/NFR đã Passed.\n\n| Mục cấu trúc theo mẫu SRS tham khảo | Nơi có nội dung MODEVA / cách dùng |\n|---|---|\n| Purpose, scope, references, revision | metadata; Mục đích/nguồn; BRD/MVP/ID conventions; DEC overlays và Git history |\n| Product perspective/functions/users | Tổng quan/actor; 41FR; roles + permissions; system architecture |\n| Constraints, assumptions, dependencies | Phạm vi/điều kiện vận hành; ASM/OQ; stack DEC-088; nguồn/mock và policy SIM |\n| External interfaces | bảng biên trong SRS; OpenAPI cụ thể và implementation contract; không dùng SQL mẫu thay Mongo model |\n| Functional behaviour | 41FR + UC/AC/decision tables/RTM; guard/effects/errors cụ thể ở API/guide |\n| Quality attributes | 15NFR dưới đây: metric, denominator, threshold/source và phương pháp; workload chưa đo vẫn chưa đo |\n| Reliability/availability/observability | NFR và runtime unknown/replay/audit; chưa có SLA production hoặc chứng minh restore |\n| Compliance | dữ liệu mô phỏng, privacy/purpose/retention theo policy; chưa có legal/compliance certification |\n| Install/build/delivery/maintainability | README, architecture, package scripts, migration0001 và CI receipts; deployment còn pending |\n| Cost/deadline/change management | Business Case/WBS/risks/backlog/DEC; effort giả định không bảo đảm fit hoặc actual cost |\n| Verification | bảng dưới; evidence cụ thể theo scope, không thay kết quả lịch sử trong NFR |\n| AI/ML | Không có tính năng AI/ML trong sản phẩm đã chốt; AI hỗ trợ phát triển theo review protocol, không tự thêm model/data pipeline |\n\n## Verification map hiện hành\n\n| Đối tượng xác minh | Cách kiểm / nguồn evidence | Phạm vi kết luận |\n|---|---|---|\n| Requirement/ID/link/trace và gate | check_documents.py; requirements_gate_pipeline.py --check | Tài liệu/trace, historical Ready for Development |\n| Shape/type/index/schema | Mongo validators sinh từ model, integration suite | Core schema và guard được test; không foreign key tự động |\n| Quyền/source/transaction/replay | unit + Mongo + browser suite của phase hiện hành | Những ca thực chạy với dữ liệu mô phỏng |\n| UI và recovery | Playwright/screenshot receipts | Luồng/viewport đã kiểm; không người dùng thật nghiệm thu |\n| NFR hiệu năng/khả dụng/restore | NFR có kế hoạch và target demo theo SIM-COM | Chưa load test/restore drill hoặc production SLA |\n| Business objectives | cần baseline/pilot/dataset có nguồn | Chưa chứng minh cải thiện kinh doanh; ASM không phải actual |\n\nKhi Dev gặp phần chưa rõ, dùng [hợp đồng triển khai](../09-development/IMPLEMENTATION_CONTRACT.md) để tra dữ liệu/API/quyền/version/unknown; gap cần ghi vào review/decision có tác động cụ thể. [Rà soát tham khảo](../09-development/REFERENCE_IMPROVEMENT_REVIEW.md) và [protocol phản biện](../09-development/AI_REVIEW_PROTOCOL.md) ghi cách lựa chọn cải tiến.\n\n'
-    text=header('Software Requirements Specification','DOC-SPEC-004')+reading_map+'''## Mục đích, nguồn và ranh giới
+    reading_map='''## Lịch sử sửa đổi SRS
+
+| Phiên bản | Ngày | Nội dung | Nguồn thay đổi |
+|---|---|---|---|
+| 0.1 | 2026-12-20 | SRS P04 và các overlay quyết định thiết kế đã ghi trong lịch sử | Nguồn catalogue/BRD/MVP, Git history |
+| 0.2 | 2026-12-21 | Bổ sung hướng dẫn đọc hiện hành, phân cấp nguồn và verification map; giữ IDs/basis của yêu cầu | Yêu cầu người dùng về4mục tiêu tham khảo; review188 |
+
+Nguồn ràng buộc trong đúng phạm vi: catalogue/FRD cho yêu cầu, matrix cho quyền, SIM/DEC cho quyết định có version, OpenAPI cho giao thức, Mongo model cho shape/index; chỉ dẫn mới nhất của người dùng ưu tiên. Các template SRS/PRD, BMAD và portfolio tham khảo là **informative**, không tự cấp policy, business sign-off hoặc thay stack. Xung đột phải được ghi và xử lý theo [implementation contract](../09-development/IMPLEMENTATION_CONTRACT.md), không chọn nguồn tùy ý.
+
+## Hướng dẫn đọc hiện hành — bổ sung 2026-12-21
+
+SRS giữ nguyên yêu cầu/ID và snapshot phân tích P04; các câu “chưa code/Not Run” trong nội dung lịch sử là trạng thái tại mốc đó. Trạng thái triển khai hiện hành theo [README](../../README.vi.md), từng [guide/contract triển khai](../09-development/IMPLEMENTATION_CONTRACT.md) và receipts P09. Không coi một bộ runtime test là mọi FR/NFR đã Passed.
+
+| Mục cấu trúc theo mẫu SRS tham khảo | Nơi có nội dung MODEVA / cách dùng |
+|---|---|
+| Purpose, scope, references, revision | metadata; Mục đích/nguồn; BRD/MVP/ID conventions; DEC overlays và Git history |
+| Product perspective/functions/users | Tổng quan/actor; 41FR; roles + permissions; system architecture |
+| Constraints, assumptions, dependencies | Phạm vi/điều kiện vận hành; ASM/OQ; stack DEC-088; nguồn/mock và policy SIM |
+| External interfaces | bảng biên trong SRS; OpenAPI cụ thể và implementation contract; không dùng SQL mẫu thay Mongo model |
+| Functional behaviour | 41FR + UC/AC/decision tables/RTM; guard/effects/errors cụ thể ở API/guide |
+| Quality attributes | 15NFR dưới đây: metric, denominator, threshold/source và phương pháp; workload chưa đo vẫn chưa đo |
+| Reliability/availability/observability | NFR và runtime unknown/replay/audit; chưa có SLA production hoặc chứng minh restore |
+| Compliance | dữ liệu mô phỏng, privacy/purpose/retention theo policy; chưa có legal/compliance certification |
+| Install/build/delivery/maintainability | README, architecture, package scripts, migration0001 và CI receipts; deployment còn pending |
+| Cost/deadline/change management | Business Case/WBS/risks/backlog/DEC; effort giả định không bảo đảm fit hoặc actual cost |
+| Verification | bảng dưới; evidence cụ thể theo scope, không thay kết quả lịch sử trong NFR |
+| AI/ML | Không có tính năng AI/ML trong sản phẩm đã chốt; AI hỗ trợ phát triển theo review protocol, không tự thêm model/data pipeline |
+
+## Verification map hiện hành
+
+| Đối tượng xác minh | Cách kiểm / nguồn evidence | Phạm vi kết luận |
+|---|---|---|
+| Requirement/ID/link/trace và gate | check_documents.py; requirements_gate_pipeline.py --check | Tài liệu/trace, historical Ready for Development |
+| Shape/type/index/schema | Mongo validators sinh từ model, integration suite | Core schema và guard được test; không foreign key tự động |
+| Quyền/source/transaction/replay | unit + Mongo + browser suite của phase hiện hành | Những ca thực chạy với dữ liệu mô phỏng |
+| UI và recovery | Playwright/screenshot receipts | Luồng/viewport đã kiểm; không người dùng thật nghiệm thu |
+| NFR hiệu năng/khả dụng/restore | NFR có kế hoạch và target demo theo SIM-COM | Chưa load test/restore drill hoặc production SLA |
+| Business objectives | cần baseline/pilot/dataset có nguồn | Chưa chứng minh cải thiện kinh doanh; ASM không phải actual |
+
+Khi Dev gặp phần chưa rõ, dùng [hợp đồng triển khai](../09-development/IMPLEMENTATION_CONTRACT.md) để tra dữ liệu/API/quyền/version/unknown; gap cần ghi vào review/decision có tác động cụ thể. [Rà soát tham khảo](../09-development/REFERENCE_IMPROVEMENT_REVIEW.md) và [protocol phản biện](../09-development/AI_REVIEW_PROTOCOL.md) ghi cách lựa chọn cải tiến.
+
+'''
+    text=header('Software Requirements Specification','DOC-SPEC-004').replace('0.1 / 2026-12-20','0.2 / 2026-12-21')+reading_map+'''## Mục đích, nguồn và ranh giới
 
 **Mô phỏng phục vụ học tập**, không khách hàng/đơn/tiền/nhân viên thật hoặc kết quả kiểm sản phẩm. [BRD](BRD.md), [MVP](MVP_SCOPE.md), [ID conventions](ID_CONVENTIONS.md), [catalogue](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md) và15 quy trình Phase3 là đầu vào. CSV giữ tên/nội dung/nguồn/parent/priority/status/release; JSON system-requirements bổ sung cách đo NFR. Đây là phân tích dẫn xuất, không nghiên cứu độc lập xác nhận nguồn mô phỏng.
 

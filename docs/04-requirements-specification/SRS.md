@@ -3,9 +3,18 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-SPEC-004 |
-| Version / ngày | 0.1 / 2026-12-20 |
+| Version / ngày | 0.2 / 2026-12-21 |
 | Phần | P04-02 |
 | Trạng thái | Draft/Proposed, mô phỏng phục vụ học tập; chưa baseline/phê duyệt/triển khai |
+
+## Lịch sử sửa đổi SRS
+
+| Phiên bản | Ngày | Nội dung | Nguồn thay đổi |
+|---|---|---|---|
+| 0.1 | 2026-12-20 | SRS P04 và các overlay quyết định thiết kế đã ghi trong lịch sử | Nguồn catalogue/BRD/MVP, Git history |
+| 0.2 | 2026-12-21 | Bổ sung hướng dẫn đọc hiện hành, phân cấp nguồn và verification map; giữ IDs/basis của yêu cầu | Yêu cầu người dùng về4mục tiêu tham khảo; review188 |
+
+Nguồn ràng buộc trong đúng phạm vi: catalogue/FRD cho yêu cầu, matrix cho quyền, SIM/DEC cho quyết định có version, OpenAPI cho giao thức, Mongo model cho shape/index; chỉ dẫn mới nhất của người dùng ưu tiên. Các template SRS/PRD, BMAD và portfolio tham khảo là **informative**, không tự cấp policy, business sign-off hoặc thay stack. Xung đột phải được ghi và xử lý theo [implementation contract](../09-development/IMPLEMENTATION_CONTRACT.md), không chọn nguồn tùy ý.
 
 ## Hướng dẫn đọc hiện hành — bổ sung 2026-12-21
 
