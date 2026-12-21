@@ -10,7 +10,7 @@ export function CatalogueManager({ initial, categories, canWrite, nextCursor }: 
   const [bindingVersion, setBindingVersion] = useState<string>(); const [proposalRef, setProposalRef] = useState("");
   const mutation = useAccountMutation(); const product = products.find(p => p.id === selected); const [skuId, setSku] = useState("");
   const skus = (product?.skus ?? []).map(s => "identity" in s ? { ...s.identity, priceVnd: s.currentPriceVnd } : s); const sku = skus.find(s => s.id === skuId);
-  async function more() { setLoading(true); try { const page = await accountFetch<{ items: Product[]; nextCursor: string | null }>(`ops/catalogue/products?limit=20&cursor=${encodeURIComponent(cursor!)}`); setProducts([...products, ...page.items]); setCursor(page.nextCursor); } catch (e) { setError(e as ApiError); } finally { setLoading(false); } }
+  async function more() { setLoading(true); try { const page = await accountFetch<{ items: Product[]; nextCursor: string | null }>(`ops/catalogue/products?limit=20&cursor=${encodeURIComponent(cursor!)}`); setProducts([...new Map([...products, ...page.items].map(p => [p.id, p])).values()]); setCursor(page.nextCursor); } catch (e) { setError(e as ApiError); } finally { setLoading(false); } }
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault(); setError(null); const form = new FormData(event.currentTarget); const val = (k: string) => String(form.get(k) ?? ""); const reason = val("reason"); let path = ""; let method = "POST"; let body: unknown; let version: string | undefined;
     try {
@@ -27,7 +27,7 @@ export function CatalogueManager({ initial, categories, canWrite, nextCursor }: 
         if (tab === "proposal") { setProposalRef(result.id); router.refresh(); return; }
         if (tab === "publication") setBindingVersion((await accountFetch<{ bindingVersion: string }>("ops/policies/publications")).bindingVersion);
         // Refresh only after a known successful write. Failure preserves the original intent.
-        setLoading(true); try { const page = await accountFetch<{ items: Product[]; nextCursor: string | null }>("ops/catalogue/products?limit=20"); setProducts(page.items); setCursor(page.nextCursor); router.refresh(); } finally { setLoading(false); }
+        setLoading(true); try { const page = await accountFetch<{ items: Product[]; nextCursor: string | null }>("ops/catalogue/products?limit=20"); const current = selected && !page.items.some(p => p.id === selected) ? await accountFetch<Product>(`ops/catalogue/products/${selected}`) : null; setProducts(current ? [...page.items, current] : page.items); setCursor(page.nextCursor); router.refresh(); } finally { setLoading(false); }
       }
     } catch (e) { setError(e instanceof ApiError ? e : new ApiError("Chưa tải được dữ liệu mới. Hãy tải lại trang để kiểm tra.")); }
   }

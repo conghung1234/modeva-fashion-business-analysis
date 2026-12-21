@@ -2,7 +2,7 @@
   "part": "P09-03",
   "result": "Passed",
   "businessData": "Simulated",
-  "createdAt": "2026-12-21T06:51:25.387Z",
+  "createdAt": "2026-12-21T06:57:23.530Z",
   "scope": "Catalogue master/identity/proposals, published search/filter/SKU/availability and account/foundation regression. Not cart/stock receiving/orders/payment/POS/report/UAT/load/restore/deploy acceptance.",
   "runtime": {
     "node": "v24.24.0",
@@ -13,7 +13,7 @@
       "setName": "rs0"
     }
   },
-  "baseCommit": "19ba58db891efd7fdaf0c8d84cc1676b592cc42a",
+  "baseCommit": "2f3ae0490388ac1e64a80311818418fd861194e2",
   "unitTests": 33,
   "mongoIntegrationTests": 35,
   "browserTests": 22,
@@ -23,56 +23,56 @@
   "runs": [
     {
       "command": "pnpm check",
-      "startedAt": "2026-12-21T06:50:17.510Z",
-      "finishedAt": "2026-12-21T06:50:23.149Z",
+      "startedAt": "2026-12-21T06:56:15.052Z",
+      "finishedAt": "2026-12-21T06:56:21.313Z",
       "exitCode": 0,
       "result": "Passed",
-      "output": "Generating route types...\n✓ Types generated successfully\n\n RUN  v5.1.2 D:/web/modeva-fashion-commerce\n\n\n Test Files  4 passed (4)\n      Tests  33 passed (33)\n   Start at  13:50:22\n   Duration  379ms (import 77%, tests 10%, transform 9%, worker 4%)\n\n$ pnpm lint && pnpm typecheck && pnpm test\n$ eslint src database tests next.config.ts playwright.config.ts playwright.accounts.config.ts vitest.config.ts\n$ next typegen && tsc --noEmit\n$ vitest run --project unit\n"
+      "output": "Generating route types...\n✓ Types generated successfully\n\n RUN  v5.1.2 D:/web/modeva-fashion-commerce\n\n\n Test Files  4 passed (4)\n      Tests  33 passed (33)\n   Start at  13:56:20\n   Duration  510ms (import 74%, tests 10%, transform 9%, worker 6%)\n\n$ pnpm lint && pnpm typecheck && pnpm test\n$ eslint src database tests next.config.ts playwright.config.ts playwright.accounts.config.ts vitest.config.ts\n$ next typegen && tsc --noEmit\n$ vitest run --project unit\n"
     },
     {
       "command": "pnpm test:integration",
-      "startedAt": "2026-12-21T06:50:23.149Z",
-      "finishedAt": "2026-12-21T06:50:30.353Z",
+      "startedAt": "2026-12-21T06:56:21.313Z",
+      "finishedAt": "2026-12-21T06:56:29.163Z",
       "exitCode": 0,
       "result": "Passed",
-      "output": "\n RUN  v5.1.2 D:/web/modeva-fashion-commerce\n\n\n Test Files  3 passed (3)\n      Tests  35 passed (35)\n   Start at  13:50:23\n   Duration  6.47s (tests 91%, import 9%, transform 1%)\n\n$ vitest run --project integration\n"
+      "output": "\n RUN  v5.1.2 D:/web/modeva-fashion-commerce\n\n\n Test Files  3 passed (3)\n      Tests  35 passed (35)\n   Start at  13:56:21\n   Duration  7.13s (tests 91%, import 8%, transform 1%)\n\n$ vitest run --project integration\n"
     },
     {
       "command": "pnpm build",
-      "startedAt": "2026-12-21T06:50:30.353Z",
-      "finishedAt": "2026-12-21T06:50:34.835Z",
+      "startedAt": "2026-12-21T06:56:29.163Z",
+      "finishedAt": "2026-12-21T06:56:34.207Z",
       "exitCode": 0,
       "result": "Passed",
-      "output": "▲ Next.js 16.5.3 (Turbopack)\n- Environments: .env.local\n✓ Running next.config.ts took 35ms\n\n  Creating an optimized production build ...\n✓ Compiled successfully in 623ms\n  Running TypeScript ...\n  Finished TypeScript in 1507ms ...\n  Collecting page data using 11 workers ...\n  Generating static pages using 11 workers (0/6) ...\n  Generating static pages using 11 workers (1/6) \r\n  Generating static pages using 11 workers (2/6) \r\n  Generating static pages using 11 workers (4/6) \r\n✓ Generating static pages using 11 workers (6/6) in 159ms\n  Finalizing page optimization ...\n\nRoute (app)\n┌ ƒ /\n├ ○ /_not-found\n├ ƒ /api/health/live\n├ ƒ /api/health/ready\n├ ƒ /api/v1/[...segments]\n├ ○ /dang-ky\n├ ○ /dang-nhap\n├ ○ /icon.svg\n├ ƒ /san-pham\n├ ƒ /san-pham/[productId]\n├ ƒ /tai-khoan\n├ ƒ /thong-tin\n├ ƒ /thong-tin/[policyKey]\n├ ○ /trang-thai\n├ ƒ /van-hanh\n├ ƒ /van-hanh/khach-hang\n├ ƒ /van-hanh/nhan-vien\n├ ƒ /van-hanh/phan-quyen\n└ ƒ /van-hanh/san-pham\n\n\n○  (Static)   prerendered as static content\nƒ  (Dynamic)  server-rendered on demand\n\n$ next build\n"
+      "output": "▲ Next.js 16.5.3 (Turbopack)\n- Environments: .env.local\n✓ Running next.config.ts took 25ms\n\n  Creating an optimized production build ...\n✓ Compiled successfully in 561ms\n  Running TypeScript ...\n  Finished TypeScript in 2.0s ...\n  Collecting page data using 11 workers ...\n  Generating static pages using 11 workers (0/6) ...\n  Generating static pages using 11 workers (1/6) \r\n  Generating static pages using 11 workers (2/6) \r\n  Generating static pages using 11 workers (4/6) \r\n✓ Generating static pages using 11 workers (6/6) in 163ms\n  Finalizing page optimization ...\n\nRoute (app)\n┌ ƒ /\n├ ○ /_not-found\n├ ƒ /api/health/live\n├ ƒ /api/health/ready\n├ ƒ /api/v1/[...segments]\n├ ○ /dang-ky\n├ ○ /dang-nhap\n├ ○ /icon.svg\n├ ƒ /san-pham\n├ ƒ /san-pham/[productId]\n├ ƒ /tai-khoan\n├ ƒ /thong-tin\n├ ƒ /thong-tin/[policyKey]\n├ ○ /trang-thai\n├ ƒ /van-hanh\n├ ƒ /van-hanh/khach-hang\n├ ƒ /van-hanh/nhan-vien\n├ ƒ /van-hanh/phan-quyen\n└ ƒ /van-hanh/san-pham\n\n\n○  (Static)   prerendered as static content\nƒ  (Dynamic)  server-rendered on demand\n\n$ next build\n"
     },
     {
       "command": "pnpm test:e2e",
-      "startedAt": "2026-12-21T06:50:34.835Z",
-      "finishedAt": "2026-12-21T06:50:55.775Z",
+      "startedAt": "2026-12-21T06:56:34.207Z",
+      "finishedAt": "2026-12-21T06:56:54.820Z",
       "exitCode": 0,
       "result": "Passed",
-      "output": "\nRunning 4 tests using 1 worker\n\n  ok 1 [chrome] › tests\\e2e\\foundation.spec.ts:6:1 › home reads the seeded catalogue, navigation and disclosure work (934ms)\n  ok 2 [chrome] › tests\\e2e\\foundation.spec.ts:29:1 › desktop and mobile layout preserve the design system (1.3s)\n  ok 3 [chrome] › tests\\e2e\\foundation.spec.ts:42:1 › status page queries the API and keyboard navigation has a visible skip link (863ms)\n  ok 4 [chrome] › tests\\e2e\\foundation.spec.ts:59:1 › real database outage returns503 without fake catalogue; recovery succeeds (15.0s)\n\n  4 passed (20.1s)\n$ playwright test\n[WebServer] (node:24376) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)\n[WebServer] $ next start --hostname 127.0.0.1 \"--port\" \"3100\"\n[WebServer] (node:11168) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)\n(node:23256) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+      "output": "\nRunning 4 tests using 1 worker\n\n  ok 1 [chrome] › tests\\e2e\\foundation.spec.ts:6:1 › home reads the seeded catalogue, navigation and disclosure work (924ms)\n  ok 2 [chrome] › tests\\e2e\\foundation.spec.ts:29:1 › desktop and mobile layout preserve the design system (1.3s)\n  ok 3 [chrome] › tests\\e2e\\foundation.spec.ts:42:1 › status page queries the API and keyboard navigation has a visible skip link (883ms)\n  ok 4 [chrome] › tests\\e2e\\foundation.spec.ts:59:1 › real database outage returns503 without fake catalogue; recovery succeeds (14.7s)\n\n  4 passed (19.8s)\n$ playwright test\n[WebServer] (node:1216) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)\n[WebServer] $ next start --hostname 127.0.0.1 \"--port\" \"3100\"\n[WebServer] (node:23980) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)\n(node:10408) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
     },
     {
       "command": "pnpm test:accounts",
-      "startedAt": "2026-12-21T06:50:55.775Z",
-      "finishedAt": "2026-12-21T06:51:23.516Z",
+      "startedAt": "2026-12-21T06:56:54.820Z",
+      "finishedAt": "2026-12-21T06:57:21.611Z",
       "exitCode": 0,
       "result": "Passed",
-      "output": "\nRunning 18 tests using 1 worker\n\n  ok  1 [accounts-chrome] › tests\\accounts-browser\\accounts.spec.ts:27:1 › Guest is redirected and unsafe/malformed requests are rejected before side effects (742ms)\n  ok  2 [accounts-chrome] › tests\\accounts-browser\\accounts.spec.ts:40:1 › registration is generic, has no automatic session, and the form works with keyboard (728ms)\n  ok  3 [accounts-chrome] › tests\\accounts-browser\\accounts.spec.ts:49:1 › Customer edits own contact and addresses; logout revokes captured session (1.7s)\n  ok  4 [accounts-chrome] › tests\\accounts-browser\\accounts.spec.ts:61:1 › all five authenticated roles enforce server routes; Guest remains without a role grant (644ms)\n  ok  5 [accounts-chrome] › tests\\accounts-browser\\accounts.spec.ts:73:1 › profile HTTP preconditions, duplicate intent replay, address validation and object isolation (261ms)\n  ok  6 [accounts-chrome] › tests\\accounts-browser\\accounts.spec.ts:86:1 › Sales sees only assigned contacts; reassignment revokes object access and replay (1.6s)\n  ok  7 [accounts-chrome] › tests\\accounts-browser\\accounts.spec.ts:103:1 › Admin creates locked staff, cannot activate missing identity, and cannot self-lock (1.5s)\n  ok  8 [accounts-chrome] › tests\\accounts-browser\\accounts.spec.ts:113:1 › grant editor changes a role and immediately revokes target's open session (1.5s)\n  ok  9 [accounts-chrome] › tests\\accounts-browser\\accounts.spec.ts:121:1 › durable login limits return 429 Retry-After without leaking unknown accounts (1.3s)\n  ok 10 [accounts-chrome] › tests\\accounts-browser\\accounts.spec.ts:126:1 › responsive login, profile and workspace keep readable layouts and real screenshots (3.3s)\n  ok 11 [accounts-chrome] › tests\\accounts-browser\\catalogue.spec.ts:9:1 › catalogue public HTTP validates filters, binds opaque cursors and masks private fields (150ms)\n  ok 12 [accounts-chrome] › tests\\accounts-browser\\catalogue.spec.ts:19:1 › Guest searches and filters from the UI with persistent URL and honest empty state (527ms)\n  ok 13 [accounts-chrome] › tests\\accounts-browser\\catalogue.spec.ts:24:1 › detail selects only real SKU and rechecks availability without fake stock or cart (477ms)\n  ok 14 [accounts-chrome] › tests\\accounts-browser\\catalogue.spec.ts:30:1 › six-role catalogue routes and field projections are enforced on the server (876ms)\n  ok 15 [accounts-chrome] › tests\\accounts-browser\\catalogue.spec.ts:38:1 › catalogue writes reject CSRF, missing precondition and changed intent; operation lookup recovers (355ms)\n  ok 16 [accounts-chrome] › tests\\accounts-browser\\catalogue.spec.ts:51:1 › Manager creates a draft through the workspace and Warehouse submits a proposal (1.6s)\n  ok 17 [accounts-chrome] › tests\\accounts-browser\\catalogue.spec.ts:56:1 › Manager prepares SKU, media and size guide then publishes and archives through the UI (2.7s)\n  ok 18 [accounts-chrome] › tests\\accounts-browser\\catalogue.spec.ts:76:1 › catalogue, detail and Manager workspace render on mobile and desktop without overflow (3.9s)\n\n  18 passed (26.9s)\n$ playwright test --config playwright.accounts.config.ts\n[WebServer] (node:14168) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)\n[WebServer] $ next start --hostname 127.0.0.1 \"--port\" \"3200\"\n[WebServer] (node:3048) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)\n(node:20020) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+      "output": "\nRunning 18 tests using 1 worker\n\n  ok  1 [accounts-chrome] › tests\\accounts-browser\\accounts.spec.ts:27:1 › Guest is redirected and unsafe/malformed requests are rejected before side effects (850ms)\n  ok  2 [accounts-chrome] › tests\\accounts-browser\\accounts.spec.ts:40:1 › registration is generic, has no automatic session, and the form works with keyboard (725ms)\n  ok  3 [accounts-chrome] › tests\\accounts-browser\\accounts.spec.ts:49:1 › Customer edits own contact and addresses; logout revokes captured session (1.8s)\n  ok  4 [accounts-chrome] › tests\\accounts-browser\\accounts.spec.ts:61:1 › all five authenticated roles enforce server routes; Guest remains without a role grant (834ms)\n  ok  5 [accounts-chrome] › tests\\accounts-browser\\accounts.spec.ts:73:1 › profile HTTP preconditions, duplicate intent replay, address validation and object isolation (278ms)\n  ok  6 [accounts-chrome] › tests\\accounts-browser\\accounts.spec.ts:86:1 › Sales sees only assigned contacts; reassignment revokes object access and replay (1.4s)\n  ok  7 [accounts-chrome] › tests\\accounts-browser\\accounts.spec.ts:103:1 › Admin creates locked staff, cannot activate missing identity, and cannot self-lock (1.3s)\n  ok  8 [accounts-chrome] › tests\\accounts-browser\\accounts.spec.ts:113:1 › grant editor changes a role and immediately revokes target's open session (1.3s)\n  ok  9 [accounts-chrome] › tests\\accounts-browser\\accounts.spec.ts:121:1 › durable login limits return 429 Retry-After without leaking unknown accounts (742ms)\n  ok 10 [accounts-chrome] › tests\\accounts-browser\\accounts.spec.ts:126:1 › responsive login, profile and workspace keep readable layouts and real screenshots (3.2s)\n  ok 11 [accounts-chrome] › tests\\accounts-browser\\catalogue.spec.ts:9:1 › catalogue public HTTP validates filters, binds opaque cursors and masks private fields (84ms)\n  ok 12 [accounts-chrome] › tests\\accounts-browser\\catalogue.spec.ts:19:1 › Guest searches and filters from the UI with persistent URL and honest empty state (510ms)\n  ok 13 [accounts-chrome] › tests\\accounts-browser\\catalogue.spec.ts:24:1 › detail selects only real SKU and rechecks availability without fake stock or cart (459ms)\n  ok 14 [accounts-chrome] › tests\\accounts-browser\\catalogue.spec.ts:30:1 › six-role catalogue routes and field projections are enforced on the server (546ms)\n  ok 15 [accounts-chrome] › tests\\accounts-browser\\catalogue.spec.ts:38:1 › catalogue writes reject CSRF, missing precondition and changed intent; operation lookup recovers (206ms)\n  ok 16 [accounts-chrome] › tests\\accounts-browser\\catalogue.spec.ts:51:1 › Manager creates a draft through the workspace and Warehouse submits a proposal (1.4s)\n  ok 17 [accounts-chrome] › tests\\accounts-browser\\catalogue.spec.ts:56:1 › Manager prepares SKU, media and size guide then publishes and archives through the UI (3.4s)\n  ok 18 [accounts-chrome] › tests\\accounts-browser\\catalogue.spec.ts:78:1 › catalogue, detail and Manager workspace render on mobile and desktop without overflow (3.8s)\n\n  18 passed (25.9s)\n$ playwright test --config playwright.accounts.config.ts\n[WebServer] (node:4484) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)\n[WebServer] $ next start --hostname 127.0.0.1 \"--port\" \"3200\"\n[WebServer] (node:2136) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)\n(node:23672) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
     },
     {
       "command": "pnpm peers check",
-      "startedAt": "2026-12-21T06:51:23.516Z",
-      "finishedAt": "2026-12-21T06:51:23.952Z",
+      "startedAt": "2026-12-21T06:57:21.611Z",
+      "finishedAt": "2026-12-21T06:57:22.033Z",
       "exitCode": 0,
       "result": "Passed",
       "output": "No peer dependency issues found\n"
     },
     {
       "command": "pnpm audit --prod --audit-level high",
-      "startedAt": "2026-12-21T06:51:23.952Z",
-      "finishedAt": "2026-12-21T06:51:24.862Z",
+      "startedAt": "2026-12-21T06:57:22.033Z",
+      "finishedAt": "2026-12-21T06:57:22.954Z",
       "exitCode": 0,
       "result": "Passed",
       "output": "No known vulnerabilities found\n"
@@ -162,7 +162,7 @@
     "src/components/account-shell.tsx": "7b19b920e242b6d0e1a823af59e812fb2dea49e595d80950ef3990159c0e85dc",
     "src/components/auth-form.tsx": "eb63f60538b78d7236cf0fa224aef8bd92314279783228155ee3a1db1a85e01e",
     "src/components/brand.tsx": "e207d3c5bcc3494dfb6c5010966b9195b81d864305094e243454f987e30df3a6",
-    "src/components/catalogue-manager.tsx": "7d2f83440b1cd63b331480105aa0b866d08223b3838be717aa5b1ebe33cac094",
+    "src/components/catalogue-manager.tsx": "e8cdaec4761270dcc2c533905b7c9833306ab7d9d0bad037451e5dbc6ed20405",
     "src/components/collection-preview.tsx": "872dba0b8fa1df3f4d1a9f2b1cc6ec9a6b2168f5e764e3c51f617eab75953f77",
     "src/components/customer-manager.tsx": "6b981dd2643fd05ab131efd8ad75d220bdeba9deeecd8ecb4ba007ff315da8c5",
     "src/components/fashion-image.tsx": "4fb5c1217f5342aa5e6adccc93da1c3a560b9ff60785eb621cab2107a514dac9",
@@ -183,7 +183,7 @@
     "src/lib/server/readiness.ts": "07425245cd6dd92994eebd2878ecf02ad7138b077df15f702e707742b6c5f7f2",
     "src/lib/server/showcase.ts": "c7e633cbce86123f3cb2c9e8fd817cb0779e919326c588c312eda89e639ef163",
     "tests/accounts-browser/accounts.spec.ts": "2a1a78a1ca43f8cc7627a4aa37a621e82caec233baf5b1631ed08941636ee5bb",
-    "tests/accounts-browser/catalogue.spec.ts": "37e24df17ddd1af90c230a1cc8fa12004b7517053dc9b92fe2e5327979421b0f",
+    "tests/accounts-browser/catalogue.spec.ts": "f9d6b756fa50033f8f404f20bc3f8dd14371954b31a55fc173a05cf3b1668f07",
     "tests/accounts-browser/setup.ts": "4143449d11795a9f971de3fbfc021c86a86d15a126d8763ca82866f2c32df38d",
     "tests/accounts-browser/teardown.ts": "3826ea31a08a3813acc973d25d826fae43e2fd2464de48513120b64e3cab2b4b",
     "tests/e2e/foundation.spec.ts": "39b1ef853156e8b2b254d6ff754069dc5a60e38932965a1cdc1580442b0ee098",
@@ -200,10 +200,10 @@
   "screenshotSha256": {
     "docs/09-development/evidence/p09-03/foundation/home-390.png": "354bd2c673ff975a864fb35622f2c95d8898dc3b8c59bd462df991bcc5b6a2c8",
     "docs/09-development/evidence/p09-03/foundation/home-1440.png": "d2f69994b5ae131cffea0c3cbc9b36e095ecd47490638a280d9e81cabf77da42",
-    "docs/09-development/evidence/p09-03/foundation/status-ready.png": "99cac37bbf875a22f798b291d9255da478cd4b744e050afdbc7e7d9f2c159bc4",
-    "docs/09-development/evidence/p09-03/foundation/status-unavailable.png": "0223f0debfa597965d235568e1710b52fb625b2bd3209649b1804123f2ccf67f",
+    "docs/09-development/evidence/p09-03/foundation/status-ready.png": "1505ca22678c580bff81f8e0fcd35708fb109177540744fad1c69ff0d8f1ea4a",
+    "docs/09-development/evidence/p09-03/foundation/status-unavailable.png": "51049451279407573a1e0de6cf5a2513786c0e9f8ce9148deea9247c943a7aca",
     "docs/09-development/evidence/p09-03/accounts/login-390.png": "2d3d838064a755907cdc0bb0f98c6a40e97ad0c53369d625517e70c757a673a2",
-    "docs/09-development/evidence/p09-03/accounts/login-1440.png": "af14da2ddaa30ccfdb889fea9b961e04c81bd69137e5d2c6c13dd3b234590c06",
+    "docs/09-development/evidence/p09-03/accounts/login-1440.png": "27960f34ce652d9fc709238569dff3cafaa1cfcccf3fb2b564ff2e171c162237",
     "docs/09-development/evidence/p09-03/accounts/profile-390.png": "60f62434c97427b0bca7546ebc1fa04d2b89284cf95f8cbe7775d0d9368c0f0c",
     "docs/09-development/evidence/p09-03/accounts/profile-1440.png": "393fca9f519cb24251361fc7df2c6499bb760382cd249f1bda92350592af6852",
     "docs/09-development/evidence/p09-03/accounts/workspace-1440.png": "a39b53f320243eb0ab1ab3166eeb222c27cbd8a9fb5698931707f16024076a2f",
@@ -213,8 +213,8 @@
     "docs/09-development/evidence/p09-03/catalogue-1440.png": "31e578d63a033738ef7f7e26cdd71fa02925e5803bbd3a543b1a5191d40ae48e",
     "docs/09-development/evidence/p09-03/product-390.png": "bd44a19d74f8275724e224b0d51a1179272b4b2d4aec403e814a4dc925de38b9",
     "docs/09-development/evidence/p09-03/product-1440.png": "2e874a0f54dbd9f362a12b191ab1dcaa680be13cefa980dedc623103a50b1c76",
-    "docs/09-development/evidence/p09-03/catalogue-workspace-390.png": "9d075c9e50334ccac223d9a37c4a1bd4a4993039cc44c135584efdb63fc85219",
-    "docs/09-development/evidence/p09-03/catalogue-workspace-1440.png": "77c3191f93e9e0e074aab738b68bf8805369db0a4c0fe67a9964bd4b3fcb26ab",
-    "docs/09-development/evidence/p09-03/published-guide-1440.png": "cbcf612896db3fc79c98cfe58196f519786eb4288d377d1f880a7341842aa8ac"
+    "docs/09-development/evidence/p09-03/catalogue-workspace-390.png": "28cb3f7758c569bd0171eb2094927daab74b22cb7723f7bdad850e6e117db463",
+    "docs/09-development/evidence/p09-03/catalogue-workspace-1440.png": "ddaa562634fb47af5b56568e3101ddfff32e4d7038f1127a2cefb908f3f5a58b",
+    "docs/09-development/evidence/p09-03/published-guide-1440.png": "a39f840d51ad669cbd1499f7ba963831dead0018d82ed988e33dd88d10c02a25"
   }
 }

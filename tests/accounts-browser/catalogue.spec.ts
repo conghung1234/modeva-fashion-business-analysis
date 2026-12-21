@@ -55,9 +55,11 @@ test("Manager creates a draft through the workspace and Warehouse submits a prop
 });
 test("Manager prepares SKU, media and size guide then publishes and archives through the UI", async ({ page }) => {
   await login(page.request, "Store Manager");
+  // Exercise edits beyond the first page; refresh must retain the selected product.
+  for (let n = 0; n < 20; n++) { const res = await page.request.post("/api/v1/ops/products", { headers: { ...headers, "Idempotency-Key": crypto.randomUUID() }, data: { name: `Mẫu phân trang ${n}`, slug: `pagination-${n}`, categoryIds: ["100000000000000000000001"], description: "Mô phỏng", reason: "Kiểm thử phân trang" } }); expect(res.status()).toBe(200); }
   const response = await page.request.post("/api/v1/ops/products", { headers: { ...headers, "Idempotency-Key": crypto.randomUUID() }, data: { name: "Sơ mi luồng công bố", slug: "so-mi-publish-ui", categoryIds: ["100000000000000000000001"], description: "Sơ mi linen mô phỏng", reason: "Kiểm thử luồng UI" } });
   expect(response.status()).toBe(200); const id = (await response.json()).data.result.id;
-  await page.goto("/van-hanh/san-pham"); await page.getByRole("combobox", { name: "Sản phẩm", exact: true }).selectOption(id);
+  await page.goto("/van-hanh/san-pham"); await page.getByRole("button", { name: "Tải thêm sản phẩm", exact: true }).click(); await page.getByRole("combobox", { name: "Sản phẩm", exact: true }).selectOption(id);
   const choose = async (tab: string) => { await page.getByRole("combobox", { name: "Thao tác", exact: true }).selectOption(tab); };
   const save = async () => { await page.getByLabel("Lý do / căn cứ thay đổi").fill("Mô phỏng kiểm thử luồng catalogue"); const responsePromise = page.waitForResponse(r => r.url().includes("/api/v1/ops/") && ["POST", "PATCH", "PUT"].includes(r.request().method())); await page.getByRole("button", { name: "Lưu thao tác" }).click(); const response = await responsePromise; expect(response.status(), await response.text()).toBe(200); await expect(page.getByRole("status")).toContainText("Đã lưu"); await expect(page.getByRole("button", { name: "Lưu thao tác" })).toBeEnabled(); };
   await choose("sku"); await page.getByLabel("Mã SKU (chữ HOA, số, gạch ngang)").fill("SIM-UI-CRM-M"); await page.getByLabel("Mã size", { exact: true }).fill("M"); await page.getByLabel("Mã màu", { exact: true }).fill("CRM"); await page.getByLabel("Giá mô phỏng (VNĐ, số nguyên)").fill("459000"); await save();
@@ -67,7 +69,7 @@ test("Manager prepares SKU, media and size guide then publishes and archives thr
   await choose("publish"); page.once("dialog", dialog => dialog.accept()); await save();
   await page.goto(`/san-pham/${id}`); await expect(page.getByRole("heading", { name: "Sơ mi luồng công bố" })).toBeVisible(); await page.locator("summary").click(); await expect(page.getByRole("cell", { name: "96 cm", exact: true })).toBeVisible();
   fs.mkdirSync(evidence, { recursive: true }); await page.screenshot({ path: `${evidence}/published-guide-1440.png`, fullPage: true });
-  await page.goto("/van-hanh/san-pham"); await page.getByRole("combobox", { name: "Sản phẩm", exact: true }).selectOption(id); await choose("retire"); page.once("dialog", dialog => dialog.accept()); await save();
+  await page.goto("/van-hanh/san-pham"); await page.getByRole("button", { name: "Tải thêm sản phẩm", exact: true }).click(); await page.getByRole("combobox", { name: "Sản phẩm", exact: true }).selectOption(id); await choose("retire"); page.once("dialog", dialog => dialog.accept()); await save();
   expect((await page.request.get(`/api/v1/catalogue/products/${id}`)).status()).toBe(404);
   await choose("publication"); await page.getByRole("combobox", { name: "Trang thông tin", exact: true }).selectOption("about"); await page.getByLabel("Tiêu đề nội dung", { exact: true }).fill("MODEVA — dự án mô phỏng"); await page.getByLabel("Nội dung mô phỏng", { exact: true }).fill("Portfolio học tập Dev và BA. Không mở bán."); await page.getByLabel("Nguồn / phiên bản nội dung mô phỏng", { exact: true }).fill("SIM-P09-03:UI-publication-v1"); page.once("dialog", dialog => dialog.accept()); await save();
   await page.goto("/thong-tin/about"); await expect(page.getByRole("heading", { name: "MODEVA — dự án mô phỏng" })).toBeVisible();
