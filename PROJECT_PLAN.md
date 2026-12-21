@@ -1,5 +1,9 @@
 # Kế hoạch thực hiện MODEVA
 
+**Bàn giao mới nhất P07-04 (2026-12-21):** [10 màn catalogue/kho/identity/quyền](docs/07-ui-ux-design/ADMIN_DATA.md), [workspace/72 screenshot](designs/mockups/admin-data/README.md), [field-action-schema contract](docs/07-ui-ux-design/ADMIN_DATA_CONTRACT.md), [review](docs/project-control/REVIEW_P07_04.md).30/44 low/high IDs,14 màn/staff-specific views còn lại Planned. Design System giữ nguyên, quyền riêng từng action/field/role; Admin kỹ thuật khác nghiệp vụ. A f0f09a1 push/main khớp; B README/review/tracking sau kiểm. Tiếp P07-05 vận hành/POS/promo/trả-hoàn/report còn lại và UI review theo core khi được giao. API P06-05/06/gate8 trước app/code/DB; các mục sau là snapshot lịch sử.
+
+## Lịch sử bàn giao tại P07-03
+
 **Bàn giao mới nhất P07-03 (2026-12-21):** [14 màn mua hàng/đơn/shared](docs/07-ui-ux-design/CUSTOMER_PURCHASE.md), [prototype/94 screenshot](designs/mockups/customer-purchase/README.md), [đối chiếu20 customer stories/60 AC](docs/07-ui-ux-design/CUSTOMER_FUNCTION_COVERAGE.md) và [review](docs/project-control/REVIEW_P07_03.md). Cộng P07-02 có20/44 low/high customer/shared Designed-Draft;24 vận hành cùng staff-specific views còn Planned. A8979b60 đã push/main khớp, B nối discovery/purchase/README/review/tracking sau kiểm. Tiếp P07-04 catalogue/kho/nhân viên/quyền theo core khi được giao; chưa app/DB/auth hoặc giao dịch. API P06-05/06 vẫn cần trước gate8/code. Các phần sau là snapshot lịch sử.
 
 ## Lịch sử bàn giao tại P07-02

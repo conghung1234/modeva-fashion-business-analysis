@@ -157,6 +157,11 @@ def outputs(model):
         ['Guest proof/auth/password/address API','Concept Draft; cần policy/provider/contract và gate8, không chọn OTP/TTL/chuẩn hành chính bằng UI.']])
     rows+=['','[Customer purchase overview](CUSTOMER_PURCHASE.md) · [P07-02 discovery/account](CUSTOMER_DISCOVERY.md) · [RTM](../04-requirements-specification/RTM.md). Giữ nguyên80 requirements/27 UC/40 US/120 AC/38 BRL/24 OQ; bản này không thay RTM baseline hoặc đóng gap direct BRL.','']
     out[ROOT/'docs/07-ui-ux-design/CUSTOMER_FUNCTION_COVERAGE.md']='\n'.join(rows).encode('utf-8')
+    overview=ROOT/'docs/07-ui-ux-design/CUSTOMER_PURCHASE.md'
+    out[overview]+=('\n## Cập nhật sau P07-04\n\n'+
+        'Số lượng20 màn/24 Planned ở trên là snapshot phạm vi P07-03. '+
+        '[P07-04](ADMIN_DATA.md) đã thêm10 màn catalogue/kho/identity/grant/audit: hiện30/44 Screen ID có low/high design,14 màn còn Planned; '+
+        'staff-specific views SCR-015/016/017 vẫn cần phần vận hành. API/TC/implementation/Product Test không được nâng trạng thái bởi bản mẫu mới.\n').encode('utf-8')
     return out
 
 

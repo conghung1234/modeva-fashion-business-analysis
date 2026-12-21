@@ -15,7 +15,7 @@ Sổ gồm giả định quản lý thực thi, kinh doanh và lập kế hoạc
 
 ## Giả định kinh doanh dùng chung
 
-### Giới hạn fixture thiết kế P07-02/03
+### Giới hạn fixture thiết kế P07-02…04
 
 | ID | Giả định thiết kế | Trạng thái / cách kiểm |
 |---|---|---|
@@ -25,6 +25,9 @@ Sổ gồm giả định quản lý thực thi, kinh doanh và lập kế hoạc
 | ASM-UI04 | Cart/fee/promo và3 order snapshots của P07-03 là các ca độc lập, giá lịch sử có thể khác catalogue hiện hành | MÔ PHỎNG:708k+25k=733k, mã cap50k→683k; A450k/B274k/COD350k không dữ liệu bán hàng/seed hoặc KPI thật. Phí25k/nhận0 chỉ riêng fixture, không policy được phê duyệt |
 | ASM-UI05 | UI có thể minh họa nguồn unknown/late capture/warehouse chưa nhận/refund pending và consent thay đổi mà chưa chạy backend | Chỉ design artifact có kiểm Chrome; chưa chứng minh transactions/races/proof/source/dedup/posting. C450k−Rf0−P100k=350k còn xét trong ca, không số chắc chắn được hoàn hoặc auto-release pending |
 | ASM-UI06 |20 customer/shared screen concept đủ điểm chạm20 customer stories trước chuyển thiết kế vận hành | Partial design coverage/không AC Passed;24 màn vận hành và staff-specific views chưa có. API P06-05/06/gate8 vẫn dependency, không coi HTML client role/allowlist là server guard |
+| ASM-UI07 | P07-04 dùng5 SKU và các ca kho độc lập: tra tồnQ12/R5/H2/I8, receiptQ0/I10 nhận9/8đạt1lỗi, return2 món, countT0/T1 | MÔ PHỎNG, không cộng các snapshot vào sổ thật/seed hoặc KPI. Bảng đo/quantity bounds/slug/code guard chỉ đề xuất UI, không source policy đã phê duyệt |
+| ASM-UI08 | Field projection theo6 review roles và C-condition scenarios giúp rà thiết kế trước API | Không authz/transaction hoặc reviewer proof thật; role picker là công cụ, toàn dữ liệuSIM công khai. Admin technical không default business, Guest không user grant; scope/reviewer phải kiểm lại ở server |
+| ASM-UI09 |4 staff accounts mẫu/3 người gồm owner2 account đủ minh họa grant/reviewer | Không đổi owner+5 headcount. Account mới chỉ đề xuất locked/no proof/no grant; chưa provisioning/phiên/thu hồi. Hai account owner chung personKey không reviewer độc lập |
 
 Ngày lập: 2026-12-19. Nguồn tất cả ASM-B là mô hình do người soạn xây dựng dựa bối cảnh prompt, không phải số liệu từ nguồn công khai. Khi tiếp tục Phase 2, dùng các giả định này để thiết kế câu hỏi; không đổi nhãn thành dữ liệu doanh nghiệp đã xác minh.
 

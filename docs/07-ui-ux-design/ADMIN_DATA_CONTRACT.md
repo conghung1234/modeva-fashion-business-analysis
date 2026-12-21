@@ -27,6 +27,8 @@ Các field trong spec khớp đường dẫn thiết kế: inventory.q/r/h/incom
 
 Label hiển thị account/giờT0-T1/nguồn ảnh/UIdraft là metadata prototype, không tự thêm schema field hoặc collection. Chuẩn identity/unique/qty/permissions cần contract và gate trước code. Guest là context, không RoleGrant trong users;5 role authenticated, editor staff chỉ4 staff roles. Không authHandle/token/verifier trong generated frontend.
 
+Unknown-SKU chỉ giữ bản nháp/căn cứ cách ly vật lý, chưa ánh xạ thành StockDocLine.skuId bắt buộc hoặc ghi inventory. Cần resolve identity và contract trước chuyển dữ liệu thành dòng SKU; không đặt fake ID/gán gần giống để qua schema.
+
 ## Role/action reference và phần chờ
 
 | Action | Admin | Store Manager | Sales Staff | Warehouse Staff | Customer | Guest |

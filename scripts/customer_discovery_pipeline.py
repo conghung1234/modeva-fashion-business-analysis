@@ -122,6 +122,8 @@ def outputs(model):
         'Header có link giỏ mẫu; sau chọn SKU có đường xem thiết kế giỏ, profile có link đơn mua, footer có chính sách. '+
         'Các link chỉ mở fixture có sẵn, không truyền PII, tạo cart line hoặc chứng minh phiên. '+
         '6 spec ở phần này ghi scope P07-02; handoff Planned ở thời điểm đó nay có bản mẫu P07-03, không đổi API/implementation/Product Test còn Planned/Not Started/Not Run.\n').encode('utf-8')
+    out[overview]+=('\nP07-04 thêm10 màn [catalogue/kho/nhân viên/quyền](ADMIN_DATA.md); tổng30 Screen ID có thiết kế,14 màn còn Planned. '+
+        'Counts và giới hạn6 spec P07-02 phía trên giữ nghĩa snapshot của phần đó, không tuyên bố backend đã chạy.\n').encode('utf-8')
     return out
 
 

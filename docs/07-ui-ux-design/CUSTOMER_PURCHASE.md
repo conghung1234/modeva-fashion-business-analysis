@@ -52,3 +52,7 @@ Asset AI/font/logo kế thừa [P07-02 credits](../../designs/mockups/customer-d
 [Chrome evidence](../../designs/mockups/customer-purchase/qa-evidence.json):140 layout (2 fidelity×14×5 widths),224 common state render (2×14×8), toàn bộ declared domain scenarios cho2 fidelity;84 normal screenshot ở390/768/1440 +các trạng thái có trong evidence. Source/asset/screenshot hashes chống stale; checks hành vi thực nằm trong QA script. Không full WCAG/screen-reader/real-user UX/UAT hoặc test server authz/idempotency/race.
 
 Đối chiếu [Customer function coverage](CUSTOMER_FUNCTION_COVERAGE.md): auth/logout/profile/discovery/policy/cart/checkout/payment/order/hủy/trả/hoàn/claim core đã có điểm thiết kế; wishlist/media/full exchange/review/stacking và các phần full-scope vẫn hoãn, không vẽ nút giả. API P06-05/06 cần trước gate8/code; không tự P07-04.
+
+## Cập nhật sau P07-04
+
+Số lượng20 màn/24 Planned ở trên là snapshot phạm vi P07-03. [P07-04](ADMIN_DATA.md) đã thêm10 màn catalogue/kho/identity/grant/audit: hiện30/44 Screen ID có low/high design,14 màn còn Planned; staff-specific views SCR-015/016/017 vẫn cần phần vận hành. API/TC/implementation/Product Test không được nâng trạng thái bởi bản mẫu mới.

@@ -303,5 +303,16 @@ Bản ghi review/README/trạng thái là nhóm riêng sau hai nhóm nghiệp v�
 - [x] Chrome QA140 layout/224 common-state/64 scenario/94 screenshot/26 nhóm hành vi; source/asset/ảnh hashes, no storage/external request, error/consent/SKU/intent/source/snapshot/request-only guards cục bộ.
 - [x] Register20 low/high customer/shared Designed-Draft/24 vận hành Planned; staff fields của SCR-015/016/017 còn Planned. Nối discovery→cart và profile→orders, chạy lại discovery QA60 layout/96 state/40 ảnh.
 - [x] B source/spec/QA/regression/preservation/README/review/decision/assumption/handoff đồng bộ, commit/push sau kiểm; hash cuối tra Git log/remote.
-- [ ] P07-04 chỉ khi được giao: danh mục/kho/nhân viên/phân quyền theo core và role, full features hoãn giữ Planned; chưa thực hiện.
+- [x] P07-04 thiết kế core đã hoàn thành theo mục riêng phía dưới, chưa implementation/auth/DB.
 - [ ] P06-05/06 API contracts/gate8 và code app/auth/DB/UAT/deploy chưa làm.
+
+## P07-04 — Hoàn thành thiết kế catalogue, kho và quản trị theo scope
+
+- [x] A10 screens SCR-025…030/038…041 low/high, default actor/6 role contexts/states/scenarios; native source/table/dialog responsive, Design System và AI assets cũ giữ nguyên. Push f0f09a1, main khớp.
+- [x] DOC-SPEC-131…142:10 spec/overview/field-action-schema contract/30 partial links/18 AC.30 IDs Designed-Draft/14 Planned, không78 AC sản phẩm Passed.
+- [x] Chrome100 layout/160 state/120 role/66 domain renders/72 screenshot/27 nhóm hành vi; C condition/request-approve-apply/quantity bridge/rights/identity/ORD/scope/source handling theo fixture, không real authorization.
+- [x] Source và screenshot hashes LF/repo index có công cụ tái lập `check_design_evidence.py`;3 manifests/34 source refs/206 ảnh, giữ binary/font/OFL và nghiệp vụ/UML cũ.
+- [x] B README/các overview snapshot/review/decision/assumption/tiến độ/handoff đồng bộ sau source/trace/regression/links checks, commit/push; hash cuối tra Git log/remote.
+- [ ] P07-05 chỉ khi được giao:14 screens còn lại và staff views theo scope, POS/promo/trả-hoàn/report/UI review/prototype/RTM; chưa thực hiện.
+- [ ] Supplier/PO/alerts/full media/review/full exchange/export ngoài core giữ Deferred/Planned, không kích hoạt bằng UI.
+- [ ] API P06-05/06/gate8/app/auth/DB/seed/races/UAT/deploy chưa làm.

@@ -1,5 +1,15 @@
 # Tiến độ MODEVA
 
+Ngày cập nhật: 2026-12-21. **P07-04 đủ đầu ra core/review nội bộ Designed-Draft-Proposed.** [Mở workspace danh mục/kho/quyền](designs/mockups/admin-data/index.html), [gallery72 ảnh](designs/mockups/admin-data/README.md), [wireframe](designs/wireframes/admin-data/index.html), [10 Screen Specifications](docs/07-ui-ux-design/ADMIN_DATA.md), [contract field/action/schema](docs/07-ui-ux-design/ADMIN_DATA_CONTRACT.md), [review](docs/project-control/REVIEW_P07_04.md).
+
+SCR-025…030 và038…041: tra tồn/sổ nguồn, phiếu nhận, kiểm nhận, nhận/kiểm hàng trả, count/adjustment, catalogue/SKU/category/media-guide, staff, grant và audit theo scope. Kho không self-approve/hoàn, Sales chỉ assigned minimal fields, Admin kỹ thuật không mặc định vào nghiệp vụ.30/44 IDs có low/high design,14 còn Planned; staff-specific views SCR-015/016/017 chưa làm. Mọi thao tác chỉ preview/confirmation, không API/DB/auth/session/stock write.
+
+DOC-SPEC-131…142;30 links/18 AC (28 Partial-UI +2 Deferred-server), cộng phần khách có78/120 AC có điểm thiết kế, không78 AC Passed. Chrome thực100 layout/160 state/120 role/66 domain renders/72 screenshot/27 nhóm hành vi. Source/ảnhLF và Git-index byte integrity:3 manifests/34 source refs/206 ảnh. Canonical requirements/quyền/schema/UML không đổi;24 OQ/RTM gaps/NFR Blocked còn mở.
+
+A [f0f09a1](https://github.com/conghung1234/modeva-fashion-commerce/commit/f0f09a1e5b6b34f8c15b341c82bdb9c5b382a864) prototypes/spec/QA/register/contract đã push riêng, `main` khớp remote. B README/overview snapshot/review/tracking sau kiểm, hash cuối tra Git log/remote. Tiếp **P07-05** chỉ khi được giao; API P06-05/06 còn Planned trước gate8/code. Chưa code ứng dụng/MongoDB/transactions/races/UAT/deploy.
+
+## Lịch sử tại P07-03
+
 Ngày cập nhật: 2026-12-21. **P07-03 đủ đầu ra core/review nội bộ ở mức Designed-Draft-Proposed.** [Mở prototype mua hàng/đơn](designs/mockups/customer-purchase/index.html), [gallery94 ảnh](designs/mockups/customer-purchase/README.md), [wireframe](designs/wireframes/customer-purchase/index.html), [14 Screen Specifications](docs/07-ui-ux-design/CUSTOMER_PURCHASE.md), [customer function coverage](docs/07-ui-ux-design/CUSTOMER_FUNCTION_COVERAGE.md), [review](docs/project-control/REVIEW_P07_03.md).
 
 Giỏ/voucher, checkout/consent, thanh toán MOCK/tra intent, lịch sử/chi tiết/timeline đơn, đề nghị hủy–trả–hoàn, phản ánh giao nhận, policy/about/contact, quyền/phiên/logout concept.14 màn mới +6 P07-02 =20/44 low/high customer/shared Designed-Draft;24 màn vận hành và staff-specific views của SCR-015/016/017 vẫn Planned. Có link khám phá→giỏ, hồ sơ→đơn, footer→chính sách, không fake cart/account/order/payment success.

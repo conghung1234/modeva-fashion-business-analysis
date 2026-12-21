@@ -1,5 +1,31 @@
 # Điểm tiếp tục
 
+**Bàn giao hiện hành P07-04 (2026-12-21): đủ đầu ra core/review nội bộ Designed-Draft-Proposed.** [Workspace catalogue/kho/quyền](designs/mockups/admin-data/index.html), [gallery72 ảnh/cách dùng](designs/mockups/admin-data/README.md), [wireframe](designs/wireframes/admin-data/index.html), [10 Screen Specifications](docs/07-ui-ux-design/ADMIN_DATA.md), [field-action-schema contract](docs/07-ui-ux-design/ADMIN_DATA_CONTRACT.md), [review](docs/project-control/REVIEW_P07_04.md). Mở HTML local, không cài app/account. Role picker chỉ review, chưa quyền server hoặc DB thật.
+
+Đã thiết kế SCR-025…030/038…041; cộng20 màn khách/shared có30/44 IDs low/high Designed-Draft.14 màn còn Planned: SCR-018…024/031…037; staff-specific DTO/action/fields SCR-015/016/017 chưa làm. DOC-SPEC-131…142;30 links/18 AC mới, cộng78/120 AC có điểm thiết kế có lý do, không AC Passed hoặc đủ40 stories. API/TC Planned, Implementation Not Started, Product Test Not Run.
+
+Nguồn/công cụ:
+
+- `docs/07-ui-ux-design/admin-data.json` chứa fixtures/specs/scenarios/trace. `python -X utf8 scripts/admin_data_pipeline.py --write-data` →`admin-data.js` từ JSON+canonical actor/capability; `node scripts/admin_data_qa.cjs --write` rồi pipeline `--write`/`--check`. Không sửa riêng generated data/specs/ảnh.
+- `index.html`, `admin.css`, `admin.js`, low-fidelity entry là native source, kế thừa CSS/token/font/logo/AI ảnh từ P07-01/02. Không framework/app bootstrap/API/storage/cookie. Data/role/schema label là mô phỏng, sourceJS công khai, không dùng client guard cho dữ liệu thật.
+- QA thực100 layout/160 common-state/120 role/66 domain renders,72 screenshots/27 interaction groups; controls/table-regions/confirmation/keyboard/validation/C scope/role-field/quantities/ref-source xử lý trên fixture, không server/UAT.
+- `python -X utf8 scripts/check_design_evidence.py --worktree` hoặc `--index`: kiểm3 manifest/34 source refs/206 ảnh theo byte thật, cầnLF cho fingerprinttext và giữ binary nguyên bản. Script `--index` dùng raw Git blob để tránh hashworktreeCRLF khác bảncloneLF. `ux_foundation_pipeline.py --check` có30 designed/14 Planned và spec/previews thật.
+- P07-02/03 pipelines/overview có ghi snapshot lịch sử và link tới P07-04, không rewrite nghĩa counts cũ thành app đã chạy. Customer/supplier/full features giữ scope như contract.
+
+Ca cần giải thích: Q gồmR/A=Q−R, H/I ngoàiQ. Receipt expected10/actual9/8đạt1lỗi →caQ8/H1/I1; đợt mới1 cósourcekey khác, không replay. Return nhận2 vàoH rồi1đạtH→Q là2 effect; không nhảR/hoàn tiền. CountT0Q10 đếm9 +movement2 tớiT1Q12 →projection11/delta−1, không9−12=−3. Các ca độc lập snapshotstockQ12/R5/H2/I8, không seed/live totals. FloorQafter≥R, C/reviewer/version chưa đủ thì chờ;2 account owner không2 người. Admin technical chỉsecurity/identity mặc định, Kho không approve/money, Sales assigned minimumfields.
+
+**Phần tiếp P07-05 chỉ khi được giao (prompt36):**14 screens Planned còn lại/staff views thuộc nhiệm vụ, vận hành yêu cầu–đơn–soạn/bàn giao–xét hủy, POS, promo/voucher, xét trả/duyệt–thực hiện hoàn/đối soát, báo cáo/drilldown và review UI/prototype/RTM theo core. `designs/wireframes/admin-operations/*`, `designs/mockups/admin-operations/*`, `designs/prototypes/*`, `docs/07-ui-ux-design/UI_REVIEW.md`. Reuse44 Screen IDs, không cấp45 hoặc renumber nếu chưa genuine screen mới. Dashboard/review/export/full stacking/full exchange/NCC-PO/alerts/media/notification đã hoãn phải giữ minh bạch, không nút giả hoặc claim giao dịch thành công.
+
+Khách own profile SCR-010 đã có; assigned customer context/profile.confirm_link đi với SCR-019. Không CRUD toànkhách hoặc auto-merge theo tên/số. API P06-05/06 còn Planned trước gate8/code; nếu UIReview/RTM cần API/TC/implementation, đánh Planned/Blocked đúng lớp thiếu, không giả gate đạt.24 OQ8partial/16Open,15 direct-BRL paths/11FR, FR-004 refinement và quantitative NFR010/011 Blocked giữ nguyên; authority/identity/reviewer/normalization/provider/TTL/fees/window/rounding/timezone/cut-off còn điều kiện.
+
+Giữ request≠approve≠execute; Admin technical không businessapproval; source/posting/ACK/actual physical receipt tách, CODDelivered≠thu≠settled; pending giữC−Rf−P, không tự thu/hoàn/nhập lại. Snapshot cũ không bị catalogue/profile đổi. Mỗi Activity1 final System; Sequence1 actor+2 Boundary+1 Control+1 Entity. Không đổi canonical nghiệp vụ/schema/UML chỉ để hợpUI.
+
+A f0f09a1 đã push riêng/HEAD-remote main khớp; B README/overview/review/tracking sau kiểm, hash cuối tra Git log/remote. Tiếp DOC-SPEC-143/SCR-045/DEC-105/CTRL-REVIEW-035/BRL-039/US-041/AC-121 khi có nội dung thật, chưa API/TC/CR chính thức. Quyền commit/push từng nhóm đã kiểm tiếp tục, không hỏi lại. Chưa app/API/auth/MongoDB/seed/report query/transactions/races/permission server/user usability/UAT/gate8/deploy.
+
+> Tiếp tục P07-05, thiết kế các luồng vận hành/POS, khuyến mãi, trả–hoàn và báo cáo core còn lại; hoàn thiện prototype và review UI theo scope, ghi rõ mô phỏng và commit, push từng phần hoàn thành.
+
+## Lịch sử tại P07-03
+
 **Bàn giao hiện hành P07-03 (2026-12-21): đủ thiết kế core/review nội bộ Designed-Draft-Proposed.** [Prototype mua hàng/đơn](designs/mockups/customer-purchase/index.html), [gallery94 screenshot/cách dùng](designs/mockups/customer-purchase/README.md), [wireframe](designs/wireframes/customer-purchase/index.html), [14 Screen Specifications](docs/07-ui-ux-design/CUSTOMER_PURCHASE.md), [customer function coverage](docs/07-ui-ux-design/CUSTOMER_FUNCTION_COVERAGE.md), [review](docs/project-control/REVIEW_P07_03.md). Mở HTML local, không cài package/account. Chưa website live, ứng dụng hoặc giao dịch thật.
 
 Đã thêm SCR-004…007,011…017,042…044; cộng6 discovery/account =20/44 low/high customer/shared Designed-Draft,24 vận hành Planned. SCR-015/016/017 chỉ customer view, staff-specific fields/actions vẫn Planned. DOC-SPEC-115…130;59 link/44 AC mới, cộng80 link/60 customer AC cho20 stories với lý do Partial-UI/Deferred-server; API/TC Planned, Implementation Not Started, Product Test Not Run. Không đánh đồng customer function coverage với toàn120 AC hoặc code Phase9.

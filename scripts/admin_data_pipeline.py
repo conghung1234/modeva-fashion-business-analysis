@@ -143,6 +143,7 @@ def outputs(model):
     rows+=md_table(['Screen','Collection/shape gốc','Capabilities gốc','API'],[[s['id'],', '.join(s['collections']),', '.join(ux[s['id']]['actions']),'Planned'] for s in model['screens']])
     rows+=['','Các field trong spec khớp đường dẫn thiết kế: inventory.q/r/h/incoming/coverage; stockDocuments.sourceReceiptKey/physicalReceiptRef/lines.* với StockDocLine.expectedQty/receivedQty/goodQty/quarantineQty/countedQty/qAtCount/comparisonVersion/deltaQ; products.media/sizeGuide; skus.code/currentPriceVnd/state; users.state/personKey/identityEvidenceRef/grants/authVersion; auditLogs.action/result/changes/correlationRef. A được suyQ−R, không collection/fieldA riêng.','',
            'Label hiển thị account/giờT0-T1/nguồn ảnh/UIdraft là metadata prototype, không tự thêm schema field hoặc collection. Chuẩn identity/unique/qty/permissions cần contract và gate trước code. Guest là context, không RoleGrant trong users;5 role authenticated, editor staff chỉ4 staff roles. Không authHandle/token/verifier trong generated frontend.','',
+           'Unknown-SKU chỉ giữ bản nháp/căn cứ cách ly vật lý, chưa ánh xạ thành StockDocLine.skuId bắt buộc hoặc ghi inventory. Cần resolve identity và contract trước chuyển dữ liệu thành dòng SKU; không đặt fake ID/gán gần giống để qua schema.','',
            '## Role/action reference và phần chờ','']
     codes=sorted({a for sid in EXPECTED for a in ux[sid]['actions']}|{'history.direct_edit'})
     bycode={a['code']:a for a in policy['actions']}
