@@ -1,0 +1,6 @@
+import { describe,it,expect } from "vitest";
+import { packInput,physicalInput } from "../../database/fulfillment";
+describe("fulfillment strict contract",()=>{
+ it("rejects client authority, financial and order state fields and invalid physical time",()=>{const v={handoffEvidenceRef:"SIM-PHYSICAL-TEST",occurredAt:"2026-12-21T12:00:00.000Z",reason:"SIM"};expect(physicalInput.parse(v)).toEqual(v);for(const extra of[{paid:true},{state:"Shipping"},{verified:true},{actorId:"a".repeat(24)},{amountVnd:"1"}])expect(physicalInput.safeParse({...v,...extra}).success).toBe(false);expect(physicalInput.safeParse({...v,occurredAt:null}).success).toBe(false);expect(physicalInput.safeParse({...v,handoffEvidenceRef:"real personal text"}).success).toBe(false);});
+ it("requires bounded integer SKU quantities and strict packing observations",()=>{const v={lines:[{lineId:"line0001",skuId:"a".repeat(24),qty:1}],evidenceRef:"SIM-PACK-TEST",occurredAt:null,reason:"SIM"};expect(packInput.parse(v)).toEqual(v);for(const qty of[0,-1,1.5,100])expect(packInput.safeParse({...v,lines:[{...v.lines[0],qty}]}).success).toBe(false);expect(packInput.safeParse({...v,lines:[]}).success).toBe(false);expect(packInput.safeParse({...v,issued:true}).success).toBe(false);});
+});
