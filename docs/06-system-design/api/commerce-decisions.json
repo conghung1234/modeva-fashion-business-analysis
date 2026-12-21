@@ -241,5 +241,53 @@
       "title": "MongoDB restore restrictions",
       "url": "https://www.mongodb.com/docs/database-tools/mongorestore/"
     }
-  ]
+  ],
+  "conditional_authorities": {
+    "Admin": [],
+    "Store Manager": [
+      "request.update_assigned",
+      "checkout.submit",
+      "order.create",
+      "order.change_fields",
+      "order.confirm_process",
+      "fulfillment.pack",
+      "fulfillment.handoff",
+      "cancel.assess_decide",
+      "cash.record_mock",
+      "cod.record_evidence",
+      "payment.start_online_mock",
+      "money.reconcile",
+      "promotion.configure",
+      "promotion.restore_assess",
+      "return.inspect_goods",
+      "return.assess_eligibility",
+      "exchange.record_choice",
+      "refund.approve",
+      "refund.execute_mock",
+      "event.record_fact",
+      "dispute.investigate",
+      "dispute.conclude",
+      "audit.read_scope"
+    ],
+    "Sales Staff": [
+      "cancel.assess_decide",
+      "cod.record_evidence",
+      "money.reconcile",
+      "dispute.conclude",
+      "report.view_drilldown"
+    ],
+    "Guest": [
+      "checkout.submit",
+      "order.create",
+      "order.read_scope",
+      "cancel.request",
+      "payment.start_online_mock",
+      "price.preview",
+      "return.request",
+      "return.read_scope",
+      "exchange.record_choice",
+      "refund.request",
+      "dispute.request"
+    ]
+  }
 }

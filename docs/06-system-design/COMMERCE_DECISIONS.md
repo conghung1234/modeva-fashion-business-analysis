@@ -80,6 +80,14 @@ Targets mô phỏng cho core mộtshop, không SLA/benchmark đã đạt: datase
 
 FR: FR-002, FR-009, FR-027. OQ liên quan: OQ-015, OQ-016, OQ-021, OQ-022. Storage: NFR-008/010/011/013; demo tooling planned.
 
+## Conditional authorities cho contract
+
+Eligibility dưới đây không là grant active có sẵn. Staff vẫn cần action/scope/purpose/evidence trong grants; GuestC chỉ điều kiện context/consent tương ứng, không user/grant giả. Admin business C mặc định trống. Hợp với SIM-FND-1, không mở rộng ma trận canonical.
+
+- Admin: không cấp mặc định.
+- Store Manager: request.update_assigned, checkout.submit, order.create, order.change_fields, order.confirm_process, fulfillment.pack, fulfillment.handoff, cancel.assess_decide, cash.record_mock, cod.record_evidence, payment.start_online_mock, money.reconcile, promotion.configure, promotion.restore_assess, return.inspect_goods, return.assess_eligibility, exchange.record_choice, refund.approve, refund.execute_mock, event.record_fact, dispute.investigate, dispute.conclude, audit.read_scope.
+- Sales Staff: cancel.assess_decide, cod.record_evidence, money.reconcile, dispute.conclude, report.view_drilldown.
+- Guest: checkout.submit, order.create, order.read_scope, cancel.request, payment.start_online_mock, price.preview, return.request, return.read_scope, exchange.record_choice, refund.request, dispute.request.
 ## Cách áp dụng với hồ sơ cũ
 
 Đây là overlay quyết định cho contract demo, không sửa lịch sử Proposed/conditional của P04/P05/P06-01…04. T05/T09/T10/T11/T12 nay có guard cụ thể trong SIM-COM-04; vẫn đúng12cạnh nguồn, không thêmstate. Không tự gọi đã qua gateP08.

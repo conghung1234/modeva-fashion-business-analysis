@@ -1,0 +1,974 @@
+{
+  "part": "P06-06",
+  "evidence_type": "Simulated",
+  "status": "Design reviewed; ready for gate re-review, not development approval",
+  "implementation": "Not Started",
+  "product_test": "Not Run",
+  "diagram_types": [
+    {
+      "type": "System Context",
+      "sources": [
+        "diagrams/architecture/core-design.json"
+      ],
+      "files": [
+        "diagrams/architecture/core-context.mmd",
+        "diagrams/architecture/core-context.svg",
+        "diagrams/architecture/core-context.png"
+      ],
+      "review": "Một MODEVA; actors/mock providers ngoài boundary; không dịch vụ thật.",
+      "result": "Reviewed-Simulated",
+      "execution": "Design only"
+    },
+    {
+      "type": "System Architecture",
+      "sources": [
+        "diagrams/architecture/core-design.json"
+      ],
+      "files": [
+        "diagrams/architecture/system-architecture.mmd",
+        "diagrams/architecture/system-architecture.svg",
+        "diagrams/architecture/system-architecture.png"
+      ],
+      "review": "Browser → Node server → use case → DAL/adapter; một Next.js app, không NestJS riêng.",
+      "result": "Reviewed-Simulated",
+      "execution": "Design only"
+    },
+    {
+      "type": "Use Case",
+      "sources": [
+        "docs/04-requirements-specification/use-cases.json",
+        "diagrams/uml/use-case-overview.json"
+      ],
+      "files": [
+        "diagrams/uml/use-cases.puml",
+        "diagrams/uml/use-cases.svg",
+        "diagrams/uml/use-cases.png"
+      ],
+      "review": "Giữ27 UC chi tiết/31core FR; full goals Planned không thành API core.",
+      "result": "Reviewed-Simulated",
+      "execution": "Design only"
+    },
+    {
+      "type": "Activity",
+      "sources": [
+        "docs/06-system-design/web-functions.json"
+      ],
+      "files": [
+        "diagrams/uml/functions/activities/uc-001.json",
+        "diagrams/uml/functions/activities/uc-001.svg",
+        "diagrams/uml/functions/activities/uc-001.png",
+        "diagrams/uml/functions/activities/uc-002.json",
+        "diagrams/uml/functions/activities/uc-002.svg",
+        "diagrams/uml/functions/activities/uc-002.png",
+        "diagrams/uml/functions/activities/uc-003.json",
+        "diagrams/uml/functions/activities/uc-003.svg",
+        "diagrams/uml/functions/activities/uc-003.png",
+        "diagrams/uml/functions/activities/uc-004.json",
+        "diagrams/uml/functions/activities/uc-004.svg",
+        "diagrams/uml/functions/activities/uc-004.png",
+        "diagrams/uml/functions/activities/uc-005.json",
+        "diagrams/uml/functions/activities/uc-005.svg",
+        "diagrams/uml/functions/activities/uc-005.png",
+        "diagrams/uml/functions/activities/uc-006.json",
+        "diagrams/uml/functions/activities/uc-006.svg",
+        "diagrams/uml/functions/activities/uc-006.png",
+        "diagrams/uml/functions/activities/uc-007.json",
+        "diagrams/uml/functions/activities/uc-007.svg",
+        "diagrams/uml/functions/activities/uc-007.png",
+        "diagrams/uml/functions/activities/uc-008.json",
+        "diagrams/uml/functions/activities/uc-008.svg",
+        "diagrams/uml/functions/activities/uc-008.png",
+        "diagrams/uml/functions/activities/uc-009.json",
+        "diagrams/uml/functions/activities/uc-009.svg",
+        "diagrams/uml/functions/activities/uc-009.png",
+        "diagrams/uml/functions/activities/uc-010.json",
+        "diagrams/uml/functions/activities/uc-010.svg",
+        "diagrams/uml/functions/activities/uc-010.png",
+        "diagrams/uml/functions/activities/uc-011.json",
+        "diagrams/uml/functions/activities/uc-011.svg",
+        "diagrams/uml/functions/activities/uc-011.png",
+        "diagrams/uml/functions/activities/uc-012.json",
+        "diagrams/uml/functions/activities/uc-012.svg",
+        "diagrams/uml/functions/activities/uc-012.png",
+        "diagrams/uml/functions/activities/uc-013.json",
+        "diagrams/uml/functions/activities/uc-013.svg",
+        "diagrams/uml/functions/activities/uc-013.png",
+        "diagrams/uml/functions/activities/uc-014.json",
+        "diagrams/uml/functions/activities/uc-014.svg",
+        "diagrams/uml/functions/activities/uc-014.png",
+        "diagrams/uml/functions/activities/uc-015.json",
+        "diagrams/uml/functions/activities/uc-015.svg",
+        "diagrams/uml/functions/activities/uc-015.png",
+        "diagrams/uml/functions/activities/uc-016.json",
+        "diagrams/uml/functions/activities/uc-016.svg",
+        "diagrams/uml/functions/activities/uc-016.png",
+        "diagrams/uml/functions/activities/uc-017.json",
+        "diagrams/uml/functions/activities/uc-017.svg",
+        "diagrams/uml/functions/activities/uc-017.png",
+        "diagrams/uml/functions/activities/uc-018.json",
+        "diagrams/uml/functions/activities/uc-018.svg",
+        "diagrams/uml/functions/activities/uc-018.png",
+        "diagrams/uml/functions/activities/uc-019.json",
+        "diagrams/uml/functions/activities/uc-019.svg",
+        "diagrams/uml/functions/activities/uc-019.png",
+        "diagrams/uml/functions/activities/uc-020.json",
+        "diagrams/uml/functions/activities/uc-020.svg",
+        "diagrams/uml/functions/activities/uc-020.png",
+        "diagrams/uml/functions/activities/uc-021.json",
+        "diagrams/uml/functions/activities/uc-021.svg",
+        "diagrams/uml/functions/activities/uc-021.png",
+        "diagrams/uml/functions/activities/uc-022.json",
+        "diagrams/uml/functions/activities/uc-022.svg",
+        "diagrams/uml/functions/activities/uc-022.png",
+        "diagrams/uml/functions/activities/uc-023.json",
+        "diagrams/uml/functions/activities/uc-023.svg",
+        "diagrams/uml/functions/activities/uc-023.png",
+        "diagrams/uml/functions/activities/uc-024.json",
+        "diagrams/uml/functions/activities/uc-024.svg",
+        "diagrams/uml/functions/activities/uc-024.png",
+        "diagrams/uml/functions/activities/uc-025.json",
+        "diagrams/uml/functions/activities/uc-025.svg",
+        "diagrams/uml/functions/activities/uc-025.png",
+        "diagrams/uml/functions/activities/uc-026.json",
+        "diagrams/uml/functions/activities/uc-026.svg",
+        "diagrams/uml/functions/activities/uc-026.png",
+        "diagrams/uml/functions/activities/uc-027.json",
+        "diagrams/uml/functions/activities/uc-027.svg",
+        "diagrams/uml/functions/activities/uc-027.png"
+      ],
+      "review": "27 chức năng gồm thanh toán/thống kê/nhập hàng; đúng một final trong System.",
+      "result": "Reviewed-Simulated",
+      "execution": "Design only"
+    },
+    {
+      "type": "Sequence",
+      "sources": [
+        "docs/06-system-design/web-functions.json",
+        "docs/06-system-design/interaction-model.json",
+        "docs/06-system-design/operations-interactions.json"
+      ],
+      "files": [
+        "diagrams/uml/functions/sequences/uc-001.puml",
+        "diagrams/uml/functions/sequences/uc-001.svg",
+        "diagrams/uml/functions/sequences/uc-001.png",
+        "diagrams/uml/functions/sequences/uc-002.puml",
+        "diagrams/uml/functions/sequences/uc-002.svg",
+        "diagrams/uml/functions/sequences/uc-002.png",
+        "diagrams/uml/functions/sequences/uc-003.puml",
+        "diagrams/uml/functions/sequences/uc-003.svg",
+        "diagrams/uml/functions/sequences/uc-003.png",
+        "diagrams/uml/functions/sequences/uc-004.puml",
+        "diagrams/uml/functions/sequences/uc-004.svg",
+        "diagrams/uml/functions/sequences/uc-004.png",
+        "diagrams/uml/functions/sequences/uc-005.puml",
+        "diagrams/uml/functions/sequences/uc-005.svg",
+        "diagrams/uml/functions/sequences/uc-005.png",
+        "diagrams/uml/functions/sequences/uc-006.puml",
+        "diagrams/uml/functions/sequences/uc-006.svg",
+        "diagrams/uml/functions/sequences/uc-006.png",
+        "diagrams/uml/functions/sequences/uc-007.puml",
+        "diagrams/uml/functions/sequences/uc-007.svg",
+        "diagrams/uml/functions/sequences/uc-007.png",
+        "diagrams/uml/functions/sequences/uc-008.puml",
+        "diagrams/uml/functions/sequences/uc-008.svg",
+        "diagrams/uml/functions/sequences/uc-008.png",
+        "diagrams/uml/functions/sequences/uc-009.puml",
+        "diagrams/uml/functions/sequences/uc-009.svg",
+        "diagrams/uml/functions/sequences/uc-009.png",
+        "diagrams/uml/functions/sequences/uc-010.puml",
+        "diagrams/uml/functions/sequences/uc-010.svg",
+        "diagrams/uml/functions/sequences/uc-010.png",
+        "diagrams/uml/functions/sequences/uc-011.puml",
+        "diagrams/uml/functions/sequences/uc-011.svg",
+        "diagrams/uml/functions/sequences/uc-011.png",
+        "diagrams/uml/functions/sequences/uc-012.puml",
+        "diagrams/uml/functions/sequences/uc-012.svg",
+        "diagrams/uml/functions/sequences/uc-012.png",
+        "diagrams/uml/functions/sequences/uc-013.puml",
+        "diagrams/uml/functions/sequences/uc-013.svg",
+        "diagrams/uml/functions/sequences/uc-013.png",
+        "diagrams/uml/functions/sequences/uc-014.puml",
+        "diagrams/uml/functions/sequences/uc-014.svg",
+        "diagrams/uml/functions/sequences/uc-014.png",
+        "diagrams/uml/functions/sequences/uc-015.puml",
+        "diagrams/uml/functions/sequences/uc-015.svg",
+        "diagrams/uml/functions/sequences/uc-015.png",
+        "diagrams/uml/functions/sequences/uc-016.puml",
+        "diagrams/uml/functions/sequences/uc-016.svg",
+        "diagrams/uml/functions/sequences/uc-016.png",
+        "diagrams/uml/functions/sequences/uc-017.puml",
+        "diagrams/uml/functions/sequences/uc-017.svg",
+        "diagrams/uml/functions/sequences/uc-017.png",
+        "diagrams/uml/functions/sequences/uc-018.puml",
+        "diagrams/uml/functions/sequences/uc-018.svg",
+        "diagrams/uml/functions/sequences/uc-018.png",
+        "diagrams/uml/functions/sequences/uc-019.puml",
+        "diagrams/uml/functions/sequences/uc-019.svg",
+        "diagrams/uml/functions/sequences/uc-019.png",
+        "diagrams/uml/functions/sequences/uc-020.puml",
+        "diagrams/uml/functions/sequences/uc-020.svg",
+        "diagrams/uml/functions/sequences/uc-020.png",
+        "diagrams/uml/functions/sequences/uc-021.puml",
+        "diagrams/uml/functions/sequences/uc-021.svg",
+        "diagrams/uml/functions/sequences/uc-021.png",
+        "diagrams/uml/functions/sequences/uc-022.puml",
+        "diagrams/uml/functions/sequences/uc-022.svg",
+        "diagrams/uml/functions/sequences/uc-022.png",
+        "diagrams/uml/functions/sequences/uc-023.puml",
+        "diagrams/uml/functions/sequences/uc-023.svg",
+        "diagrams/uml/functions/sequences/uc-023.png",
+        "diagrams/uml/functions/sequences/uc-024.puml",
+        "diagrams/uml/functions/sequences/uc-024.svg",
+        "diagrams/uml/functions/sequences/uc-024.png",
+        "diagrams/uml/functions/sequences/uc-025.puml",
+        "diagrams/uml/functions/sequences/uc-025.svg",
+        "diagrams/uml/functions/sequences/uc-025.png",
+        "diagrams/uml/functions/sequences/uc-026.puml",
+        "diagrams/uml/functions/sequences/uc-026.svg",
+        "diagrams/uml/functions/sequences/uc-026.png",
+        "diagrams/uml/functions/sequences/uc-027.puml",
+        "diagrams/uml/functions/sequences/uc-027.svg",
+        "diagrams/uml/functions/sequences/uc-027.png",
+        "diagrams/uml/sequences/cancellation.puml",
+        "diagrams/uml/sequences/cancellation.svg",
+        "diagrams/uml/sequences/cancellation.png",
+        "diagrams/uml/sequences/cart.puml",
+        "diagrams/uml/sequences/cart.svg",
+        "diagrams/uml/sequences/cart.png",
+        "diagrams/uml/sequences/checkout.puml",
+        "diagrams/uml/sequences/checkout.svg",
+        "diagrams/uml/sequences/checkout.png",
+        "diagrams/uml/sequences/login.puml",
+        "diagrams/uml/sequences/login.svg",
+        "diagrams/uml/sequences/login.png",
+        "diagrams/uml/sequences/order-confirmation.puml",
+        "diagrams/uml/sequences/order-confirmation.svg",
+        "diagrams/uml/sequences/order-confirmation.png",
+        "diagrams/uml/sequences/payment.puml",
+        "diagrams/uml/sequences/payment.svg",
+        "diagrams/uml/sequences/payment.png",
+        "diagrams/uml/sequences/receiving.puml",
+        "diagrams/uml/sequences/receiving.svg",
+        "diagrams/uml/sequences/receiving.png",
+        "diagrams/uml/sequences/refunds.puml",
+        "diagrams/uml/sequences/refunds.svg",
+        "diagrams/uml/sequences/refunds.png",
+        "diagrams/uml/sequences/reservation.puml",
+        "diagrams/uml/sequences/reservation.svg",
+        "diagrams/uml/sequences/reservation.png",
+        "diagrams/uml/sequences/returns.puml",
+        "diagrams/uml/sequences/returns.svg",
+        "diagrams/uml/sequences/returns.png"
+      ],
+      "review": "27 function +10 chi tiết; một actor, hai Boundary, một Control, một Entity.",
+      "result": "Reviewed-Simulated",
+      "execution": "Design only"
+    },
+    {
+      "type": "Class",
+      "sources": [
+        "docs/06-system-design/mongo-data-model.json"
+      ],
+      "files": [
+        "diagrams/uml/classes.puml",
+        "diagrams/uml/classes.svg",
+        "diagrams/uml/classes.png"
+      ],
+      "review": "Logical domain classes, collection/embedded references; không runtime ORM.",
+      "result": "Reviewed-Simulated",
+      "execution": "Design only"
+    },
+    {
+      "type": "ERD",
+      "sources": [
+        "docs/06-system-design/mongo-data-model.json",
+        "diagrams/erd/data-views.json"
+      ],
+      "files": [
+        "diagrams/erd/database-overview.mmd",
+        "diagrams/erd/database-overview.svg",
+        "diagrams/erd/database-overview.png",
+        "diagrams/erd/identity-catalogue.mmd",
+        "diagrams/erd/identity-catalogue.svg",
+        "diagrams/erd/identity-catalogue.png",
+        "diagrams/erd/orders.mmd",
+        "diagrams/erd/orders.svg",
+        "diagrams/erd/orders.png",
+        "diagrams/erd/inventory.mmd",
+        "diagrams/erd/inventory.svg",
+        "diagrams/erd/inventory.png",
+        "diagrams/erd/money-returns.mmd",
+        "diagrams/erd/money-returns.svg",
+        "diagrams/erd/money-returns.png"
+      ],
+      "review": "24collections/4detailviews; Mongo references không là SQL FK constraint.",
+      "result": "Reviewed-Simulated",
+      "execution": "Design only"
+    },
+    {
+      "type": "DFD Level 0",
+      "sources": [
+        "diagrams/dfd/core-flows.json"
+      ],
+      "files": [
+        "diagrams/dfd/level0-external.mmd",
+        "diagrams/dfd/level0-external.svg",
+        "diagrams/dfd/level0-external.png",
+        "diagrams/dfd/level0-stores.mmd",
+        "diagrams/dfd/level0-stores.svg",
+        "diagrams/dfd/level0-stores.png",
+        "diagrams/dfd/level0-internal.mmd",
+        "diagrams/dfd/level0-internal.svg",
+        "diagrams/dfd/level0-internal.png"
+      ],
+      "review": "External/store/internal projections cân bằng, không gán ý nghĩa physical DB transaction cho flow.",
+      "result": "Reviewed-Simulated",
+      "execution": "Design only"
+    },
+    {
+      "type": "DFD Level 1",
+      "sources": [
+        "diagrams/dfd/core-flows.json"
+      ],
+      "files": [
+        "diagrams/dfd/level1-orders.mmd",
+        "diagrams/dfd/level1-orders.svg",
+        "diagrams/dfd/level1-orders.png"
+      ],
+      "review": "Decompose order flow; source/quyền/transaction guards nằm contract, không chỉ mũi tên.",
+      "result": "Reviewed-Simulated",
+      "execution": "Design only"
+    },
+    {
+      "type": "State Machine",
+      "sources": [
+        "docs/06-system-design/system-navigation.json",
+        "docs/05-business-rules/order-payment-model.json"
+      ],
+      "files": [
+        "diagrams/uml/core-order-states.puml",
+        "diagrams/uml/core-order-states.svg",
+        "diagrams/uml/core-order-states.png"
+      ],
+      "review": "Đúng8states/12edges; SIM-COM-04 chốt guard conditional, không coi Completed hết nghĩa vụ.",
+      "result": "Reviewed-Simulated",
+      "execution": "Design only"
+    },
+    {
+      "type": "Component",
+      "sources": [
+        "diagrams/architecture/core-design.json"
+      ],
+      "files": [
+        "diagrams/architecture/components.mmd",
+        "diagrams/architecture/components.svg",
+        "diagrams/architecture/components.png"
+      ],
+      "review": "Auth/scope/common guard trước use case, immutable ledger qua DAL; adapter server-only.",
+      "result": "Reviewed-Simulated",
+      "execution": "Design only"
+    },
+    {
+      "type": "Deployment",
+      "sources": [
+        "diagrams/architecture/core-design.json"
+      ],
+      "files": [
+        "diagrams/architecture/deployment.mmd",
+        "diagrams/architecture/deployment.svg",
+        "diagrams/architecture/deployment.png"
+      ],
+      "review": "Vercel/Atlas là dự kiến; Mongo replica set prerequisite, không URL/deployment thật.",
+      "result": "Reviewed-Simulated",
+      "execution": "Design only"
+    },
+    {
+      "type": "Sitemap",
+      "sources": [
+        "docs/06-system-design/system-navigation.json",
+        "docs/07-ui-ux-design/ux-model.json"
+      ],
+      "files": [
+        "diagrams/navigation/ui-sitemap.mmd",
+        "diagrams/navigation/ui-sitemap.svg",
+        "diagrams/navigation/ui-sitemap.png"
+      ],
+      "review": "44Screen IDs/6roles; khu kỹ thuật tách nghiệp vụ; error/unknown/conflict không đẩy sang success.",
+      "result": "Reviewed-Simulated",
+      "execution": "Design only"
+    },
+    {
+      "type": "Screen Flow",
+      "sources": [
+        "docs/06-system-design/system-navigation.json",
+        "docs/07-ui-ux-design/ux-model.json"
+      ],
+      "files": [
+        "diagrams/navigation/ui-screen-flow.mmd",
+        "diagrams/navigation/ui-screen-flow.svg",
+        "diagrams/navigation/ui-screen-flow.png"
+      ],
+      "review": "44Screen IDs/6roles; khu kỹ thuật tách nghiệp vụ; error/unknown/conflict không đẩy sang success.",
+      "result": "Reviewed-Simulated",
+      "execution": "Design only"
+    },
+    {
+      "type": "Navigation Flow",
+      "sources": [
+        "docs/06-system-design/system-navigation.json",
+        "docs/07-ui-ux-design/ux-model.json"
+      ],
+      "files": [
+        "diagrams/navigation/ui-navigation-flow.mmd",
+        "diagrams/navigation/ui-navigation-flow.svg",
+        "diagrams/navigation/ui-navigation-flow.png"
+      ],
+      "review": "44Screen IDs/6roles; khu kỹ thuật tách nghiệp vụ; error/unknown/conflict không đẩy sang success.",
+      "result": "Reviewed-Simulated",
+      "execution": "Design only"
+    }
+  ],
+  "screen_bridge": [
+    {
+      "screen": "SCR-001",
+      "name": "Trang chủ",
+      "api_ids": [
+        "API-008",
+        "API-009"
+      ],
+      "role": "Endpoint support, not full criterion acceptance",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "screen": "SCR-002",
+      "name": "Danh sách và tìm sản phẩm",
+      "api_ids": [
+        "API-008",
+        "API-009"
+      ],
+      "role": "Endpoint support, not full criterion acceptance",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "screen": "SCR-003",
+      "name": "Chi tiết sản phẩm và SKU",
+      "api_ids": [
+        "API-010",
+        "API-011"
+      ],
+      "role": "Endpoint support, not full criterion acceptance",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "screen": "SCR-004",
+      "name": "Giỏ và báo giá core",
+      "api_ids": [
+        "API-056",
+        "API-057",
+        "API-058",
+        "API-059",
+        "API-060"
+      ],
+      "role": "Endpoint support, not full criterion acceptance",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "screen": "SCR-005",
+      "name": "Checkout và consent",
+      "api_ids": [
+        "API-060",
+        "API-061"
+      ],
+      "role": "Endpoint support, not full criterion acceptance",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "screen": "SCR-006",
+      "name": "Thanh toán online MOCK",
+      "api_ids": [
+        "API-065",
+        "API-066",
+        "API-105"
+      ],
+      "role": "Endpoint support, not full criterion acceptance",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "screen": "SCR-007",
+      "name": "Kết quả mua và tra ý định gốc",
+      "api_ids": [
+        "API-061",
+        "API-062"
+      ],
+      "role": "Endpoint support, not full criterion acceptance",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "screen": "SCR-008",
+      "name": "Đăng ký Customer",
+      "api_ids": [
+        "API-001"
+      ],
+      "role": "Endpoint support, not full criterion acceptance",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "screen": "SCR-009",
+      "name": "Đăng nhập đúng phạm vi",
+      "api_ids": [
+        "API-002",
+        "API-004"
+      ],
+      "role": "Endpoint support, not full criterion acceptance",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "screen": "SCR-010",
+      "name": "Hồ sơ và địa chỉ hiện hành",
+      "api_ids": [
+        "API-005",
+        "API-006",
+        "API-007",
+        "API-047"
+      ],
+      "role": "Endpoint support, not full criterion acceptance",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "screen": "SCR-011",
+      "name": "Lịch sử đơn own",
+      "api_ids": [
+        "API-063"
+      ],
+      "role": "Endpoint support, not full criterion acceptance",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "screen": "SCR-012",
+      "name": "Chi tiết và timeline đơn",
+      "api_ids": [
+        "API-064",
+        "API-066"
+      ],
+      "role": "Endpoint support, not full criterion acceptance",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "screen": "SCR-013",
+      "name": "Gửi yêu cầu hủy",
+      "api_ids": [
+        "API-067"
+      ],
+      "role": "Endpoint support, not full criterion acceptance",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "screen": "SCR-014",
+      "name": "Gửi yêu cầu trả core",
+      "api_ids": [
+        "API-068",
+        "API-071"
+      ],
+      "role": "Endpoint support, not full criterion acceptance",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "screen": "SCR-015",
+      "name": "Hồ sơ trả và việc còn",
+      "api_ids": [
+        "API-069"
+      ],
+      "role": "Endpoint support, not full criterion acceptance",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "screen": "SCR-016",
+      "name": "Gửi đề nghị hoàn",
+      "api_ids": [
+        "API-062",
+        "API-070",
+        "API-088"
+      ],
+      "role": "Endpoint support, not full criterion acceptance",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "screen": "SCR-017",
+      "name": "Phản ánh giao nhận",
+      "api_ids": [
+        "API-072",
+        "API-073",
+        "API-103",
+        "API-104"
+      ],
+      "role": "Endpoint support, not full criterion acceptance",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "screen": "SCR-018",
+      "name": "Hàng đợi theo nhiệm vụ",
+      "api_ids": [
+        "API-074",
+        "API-078",
+        "API-106"
+      ],
+      "role": "Endpoint support, not full criterion acceptance",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "screen": "SCR-019",
+      "name": "Tiếp nhận yêu cầu mua",
+      "api_ids": [
+        "API-075",
+        "API-076",
+        "API-077",
+        "API-078",
+        "API-079",
+        "API-108"
+      ],
+      "role": "Endpoint support, not full criterion acceptance",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "screen": "SCR-020",
+      "name": "Chi tiết đơn vận hành",
+      "api_ids": [
+        "API-064",
+        "API-079",
+        "API-080",
+        "API-081",
+        "API-082",
+        "API-106",
+        "API-107"
+      ],
+      "role": "Endpoint support, not full criterion acceptance",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "screen": "SCR-021",
+      "name": "Sửa đơn theo field và mốc",
+      "api_ids": [
+        "API-083",
+        "API-109"
+      ],
+      "role": "Endpoint support, not full criterion acceptance",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "screen": "SCR-022",
+      "name": "Soạn và bàn giao",
+      "api_ids": [
+        "API-064",
+        "API-084",
+        "API-085",
+        "API-105",
+        "API-107"
+      ],
+      "role": "Endpoint support, not full criterion acceptance",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "screen": "SCR-023",
+      "name": "Bán tại quầy",
+      "api_ids": [
+        "API-062",
+        "API-085",
+        "API-099",
+        "API-110"
+      ],
+      "role": "Endpoint support, not full criterion acceptance",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "screen": "SCR-024",
+      "name": "Xét hủy và handoff",
+      "api_ids": [
+        "API-086"
+      ],
+      "role": "Endpoint support, not full criterion acceptance",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "screen": "SCR-025",
+      "name": "Tra tồn và lịch sử SKU",
+      "api_ids": [
+        "API-032",
+        "API-033",
+        "API-034"
+      ],
+      "role": "Endpoint support, not full criterion acceptance",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "screen": "SCR-026",
+      "name": "Danh sách phiếu nhận",
+      "api_ids": [
+        "API-035",
+        "API-036",
+        "API-037"
+      ],
+      "role": "Endpoint support, not full criterion acceptance",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "screen": "SCR-027",
+      "name": "Kiểm nhận và nhập hàng",
+      "api_ids": [
+        "API-037",
+        "API-041",
+        "API-042",
+        "API-043",
+        "API-047"
+      ],
+      "role": "Endpoint support, not full criterion acceptance",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "screen": "SCR-028",
+      "name": "Nhận kiểm hàng trả",
+      "api_ids": [
+        "API-035",
+        "API-036",
+        "API-038",
+        "API-042",
+        "API-043",
+        "API-069"
+      ],
+      "role": "Endpoint support, not full criterion acceptance",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "screen": "SCR-029",
+      "name": "Kiểm kê theo mốc",
+      "api_ids": [
+        "API-035",
+        "API-036",
+        "API-039",
+        "API-041",
+        "API-044",
+        "API-047"
+      ],
+      "role": "Endpoint support, not full criterion acceptance",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "screen": "SCR-030",
+      "name": "Hồ sơ điều chỉnh tồn",
+      "api_ids": [
+        "API-035",
+        "API-036",
+        "API-040",
+        "API-045",
+        "API-046",
+        "API-047"
+      ],
+      "role": "Endpoint support, not full criterion acceptance",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "screen": "SCR-031",
+      "name": "Xét điều kiện trả",
+      "api_ids": [
+        "API-069",
+        "API-071",
+        "API-087"
+      ],
+      "role": "Endpoint support, not full criterion acceptance",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "screen": "SCR-032",
+      "name": "Xét duyệt đề nghị hoàn",
+      "api_ids": [
+        "API-088",
+        "API-089",
+        "API-092"
+      ],
+      "role": "Endpoint support, not full criterion acceptance",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "screen": "SCR-033",
+      "name": "Thực hiện và tra hoàn MOCK",
+      "api_ids": [
+        "API-062",
+        "API-090",
+        "API-091",
+        "API-092",
+        "API-105"
+      ],
+      "role": "Endpoint support, not full criterion acceptance",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "screen": "SCR-034",
+      "name": "Đối soát tiền và COD",
+      "api_ids": [
+        "API-097",
+        "API-098"
+      ],
+      "role": "Endpoint support, not full criterion acceptance",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "screen": "SCR-035",
+      "name": "Thống kê và báo cáo core",
+      "api_ids": [
+        "API-100"
+      ],
+      "role": "Endpoint support, not full criterion acceptance",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "screen": "SCR-036",
+      "name": "Dòng nguồn của chỉ số",
+      "api_ids": [
+        "API-101"
+      ],
+      "role": "Endpoint support, not full criterion acceptance",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "screen": "SCR-037",
+      "name": "Chương trình và mã core",
+      "api_ids": [
+        "API-093",
+        "API-094",
+        "API-095",
+        "API-096"
+      ],
+      "role": "Endpoint support, not full criterion acceptance",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "screen": "SCR-038",
+      "name": "Catalogue và SKU",
+      "api_ids": [
+        "API-013",
+        "API-014",
+        "API-015",
+        "API-016",
+        "API-017",
+        "API-018",
+        "API-019",
+        "API-020",
+        "API-021",
+        "API-022",
+        "API-023",
+        "API-024",
+        "API-025",
+        "API-047",
+        "API-048",
+        "API-049",
+        "API-050",
+        "API-051"
+      ],
+      "role": "Endpoint support, not full criterion acceptance",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "screen": "SCR-039",
+      "name": "Nhân viên và tài khoản",
+      "api_ids": [
+        "API-004",
+        "API-026",
+        "API-027",
+        "API-028",
+        "API-029",
+        "API-047"
+      ],
+      "role": "Endpoint support, not full criterion acceptance",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "screen": "SCR-040",
+      "name": "Tập quyền và phiên bản grant",
+      "api_ids": [
+        "API-004",
+        "API-030",
+        "API-031",
+        "API-047"
+      ],
+      "role": "Endpoint support, not full criterion acceptance",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "screen": "SCR-041",
+      "name": "Audit theo phạm vi",
+      "api_ids": [
+        "API-102"
+      ],
+      "role": "Endpoint support, not full criterion acceptance",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "screen": "SCR-042",
+      "name": "Không đủ quyền hoặc phiên hết hiệu lực",
+      "api_ids": [],
+      "role": "Shared HTTP401/403/404/error state; no dedicated business endpoint",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "screen": "SCR-043",
+      "name": "Chính sách, giới thiệu và liên hệ",
+      "api_ids": [
+        "API-012"
+      ],
+      "role": "Endpoint support, not full criterion acceptance",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    },
+    {
+      "screen": "SCR-044",
+      "name": "Thoát phiên hiện tại",
+      "api_ids": [
+        "API-003"
+      ],
+      "role": "Endpoint support, not full criterion acceptance",
+      "implementation": "Not Started",
+      "product_test": "Not Run"
+    }
+  ]
+}

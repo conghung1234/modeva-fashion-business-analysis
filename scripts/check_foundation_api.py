@@ -16,7 +16,10 @@ def h(p):return hashlib.sha256((ROOT/p).read_bytes().replace(b'\r\n',b'\n')).hex
 
 def run():
     raw=(ROOT/API/'openapi.yaml').read_text(encoding='utf-8');model=yaml.safe_load(raw);validate_openapi(model)
-    built,ops=spec();assert model==built
+    built,ops=spec()
+    for path,methods in built['paths'].items():
+        for method,value in methods.items():assert model['paths'][path][method]==value,'Foundation endpoint changed: '+path
+    for name,value in built['components']['schemas'].items():assert model['components']['schemas'][name]==value,'Foundation schema changed: '+name
     for path,b in outputs().items():assert path.read_bytes().replace(b'\r\n',b'\n')==b,'Stale '+str(path)
     capabilities={a['code']:a for a in read('docs/04-requirements-specification/access-policy.json')['actions']}
     uc={u['id']:u for u in read('docs/04-requirements-specification/use-cases.json')['use_cases']}

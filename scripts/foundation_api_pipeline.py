@@ -200,8 +200,11 @@ def decision_outputs():
     return {ROOT/'docs/06-system-design/FOUNDATION_DECISIONS.md':'\n'.join(rows).encode('utf-8')}
 
 def outputs():
-    doc,ops=spec();out=decision_outputs();out[ROOT/API/'openapi.yaml']=yaml.safe_dump(doc,allow_unicode=True,sort_keys=False,width=110).encode('utf-8')
-    out[ROOT/API/'api-register.json']=(json.dumps(dict(part='P06-05',evidence_type='Simulated',implementation='Not Started',product_test='Not Run',operations=ops),ensure_ascii=False,indent=2)+'\n').encode('utf-8')
+    doc,ops=spec()
+    from commerce_api_pipeline import extend
+    doc,ops=extend(doc,ops)
+    out=decision_outputs();out[ROOT/API/'openapi.yaml']=yaml.safe_dump(doc,allow_unicode=True,sort_keys=False,width=110).encode('utf-8')
+    out[ROOT/API/'api-register.json']=(json.dumps(dict(part='P06-05/P06-06',evidence_type='Simulated',implementation='Not Started',product_test='Not Run',operations=ops),ensure_ascii=False,indent=2)+'\n').encode('utf-8')
     stories=read('docs/04-requirements-specification/web-core-stories.json')['stories'];byac={a['id']:s for s in stories for a in s['criteria']};ux={s['id']:s for s in read('docs/07-ui-ux-design/ux-model.json')['screens']};trace=[]
     for o in ops:
         for fid in o['fr']:
@@ -210,11 +213,11 @@ def outputs():
                     st=byac[aid]
                     if fid in st['fr'] and uid in st['uc']:
                         trace.append(dict(api=o['id'],operationId=o['operationId'],fr=fid,uc=uid,us=st['id'],ac=aid,screens=[sid for sid in o['screens'] if fid in ux[sid]['fr'] and uid in ux[sid]['uc']],status='Contract-Draft-Simulated',implementation='Not Started',product_test='Not Run'))
-    out[ROOT/API/'api-trace.json']=(json.dumps(dict(part='P06-05',evidence_type='Simulated',links=trace),ensure_ascii=False,indent=2)+'\n').encode('utf-8')
-    rows=['# MODEVA — API foundation trace','','| Thuộc tính | Giá trị |','|---|---|','| Document ID | DOC-SPEC-162 |','| Phần / trạng thái | P06-05 / Contract-Draft-Simulated, chưa implementation |','',
-          '[OpenAPI](api/openapi.yaml) · [Guide](API_DESIGN_GUIDE.md) · [Exact path links](api/api-trace.json) · [Decisions](FOUNDATION_DECISIONS.md)','',f'{len(ops)} operations /{len(trace)} exact API–FR–UC–US–AC links. Một link là hỗ trợ contract trong criterion được nêu, không nghiệm thu toàn bộ AC hoặc mọi FR của story. Auxiliary list/create/update routes cùng story dùng schema/field/action khác nhau, không tính thành story mới. API ID ổn định, không lấy endpoint count làm completeness. P06-06 còn Planned.','']
+    out[ROOT/API/'api-trace.json']=(json.dumps(dict(part='P06-05/P06-06',evidence_type='Simulated',links=trace),ensure_ascii=False,indent=2)+'\n').encode('utf-8')
+    rows=['# MODEVA — API core trace','','| Thuộc tính | Giá trị |','|---|---|','| Document ID | DOC-SPEC-162 |','| Phần / trạng thái | P06-05/P06-06 / Contract-Draft-Simulated, chưa implementation |','',
+          '[OpenAPI](api/openapi.yaml) · [Foundation guide](API_DESIGN_GUIDE.md) · [Commerce guide](TRANSACTION_API_GUIDE.md) · [Exact path links](api/api-trace.json) · [Decisions](COMMERCE_DECISIONS.md)','',f'{len(ops)} operations /{len(trace)} exact API–FR–UC–US–AC links. Một link là hỗ trợ contract trong criterion được nêu, không nghiệm thu toàn bộ AC hoặc mọi FR của story. Auxiliary list/create/update routes cùng story dùng schema/field/action khác nhau, không tính thành story mới. API ID ổn định; API001…055 foundation giữ nguyên, API056 trở đi giao dịch core. Không lấy endpoint count làm completeness.','']
     rows+=md_table(['API / operation','HTTP / path','Capability','FR / UC / screen'],[[o['id']+' / '+o['operationId'],o['method'].upper()+' '+o['path'],', '.join(o['actions']),', '.join(o['fr'])+'; '+', '.join(o['uc'])+'; '+', '.join(o['screens'])] for o in ops])
-    rows+=['','Xem guide để biết per-kind/per-field guards: OR capabilities không hợp quyền mọi hành động; returnreceipt có AND return.inspect_goods, lookupoperation kiểm lạiactiongốc. Không supplier/POCRUD, không return eligibility/refund/payment/order mutation hoặc reporting API trong phần này. Chỉ nhận/kiểm kho trả vật lý core. Các API không bịa TC hoặc product result.','']
+    rows+=['','Xem hai guide để biết per-kind/per-field guards: không hợp quyền mọi hành động; returnreceipt có AND return.inspect_goods, lookupoperation kiểm lại action gốc; adapter không là human role. Có contract core cho đơn/tiền/return eligibility/report; không supplier/POCRUD, full exchange, wishlist/review/export/stacking ngoài core. Không bịa TC hoặc product result.','']
     out[ROOT/'docs/06-system-design/API_TRACEABILITY.md']='\n'.join(rows).encode('utf-8')
     return out
 

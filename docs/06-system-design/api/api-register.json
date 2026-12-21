@@ -1,5 +1,5 @@
 {
-  "part": "P06-05",
+  "part": "P06-05/P06-06",
   "evidence_type": "Simulated",
   "implementation": "Not Started",
   "product_test": "Not Run",
@@ -2040,6 +2040,2331 @@
       "mode": "protected",
       "concurrency": true,
       "kind": "profile"
+    },
+    {
+      "id": "API-056",
+      "part": "P06-06",
+      "operationId": "createCart",
+      "method": "post",
+      "path": "/carts",
+      "summary": "Tạo cart account/guest, chưa giữ SKU",
+      "actions": [
+        "cart.edit_own"
+      ],
+      "request": "EmptyRequest",
+      "response": "CartViewResponse",
+      "uc": [
+        "UC-008"
+      ],
+      "fr": [
+        "FR-008"
+      ],
+      "ac": [
+        "AC-022",
+        "AC-023",
+        "AC-024"
+      ],
+      "screens": [
+        "SCR-004"
+      ],
+      "collections": [
+        "carts",
+        "operations"
+      ],
+      "mode": "cart-create",
+      "concurrency": false,
+      "precondition": null,
+      "kind": "cart"
+    },
+    {
+      "id": "API-057",
+      "part": "P06-06",
+      "operationId": "getOwnedCart",
+      "method": "get",
+      "path": "/carts/{cartId}",
+      "summary": "Cart thuộc đúng context",
+      "actions": [
+        "cart.edit_own"
+      ],
+      "request": null,
+      "response": "CartViewResponse",
+      "uc": [
+        "UC-008"
+      ],
+      "fr": [
+        "FR-008"
+      ],
+      "ac": [
+        "AC-022",
+        "AC-023",
+        "AC-024"
+      ],
+      "screens": [
+        "SCR-004"
+      ],
+      "collections": [
+        "carts"
+      ],
+      "mode": "cart",
+      "concurrency": false,
+      "precondition": null,
+      "kind": null
+    },
+    {
+      "id": "API-058",
+      "part": "P06-06",
+      "operationId": "replaceCartLines",
+      "method": "put",
+      "path": "/carts/{cartId}/lines",
+      "summary": "Thay dòng SKU, không reserve/quota",
+      "actions": [
+        "cart.edit_own"
+      ],
+      "request": "CartReplace",
+      "response": "CartViewResponse",
+      "uc": [
+        "UC-008"
+      ],
+      "fr": [
+        "FR-008"
+      ],
+      "ac": [
+        "AC-022",
+        "AC-023",
+        "AC-024"
+      ],
+      "screens": [
+        "SCR-004"
+      ],
+      "collections": [
+        "carts",
+        "operations"
+      ],
+      "mode": "cart",
+      "concurrency": true,
+      "precondition": "cart",
+      "kind": "cart"
+    },
+    {
+      "id": "API-059",
+      "part": "P06-06",
+      "operationId": "setCartCoupon",
+      "method": "put",
+      "path": "/carts/{cartId}/coupon",
+      "summary": "Chọn một mã, chưa claim",
+      "actions": [
+        "cart.edit_own"
+      ],
+      "request": "CartCoupon",
+      "response": "CartViewResponse",
+      "uc": [
+        "UC-009"
+      ],
+      "fr": [
+        "FR-017",
+        "FR-018"
+      ],
+      "ac": [
+        "AC-025",
+        "AC-026",
+        "AC-027"
+      ],
+      "screens": [
+        "SCR-004"
+      ],
+      "collections": [
+        "carts",
+        "operations"
+      ],
+      "mode": "cart",
+      "concurrency": true,
+      "precondition": "cart",
+      "kind": "cart"
+    },
+    {
+      "id": "API-060",
+      "part": "P06-06",
+      "operationId": "quoteCart",
+      "method": "post",
+      "path": "/carts/{cartId}/quotes",
+      "summary": "Quote5phút đúng context, không giữ",
+      "actions": [
+        "price.preview"
+      ],
+      "request": "QuoteRequest",
+      "response": "QuoteViewResponse",
+      "uc": [
+        "UC-009",
+        "UC-010"
+      ],
+      "fr": [
+        "FR-006",
+        "FR-009",
+        "FR-017",
+        "FR-018"
+      ],
+      "ac": [
+        "AC-025",
+        "AC-026",
+        "AC-027",
+        "AC-028",
+        "AC-029",
+        "AC-030"
+      ],
+      "screens": [
+        "SCR-004",
+        "SCR-005"
+      ],
+      "collections": [
+        "carts",
+        "products",
+        "skus",
+        "promotions",
+        "policies",
+        "inventory",
+        "operations"
+      ],
+      "mode": "cart",
+      "concurrency": true,
+      "precondition": "cart",
+      "kind": "cart"
+    },
+    {
+      "id": "API-061",
+      "part": "P06-06",
+      "operationId": "submitCheckout",
+      "method": "post",
+      "path": "/checkouts",
+      "summary": "Consent quote, cam kết toàn bộ một lần",
+      "actions": [
+        "checkout.submit",
+        "order.create"
+      ],
+      "request": "CheckoutRequest",
+      "response": "CommerceOperationViewResponse",
+      "uc": [
+        "UC-010"
+      ],
+      "fr": [
+        "FR-006",
+        "FR-009",
+        "FR-010",
+        "FR-012",
+        "FR-018"
+      ],
+      "ac": [
+        "AC-028",
+        "AC-029",
+        "AC-030",
+        "AC-031",
+        "AC-032",
+        "AC-033",
+        "AC-034",
+        "AC-035",
+        "AC-036"
+      ],
+      "screens": [
+        "SCR-005",
+        "SCR-007"
+      ],
+      "collections": [
+        "carts",
+        "purchaseRequests",
+        "orders",
+        "stockReservations",
+        "inventory",
+        "promotions",
+        "couponUsages",
+        "payments",
+        "operations",
+        "auditLogs",
+        "storeConfig"
+      ],
+      "mode": "cart",
+      "concurrency": false,
+      "precondition": null,
+      "kind": "checkout"
+    },
+    {
+      "id": "API-062",
+      "part": "P06-06",
+      "operationId": "readCommerceOperation",
+      "method": "get",
+      "path": "/commerce/operations/{operationId}",
+      "summary": "Tra intent gốc, không lặp effect",
+      "actions": [
+        "order.read_scope",
+        "cart.edit_own",
+        "refund.request"
+      ],
+      "request": null,
+      "response": "CommerceOperationViewResponse",
+      "uc": [
+        "UC-010",
+        "UC-011",
+        "UC-018",
+        "UC-019",
+        "UC-026"
+      ],
+      "fr": [
+        "FR-006",
+        "FR-009",
+        "FR-010",
+        "FR-011",
+        "FR-012",
+        "FR-013",
+        "FR-017",
+        "FR-018",
+        "FR-022",
+        "FR-028"
+      ],
+      "ac": [
+        "AC-031",
+        "AC-032",
+        "AC-033",
+        "AC-037",
+        "AC-038",
+        "AC-039",
+        "AC-055",
+        "AC-056",
+        "AC-057",
+        "AC-094",
+        "AC-095",
+        "AC-096",
+        "AC-112",
+        "AC-113",
+        "AC-114"
+      ],
+      "screens": [
+        "SCR-007",
+        "SCR-016",
+        "SCR-023",
+        "SCR-033"
+      ],
+      "collections": [
+        "operations",
+        "orders",
+        "refunds",
+        "users"
+      ],
+      "mode": "commerce-context",
+      "concurrency": false,
+      "precondition": null,
+      "kind": null
+    },
+    {
+      "id": "API-063",
+      "part": "P06-06",
+      "operationId": "listOwnOrders",
+      "method": "get",
+      "path": "/me/orders",
+      "summary": "Danh sách đơn thuộc context, có phân trang",
+      "actions": [
+        "order.read_scope"
+      ],
+      "request": null,
+      "response": "CommerceOrderViewPage",
+      "uc": [
+        "UC-012"
+      ],
+      "fr": [
+        "FR-014",
+        "FR-029"
+      ],
+      "ac": [
+        "AC-043",
+        "AC-044",
+        "AC-045"
+      ],
+      "screens": [
+        "SCR-011"
+      ],
+      "collections": [
+        "orders"
+      ],
+      "mode": "order-actor",
+      "concurrency": false,
+      "precondition": null,
+      "kind": null
+    },
+    {
+      "id": "API-064",
+      "part": "P06-06",
+      "operationId": "getScopedOrder",
+      "method": "get",
+      "path": "/orders/{orderId}",
+      "summary": "Own/work/packing DTO do server chọn",
+      "actions": [
+        "order.read_scope"
+      ],
+      "request": null,
+      "response": "CommerceOrderViewResponse",
+      "uc": [
+        "UC-013",
+        "UC-015",
+        "UC-016"
+      ],
+      "fr": [
+        "FR-006",
+        "FR-014",
+        "FR-028",
+        "FR-029"
+      ],
+      "ac": [
+        "AC-046",
+        "AC-047",
+        "AC-048",
+        "AC-073",
+        "AC-074",
+        "AC-075",
+        "AC-079",
+        "AC-080",
+        "AC-081"
+      ],
+      "screens": [
+        "SCR-012",
+        "SCR-020",
+        "SCR-022"
+      ],
+      "collections": [
+        "orders",
+        "payments",
+        "shipments"
+      ],
+      "mode": "order-actor",
+      "concurrency": false,
+      "precondition": null,
+      "kind": null
+    },
+    {
+      "id": "API-065",
+      "part": "P06-06",
+      "operationId": "startOnlineMockPayment",
+      "method": "post",
+      "path": "/orders/{orderId}/online-payments",
+      "summary": "Persist intent trước adapter, không nhận amount",
+      "actions": [
+        "payment.start_online_mock"
+      ],
+      "request": "MockPaymentRequest",
+      "response": "CommerceOperationViewResponse",
+      "uc": [
+        "UC-011"
+      ],
+      "fr": [
+        "FR-013"
+      ],
+      "ac": [
+        "AC-037",
+        "AC-038",
+        "AC-039"
+      ],
+      "screens": [
+        "SCR-006"
+      ],
+      "collections": [
+        "orders",
+        "payments",
+        "operations",
+        "auditLogs",
+        "storeConfig"
+      ],
+      "mode": "order-actor",
+      "concurrency": true,
+      "precondition": "order",
+      "kind": "capture"
+    },
+    {
+      "id": "API-066",
+      "part": "P06-06",
+      "operationId": "getOwnedPaymentSummary",
+      "method": "get",
+      "path": "/payments/{paymentId}",
+      "summary": "Tóm tắt tiền own/assigned, không rawsource",
+      "actions": [
+        "order.read_scope"
+      ],
+      "request": null,
+      "response": "PaymentOwnViewResponse",
+      "uc": [
+        "UC-010",
+        "UC-011",
+        "UC-013"
+      ],
+      "fr": [
+        "FR-009",
+        "FR-012",
+        "FR-013",
+        "FR-014",
+        "FR-028",
+        "FR-029"
+      ],
+      "ac": [
+        "AC-034",
+        "AC-035",
+        "AC-036",
+        "AC-037",
+        "AC-038",
+        "AC-039",
+        "AC-046",
+        "AC-047",
+        "AC-048"
+      ],
+      "screens": [
+        "SCR-006",
+        "SCR-012"
+      ],
+      "collections": [
+        "payments",
+        "orders"
+      ],
+      "mode": "order-actor",
+      "concurrency": false,
+      "precondition": null,
+      "kind": null
+    },
+    {
+      "id": "API-067",
+      "part": "P06-06",
+      "operationId": "requestOrderCancellation",
+      "method": "post",
+      "path": "/orders/{orderId}/cancellations",
+      "summary": "Request khác quyết định hủy",
+      "actions": [
+        "cancel.request"
+      ],
+      "request": "CancelRequest",
+      "response": "CommerceOperationViewResponse",
+      "uc": [
+        "UC-017"
+      ],
+      "fr": [
+        "FR-010",
+        "FR-015",
+        "FR-018"
+      ],
+      "ac": [
+        "AC-049",
+        "AC-050",
+        "AC-051"
+      ],
+      "screens": [
+        "SCR-013"
+      ],
+      "collections": [
+        "orders",
+        "operations",
+        "auditLogs"
+      ],
+      "mode": "order-actor",
+      "concurrency": true,
+      "precondition": "order",
+      "kind": "cancel_order"
+    },
+    {
+      "id": "API-068",
+      "part": "P06-06",
+      "operationId": "requestOrderReturn",
+      "method": "post",
+      "path": "/orders/{orderId}/returns",
+      "summary": "Giữ case kể cả chờ/từ chối, không nhập kho",
+      "actions": [
+        "return.request"
+      ],
+      "request": "ReturnRequest",
+      "response": "CommerceReturnViewResponse",
+      "uc": [
+        "UC-018"
+      ],
+      "fr": [
+        "FR-020"
+      ],
+      "ac": [
+        "AC-052",
+        "AC-053",
+        "AC-054"
+      ],
+      "screens": [
+        "SCR-014"
+      ],
+      "collections": [
+        "orders",
+        "returnCases",
+        "operations",
+        "auditLogs",
+        "storeConfig"
+      ],
+      "mode": "order-actor",
+      "concurrency": true,
+      "precondition": "order",
+      "kind": "return_request"
+    },
+    {
+      "id": "API-069",
+      "part": "P06-06",
+      "operationId": "getScopedReturnCase",
+      "method": "get",
+      "path": "/return-cases/{caseId}",
+      "summary": "Own hoặc physical fields đúngscope",
+      "actions": [
+        "return.read_scope"
+      ],
+      "request": null,
+      "response": "CommerceReturnViewResponse",
+      "uc": [
+        "UC-018",
+        "UC-020"
+      ],
+      "fr": [
+        "FR-020",
+        "FR-023"
+      ],
+      "ac": [
+        "AC-052",
+        "AC-053",
+        "AC-054",
+        "AC-088",
+        "AC-089",
+        "AC-090"
+      ],
+      "screens": [
+        "SCR-015",
+        "SCR-028",
+        "SCR-031"
+      ],
+      "collections": [
+        "returnCases",
+        "orders",
+        "refunds"
+      ],
+      "mode": "order-actor",
+      "concurrency": false,
+      "precondition": null,
+      "kind": null
+    },
+    {
+      "id": "API-070",
+      "part": "P06-06",
+      "operationId": "requestReturnRefund",
+      "method": "post",
+      "path": "/return-cases/{caseId}/refund-requests",
+      "summary": "Đề nghị hoàn, chưa P/approve/execute",
+      "actions": [
+        "refund.request"
+      ],
+      "request": "RefundRequest",
+      "response": "CommerceOperationViewResponse",
+      "uc": [
+        "UC-018",
+        "UC-019"
+      ],
+      "fr": [
+        "FR-022"
+      ],
+      "ac": [
+        "AC-055",
+        "AC-056",
+        "AC-057"
+      ],
+      "screens": [
+        "SCR-016"
+      ],
+      "collections": [
+        "returnCases",
+        "orders",
+        "payments",
+        "operations",
+        "auditLogs"
+      ],
+      "mode": "order-actor",
+      "concurrency": true,
+      "precondition": "case",
+      "kind": "refund"
+    },
+    {
+      "id": "API-071",
+      "part": "P06-06",
+      "operationId": "recordReturnChoice",
+      "method": "post",
+      "path": "/return-cases/{caseId}/choices",
+      "summary": "Ghi lựa chọn, không full exchange",
+      "actions": [
+        "exchange.record_choice"
+      ],
+      "request": "ReturnChoice",
+      "response": "CommerceReturnViewResponse",
+      "uc": [
+        "UC-018"
+      ],
+      "fr": [
+        "FR-020"
+      ],
+      "ac": [
+        "AC-052",
+        "AC-053",
+        "AC-054"
+      ],
+      "screens": [
+        "SCR-014",
+        "SCR-031"
+      ],
+      "collections": [
+        "returnCases",
+        "orders",
+        "operations",
+        "auditLogs"
+      ],
+      "mode": "order-actor",
+      "concurrency": true,
+      "precondition": "case",
+      "kind": "return_request"
+    },
+    {
+      "id": "API-072",
+      "part": "P06-06",
+      "operationId": "requestDeliveryDispute",
+      "method": "post",
+      "path": "/orders/{orderId}/disputes",
+      "summary": "Giữ claim và source hãng song song",
+      "actions": [
+        "dispute.request"
+      ],
+      "request": "DisputeRequest",
+      "response": "DisputeViewResponse",
+      "uc": [
+        "UC-027"
+      ],
+      "fr": [
+        "FR-028",
+        "FR-032"
+      ],
+      "ac": [
+        "AC-058",
+        "AC-059",
+        "AC-060"
+      ],
+      "screens": [
+        "SCR-017"
+      ],
+      "collections": [
+        "orders",
+        "shipments",
+        "operations",
+        "auditLogs"
+      ],
+      "mode": "order-actor",
+      "concurrency": true,
+      "precondition": "order",
+      "kind": "delivery_dispute"
+    },
+    {
+      "id": "API-073",
+      "part": "P06-06",
+      "operationId": "getScopedDispute",
+      "method": "get",
+      "path": "/disputes/{disputeId}",
+      "summary": "Claim/status trong scope, không xóa nguồn",
+      "actions": [
+        "order.read_scope",
+        "dispute.investigate"
+      ],
+      "request": null,
+      "response": "DisputeViewResponse",
+      "uc": [
+        "UC-027"
+      ],
+      "fr": [
+        "FR-028",
+        "FR-032"
+      ],
+      "ac": [
+        "AC-058",
+        "AC-059",
+        "AC-060",
+        "AC-064",
+        "AC-065",
+        "AC-066"
+      ],
+      "screens": [
+        "SCR-017"
+      ],
+      "collections": [
+        "orders",
+        "shipments",
+        "operations"
+      ],
+      "mode": "order-actor",
+      "concurrency": false,
+      "precondition": null,
+      "kind": null
+    },
+    {
+      "id": "API-074",
+      "part": "P06-06",
+      "operationId": "listAssignedWork",
+      "method": "get",
+      "path": "/ops/work",
+      "summary": "Creator khác assignee, việc thiếu rõ",
+      "actions": [
+        "work.read_handoff"
+      ],
+      "request": null,
+      "response": "WorkItemPage",
+      "uc": [
+        "UC-015"
+      ],
+      "fr": [
+        "FR-004",
+        "FR-007",
+        "FR-016"
+      ],
+      "ac": [
+        "AC-070",
+        "AC-071",
+        "AC-072"
+      ],
+      "screens": [
+        "SCR-018"
+      ],
+      "collections": [
+        "purchaseRequests",
+        "orders",
+        "operations",
+        "stockDocuments"
+      ],
+      "mode": "staff",
+      "concurrency": false,
+      "precondition": null,
+      "kind": null
+    },
+    {
+      "id": "API-075",
+      "part": "P06-06",
+      "operationId": "createPurchaseRequest",
+      "method": "post",
+      "path": "/ops/purchase-requests",
+      "summary": "Ghi request thiếu dữ liệu và nguồn",
+      "actions": [
+        "request.intake"
+      ],
+      "request": "RequestCreate",
+      "response": "RequestViewResponse",
+      "uc": [
+        "UC-015"
+      ],
+      "fr": [
+        "FR-004",
+        "FR-005"
+      ],
+      "ac": [
+        "AC-067",
+        "AC-068",
+        "AC-069"
+      ],
+      "screens": [
+        "SCR-019"
+      ],
+      "collections": [
+        "purchaseRequests",
+        "operations",
+        "auditLogs",
+        "storeConfig"
+      ],
+      "mode": "staff",
+      "concurrency": false,
+      "precondition": null,
+      "kind": "purchase_request"
+    },
+    {
+      "id": "API-076",
+      "part": "P06-06",
+      "operationId": "getAssignedRequest",
+      "method": "get",
+      "path": "/ops/purchase-requests/{requestId}",
+      "summary": "Nội dung công việc được giao",
+      "actions": [
+        "work.read_handoff",
+        "request.intake"
+      ],
+      "request": null,
+      "response": "RequestViewResponse",
+      "uc": [
+        "UC-015"
+      ],
+      "fr": [
+        "FR-004",
+        "FR-005",
+        "FR-007",
+        "FR-016"
+      ],
+      "ac": [
+        "AC-067",
+        "AC-068",
+        "AC-069",
+        "AC-070",
+        "AC-071",
+        "AC-072"
+      ],
+      "screens": [
+        "SCR-019"
+      ],
+      "collections": [
+        "purchaseRequests",
+        "customers"
+      ],
+      "mode": "staff",
+      "concurrency": false,
+      "precondition": null,
+      "kind": null
+    },
+    {
+      "id": "API-077",
+      "part": "P06-06",
+      "operationId": "updateAssignedRequest",
+      "method": "patch",
+      "path": "/ops/purchase-requests/{requestId}",
+      "summary": "Sửa phần thiếu/outcome, không merge người",
+      "actions": [
+        "request.update_assigned"
+      ],
+      "request": "RequestPatch",
+      "response": "RequestViewResponse",
+      "uc": [
+        "UC-015"
+      ],
+      "fr": [
+        "FR-004",
+        "FR-005",
+        "FR-007",
+        "FR-016"
+      ],
+      "ac": [
+        "AC-067",
+        "AC-068",
+        "AC-069",
+        "AC-070",
+        "AC-071",
+        "AC-072"
+      ],
+      "screens": [
+        "SCR-019"
+      ],
+      "collections": [
+        "purchaseRequests",
+        "operations",
+        "auditLogs",
+        "storeConfig"
+      ],
+      "mode": "staff",
+      "concurrency": true,
+      "precondition": "request",
+      "kind": "purchase_request"
+    },
+    {
+      "id": "API-078",
+      "part": "P06-06",
+      "operationId": "handoverAssignedRequest",
+      "method": "post",
+      "path": "/ops/purchase-requests/{requestId}/handoffs",
+      "summary": "Người nhận active/grant đúng, không đóng việc mù",
+      "actions": [
+        "request.update_assigned"
+      ],
+      "request": "HandoffWorkRequest",
+      "response": "RequestViewResponse",
+      "uc": [
+        "UC-015"
+      ],
+      "fr": [
+        "FR-004",
+        "FR-007",
+        "FR-016"
+      ],
+      "ac": [
+        "AC-070",
+        "AC-071",
+        "AC-072"
+      ],
+      "screens": [
+        "SCR-018",
+        "SCR-019"
+      ],
+      "collections": [
+        "purchaseRequests",
+        "orders",
+        "users",
+        "operations",
+        "auditLogs",
+        "storeConfig"
+      ],
+      "mode": "staff",
+      "concurrency": true,
+      "precondition": "request",
+      "kind": "purchase_request"
+    },
+    {
+      "id": "API-079",
+      "part": "P06-06",
+      "operationId": "convertRequestToOrder",
+      "method": "post",
+      "path": "/ops/purchase-requests/{requestId}/orders",
+      "summary": "Chốt request thành một order từ quote",
+      "actions": [
+        "order.create",
+        "checkout.submit"
+      ],
+      "request": "StaffOrderCreate",
+      "response": "CommerceOperationViewResponse",
+      "uc": [
+        "UC-010",
+        "UC-015"
+      ],
+      "fr": [
+        "FR-004",
+        "FR-005",
+        "FR-006",
+        "FR-009",
+        "FR-010",
+        "FR-014",
+        "FR-018"
+      ],
+      "ac": [
+        "AC-031",
+        "AC-032",
+        "AC-033",
+        "AC-067",
+        "AC-068",
+        "AC-069",
+        "AC-073",
+        "AC-074",
+        "AC-075"
+      ],
+      "screens": [
+        "SCR-019",
+        "SCR-020"
+      ],
+      "collections": [
+        "purchaseRequests",
+        "orders",
+        "stockReservations",
+        "inventory",
+        "promotions",
+        "couponUsages",
+        "payments",
+        "operations",
+        "auditLogs",
+        "storeConfig"
+      ],
+      "mode": "staff",
+      "concurrency": true,
+      "precondition": "request",
+      "kind": "checkout"
+    },
+    {
+      "id": "API-080",
+      "part": "P06-06",
+      "operationId": "confirmAssignedOrder",
+      "method": "post",
+      "path": "/ops/orders/{orderId}/confirm",
+      "summary": "T01 có guard, không reserve/charge lại",
+      "actions": [
+        "order.confirm_process"
+      ],
+      "request": "ReasonRequest",
+      "response": "CommerceOrderViewResponse",
+      "uc": [
+        "UC-015"
+      ],
+      "fr": [
+        "FR-006",
+        "FR-014"
+      ],
+      "ac": [
+        "AC-073",
+        "AC-074",
+        "AC-075"
+      ],
+      "screens": [
+        "SCR-020"
+      ],
+      "collections": [
+        "orders",
+        "payments",
+        "shipments",
+        "operations",
+        "auditLogs",
+        "storeConfig"
+      ],
+      "mode": "staff",
+      "concurrency": true,
+      "precondition": "order",
+      "kind": "edit_order"
+    },
+    {
+      "id": "API-081",
+      "part": "P06-06",
+      "operationId": "startOrderProcessing",
+      "method": "post",
+      "path": "/ops/orders/{orderId}/start-processing",
+      "summary": "T02 có guard, không reserve/charge lại",
+      "actions": [
+        "order.confirm_process"
+      ],
+      "request": "ReasonRequest",
+      "response": "CommerceOrderViewResponse",
+      "uc": [
+        "UC-015"
+      ],
+      "fr": [
+        "FR-006",
+        "FR-014"
+      ],
+      "ac": [
+        "AC-073",
+        "AC-074",
+        "AC-075"
+      ],
+      "screens": [
+        "SCR-020"
+      ],
+      "collections": [
+        "orders",
+        "payments",
+        "shipments",
+        "operations",
+        "auditLogs",
+        "storeConfig"
+      ],
+      "mode": "staff",
+      "concurrency": true,
+      "precondition": "order",
+      "kind": "edit_order"
+    },
+    {
+      "id": "API-082",
+      "part": "P06-06",
+      "operationId": "completeAssignedOrder",
+      "method": "post",
+      "path": "/ops/orders/{orderId}/complete",
+      "summary": "T05 có guard, không reserve/charge lại",
+      "actions": [
+        "order.confirm_process"
+      ],
+      "request": "ReasonRequest",
+      "response": "CommerceOrderViewResponse",
+      "uc": [
+        "UC-015"
+      ],
+      "fr": [
+        "FR-006",
+        "FR-014"
+      ],
+      "ac": [
+        "AC-073",
+        "AC-074",
+        "AC-075"
+      ],
+      "screens": [
+        "SCR-020"
+      ],
+      "collections": [
+        "orders",
+        "payments",
+        "shipments",
+        "operations",
+        "auditLogs",
+        "storeConfig"
+      ],
+      "mode": "staff",
+      "concurrency": true,
+      "precondition": "order",
+      "kind": "edit_order"
+    },
+    {
+      "id": "API-083",
+      "part": "P06-06",
+      "operationId": "amendAssignedOrder",
+      "method": "post",
+      "path": "/ops/orders/{orderId}/amendments",
+      "summary": "Salesnote/ManagerC sensitive, version/consent",
+      "actions": [
+        "order.change_fields"
+      ],
+      "request": "AmendRequest",
+      "response": "CommerceOrderViewResponse",
+      "uc": [
+        "UC-015"
+      ],
+      "fr": [
+        "FR-016"
+      ],
+      "ac": [
+        "AC-076",
+        "AC-077",
+        "AC-078"
+      ],
+      "screens": [
+        "SCR-021"
+      ],
+      "collections": [
+        "orders",
+        "stockReservations",
+        "inventory",
+        "promotions",
+        "couponUsages",
+        "operations",
+        "auditLogs",
+        "storeConfig"
+      ],
+      "mode": "staff",
+      "concurrency": true,
+      "precondition": "order",
+      "kind": "edit_order"
+    },
+    {
+      "id": "API-084",
+      "part": "P06-06",
+      "operationId": "recordPacking",
+      "method": "post",
+      "path": "/ops/orders/{orderId}/pack",
+      "summary": "Đúng SKU/lượng, chưa handoff",
+      "actions": [
+        "fulfillment.pack"
+      ],
+      "request": "PackRequest",
+      "response": "CommerceOrderViewResponse",
+      "uc": [
+        "UC-016"
+      ],
+      "fr": [
+        "FR-014",
+        "FR-028"
+      ],
+      "ac": [
+        "AC-079",
+        "AC-080",
+        "AC-081"
+      ],
+      "screens": [
+        "SCR-022"
+      ],
+      "collections": [
+        "orders",
+        "shipments",
+        "operations",
+        "auditLogs",
+        "storeConfig"
+      ],
+      "mode": "staff",
+      "concurrency": true,
+      "precondition": "order",
+      "kind": "handoff"
+    },
+    {
+      "id": "API-085",
+      "part": "P06-06",
+      "operationId": "recordPhysicalHandoff",
+      "method": "post",
+      "path": "/ops/orders/{orderId}/handoff",
+      "summary": "T03 delivery/T12 pickup, common cancel fence",
+      "actions": [
+        "fulfillment.handoff"
+      ],
+      "request": "PhysicalHandoff",
+      "response": "CommerceOrderViewResponse",
+      "uc": [
+        "UC-016",
+        "UC-026"
+      ],
+      "fr": [
+        "FR-006",
+        "FR-010",
+        "FR-011",
+        "FR-012",
+        "FR-014",
+        "FR-017",
+        "FR-018",
+        "FR-025",
+        "FR-028"
+      ],
+      "ac": [
+        "AC-082",
+        "AC-083",
+        "AC-084",
+        "AC-112",
+        "AC-113",
+        "AC-114"
+      ],
+      "screens": [
+        "SCR-022",
+        "SCR-023"
+      ],
+      "collections": [
+        "orders",
+        "shipments",
+        "inventory",
+        "stockReservations",
+        "stockMovements",
+        "operations",
+        "auditLogs",
+        "storeConfig"
+      ],
+      "mode": "staff",
+      "concurrency": true,
+      "precondition": "order",
+      "kind": "handoff"
+    },
+    {
+      "id": "API-086",
+      "part": "P06-06",
+      "operationId": "assessCancellation",
+      "method": "post",
+      "path": "/ops/cancellations/{operationId}/assess",
+      "summary": "Chỉ nhảR trước handoff và đủ nguồn",
+      "actions": [
+        "cancel.assess_decide"
+      ],
+      "request": "CancellationAssessment",
+      "response": "CommerceOperationViewResponse",
+      "uc": [
+        "UC-017"
+      ],
+      "fr": [
+        "FR-010",
+        "FR-015",
+        "FR-018"
+      ],
+      "ac": [
+        "AC-085",
+        "AC-086",
+        "AC-087"
+      ],
+      "screens": [
+        "SCR-024"
+      ],
+      "collections": [
+        "orders",
+        "shipments",
+        "payments",
+        "inventory",
+        "stockReservations",
+        "promotions",
+        "couponUsages",
+        "operations",
+        "auditLogs",
+        "storeConfig"
+      ],
+      "mode": "staff",
+      "concurrency": true,
+      "precondition": "operation",
+      "kind": "cancel_order"
+    },
+    {
+      "id": "API-087",
+      "part": "P06-06",
+      "operationId": "assessReturnEligibility",
+      "method": "post",
+      "path": "/ops/returns/{caseId}/assess",
+      "summary": "Policy snapshot/window/source, không restock/refund",
+      "actions": [
+        "return.assess_eligibility"
+      ],
+      "request": "ReturnAssessment",
+      "response": "CommerceReturnViewResponse",
+      "uc": [
+        "UC-018",
+        "UC-020"
+      ],
+      "fr": [
+        "FR-020",
+        "FR-023"
+      ],
+      "ac": [
+        "AC-088",
+        "AC-089",
+        "AC-090"
+      ],
+      "screens": [
+        "SCR-031"
+      ],
+      "collections": [
+        "returnCases",
+        "orders",
+        "policies",
+        "operations",
+        "auditLogs",
+        "storeConfig"
+      ],
+      "mode": "staff",
+      "concurrency": true,
+      "precondition": "case",
+      "kind": "return_request"
+    },
+    {
+      "id": "API-088",
+      "part": "P06-06",
+      "operationId": "prepareStaffRefundProposal",
+      "method": "post",
+      "path": "/ops/refund-proposals",
+      "summary": "Maker staff giữ nguồn request, chưa reserveP",
+      "actions": [
+        "refund.request"
+      ],
+      "request": "RefundProposal",
+      "response": "RefundStaffViewResponse",
+      "uc": [
+        "UC-019"
+      ],
+      "fr": [
+        "FR-022"
+      ],
+      "ac": [
+        "AC-091",
+        "AC-092",
+        "AC-093"
+      ],
+      "screens": [
+        "SCR-016",
+        "SCR-032"
+      ],
+      "collections": [
+        "payments",
+        "refunds",
+        "orders",
+        "returnCases",
+        "operations",
+        "auditLogs",
+        "storeConfig"
+      ],
+      "mode": "staff",
+      "concurrency": false,
+      "precondition": null,
+      "kind": "refund"
+    },
+    {
+      "id": "API-089",
+      "part": "P06-06",
+      "operationId": "approveRefundProposal",
+      "method": "post",
+      "path": "/ops/refunds/{refundId}/approve",
+      "summary": "Duyệt/từ chối: approver khác maker person, chưa execute",
+      "actions": [
+        "refund.approve"
+      ],
+      "request": "RefundDecisionRequest",
+      "response": "RefundStaffViewResponse",
+      "uc": [
+        "UC-019"
+      ],
+      "fr": [
+        "FR-022"
+      ],
+      "ac": [
+        "AC-091",
+        "AC-092",
+        "AC-093"
+      ],
+      "screens": [
+        "SCR-032"
+      ],
+      "collections": [
+        "refunds",
+        "payments",
+        "users",
+        "operations",
+        "auditLogs",
+        "storeConfig"
+      ],
+      "mode": "staff",
+      "concurrency": true,
+      "precondition": "refund",
+      "kind": "refund"
+    },
+    {
+      "id": "API-090",
+      "part": "P06-06",
+      "operationId": "executeApprovedMockRefund",
+      "method": "post",
+      "path": "/ops/refunds/{refundId}/execute",
+      "summary": "Recheck C−Rf−P, persistP trước dispatch",
+      "actions": [
+        "refund.execute_mock"
+      ],
+      "request": "ReasonRequest",
+      "response": "CommerceOperationViewResponse",
+      "uc": [
+        "UC-019"
+      ],
+      "fr": [
+        "FR-022"
+      ],
+      "ac": [
+        "AC-094",
+        "AC-095",
+        "AC-096"
+      ],
+      "screens": [
+        "SCR-033"
+      ],
+      "collections": [
+        "refunds",
+        "payments",
+        "operations",
+        "auditLogs",
+        "storeConfig"
+      ],
+      "mode": "staff",
+      "concurrency": true,
+      "precondition": "refund",
+      "kind": "refund"
+    },
+    {
+      "id": "API-091",
+      "part": "P06-06",
+      "operationId": "lookupOriginalMockRefund",
+      "method": "post",
+      "path": "/ops/refunds/{refundId}/lookup",
+      "summary": "Tra intent cũ; không refund mới hoặc releaseP mù",
+      "actions": [
+        "refund.execute_mock"
+      ],
+      "request": "ReasonRequest",
+      "response": "RefundStaffViewResponse",
+      "uc": [
+        "UC-019"
+      ],
+      "fr": [
+        "FR-022"
+      ],
+      "ac": [
+        "AC-094",
+        "AC-095",
+        "AC-096"
+      ],
+      "screens": [
+        "SCR-033"
+      ],
+      "collections": [
+        "refunds",
+        "payments",
+        "moneyEvents",
+        "operations",
+        "auditLogs",
+        "storeConfig"
+      ],
+      "mode": "staff",
+      "concurrency": true,
+      "precondition": "refund",
+      "kind": "reconcile"
+    },
+    {
+      "id": "API-092",
+      "part": "P06-06",
+      "operationId": "getScopedRefundWork",
+      "method": "get",
+      "path": "/ops/refunds/{refundId}",
+      "summary": "Budget/source tách; assigned maker chỉ metadata",
+      "actions": [
+        "refund.request",
+        "refund.approve",
+        "refund.execute_mock"
+      ],
+      "request": null,
+      "response": "RefundStaffViewResponse",
+      "uc": [
+        "UC-019"
+      ],
+      "fr": [
+        "FR-022"
+      ],
+      "ac": [
+        "AC-091",
+        "AC-092",
+        "AC-093",
+        "AC-094",
+        "AC-095",
+        "AC-096"
+      ],
+      "screens": [
+        "SCR-032",
+        "SCR-033"
+      ],
+      "collections": [
+        "refunds",
+        "payments",
+        "orders"
+      ],
+      "mode": "staff",
+      "concurrency": false,
+      "precondition": null,
+      "kind": null
+    },
+    {
+      "id": "API-093",
+      "part": "P06-06",
+      "operationId": "listPromotionPrograms",
+      "method": "get",
+      "path": "/ops/promotions",
+      "summary": "Đọc config/quota không reset lượt",
+      "actions": [
+        "promotion.configure"
+      ],
+      "request": null,
+      "response": "PromotionViewPage",
+      "uc": [
+        "UC-022"
+      ],
+      "fr": [
+        "FR-017",
+        "FR-018",
+        "FR-019"
+      ],
+      "ac": [
+        "AC-106",
+        "AC-107",
+        "AC-108"
+      ],
+      "screens": [
+        "SCR-037"
+      ],
+      "collections": [
+        "promotions",
+        "policies"
+      ],
+      "mode": "staff",
+      "concurrency": false,
+      "precondition": null,
+      "kind": null
+    },
+    {
+      "id": "API-094",
+      "part": "P06-06",
+      "operationId": "createPromotionProgram",
+      "method": "post",
+      "path": "/ops/promotions",
+      "summary": "Config/version/nguồn cho core1coupon",
+      "actions": [
+        "promotion.configure"
+      ],
+      "request": "PromotionConfig",
+      "response": "PromotionViewResponse",
+      "uc": [
+        "UC-022"
+      ],
+      "fr": [
+        "FR-017",
+        "FR-018",
+        "FR-019"
+      ],
+      "ac": [
+        "AC-106",
+        "AC-107",
+        "AC-108"
+      ],
+      "screens": [
+        "SCR-037"
+      ],
+      "collections": [
+        "promotions",
+        "policies",
+        "operations",
+        "auditLogs",
+        "storeConfig"
+      ],
+      "mode": "staff",
+      "concurrency": false,
+      "precondition": null,
+      "kind": "promotion"
+    },
+    {
+      "id": "API-095",
+      "part": "P06-06",
+      "operationId": "updatePromotionProgram",
+      "method": "patch",
+      "path": "/ops/promotions/{promotionId}",
+      "summary": "Append policy version, không reset usage",
+      "actions": [
+        "promotion.configure"
+      ],
+      "request": "PromotionConfig",
+      "response": "PromotionViewResponse",
+      "uc": [
+        "UC-022"
+      ],
+      "fr": [
+        "FR-017",
+        "FR-018",
+        "FR-019"
+      ],
+      "ac": [
+        "AC-106",
+        "AC-107",
+        "AC-108"
+      ],
+      "screens": [
+        "SCR-037"
+      ],
+      "collections": [
+        "promotions",
+        "policies",
+        "operations",
+        "auditLogs",
+        "storeConfig"
+      ],
+      "mode": "staff",
+      "concurrency": true,
+      "precondition": "promotion",
+      "kind": "promotion"
+    },
+    {
+      "id": "API-096",
+      "part": "P06-06",
+      "operationId": "assessCouponRestoration",
+      "method": "post",
+      "path": "/ops/promotions/{promotionId}/restore-assess",
+      "summary": "Chỉ đủcancel source, không return/timeout restore",
+      "actions": [
+        "promotion.restore_assess"
+      ],
+      "request": "QuotaRestoreRequest",
+      "response": "CommerceOperationViewResponse",
+      "uc": [
+        "UC-022"
+      ],
+      "fr": [
+        "FR-017",
+        "FR-018",
+        "FR-019"
+      ],
+      "ac": [
+        "AC-106",
+        "AC-107",
+        "AC-108"
+      ],
+      "screens": [
+        "SCR-037"
+      ],
+      "collections": [
+        "promotions",
+        "couponUsages",
+        "orders",
+        "payments",
+        "operations",
+        "auditLogs",
+        "storeConfig"
+      ],
+      "mode": "staff",
+      "concurrency": true,
+      "precondition": "promotion",
+      "kind": "promotion"
+    },
+    {
+      "id": "API-097",
+      "part": "P06-06",
+      "operationId": "recordCodSourceEvidence",
+      "method": "post",
+      "path": "/ops/cod-evidence",
+      "summary": "Gross/fee/net và mốc không cộng trùng",
+      "actions": [
+        "cod.record_evidence"
+      ],
+      "request": "CodEvidence",
+      "response": "CommerceOperationViewResponse",
+      "uc": [
+        "UC-023",
+        "UC-026"
+      ],
+      "fr": [
+        "FR-012",
+        "FR-026",
+        "FR-028"
+      ],
+      "ac": [
+        "AC-109",
+        "AC-110",
+        "AC-111"
+      ],
+      "screens": [
+        "SCR-034"
+      ],
+      "collections": [
+        "payments",
+        "orders",
+        "moneyEvents",
+        "operations",
+        "auditLogs",
+        "storeConfig"
+      ],
+      "mode": "staff",
+      "concurrency": false,
+      "precondition": null,
+      "kind": "reconcile"
+    },
+    {
+      "id": "API-098",
+      "part": "P06-06",
+      "operationId": "reconcileMoneySource",
+      "method": "post",
+      "path": "/ops/money-reconciliations",
+      "summary": "Đối chiếu source/economicKey không sửa ledger",
+      "actions": [
+        "money.reconcile"
+      ],
+      "request": "MoneyReconcileRequest",
+      "response": "CommerceOperationViewResponse",
+      "uc": [
+        "UC-023",
+        "UC-026"
+      ],
+      "fr": [
+        "FR-012",
+        "FR-026",
+        "FR-028"
+      ],
+      "ac": [
+        "AC-109",
+        "AC-110",
+        "AC-111"
+      ],
+      "screens": [
+        "SCR-034"
+      ],
+      "collections": [
+        "payments",
+        "refunds",
+        "moneyEvents",
+        "orders",
+        "operations",
+        "auditLogs",
+        "storeConfig"
+      ],
+      "mode": "staff",
+      "concurrency": false,
+      "precondition": null,
+      "kind": "reconcile"
+    },
+    {
+      "id": "API-099",
+      "part": "P06-06",
+      "operationId": "createMockPosSale",
+      "method": "post",
+      "path": "/ops/pos/sales",
+      "summary": "Reserve và thu mock một lần; pickup bước riêng",
+      "actions": [
+        "order.create",
+        "cash.record_mock",
+        "checkout.submit"
+      ],
+      "request": "PosSaleRequest",
+      "response": "CommerceOperationViewResponse",
+      "uc": [
+        "UC-026"
+      ],
+      "fr": [
+        "FR-006",
+        "FR-010",
+        "FR-011",
+        "FR-012",
+        "FR-017",
+        "FR-018",
+        "FR-028"
+      ],
+      "ac": [
+        "AC-112",
+        "AC-113",
+        "AC-114"
+      ],
+      "screens": [
+        "SCR-023"
+      ],
+      "collections": [
+        "purchaseRequests",
+        "orders",
+        "payments",
+        "moneyEvents",
+        "inventory",
+        "stockReservations",
+        "promotions",
+        "couponUsages",
+        "operations",
+        "auditLogs",
+        "storeConfig"
+      ],
+      "mode": "staff",
+      "concurrency": false,
+      "precondition": null,
+      "kind": "checkout"
+    },
+    {
+      "id": "API-100",
+      "part": "P06-06",
+      "operationId": "getScopedCoreReport",
+      "method": "get",
+      "path": "/ops/reports/{metric}",
+      "summary": "Metric/definition/period/asof/coverage rõ",
+      "actions": [
+        "report.view_drilldown"
+      ],
+      "request": null,
+      "response": "ReportViewResponse",
+      "uc": [
+        "UC-023",
+        "UC-024"
+      ],
+      "fr": [
+        "FR-027",
+        "FR-028"
+      ],
+      "ac": [
+        "AC-115",
+        "AC-116",
+        "AC-117"
+      ],
+      "screens": [
+        "SCR-035"
+      ],
+      "collections": [
+        "orders",
+        "payments",
+        "moneyEvents",
+        "returnCases",
+        "inventory",
+        "couponUsages"
+      ],
+      "mode": "staff",
+      "concurrency": false,
+      "precondition": null,
+      "kind": null
+    },
+    {
+      "id": "API-101",
+      "part": "P06-06",
+      "operationId": "drillDownReportSources",
+      "method": "get",
+      "path": "/ops/reports/{metric}/sources",
+      "summary": "Giữ filter/asof/grain; không nhân money theo lines",
+      "actions": [
+        "report.view_drilldown"
+      ],
+      "request": null,
+      "response": "ReportSourceViewPage",
+      "uc": [
+        "UC-023",
+        "UC-024"
+      ],
+      "fr": [
+        "FR-027",
+        "FR-028"
+      ],
+      "ac": [
+        "AC-115",
+        "AC-116",
+        "AC-117"
+      ],
+      "screens": [
+        "SCR-036"
+      ],
+      "collections": [
+        "orders",
+        "payments",
+        "moneyEvents",
+        "returnCases",
+        "inventory",
+        "couponUsages"
+      ],
+      "mode": "staff",
+      "concurrency": false,
+      "precondition": null,
+      "kind": null
+    },
+    {
+      "id": "API-102",
+      "part": "P06-06",
+      "operationId": "listScopedAudit",
+      "method": "get",
+      "path": "/ops/audit",
+      "summary": "Adminsecurity/Managerbusiness purpose, redacted",
+      "actions": [
+        "audit.read_scope"
+      ],
+      "request": null,
+      "response": "AuditViewPage",
+      "uc": [
+        "UC-025"
+      ],
+      "fr": [
+        "FR-030"
+      ],
+      "ac": [
+        "AC-118",
+        "AC-119",
+        "AC-120"
+      ],
+      "screens": [
+        "SCR-041"
+      ],
+      "collections": [
+        "auditLogs",
+        "users"
+      ],
+      "mode": "staff",
+      "concurrency": false,
+      "precondition": null,
+      "kind": null
+    },
+    {
+      "id": "API-103",
+      "part": "P06-06",
+      "operationId": "recordDisputeInvestigation",
+      "method": "post",
+      "path": "/ops/disputes/{disputeId}/investigations",
+      "summary": "Giữ finding và hai nguồn, chưa conclude",
+      "actions": [
+        "dispute.investigate"
+      ],
+      "request": "InvestigationRequest",
+      "response": "DisputeViewResponse",
+      "uc": [
+        "UC-027"
+      ],
+      "fr": [
+        "FR-028",
+        "FR-032"
+      ],
+      "ac": [
+        "AC-064",
+        "AC-065",
+        "AC-066"
+      ],
+      "screens": [
+        "SCR-017"
+      ],
+      "collections": [
+        "orders",
+        "shipments",
+        "operations",
+        "auditLogs",
+        "storeConfig"
+      ],
+      "mode": "staff",
+      "concurrency": true,
+      "precondition": "dispute",
+      "kind": "delivery_dispute"
+    },
+    {
+      "id": "API-104",
+      "part": "P06-06",
+      "operationId": "concludeDeliveryDispute",
+      "method": "post",
+      "path": "/ops/disputes/{disputeId}/conclusions",
+      "summary": "DelegatedC có chứng cứ, không tự tiền/kho",
+      "actions": [
+        "dispute.conclude"
+      ],
+      "request": "ConclusionRequest",
+      "response": "DisputeViewResponse",
+      "uc": [
+        "UC-027"
+      ],
+      "fr": [
+        "FR-028",
+        "FR-032"
+      ],
+      "ac": [
+        "AC-064",
+        "AC-065",
+        "AC-066"
+      ],
+      "screens": [
+        "SCR-017"
+      ],
+      "collections": [
+        "orders",
+        "shipments",
+        "operations",
+        "auditLogs",
+        "storeConfig"
+      ],
+      "mode": "staff",
+      "concurrency": true,
+      "precondition": "dispute",
+      "kind": "delivery_dispute"
+    },
+    {
+      "id": "API-105",
+      "part": "P06-06",
+      "operationId": "ingestTrustedMockSource",
+      "method": "post",
+      "path": "/internal/mock-events",
+      "summary": "Adapter-only, resolve outcome/amount từ fixture+intent",
+      "actions": [
+        "payment.ingest_mock",
+        "refund.ingest_mock",
+        "event.ingest_source"
+      ],
+      "request": "MockEvent",
+      "response": "CommerceOperationViewResponse",
+      "uc": [
+        "UC-011",
+        "UC-016",
+        "UC-019"
+      ],
+      "fr": [
+        "FR-013",
+        "FR-014",
+        "FR-022",
+        "FR-025",
+        "FR-028"
+      ],
+      "ac": [
+        "AC-037",
+        "AC-038",
+        "AC-039",
+        "AC-082",
+        "AC-083",
+        "AC-084",
+        "AC-094",
+        "AC-095",
+        "AC-096"
+      ],
+      "screens": [
+        "SCR-006",
+        "SCR-022",
+        "SCR-033"
+      ],
+      "collections": [
+        "orders",
+        "shipments",
+        "payments",
+        "refunds",
+        "moneyEvents",
+        "operations",
+        "auditLogs",
+        "storeConfig"
+      ],
+      "mode": "mock-adapter",
+      "concurrency": false,
+      "precondition": null,
+      "kind": null
+    },
+    {
+      "id": "API-106",
+      "part": "P06-06",
+      "operationId": "listAssignedOrders",
+      "method": "get",
+      "path": "/ops/orders",
+      "summary": "Work/packing list, không đọc cả shop từSales",
+      "actions": [
+        "order.read_scope"
+      ],
+      "request": null,
+      "response": "CommerceOrderViewPage",
+      "uc": [
+        "UC-015",
+        "UC-016"
+      ],
+      "fr": [
+        "FR-006",
+        "FR-014",
+        "FR-028"
+      ],
+      "ac": [
+        "AC-073",
+        "AC-074",
+        "AC-075",
+        "AC-079",
+        "AC-080",
+        "AC-081"
+      ],
+      "screens": [
+        "SCR-018",
+        "SCR-020"
+      ],
+      "collections": [
+        "orders",
+        "shipments"
+      ],
+      "mode": "staff",
+      "concurrency": false,
+      "precondition": null,
+      "kind": null
+    },
+    {
+      "id": "API-107",
+      "part": "P06-06",
+      "operationId": "appendOrderFact",
+      "method": "post",
+      "path": "/ops/orders/{orderId}/facts",
+      "summary": "Bổ sung mốc/nguồn, không overwrite/history/state",
+      "actions": [
+        "event.record_fact"
+      ],
+      "request": "FactRequest",
+      "response": "CommerceOrderViewResponse",
+      "uc": [
+        "UC-016"
+      ],
+      "fr": [
+        "FR-014",
+        "FR-025",
+        "FR-028"
+      ],
+      "ac": [
+        "AC-079",
+        "AC-080",
+        "AC-081",
+        "AC-082",
+        "AC-083",
+        "AC-084"
+      ],
+      "screens": [
+        "SCR-020",
+        "SCR-022"
+      ],
+      "collections": [
+        "orders",
+        "operations",
+        "auditLogs",
+        "storeConfig"
+      ],
+      "mode": "staff",
+      "concurrency": true,
+      "precondition": "order",
+      "kind": "edit_order"
+    },
+    {
+      "id": "API-108",
+      "part": "P06-06",
+      "operationId": "quoteAssignedRequest",
+      "method": "post",
+      "path": "/ops/purchase-requests/{requestId}/quotes",
+      "summary": "Quote từ request đã đủ SKU/contact; không reserve",
+      "actions": [
+        "price.preview",
+        "request.update_assigned"
+      ],
+      "request": "QuoteRequest",
+      "response": "QuoteViewResponse",
+      "uc": [
+        "UC-015"
+      ],
+      "fr": [
+        "FR-004",
+        "FR-005",
+        "FR-006",
+        "FR-014"
+      ],
+      "ac": [
+        "AC-067",
+        "AC-068",
+        "AC-069",
+        "AC-073",
+        "AC-074",
+        "AC-075"
+      ],
+      "screens": [
+        "SCR-019"
+      ],
+      "collections": [
+        "purchaseRequests",
+        "products",
+        "skus",
+        "promotions",
+        "inventory",
+        "policies",
+        "operations"
+      ],
+      "mode": "staff",
+      "concurrency": true,
+      "precondition": "request",
+      "kind": "cart"
+    },
+    {
+      "id": "API-109",
+      "part": "P06-06",
+      "operationId": "quoteOrderAmendment",
+      "method": "post",
+      "path": "/ops/orders/{orderId}/amendment-quotes",
+      "summary": "ManagerC đề nghị revision, không sửa đơn gốc",
+      "actions": [
+        "price.preview",
+        "order.change_fields"
+      ],
+      "request": "StaffQuoteRequest",
+      "response": "QuoteViewResponse",
+      "uc": [
+        "UC-015"
+      ],
+      "fr": [
+        "FR-016"
+      ],
+      "ac": [
+        "AC-076",
+        "AC-077",
+        "AC-078"
+      ],
+      "screens": [
+        "SCR-021"
+      ],
+      "collections": [
+        "orders",
+        "products",
+        "skus",
+        "inventory",
+        "promotions",
+        "policies",
+        "operations"
+      ],
+      "mode": "staff",
+      "concurrency": true,
+      "precondition": "order",
+      "kind": "cart"
+    },
+    {
+      "id": "API-110",
+      "part": "P06-06",
+      "operationId": "quotePosSale",
+      "method": "post",
+      "path": "/ops/pos/quotes",
+      "summary": "Quote POS pickup/cash, không cần cart Customer",
+      "actions": [
+        "price.preview",
+        "order.create"
+      ],
+      "request": "StaffQuoteRequest",
+      "response": "QuoteViewResponse",
+      "uc": [
+        "UC-026"
+      ],
+      "fr": [
+        "FR-006",
+        "FR-010",
+        "FR-011",
+        "FR-012",
+        "FR-017",
+        "FR-018",
+        "FR-028"
+      ],
+      "ac": [
+        "AC-112",
+        "AC-113",
+        "AC-114"
+      ],
+      "screens": [
+        "SCR-023"
+      ],
+      "collections": [
+        "products",
+        "skus",
+        "inventory",
+        "promotions",
+        "policies",
+        "operations"
+      ],
+      "mode": "staff",
+      "concurrency": false,
+      "precondition": null,
+      "kind": "cart"
     }
   ]
 }
