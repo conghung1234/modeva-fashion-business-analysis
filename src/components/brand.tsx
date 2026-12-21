@@ -15,6 +15,7 @@ export function SiteHeader() {
         <Link href="/#cau-chuyen">Câu chuyện MODEVA</Link>
         <Link href="/tai-khoan">Tài khoản</Link>
         <Link href="/gio-hang">Giỏ hàng</Link>
+        <Link href="/don-hang">Đơn của bạn</Link>
         <Link href="/trang-thai" className="nav-status"><span className="status-dot" aria-hidden="true" />Trạng thái demo</Link>
       </nav>
     </header>

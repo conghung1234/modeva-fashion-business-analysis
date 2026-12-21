@@ -1,0 +1,8 @@
+import Link from "next/link";
+import { getDatabase } from "../../../../database/client";
+import { readOwnOrder } from "../../../../database/checkout";
+import { AccountError } from "../../../../database/account-input";
+import { orderContext } from "@/lib/server/checkout";
+import { OwnOrderDetail } from "@/components/own-orders";
+export const dynamic="force-dynamic";
+export default async function OrderPage({params}:{params:Promise<{orderId:string}>}){const{orderId}=await params;try{const order=await readOwnOrder(await getDatabase(),await orderContext(),orderId);return <section className="container catalogue-page"><OwnOrderDetail order={order}/></section>;}catch(e){return <section className="container catalogue-page"><h1>{e instanceof AccountError&&e.status<500?"Chưa thể xem đơn trong phiên này.":"Chưa đọc được đơn hàng."}</h1><p>Đăng nhập đúng tài khoản hoặc giữ phiên Guest đã đặt. Số đơn hoặc phiên giỏ riêng không đủ để đọc nội dung đơn.</p><p><Link href="/gio-hang">Kiểm tra lần đặt đang chờ tại giỏ →</Link></p><Link className="button button-secondary" href="/don-hang">Về đơn của bạn</Link></section>;}}

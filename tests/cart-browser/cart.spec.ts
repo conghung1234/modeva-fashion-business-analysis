@@ -6,7 +6,7 @@ import { loadLocalEnvironment, assertLocalDemoSetup } from "../../database/envir
 import { initializeZeroStock } from "../../database/stock";
 import type { CartView, QuoteView } from "../../database/cart";
 const origin="http://127.0.0.1:3500",sku="300000000000000000000001",unknown="300000000000000000000003",product="200000000000000000000001";
-const headers={Origin:origin,"X-Modeva-Intent":"web","Content-Type":"application/json"};const evidence="docs/09-development/evidence/p09-06";
+const headers={Origin:origin,"X-Modeva-Intent":"web","Content-Type":"application/json"};const evidence=process.env.MODEVA_CART_EVIDENCE??"docs/09-development/evidence/p09-06";
 const pickup={fulfillmentMode:"pickup",address:null,method:"online_mock"};const contexts=new Map<string,APIRequestContext>();
 function credential(role:string){return JSON.parse(fs.readFileSync(".credentials/p09-06.e2e.json","utf8")).accounts.find((a:{role:string})=>a.role===role);}
 async function login(r:APIRequestContext,role:string){const c=credential(role);expect((await r.post("/api/v1/auth/session",{headers,data:{loginEmail:c.email,password:c.password}})).status()).toBe(200);}

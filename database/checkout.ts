@@ -4,7 +4,7 @@ import { z } from "zod";
 import { buyer, preview, type BuyerContext, type Buyer, type QuoteView } from "./cart";
 import { checkoutInput } from "./checkout-input";
 import { checkoutPolicy, checkoutRules } from "./checkout-policy";
-import { parseInput, requireCondition } from "./account-input";
+import { AccountError, parseInput, requireCondition } from "./account-input";
 import { resolveActor, opaqueBucket, contactRecord } from "./account-auth";
 import { permits, record, audit, fence, authorityAvailable } from "./account-policy";
 import { objectId } from "./account-service";
@@ -90,9 +90,15 @@ export async function listOwnOrders(db:Db,ctx:OrderContext,limit:number,after?:s
   try{for await(const d of rows){let metadata;try{metadata=await orderOrigin(db,ctx,d);}catch(e){if(!ctx.sessionRef&&e instanceof Error&&"status"in e&&e.status===401)continue;throw e;}if(items.length===limit)return{items,after:last};items.push(await ownView(db,ctx,d,metadata));last=d._id.toHexString();}}finally{await rows.close();}return{items,after:null};
 }
 export async function readCheckoutOperation(db:Db,ctx:OrderContext,id:string){
-  const proofOnly=!ctx.sessionRef&&!!ctx.guestOrderKey;const b=proofOnly?null:await checkoutBuyer(db,ctx);if(proofOnly)await orderReader(db,ctx);else await checkoutPolicy(db);
-  const op=await db.collection("operations").findOne({_id:objectId(id),kind:"checkout",sourceRef:"SIM-P09-07:checkout",...(b?{scopeKey:b.scope}:{})});requireCondition(op,404,"NOT_FOUND");
-  if(proofOnly)await readOwnOrder(db,ctx,op.orderId.toHexString());
+  let b:Buyer|null=null,proofReady=false;let denied:AccountError|undefined;
+  if(ctx.sessionRef){b=await checkoutBuyer(db,ctx);await checkoutPolicy(db);}
+  else{
+    if(ctx.guestKey)try{b=await checkoutBuyer(db,ctx);await checkoutPolicy(db);}catch(e){b=null;if(e instanceof AccountError&&[401,403,409].includes(e.status))denied=e;else throw e;}
+    if(ctx.guestOrderKey)try{await orderReader(db,{guestOrderKey:ctx.guestOrderKey});proofReady=true;}catch(e){if(e instanceof AccountError&&[401,403].includes(e.status))denied??=e;else throw e;}
+    if(!b&&!proofReady)throw denied??new AccountError(401,"UNAUTHENTICATED");
+  }
+  const op=await db.collection("operations").findOne({_id:objectId(id),kind:"checkout",sourceRef:"SIM-P09-07:checkout",...(ctx.sessionRef&&b?{scopeKey:b.scope}:{})});requireCondition(op,404,"NOT_FOUND");
+  if(!b||op.scopeKey!==b.scope){requireCondition(proofReady,404,"NOT_FOUND");await readOwnOrder(db,{guestOrderKey:ctx.guestOrderKey},op.orderId.toHexString());}
   return checkoutOperationView(op);
 }
 export type CheckoutOperation = ReturnType<typeof checkoutOperationView>;
