@@ -6,7 +6,8 @@ import { spawnSync, execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const orders = process.env.MODEVA_VALIDATION_PART === "P09-09";
+const fulfillment = process.env.MODEVA_VALIDATION_PART === "P09-10";
+const orders = fulfillment || process.env.MODEVA_VALIDATION_PART === "P09-09";
 const payments = orders || process.env.MODEVA_VALIDATION_PART === "P09-08";
 const checkout = payments || process.env.MODEVA_VALIDATION_PART === "P09-07";
 const cart = checkout || process.env.MODEVA_VALIDATION_PART === "P09-06";
@@ -14,9 +15,10 @@ const inventory = cart || process.env.MODEVA_VALIDATION_PART === "P09-05";
 const stock = inventory || process.env.MODEVA_VALIDATION_PART === "P09-04";
 const catalogue = stock || process.env.MODEVA_VALIDATION_PART === "P09-03";
 const accounts = catalogue || process.env.MODEVA_VALIDATION_PART === "P09-02";
-const part = orders ? "P09-09" : payments ? "P09-08" : checkout ? "P09-07" : cart ? "P09-06" : inventory ? "P09-05" : stock ? "P09-04" : catalogue ? "P09-03" : accounts ? "P09-02" : "P09-01";
+const part = fulfillment ? "P09-10" : orders ? "P09-09" : payments ? "P09-08" : checkout ? "P09-07" : cart ? "P09-06" : inventory ? "P09-05" : stock ? "P09-04" : catalogue ? "P09-03" : accounts ? "P09-02" : "P09-01";
 const evidenceFolder = `docs/09-development/evidence/${part.toLowerCase()}`;
 const evidencePath = path.join(root, evidenceFolder, "validation.json");
+if (fulfillment) process.env.MODEVA_ORDER_EVIDENCE = `${evidenceFolder}/orders`;
 if (orders) process.env.MODEVA_PAYMENT_EVIDENCE = `${evidenceFolder}/payments`;
 if (payments) process.env.MODEVA_CHECKOUT_EVIDENCE = `${evidenceFolder}/checkout`;
 if (checkout) process.env.MODEVA_CART_EVIDENCE = `${evidenceFolder}/cart`;
@@ -45,6 +47,7 @@ if (cart) files.push("scripts/cart-validation.mjs", "playwright.cart.config.ts",
 if (checkout) files.push("scripts/checkout-validation.mjs", "playwright.checkout.config.ts");
 if (payments) files.push("scripts/payments-validation.mjs", "playwright.payments.config.ts");
 if (orders) files.push("scripts/orders-validation.mjs", "playwright.orders.config.ts");
+if (fulfillment) files.push("scripts/fulfillment-validation.mjs","playwright.fulfillment.config.ts");
 files.sort();
 const binary = new Set([".png", ".ttf", ".jpg", ".woff", ".woff2"]);
 function hash(name) {
@@ -63,7 +66,8 @@ if (cart) screenshots.push(...["quote-delivery-1440.png", "cart-390.png", "cart-
 if (checkout) screenshots.push(...["checkout-390.png", "checkout-1440.png", "pending-390.png", "pending-1440.png", "orders-1440.png"].map(name => `${process.env.MODEVA_CHECKOUT_EVIDENCE ?? evidenceFolder}/${name}`));
 
 if (payments) screenshots.push(...["payment-390.png", "payment-1440.png", "paid-390.png", "paid-1440.png", "unknown-390.png", "failed-1440.png"].map(name => `${process.env.MODEVA_PAYMENT_EVIDENCE ?? evidenceFolder}/${name}`));
-if (orders) screenshots.push(...["work-queue-390.png","work-queue-1440.png","work-pending-1440.png","work-confirmed-1440.png","work-processing-390.png","work-blocked-390.png"].map(name=>`${evidenceFolder}/${name}`));
+if (orders) screenshots.push(...["work-queue-390.png","work-queue-1440.png","work-pending-1440.png","work-confirmed-1440.png","work-processing-390.png","work-blocked-390.png"].map(name=>`${process.env.MODEVA_ORDER_EVIDENCE ?? evidenceFolder}/${name}`));
+if (fulfillment) screenshots.push(...["packing-1440.png","handed-over-1440.png","handed-over-390.png","handoff-unknown-390.png"].map(name=>`${evidenceFolder}/${name}`));
 if (process.argv.includes("--check")) {
   const evidence = JSON.parse(fs.readFileSync(evidencePath, "utf8"));
   if (evidence.result !== "Passed" || evidence.runs.some((run) => run.exitCode !== 0)) throw new Error("FOUNDATION_CHECKS_NOT_PASSED");
@@ -77,7 +81,7 @@ if (process.argv.includes("--check")) {
   const cli = process.env.npm_execpath;
   if (!cli || !fs.existsSync(cli)) throw new Error("RUN_USING_PNPM_VERIFY_FOUNDATION");
   const isNodeCli = /\.(?:c?js|mjs)$/.test(cli);
-  for (const args of [["check"], ["test:integration"], ["build"], ["test:e2e"], ...(accounts ? [["test:accounts"]] : []), ...(stock ? [["test:stock"]] : []), ...(inventory ? [["test:inventory"]] : []), ...(cart ? [["test:cart"]] : []), ...(checkout ? [["test:checkout"]] : []), ...(payments ? [["test:payments"]] : []), ...(orders ? [["test:orders"]] : []), ["peers", "check"], ["audit", "--prod", "--audit-level", "high"]]) {
+  for (const args of [["check"], ["test:integration"], ["build"], ["test:e2e"], ...(accounts ? [["test:accounts"]] : []), ...(stock ? [["test:stock"]] : []), ...(inventory ? [["test:inventory"]] : []), ...(cart ? [["test:cart"]] : []), ...(checkout ? [["test:checkout"]] : []), ...(payments ? [["test:payments"]] : []), ...(orders ? [["test:orders"]] : []), ...(fulfillment ? [["test:fulfillment"]] : []), ["peers", "check"], ["audit", "--prod", "--audit-level", "high"]]) {
     const startedAt = new Date().toISOString();
     const result = spawnSync(isNodeCli ? process.execPath : cli, isNodeCli ? [cli, ...args] : args, { cwd: root, encoding: "utf8", windowsHide: true, maxBuffer: 10 * 1024 * 1024 });
     const output = `${result.stdout || ""}${result.stderr || ""}`.replace(/\x1b\[[0-9;]*m/g, "");
@@ -101,6 +105,8 @@ if (process.argv.includes("--check")) {
   if (paymentReport && (paymentReport.stats.expected !== 14 || paymentReport.stats.unexpected || paymentReport.stats.skipped || paymentReport.stats.flaky)) throw new Error("PAYMENT_BROWSER_CASES_NOT_ALL_PASSED");
   const orderReport = orders ? JSON.parse(fs.readFileSync(path.join(root,"test-results/orders-e2e.json"),"utf8")) : null;
   if (orderReport && (orderReport.stats.expected !== 12 || orderReport.stats.unexpected || orderReport.stats.skipped || orderReport.stats.flaky)) throw new Error("ORDER_BROWSER_CASES_NOT_ALL_PASSED");
+  const fulfillmentReport = fulfillment ? JSON.parse(fs.readFileSync(path.join(root,"test-results/fulfillment-e2e.json"),"utf8")) : null;
+  if (fulfillmentReport && (fulfillmentReport.stats.expected !== 8 || fulfillmentReport.stats.unexpected || fulfillmentReport.stats.skipped || fulfillmentReport.stats.flaky)) throw new Error("FULFILLMENT_BROWSER_CASES_NOT_ALL_PASSED");
   const unitTests = Number(runs.find((run) => run.command === "pnpm check").output.match(/\bTests\s+(\d+)\s+passed/)?.[1]);
   const mongoIntegrationTests = Number(runs.find((run) => run.command === "pnpm test:integration").output.match(/\bTests\s+(\d+)\s+passed/)?.[1]);
   if (!unitTests || !mongoIntegrationTests) throw new Error("MISSING_EXECUTED_TEST_COUNTS");
@@ -109,10 +115,11 @@ if (process.argv.includes("--check")) {
   if (JSON.stringify(before) !== JSON.stringify(after)) throw new Error("SOURCE_CHANGED_DURING_VALIDATION_NO_PASSED_EVIDENCE");
   const evidence = {
     part, result: "Passed", businessData: "Simulated", createdAt: new Date().toISOString(),
-    scope: orders ? "Web checkout work queue, scoped linked request/order handoff, explicit identity-bound Manager delegation, sourced T01/T02 with current authorization/reservations/exact online money coverage, immutable events, unknown recovery and actual UI with full prior regression. Not physical fulfillment/cancel/refund/POS/social conversion/fullUAT/load/restore/deploy." : payments ? "Owned Pending online mock payment intents persisted before dispatch; audience-bound server mock fixtures, separate source receipts/postings, economic dedup, unknown/late/reconciliation recovery, own financial DTO and UI with full prior regression. Not real money/staff assigned payment/COD settlement/POS/automatic order confirmation/fulfillment/cancel/refund/UAT/load/restore/deploy acceptance." : checkout ? "Atomic web checkout from owned consented current quotes; request/Pending order/revision/stock reservation/coupon usage/cart close/quote consumption/operation/audit, separate Guest order proof, own reads and recovery with full prior-phase regression. Not payment/capture/staff workflow/POS/cancel/returns/refunds/UAT/load/restore/deploy acceptance." : cart ? "Guest/Customer owned carts and versioned noncommitting five-minute price quotes; catalogue/stock/policy sources, integer discounts, identity/expiry/replay/race and actual UI with prior phase regression. Not checkout/order/reservation/payment/POS/promotion management/UAT/load/restore/deploy acceptance." : inventory ? "Count book/time snapshots, supported movement bridges, independent adjustment request/approval/assigned execution and scoped source journal; foundation/account/catalogue/receipt regression. Not unknown opening/rejection/return-receipt/checkout/order/payment/POS/report/UAT/load/restore/deploy acceptance." : stock ? "Scoped stock reads, receipt creation/count/accept/held qualification, sourced immutable movements and opening-zero guard; account/catalogue/foundation regression. Not count-adjustment/return-receipt/checkout/order/payment/POS/report/UAT/load/restore/deploy acceptance." : catalogue ? "Catalogue master/identity/proposals, published search/filter/SKU/availability and account/foundation regression. Not cart/stock receiving/orders/payment/POS/report/UAT/load/restore/deploy acceptance." : accounts ? "Account/session/profile/address/staff/assigned-contact/six-role checks and foundation regression. Not all business ACs, commerce/UAT/load/restore/deployment acceptance." : "Application foundation only. Not commerce/auth/RBAC/UAT/load/restore/deployment acceptance.",
+    scope: fulfillment ? "Sourced web order packing and physical delivery/pickup handoff; assigned Sales/Warehouse packing projection, separate explicit Manager delegation, strict source receipts, atomic issue-once Q/R with cancel fence, replay/unknown recovery and full prior runtime regression. Reference-driven SRS/contracts/portfolio review is documentation work, not business validation. Not carrier delivery/COD settlement/completion/cancel/refund/POS/fullUAT/load/restore/deploy." : orders ? "Web checkout work queue, scoped linked request/order handoff, explicit identity-bound Manager delegation, sourced T01/T02 with current authorization/reservations/exact online money coverage, immutable events, unknown recovery and actual UI with full prior regression. Not physical fulfillment/cancel/refund/POS/social conversion/fullUAT/load/restore/deploy." : payments ? "Owned Pending online mock payment intents persisted before dispatch; audience-bound server mock fixtures, separate source receipts/postings, economic dedup, unknown/late/reconciliation recovery, own financial DTO and UI with full prior regression. Not real money/staff assigned payment/COD settlement/POS/automatic order confirmation/fulfillment/cancel/refund/UAT/load/restore/deploy acceptance." : checkout ? "Atomic web checkout from owned consented current quotes; request/Pending order/revision/stock reservation/coupon usage/cart close/quote consumption/operation/audit, separate Guest order proof, own reads and recovery with full prior-phase regression. Not payment/capture/staff workflow/POS/cancel/returns/refunds/UAT/load/restore/deploy acceptance." : cart ? "Guest/Customer owned carts and versioned noncommitting five-minute price quotes; catalogue/stock/policy sources, integer discounts, identity/expiry/replay/race and actual UI with prior phase regression. Not checkout/order/reservation/payment/POS/promotion management/UAT/load/restore/deploy acceptance." : inventory ? "Count book/time snapshots, supported movement bridges, independent adjustment request/approval/assigned execution and scoped source journal; foundation/account/catalogue/receipt regression. Not unknown opening/rejection/return-receipt/checkout/order/payment/POS/report/UAT/load/restore/deploy acceptance." : stock ? "Scoped stock reads, receipt creation/count/accept/held qualification, sourced immutable movements and opening-zero guard; account/catalogue/foundation regression. Not count-adjustment/return-receipt/checkout/order/payment/POS/report/UAT/load/restore/deploy acceptance." : catalogue ? "Catalogue master/identity/proposals, published search/filter/SKU/availability and account/foundation regression. Not cart/stock receiving/orders/payment/POS/report/UAT/load/restore/deploy acceptance." : accounts ? "Account/session/profile/address/staff/assigned-contact/six-role checks and foundation regression. Not all business ACs, commerce/UAT/load/restore/deployment acceptance." : "Application foundation only. Not commerce/auth/RBAC/UAT/load/restore/deployment acceptance.",
     runtime: { node: process.version, platform: process.platform, browser: process.env.CI ? "Playwright Chromium" : "Installed Chrome", mongo },
     baseCommit: execFileSync("git", ["rev-parse", "HEAD"], { cwd: root, encoding: "utf8" }).trim(),
-    unitTests, mongoIntegrationTests, browserTests: report.stats.expected + (authReport?.stats.expected ?? 0) + (stockReport?.stats.expected ?? 0) + (inventoryReport?.stats.expected ?? 0) + (cartReport?.stats.expected ?? 0) + (checkoutReport?.stats.expected ?? 0) + (paymentReport?.stats.expected ?? 0) + (orderReport?.stats.expected ?? 0),
+    unitTests, mongoIntegrationTests, browserTests: report.stats.expected + (authReport?.stats.expected ?? 0) + (stockReport?.stats.expected ?? 0) + (inventoryReport?.stats.expected ?? 0) + (cartReport?.stats.expected ?? 0) + (checkoutReport?.stats.expected ?? 0) + (paymentReport?.stats.expected ?? 0) + (orderReport?.stats.expected ?? 0) + (fulfillmentReport?.stats.expected ?? 0),
+    ...(fulfillment ? { fulfillmentBrowserTests: fulfillmentReport.stats.expected } : {}),
     ...(orders ? { orderBrowserTests: orderReport.stats.expected } : {}),
     ...(payments ? { paymentBrowserTests: paymentReport.stats.expected } : {}),
     ...(checkout ? { checkoutBrowserTests: checkoutReport.stats.expected } : {}),
