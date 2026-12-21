@@ -3,7 +3,7 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-SPEC-100 |
-| Phần / phiên bản | P06-02 / 0.1 |
+| Phần / phiên bản | P06-02 / 0.2-P06-06 |
 | Ngày / trạng thái | 2026-12-20 / Draft-Proposed |
 | Bằng chứng | **MÔ PHỎNG phục vụ học tập; chưa tạo collection, validator, index hoặc dữ liệu trên database** |
 
@@ -408,7 +408,7 @@ Registry ý định/recovery/việc chờ, thay queue riêng cho core. Ghi qua u
 | Field | Kiểu / tham chiếu | Có mặt | Phân loại | Validation / ý nghĩa |
 |---|---|---|---|---|
 | scopeKey | String | R | internal | Scope server xác định: account/verified guest/order/source authority; không tin client tự cấp. |
-| kind | Enum&lt;checkout,edit_order,cancel_order,handoff,capture,refund,stock_apply,return_request,reconcile,delivery_dispute,grant,catalogue,cart,profile,stock_document&gt; | R | internal | Mỗi kind có validator/use-case, không lệnh tùy ý. |
+| kind | Enum&lt;checkout,edit_order,cancel_order,handoff,capture,refund,stock_apply,return_request,reconcile,delivery_dispute,grant,catalogue,cart,profile,stock_document,purchase_request,promotion&gt; | R | internal | Mỗi kind có validator/use-case, không lệnh tùy ý. |
 | intentKey | String | R | internal | ID ý định ổn định qua retry, không đổi sau timeout. |
 | inputSnapshot | String | R | personal | Canonical allowlist input cần đối chiếu/recovery, che secret và giới hạn PII; same key khác input=conflict. |
 | orderId | Nullable Ref → [orders](#collection-orders) | R | internal | Đơn khi đã biết; checkout ban đầu có thể null. |

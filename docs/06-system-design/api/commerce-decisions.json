@@ -1,0 +1,245 @@
+{
+  "part": "P06-06",
+  "version": "SIM-COM-1",
+  "evidence_type": "Simulated",
+  "status": "Decided for simulated contract; not customer signoff",
+  "implementation": "Not Started",
+  "product_test": "Not Run",
+  "decisions": [
+    {
+      "id": "SIM-COM-01",
+      "title": "Request, cart và Guest context",
+      "questions": [
+        "OQ-002",
+        "OQ-018"
+      ],
+      "decision": "Request là một ý định mua do staff ghi có kênh, nguồn, phần thiếu và assignee; hỏi giá chung chưa có nhu cầu cụ thể không được tự tính valid request. Nhiều tin nhắn/retry của cùng ý định tra reference cũ, không auto-merge theo contact. Request không thành đơn vẫn giữ outcome/lý do. Guest cart dùng cookie context riêng24h, không user giả; Guest order-proof chỉ phát tại checkout hợp lệ, không lấy cartcookie làm quyền đọc đơn. Login không auto-merge cart/profile. Mỗi cart/order tối đa20SKU, mỗi dòng1…99; quote5phút chỉ là bản xem, không giữ SKU/quota.",
+      "storage": "purchaseRequests,carts,operations,orders",
+      "requirements": [
+        "FR-004",
+        "FR-005",
+        "FR-007",
+        "FR-008",
+        "FR-009",
+        "FR-029"
+      ]
+    },
+    {
+      "id": "SIM-COM-02",
+      "title": "Giá, phí, làm tròn và một mã core",
+      "questions": [
+        "OQ-004"
+      ],
+      "decision": "Delivery fee25.000đ/đơn, pickup0 trong demo; không invoice/tax engine hoặc policy thật. Core một order_coupon; không áp coupon cùng product_discount: bảng tương thích có/không rõ, khách chọn lại. Basis là tiền các dòng eligible trước ship; minimum theo cùng basis. RateBps0…10000; half-up tới1VNĐ bằng số nguyên, áp cap rồi clamp không vượt basis. Coupon phân bổ theo tỷ trọng eligible line net bằng largest remainder, tie-break lineId; tổng phân bổ phải khớp, không float. Quote/version/policy đổi phải consent lại; snapshot cũ bất biến.",
+      "storage": "promotions,policies,orders.revisions,couponUsages",
+      "requirements": [
+        "FR-006",
+        "FR-017",
+        "FR-018",
+        "FR-019"
+      ]
+    },
+    {
+      "id": "SIM-COM-03",
+      "title": "Cam kết, quota và hết hạn giữ",
+      "questions": [
+        "OQ-001",
+        "OQ-014",
+        "OQ-019"
+      ],
+      "decision": "Chốt một transaction: request-order link, order Pending/revision, mọi R, coupon usage/counter, operation/audit và storeConfig fence. Không đủ một SKU thì không giữ dở hoặc dùng quota. Per-customer quota dựa Customer account/profile đã có ownership trong demo, không GuestID/contact hoặc chứng nhận một người chỉ có một account. Online chưa thu: hạn giữ15phút; COD Pending2giờ. Expiry là mốc cần xét, không TTL-delete/GET mutate: operatorC thực hiện cancel có nguồn trước handoff, kiểm không capture/pending/unknown trước nhả. Confirmed/Processing hoặc tiền chưa rõ không tự nhả; queue nhắc rà sau24h. Đã thu/chưa đối chiếu không bị tự mất giữ bởi đồng hồ. Restore quota chỉ hủy được xác nhận trước handoff và chưa capture; trả/hoàn không restore. Usage unknown vẫn holdsQuota.",
+      "storage": "orders,stockReservations,inventory,promotions,couponUsages,operations",
+      "requirements": [
+        "FR-006",
+        "FR-009",
+        "FR-010",
+        "FR-015",
+        "FR-018"
+      ]
+    },
+    {
+      "id": "SIM-COM-04",
+      "title": "8 trạng thái và mốc hoàn tất",
+      "questions": [
+        "OQ-003",
+        "OQ-013",
+        "OQ-020"
+      ],
+      "decision": "Giữ đúng8states/12edges T01…T12. Tạo Pending; Confirmed là consent/nguồn/R hợp lệ, online cần thu+posting đã rõ; Processing nhận soạn đúng scope. T03 là physicalhandoff giao xa, T12 physicalpickup, cùng fence hủy/xuất Q/R một lần. Label/ACK/may-have-left không Shipping hoặc đủ nhả. T04 chỉ nguồn giao hợp lệ, claim trái nguồn giữ song song. T05 do Sales được giao/Manager đủC thực hiện khi Delivered, capture/posting đủ due, không money/dispute/return task chưa rõ; không tự sau số ngày. T09/T10: mọi lượng đã giao được nhận trả thật và eligibility đủ, không bắt tất cả đạt bán lại; tiền có thể còn nghĩa vụ riêng. T11 giao thất bại quay về: có sourcecarrier + nhận kho + xétcase, không callback đơn lẻ. Partialreturn không đổi cả đơnReturned; Completed vẫn cho return theo window.",
+      "storage": "orders,shipments,returnCases,operations",
+      "requirements": [
+        "FR-014",
+        "FR-015",
+        "FR-020",
+        "FR-028",
+        "FR-032"
+      ]
+    },
+    {
+      "id": "SIM-COM-05",
+      "title": "Sửa đơn và bàn giao ca",
+      "questions": [
+        "OQ-003",
+        "OQ-006"
+      ],
+      "decision": "Sales assigned chỉ sửa note/căn cứ liên hệ thường lệ trước handoff, có reason/version; không sửa ledger, unitprice/discount. Đổi SKU/qty/address trước handoff chỉ ManagerC với consent của bản đề nghị; kiểm lại giá/R/quota và append revision, giữ snapshot cũ. Nếu đã ghi nhận bán hoặc handoff/may-left thì từ chối sửa nội dung thương mại, chuyển hậu mãi. Assignee đổi qua request.update_assigned với người nhận active/grant phù hợp, giữ creator/người cũ/bước thiếu; không có người nhận thì không đóng việc hoặc mượn account. Tối đa50revisions để chặn array vô hạn, vượt giới hạn giữreview thay overwrite.",
+      "storage": "purchaseRequests.assignedTo,orders.assignedTo/revisions,operations,auditLogs",
+      "requirements": [
+        "FR-004",
+        "FR-006",
+        "FR-007",
+        "FR-016"
+      ]
+    },
+    {
+      "id": "SIM-COM-06",
+      "title": "Mock source, unknown và COD",
+      "questions": [
+        "OQ-005",
+        "OQ-019"
+      ],
+      "decision": "Chỉ mock adapters nội bộ có credential/purpose riêng được gửi source events; Customer không setconfirmed/amount/economicKey. Intent bền vững trước gọi adapter ngoài transaction, lookup cùngintent sau timeout. Server resolve amount/currency/đối tượng từ intent, event/source conflicts409. EventID khác nhưng cùng economic effect không post lại; hai khoản thật ID khác cùng tiền không gộp theo amount. Sourceconfirmed/postingunknown giữ nghĩa vụ và reconcile, không tựfailed/retrynew. COD Delivered khác carriercollected khác shopsettled; gross350−fee25=net325, không675. Latecapture sau hủy giữ liability/việc tra, không hồi đơn/R hoặc autorefund.",
+      "storage": "payments,moneyEvents,operations,shipments",
+      "requirements": [
+        "FR-012",
+        "FR-013",
+        "FR-026",
+        "FR-028"
+      ]
+    },
+    {
+      "id": "SIM-COM-07",
+      "title": "POS dùng nguồn chung",
+      "questions": [
+        "OQ-001",
+        "OQ-014"
+      ],
+      "decision": "POS quote dùng cùng giá/SKU/quota. Staff có đồng thời order.create/cash.record_mock và assignment; intent tạo đơn/R và ghi cashmock tender/change một lần, T01/T02 chỉ khi đủguard. Pickup physicalhandoff T12 là bước riêng sau kết quả reserve/thu đã rõ, không giao khi request trước cònunknown. Sale250k,tender300k,change50k,applied250k; không tender+change. Quầy không ưu tiên online, không buộc account, không guarantee offline. Biết ID đơn hoặc đã thu chưa tự là đã xuất.",
+      "storage": "purchaseRequests,orders,payments,inventory,operations",
+      "requirements": [
+        "FR-006",
+        "FR-010",
+        "FR-011",
+        "FR-012",
+        "FR-017",
+        "FR-018"
+      ]
+    },
+    {
+      "id": "SIM-COM-08",
+      "title": "Hủy và trả core",
+      "questions": [
+        "OQ-007",
+        "OQ-010",
+        "OQ-013"
+      ],
+      "decision": "Trước handoff và nguồn rõ: ManagerC hoặc Sales có delegationC hủy theo version/fence, chỉ nhảR cònheld/Qgiữ nguyên. Sau handoff hoặc may-left giữstop/reconcile/case, không épCancelled/cộngQ; stopACK không đủ. Customer đổi ý trả trong7×24h từ deliveredAt có nguồn, hàng đúng dòng/qty, conditionphùhợp; lỗi được ghi case kể cả ngoài window để Manager xét căn cứ, không tựpromise refund. Phí trả thay đổi ý khách chịu ngoài khoản hàng, demo không tự thu thêm bằng API; refund ship chỉ lỗi được Manager đủC chấp nhận và tối đa fee đã thu, một lần. Không rõ mốc/policy giữpending. Ghi mong muốn đổi, không giữ SKU mới hoặc thu bù/full exchange.",
+      "storage": "orders,returnCases,stockDocuments,operations",
+      "requirements": [
+        "FR-015",
+        "FR-020",
+        "FR-022"
+      ]
+    },
+    {
+      "id": "SIM-COM-09",
+      "title": "Duyệt và thực hiện hoàn",
+      "questions": [
+        "OQ-006",
+        "OQ-007",
+        "OQ-019"
+      ],
+      "decision": "Yêu cầu Customer/Guest chỉ tạo requestoperation, không P hoặc refundpaid. Sales/Manager staff lập đề nghị chính thức dựa request/source; Approval.requestedBy là maker nội bộ, requesterContextRef giữ nguồn gốc. Approver ManagerC phải khác personKey có evidence của maker; hai accountowner không đủ, thiếu người giữchờ. Approve theo budget tại mốc xét không giữ tiền; execute phải recheck decision/auth/version/coverage và C−Rf−P, reserveP và refundintent cùng transaction trước dispatch. Không cap giả cho phép splitbypass: số tiền tối đa phần còn đủ nguồn/entitlement theo snapshot. C450−Rf100−P150=200; hai execute150 không cùng thắng. Sourceconfirmed/postingunknown vẫn P, chỉ chuyển P→Rf khi postingknown; chỉ proof no-effect mới releaseP. Hàng/eligibility/money tách.",
+      "storage": "refunds,payments,moneyEvents,operations,returnCases",
+      "requirements": [
+        "FR-020",
+        "FR-022"
+      ]
+    },
+    {
+      "id": "SIM-COM-10",
+      "title": "Báo cáo, recognition và dispute",
+      "questions": [
+        "OQ-005",
+        "OQ-011",
+        "OQ-012",
+        "OQ-020"
+      ],
+      "decision": "10metrics giữ định nghĩa P05-04: grain/period/asof/coverage và economicmoney khác sales recognition. Chọn recognition khi firstDelivered hợp lệ, dùng revisionđó/line snapshot; không đổi currentrevision hồi kỳ. Delivered không capture/cash. Commercial return adjustment chỉ sau eligiblecase có source và linebudget, không đợi goodsresale; refund thuộc cashperiod riêng. TimezoneAsia/Ho_Chi_Minh, ngày[00:00,next00:00), UTC persistence, ghi muộn cập nhật snapshotasof mới chứ không sửa bản cũ. Thiếu source/queryfail không0. SalesC chỉ assigned POS cohort, ManagerW scope shop; view khôngexport. Dispute giữ carrierclaim và customerclaim; SalesinvestigateW, conclude chỉ delegatedC với evidence, không tự sửa tiền/kho/giờ gốc.",
+      "storage": "orders.recognition*,commercialAdjustments,payments,operations,auditLogs",
+      "requirements": [
+        "FR-026",
+        "FR-027",
+        "FR-028",
+        "FR-032"
+      ]
+    },
+    {
+      "id": "SIM-COM-11",
+      "title": "QuyềnC giao dịch, publication và retention",
+      "questions": [
+        "OQ-006",
+        "OQ-018"
+      ],
+      "decision": "SIM authority cho ManagerC: confirm/fieldamend/handoff/cancel/cash/COD/reconcile/promo/returneligibility/refundapprove-execute/disputeconclude; luôn cần activegrant/scope/action/purpose và maker-checker khi yêu cầu. SalesC chỉ delegatedcancel/COD/reconcile/disputeconclude/reportPOS, không refundapprove. Warehouse không money/eligibility. AdminT chỉ securityaudit, không defaultbusinessC. Publicationcreate chỉ reference SIM-COM-1 content/price/window đã version, không clienttạopolicyengine. Auditnghiệpvụ và ledger demo giữ90ngày, không tự xóa nghĩa vụ cònpending; dữ liệu seed reset chỉqua runbookdemo cóbackup. Authaudit7ngày riêng; consent/proof không lograw.",
+      "storage": "users.grants,policies,storeConfig,operations,auditLogs",
+      "requirements": [
+        "FR-019",
+        "FR-022",
+        "FR-026",
+        "FR-027",
+        "FR-030"
+      ]
+    },
+    {
+      "id": "SIM-COM-12",
+      "title": "Targets NFR và acceptance đo được",
+      "questions": [
+        "OQ-015",
+        "OQ-016",
+        "OQ-021",
+        "OQ-022"
+      ],
+      "decision": "Targets mô phỏng cho core mộtshop, không SLA/benchmark đã đạt: dataset240SKU/300orders/50profiles/5staff; Node/Mongo replicaSet trênprofile4vCPU/8GB,10clients,1000requests, warmup60s rồi measurement5phút (ghi thực tổngrequests/throughput). p95 successful reads≤800ms, checkout≤1500ms, reports≤2000ms;5xx≤1% trong từng nhóm, expected4xx tách và không dùng rejectnhanh để làm đẹp latency; không có success thìN/A/Blocked. Recordhardware/versions/network/data/config mỗi run. Backupdemo daily và trướcseed/migration, RPO24h/RTO60phút/retention7daily copies; restore vào isolatedreplicaSet rồi so counts/references/Q≥R/budgets/ledger/source/policies/assets/config, ghi thời gian thật. Chọn backupquiesceddemo mongodump/mongorestore; nếu giữwrites thì fullreplicaSet oplog/replay cóscope antoàn, không ghép--db/filter sai. Bí mật khôngGit, backup secret cóquyền riêng. Chưa chạy load/backup/restore/UAT.",
+      "storage": "NFR-008/010/011/013; demo tooling planned",
+      "requirements": [
+        "FR-002",
+        "FR-009",
+        "FR-027"
+      ]
+    }
+  ],
+  "targets": {
+    "dataset": {
+      "skus": 240,
+      "orders": 300,
+      "profiles": 50,
+      "staff": 5
+    },
+    "clients": 10,
+    "minimum_requests": 1000,
+    "warmup_seconds": 60,
+    "measure_seconds": 300,
+    "p95_ms": {
+      "read": 800,
+      "checkout": 1500,
+      "report": 2000
+    },
+    "max_5xx_percent": 1,
+    "restore": {
+      "rpo_hours": 24,
+      "rto_minutes": 60,
+      "daily_copies": 7
+    }
+  },
+  "sources": [
+    {
+      "title": "MongoDB consistent dump/restore",
+      "url": "https://www.mongodb.com/docs/database-tools/mongodump/mongodump-examples/"
+    },
+    {
+      "title": "MongoDB restore restrictions",
+      "url": "https://www.mongodb.com/docs/database-tools/mongorestore/"
+    }
+  ]
+}
