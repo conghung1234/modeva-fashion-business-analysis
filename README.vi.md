@@ -21,11 +21,11 @@ Clone repo, mở **`designs/prototypes/index.html`** trong Chrome. Không cài p
 
 [P07-05/gallery](designs/mockups/admin-operations/README.md) bổ sung14 màn và3 staff views: queue/yêu cầu/đơn/sửa/soạn/giao/hủy, POS tiền thối, mã core, trả–hoàn tách bước, COD và báo cáo có kỳ/as-of/coverage/drilldown. [Review UI](docs/07-ui-ux-design/UI_REVIEW.md) giữ rõ partial trace và gap. Role picker không cấp quyền server; không API/MongoDB/query báo cáo/thu-hoàn thật. Toàn bộ dữ liệu mô phỏng.
 
-## Gate trước lập trình
+## Thiết kế API và gate trước lập trình
 
-**P08-01 đã review, kết quả Blocked; chưa Ready for Development.** [Báo cáo core](docs/04-requirements-specification/REQUIREMENTS_REVIEW.md) rà12mục/68Must Have và7nhóm việc cần bổ sung.37kiểm tài liệu/thiết kế Passed; còn thiếu API contracts, quyết định policycore, trace/acceptance cụ thể và target NFR010/011. Đây là review nội bộ mô phỏng, không phê duyệt khách hàng hoặc test sản phẩm đạt.
+**P06-05 đã có contract nền tảng; chưa lập trình ứng dụng.** [OpenAPI](docs/06-system-design/api/openapi.yaml), [API guide](docs/06-system-design/API_DESIGN_GUIDE.md) và [quyết định mô phỏng](docs/06-system-design/FOUNDATION_DECISIONS.md) gồm55operations cho tài khoản/quyền, catalogue/SKU/tìm kiếm và chứng từ kho core. Đã kiểm schema/DTO/trace, chưa API chạy hoặc server phân quyền đã được kiểm thử.
 
-Đường ngắn tới code: **P06-05 API nền tảng → P06-06 API giao dịch/review → chạy lại P08-01**. Load/restore/UAT sẽ chạy sau implementation; target/contract cần có trước gate. Chưa khởi tạo ứng dụng.
+[Gate P08-01 gần nhất](docs/04-requirements-specification/REQUIREMENTS_REVIEW.md) là snapshot **Blocked** trước các contract mới. Tiếp P06-06 API giao dịch/review thiết kế rồi review gate mới; chưa API/MongoDB/deploy thật.
 
 ## Đã làm đến đâu?
 
@@ -127,6 +127,6 @@ Server phải kiểm role/capability, ownership/phân công, field, mốc, bản
 
 `docs/` chứa hồ sơ nghiệp vụ/đặc tả/review; `diagrams/` chứa nguồn sơ đồ và hình xem; `scripts/` là công cụ tạo/kiểm tài liệu, **chưa phải ứng dụng MODEVA**. Chỉnh CSV/JSON nguồn rồi sinh lại view theo hướng dẫn trong register/review. Toàn bộ nguồn/phỏng vấn cũ được giữ trong Git.
 
-Bước tiếp theo khi được giao: **P06-05 — API nền tảng core**, rồi P06-06 và review lại P08-01. Gate hiện Blocked, chưa chuyển P09-01/code. Các mục full scope hoãn tiếp tục được theo dõi.
+Bước tiếp theo khi được giao: **P06-06 — API giao dịch core và System Design Review**, rồi chạy lại P08-01. Gate chưa Ready, không tự chuyển P09-01/code. Full-scope hoãn tiếp tục được theo dõi.
 
 Để sớm tới thiết kế web core, hoãn UC chi tiết cho wishlist, NCC/đơn mua, cảnh báo tồn, review và thông báo tự động.5 FR nguồn vẫn trong catalogue/SRS/FRD, không xóa chức năng hoặc đổi release. P04-04 thêm42 scenario Gherkin dự thảo (lũy kế81), chưa phải test sản phẩm đã chạy.

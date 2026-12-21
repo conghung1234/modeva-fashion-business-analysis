@@ -58,3 +58,13 @@ Ngày lập: 2026-12-19. Nguồn tất cả ASM-B là mô hình do người so�
 | ASM-P01 | Một người học/làm với AI hỗ trợ, kịch bản 20 giờ công hữu ích/tuần | Chưa phải cam kết cá nhân; dùng sensitivity 10/20/30 giờ. Rebase khi biết công suất và remaining effort, không coi 76 lượt là 76 ngày. |
 | ASM-P02 | WBS toàn scope 976–1.580 giờ trước dự phòng, thêm 20% một lần | Ước lượng theo khối lượng đầu ra; không actual hoặc báo giá. Gồm công kiểm tra, học công cụ và quản lý trong từng gói; refine sau baseline/gate. |
 | ASM-P03 | Có thể đo baseline bốn tuần trước pilot thật và giữ log tiếp nhận/sự kiện độc lập | Chưa có cửa hàng/pilot thật; nếu thiếu sổ tiếp nhận hoặc mốc sự kiện độc lập, KPI tương ứng chưa đo được, không tự dùng 0 hoặc dữ liệu demo làm baseline. |
+
+## Quyết định mô phỏng cho contract P06-05
+
+Các ASM-UI về bounds/identity chưa chốt ở snapshot P07 nay có [SIM-FND-1](docs/06-system-design/FOUNDATION_DECISIONS.md) cho phần foundation. Không đổi nguồn/ASM kinh doanh thành actual hoặc đóng toàn bộ24OQ.
+
+| ID | Lựa chọn cho demo | Căn cứ / giới hạn |
+|---|---|---|
+| ASM-FND-01 | Session8h, guestcontext24h ởP06-06, loginemail normalized, password15…128 và thư viện hiện có | Quyết định contract có version, chưa auth/proof chạy hoặc chọn quyền doanh nghiệp thật; không merge bằngcontact |
+| ASM-FND-02 | Một shop dùng fence và audit index có sẵn để throttle bền vững; phân trang20/max50; qty/input bounds theoSIM-FND-1 | Không thêm Redis/collection hoặc cam kết performance; NFR010/011 vẫn cần targets phù hợp và đo sauimplementation |
+| ASM-FND-03 | C-authority từ grant/policy có nguồn; Kho chỉ ordinaryreceipt/approved adjustment, Admintechnical không mặc định nghiệp vụ | 6role/kiêm nhiệm giữ nguyên; bodyauthorityRef/owner2account không reviewer proof; bootstrap phải ghi đúng người/nguồn trong thế giới mô phỏng |

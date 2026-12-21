@@ -337,3 +337,13 @@ Bản ghi review/README/trạng thái là nhóm riêng sau hai nhóm nghiệp v�
 - [x] README/PROGRESS/NEXT_STEPS/PROJECT_PLAN/decision/review bàn giao đồng bộ và commit,push sau kiểm.
 - [ ] ĐóngGATE001…007 qua decision/trace refinement +P06-05/06 rồi chạy lạigate; không tự lấp API IDs hoặc giả sign-off.
 - [ ] GateReady/P09-01/app/API–MongoDB/runtime/SimulatedUAT/deploy chưa thực hiện hoặc chưa được phép.
+
+## P06-05 — Hoàn thành contract foundation core
+
+- [x] SIM-FND-1:10 quyết định mô phỏng cho identity/session/CSRF/C-authority/normalization/source kho/DTO/version/retry; ghi phần còn P06-06.
+- [x] Giữ24collections/368fields/6roles; thêm2kind registry profile/stock_document và đồng bộ Data Dictionary; không collection/field/grant mới.
+- [x]55operations API001…055/106schemas/281exacttrace links, đủ security/request/response/status/error; public routes không ép login, field masks/per-kind guards có hợp đồng.
+- [x] OpenAPI/schema validation Passed,13valid/23invalid examples,106schema definitions,known IDs/roles/collections/refs; ghi rõ design-only/NotRun sản phẩm.
+- [x] RTM Markdown/Excel23/103paths trên12FR có API support, các nhánh còn Planned; saved/reopened103paths/39nonFR/16Read_merows,mọi cell/formula/filter được so.
+- [x]27regression groups Passed; nguồn UI/permission/UML không đổi,316ảnh khớp4manifest. A3489b96 vàBcaf58a6 đãpush/mainkhớp, Cbàn giao push sau kiểm.
+- [ ] P06-06/gateP08 mới/P09/app/auth/API–MongoDB/concurrency/UAT/deploy chưa thực hiện trong lượt này.

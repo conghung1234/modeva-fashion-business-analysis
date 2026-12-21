@@ -1,5 +1,17 @@
 # Kế hoạch thực hiện MODEVA
 
+**P06-05 hoàn thành thiết kế API nền tảng core (2026-12-21). Chưa code ứng dụng. Gate gần nhất vẫn Blocked, cần review mới sau P06-06.** [OpenAPI](docs/06-system-design/api/openapi.yaml), [guide](docs/06-system-design/API_DESIGN_GUIDE.md), [10 quyết định mô phỏng](docs/06-system-design/FOUNDATION_DECISIONS.md), [registry/trace](docs/06-system-design/API_TRACEABILITY.md), [review](docs/project-control/REVIEW_P06_05.md).
+
+55 operations API-001…055,106 schemas,281 exact API–FR–UC–US–AC links. Auth/account/profile/address, quyền/staff, catalogue/SKU/ảnh core, search, availability/kho, chứng từ nhận/kiểm/điều chỉnh/nhận trả vật lý có contract. Không supplier/PO/media upload/full exchange hoặc API đơn/tiền/report của P06-06. Toàn bộ data/decision là mô phỏng; không endpoint chạy hoặc auth/DB thật.
+
+SIM-FND-1 chốt email/login và không merge contact, iron-session +argon2 theo thư viện có sẵn, phiên8h/Guestproof riêng24h choP06-06, quyềnC có authority/scope, input/qty/money/version/error/pagination20-max50/retry, source kiểm nhận/maker-checker.24collections/368fields/6roles giữ nguyên; operations.kind thêm profile/stock_document, không thêm field/collection hoặc sửa quyền canonical.
+
+OpenAPI/schema validator Passed,13 valid +23 invalid examples;27nhóm regression tài liệu/thiết kế Passed và các kiểm affected đã chạy lại. Có evidence/tool versions/hash, không product/API/authz/concurrency/UAT tests.4UI manifests/316ảnh không đổi. RTM/Excel:23/103paths có API foundation trên12FR,80paths API Planned; TC Planned/Implementation Not Started/Product Not Run.15BRL-gap paths/13coreScreen-gap paths và24OQ không bị che.
+
+NhómA [3489b96](https://github.com/conghung1234/modeva-fashion-commerce/commit/3489b96c2353e579e4d8eb948897d0e17e93924c) decisions/model; nhómB [caf58a6](https://github.com/conghung1234/modeva-fashion-commerce/commit/caf58a619220c3b6c43b7c3547911c9c401d4194) OpenAPI/guide/trace/RTMworkbook đã push riêng `main`, HEAD/remote khớp. NhómC README/review/tracking push sau kiểm, hash cuối theoGitlog. Bước tiếp: **P06-06 API giao dịch core và System Design Review → chạy lại P08-01**. Không tự thực hiệnP06-06 hoặcP09 trong lượt này.
+
+## Lịch sử tại P08-01 trước API foundation
+
 **Đã rà soát P08-01 (2026-12-21); Requirement Review Gate: Blocked. Chưa Ready for Development hoặc cho phép P09-01/code ứng dụng.** [Báo cáo gate99dòng](docs/04-requirements-specification/REQUIREMENTS_REVIEW.md), [68Must Have theo từng tầng](docs/04-requirements-specification/gate-must-have-review.json), [evidence37kiểm đã chạy](docs/04-requirements-specification/gate-check-evidence.json), [review phần này](docs/project-control/REVIEW_P08_01.md).
 
 Đã kiểm12mục Phase8 theo core;5mục đủ hiện vật/nhất quán thiết kế trong scope,7mục Blocked.37source/document/design checks Passed,101input hashes khớp Git index sau chuẩnLF cho text; không phải37test sản phẩm. Mọi dữ liệu/nghiệp vụ và vai trò quyết định đều mô phỏng. UI44ScreenIDs/316ảnh giữ nguyên, chưa app/API/MongoDB/runtime/UAT/deploy.
