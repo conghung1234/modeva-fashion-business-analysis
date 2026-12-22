@@ -1,3 +1,7 @@
+# Cập nhật triển khai hiện hành — 2026-12-22
+
+Website đã được chủ tài khoản đưa lên Render tại https://modeva-demo.onrender.com, restore Atlas đã Passed. Áp dụng Blueprint từ `main` với `autoDeployTrigger: commit`, kiểm Settings → Auto-Deploy → On Commit và deploy ứng với commit mới. [Hướng dẫn](docs/13-deployment-handover/AUTODEPLOY.md). Tiếp tục live smoke đăng nhập/giỏ hàng/phân quyền và thu hồi tài khoản nhập dữ liệu tạm sau khi kiểm xong. Phase14 vẫn là bước nội dung tiếp theo; ghi chú chưa có tài khoản bên dưới là lịch sử.
+
 # Điểm tiếp tục
 
 Bước prompt tiếp theo: **Phase14 — GitHub Portfolio**. Phase13 engineering/handover đã chốt20deliverables, Docker/Compose/Render và real isolated recovery/HTTPS smoke; exact-source CI,150TC=141Passed/9Blocked và15SimulatedUAT=14Passed/1Blocked theo PROGRESS. Không full business/production approval.

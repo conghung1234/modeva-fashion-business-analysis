@@ -1,3 +1,9 @@
+CẬP NHẬT 2026-12-22 — ONLINE / AUTO DEPLOY
+URL thật do Render cấp: https://modeva-demo.onrender.com. Owner đã gửi ảnh Deploy succeeded/Live của3ac01a0. Restore Atlas Passed24collections/18141documents/160products/638SKU/300orders; URI và operator password chỉ ở.credentials, không commit/log/chat.
+Yêu cầu mới:push main là tự cập nhật. render.yaml dùng autoDeployTrigger:commit (On Commit), cần Blueprint sync và kiểm Dashboard; không chờ CI. Không seed/restore khi startup. Chi tiết docs/13-deployment-handover/AUTODEPLOY.md. Chưa full live smoke/role acceptance; cần thu hồi operator tạm sau kiểm. Các block onlineBlocked và receiptCI bên dưới là lịch sử, không sửa/nhận lại thành bằng chứng mới.
+
+===== LỊCH SỬ BÀN GIAO =====
+
 PHASE13 — DEPLOYMENT PACKAGE/HANDOVER VERIFIED; ONLINE BLOCKED
 Đủ20deliverables DOC242–261, index262, QA263–275 trong docs/13-deployment-handover. Source 30e225d8b19ee568bb03577b36fc2e797f74330f đã push, commit closure docs/evidence xem Git log. CI SUCCESS https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/51063479331: 92 unit / 284 integration / 170 Playwright, lint/typecheck/build/peers/audit,6HTTPS Docker groups Passed;402 source hashes, 105 ảnh QA + 2 ảnh Docker. ArchiveSHA256 9de7432ed8543d0ab97c43768beeb3cc6b4dbde42af92ebf0daad971578d11cc; import allowlist/source/image/digest + verify:release-evidence Passed.150TC=141Passed/9Blocked/0Failed/0NotRun;15SimulatedUAT=14Passed/1Blocked. Case134 executed supporting drill, không productionNFR/SLA; UAT business chưa ký.
 Docker Node24/glibc pinned/standalone/non-root/read-only, no private build inputs; runtime HTTPS/origin/setup/public-secret/reuse guards, Compose edge và Render Blueprint free/manual. Native argon2 five-role login +Guest, SecureHttpOnlyHostcookie, Manager report300/AdminCustomer403, brand/UI390/1440, restart và DBoutage live200/ready503/recover có actual container proof. Local internal CA không phải public cert/live URL.

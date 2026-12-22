@@ -1,3 +1,9 @@
+# Cập nhật online và tự triển khai — 2026-12-22
+
+Người dùng đã triển khai [MODEVA](https://modeva-demo.onrender.com) trên Render Docker Free + Atlas; ảnh Dashboard xác nhận commit `3ac01a0` Deploy succeeded / Live lúc21:16 GMT+7. Guarded restore vào DB mới đã Passed:24collections/18141documents,160products/638SKU/300orders, fingerprint khớp archive. Đây là bằng chứng owner cung cấp và receipt restore riêng, chưa là full live role/browser acceptance.
+
+Theo yêu cầu mới, `render.yaml` đổi `autoDeployTrigger: off` thành `commit`: push/merge nhánh `main` tự build/deploy, không chờ CI. Blueprint cần đồng bộ cấu hình để áp dụng; kiểm Dashboard Auto-Deploy=On Commit. Không seed/restore trong startup. [Cách vận hành và kiểm chứng](docs/13-deployment-handover/AUTODEPLOY.md). Các kết quả CI/bằng chứng Blocked bên dưới là lịch sử đúng thời điểm đóng Phase13, không mô tả trạng thái online hiện nay.
+
 # Phase13 — đóng gói và bàn giao đã kiểm chứng; online còn Blocked
 
 Đã có đủ **[20đầu ra bàn giao](docs/13-deployment-handover/README.md)**, Docker pinned Node/glibc standalone/non-root/read-only, runtime-only secrets/startup guards, Compose HTTPS edge và Render Blueprint. **Chưa deploy public**: người dùng xác nhận chưa có online hosting/Atlas account/config; Sites hiện kết nối chỉ HTTP Worker/no raw TCP cho backend Mongo/Node. Online URL=null, không dựng trang static thay backend hoặc tự đăng ký dịch vụ phí. [Các bước/tài khoản cần cung cấp](docs/13-deployment-handover/DEPLOYMENT_GUIDE.md).

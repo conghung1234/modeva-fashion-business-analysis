@@ -27,9 +27,11 @@ Các dấu <…> trong lệnh là tham số phải thay trước khi chạy, kh�
 
 ## Render Blueprint
 
-render.yaml đặt Docker/free, health/ready, autoDeployTrigger=off; không tạo tài nguyên chỉ bằng việc commit file. Chủ tài khoản chọn New Blueprint từ repo/branch, xác nhận plan và quyền. Điền MONGODB_URI/MONGODB_DB/adapter secrets, lấy origin do Render cấp rồi đặt APP_ORIGIN chính xác trước khi service được đánh dấu ready. SESSION_PASSWORD có generateValue, không ARG secret trong Dockerfile. Chuẩn bị DB ở bước restore trước khi rollout: readiness sẽ giữ503 nếu chưa có schema/receipt. Không chạy seed hoặc restore tự động mỗi lần container khởi động.
+Cập nhật2026-12-22: owner đã xác nhận Render Live + Atlas restore. Xem [auto deployment hiện hành](AUTODEPLOY.md); trạng thái Blocked ở metadata là baseline trước khi owner tạo tài khoản.
 
-Sau CI xanh của đúng source, deploy **đúng commit/image** đã review. Provider Free có thể không cung cấp shell/preDeploy đầy đủ; dùng workstation/operator được cấp quyền để restore bằng công cụ đã bàn giao. Auto deploy đang tắt nhằm tránh lặp restore hoặc đưa code chưa kiểm lên live. Nếu sau này bật after-checks-pass, yêu cầu cả job release đã thành công, không coi skipped/neutral là QA đã thực thi. [Render deploy semantics](https://render.com/docs/deploys).
+render.yaml đặt Docker/free, health/ready, autoDeployTrigger=commit; không tạo tài nguyên chỉ bằng việc commit file. Chủ tài khoản chọn New Blueprint từ repo/branch, xác nhận plan và quyền. Điền MONGODB_URI/MONGODB_DB/adapter secrets, lấy origin do Render cấp rồi đặt APP_ORIGIN chính xác trước khi service được đánh dấu ready. SESSION_PASSWORD có generateValue, không ARG secret trong Dockerfile. Chuẩn bị DB ở bước restore trước khi rollout: readiness sẽ giữ503 nếu chưa có schema/receipt. Không chạy seed hoặc restore tự động mỗi lần container khởi động.
+
+Sau CI xanh của đúng source, deploy **đúng commit/image** đã review. Provider Free có thể không cung cấp shell/preDeploy đầy đủ; dùng workstation/operator được cấp quyền để restore bằng công cụ đã bàn giao. Theo yêu cầu owner, On Commit tự triển khai mỗi push/merge vào main mà không chờ CI; kiểm thử trước push, CI tiếp tục chạy riêng. Restore chỉ thực hiện một lần có kiểm soát, không gắn vào startup/deploy. Nếu sau này chuyển checksPass, yêu cầu cả job release đã thành công, không coi skipped/neutral là QA đã thực thi. [Render deploy semantics](https://render.com/docs/deploys).
 
 ## Kiểm sau deploy và rollback
 
