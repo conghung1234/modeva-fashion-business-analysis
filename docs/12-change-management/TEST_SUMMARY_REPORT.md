@@ -6,13 +6,13 @@
 | Giai đoạn | Phase12 — Change Management regression |
 | Loại bằng chứng | Simulated; AI-assisted self-review, không reviewer nghiệp vụ độc lập |
 
-**Not Run** — đây là thiết kế kiểm thử; chưa có batch QA hiện hành. Không dùng kết quả Phase10 thay cho batch này.
+Nguồn thực thi: commit/base `b6f47323ce9446e35b7947730d4b3bae0efe0916`; [runtime](evidence/execution.json), [assertions chuẩn hóa](evidence/assertions.json), [receipt đầy đủ](../09-development/evidence/phase12/validation.json).
 
 | TC thiết kế | Có binding | Passed | Failed | Blocked | Not Run |
 |---|---|---|---|---|---|
-| 143 | 133 | 0 | 0 | 10 | 133 |
+| 143 | 133 | 133 | 0 | 10 | 0 |
 
-**Hard gate của phạm vi đã triển khai: Not Run.** No-Go: execution incomplete or failed.
+**Hard gate của phạm vi đã triển khai: Passed.** Conditional: implemented simulated web scope verified; full-scope/production No-Go.
 
 Phạm vi: hệ thống web MODEVA mô phỏng đã triển khai. Test liên quan một requirement/AC là ví dụ hỗ trợ được review, không tự chứng minh toàn bộ Given/When/Then hoặc nghiệm thu kinh doanh. Giữ 99 business +2 health so với112 API/120 AC là partial. Các ca thiếu producer/load/restore được Blocked có nguồn, không đổi thành Passed.
 

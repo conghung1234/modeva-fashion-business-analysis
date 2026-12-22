@@ -1,0 +1,4274 @@
+[
+  {
+    "file": "tests/accounts-browser/accounts.spec.ts",
+    "title": "Guest is redirected and unsafe/malformed requests are rejected before side effects",
+    "status": "Passed",
+    "durationMs": 614,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/accounts-e2e.json"
+  },
+  {
+    "file": "tests/accounts-browser/accounts.spec.ts",
+    "title": "registration is generic, has no automatic session, and the form works with keyboard",
+    "status": "Passed",
+    "durationMs": 584,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/accounts-e2e.json"
+  },
+  {
+    "file": "tests/accounts-browser/accounts.spec.ts",
+    "title": "Customer edits own contact and addresses; logout revokes captured session",
+    "status": "Passed",
+    "durationMs": 1133,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/accounts-e2e.json"
+  },
+  {
+    "file": "tests/accounts-browser/accounts.spec.ts",
+    "title": "all five authenticated roles enforce server routes; Guest remains without a role grant",
+    "status": "Passed",
+    "durationMs": 464,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/accounts-e2e.json"
+  },
+  {
+    "file": "tests/accounts-browser/accounts.spec.ts",
+    "title": "profile HTTP preconditions, duplicate intent replay, address validation and object isolation",
+    "status": "Passed",
+    "durationMs": 131,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/accounts-e2e.json"
+  },
+  {
+    "file": "tests/accounts-browser/accounts.spec.ts",
+    "title": "Sales sees only assigned contacts; reassignment revokes object access and replay",
+    "status": "Passed",
+    "durationMs": 1887,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/accounts-e2e.json"
+  },
+  {
+    "file": "tests/accounts-browser/accounts.spec.ts",
+    "title": "Admin creates locked staff, cannot activate missing identity, and cannot self-lock",
+    "status": "Passed",
+    "durationMs": 1358,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/accounts-e2e.json"
+  },
+  {
+    "file": "tests/accounts-browser/accounts.spec.ts",
+    "title": "grant editor changes a role and immediately revokes target's open session",
+    "status": "Passed",
+    "durationMs": 1393,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/accounts-e2e.json"
+  },
+  {
+    "file": "tests/accounts-browser/accounts.spec.ts",
+    "title": "durable login limits return 429 Retry-After without leaking unknown accounts",
+    "status": "Passed",
+    "durationMs": 616,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/accounts-e2e.json"
+  },
+  {
+    "file": "tests/accounts-browser/accounts.spec.ts",
+    "title": "responsive login, profile and workspace keep readable layouts and real screenshots",
+    "status": "Passed",
+    "durationMs": 2572,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/accounts-e2e.json"
+  },
+  {
+    "file": "tests/accounts-browser/catalogue.spec.ts",
+    "title": "catalogue public HTTP validates filters, binds opaque cursors and masks private fields",
+    "status": "Passed",
+    "durationMs": 50,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/accounts-e2e.json"
+  },
+  {
+    "file": "tests/accounts-browser/catalogue.spec.ts",
+    "title": "Guest searches and filters from the UI with persistent URL and honest empty state",
+    "status": "Passed",
+    "durationMs": 399,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/accounts-e2e.json"
+  },
+  {
+    "file": "tests/accounts-browser/catalogue.spec.ts",
+    "title": "detail selects only real SKU and rechecks availability without fake stock or cart",
+    "status": "Passed",
+    "durationMs": 566,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/accounts-e2e.json"
+  },
+  {
+    "file": "tests/accounts-browser/catalogue.spec.ts",
+    "title": "six-role catalogue routes and field projections are enforced on the server",
+    "status": "Passed",
+    "durationMs": 458,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/accounts-e2e.json"
+  },
+  {
+    "file": "tests/accounts-browser/catalogue.spec.ts",
+    "title": "catalogue writes reject CSRF, missing precondition and changed intent; operation lookup recovers",
+    "status": "Passed",
+    "durationMs": 174,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/accounts-e2e.json"
+  },
+  {
+    "file": "tests/accounts-browser/catalogue.spec.ts",
+    "title": "Manager creates a draft through the workspace and Warehouse submits a proposal",
+    "status": "Passed",
+    "durationMs": 2036,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/accounts-e2e.json"
+  },
+  {
+    "file": "tests/accounts-browser/catalogue.spec.ts",
+    "title": "Manager prepares SKU, media and size guide then publishes and archives through the UI",
+    "status": "Passed",
+    "durationMs": 3490,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/accounts-e2e.json"
+  },
+  {
+    "file": "tests/accounts-browser/catalogue.spec.ts",
+    "title": "catalogue, detail and Manager workspace render on mobile and desktop without overflow",
+    "status": "Passed",
+    "durationMs": 2101,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/accounts-e2e.json"
+  },
+  {
+    "file": "tests/accounts-browser/reporting.spec.ts",
+    "title": "reports enforce current six-role scope for summary and drilldown",
+    "status": "Passed",
+    "durationMs": 436,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/accounts-e2e.json"
+  },
+  {
+    "file": "tests/accounts-browser/reporting.spec.ts",
+    "title": "report filters reject unknown authority, duplicate, future and invalid cursor inputs",
+    "status": "Passed",
+    "durationMs": 95,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/accounts-e2e.json"
+  },
+  {
+    "file": "tests/accounts-browser/reporting.spec.ts",
+    "title": "all ten report modes expose coverage and typed values without fabricating missing data",
+    "status": "Passed",
+    "durationMs": 234,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/accounts-e2e.json"
+  },
+  {
+    "file": "tests/accounts-browser/reporting.spec.ts",
+    "title": "report UI preserves the selected identity and fits mobile and desktop",
+    "status": "Passed",
+    "durationMs": 1786,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/accounts-e2e.json"
+  },
+  {
+    "file": "tests/aftersales-browser/aftersales.spec.ts",
+    "title": "strict return/refund HTTP rejects force flags, wrong resource version, role and unowned source",
+    "status": "Passed",
+    "durationMs": 556,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/aftersales-e2e.json"
+  },
+  {
+    "file": "tests/aftersales-browser/aftersales.spec.ts",
+    "title": "owner return UI keeps a request separate, responsive and private",
+    "status": "Passed",
+    "durationMs": 2732,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/aftersales-e2e.json"
+  },
+  {
+    "file": "tests/aftersales-browser/aftersales.spec.ts",
+    "title": "Warehouse receives into H through real UI and Manager eligibility permits damaged return without refund",
+    "status": "Passed",
+    "durationMs": 5546,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/aftersales-e2e.json"
+  },
+  {
+    "file": "tests/aftersales-browser/aftersales.spec.ts",
+    "title": "maker/checker UI reserves P then resolves the original execution through sourced refund",
+    "status": "Passed",
+    "durationMs": 4755,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/aftersales-e2e.json"
+  },
+  {
+    "file": "tests/aftersales-browser/aftersales.spec.ts",
+    "title": "lost return response keeps machine-only intent even after all remaining qty was requested",
+    "status": "Passed",
+    "durationMs": 2307,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/aftersales-e2e.json"
+  },
+  {
+    "file": "tests/aftersales-browser/aftersales.spec.ts",
+    "title": "lost receipt apply response reloads and recovers without receiving twice",
+    "status": "Passed",
+    "durationMs": 3571,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/aftersales-e2e.json"
+  },
+  {
+    "file": "tests/aftersales-browser/aftersales.spec.ts",
+    "title": "lost approval response remains recoverable after the decision changes",
+    "status": "Passed",
+    "durationMs": 1824,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/aftersales-e2e.json"
+  },
+  {
+    "file": "tests/aftersales-browser/aftersales.spec.ts",
+    "title": "disabled browser storage prevents return dispatch",
+    "status": "Passed",
+    "durationMs": 1702,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/aftersales-e2e.json"
+  },
+  {
+    "file": "tests/aftersales-browser/aftersales.spec.ts",
+    "title": "refund mock ingress requires its own audience and forbids caller amount/result",
+    "status": "Passed",
+    "durationMs": 1091,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/aftersales-e2e.json"
+  },
+  {
+    "file": "tests/aftersales-browser/aftersales.spec.ts",
+    "title": "Manager cannot approve their own proposal and unrelated Sales cannot read its budget",
+    "status": "Passed",
+    "durationMs": 600,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/aftersales-e2e.json"
+  },
+  {
+    "file": "tests/aftersales-browser/aftersales.spec.ts",
+    "title": "Shipping failure does not become Returned or restore stock through a carrier callback",
+    "status": "Passed",
+    "durationMs": 410,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/aftersales-e2e.json"
+  },
+  {
+    "file": "tests/aftersales-browser/aftersales.spec.ts",
+    "title": "work queue is scoped and responsive",
+    "status": "Passed",
+    "durationMs": 1280,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/aftersales-e2e.json"
+  },
+  {
+    "file": "tests/cancellations-browser/cancellations.spec.ts",
+    "title": "strict HTTP uses order/root/promotion versions and current roles without force flags",
+    "status": "Passed",
+    "durationMs": 272,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/cancellations-e2e.json"
+  },
+  {
+    "file": "tests/cancellations-browser/cancellations.spec.ts",
+    "title": "owner request UI and C assessment release R only; desktop and mobile remain usable",
+    "status": "Passed",
+    "durationMs": 3128,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/cancellations-e2e.json"
+  },
+  {
+    "file": "tests/cancellations-browser/cancellations.spec.ts",
+    "title": "lost request response keeps codes-only original intent across reload",
+    "status": "Passed",
+    "durationMs": 1262,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/cancellations-e2e.json"
+  },
+  {
+    "file": "tests/cancellations-browser/cancellations.spec.ts",
+    "title": "lost assessment response recovers original source refs without a second release",
+    "status": "Passed",
+    "durationMs": 1361,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/cancellations-e2e.json"
+  },
+  {
+    "file": "tests/cancellations-browser/cancellations.spec.ts",
+    "title": "disabled storage prevents a cancellation request dispatch",
+    "status": "Passed",
+    "durationMs": 662,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/cancellations-e2e.json"
+  },
+  {
+    "file": "tests/cancellations-browser/cancellations.spec.ts",
+    "title": "stop callback requires independent audience and durable intent; ACK cannot cancel",
+    "status": "Passed",
+    "durationMs": 1061,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/cancellations-e2e.json"
+  },
+  {
+    "file": "tests/cancellations-browser/cancellations.spec.ts",
+    "title": "paid cancellation retains captured money and a visible separate liability",
+    "status": "Passed",
+    "durationMs": 860,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/cancellations-e2e.json"
+  },
+  {
+    "file": "tests/cancellations-browser/cancellations.spec.ts",
+    "title": "Manager restores an unpaid coupon once while Sales has no restore control",
+    "status": "Passed",
+    "durationMs": 1936,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/cancellations-e2e.json"
+  },
+  {
+    "file": "tests/cancellations-browser/cancellations.spec.ts",
+    "title": "Shipping stop evidence does not reverse issued stock or force Cancelled",
+    "status": "Passed",
+    "durationMs": 410,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/cancellations-e2e.json"
+  },
+  {
+    "file": "tests/cancellations-browser/cancellations.spec.ts",
+    "title": "queue and operation lookup remain scoped after assignment changes",
+    "status": "Passed",
+    "durationMs": 1214,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/cancellations-e2e.json"
+  },
+  {
+    "file": "tests/cart-browser/cart.spec.ts",
+    "title": "Guest cart cookie is scoped and private; unsafe, malformed and mass-assignment requests have no effects",
+    "status": "Passed",
+    "durationMs": 54,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/cart-e2e.json"
+  },
+  {
+    "file": "tests/cart-browser/cart.spec.ts",
+    "title": "six-role server scope permits Customer/Guest and denies staff even with a valid Guest cookie",
+    "status": "Passed",
+    "durationMs": 205,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/cart-e2e.json"
+  },
+  {
+    "file": "tests/cart-browser/cart.spec.ts",
+    "title": "line edits enforce versions, exact intent, boundaries and atomic concurrent replacement",
+    "status": "Passed",
+    "durationMs": 100,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/cart-e2e.json"
+  },
+  {
+    "file": "tests/cart-browser/cart.spec.ts",
+    "title": "quote HTTP returns exact immutable DTO and a scoped recovery operation without stock or quota holds",
+    "status": "Passed",
+    "durationMs": 103,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/cart-e2e.json"
+  },
+  {
+    "file": "tests/cart-browser/cart.spec.ts",
+    "title": "unknown stock prevents a quote while preserving the draft; invalid source lines cannot partially replace it",
+    "status": "Passed",
+    "durationMs": 82,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/cart-e2e.json"
+  },
+  {
+    "file": "tests/cart-browser/cart.spec.ts",
+    "title": "actual UI adds the selected SKU, saves quantity/coupon and previews delivery totals",
+    "status": "Passed",
+    "durationMs": 2241,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/cart-e2e.json"
+  },
+  {
+    "file": "tests/cart-browser/cart.spec.ts",
+    "title": "invalid coupon is explicit in the UI, removal re-quotes and draft line deletion persists",
+    "status": "Passed",
+    "durationMs": 2238,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/cart-e2e.json"
+  },
+  {
+    "file": "tests/cart-browser/cart.spec.ts",
+    "title": "Customer login and reload preserve its own cart and leave the Guest cart separate",
+    "status": "Passed",
+    "durationMs": 1601,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/cart-e2e.json"
+  },
+  {
+    "file": "tests/cart-browser/cart.spec.ts",
+    "title": "DB expiry overrides a still-present Guest cookie before lookup or same-key replay",
+    "status": "Passed",
+    "durationMs": 59,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/cart-e2e.json"
+  },
+  {
+    "file": "tests/cart-browser/cart.spec.ts",
+    "title": "the UI marks a quote expired after five minutes and never presents it as a reservation",
+    "status": "Passed",
+    "durationMs": 1228,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/cart-e2e.json"
+  },
+  {
+    "file": "tests/cart-browser/cart.spec.ts",
+    "title": "a lost quote response retries the original key once and recovers without another quote operation",
+    "status": "Passed",
+    "durationMs": 1399,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/cart-e2e.json"
+  },
+  {
+    "file": "tests/cart-browser/cart.spec.ts",
+    "title": "cart and quote render without errors or horizontal page overflow at 320/390/768/1440",
+    "status": "Passed",
+    "durationMs": 1449,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/cart-e2e.json"
+  },
+  {
+    "file": "tests/cart-browser/cart.spec.ts",
+    "title": "saved addresses require explicit selection and copy only editable delivery fields without profile writes",
+    "status": "Passed",
+    "durationMs": 1108,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/cart-e2e.json"
+  },
+  {
+    "file": "tests/cart-browser/cart.spec.ts",
+    "title": "changing a saved address invalidates quote and consent while missing phone blocks a new preview",
+    "status": "Passed",
+    "durationMs": 720,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/cart-e2e.json"
+  },
+  {
+    "file": "tests/cart-browser/cart.spec.ts",
+    "title": "address-book empty and unavailable states preserve manual delivery and discard stale saved choices",
+    "status": "Passed",
+    "durationMs": 1034,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/cart-e2e.json"
+  },
+  {
+    "file": "tests/cart-browser/cart.spec.ts",
+    "title": "expired account sessions cannot reload saved addresses or quote an old visible delivery copy",
+    "status": "Passed",
+    "durationMs": 535,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/cart-e2e.json"
+  },
+  {
+    "file": "tests/cart-browser/cart.spec.ts",
+    "title": "Guest delivery stays manual and never requests a customer address book",
+    "status": "Passed",
+    "durationMs": 2149,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/cart-e2e.json"
+  },
+  {
+    "file": "tests/checkout-browser/checkout.spec.ts",
+    "title": "checkout rejects unsafe, duplicate-query/JSON, missing consent and client outcome/price overrides",
+    "status": "Passed",
+    "durationMs": 136,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/checkout-e2e.json"
+  },
+  {
+    "file": "tests/checkout-browser/checkout.spec.ts",
+    "title": "Guest checkout returns exact operation DTO, separate private order cookie and atomic Pending effects",
+    "status": "Passed",
+    "durationMs": 155,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/checkout-e2e.json"
+  },
+  {
+    "file": "tests/checkout-browser/checkout.spec.ts",
+    "title": "cart proof cannot read order PII; order proof cannot read carts; six-role object scope is enforced",
+    "status": "Passed",
+    "durationMs": 368,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/checkout-e2e.json"
+  },
+  {
+    "file": "tests/checkout-browser/checkout.spec.ts",
+    "title": "expired/stale quotes and POS-only cash fail without creating orders or holds",
+    "status": "Passed",
+    "durationMs": 180,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/checkout-e2e.json"
+  },
+  {
+    "file": "tests/checkout-browser/checkout.spec.ts",
+    "title": "same-key recovery survives closed cart; changed payload and concurrent new keys cannot make duplicate orders",
+    "status": "Passed",
+    "durationMs": 237,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/checkout-e2e.json"
+  },
+  {
+    "file": "tests/checkout-browser/checkout.spec.ts",
+    "title": "two Guest checkouts racing for the last SKU get one Pending order and no oversell",
+    "status": "Passed",
+    "durationMs": 193,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/checkout-e2e.json"
+  },
+  {
+    "file": "tests/checkout-browser/checkout.spec.ts",
+    "title": "actual UI requires explicit consent to reviewed address/totals and opens a truthful Pending receipt",
+    "status": "Passed",
+    "durationMs": 2056,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/checkout-e2e.json"
+  },
+  {
+    "file": "tests/checkout-browser/checkout.spec.ts",
+    "title": "lost checkout response locks the draft and recovers after reload using the same durable key once",
+    "status": "Passed",
+    "durationMs": 732,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/checkout-e2e.json"
+  },
+  {
+    "file": "tests/checkout-browser/checkout.spec.ts",
+    "title": "a no-effect transport failure with an expired quote unlocks only after same-intent resolution and requires consent again",
+    "status": "Passed",
+    "durationMs": 616,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/checkout-e2e.json"
+  },
+  {
+    "file": "tests/checkout-browser/checkout.spec.ts",
+    "title": "Customer checkout creates account-owned history without a Guest order cookie or login merge",
+    "status": "Passed",
+    "durationMs": 915,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/checkout-e2e.json"
+  },
+  {
+    "file": "tests/checkout-browser/checkout.spec.ts",
+    "title": "DB expiry denies a still-present order cookie for detail, history and order-purpose operation lookup",
+    "status": "Passed",
+    "durationMs": 143,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/checkout-e2e.json"
+  },
+  {
+    "file": "tests/checkout-browser/checkout.spec.ts",
+    "title": "owned history cursors bind the proof and reject unknown/duplicate filters while skipping expired orders",
+    "status": "Passed",
+    "durationMs": 379,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/checkout-e2e.json"
+  },
+  {
+    "file": "tests/checkout-browser/checkout.spec.ts",
+    "title": "GET after a hold deadline displays review work without releasing R/quota or changing Pending",
+    "status": "Passed",
+    "durationMs": 623,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/checkout-e2e.json"
+  },
+  {
+    "file": "tests/checkout-browser/checkout.spec.ts",
+    "title": "checkout consent and Pending detail stay usable at 320/390/768/1440 without page overflow",
+    "status": "Passed",
+    "durationMs": 1096,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/checkout-e2e.json"
+  },
+  {
+    "file": "tests/checkout-browser/checkout.spec.ts",
+    "title": "checkout preserves the selected delivery snapshot when the address book changes before and after ordering",
+    "status": "Passed",
+    "durationMs": 996,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/checkout-e2e.json"
+  },
+  {
+    "file": "tests/inventory-browser/inventory.spec.ts",
+    "title": "six-role inventory access and wrong-kind/unsafe commands are checked on the server",
+    "status": "Passed",
+    "durationMs": 676,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/inventory-e2e.json"
+  },
+  {
+    "file": "tests/inventory-browser/inventory.spec.ts",
+    "title": "HTTP count captures book, retains observations and rejects stale, future and repeated-input conflicts",
+    "status": "Passed",
+    "durationMs": 217,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/inventory-e2e.json"
+  },
+  {
+    "file": "tests/inventory-browser/inventory.spec.ts",
+    "title": "only an independent approver approves and only the assigned person may apply",
+    "status": "Passed",
+    "durationMs": 124,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/inventory-e2e.json"
+  },
+  {
+    "file": "tests/inventory-browser/inventory.spec.ts",
+    "title": "known drift requires reapproval, preserves delta-1 and applies one journal on replay",
+    "status": "Passed",
+    "durationMs": 195,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/inventory-e2e.json"
+  },
+  {
+    "file": "tests/inventory-browser/inventory.spec.ts",
+    "title": "Warehouse to Manager to assigned Warehouse completes the actual UI workflow",
+    "status": "Passed",
+    "durationMs": 4702,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/inventory-e2e.json"
+  },
+  {
+    "file": "tests/inventory-browser/inventory.spec.ts",
+    "title": "a second account sharing the requester person is denied approval without effects",
+    "status": "Passed",
+    "durationMs": 175,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/inventory-e2e.json"
+  },
+  {
+    "file": "tests/inventory-browser/inventory.spec.ts",
+    "title": "unknown timing/baseline blocks reconciliation instead of forcing observed totals",
+    "status": "Passed",
+    "durationMs": 150,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/inventory-e2e.json"
+  },
+  {
+    "file": "tests/inventory-browser/inventory.spec.ts",
+    "title": "inventory controls retain the MODEVA layout at 320/390/768/1440 with real screenshots",
+    "status": "Passed",
+    "durationMs": 2249,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/inventory-e2e.json"
+  },
+  {
+    "file": "tests/payments-browser/payments.spec.ts",
+    "title": "strict start API rejects CSRF/query/JSON/mass assignment and missing/stale order version",
+    "status": "Passed",
+    "durationMs": 208,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/payments-e2e.json"
+  },
+  {
+    "file": "tests/payments-browser/payments.spec.ts",
+    "title": "success uses scoped DTO and target ETag, leaves Pending and stock unchanged, and replays stale version safely",
+    "status": "Passed",
+    "durationMs": 210,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/payments-e2e.json"
+  },
+  {
+    "file": "tests/payments-browser/payments.spec.ts",
+    "title": "requires order proof/current role; other owner, cart-only, all staff and stale account cannot read/replay",
+    "status": "Passed",
+    "durationMs": 481,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/payments-e2e.json"
+  },
+  {
+    "file": "tests/payments-browser/payments.spec.ts",
+    "title": "concurrent different keys against one due produce one payment/capture",
+    "status": "Passed",
+    "durationMs": 157,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/payments-e2e.json"
+  },
+  {
+    "file": "tests/payments-browser/payments.spec.ts",
+    "title": "definitive no-effect allows retry only after fetching current order; COD is not converted to online",
+    "status": "Passed",
+    "durationMs": 324,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/payments-e2e.json"
+  },
+  {
+    "file": "tests/payments-browser/payments.spec.ts",
+    "title": "unknown is 202 with intent refs, read-only GET and changed key cannot retry as a new capture",
+    "status": "Passed",
+    "durationMs": 183,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/payments-e2e.json"
+  },
+  {
+    "file": "tests/payments-browser/payments.spec.ts",
+    "title": "trusted ingress rejects cookie-only/wrong audience/unknown fixture/caller amount and deduplicates semantic source",
+    "status": "Passed",
+    "durationMs": 221,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/payments-e2e.json"
+  },
+  {
+    "file": "tests/payments-browser/payments.spec.ts",
+    "title": "late capture after changed order records reconciliation without resurrection or stock/refund effects",
+    "status": "Passed",
+    "durationMs": 200,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/payments-e2e.json"
+  },
+  {
+    "file": "tests/payments-browser/payments.spec.ts",
+    "title": "UI success and payment panel are responsive, use immutable order total and no browser adapter secret",
+    "status": "Passed",
+    "durationMs": 1537,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/payments-e2e.json"
+  },
+  {
+    "file": "tests/payments-browser/payments.spec.ts",
+    "title": "UI lost response after server commit recovers same key across reload with one capture",
+    "status": "Passed",
+    "durationMs": 886,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/payments-e2e.json"
+  },
+  {
+    "file": "tests/payments-browser/payments.spec.ts",
+    "title": "UI lost request before dispatch preserves same hint across reload then succeeds",
+    "status": "Passed",
+    "durationMs": 903,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/payments-e2e.json"
+  },
+  {
+    "file": "tests/payments-browser/payments.spec.ts",
+    "title": "UI unknown retains same intent and hides new scenario/payment even after reload",
+    "status": "Passed",
+    "durationMs": 1726,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/payments-e2e.json"
+  },
+  {
+    "file": "tests/payments-browser/payments.spec.ts",
+    "title": "UI LATE explicitly looks up same intent and shows known posting after second POST",
+    "status": "Passed",
+    "durationMs": 1170,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/payments-e2e.json"
+  },
+  {
+    "file": "tests/payments-browser/payments.spec.ts",
+    "title": "UI definitive fail unlocks a new attempt, while disabled storage prevents dispatch",
+    "status": "Passed",
+    "durationMs": 1705,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/payments-e2e.json"
+  },
+  {
+    "file": "tests/stock-browser/stock.spec.ts",
+    "title": "Guest and six-role stock routes enforce current server scope and receipt kind",
+    "status": "Passed",
+    "durationMs": 151,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/stock-e2e.json"
+  },
+  {
+    "file": "tests/stock-browser/stock.spec.ts",
+    "title": "HTTP keeps unknown balances, binds cursors and rejects duplicate queries or direct-set",
+    "status": "Passed",
+    "durationMs": 38,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/stock-e2e.json"
+  },
+  {
+    "file": "tests/stock-browser/stock.spec.ts",
+    "title": "receipt HTTP validates CSRF/preconditions, replay and physical evidence without partial effects",
+    "status": "Passed",
+    "durationMs": 153,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/stock-e2e.json"
+  },
+  {
+    "file": "tests/stock-browser/stock.spec.ts",
+    "title": "Warehouse creates, counts and accepts a sourced receipt through the UI",
+    "status": "Passed",
+    "durationMs": 2024,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/stock-e2e.json"
+  },
+  {
+    "file": "tests/stock-browser/stock.spec.ts",
+    "title": "held inspection moves only remaining source H to Q and updates public availability",
+    "status": "Passed",
+    "durationMs": 67,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/stock-e2e.json"
+  },
+  {
+    "file": "tests/stock-browser/stock.spec.ts",
+    "title": "Sales assignment exposes availability only and revocation removes the object immediately",
+    "status": "Passed",
+    "durationMs": 476,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/stock-e2e.json"
+  },
+  {
+    "file": "tests/stock-browser/stock.spec.ts",
+    "title": "unknown expected source remains pending and multi-line physical evidence cannot be applied as totals",
+    "status": "Passed",
+    "durationMs": 48,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/stock-e2e.json"
+  },
+  {
+    "file": "tests/stock-browser/stock.spec.ts",
+    "title": "stockroom and sourced ledger stay readable on mobile/tablet/desktop with runtime screenshots",
+    "status": "Passed",
+    "durationMs": 2503,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/stock-e2e.json"
+  },
+  {
+    "file": "tests/cod-browser/cod.spec.ts",
+    "title": "COD HTTP enforces origin, exact contract and current delegated authority",
+    "status": "Passed",
+    "durationMs": 526,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/cod-e2e.json"
+  },
+  {
+    "file": "tests/cod-browser/cod.spec.ts",
+    "title": "real UI records collection and shop net separately with responsive evidence",
+    "status": "Passed",
+    "durationMs": 5283,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/cod-e2e.json"
+  },
+  {
+    "file": "tests/cod-browser/cod.spec.ts",
+    "title": "unknown source stays nullable and known annotation outcome does not create a retry loop",
+    "status": "Passed",
+    "durationMs": 2240,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/cod-e2e.json"
+  },
+  {
+    "file": "tests/cod-browser/cod.spec.ts",
+    "title": "lost reconciliation response survives reload with the original IDs and one posting",
+    "status": "Passed",
+    "durationMs": 1828,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/cod-e2e.json"
+  },
+  {
+    "file": "tests/cod-browser/cod.spec.ts",
+    "title": "disabled storage prevents evidence dispatch and leaves the financial obligation pending",
+    "status": "Passed",
+    "durationMs": 994,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/cod-e2e.json"
+  },
+  {
+    "file": "tests/cod-browser/cod.spec.ts",
+    "title": "revocation after render rejects the write and retains the original recovery hint",
+    "status": "Passed",
+    "durationMs": 1257,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/cod-e2e.json"
+  },
+  {
+    "file": "tests/cod-browser/cod.spec.ts",
+    "title": "asOf source read is private, read-only and binds cursor to operation, scope and cutoff",
+    "status": "Passed",
+    "durationMs": 1684,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/cod-e2e.json"
+  },
+  {
+    "file": "tests/cod-browser/cod.spec.ts",
+    "title": "HTTP duplicate keys and competing commands preserve the source/economic posting identity",
+    "status": "Passed",
+    "durationMs": 432,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/cod-e2e.json"
+  },
+  {
+    "file": "tests/cod-browser/cod.spec.ts",
+    "title": "owner sees sourced COD payment progress without staff ledger or evidence authority",
+    "status": "Passed",
+    "durationMs": 1116,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/cod-e2e.json"
+  },
+  {
+    "file": "tests/completion-browser/completion.spec.ts",
+    "title": "completion HTTP rejects unsafe input, missing version, foreign origin and non-action roles",
+    "status": "Passed",
+    "durationMs": 1082,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/completion-e2e.json"
+  },
+  {
+    "file": "tests/completion-browser/completion.spec.ts",
+    "title": "sourced Delivered recognizes unpaid COD, then complete UI waits for actual settlement",
+    "status": "Passed",
+    "durationMs": 3105,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/completion-e2e.json"
+  },
+  {
+    "file": "tests/completion-browser/completion.spec.ts",
+    "title": "paid pickup uses T12 recognition and Manager T05 without a carrier delivery callback",
+    "status": "Passed",
+    "durationMs": 431,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/completion-e2e.json"
+  },
+  {
+    "file": "tests/completion-browser/completion.spec.ts",
+    "title": "lost completion response preserves codes-only intent and recovers one T05 after reload",
+    "status": "Passed",
+    "durationMs": 1809,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/completion-e2e.json"
+  },
+  {
+    "file": "tests/completion-browser/completion.spec.ts",
+    "title": "disabled browser storage prevents completion dispatch",
+    "status": "Passed",
+    "durationMs": 1132,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/completion-e2e.json"
+  },
+  {
+    "file": "tests/completion-browser/completion.spec.ts",
+    "title": "revocation after render prevents completion and retains the original hint",
+    "status": "Passed",
+    "durationMs": 1171,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/completion-e2e.json"
+  },
+  {
+    "file": "tests/completion-browser/completion.spec.ts",
+    "title": "new contradictory source invalidates rendered version and an open claim blocks T05",
+    "status": "Passed",
+    "durationMs": 1763,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/completion-e2e.json"
+  },
+  {
+    "file": "tests/completion-browser/completion.spec.ts",
+    "title": "concurrent keys apply one completion; replay uses saved DTO without an obsolete resource ETag",
+    "status": "Passed",
+    "durationMs": 1314,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/completion-e2e.json"
+  },
+  {
+    "file": "tests/completion-browser/completion.spec.ts",
+    "title": "owner sees Completed while a later delivery claim remains possible and separate",
+    "status": "Passed",
+    "durationMs": 1317,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/completion-e2e.json"
+  },
+  {
+    "file": "tests/delivery-browser/delivery.spec.ts",
+    "title": "carrier ingress requires separate bearer/audience and strict source fixture, never staff cookie or client state",
+    "status": "Passed",
+    "durationMs": 431,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/delivery-e2e.json"
+  },
+  {
+    "file": "tests/delivery-browser/delivery.spec.ts",
+    "title": "real own order UI shows sourced Delivered and COD outstanding on desktop and mobile",
+    "status": "Passed",
+    "durationMs": 1331,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/delivery-e2e.json"
+  },
+  {
+    "file": "tests/delivery-browser/delivery.spec.ts",
+    "title": "unknown, missing time, failure and late callbacks preserve separate review without stock or state regression",
+    "status": "Passed",
+    "durationMs": 1102,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/delivery-e2e.json"
+  },
+  {
+    "file": "tests/delivery-browser/delivery.spec.ts",
+    "title": "same effect aliases and concurrent transports append exactly one T04, reject same-ID changed payload",
+    "status": "Passed",
+    "durationMs": 509,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/delivery-e2e.json"
+  },
+  {
+    "file": "tests/delivery-browser/delivery.spec.ts",
+    "title": "customer claim before source remains visible beside carrier truth, without rewriting source or money",
+    "status": "Passed",
+    "durationMs": 2140,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/delivery-e2e.json"
+  },
+  {
+    "file": "tests/delivery-browser/delivery.spec.ts",
+    "title": "lost dispute response replays same hint after reload and creates one case without PII in storage",
+    "status": "Passed",
+    "durationMs": 1027,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/delivery-e2e.json"
+  },
+  {
+    "file": "tests/delivery-browser/delivery.spec.ts",
+    "title": "dispute HTTP enforces ownership, staff purpose, strict JSON and current order version",
+    "status": "Passed",
+    "durationMs": 373,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/delivery-e2e.json"
+  },
+  {
+    "file": "tests/delivery-browser/delivery.spec.ts",
+    "title": "disabled storage prevents dispute dispatch",
+    "status": "Passed",
+    "durationMs": 506,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/delivery-e2e.json"
+  },
+  {
+    "file": "tests/disputes-browser/disputes.spec.ts",
+    "title": "strict work HTTP requires origin/version/evidence and rejects client authority or arbitrary state",
+    "status": "Passed",
+    "durationMs": 627,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/disputes-e2e.json"
+  },
+  {
+    "file": "tests/disputes-browser/disputes.spec.ts",
+    "title": "real workspace records investigation and delegated conclusion, publishes only public result",
+    "status": "Passed",
+    "durationMs": 3421,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/disputes-e2e.json"
+  },
+  {
+    "file": "tests/disputes-browser/disputes.spec.ts",
+    "title": "conditional conclusion is separately delegated and current proof/codes are rechecked",
+    "status": "Passed",
+    "durationMs": 467,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/disputes-e2e.json"
+  },
+  {
+    "file": "tests/disputes-browser/disputes.spec.ts",
+    "title": "new carrier evidence invalidates stale conclusion and requires a new investigation",
+    "status": "Passed",
+    "durationMs": 662,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/disputes-e2e.json"
+  },
+  {
+    "file": "tests/disputes-browser/disputes.spec.ts",
+    "title": "new material source reopens a concluded case and preserves the old public conclusion and history",
+    "status": "Passed",
+    "durationMs": 1212,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/disputes-e2e.json"
+  },
+  {
+    "file": "tests/disputes-browser/disputes.spec.ts",
+    "title": "lost conclusion response persists only refs/codes and recovers the original result after reload",
+    "status": "Passed",
+    "durationMs": 1633,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/disputes-e2e.json"
+  },
+  {
+    "file": "tests/disputes-browser/disputes.spec.ts",
+    "title": "disabled browser storage prevents investigation dispatch",
+    "status": "Passed",
+    "durationMs": 968,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/disputes-e2e.json"
+  },
+  {
+    "file": "tests/disputes-browser/disputes.spec.ts",
+    "title": "case work queue and cursors are scoped; operation lookup rechecks the original action",
+    "status": "Passed",
+    "durationMs": 1160,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/disputes-e2e.json"
+  },
+  {
+    "file": "tests/fulfillment-browser/fulfillment.spec.ts",
+    "title": "physical HTTP rejects cross-site, unknown fields, missing version and fabricated receipt",
+    "status": "Passed",
+    "durationMs": 421,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/fulfillment-e2e.json"
+  },
+  {
+    "file": "tests/fulfillment-browser/fulfillment.spec.ts",
+    "title": "actual responsive UI packs then sources T03 without COD collection",
+    "status": "Passed",
+    "durationMs": 2693,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/fulfillment-e2e.json"
+  },
+  {
+    "file": "tests/fulfillment-browser/fulfillment.spec.ts",
+    "title": "Warehouse packing mode is assigned and excludes PII and money",
+    "status": "Passed",
+    "durationMs": 344,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/fulfillment-e2e.json"
+  },
+  {
+    "file": "tests/fulfillment-browser/fulfillment.spec.ts",
+    "title": "may-have-left stays Processing and preserves stock until same verified source resolves",
+    "status": "Passed",
+    "durationMs": 1003,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/fulfillment-e2e.json"
+  },
+  {
+    "file": "tests/fulfillment-browser/fulfillment.spec.ts",
+    "title": "physical response loss survives reload with same key and exactly one issue",
+    "status": "Passed",
+    "durationMs": 3571,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/fulfillment-e2e.json"
+  },
+  {
+    "file": "tests/fulfillment-browser/fulfillment.spec.ts",
+    "title": "disabled storage prevents packing dispatch",
+    "status": "Passed",
+    "durationMs": 759,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/fulfillment-e2e.json"
+  },
+  {
+    "file": "tests/fulfillment-browser/fulfillment.spec.ts",
+    "title": "physical keys race with strict replay and operation lookup",
+    "status": "Passed",
+    "durationMs": 369,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/fulfillment-e2e.json"
+  },
+  {
+    "file": "tests/fulfillment-browser/fulfillment.spec.ts",
+    "title": "paid pickup applies T12 directly without carrier shipping",
+    "status": "Passed",
+    "durationMs": 401,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/fulfillment-e2e.json"
+  },
+  {
+    "file": "tests/orders-browser/orders.spec.ts",
+    "title": "strict HTTP guards reject unsafe JSON, source flags and missing/stale versions",
+    "status": "Passed",
+    "durationMs": 231,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/orders-e2e.json"
+  },
+  {
+    "file": "tests/orders-browser/orders.spec.ts",
+    "title": "six-role object purpose separates own orders and staff work, without raw proof/source fields",
+    "status": "Passed",
+    "durationMs": 225,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/orders-e2e.json"
+  },
+  {
+    "file": "tests/orders-browser/orders.spec.ts",
+    "title": "queue/request DTOs and opaque cursors remain scoped and reject unknown or duplicate filters",
+    "status": "Passed",
+    "durationMs": 290,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/orders-e2e.json"
+  },
+  {
+    "file": "tests/orders-browser/orders.spec.ts",
+    "title": "handoff changes both links and immediately revokes former Sales scope",
+    "status": "Passed",
+    "durationMs": 210,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/orders-e2e.json"
+  },
+  {
+    "file": "tests/orders-browser/orders.spec.ts",
+    "title": "same-key replay and concurrent keys cannot append duplicate T01/T02 or issue stock/money",
+    "status": "Passed",
+    "durationMs": 280,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/orders-e2e.json"
+  },
+  {
+    "file": "tests/orders-browser/orders.spec.ts",
+    "title": "online unknown blocks T01; same late intent recovery enables it only after posting",
+    "status": "Passed",
+    "durationMs": 277,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/orders-e2e.json"
+  },
+  {
+    "file": "tests/orders-browser/orders.spec.ts",
+    "title": "UI chooses receiver, confirms and accepts preparation with truthful owner timeline",
+    "status": "Passed",
+    "durationMs": 3838,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/orders-e2e.json"
+  },
+  {
+    "file": "tests/orders-browser/orders.spec.ts",
+    "title": "UI unresolved online source shows a real guard failure without creating T01",
+    "status": "Passed",
+    "durationMs": 1462,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/orders-e2e.json"
+  },
+  {
+    "file": "tests/orders-browser/orders.spec.ts",
+    "title": "UI lost confirmation response recovers original intent after reload exactly once",
+    "status": "Passed",
+    "durationMs": 1691,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/orders-e2e.json"
+  },
+  {
+    "file": "tests/orders-browser/orders.spec.ts",
+    "title": "UI lost handoff request retains only non-secret choices and recovers after reload",
+    "status": "Passed",
+    "durationMs": 1343,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/orders-e2e.json"
+  },
+  {
+    "file": "tests/orders-browser/orders.spec.ts",
+    "title": "disabled browser storage prevents business dispatch",
+    "status": "Passed",
+    "durationMs": 1328,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/orders-e2e.json"
+  },
+  {
+    "file": "tests/orders-browser/orders.spec.ts",
+    "title": "actual queue/detail layouts remain usable at 320/390/768/1440 without overflow",
+    "status": "Passed",
+    "durationMs": 1488,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/orders-e2e.json"
+  },
+  {
+    "file": "tests/showcase-browser/showcase.spec.ts",
+    "title": "the seeded public catalogue paginates 160 unique products and eleven categories from Mongo",
+    "status": "Passed",
+    "durationMs": 687,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/showcase-e2e.json"
+  },
+  {
+    "file": "tests/showcase-browser/showcase.spec.ts",
+    "title": "new colours and variants are real catalogue data with unknown stock rather than fabricated availability",
+    "status": "Passed",
+    "durationMs": 887,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/showcase-e2e.json"
+  },
+  {
+    "file": "tests/showcase-browser/showcase.spec.ts",
+    "title": "all five staff and a generated customer can sign in while report rights stay separate",
+    "status": "Passed",
+    "durationMs": 480,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/showcase-e2e.json"
+  },
+  {
+    "file": "tests/showcase-browser/showcase.spec.ts",
+    "title": "catalogue atlases and lower-row denim render in the selected responsive identity",
+    "status": "Passed",
+    "durationMs": 10976,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/showcase-e2e.json"
+  },
+  {
+    "file": "tests/showcase-browser/showcase.spec.ts",
+    "title": "Nam and Nu select the matching collection without changing featured products or hero portraits",
+    "status": "Passed",
+    "durationMs": 14833,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/showcase-e2e.json"
+  },
+  {
+    "file": "tests/showcase-browser/showcase.spec.ts",
+    "title": "ten original costumes are connected onesies with real variants and shared collection membership",
+    "status": "Passed",
+    "durationMs": 3737,
+    "reason": "Single expected passing Playwright attempt",
+    "report": "test-results/showcase-e2e.json"
+  },
+  {
+    "file": "tests/integration/accounts.test.ts",
+    "title": "bootstraps five accounts, never a Guest account, and repeats without resetting edits",
+    "status": "Passed",
+    "durationMs": 271.63199699999996,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/accounts.test.ts",
+    "title": "registers only Customer with an unverified new profile and generic duplicate behavior",
+    "status": "Passed",
+    "durationMs": 182.86123999999995,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/accounts.test.ts",
+    "title": "rejects unknown and locked accounts generically",
+    "status": "Passed",
+    "durationMs": 107.04549099999986,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/accounts.test.ts",
+    "title": "keeps Admin technical, and denies staff/Customer cross-role access",
+    "status": "Passed",
+    "durationMs": 9.993391999999858,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/accounts.test.ts",
+    "title": "updates own contact atomically; replays old result, rejects changed input/stale version",
+    "status": "Passed",
+    "durationMs": 41.366963999999825,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/accounts.test.ts",
+    "title": "saves addresses without modifying order snapshots or linking identities",
+    "status": "Passed",
+    "durationMs": 12.237827000000152,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/accounts.test.ts",
+    "title": "limits customer contact to currently assigned work; reassignment removes access",
+    "status": "Passed",
+    "durationMs": 16.144225000000006,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/accounts.test.ts",
+    "title": "creates an unverified customer only from the actor's assigned pending request",
+    "status": "Passed",
+    "durationMs": 29.083007999999836,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/accounts.test.ts",
+    "title": "creates staff locked with no credential/grant; refuses activation without bootstrap",
+    "status": "Passed",
+    "durationMs": 13.936351000000059,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/accounts.test.ts",
+    "title": "denies self/same-person permission changes, forbidden grants and empty scope",
+    "status": "Passed",
+    "durationMs": 15.722311999999874,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/accounts.test.ts",
+    "title": "locks staff and immediately invalidates their prior session and any replay",
+    "status": "Passed",
+    "durationMs": 16.630476000000044,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/accounts.test.ts",
+    "title": "replaces grants, records before/after and invalidates sessions using authVersion",
+    "status": "Passed",
+    "durationMs": 11.717349999999897,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/accounts.test.ts",
+    "title": "revokes logout server-side; a captured old cookie ref cannot authenticate",
+    "status": "Passed",
+    "durationMs": 6.139736999999968,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/accounts.test.ts",
+    "title": "rejects expired sessions and changed authorization versions",
+    "status": "Passed",
+    "durationMs": 3.33887199999981,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/accounts.test.ts",
+    "title": "serializes concurrent durable throttle attempts and logs no raw identity/network",
+    "status": "Passed",
+    "durationMs": 99.20426499999985,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/accounts.test.ts",
+    "title": "prunes only old auth audit, preserving recent auth and business history",
+    "status": "Passed",
+    "durationMs": 6.45373799999993,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/cart.test.ts",
+    "title": "creates Guest without fake user, reuses the same owned active cart and isolates other contexts",
+    "status": "Passed",
+    "durationMs": 28.911231999999927,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/cart.test.ts",
+    "title": "allows Customer but denies all four staff roles without falling back to a Guest context",
+    "status": "Passed",
+    "durationMs": 21.880267000000003,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/cart.test.ts",
+    "title": "does not merge Guest and account carts on login/logout",
+    "status": "Passed",
+    "durationMs": 30.55292600000007,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/cart.test.ts",
+    "title": "replays the saved response, rejects changed input, and arbitrates stale concurrent edits",
+    "status": "Passed",
+    "durationMs": 50.32452199999989,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/cart.test.ts",
+    "title": "fails the complete replacement on an invalid SKU and accepts deletion without touching inventory",
+    "status": "Passed",
+    "durationMs": 39.440722999999934,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/cart.test.ts",
+    "title": "returns server prices, shipping and a five minute immutable quote without any stock/quota/payment effects",
+    "status": "Passed",
+    "durationMs": 43.99039300000004,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/cart.test.ts",
+    "title": "preserves a quote on replay after catalogue prices change and creates a new quote with current prices",
+    "status": "Passed",
+    "durationMs": 42.816515999999865,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/cart.test.ts",
+    "title": "blocks empty, unknown stock and insufficient stock quotes while retaining the editable cart",
+    "status": "Passed",
+    "durationMs": 66.1722319999999,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/cart.test.ts",
+    "title": "rejects unknown/stopped coupons explicitly and permits removing them",
+    "status": "Passed",
+    "durationMs": 62.79932399999984,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/cart.test.ts",
+    "title": "distinguishes expired/not-yet-active offers from missing time evidence and uses only the eligible threshold basis",
+    "status": "Passed",
+    "durationMs": 80.90046699999994,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/cart.test.ts",
+    "title": "reads exhausted total/per-customer holds, including pending-review usage, without consuming or restoring a slot",
+    "status": "Passed",
+    "durationMs": 72.09732200000008,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/cart.test.ts",
+    "title": "requires real account/profile ownership for a per-customer coupon; Guest receives identity_required",
+    "status": "Passed",
+    "durationMs": 63.00251400000002,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/cart.test.ts",
+    "title": "uses only eligible lines for threshold/allocation and refuses unknown policy and quota evidence",
+    "status": "Passed",
+    "durationMs": 65.678361,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/cart.test.ts",
+    "title": "keeps product discount separate and rejects coupon stacking and unknown compatibility",
+    "status": "Passed",
+    "durationMs": 41.205656999999746,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/cart.test.ts",
+    "title": "checks DB Guest expiry before reads, writes or same-key replays",
+    "status": "Passed",
+    "durationMs": 11.03352300000006,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/cart.test.ts",
+    "title": "revokes quote recovery and replay when current Customer capability is removed",
+    "status": "Passed",
+    "durationMs": 38.56644099999994,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/cart.test.ts",
+    "title": "never resets stock/coupon counters or reactivates stopped promotions during bootstrap; rejects changed immutable policies",
+    "status": "Passed",
+    "durationMs": 34.783781999999974,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/catalogue.test.ts",
+    "title": "public view masks internal inventory, rights and source fields; missing balance is unknown",
+    "status": "Passed",
+    "durationMs": 9.041359000000057,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/catalogue.test.ts",
+    "title": "matches size, color and price on the same active SKU and treats search as plain text",
+    "status": "Passed",
+    "durationMs": 10.642383999999993,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/catalogue.test.ts",
+    "title": "sorts and keyset-paginates without duplicating tied values",
+    "status": "Passed",
+    "durationMs": 26.548765000000003,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/catalogue.test.ts",
+    "title": "resolves reviewed legacy media to current assets without rewriting stored provenance or accepting unknown credits",
+    "status": "Passed",
+    "durationMs": 8.452440000000024,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/catalogue.test.ts",
+    "title": "keeps Admin, Sales and Customer out of catalogue master, and masks Warehouse price/media",
+    "status": "Passed",
+    "durationMs": 32.52811900000006,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/catalogue.test.ts",
+    "title": "stores a Warehouse proposal and audit without changing master or inventory",
+    "status": "Passed",
+    "durationMs": 11.002625999999964,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/catalogue.test.ts",
+    "title": "publishes immutable storefront revisions under current binding version without changing rule authority",
+    "status": "Passed",
+    "durationMs": 34.76201900000001,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/catalogue.test.ts",
+    "title": "creates draft products transactionally, deduplicates parallel retries, and rejects changed intent",
+    "status": "Passed",
+    "durationMs": 22.95915600000012,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/catalogue.test.ts",
+    "title": "blocks publish without required evidence, stale versions, and input mass assignment",
+    "status": "Passed",
+    "durationMs": 10.17562399999997,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/catalogue.test.ts",
+    "title": "creates SKU not-for-sale, forbids duplicate combinations, and uses independent version for activation",
+    "status": "Passed",
+    "durationMs": 21.795291000000134,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/catalogue.test.ts",
+    "title": "rejects external media and unrelated guide sizes; publishes only after evidence is supplied",
+    "status": "Passed",
+    "durationMs": 32.907400999999936,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/catalogue.test.ts",
+    "title": "preserves incomplete and unknown stock; only known q-r determines availability, excluding h/incoming",
+    "status": "Passed",
+    "durationMs": 5.788825000000088,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/catalogue.test.ts",
+    "title": "checks current grants before replaying a previously authorized mutation",
+    "status": "Passed",
+    "durationMs": 17.196515999999974,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/catalogue.test.ts",
+    "title": "prevents category cycles and archives products without deleting SKU/history",
+    "status": "Passed",
+    "durationMs": 16.2485079999999,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/checkout.test.ts",
+    "title": "lost new/replay commit acknowledgement keeps the actual checkout reference and recovers one order/proof/hold",
+    "status": "Passed",
+    "durationMs": 114.88323700000001,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/checkout.test.ts",
+    "title": "atomically links web request, immutable revision, reservations, ledger, coupon and one Pending order",
+    "status": "Passed",
+    "durationMs": 84.38775599999985,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/checkout.test.ts",
+    "title": "replays the same key without changing expiry, proof, inventory or coupon; changed payload conflicts",
+    "status": "Passed",
+    "durationMs": 76.23236399999996,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/checkout.test.ts",
+    "title": "a consumed quote or a different quote on the same cart cannot create another order by changing the key",
+    "status": "Passed",
+    "durationMs": 75.60879899999986,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/checkout.test.ts",
+    "title": "concurrent different keys against one quote produce one effect",
+    "status": "Passed",
+    "durationMs": 61.89602100000002,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/checkout.test.ts",
+    "title": "two buyers competing for the final SKU allocation cannot oversell",
+    "status": "Passed",
+    "durationMs": 88.98435799999993,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/checkout.test.ts",
+    "title": "allows stock/version drift if current availability and the commercial quote remain valid",
+    "status": "Passed",
+    "durationMs": 97.66759200000001,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/checkout.test.ts",
+    "title": "does not confuse coupon counter version changes with a commercial policy change",
+    "status": "Passed",
+    "durationMs": 96.65289800000005,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/checkout.test.ts",
+    "title": "rejects expired quotes, missing consent, mass-assignment and all four staff roles before effects",
+    "status": "Passed",
+    "durationMs": 56.601112999999714,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/checkout.test.ts",
+    "title": "checks quote owner, cart version and current catalogue/policy identities",
+    "status": "Passed",
+    "durationMs": 121.93888400000014,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/checkout.test.ts",
+    "title": "rechecks insufficient stock and complete ledger/reservation source evidence without partial commit",
+    "status": "Passed",
+    "durationMs": 99.8304979999998,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/checkout.test.ts",
+    "title": "rolls back the whole multi-SKU transaction when the second reservation fails",
+    "status": "Passed",
+    "durationMs": 69.10755700000027,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/checkout.test.ts",
+    "title": "rolls back stock, coupon counter/usage, request, order, cart close and quote consumption if audit fails",
+    "status": "Passed",
+    "durationMs": 69.5309199999997,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/checkout.test.ts",
+    "title": "rejects invalid/incompatible/identity-required codes and arbitrates the final coupon slot",
+    "status": "Passed",
+    "durationMs": 168.48389399999996,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/checkout.test.ts",
+    "title": "rechecks per-customer usage on real committed orders rather than Guest/contact identifiers",
+    "status": "Passed",
+    "durationMs": 98.86334099999976,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/checkout.test.ts",
+    "title": "Guest cart credentials cannot read order PII; a separate order proof reads only its own immutable snapshot",
+    "status": "Passed",
+    "durationMs": 111.73069399999986,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/checkout.test.ts",
+    "title": "stores online15-minute/COD2-hour holds, and GET after a deadline does not cancel or release",
+    "status": "Passed",
+    "durationMs": 132.26587100000006,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/checkout.test.ts",
+    "title": "DB order-proof expiry denies detail/list/operation even with a valid-looking client envelope",
+    "status": "Passed",
+    "durationMs": 51.034393000000364,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/checkout.test.ts",
+    "title": "Customer own history paginates independently of cart ownership, with no Guest or staff work orders",
+    "status": "Passed",
+    "durationMs": 159.58167999999978,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/checkout.test.ts",
+    "title": "reauthorizes all required capabilities before replay/recovery and never falls back from a stale account to Guest",
+    "status": "Passed",
+    "durationMs": 90.38660200000004,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/checkout.test.ts",
+    "title": "bootstrap is additive and refuses altered stage policy without resetting orders or holds",
+    "status": "Passed",
+    "durationMs": 27.572847999999794,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/checkout.test.ts",
+    "title": "an unexpired quote cannot commit a coupon that expired after the preview",
+    "status": "Passed",
+    "durationMs": 62.04609100000016,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/checkout.test.ts",
+    "title": "catalogue repricing after checkout preserves the consented order while a new buyer sees the new price",
+    "status": "Passed",
+    "durationMs": 77.79960200000005,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/database.test.ts",
+    "title": "creates24 collections, validators and indexes; rerun preserves schema",
+    "status": "Passed",
+    "durationMs": 245.79934199999997,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/database.test.ts",
+    "title": "persists minimal seed atomically and repeats without duplication",
+    "status": "Passed",
+    "durationMs": 125.73051699999996,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/database.test.ts",
+    "title": "enforces unique SKU codes on the server",
+    "status": "Passed",
+    "durationMs": 1.9713669999999865,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/database.test.ts",
+    "title": "rolls back an earlier valid write when a later write fails BSON validation",
+    "status": "Passed",
+    "durationMs": 4.080692999999997,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/database.test.ts",
+    "title": "enforces Q >= R in the database validator",
+    "status": "Passed",
+    "durationMs": 0.9725090000000591,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/database.test.ts",
+    "title": "refuses to overwrite a changed seeded product",
+    "status": "Passed",
+    "durationMs": 29.781014000000027,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/demo-data.test.ts",
+    "title": "survives checkout response loss and refuses a concurrent worker before duplicating effects",
+    "status": "Passed",
+    "durationMs": 15857.466009000002,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/demo-data.test.ts",
+    "title": "creates all 300 sourced orders and reconciles inventory, quota, money, reviews and replacement purchases",
+    "status": "Passed",
+    "durationMs": 166061.635726,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/demo-data.test.ts",
+    "title": "matches the real Manager report consumer for the full period and preserves incomplete coverage",
+    "status": "Passed",
+    "durationMs": 3889.6172509999888,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/demo-data.test.ts",
+    "title": "renders the 300-order report and source pagination in the selected desktop and mobile identity",
+    "status": "Passed",
+    "durationMs": 2506.7171590000216,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/demo-data.test.ts",
+    "title": "complete seed replay and verify are read-only, preserve edits, and refuse changed exports or ownership",
+    "status": "Passed",
+    "durationMs": 14110.188871999999,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/inventory.test.ts",
+    "title": "denies non-inventory roles, keeps unknown opening unknown and captures book only on server",
+    "status": "Passed",
+    "durationMs": 29.460105000000112,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/inventory.test.ts",
+    "title": "rejects stale observation versions/future time and cannot reinterpret receipt as a count",
+    "status": "Passed",
+    "durationMs": 19.559492999999975,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/inventory.test.ts",
+    "title": "bridges Q10/count9 plus a sourced receipt2 into delta-1 at book12, never delta-3",
+    "status": "Passed",
+    "durationMs": 78.24760400000014,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/inventory.test.ts",
+    "title": "enforces maker/checker identity, then only the assigned executor applies atomically and replays",
+    "status": "Passed",
+    "durationMs": 77.67770999999993,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/inventory.test.ts",
+    "title": "rejects an approver sharing the requester's person even through a second account",
+    "status": "Passed",
+    "durationMs": 50.733080999999856,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/inventory.test.ts",
+    "title": "also rejects the physical counter approving another person's proposal",
+    "status": "Passed",
+    "durationMs": 46.75025699999992,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/inventory.test.ts",
+    "title": "requires reapproval after a known post-approval stock movement",
+    "status": "Passed",
+    "durationMs": 128.631981,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/inventory.test.ts",
+    "title": "keeps discrepancies from breaking reserved commitments",
+    "status": "Passed",
+    "durationMs": 60.40575599999988,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/inventory.test.ts",
+    "title": "blocks unknown event times and missing journal links instead of forcing stale observed totals",
+    "status": "Passed",
+    "durationMs": 67.82632999999987,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/inventory.test.ts",
+    "title": "does not authorize replay when approver permission has since been revoked",
+    "status": "Passed",
+    "durationMs": 78.8427079999999,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/inventory.test.ts",
+    "title": "serializes competing apply keys to one journal effect",
+    "status": "Passed",
+    "durationMs": 92.86034199999995,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/inventory.test.ts",
+    "title": "will not replay an old independent count across another adjustment/correction",
+    "status": "Passed",
+    "durationMs": 106.23883499999988,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/inventory.test.ts",
+    "title": "does not create a zero-delta adjustment for an exact count",
+    "status": "Passed",
+    "durationMs": 32.60513700000001,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/inventory.test.ts",
+    "title": "rolls back a whole multi-SKU apply if the second decision line is inconsistent",
+    "status": "Passed",
+    "durationMs": 146.3290280000001,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/inventory.test.ts",
+    "title": "rejects late/backdated events against the physical count cut-off",
+    "status": "Passed",
+    "durationMs": 36.3167440000002,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/inventory.test.ts",
+    "title": "rejects person or evidence changes after approval without touching stock",
+    "status": "Passed",
+    "durationMs": 73.26180599999998,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "Manager sees an unassigned web queue while Sales sees only assigned objects, without leaking queue PII",
+    "status": "Passed",
+    "durationMs": 88.3336519999998,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "atomically hands request and order to a valid receiver, preserves creator/revision/outcome and audit next work",
+    "status": "Passed",
+    "durationMs": 88.52069600000004,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "supports T01/T02 on sourced COD without collecting money, re-reserving/issuing stock or recognizing revenue",
+    "status": "Passed",
+    "durationMs": 118.56832900000018,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "online T01 requires exact confirmed source and known posting; successful capture is not itself order confirmation",
+    "status": "Passed",
+    "durationMs": 161.87984800000004,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "reauthorizes before idempotent replay, returns original snapshot, rejects changed reason, and does not repeat stage events",
+    "status": "Passed",
+    "durationMs": 134.64198299999998,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "Manager handoff replay is safe but former Sales immediately loses reads/lookup/replay after reassignment",
+    "status": "Passed",
+    "durationMs": 96.66070600000012,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "concurrent different-key assignment or confirmation commands produce only one winner",
+    "status": "Passed",
+    "durationMs": 105.55655500000012,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "same-key concurrent stage retries resolve one original operation and one event",
+    "status": "Passed",
+    "durationMs": 95.48290300000008,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "unknown commit acknowledgements retain original stage IDs and do not duplicate work on recovery/replay",
+    "status": "Passed",
+    "durationMs": 99.67297300000018,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "audit failure rolls back both assignment links, or state/events/registry, after all updates",
+    "status": "Passed",
+    "durationMs": 119.29334900000003,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "rejects unassigned, stale/missing versions and illegal state jumps without effects",
+    "status": "Passed",
+    "durationMs": 99.90612200000032,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "denies Guest, Customer, Admin, Warehouse and stale sessions even with a guessed ID or another proof",
+    "status": "Passed",
+    "durationMs": 77.28045199999997,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "current capability, person proof, delegation and active assignee must still hold before writes and replay",
+    "status": "Passed",
+    "durationMs": 154.67076600000019,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "unknown/unpaid/failed/extra captures block online confirmation without converting missing money into zero",
+    "status": "Passed",
+    "durationMs": 397.1230779999996,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "late source recovery enables confirmation only after the original posting is known",
+    "status": "Passed",
+    "durationMs": 149.60242300000027,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "missing posting/stock journal/held reservation or consent evidence blocks T01; does not repair sources",
+    "status": "Passed",
+    "durationMs": 141.11040200000025,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "pending cancellation/physical-source work prevents transition and reads/expiry never mutate or release",
+    "status": "Passed",
+    "durationMs": 147.15018899999995,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "historical quote expiry or catalogue master changes do not rewrite/erase consented order content",
+    "status": "Passed",
+    "durationMs": 91.65652899999986,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "offline delegation is explicit, scoped, revocable and never recovered by policy bootstrap/reset",
+    "status": "Passed",
+    "durationMs": 209.44037800000024,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "cannot self-claim an unassigned order or transfer work to inactive, unverified or underprivileged receivers",
+    "status": "Passed",
+    "durationMs": 138.2031420000003,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "does not combine Sales action authority with a Manager read grant or reuse delegation after identity drift",
+    "status": "Passed",
+    "durationMs": 77.14427399999931,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "T02 rechecks money and T01 evidence rather than trusting the Confirmed label",
+    "status": "Passed",
+    "durationMs": 233.94596900000033,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "requires the committed coupon claim and keeps it unchanged across T01/T02",
+    "status": "Passed",
+    "durationMs": 120.01753800000006,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "stage lookup checks its original purpose instead of borrowing or requiring unrelated work-queue permission",
+    "status": "Passed",
+    "durationMs": 81.15754899999956,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "packing verifies exact lines but never issues stock, money or order Shipping",
+    "status": "Passed",
+    "durationMs": 124.82626299999993,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "T03 atomically issues Q/R exactly once with unchanged A/H/money/quota; same key recovers after stale version",
+    "status": "Passed",
+    "durationMs": 174.05869500000063,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "T12 sourced paid pickup is Delivered directly without carrier Shipping or new capture",
+    "status": "Passed",
+    "durationMs": 187.38931499999944,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "Warehouse receives only Processing assignment and packing projection without PII/money; Sales immediately loses scope",
+    "status": "Passed",
+    "durationMs": 174.41965999999957,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "unknown physical source blocks blind retry/new key; label and ACK never authorize issuing",
+    "status": "Passed",
+    "durationMs": 489.7162820000003,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "strict pack mismatch and fabricated source leave all physical effects unchanged",
+    "status": "Passed",
+    "durationMs": 156.2100190000001,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "physical command rechecks money/stock/T02 evidence and pending cancel fence",
+    "status": "Passed",
+    "durationMs": 170.66841299999942,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "audit failure rolls back shipment/reservation/journal/order atomically",
+    "status": "Passed",
+    "durationMs": 164.67020200000024,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "different physical keys racing share the order/cancel fence and issue once",
+    "status": "Passed",
+    "durationMs": 178.03524000000016,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "lost commit ACK returns original operation and replay never issues twice",
+    "status": "Passed",
+    "durationMs": 166.84398099999999,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "Manager fulfillment actions require a separate explicit delegation; Admin cannot bypass",
+    "status": "Passed",
+    "durationMs": 129.86392500000056,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "T04 accepts only original sourced physical delivery and changes no inventory, money, quota or recognition",
+    "status": "Passed",
+    "durationMs": 180.93405499999972,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "transport replay, concurrent aliases and same-effect receipts cannot append T04 twice",
+    "status": "Passed",
+    "durationMs": 197.72682600000007,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "ACK, unknown, failure and missing source time never fabricate Delivered/Returned or release stock",
+    "status": "Passed",
+    "durationMs": 260.12561599999935,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "source time must be between handoff and now; accepted late ACK/failure never regresses delivery",
+    "status": "Passed",
+    "durationMs": 214.7511349999986,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "rejects pickup, fabricated handoff and missing issue/source proof",
+    "status": "Passed",
+    "durationMs": 360.33096899999873,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "carrier truth does not depend on former staff retaining an active account",
+    "status": "Passed",
+    "durationMs": 153.08275700000013,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "late delivery for an incompatible order is preserved for review without resurrecting it",
+    "status": "Passed",
+    "durationMs": 161.13304000000062,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "T04 audit failure rolls back source receipt, shipment and order; commit ACK loss replays original operation",
+    "status": "Passed",
+    "durationMs": 165.7060620000011,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "customer claim before carrier delivery survives T04 unchanged with both sides visible",
+    "status": "Passed",
+    "durationMs": 203.01450400000067,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "claim after delivery never rewrites source/stage, stock or money and duplicate keys cannot create a second case",
+    "status": "Passed",
+    "durationMs": 235.31551200000104,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "dispute ownership, Guest expiry, staff purpose and reassignment are enforced before replay/lookup",
+    "status": "Passed",
+    "durationMs": 197.1141639999987,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "dispute creation requires current order version; rollback and lost ACK recovery preserve one original case",
+    "status": "Passed",
+    "durationMs": 178.89760699999897,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "Sales W investigates assigned cases; Manager/Admin/Warehouse have no implicit conditional action",
+    "status": "Passed",
+    "durationMs": 213.5422069999986,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "role/identity-bound explicit delegation enables current scope and invalidates old sessions",
+    "status": "Passed",
+    "durationMs": 415.1123609999995,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "appends finding then public conclusion atomically without changing original claim/carrier/order stage/stock/money",
+    "status": "Passed",
+    "durationMs": 233.91081699999995,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "requires current version, original claim and real case-bound evidence; cannot conclude without a finding",
+    "status": "Passed",
+    "durationMs": 234.03288799999973,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "unknown/missing-time source can support investigation but never authoritative conclusion",
+    "status": "Passed",
+    "durationMs": 221.6887430000006,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "new material carrier evidence invalidates the finding/version; reinvestigation is required",
+    "status": "Passed",
+    "durationMs": 339.90214899999955,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "source changing during a conclusion race is serialized: reject stale or reopen after success",
+    "status": "Passed",
+    "durationMs": 220.0917960000006,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "new source reopens the latest closed case, keeps conclusion/history; duplicate aliases and ACK do not reopen",
+    "status": "Passed",
+    "durationMs": 270.17194800000107,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "same-key replay returns original snapshot after reopening, changed input conflicts and new key cannot close a closed case",
+    "status": "Passed",
+    "durationMs": 361.4330009999994,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "revocation/identity drift block conclusions and lookup even on replay",
+    "status": "Passed",
+    "durationMs": 250.8184029999993,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "a missing current physical or carrier proof blocks conclusion even after investigation",
+    "status": "Passed",
+    "durationMs": 234.04082899999958,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "current case/order assignment is checked before replay and no role union grants domain",
+    "status": "Passed",
+    "durationMs": 206.8733710000015,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "audit failure rolls back root, child action and order, while lost commit ACK recovers original operation",
+    "status": "Passed",
+    "durationMs": 304.0159249999997,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "policy bootstrap grants no conditional actions and COD checkout creates only a consent-bound obligation",
+    "status": "Passed",
+    "durationMs": 142.88732999999957,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "a pending COD obligation cannot bypass handoff checks after money or coverage changes",
+    "status": "Passed",
+    "durationMs": 126.84289300000091,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "explicit role-bound delegation invalidates old sessions and exposes only scoped queue projections",
+    "status": "Passed",
+    "durationMs": 326.52472899999884,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "collection, shop settlement and fee remain distinct without stock, revenue or order-stage effects",
+    "status": "Passed",
+    "durationMs": 312.96802000000025,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "caller amounts, fake sources and cross-payment evidence cannot manufacture money",
+    "status": "Passed",
+    "durationMs": 526.4385729999995,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "unknown source preserves nulls and a separate confirmed statement can resolve the same economic effect",
+    "status": "Passed",
+    "durationMs": 316.1711959999993,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "transport aliases and repeated reconciliation keys never post the same economic effect twice",
+    "status": "Passed",
+    "durationMs": 279.34810000000107,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "two genuine equal partial collections remain two effects and sum to the consented due",
+    "status": "Passed",
+    "durationMs": 263.0763429999988,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "competing reconciliation keys commit one posting and retain both reviewed command outcomes",
+    "status": "Passed",
+    "durationMs": 234.99593800000002,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "audit failure rolls back receipt, command, payment, order and postings atomically",
+    "status": "Passed",
+    "durationMs": 402.3994669999993,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "lost commit acknowledgement retains original operation ID and replay rejects changed input",
+    "status": "Passed",
+    "durationMs": 225.8289769999974,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "revocation, identity drift and reassignment are checked before replay or operation lookup",
+    "status": "Passed",
+    "durationMs": 269.44997299999886,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "asOf excludes later sources and postings while keeping original source-only state and paging",
+    "status": "Passed",
+    "durationMs": 286.0767500000002,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "missing physical proof or forged posting cannot become confirmed money",
+    "status": "Passed",
+    "durationMs": 242.07354599999962,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "late source after cancellation records the actual liability without resurrecting the order or stock",
+    "status": "Passed",
+    "durationMs": 216.75070499999856,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "two genuine overcollections remain liabilities for review instead of amount-based deduplication",
+    "status": "Passed",
+    "durationMs": 263.0491899999979,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "conflicting economic payloads, impossible money and future source times are rejected without edits",
+    "status": "Passed",
+    "durationMs": 282.68821000000025,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "conditional codes from a second role cannot grant whole-shop COD authority",
+    "status": "Passed",
+    "durationMs": 228.01550100000168,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "policy installation never rewrites old delivery and reads never backfill recognition",
+    "status": "Passed",
+    "durationMs": 317.043574000003,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "first sourced Delivered records immutable revision independently of unpaid COD",
+    "status": "Passed",
+    "durationMs": 230.64289199999985,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "pickup T12 recognizes once and returns the actual resource version after recognition",
+    "status": "Passed",
+    "durationMs": 251.692245000002,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "COD collection alone cannot complete; fully sourced net settlement allows T05 without new money or stock",
+    "status": "Passed",
+    "durationMs": 412.13935800000036,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "online delivery completes only with original known exact-due posting and no refund obligation",
+    "status": "Passed",
+    "durationMs": 316.9167439999983,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "completion requires current version, exact input and action scope without implicit Manager C",
+    "status": "Passed",
+    "durationMs": 389.31785300000047,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "missing handoff, issue, source or recognition evidence blocks T05 without writes",
+    "status": "Passed",
+    "durationMs": 316.38746700000047,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "open dispute or later carrier contradiction blocks completion until current evidence is concluded",
+    "status": "Passed",
+    "durationMs": 483.01732300000003,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "an earlier unknown carrier receipt does not block after a later sourced Delivered",
+    "status": "Passed",
+    "durationMs": 355.93671099999847,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "unannotated independent COD source prevents closing an otherwise matched payment",
+    "status": "Passed",
+    "durationMs": 353.12265099999786,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "pending return or refund work prevents T05 and is not silently closed",
+    "status": "Passed",
+    "durationMs": 340.5800190000009,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "source versus completion race has a serial outcome and never deletes later work or recognition",
+    "status": "Passed",
+    "durationMs": 307.15424899999925,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "two completion keys race to one T05 and acknowledgement loss recovers the original operation",
+    "status": "Passed",
+    "durationMs": 660.9477210000005,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "current identity, grants and assignment are rechecked before replay and lookup",
+    "status": "Passed",
+    "durationMs": 330.5852410000007,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "audit failure rolls back first-delivery recognition and completion with their enclosing writes",
+    "status": "Passed",
+    "durationMs": 518.877027999999,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "missing delivery time is never replaced by recording time and late receipt cannot recognize cancelled orders",
+    "status": "Passed",
+    "durationMs": 207.02654400000029,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "Manager T05 proof is purpose/identity-bound and role union never creates shop authority",
+    "status": "Passed",
+    "durationMs": 299.85393300000214,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "delivery aliases and explicit backfill after T05 retain the first recognition timestamp and revision",
+    "status": "Passed",
+    "durationMs": 352.09372200000143,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "reason-only request leaves state, R, Q and money untouched; original replay survives version changes",
+    "status": "Passed",
+    "durationMs": 103.00068200000169,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "requires actual Guest order proof and current owner/staff request scope",
+    "status": "Passed",
+    "durationMs": 113.7680419999997,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "does not accept staff notes, guessed IDs, missing version or future custody as authority",
+    "status": "Passed",
+    "durationMs": 88.06294900000285,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "applies Pending to Cancelled once, releases only original R, preserves Q and consent",
+    "status": "Passed",
+    "durationMs": 133.9120159999984,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "applies Confirmed to Cancelled once, releases only original R, preserves Q and consent",
+    "status": "Passed",
+    "durationMs": 150.25660400000197,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "applies Processing to Cancelled once, releases only original R, preserves Q and consent",
+    "status": "Passed",
+    "durationMs": 184.40820000000167,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "known paid cancellation keeps the captured balance and refund liability separate",
+    "status": "Passed",
+    "durationMs": 117.22040000000197,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "unknown payment posting blocks release and new capture is blocked while the request is active",
+    "status": "Passed",
+    "durationMs": 176.6468249999998,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "stale positive proof cannot override a newer contrary observation",
+    "status": "Passed",
+    "durationMs": 108.54428700000062,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "ACK and source registration alone never release; confirmed stop plus current positive custody can",
+    "status": "Passed",
+    "durationMs": 303.70501199999853,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "actual issue and independent physical observation prevent forced cancellation or Q increase",
+    "status": "Passed",
+    "durationMs": 450.1702839999998,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "audit failure rolls back request and all cancellation effects",
+    "status": "Passed",
+    "durationMs": 374.89748800000234,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "two assessment keys serialize to one release; lost acknowledgement recovers the original IDs",
+    "status": "Passed",
+    "durationMs": 227.22921199999837,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "current assignment, C, identity and source linkage are checked before replay and lookup",
+    "status": "Passed",
+    "durationMs": 141.65148699999918,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "unpaid before-handoff quota restoration needs separate Manager C and runs exactly once",
+    "status": "Passed",
+    "durationMs": 269.73403399999734,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "pending refund work blocks release even when payment metadata looks unpaid",
+    "status": "Passed",
+    "durationMs": 99.53050900000017,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "independent physical source racing cancellation produces a serial custody outcome",
+    "status": "Passed",
+    "durationMs": 200.20511400000032,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "stop source commit acknowledgement loss replays the original receipt without economic effects",
+    "status": "Passed",
+    "durationMs": 127.0687199999993,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "late custody preserves the cancellation decision and flags separate stop work without relabeling new evidence",
+    "status": "Passed",
+    "durationMs": 203.54311199999938,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "private workspace shows source freshness and purpose-specific authority without manufacturing observations",
+    "status": "Passed",
+    "durationMs": 246.16710600000079,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "request retains the customer claim without stock, eligibility or refund effects and prevents cumulative over-return",
+    "status": "Passed",
+    "durationMs": 266.8457759999983,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "Warehouse sees physical fields only and cannot assess eligibility or propose/approve refunds",
+    "status": "Passed",
+    "durationMs": 279.323811000002,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "only a verified received/inspection source permits Q/H movements; fabricated count does not",
+    "status": "Passed",
+    "durationMs": 288.7912949999991,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "physical receipt can restore Q without deciding eligibility; Manager assessment alone controls full Returned",
+    "status": "Passed",
+    "durationMs": 308.0965759999999,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "damaged goods can be eligible in H, without requiring resale or pretending money was refunded",
+    "status": "Passed",
+    "durationMs": 316.6338340000002,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "partial return preserves the order state and only reduces the original allocated line amount",
+    "status": "Passed",
+    "durationMs": 316.81238099999973,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "a stale/guessed source or customer-damaged change-of-mind is not an eligible refund basis",
+    "status": "Passed",
+    "durationMs": 351.39296599999943,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "request, staff proposal and independent approval do not reserve P; execution reserves exactly once",
+    "status": "Passed",
+    "durationMs": 440.8558209999974,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "source confirmed plus known posting moves P to Rf once, keeps capture and physical effects unchanged",
+    "status": "Passed",
+    "durationMs": 546.6430690000016,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "confirmed source survives a posting failure as P; lookup recovers the original intent",
+    "status": "Passed",
+    "durationMs": 489.31751899999654,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "unknown keeps P and only a verified no-effect result releases it",
+    "status": "Passed",
+    "durationMs": 454.9819270000007,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "approval checks person identity, not account names or default Admin/Sales privileges",
+    "status": "Passed",
+    "durationMs": 434.29172400000243,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "two approved refunds race against the live C-Rf-P and entitlement budget",
+    "status": "Passed",
+    "durationMs": 509.26518300000316,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "a changed maker identity or reassignment blocks execution and Sales loses private proposal reads",
+    "status": "Passed",
+    "durationMs": 434.6298850000021,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "audit failure rolls back receive, eligibility/adjustment, proposal, approval and P reservation",
+    "status": "Passed",
+    "durationMs": 1216.7893089999998,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "lost commit acknowledgement preserves request and execution command IDs without duplicate cases/P",
+    "status": "Passed",
+    "durationMs": 466.2780270000003,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "qualified quarantined goods require an independent inspection and move H to Q without refund effects",
+    "status": "Passed",
+    "durationMs": 322.01170699999784,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "a successful paid cancellation is a refund source without manufacturing a physical return case",
+    "status": "Passed",
+    "durationMs": 165.1147060000003,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "the seven-day change-of-mind window uses the sourced delivery and records a refusal without erasing the case",
+    "status": "Passed",
+    "durationMs": 359.03630200000043,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "a Completed order can become Returned while its original recognition and captured money remain",
+    "status": "Passed",
+    "durationMs": 353.0314700000017,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "Shipping T11 requires carrier failure, physical receipt and eligibility; the callback alone cannot return stock",
+    "status": "Passed",
+    "durationMs": 291.68174400000134,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "separate real refunds with equal amounts remain separate; one economic identity cannot be borrowed",
+    "status": "Passed",
+    "durationMs": 578.1894979999997,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "late return sources invalidate eligibility without undoing historic commercial/stock or permitting execution",
+    "status": "Passed",
+    "durationMs": 477.7095019999979,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "unknown coverage or a tampered commercial amount cannot authorize money",
+    "status": "Passed",
+    "durationMs": 444.5802380000023,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "sourced COD refunds keep gross, fee and shop net separate after Returned",
+    "status": "Passed",
+    "durationMs": 544.2580650000018,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "two proposals borrowing one customer request cannot refund that request twice",
+    "status": "Passed",
+    "durationMs": 511.445839,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "reports immutable first-delivery gross and sources without treating a payment as another sale",
+    "status": "Passed",
+    "durationMs": 450.7567409999974,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "report read denies Guest and every undelegated non-manager role",
+    "status": "Passed",
+    "durationMs": 6.434403999999631,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/order-work.test.ts",
+    "title": "report stock uses a historical version, preserves unknown incoming and has no write effects",
+    "status": "Passed",
+    "durationMs": 61.15835000000516,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/payments.test.ts",
+    "title": "unknown commit acknowledgement refers to the persisted new intent and recovery never duplicates capture",
+    "status": "Passed",
+    "durationMs": 110.23411499999997,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/payments.test.ts",
+    "title": "unknown replay commit acknowledgement retains the ORIGINAL operation reference rather than a generated ID",
+    "status": "Passed",
+    "durationMs": 113.28870599999982,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/payments.test.ts",
+    "title": "persists exact server due/revision, then source receipt and posting; does not confirm order, issue stock or recognize sales",
+    "status": "Passed",
+    "durationMs": 103.74472500000002,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/payments.test.ts",
+    "title": "replays same key before stale If-Match, rejects changed input and blocks a fresh economic intent after capture",
+    "status": "Passed",
+    "durationMs": 120.1426019999999,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/payments.test.ts",
+    "title": "concurrent same keys resolve one payment and one economic posting",
+    "status": "Passed",
+    "durationMs": 87.98347100000001,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/payments.test.ts",
+    "title": "concurrent different keys cannot create two captures against one due",
+    "status": "Passed",
+    "durationMs": 108.85356000000024,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/payments.test.ts",
+    "title": "definitive no-effect permits a new attempt only with a fresh order version",
+    "status": "Passed",
+    "durationMs": 129.88337599999977,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/payments.test.ts",
+    "title": "unknown stays unknown on retry, read and clock expiry without allowing a new intent or releasing stock/quota",
+    "status": "Passed",
+    "durationMs": 120.70103700000027,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/payments.test.ts",
+    "title": "late source lookup uses original intent and posts once; GETs cannot dispatch it",
+    "status": "Passed",
+    "durationMs": 129.78325700000005,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/payments.test.ts",
+    "title": "confirmed source survives posting fault and same-key recovery completes only its missing posting",
+    "status": "Passed",
+    "durationMs": 100.911971,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/payments.test.ts",
+    "title": "audit failure in initial intent rolls back before any adapter effect",
+    "status": "Passed",
+    "durationMs": 65.4084069999999,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/payments.test.ts",
+    "title": "deduplicates same economic effect across transport events and detects conflicting event/idempotency payloads",
+    "status": "Passed",
+    "durationMs": 105.16748400000006,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/payments.test.ts",
+    "title": "two actual economic captures with the same amount remain two postings and require reconciliation",
+    "status": "Passed",
+    "durationMs": 113.697091,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/payments.test.ts",
+    "title": "late capture after cancellation records liability without resurrecting order or changing reservations",
+    "status": "Passed",
+    "durationMs": 117.22672399999965,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/payments.test.ts",
+    "title": "checks owner, separate order proof, Customer capability and all staff denials before replay",
+    "status": "Passed",
+    "durationMs": 232.92922099999987,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/payments.test.ts",
+    "title": "rejects COD, stale/missing version, missing reservation and missing adapter configuration before effects",
+    "status": "Passed",
+    "durationMs": 112.83697500000017,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/payments.test.ts",
+    "title": "denies expired DB Guest proof and stale sessions even when another proof is supplied",
+    "status": "Passed",
+    "durationMs": 110.78564000000006,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/payments.test.ts",
+    "title": "does not claim paid after posting evidence or counters are missing",
+    "status": "Passed",
+    "durationMs": 81.08116800000016,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/payments.test.ts",
+    "title": "missing definitive failure receipt cannot become zero money or permission for a new attempt",
+    "status": "Passed",
+    "durationMs": 88.79839600000014,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/payments.test.ts",
+    "title": "requires separate adapter bearer audience and refuses altered policy without resetting money",
+    "status": "Passed",
+    "durationMs": 30.064326000000165,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/showcase.test.ts",
+    "title": "seeds through real validators and publishes a complete sized catalogue with no invented stock or money",
+    "status": "Passed",
+    "durationMs": 4647.974037999999,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/showcase.test.ts",
+    "title": "replay preserves passwords, locks, grants and every catalogue document without duplicate effects",
+    "status": "Passed",
+    "durationMs": 693.7902180000001,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/showcase.test.ts",
+    "title": "local account roles authenticate with generated credentials and cannot use another dataset password",
+    "status": "Passed",
+    "durationMs": 168.3681119999992,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/showcase.test.ts",
+    "title": "changed catalogue or ownership is refused instead of repaired or adopted",
+    "status": "Passed",
+    "durationMs": 322.49812799999927,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/showcase.test.ts",
+    "title": "adds one hundred products to an existing sixty-product demo without replacing old records or accounts",
+    "status": "Passed",
+    "durationMs": 1225.0188199999993,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/stock.test.ts",
+    "title": "keeps missing balances unknown and denies business access to technical Admin and Customer",
+    "status": "Passed",
+    "durationMs": 30.834288000000015,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/stock.test.ts",
+    "title": "opens zero only on explicit evidence, repeats without resetting and rejects changed source",
+    "status": "Passed",
+    "durationMs": 17.226631000000225,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/stock.test.ts",
+    "title": "creates an idempotent draft with source I10, leaving Q/R/H untouched",
+    "status": "Passed",
+    "durationMs": 28.55277799999999,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/stock.test.ts",
+    "title": "records physical count separately, rejects future/duplicate source and stale document versions",
+    "status": "Passed",
+    "durationMs": 46.00863299999992,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/stock.test.ts",
+    "title": "applies 9 received as Q8/H1/I1 once, with journal/operation/audit in the same transaction",
+    "status": "Passed",
+    "durationMs": 31.418791000000056,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/stock.test.ts",
+    "title": "qualifies held goods only from this receipt; preserves original lines and never receives twice",
+    "status": "Passed",
+    "durationMs": 29.454656999999997,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/stock.test.ts",
+    "title": "treats a later delivery as a new source event while enforcing cumulative expected quantity",
+    "status": "Passed",
+    "durationMs": 76.55640100000005,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/stock.test.ts",
+    "title": "holds unknown expected or opening evidence without inventing stock",
+    "status": "Passed",
+    "durationMs": 31.354919999999993,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/stock.test.ts",
+    "title": "rolls back the entire batch if a later line exceeds capacity, including registry and first line",
+    "status": "Passed",
+    "durationMs": 40.06992300000002,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/stock.test.ts",
+    "title": "checks grants before replay and limits operation lookup to actor/action",
+    "status": "Passed",
+    "durationMs": 15.964044999999942,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/stock.test.ts",
+    "title": "Sales sees assigned availability only, and reassignment immediately removes it",
+    "status": "Passed",
+    "durationMs": 13.958994999999959,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/stock.test.ts",
+    "title": "refuses an opening reset on a SKU with previous journal/commitments",
+    "status": "Passed",
+    "durationMs": 10.170368000000053,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/integration/stock.test.ts",
+    "title": "serializes two distinct deliveries competing for the last expected source quantity",
+    "status": "Passed",
+    "durationMs": 63.73558899999989,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-integration.json"
+  },
+  {
+    "file": "tests/unit/accounts.test.ts",
+    "title": "normalizes email and name but keeps password whitespace/codepoints",
+    "status": "Passed",
+    "durationMs": 5.6174649999999815,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-unit.json"
+  },
+  {
+    "file": "tests/unit/accounts.test.ts",
+    "title": "rejects mass-assignment staff role and password examples",
+    "status": "Passed",
+    "durationMs": 1.905635000000018,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-unit.json"
+  },
+  {
+    "file": "tests/unit/accounts.test.ts",
+    "title": "rejects ambiguous JSON {\"contact\":{},\"contact\":{}}",
+    "status": "Passed",
+    "durationMs": 1.0379550000000108,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-unit.json"
+  },
+  {
+    "file": "tests/unit/accounts.test.ts",
+    "title": "rejects ambiguous JSON {\"x\":{\"a\":1,\"a\":2}}",
+    "status": "Passed",
+    "durationMs": 0.403554999999983,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-unit.json"
+  },
+  {
+    "file": "tests/unit/accounts.test.ts",
+    "title": "rejects ambiguous JSON {\"a\":1,\"\\u0061\":2}",
+    "status": "Passed",
+    "durationMs": 0.28405499999996664,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-unit.json"
+  },
+  {
+    "file": "tests/unit/accounts.test.ts",
+    "title": "rejects ambiguous JSON {\"a\":1,}",
+    "status": "Passed",
+    "durationMs": 1.2298320000000444,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-unit.json"
+  },
+  {
+    "file": "tests/unit/accounts.test.ts",
+    "title": "rejects ambiguous JSON {/*comment*/\"a\":1}",
+    "status": "Passed",
+    "durationMs": 0.2410910000000399,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-unit.json"
+  },
+  {
+    "file": "tests/unit/accounts.test.ts",
+    "title": "accepts a repeated key in different objects only",
+    "status": "Passed",
+    "durationMs": 0.8023019999999974,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-unit.json"
+  },
+  {
+    "file": "tests/unit/accounts.test.ts",
+    "title": "requires unique address keys and at most one default",
+    "status": "Passed",
+    "durationMs": 2.1338160000000244,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-unit.json"
+  },
+  {
+    "file": "tests/unit/accounts.test.ts",
+    "title": "validates version syntax and BSON Int64 bounds",
+    "status": "Passed",
+    "durationMs": 1.0315860000000043,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-unit.json"
+  },
+  {
+    "file": "tests/unit/accounts.test.ts",
+    "title": "keeps Admin technical and Guest without an account grant",
+    "status": "Passed",
+    "durationMs": 1.139737000000025,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-unit.json"
+  },
+  {
+    "file": "tests/unit/accounts.test.ts",
+    "title": "denies empty/wildcard scope and capabilities forbidden for the role",
+    "status": "Passed",
+    "durationMs": 0.4789470000000051,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-unit.json"
+  },
+  {
+    "file": "tests/unit/accounts.test.ts",
+    "title": "uses local/prod cookie names and refuses missing secrets or nonlocal HTTP",
+    "status": "Passed",
+    "durationMs": 0.9006589999999619,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-unit.json"
+  },
+  {
+    "file": "tests/unit/cart.test.ts",
+    "title": "bounds the cart without accepting client prices, duplicate SKUs or fractional quantities",
+    "status": "Passed",
+    "durationMs": 6.420398000000034,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-unit.json"
+  },
+  {
+    "file": "tests/unit/cart.test.ts",
+    "title": "requires a delivery address/phone and keeps COD delivery separate and rejects POS-only cash in web carts",
+    "status": "Passed",
+    "durationMs": 2.2314230000000066,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-unit.json"
+  },
+  {
+    "file": "tests/unit/cart.test.ts",
+    "title": "rounds half up using integer arithmetic, then caps and clamps",
+    "status": "Passed",
+    "durationMs": 1.7367020000000366,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-unit.json"
+  },
+  {
+    "file": "tests/unit/cart.test.ts",
+    "title": "allocates exactly by largest remainder with a stable line-ID tie break",
+    "status": "Passed",
+    "durationMs": 1.4832819999999742,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-unit.json"
+  },
+  {
+    "file": "tests/unit/catalogue.test.ts",
+    "title": "rejects duplicate, unknown, excessive and reversed query values",
+    "status": "Passed",
+    "durationMs": 7.400496000000004,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-unit.json"
+  },
+  {
+    "file": "tests/unit/catalogue.test.ts",
+    "title": "preserves exact money and forbids extra stock fields or altered SKU identity",
+    "status": "Passed",
+    "durationMs": 0.9726070000000107,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-unit.json"
+  },
+  {
+    "file": "tests/unit/catalogue.test.ts",
+    "title": "requires a sourced guide with unique bounded measurements",
+    "status": "Passed",
+    "durationMs": 1.6222199999999987,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-unit.json"
+  },
+  {
+    "file": "tests/unit/checkout.test.ts",
+    "title": "requires explicit true consent and a canonical server quote reference",
+    "status": "Passed",
+    "durationMs": 2.7133340000000032,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-unit.json"
+  },
+  {
+    "file": "tests/unit/checkout.test.ts",
+    "title": "rejects every client price, ownership, stock or outcome override",
+    "status": "Passed",
+    "durationMs": 0.4230919999999969,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-unit.json"
+  },
+  {
+    "file": "tests/unit/cod.test.ts",
+    "title": "requires independent amounts to balance and keeps the fee as a component of net",
+    "status": "Passed",
+    "durationMs": 4.000562999999943,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-unit.json"
+  },
+  {
+    "file": "tests/unit/cod.test.ts",
+    "title": "does not turn missing amounts or timestamps into a known zero",
+    "status": "Passed",
+    "durationMs": 0.28465700000003835,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-unit.json"
+  },
+  {
+    "file": "tests/unit/cod.test.ts",
+    "title": "rejects client authority, duplicate receipts, unsafe money and uncontracted fields",
+    "status": "Passed",
+    "durationMs": 4.831568000000061,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-unit.json"
+  },
+  {
+    "file": "tests/unit/delivery.test.ts",
+    "title": "source events resolve scenarios server-side and reject client authority/state/money",
+    "status": "Passed",
+    "durationMs": 5.026008999999988,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-unit.json"
+  },
+  {
+    "file": "tests/unit/delivery.test.ts",
+    "title": "disputes accept claim/evidence only and carrier audience cannot borrow payment credentials",
+    "status": "Passed",
+    "durationMs": 1.8535470000000487,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-unit.json"
+  },
+  {
+    "file": "tests/unit/demo-plan.test.ts",
+    "title": "uses six closed UTC months and exactly fifty orders per month with stated totals",
+    "status": "Passed",
+    "durationMs": 10.234092000000032,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-unit.json"
+  },
+  {
+    "file": "tests/unit/demo-plan.test.ts",
+    "title": "rejects time windows outside the explicit simulated policy and nonprivate receipt paths",
+    "status": "Passed",
+    "durationMs": 1.1008489999999824,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-unit.json"
+  },
+  {
+    "file": "tests/unit/demo-plan.test.ts",
+    "title": "cannot install a simulated clock in an ordinary web or test process",
+    "status": "Passed",
+    "durationMs": 0.3250770000000216,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-unit.json"
+  },
+  {
+    "file": "tests/unit/dispute-work.test.ts",
+    "title": "investigation needs a finding and unique bounded evidence, never actor or state",
+    "status": "Passed",
+    "durationMs": 4.532511999999997,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-unit.json"
+  },
+  {
+    "file": "tests/unit/dispute-work.test.ts",
+    "title": "conclusion accepts public text and evidence only; refund, stock and approval flags cannot grant authority",
+    "status": "Passed",
+    "durationMs": 0.8147969999999987,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-unit.json"
+  },
+  {
+    "file": "tests/unit/environment.test.ts",
+    "title": "accepts the named local demo and a generated test namespace",
+    "status": "Passed",
+    "durationMs": 3.955916000000002,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-unit.json"
+  },
+  {
+    "file": "tests/unit/environment.test.ts",
+    "title": "refuses unsafe setup override { NODE_ENV: 'production' }",
+    "status": "Passed",
+    "durationMs": 0.9423120000000154,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-unit.json"
+  },
+  {
+    "file": "tests/unit/environment.test.ts",
+    "title": "refuses unsafe setup override { MODEVA_ALLOW_DEMO_SETUP: 'false' }",
+    "status": "Passed",
+    "durationMs": 0.21889699999999834,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-unit.json"
+  },
+  {
+    "file": "tests/unit/environment.test.ts",
+    "title": "refuses unsafe setup override { MONGODB_DB: 'business_data' }",
+    "status": "Passed",
+    "durationMs": 0.3516970000000015,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-unit.json"
+  },
+  {
+    "file": "tests/unit/environment.test.ts",
+    "title": "refuses unsafe setup override { MONGODB_DB: 'admin' }",
+    "status": "Passed",
+    "durationMs": 0.2543410000000108,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-unit.json"
+  },
+  {
+    "file": "tests/unit/environment.test.ts",
+    "title": "refuses unsafe setup override { …(1) }",
+    "status": "Passed",
+    "durationMs": 0.22138200000000552,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-unit.json"
+  },
+  {
+    "file": "tests/unit/environment.test.ts",
+    "title": "refuses unsafe setup override { …(1) }",
+    "status": "Passed",
+    "durationMs": 0.19751600000000735,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-unit.json"
+  },
+  {
+    "file": "tests/unit/environment.test.ts",
+    "title": "refuses unsafe setup override { …(1) }",
+    "status": "Passed",
+    "durationMs": 0.7806190000000015,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-unit.json"
+  },
+  {
+    "file": "tests/unit/environment.test.ts",
+    "title": "does not echo connection strings in configuration errors",
+    "status": "Passed",
+    "durationMs": 1.2739080000000058,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-unit.json"
+  },
+  {
+    "file": "tests/unit/fulfillment.test.ts",
+    "title": "rejects client authority, financial and order state fields and invalid physical time",
+    "status": "Passed",
+    "durationMs": 5.839486000000022,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-unit.json"
+  },
+  {
+    "file": "tests/unit/fulfillment.test.ts",
+    "title": "requires bounded integer SKU quantities and strict packing observations",
+    "status": "Passed",
+    "durationMs": 2.741786999999988,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-unit.json"
+  },
+  {
+    "file": "tests/unit/inventory.test.ts",
+    "title": "rejects duplicate SKU and client-supplied book/approval fields",
+    "status": "Passed",
+    "durationMs": 5.218367000000001,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-unit.json"
+  },
+  {
+    "file": "tests/unit/inventory.test.ts",
+    "title": "requires finite integer observations, known time and exact comparison versions",
+    "status": "Passed",
+    "durationMs": 3.1405249999999967,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-unit.json"
+  },
+  {
+    "file": "tests/unit/inventory.test.ts",
+    "title": "rejects zero, fractional or duplicate adjustment lines and extra executor identity",
+    "status": "Passed",
+    "durationMs": 2.639474000000007,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-unit.json"
+  },
+  {
+    "file": "tests/unit/money.test.ts",
+    "title": "formats integer strings without floating-point conversion",
+    "status": "Passed",
+    "durationMs": 11.99125699999999,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-unit.json"
+  },
+  {
+    "file": "tests/unit/money.test.ts",
+    "title": "rejects -1 instead of rendering a misleading price",
+    "status": "Passed",
+    "durationMs": 0.6597150000000056,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-unit.json"
+  },
+  {
+    "file": "tests/unit/money.test.ts",
+    "title": "rejects 1.5 instead of rendering a misleading price",
+    "status": "Passed",
+    "durationMs": 0.26102000000000203,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-unit.json"
+  },
+  {
+    "file": "tests/unit/money.test.ts",
+    "title": "rejects 01 instead of rendering a misleading price",
+    "status": "Passed",
+    "durationMs": 0.22118000000000393,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-unit.json"
+  },
+  {
+    "file": "tests/unit/money.test.ts",
+    "title": "rejects 1e3 instead of rendering a misleading price",
+    "status": "Passed",
+    "durationMs": 0.2162129999999962,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-unit.json"
+  },
+  {
+    "file": "tests/unit/money.test.ts",
+    "title": "rejects 1000000000000 instead of rendering a misleading price",
+    "status": "Passed",
+    "durationMs": 0.21906699999999546,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-unit.json"
+  },
+  {
+    "file": "tests/unit/money.test.ts",
+    "title": "rejects  instead of rendering a misleading price",
+    "status": "Passed",
+    "durationMs": 0.17243799999999965,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-unit.json"
+  },
+  {
+    "file": "tests/unit/money.test.ts",
+    "title": "rejects NaN instead of rendering a misleading price",
+    "status": "Passed",
+    "durationMs": 0.17985900000000754,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-unit.json"
+  },
+  {
+    "file": "tests/unit/order-work.test.ts",
+    "title": "requires receiver, next work and reason; rejects client actor/state/price/approval authority",
+    "status": "Passed",
+    "durationMs": 6.991326000000015,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-unit.json"
+  },
+  {
+    "file": "tests/unit/order-work.test.ts",
+    "title": "stage actions accept a reason, never an arbitrary target state or simulated money/stock flags",
+    "status": "Passed",
+    "durationMs": 0.910269999999997,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-unit.json"
+  },
+  {
+    "file": "tests/unit/payments.test.ts",
+    "title": "accepts only the four scenario choices, without client money/status/source authority",
+    "status": "Passed",
+    "durationMs": 3.955666000000008,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-unit.json"
+  },
+  {
+    "file": "tests/unit/payments.test.ts",
+    "title": "restricts ingress to payment refs and nullable sourced time, without caller outcomes",
+    "status": "Passed",
+    "durationMs": 1.7708319999999844,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-unit.json"
+  },
+  {
+    "file": "tests/unit/qa-results.test.ts",
+    "title": "rejects reports from an earlier or future command instead of reusing a previous pass",
+    "status": "Passed",
+    "durationMs": 2.985022000000072,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-unit.json"
+  },
+  {
+    "file": "tests/unit/qa-results.test.ts",
+    "title": "normalizes Windows/Linux checkout prefixes without accepting arbitrary source paths",
+    "status": "Passed",
+    "durationMs": 0.7611210000000028,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-unit.json"
+  },
+  {
+    "file": "tests/unit/qa-results.test.ts",
+    "title": "keeps failed hooks, skipped and todo unit outcomes separate from a real pass",
+    "status": "Passed",
+    "durationMs": 0.6287320000000136,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-unit.json"
+  },
+  {
+    "file": "tests/unit/qa-results.test.ts",
+    "title": "does not treat an expected failure or a passing retry as a clean Playwright pass",
+    "status": "Passed",
+    "durationMs": 1.593827000000033,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-unit.json"
+  },
+  {
+    "file": "tests/unit/qa-results.test.ts",
+    "title": "requires exact file, title and report identity; another test's pass cannot fill a missing case",
+    "status": "Passed",
+    "durationMs": 0.3973549999999477,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-unit.json"
+  },
+  {
+    "file": "tests/unit/qa-results.test.ts",
+    "title": "rejects two runtime bindings rather than counting an assertion twice",
+    "status": "Passed",
+    "durationMs": 0.35431100000005245,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-unit.json"
+  },
+  {
+    "file": "tests/unit/qa-results.test.ts",
+    "title": "records a real scope blocker without converting it into a passed negative test",
+    "status": "Passed",
+    "durationMs": 1.2640830000000278,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-unit.json"
+  },
+  {
+    "file": "tests/unit/qa-results.test.ts",
+    "title": "rolls up UAT conservatively without hiding failures or missing execution behind a blocker",
+    "status": "Passed",
+    "durationMs": 0.6418709999999237,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-unit.json"
+  },
+  {
+    "file": "tests/unit/qa-results.test.ts",
+    "title": "exports spreadsheet text safely while retaining quotes and line breaks",
+    "status": "Passed",
+    "durationMs": 1.0277099999999564,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-unit.json"
+  },
+  {
+    "file": "tests/unit/qa-results.test.ts",
+    "title": "validates at least one hundred unique reviewed case bindings and source-backed scope blockers",
+    "status": "Passed",
+    "durationMs": 413.793006,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-unit.json"
+  },
+  {
+    "file": "tests/unit/reporting.test.ts",
+    "title": "reconciles gross/net without subtracting refund money or carrier fees",
+    "status": "Passed",
+    "durationMs": 3.170309999999972,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-unit.json"
+  },
+  {
+    "file": "tests/unit/reporting.test.ts",
+    "title": "uses created cohort for cancellations and delivered cohort for eligible returns",
+    "status": "Passed",
+    "durationMs": 1.412636999999961,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-unit.json"
+  },
+  {
+    "file": "tests/unit/reporting.test.ts",
+    "title": "computes initial AOV from its own numerator and denominator",
+    "status": "Passed",
+    "durationMs": 1.0710540000000037,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-unit.json"
+  },
+  {
+    "file": "tests/unit/reporting.test.ts",
+    "title": "nets SKU quantities before ranking, including returns from older sales",
+    "status": "Passed",
+    "durationMs": 0.4915760000000091,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-unit.json"
+  },
+  {
+    "file": "tests/unit/reporting.test.ts",
+    "title": "preserves separate stock projections rather than summing snapshots",
+    "status": "Passed",
+    "durationMs": 0.2690029999999979,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-unit.json"
+  },
+  {
+    "file": "tests/unit/reporting.test.ts",
+    "title": "uses identified customer history, and counts customers once",
+    "status": "Passed",
+    "durationMs": 0.4680120000000443,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-unit.json"
+  },
+  {
+    "file": "tests/unit/reporting.test.ts",
+    "title": "reports campaign cohort after known adjustments without claiming ROI",
+    "status": "Passed",
+    "durationMs": 0.574831999999958,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-unit.json"
+  },
+  {
+    "file": "tests/unit/reporting.test.ts",
+    "title": "does not turn incomplete coverage into zero or not-applicable",
+    "status": "Passed",
+    "durationMs": 0.4655970000000025,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-unit.json"
+  },
+  {
+    "file": "tests/unit/reporting.test.ts",
+    "title": "excludes sources observed after asOf and keeps window end exclusive",
+    "status": "Passed",
+    "durationMs": 0.5055770000000166,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-unit.json"
+  },
+  {
+    "file": "tests/unit/reporting.test.ts",
+    "title": "preserves money above Number.MAX_SAFE_INTEGER",
+    "status": "Passed",
+    "durationMs": 0.8393070000000193,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-unit.json"
+  },
+  {
+    "file": "tests/unit/reporting.test.ts",
+    "title": "rejects duplicate/unknown/future/reversed/unsupported filter requests",
+    "status": "Passed",
+    "durationMs": 7.260064999999997,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-unit.json"
+  },
+  {
+    "file": "tests/unit/showcase.test.ts",
+    "title": "satisfies 160 products, eleven categories and 638 unique real SKU combinations",
+    "status": "Passed",
+    "durationMs": 25.458979000000056,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-unit.json"
+  },
+  {
+    "file": "tests/unit/showcase.test.ts",
+    "title": "keeps eight independently addressable tiles and does not disturb legacy hero crops",
+    "status": "Passed",
+    "durationMs": 2.1322040000000015,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-unit.json"
+  },
+  {
+    "file": "tests/unit/showcase.test.ts",
+    "title": "curates 45 men, 45 women and ten connected unisex costumes without changing baseline identities",
+    "status": "Passed",
+    "durationMs": 5.8762120000000095,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-unit.json"
+  },
+  {
+    "file": "tests/unit/showcase.test.ts",
+    "title": "generates fifty customer and five staff credentials without published passwords",
+    "status": "Passed",
+    "durationMs": 1.9730049999999437,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-unit.json"
+  },
+  {
+    "file": "tests/unit/showcase.test.ts",
+    "title": "refuses existing demo, test, remote and production targets",
+    "status": "Passed",
+    "durationMs": 3.702515999999946,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-unit.json"
+  },
+  {
+    "file": "tests/unit/stock.test.ts",
+    "title": "retains missing expected quantity and rejects duplicate SKU/line and mass assignment",
+    "status": "Passed",
+    "durationMs": 5.706247999999988,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-unit.json"
+  },
+  {
+    "file": "tests/unit/stock.test.ts",
+    "title": "rejects negative/fractional/oversize quantities and future observations",
+    "status": "Passed",
+    "durationMs": 1.7541080000000022,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-unit.json"
+  },
+  {
+    "file": "tests/unit/stock.test.ts",
+    "title": "requires inspection source and a positive held quantity, rejecting count-kind payloads",
+    "status": "Passed",
+    "durationMs": 1.8641720000000248,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-unit.json"
+  },
+  {
+    "file": "tests/unit/stock.test.ts",
+    "title": "rejects repeated or unknown pagination parameters",
+    "status": "Passed",
+    "durationMs": 3.492602000000005,
+    "reason": "Assertions executed and passed",
+    "report": "test-results/qa-unit.json"
+  }
+]

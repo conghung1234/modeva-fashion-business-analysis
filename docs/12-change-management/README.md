@@ -16,3 +16,5 @@ Nguồn tham khảo được áp dụng: ThamKhao1 schema/API giúp rà field/DT
 Hồi quy Phase12 dùng cases/uat-journeys tại thư mục này, report/evidence mới và13 tài liệu sinh tự động. **Giữ nguyên** bộ Phase11 tại docs/11-testing và runtime/ảnh phase11; kết quả cũ chỉ chứng minh baseline cũ. `pnpm verify:qa` chạy release đang hoạt động; `pnpm verify:qa-evidence` kiểm source/case/receipt/document consistency, không chạy lại test sản phẩm.
 
 Trạng thái thực thi/CI hiện hành xem [PROGRESS](../../PROGRESS.md). Kết quả chưa có report là Not Run; không lấy thiết kế CR hoặc estimate làm bằng chứng đã hoạt động. Sau khi chốt Phase12, bước tiếp theo của prompt là **Phase13 — Deployment & Handover**.
+
+Đã chốt thực thi: [CI `b6f4732`](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/51054615637) Passed, 88 unit / 280 integration / 170 Playwright; [143case summary](TEST_SUMMARY_REPORT.md) có133Passed/10Blocked và13/14SimulatedUAT Passed. `verify:qa-evidence` Passed; lưu artifact/hash riêng Phase12 và giữ baseline trước đó. Commit source/closure xem Git/PROGRESS.

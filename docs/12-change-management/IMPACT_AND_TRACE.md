@@ -33,3 +33,5 @@
 | TC-QA-143 | Customer profile→UI quote→checkout→own/raw revision | Profile B/C không thay snapshot A trước/sau checkout; một đơn Pending | FR-005/006/009; AC-010/028 |
 
 Nguồn TC/callback hash và steps/data/expected đầy đủ ở cases.json trong thư mục này. Actual/Status/CI chỉ lấy execution report của batch thật; không sửa tay để đóng CR. [Review tự phản biện](../project-control/REVIEW_PHASE12.md) ghi disposition và giới hạn. Quy trình semantic/field không đổi thì model/OpenAPI giữ nguyên bytes; addendum [Database Design](../06-system-design/DATABASE_DESIGN.md) và contract sử dụng nói rõ no migration, không tạo schema/API song song.
+
+Kết quả release: [CI source `b6f4732`](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/51054615637) Passed, 88 unit / 280 integration / 170 Playwright; TC-QA-138…143 Passed trong batch143TC (133Passed/10Blocked).14SimulatedUAT có13Passed/1Blocked; không business sign-off. Archive digest/freshness tại CI receipt; commit closure chỉ docs/evidence.

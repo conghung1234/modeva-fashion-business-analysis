@@ -1,8 +1,16 @@
-# Phase12 — thay đổi sau MVP đang kiểm chứng
+# Phase12 — Change Management đã chốt trong phạm vi mô phỏng
 
-Đã lập [3 CR mô phỏng với16 trường impact/decision](docs/12-change-management/CHANGE_REQUESTS.md), chọn **CR-001: chọn địa chỉ own đã lưu tại giao hàng**, hoãn loyalty và freeship vì cần policy/ledger/activation. Tái dùng API/schema/quyền hiện có; không auto-default, copy/edit cho lần mua, phone bắt buộc, đổi input bỏ quote/consent; profile thay không hồi tính đơn. Giữ UI MODEVA và dataset lịch sử. [Spec](docs/12-change-management/CR-001.md) · [impact/RTM](docs/12-change-management/IMPACT_AND_TRACE.md) · [trước/sau](docs/12-change-management/BEFORE_AFTER.md) · [review062](docs/project-control/REVIEW_PHASE12.md).
+Đã lập **3 CR đủ16trường phân tích và quyết định mô phỏng**, triển khai **CR-001: chọn địa chỉ own đã lưu khi giao hàng**. [Register](docs/12-change-management/CHANGE_REQUESTS.md) · [spec](docs/12-change-management/CR-001.md) · [impact/RTM](docs/12-change-management/IMPACT_AND_TRACE.md) · [trước/sau](docs/12-change-management/BEFORE_AFTER.md) · [self-review062](docs/project-control/REVIEW_PHASE12.md). CR-002 loyalty và CR-003 freeship Deferred vì cần policy/ledger/activation; không UI/giá/điểm giả.
 
-Local đã Passed88unit/lint/typecheck/build, **17cart +15checkout browser**, gồm6case mới, bốnviewport và source snapshot A→B→C.7 source/view checks/3CR16fields/BPMN structure và local links Passed; đây là document checks riêng. Active QA chuyển riêng sang Phase12,143cases/133bindings/10blockers,14SimulatedUAT journeys; hiện báo cáo thiết kế Not Run, **chưa nhận full regression/CI Passed**. Bộ Phase11 và evidence cũ giữ nguyên. Mốc source sẽ push để CI chạy toàn bộ; kết quả cuối cập nhật sau đúng receipt.
+Customer tự tải/chọn địa chỉ, sửa bản sao cho lần mua; không auto-default, email=null, không ghi sổ từ giỏ. Thay input/mode bỏ quote/consent, thiếu phone cần bổ sung, lỗi/rỗng vẫn nhập tay. Current session API vẫn chặn sau logout. Profile B/C đổi trước/sau checkout không hồi tính địa chỉ A của quote/đơn. Model24collections/368fields, OpenAPI, role matrix, SIM-COM-1 và dữ liệu/ảnh MODEVA giữ nguyên.
+
+**CI source `b6f4732` Passed: 88 unit / 280 integration / 170 Playwright**, lint/typecheck/build/peers/audit. [Run](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/51054615637) · [runtime](docs/09-development/evidence/phase12/validation.json) · [CI receipt](docs/09-development/evidence/phase12/ci.json). **383 source hashes / 105 ảnh**, archiveSHA256 đã đối chiếu GitHub; `pnpm verify:qa-evidence` Passed sau import artifact trên Windows. Commit closure chỉ docs/evidence, không đổi các nguồn đã kiểm.
+
+**143TC:133Passed/10Blocked/0Failed/0NotRun;14SimulatedUAT:13Passed/1Blocked**. [Summary](docs/12-change-management/TEST_SUMMARY_REPORT.md) · [execution](docs/12-change-management/TEST_EXECUTION_REPORT.md) · [coverage](docs/12-change-management/TEST_COVERAGE_MATRIX.md). Supporting examples không full120AC/112API hoặc business/production sign-off.10scope blockers trước vẫn công khai; archival UX preview check thiếu ảnh lịch sử không được nhận Passed hoặc dùng thay runtime UI.
+
+Local88unit/lint/typecheck/build và17cart+15checkout browser Passed,7source/view checks/3CR16fields/BPMNstructure/links Passed là document checks riêng. Full regression lấy từ CI, không claim full local batch. Đã verify demo300đơn, fingerprint `209e2788d784c6470f3ded2856590f665175a10c8a12c28171ece4534c90f9a6` nguyên; web4700/4800 mở lại bằng mã mới, HTTP/cart200. Phase11 cases/receipts/ảnh, canonical schema/API và prompt gốc nguyên byte/LF-equivalent.
+
+Bước tiếp theo prompt: **Phase13 — Deployment & Handover** với20đầu ra, cấu hình triển khai/backup/restore/rollback và demo online khi đủ quyền/cấu hình. Không phải production đã deploy. Next DOC242/DEC156/CTRL063.
 
 ---
 

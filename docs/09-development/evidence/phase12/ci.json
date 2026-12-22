@@ -1,0 +1,32 @@
+{
+  "result": "Passed",
+  "businessData": "Simulated",
+  "sourceCommit": "b6f47323ce9446e35b7947730d4b3bae0efe0916",
+  "runId": 51054615637,
+  "jobId": 157635123479,
+  "url": "https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/51054615637",
+  "artifactId": 17546450971,
+  "artifactUrl": "https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/51054615637/artifacts/17546450971",
+  "archiveSha256": "5b25cc4c71656d40b00b4a8e90ec33174a301a87779f6c3c7870b405a1a24ef7",
+  "validationSha256": "099895285fd3eeb13d1c63f60c8eab40b9abd5e810c3ba4d0cbd0b1d4340483c",
+  "qaExecutionSha256": "cb6e15cf99f8472e89313af2cb8fbfa182892a7d43ef63901d45f18f3f0c3e3f",
+  "unitTests": 88,
+  "integrationTests": 280,
+  "playwrightTests": 170,
+  "qaCases": 143,
+  "qaCasesPassed": 133,
+  "qaCasesBlocked": 10,
+  "simulatedUat": {
+    "Passed": 13,
+    "Blocked": 1
+  },
+  "sources": 383,
+  "screenshots": 105,
+  "importedAt": "2026-12-22T12:26:24.181798+00:00",
+  "archiveDigestVerified": true,
+  "sourceScreenshotCaseAndGeneratedDocumentCheck": "pnpm verify:qa-evidence Passed after allowlisted CI artifact import on Windows; no extra product tests rerun",
+  "localScope": "88unit/lint/typecheck/build and17cart/15checkout browser Passed; full regression authoritative from CI, no local full batch claim",
+  "historicalScope": "Phase10/11 evidence preserved; current-source hash set unchanged in documentation closure",
+  "decision": "Conditional implemented simulated web gate Passed; full-scope/production No-Go",
+  "next": "Phase13 Deployment & Handover"
+}

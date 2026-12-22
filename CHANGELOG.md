@@ -1,6 +1,6 @@
 ## Chọn địa chỉ đã lưu và quản lý thay đổi sau MVP
 
-CR-001 nối own address book với delivery quote: explicit selection, editable copy, manual fallback, current-session reads, no implicit profile update/email reuse, new quote/consent after edits and immutable historical order address. Added6 browser cases;32cart/checkout and88unit/lint/typecheck/build Passed locally. CR-002 loyalty/CR-003 freeship remain Deferred.3full impact profiles, before/after, versioned addenda across BRD/SRS/rules/process/stories/backlog/data/UI/RTM; Phase12 evidence isolated from Phase11. Full CI pending until source push; no new schema/API or pricing policy.
+CR-001 nối own address book với delivery quote: explicit selection, editable copy, manual fallback, current-session reads, no implicit profile update/email reuse, new quote/consent after edits and immutable historical order address. Added6 browser cases;32cart/checkout and88unit/lint/typecheck/build Passed locally. CR-002 loyalty/CR-003 freeship remain Deferred.3full impact profiles, before/after, versioned addenda across BRD/SRS/rules/process/stories/backlog/data/UI/RTM; Phase12 evidence isolated from Phase11. Full [CI `b6f4732`](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/51054615637) Passed: 88 unit / 280 integration / 170 Playwright;133TC Passed/10Blocked,13/14SimulatedUAT Passed; 383 source hashes / 105 ảnh. Verified archive digest and evidence freshness. No new schema/API or pricing policy.
 
 ## Footer liên hệ và giờ mở cửa — 22/12/2026
 

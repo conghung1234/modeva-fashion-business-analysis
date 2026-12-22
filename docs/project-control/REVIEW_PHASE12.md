@@ -25,3 +25,5 @@ Tự phản biện có hỗ trợ AI, không independent review hoặc business 
 | Hứa freeship/loyalty mà chưa có policy/migration | CR002/003 có16 impact fields, status Deferred | Không code/UI/banner/priceRules giả; mở lại khi chốt source/activation/reversal |
 
 Kết quả cuối và exact-source CI ghi ở [PROGRESS](../../PROGRESS.md), [QA summary](../12-change-management/TEST_SUMMARY_REPORT.md). Các test mới chỉ supporting examples theo FR/AC liên quan. Các scope blockers native exchange/POS/amendments/review/purchase/load/restore/wishlist/promotion/report history giữ công khai.
+
+Chốt verification: [CI `b6f4732`](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/51054615637) Success, 88 unit / 280 integration / 170 Playwright;133TC Passed/10Blocked,13/14SimulatedUAT Passed; 383 source hashes / 105 ảnh. Archive digest và `verify:qa-evidence` Passed sau import artifact đúng source trên Windows; source closure không đổi. Local focused32browser/88unit đạt, không claim full local. Dataset300đơn fingerprint nguyên; schema/OpenAPI/prompt và Phase11 artifacts không đổi.

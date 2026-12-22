@@ -10,7 +10,7 @@ Ngày thực hiện theo Git/CI receipt. Người đề xuất và phân tích: 
 
 | CR | Yêu cầu | Ưu tiên / effort ước lượng | Recommendation | Decision mô phỏng | Implementation |
 |---|---|---|---|---|---|
-| [CR-001](CR-001.md) | Chọn địa chỉ own đã lưu khi lấy quote giao hàng | Should / 2–3 ngày công | Chọn, tái dùng producer đã có; giữ xác nhận từng lần | Accepted for simulated implementation, DEC-155 | Đã viết code/test; kết quả thực thi tại PROGRESS và QA hiện hành |
+| [CR-001](CR-001.md) | Chọn địa chỉ own đã lưu khi lấy quote giao hàng | Should / 2–3 ngày công | Chọn, tái dùng producer đã có; giữ xác nhận từng lần | Accepted for simulated implementation, DEC-155 | Implemented & verified trong scope mô phỏng;6case mới Passed/fullCI đúng source; chi tiết tại PROGRESS và QA hiện hành |
 | [CR-002](CR-002.md) | Điểm khách hàng thân thiết | Could / 15–25 ngày công sau chốt policy | Hoãn, cần nghĩa vụ điểm và reversal có nguồn | Deferred; không policy hoặc API ngầm | Chưa triển khai; không ghi số điểm giả trên UI |
 | [CR-003](CR-003.md) | Miễn phí giao hàng theo giá trị đơn | Should / 5–8 ngày công sau chốt policy | Hoãn đến khi chốt basis/threshold/version | Deferred; SIM-COM-1 giữ nguyên | Chưa triển khai; delivery25.000đ/pickup0đ theo nguồn hiện hành |
 
