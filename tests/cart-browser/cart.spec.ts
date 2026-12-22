@@ -66,7 +66,7 @@ test("invalid coupon is explicit in the UI, removal re-quotes and draft line del
 });
 test("Customer login and reload preserve its own cart and leave the Guest cart separate",async({page})=>{
   await addUI(page);const guest=await create(page.request);await page.goto("/dang-nhap");const c=credential("Customer");await page.getByLabel("Email",{exact:true}).fill(c.email);await page.getByLabel("Mật khẩu",{exact:true}).fill(c.password);await page.getByRole("button",{name:"Đăng nhập",exact:true}).click();await expect(page).toHaveURL(/\/tai-khoan$/);
-  await page.getByRole("navigation",{name:"Điều hướng chính"}).getByRole("link",{name:"Giỏ hàng",exact:true}).click();const account=await create(page.request);expect(account.id).not.toBe(guest.id);expect((await page.request.get(`/api/v1/carts/${guest.id}`)).status()).toBe(404);await page.reload();expect((await read(page.request,account.id)).id).toBe(account.id);
+  await page.getByRole("banner").getByRole("link",{name:"Giỏ hàng",exact:true}).click();const account=await create(page.request);expect(account.id).not.toBe(guest.id);expect((await page.request.get(`/api/v1/carts/${guest.id}`)).status()).toBe(404);await page.reload();expect((await read(page.request,account.id)).id).toBe(account.id);
 });
 test("DB expiry overrides a still-present Guest cookie before lookup or same-key replay",async({request})=>{
   const key=crypto.randomUUID(),c=await data<CartView>(await command(request,"carts",{},undefined,key));let operationId="";
