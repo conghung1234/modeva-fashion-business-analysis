@@ -1,0 +1,702 @@
+"Test Case ID","Requirement ID","AC supporting IDs","Module","Test Scenario","Preconditions","Test Steps","Test Data","Expected Result","Actual Result","Status","Priority","Severity","Evidence"
+"TC-QA-001","FR-029;NFR-007","AC-002","accounts","Guest is redirected and unsafe/malformed requests are rejected before side effects","Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.
+Guest; Origin khác site; JSON trùng field; role=Admin","1. Chạy đầy đủ pnpm test:accounts; test có thể dùng trạng thái từ các ca trước trong cùng suite.
+2. Mở trang tài khoản khi chưa đăng nhập
+3. gửi đăng ký thiếu/sai Origin và payload thừa role","Guest; Origin khác site; JSON trùng field; role=Admin; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.","Redirect đăng nhập
+HTTP401/403/400/422/415/413 theo loại lỗi
+không cấp phiên/quyền","This reviewed test was not found in a fresh executed report","Not Run","P1","","tests/accounts-browser/accounts.spec.ts :: Guest is redirected and unsafe/malformed requests are rejected before side effects :: test-results/accounts-e2e.json"
+"TC-QA-002","FR-029","AC-001","accounts","registration is generic, has no automatic session, and the form works with keyboard","Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.
+Guest mới và email Customer có sẵn; mật khẩu giả lập sinh tại runtime","1. Chạy đầy đủ pnpm test:accounts; test có thể dùng trạng thái từ các ca trước trong cùng suite.
+2. Điền form đăng ký và gửi
+3. đăng ký lại email có sẵn
+4. dùng Tab vào liên kết bỏ qua","Guest mới và email Customer có sẵn; mật khẩu giả lập sinh tại runtime; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.","Phản hồi accepted chung
+không auto-login
+không lộ email tồn tại
+focus bàn phím dùng được","This reviewed test was not found in a fresh executed report","Not Run","P1","","tests/accounts-browser/accounts.spec.ts :: registration is generic, has no automatic session, and the form works with keyboard :: test-results/accounts-e2e.json"
+"TC-QA-003","FR-005;FR-029","AC-007","accounts","Customer edits own contact and addresses; logout revokes captured session","Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.
+Customer; phiên đã chụp; contact và địa chỉ mô phỏng","1. Chạy đầy đủ pnpm test:accounts; test có thể dùng trạng thái từ các ca trước trong cùng suite.
+2. Đăng nhập qua UI
+3. lưu hồ sơ và địa chỉ
+4. tải lại rồi đăng xuất
+5. gọi API bằng phiên cũ","Customer; phiên đã chụp; contact và địa chỉ mô phỏng; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.","Dữ liệu riêng được lưu
+địa chỉ còn sau reload
+phiên cũ trả401 sau logout","This reviewed test was not found in a fresh executed report","Not Run","P1","","tests/accounts-browser/accounts.spec.ts :: Customer edits own contact and addresses; logout revokes captured session :: test-results/accounts-e2e.json"
+"TC-QA-004","FR-029;FR-030;NFR-001","","accounts","all five authenticated roles enforce server routes; Guest remains without a role grant","Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.
+Admin, Manager, Sales, Warehouse, Customer và Guest","1. Chạy đầy đủ pnpm test:accounts; test có thể dùng trạng thái từ các ca trước trong cùng suite.
+2. Đăng nhập từng vai trò
+3. gọi các route tài khoản/quản trị
+4. so DTO","Admin, Manager, Sales, Warehouse, Customer và Guest; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.","Chỉ server scope được phép
+Guest không có grant
+không lộ field nội bộ","This reviewed test was not found in a fresh executed report","Not Run","P1","","tests/accounts-browser/accounts.spec.ts :: all five authenticated roles enforce server routes; Guest remains without a role grant :: test-results/accounts-e2e.json"
+"TC-QA-005","FR-005;FR-029;NFR-004","AC-011;AC-012","accounts","profile HTTP preconditions, duplicate intent replay, address validation and object isolation","Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.
+If-Match thiếu/cũ; cùng Idempotency-Key; địa chỉ sai; ID chủ khác","1. Chạy đầy đủ pnpm test:accounts; test có thể dùng trạng thái từ các ca trước trong cùng suite.
+2. Gửi lệnh profile thiếu/cũ version
+3. replay cùng payload
+4. đổi payload hoặc đối tượng","If-Match thiếu/cũ; cùng Idempotency-Key; địa chỉ sai; ID chủ khác; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.","Chặn precondition và input sai
+replay không ghi lần hai
+không đọc/sửa hồ sơ người khác","This reviewed test was not found in a fresh executed report","Not Run","P1","","tests/accounts-browser/accounts.spec.ts :: profile HTTP preconditions, duplicate intent replay, address validation and object isolation :: test-results/accounts-e2e.json"
+"TC-QA-006","FR-005;FR-007;NFR-001","","accounts","Sales sees only assigned contacts; reassignment revokes object access and replay","Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.
+Sales được phân công contact; reassignment sang người khác","1. Chạy đầy đủ pnpm test:accounts; test có thể dùng trạng thái từ các ca trước trong cùng suite.
+2. Đọc contact khi còn scope
+3. chuyển phân công
+4. thử đọc và replay bằng Sales cũ","Sales được phân công contact; reassignment sang người khác; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.","Chỉ contact được giao được thấy
+mất quyền có hiệu lực ngay cả với replay","This reviewed test was not found in a fresh executed report","Not Run","P1","","tests/accounts-browser/accounts.spec.ts :: Sales sees only assigned contacts; reassignment revokes object access and replay :: test-results/accounts-e2e.json"
+"TC-QA-007","FR-030","","accounts","Admin creates locked staff, cannot activate missing identity, and cannot self-lock","Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.
+Admin; staff mới locked chưa đủ identity","1. Chạy đầy đủ pnpm test:accounts; test có thể dùng trạng thái từ các ca trước trong cùng suite.
+2. Tạo staff locked
+3. yêu cầu activate khi thiếu identity
+4. thử tự khóa Admin","Admin; staff mới locked chưa đủ identity; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.","Không activate thiếu căn cứ
+không tự khóa
+không tạo quyền nghiệp vụ mặc định","This reviewed test was not found in a fresh executed report","Not Run","P1","","tests/accounts-browser/accounts.spec.ts :: Admin creates locked staff, cannot activate missing identity, and cannot self-lock :: test-results/accounts-e2e.json"
+"TC-QA-008","FR-030;NFR-001","","accounts","grant editor changes a role and immediately revokes target's open session","Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.
+Admin và tài khoản đích có phiên đang mở","1. Chạy đầy đủ pnpm test:accounts; test có thể dùng trạng thái từ các ca trước trong cùng suite.
+2. Sửa role trong grant editor
+3. gửi lại yêu cầu từ phiên cũ của đích","Admin và tài khoản đích có phiên đang mở; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.","Grant lưu đúng
+phiên cũ bị thu hồi theo authVersion ngay","This reviewed test was not found in a fresh executed report","Not Run","P1","","tests/accounts-browser/accounts.spec.ts :: grant editor changes a role and immediately revokes target's open session :: test-results/accounts-e2e.json"
+"TC-QA-009","FR-029;NFR-007","","accounts","durable login limits return 429 Retry-After without leaking unknown accounts","Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.
+Email không tồn tại; bucket giới hạn đăng nhập","1. Chạy đầy đủ pnpm test:accounts; test có thể dùng trạng thái từ các ca trước trong cùng suite.
+2. Gửi đủ lần đăng nhập sai
+3. gửi thêm một lần vượt giới hạn","Email không tồn tại; bucket giới hạn đăng nhập; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.","HTTP429 và Retry-After
+thông báo không tiết lộ tài khoản có tồn tại","This reviewed test was not found in a fresh executed report","Not Run","P1","","tests/accounts-browser/accounts.spec.ts :: durable login limits return 429 Retry-After without leaking unknown accounts :: test-results/accounts-e2e.json"
+"TC-QA-010","FR-029;NFR-008","","accounts","responsive login, profile and workspace keep readable layouts and real screenshots","Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.
+Các viewport320/390/768/1440; tài khoản fixture","1. Chạy đầy đủ pnpm test:accounts; test có thể dùng trạng thái từ các ca trước trong cùng suite.
+2. Mở đăng nhập/hồ sơ/workspace
+3. kiểm reflow và chụp ảnh","Các viewport320/390/768/1440; tài khoản fixture; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.","Không tràn trang
+biểu mẫu đọc được
+có ảnh runtime thực","This reviewed test was not found in a fresh executed report","Not Run","P2","","tests/accounts-browser/accounts.spec.ts :: responsive login, profile and workspace keep readable layouts and real screenshots :: test-results/accounts-e2e.json"
+"TC-QA-011","FR-002;NFR-006","AC-014;AC-017","catalogue","catalogue public HTTP validates filters, binds opaque cursors and masks private fields","Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.
+Filter sai; cursor của query khác; public catalogue","1. Chạy đầy đủ pnpm test:accounts; test có thể dùng trạng thái từ các ca trước trong cùng suite.
+2. Gọi danh sách với filter/cursor sai
+3. đối chiếu fields bản public","Filter sai; cursor của query khác; public catalogue; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.","Từ chối query không hợp lệ
+cursor gắn đúng filter
+không lộ private fields","This reviewed test was not found in a fresh executed report","Not Run","P1","","tests/accounts-browser/catalogue.spec.ts :: catalogue public HTTP validates filters, binds opaque cursors and masks private fields :: test-results/accounts-e2e.json"
+"TC-QA-012","FR-002","AC-015;AC-016","catalogue","Guest searches and filters from the UI with persistent URL and honest empty state","Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.
+Guest; từ khóa có/không khớp sản phẩm công bố","1. Chạy đầy đủ pnpm test:accounts; test có thể dùng trạng thái từ các ca trước trong cùng suite.
+2. Tìm kiếm qua UI
+3. áp lọc
+4. dùng từ khóa không có kết quả","Guest; từ khóa có/không khớp sản phẩm công bố; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.","URL giữ query
+đúng sản phẩm
+empty thật có hướng đổi tìm kiếm","This reviewed test was not found in a fresh executed report","Not Run","P1","","tests/accounts-browser/catalogue.spec.ts :: Guest searches and filters from the UI with persistent URL and honest empty state :: test-results/accounts-e2e.json"
+"TC-QA-013","FR-002;FR-003","","catalogue","detail selects only real SKU and rechecks availability without fake stock or cart","Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.
+Product có SKU thực; tổ hợp không kinh doanh; tồn có nguồn","1. Chạy đầy đủ pnpm test:accounts; test có thể dùng trạng thái từ các ca trước trong cùng suite.
+2. Mở chi tiết
+3. chọn tổ hợp thực và tổ hợp sai
+4. kiểm lại availability","Product có SKU thực; tổ hợp không kinh doanh; tồn có nguồn; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.","Chỉ SKU thật được chọn
+không bịa stock hoặc thay SKU gần giống","This reviewed test was not found in a fresh executed report","Not Run","P1","","tests/accounts-browser/catalogue.spec.ts :: detail selects only real SKU and rechecks availability without fake stock or cart :: test-results/accounts-e2e.json"
+"TC-QA-014","FR-001;FR-002;NFR-001","","catalogue","six-role catalogue routes and field projections are enforced on the server","Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.
+Sáu vai trò; catalogue public và workspace","1. Chạy đầy đủ pnpm test:accounts; test có thể dùng trạng thái từ các ca trước trong cùng suite.
+2. Gọi route catalogue theo từng role
+3. kiểm field projection","Sáu vai trò; catalogue public và workspace; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.","Server áp đúng quyền đọc/ghi
+không lấy việc ẩn nút làm quyền","This reviewed test was not found in a fresh executed report","Not Run","P1","","tests/accounts-browser/catalogue.spec.ts :: six-role catalogue routes and field projections are enforced on the server :: test-results/accounts-e2e.json"
+"TC-QA-015","FR-001;NFR-004;NFR-007","AC-062","catalogue","catalogue writes reject CSRF, missing precondition and changed intent; operation lookup recovers","Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.
+Origin sai; If-Match thiếu; key cũ với payload khác","1. Chạy đầy đủ pnpm test:accounts; test có thể dùng trạng thái từ các ca trước trong cùng suite.
+2. Gửi lệnh catalogue sai header
+3. replay đúng và đổi payload
+4. tra operation","Origin sai; If-Match thiếu; key cũ với payload khác; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.","Chặn unsafe/precondition/conflict
+operation lookup khôi phục đúng kết quả","This reviewed test was not found in a fresh executed report","Not Run","P1","","tests/accounts-browser/catalogue.spec.ts :: catalogue writes reject CSRF, missing precondition and changed intent; operation lookup recovers :: test-results/accounts-e2e.json"
+"TC-QA-016","FR-001","AC-062","catalogue","Manager creates a draft through the workspace and Warehouse submits a proposal","Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.
+Manager và Warehouse; draft/proposal fixture","1. Chạy đầy đủ pnpm test:accounts; test có thể dùng trạng thái từ các ca trước trong cùng suite.
+2. Manager tạo draft trong workspace
+3. Warehouse gửi đề xuất","Manager và Warehouse; draft/proposal fixture; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.","Draft chưa public
+proposal giữ chờ đúng quyền, không tự publish","This reviewed test was not found in a fresh executed report","Not Run","P1","","tests/accounts-browser/catalogue.spec.ts :: Manager creates a draft through the workspace and Warehouse submits a proposal :: test-results/accounts-e2e.json"
+"TC-QA-017","FR-001;FR-031","AC-061","catalogue","Manager prepares SKU, media and size guide then publishes and archives through the UI","Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.
+Manager; draft từ suite; media/size guide có nguồn","1. Chạy đầy đủ pnpm test:accounts; test có thể dùng trạng thái từ các ca trước trong cùng suite.
+2. Tạo SKU thật
+3. gắn ảnh/bảng size
+4. publish rồi archive qua UI","Manager; draft từ suite; media/size guide có nguồn; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.","Chỉ bản đủ điều kiện public
+archive giữ lịch sử và không mất nguồn ảnh","This reviewed test was not found in a fresh executed report","Not Run","P1","","tests/accounts-browser/catalogue.spec.ts :: Manager prepares SKU, media and size guide then publishes and archives through the UI :: test-results/accounts-e2e.json"
+"TC-QA-018","FR-002;NFR-008","","catalogue","catalogue, detail and Manager workspace render on mobile and desktop without overflow","Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.
+Catalogue, detail và workspace; nhiều viewport","1. Chạy đầy đủ pnpm test:accounts; test có thể dùng trạng thái từ các ca trước trong cùng suite.
+2. Mở ba bề mặt
+3. kiểm width và chụp ảnh","Catalogue, detail và workspace; nhiều viewport; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.","Không overflow
+bảng đo/ảnh/control đọc được trên mobile và desktop","This reviewed test was not found in a fresh executed report","Not Run","P2","","tests/accounts-browser/catalogue.spec.ts :: catalogue, detail and Manager workspace render on mobile and desktop without overflow :: test-results/accounts-e2e.json"
+"TC-QA-019","FR-027;NFR-001","AC-116","reporting","reports enforce current six-role scope for summary and drilldown","Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.
+Guest và năm vai trò đăng nhập; summary và sources","1. Chạy đầy đủ pnpm test:accounts; test có thể dùng trạng thái từ các ca trước trong cùng suite.
+2. Gọi report và drilldown với từng role","Guest và năm vai trò đăng nhập; summary và sources; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.","Chỉ Manager có report scope được xem
+các vai trò khác401/403
+private no-store","This reviewed test was not found in a fresh executed report","Not Run","P1","","tests/accounts-browser/reporting.spec.ts :: reports enforce current six-role scope for summary and drilldown :: test-results/accounts-e2e.json"
+"TC-QA-020","FR-027;NFR-007","","reporting","report filters reject unknown authority, duplicate, future and invalid cursor inputs","Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.
+Query trùng/field lạ; cursor sai; asOf tương lai","1. Chạy đầy đủ pnpm test:accounts; test có thể dùng trạng thái từ các ca trước trong cùng suite.
+2. Gửi từng filter sai vào report/source endpoint","Query trùng/field lạ; cursor sai; asOf tương lai; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.","HTTP4xx có căn cứ
+không tự bỏ filter hoặc nhận cờ quyền client","This reviewed test was not found in a fresh executed report","Not Run","P1","","tests/accounts-browser/reporting.spec.ts :: report filters reject unknown authority, duplicate, future and invalid cursor inputs :: test-results/accounts-e2e.json"
+"TC-QA-021","FR-027;FR-028","AC-117","reporting","all ten report modes expose coverage and typed values without fabricating missing data","Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.
+Mười metric; stockAt/campaignId khi bắt buộc","1. Chạy đầy đủ pnpm test:accounts; test có thể dùng trạng thái từ các ca trước trong cùng suite.
+2. Gọi lần lượt RPT01..10
+3. kiểm typed value và coverage","Mười metric; stockAt/campaignId khi bắt buộc; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.","Đúng loại dữ liệu
+missing coverage giữ null/incomplete thay vì0","This reviewed test was not found in a fresh executed report","Not Run","P1","","tests/accounts-browser/reporting.spec.ts :: all ten report modes expose coverage and typed values without fabricating missing data :: test-results/accounts-e2e.json"
+"TC-QA-022","FR-027;NFR-008","","reporting","report UI preserves the selected identity and fits mobile and desktop","Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.
+Manager; viewport320/390/768/1440","1. Chạy đầy đủ pnpm test:accounts; test có thể dùng trạng thái từ các ca trước trong cùng suite.
+2. Mở báo cáo và vùng truy nguyên
+3. kiểm reflow
+4. chụp390/1440","Manager; viewport320/390/768/1440; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.","Giữ MODEVA
+không tràn ngang
+nguồn và bộ lọc đọc được","This reviewed test was not found in a fresh executed report","Not Run","P2","","tests/accounts-browser/reporting.spec.ts :: report UI preserves the selected identity and fits mobile and desktop :: test-results/accounts-e2e.json"
+"TC-QA-023","FR-020;FR-022;NFR-001","AC-053;AC-056","aftersales","strict return/refund HTTP rejects force flags, wrong resource version, role and unowned source","Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.
+Return/refund input thừa force; target/version sai","1. Chạy đầy đủ pnpm test:aftersales; test có thể dùng trạng thái từ các ca trước trong cùng suite.
+2. POST các lệnh sai contract, vai trò và source","Return/refund input thừa force; target/version sai; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.","Bị từ chối trước effects
+không nâng request thành eligibility hoặc refund","This reviewed test was not found in a fresh executed report","Not Run","P1","","tests/aftersales-browser/aftersales.spec.ts :: strict return/refund HTTP rejects force flags, wrong resource version, role and unowned source :: test-results/aftersales-e2e.json"
+"TC-QA-024","FR-020;FR-029","AC-052;AC-054","aftersales","owner return UI keeps a request separate, responsive and private","Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.
+Customer sở hữu đơn đã giao; case chưa quyết định","1. Chạy đầy đủ pnpm test:aftersales; test có thể dùng trạng thái từ các ca trước trong cùng suite.
+2. Gửi return request bằng UI
+3. xem case trên mobile/desktop","Customer sở hữu đơn đã giao; case chưa quyết định; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.","Chỉ là tiếp nhận
+chưa nhận hàng/hoàn tiền
+private theo chủ đơn","This reviewed test was not found in a fresh executed report","Not Run","P1","","tests/aftersales-browser/aftersales.spec.ts :: owner return UI keeps a request separate, responsive and private :: test-results/aftersales-e2e.json"
+"TC-QA-025","FR-020;FR-023;FR-022","AC-088","aftersales","Warehouse receives into H through real UI and Manager eligibility permits damaged return without refund","Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.
+Warehouse nhận hàng lỗi; Manager có eligibility C; nguồn inspection","1. Chạy đầy đủ pnpm test:aftersales; test có thể dùng trạng thái từ các ca trước trong cùng suite.
+2. Nhận qua UI vào H
+3. Manager xét eligible
+4. đọc kho/case/refund","Warehouse nhận hàng lỗi; Manager có eligibility C; nguồn inspection; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.","H có nguồn
+hàng lỗi vẫn có thể eligible
+chưa có refund chỉ do xét điều kiện","This reviewed test was not found in a fresh executed report","Not Run","P1","","tests/aftersales-browser/aftersales.spec.ts :: Warehouse receives into H through real UI and Manager eligibility permits damaged return without refund :: test-results/aftersales-e2e.json"
+"TC-QA-026","FR-022;NFR-003;NFR-004","AC-094;AC-096","aftersales","maker/checker UI reserves P then resolves the original execution through sourced refund","Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.
+Sales maker và Manager checker khác person; confirmed refund source","1. Chạy đầy đủ pnpm test:aftersales; test có thể dùng trạng thái từ các ca trước trong cùng suite.
+2. Gửi đề nghị
+3. duyệt
+4. execute giữ P
+5. nhập nguồn và tra lại","Sales maker và Manager checker khác person; confirmed refund source; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.","P chuyển Rf một lần theo nguồn
+không cộng hàng hoặc capture lần hai","This reviewed test was not found in a fresh executed report","Not Run","P1","","tests/aftersales-browser/aftersales.spec.ts :: maker/checker UI reserves P then resolves the original execution through sourced refund :: test-results/aftersales-e2e.json"
+"TC-QA-027","FR-020;NFR-004;NFR-009","AC-052","aftersales","lost return response keeps machine-only intent even after all remaining qty was requested","Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.
+Mất response return sau server effect; cùng durable key","1. Chạy đầy đủ pnpm test:aftersales; test có thể dùng trạng thái từ các ca trước trong cùng suite.
+2. Chặn response
+3. reload
+4. khôi phục request gốc","Mất response return sau server effect; cùng durable key; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.","Một case, không yêu cầu trả vượt lượng
+recovery giữ đúng key/context","This reviewed test was not found in a fresh executed report","Not Run","P1","","tests/aftersales-browser/aftersales.spec.ts :: lost return response keeps machine-only intent even after all remaining qty was requested :: test-results/aftersales-e2e.json"
+"TC-QA-028","FR-023;FR-020;NFR-004","AC-090","aftersales","lost receipt apply response reloads and recovers without receiving twice","Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.
+Receipt đã apply nhưng response mất","1. Chạy đầy đủ pnpm test:aftersales; test có thể dùng trạng thái từ các ca trước trong cùng suite.
+2. Apply nhận hàng
+3. làm mất response
+4. reload và phục hồi","Receipt đã apply nhưng response mất; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.","Không cộng Q/H lần hai
+cùng operation/receipt được trả lại","This reviewed test was not found in a fresh executed report","Not Run","P1","","tests/aftersales-browser/aftersales.spec.ts :: lost receipt apply response reloads and recovers without receiving twice :: test-results/aftersales-e2e.json"
+"TC-QA-029","FR-022;NFR-004","AC-096","aftersales","lost approval response remains recoverable after the decision changes","Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.
+Approval đã commit; response không tới UI","1. Chạy đầy đủ pnpm test:aftersales; test có thể dùng trạng thái từ các ca trước trong cùng suite.
+2. Duyệt refund
+3. mất response
+4. reload/tra cùng ý định","Approval đã commit; response không tới UI; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.","Khôi phục quyết định gốc
+không duyệt hoặc giữ nghĩa vụ lần hai","This reviewed test was not found in a fresh executed report","Not Run","P1","","tests/aftersales-browser/aftersales.spec.ts :: lost approval response remains recoverable after the decision changes :: test-results/aftersales-e2e.json"
+"TC-QA-030","FR-020;NFR-009","AC-054","aftersales","disabled browser storage prevents return dispatch","Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.
+Browser storage bị vô hiệu hóa","1. Chạy đầy đủ pnpm test:aftersales; test có thể dùng trạng thái từ các ca trước trong cùng suite.
+2. Thử gửi return request khi không lưu được recovery hint","Browser storage bị vô hiệu hóa; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.","Không dispatch thao tác nhạy cảm
+giữ cảnh báo và dữ liệu nhập","This reviewed test was not found in a fresh executed report","Not Run","P1","","tests/aftersales-browser/aftersales.spec.ts :: disabled browser storage prevents return dispatch :: test-results/aftersales-e2e.json"
+"TC-QA-031","FR-022;NFR-001","AC-095","aftersales","refund mock ingress requires its own audience and forbids caller amount/result","Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.
+Refund callback; sai audience; client gửi amount/result","1. Chạy đầy đủ pnpm test:aftersales; test có thể dùng trạng thái từ các ca trước trong cùng suite.
+2. Gọi mock ingress với credential hoặc payload sai","Refund callback; sai audience; client gửi amount/result; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.","Không nhận cookie staff thay source credential
+không nhận client outcome/amount","This reviewed test was not found in a fresh executed report","Not Run","P1","","tests/aftersales-browser/aftersales.spec.ts :: refund mock ingress requires its own audience and forbids caller amount/result :: test-results/aftersales-e2e.json"
+"TC-QA-032","FR-022;NFR-001","AC-092","aftersales","Manager cannot approve their own proposal and unrelated Sales cannot read its budget","Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.
+Maker và approver cùng người; Sales không được phân công","1. Chạy đầy đủ pnpm test:aftersales; test có thể dùng trạng thái từ các ca trước trong cùng suite.
+2. Thử tự duyệt đề nghị
+3. đọc budget từ Sales ngoài scope","Maker và approver cùng người; Sales không được phân công; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.","Deny independent reviewer
+không lộ C/Rf/P hoặc proposal riêng","This reviewed test was not found in a fresh executed report","Not Run","P1","","tests/aftersales-browser/aftersales.spec.ts :: Manager cannot approve their own proposal and unrelated Sales cannot read its budget :: test-results/aftersales-e2e.json"
+"TC-QA-033","FR-020;FR-014","","aftersales","Shipping failure does not become Returned or restore stock through a carrier callback","Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.
+Đơn Shipping; callback carrier thất bại","1. Chạy đầy đủ pnpm test:aftersales; test có thể dùng trạng thái từ các ca trước trong cùng suite.
+2. Nhập callback thất bại
+3. đọc order và kho","Đơn Shipping; callback carrier thất bại; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.","Không tự Returned, nhận lại hàng hoặc hoàn tồn chỉ từ callback","This reviewed test was not found in a fresh executed report","Not Run","P1","","tests/aftersales-browser/aftersales.spec.ts :: Shipping failure does not become Returned or restore stock through a carrier callback :: test-results/aftersales-e2e.json"
+"TC-QA-034","FR-020;FR-022;NFR-008","","aftersales","work queue is scoped and responsive","Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.
+Queue hậu mãi; scope và viewport mobile","1. Chạy đầy đủ pnpm test:aftersales; test có thể dùng trạng thái từ các ca trước trong cùng suite.
+2. Đọc hàng đợi bằng các vai trò
+3. kiểm reflow","Queue hậu mãi; scope và viewport mobile; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.","Đúng case được giao
+không lộ case khác
+UI không tràn","This reviewed test was not found in a fresh executed report","Not Run","P2","","tests/aftersales-browser/aftersales.spec.ts :: work queue is scoped and responsive :: test-results/aftersales-e2e.json"
+"TC-QA-035","FR-015;FR-018;NFR-001","AC-086","cancellations","strict HTTP uses order/root/promotion versions and current roles without force flags","Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.
+Các ETag order/root/promotion; cờ force và role sai","1. Chạy đầy đủ pnpm test:cancellations; test có thể dùng trạng thái từ các ca trước trong cùng suite.
+2. Gửi request/assessment/restore quota với version và role sai","Các ETag order/root/promotion; cờ force và role sai; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.","Server dùng đúng target version
+không nhận cờ ép kết quả","This reviewed test was not found in a fresh executed report","Not Run","P1","","tests/cancellations-browser/cancellations.spec.ts :: strict HTTP uses order/root/promotion versions and current roles without force flags :: test-results/cancellations-e2e.json"
+"TC-QA-036","FR-015;FR-010","AC-049;AC-085","cancellations","owner request UI and C assessment release R only; desktop and mobile remain usable","Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.
+Unpaid trước bàn giao; custody source độc lập; Manager C","1. Chạy đầy đủ pnpm test:cancellations; test có thể dùng trạng thái từ các ca trước trong cùng suite.
+2. Khách gửi request
+3. Manager xét nguồn
+4. xem order và kho","Unpaid trước bàn giao; custody source độc lập; Manager C; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.","Request chưa Cancelled
+quyết định hợp lệ nhả R, Q không tăng
+UI responsive","This reviewed test was not found in a fresh executed report","Not Run","P1","","tests/cancellations-browser/cancellations.spec.ts :: owner request UI and C assessment release R only; desktop and mobile remain usable :: test-results/cancellations-e2e.json"
+"TC-QA-037","FR-015;NFR-004;NFR-009","AC-049","cancellations","lost request response keeps codes-only original intent across reload","Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.
+Mất response request hủy; durable key gốc","1. Chạy đầy đủ pnpm test:cancellations; test có thể dùng trạng thái từ các ca trước trong cùng suite.
+2. Gửi request
+3. mất response
+4. reload/tra lại","Mất response request hủy; durable key gốc; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.","Không tạo request thứ hai
+giữ context/key đã lưu","This reviewed test was not found in a fresh executed report","Not Run","P1","","tests/cancellations-browser/cancellations.spec.ts :: lost request response keeps codes-only original intent across reload :: test-results/cancellations-e2e.json"
+"TC-QA-038","FR-015;FR-010;NFR-004","AC-085","cancellations","lost assessment response recovers original source refs without a second release","Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.
+Assessment đã commit; response mất","1. Chạy đầy đủ pnpm test:cancellations; test có thể dùng trạng thái từ các ca trước trong cùng suite.
+2. Xét hủy theo source
+3. reload và phục hồi","Assessment đã commit; response mất; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.","Một lần nhả R
+refs nguồn/operation gốc còn nguyên","This reviewed test was not found in a fresh executed report","Not Run","P1","","tests/cancellations-browser/cancellations.spec.ts :: lost assessment response recovers original source refs without a second release :: test-results/cancellations-e2e.json"
+"TC-QA-039","FR-015;NFR-009","","cancellations","disabled storage prevents a cancellation request dispatch","Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.
+Storage không dùng được","1. Chạy đầy đủ pnpm test:cancellations; test có thể dùng trạng thái từ các ca trước trong cùng suite.
+2. Thử gửi cancellation request","Storage không dùng được; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.","Không dispatch
+không tạo nghĩa vụ hủy không thể phục hồi","This reviewed test was not found in a fresh executed report","Not Run","P1","","tests/cancellations-browser/cancellations.spec.ts :: disabled storage prevents a cancellation request dispatch :: test-results/cancellations-e2e.json"
+"TC-QA-040","FR-015;FR-028","AC-051;AC-087","cancellations","stop callback requires independent audience and durable intent; ACK cannot cancel","Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.
+Stop intent bền vững; ACK khác confirmed stop","1. Chạy đầy đủ pnpm test:cancellations; test có thể dùng trạng thái từ các ca trước trong cùng suite.
+2. Gửi callback sai audience hoặc chưa có intent
+3. gửi ACK","Stop intent bền vững; ACK khác confirmed stop; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.","ACK chưa Cancelled
+không release R khi thiếu positive custody","This reviewed test was not found in a fresh executed report","Not Run","P1","","tests/cancellations-browser/cancellations.spec.ts :: stop callback requires independent audience and durable intent; ACK cannot cancel :: test-results/cancellations-e2e.json"
+"TC-QA-041","FR-015;FR-022;FR-013","AC-051","cancellations","paid cancellation retains captured money and a visible separate liability","Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.
+Đơn đã thu online; cancellation đủ nguồn","1. Chạy đầy đủ pnpm test:cancellations; test có thể dùng trạng thái từ các ca trước trong cùng suite.
+2. Hủy hợp lệ
+3. xem khoản thu và pending refund work","Đơn đã thu online; cancellation đủ nguồn; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.","Capture gốc giữ nguyên
+liability hoàn riêng
+không auto-refund","This reviewed test was not found in a fresh executed report","Not Run","P1","","tests/cancellations-browser/cancellations.spec.ts :: paid cancellation retains captured money and a visible separate liability :: test-results/cancellations-e2e.json"
+"TC-QA-042","FR-018;FR-015;NFR-001","AC-108","cancellations","Manager restores an unpaid coupon once while Sales has no restore control","Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.
+Unpaid cancellation; usage đang giữ quota; Sales và Manager","1. Chạy đầy đủ pnpm test:cancellations; test có thể dùng trạng thái từ các ca trước trong cùng suite.
+2. Thử restore bằng Sales
+3. Manager restore rồi replay","Unpaid cancellation; usage đang giữ quota; Sales và Manager; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.","Sales bị cấm
+quota được trả một lần theo đúng cancellation source","This reviewed test was not found in a fresh executed report","Not Run","P1","","tests/cancellations-browser/cancellations.spec.ts :: Manager restores an unpaid coupon once while Sales has no restore control :: test-results/cancellations-e2e.json"
+"TC-QA-043","FR-015;FR-025","AC-087","cancellations","Shipping stop evidence does not reverse issued stock or force Cancelled","Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.
+Đơn đã issue/Shipping; stop evidence sau đó","1. Chạy đầy đủ pnpm test:cancellations; test có thể dùng trạng thái từ các ca trước trong cùng suite.
+2. Xét hủy với nguồn stop
+3. đọc order/journal","Đơn đã issue/Shipping; stop evidence sau đó; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.","Không ép Cancelled hoặc tăng Q của hàng đã xuất","This reviewed test was not found in a fresh executed report","Not Run","P1","","tests/cancellations-browser/cancellations.spec.ts :: Shipping stop evidence does not reverse issued stock or force Cancelled :: test-results/cancellations-e2e.json"
+"TC-QA-044","FR-007;FR-015;NFR-001","AC-071","cancellations","queue and operation lookup remain scoped after assignment changes","Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.
+Case hủy đã đổi người phụ trách","1. Chạy đầy đủ pnpm test:cancellations; test có thể dùng trạng thái từ các ca trước trong cùng suite.
+2. Đọc queue và tra operation bằng người cũ","Case hủy đã đổi người phụ trách; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.","Scope và original purpose được tái kiểm cả replay/lookup","This reviewed test was not found in a fresh executed report","Not Run","P1","","tests/cancellations-browser/cancellations.spec.ts :: queue and operation lookup remain scoped after assignment changes :: test-results/cancellations-e2e.json"
+"TC-QA-045","FR-008;NFR-006;NFR-007","AC-023","cart","Guest cart cookie is scoped and private; unsafe, malformed and mass-assignment requests have no effects","Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.
+Guest cookie; Origin/query/JSON sai; mass assignment","1. Chạy đầy đủ pnpm test:cart; test có thể dùng trạng thái từ các ca trước trong cùng suite.
+2. Tạo giỏ
+3. gửi lệnh unsafe và dữ liệu thừa giá/quyền","Guest cookie; Origin/query/JSON sai; mass assignment; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.","Cookie private
+input sai không tạo effects
+không nhận giá client","This reviewed test was not found in a fresh executed report","Not Run","P1","","tests/cart-browser/cart.spec.ts :: Guest cart cookie is scoped and private; unsafe, malformed and mass-assignment requests have no effects :: test-results/cart-e2e.json"
+"TC-QA-046","FR-008;NFR-001","AC-023","cart","six-role server scope permits Customer/Guest and denies staff even with a valid Guest cookie","Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.
+Guest/Customer và bốn vai trò staff; cookie Guest hợp lệ","1. Chạy đầy đủ pnpm test:cart; test có thể dùng trạng thái từ các ca trước trong cùng suite.
+2. Gọi cart routes bằng từng danh tính kể cả staff có Guest cookie","Guest/Customer và bốn vai trò staff; cookie Guest hợp lệ; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.","Guest/Customer đúng chủ được dùng
+staff không fallback Guest","This reviewed test was not found in a fresh executed report","Not Run","P1","","tests/cart-browser/cart.spec.ts :: six-role server scope permits Customer/Guest and denies staff even with a valid Guest cookie :: test-results/cart-e2e.json"
+"TC-QA-047","FR-008;NFR-004","AC-023","cart","line edits enforce versions, exact intent, boundaries and atomic concurrent replacement","Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.
+Qty0/100/phân số; duplicate SKU; ETag/key conflict","1. Chạy đầy đủ pnpm test:cart; test có thể dùng trạng thái từ các ca trước trong cùng suite.
+2. Thay lines bằng payload biên
+3. replay và chạy hai replacement đồng thời","Qty0/100/phân số; duplicate SKU; ETag/key conflict; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.","Server chặn sai
+không ghi dở
+một version thắng và replay đúng","This reviewed test was not found in a fresh executed report","Not Run","P1","","tests/cart-browser/cart.spec.ts :: line edits enforce versions, exact intent, boundaries and atomic concurrent replacement :: test-results/cart-e2e.json"
+"TC-QA-048","FR-008;FR-017;FR-018","AC-025","cart","quote HTTP returns exact immutable DTO and a scoped recovery operation without stock or quota holds","Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.
+Quote pickup/delivery; cart current; known stock","1. Chạy đầy đủ pnpm test:cart; test có thể dùng trạng thái từ các ca trước trong cùng suite.
+2. Yêu cầu quote
+3. kiểm exact DTO và operation recovery","Quote pickup/delivery; cart current; known stock; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.","Giá/phí từ server
+quote chưa giữ SKU/quota hoặc thu tiền","This reviewed test was not found in a fresh executed report","Not Run","P1","","tests/cart-browser/cart.spec.ts :: quote HTTP returns exact immutable DTO and a scoped recovery operation without stock or quota holds :: test-results/cart-e2e.json"
+"TC-QA-049","FR-008;FR-003","","cart","unknown stock prevents a quote while preserving the draft; invalid source lines cannot partially replace it","Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.
+Unknown stock; dòng SKU nguồn không hợp lệ","1. Chạy đầy đủ pnpm test:cart; test có thể dùng trạng thái từ các ca trước trong cùng suite.
+2. Quote giỏ chưa có coverage
+3. thay nhiều dòng có một dòng sai","Unknown stock; dòng SKU nguồn không hợp lệ; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.","Giỏ cũ còn sửa được
+không quote bịa hoặc partial replacement","This reviewed test was not found in a fresh executed report","Not Run","P1","","tests/cart-browser/cart.spec.ts :: unknown stock prevents a quote while preserving the draft; invalid source lines cannot partially replace it :: test-results/cart-e2e.json"
+"TC-QA-050","FR-008;FR-017;FR-009","AC-022","cart","actual UI adds the selected SKU, saves quantity/coupon and previews delivery totals","Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.
+SKU được chọn; qty và coupon; giao hàng","1. Chạy đầy đủ pnpm test:cart; test có thể dùng trạng thái từ các ca trước trong cùng suite.
+2. Thêm đúng SKU
+3. lưu lượng/mã
+4. xem quote delivery qua UI","SKU được chọn; qty và coupon; giao hàng; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.","Đúng SKU/lượng
+discount và shipping có nguồn
+không tự checkout","This reviewed test was not found in a fresh executed report","Not Run","P1","","tests/cart-browser/cart.spec.ts :: actual UI adds the selected SKU, saves quantity/coupon and previews delivery totals :: test-results/cart-e2e.json"
+"TC-QA-051","FR-008;FR-017","AC-026","cart","invalid coupon is explicit in the UI, removal re-quotes and draft line deletion persists","Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.
+Mã không hợp lệ; coupon removal; dòng cần xóa","1. Chạy đầy đủ pnpm test:cart; test có thể dùng trạng thái từ các ca trước trong cùng suite.
+2. Nhập mã sai
+3. xem lý do
+4. bỏ mã và quote lại
+5. xóa dòng","Mã không hợp lệ; coupon removal; dòng cần xóa; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.","Thông báo rõ
+tính lại không giảm sai
+xóa dòng tồn tại sau reload","This reviewed test was not found in a fresh executed report","Not Run","P1","","tests/cart-browser/cart.spec.ts :: invalid coupon is explicit in the UI, removal re-quotes and draft line deletion persists :: test-results/cart-e2e.json"
+"TC-QA-052","FR-008;FR-029","AC-006","cart","Customer login and reload preserve its own cart and leave the Guest cart separate","Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.
+Giỏ Guest khác giỏ account; Customer đăng nhập","1. Chạy đầy đủ pnpm test:cart; test có thể dùng trạng thái từ các ca trước trong cùng suite.
+2. Tạo giỏ Guest
+3. login Customer
+4. reload và đọc lại","Giỏ Guest khác giỏ account; Customer đăng nhập; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.","Cart riêng theo owner
+không auto-merge hoặc mở giỏ Guest cho account","This reviewed test was not found in a fresh executed report","Not Run","P1","","tests/cart-browser/cart.spec.ts :: Customer login and reload preserve its own cart and leave the Guest cart separate :: test-results/cart-e2e.json"
+"TC-QA-053","FR-008;NFR-001","AC-023","cart","DB expiry overrides a still-present Guest cookie before lookup or same-key replay","Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.
+Cookie Guest còn nhưng DB expiry đã qua","1. Chạy đầy đủ pnpm test:cart; test có thể dùng trạng thái từ các ca trước trong cùng suite.
+2. Đọc/ghi/tra và replay cùng key sau DB expiry","Cookie Guest còn nhưng DB expiry đã qua; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.","DB expiry là căn cứ
+không mở context chỉ vì cookie còn","This reviewed test was not found in a fresh executed report","Not Run","P1","","tests/cart-browser/cart.spec.ts :: DB expiry overrides a still-present Guest cookie before lookup or same-key replay :: test-results/cart-e2e.json"
+"TC-QA-054","FR-008;FR-009;NFR-009","","cart","the UI marks a quote expired after five minutes and never presents it as a reservation","Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.
+Quote có hạn5 phút","1. Chạy đầy đủ pnpm test:cart; test có thể dùng trạng thái từ các ca trước trong cùng suite.
+2. Cho đồng hồ UI vượt validUntil
+3. quan sát nút và nhãn","Quote có hạn5 phút; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.","Hiện expired
+không trình quote là reservation hoặc tự gia hạn","This reviewed test was not found in a fresh executed report","Not Run","P2","","tests/cart-browser/cart.spec.ts :: the UI marks a quote expired after five minutes and never presents it as a reservation :: test-results/cart-e2e.json"
+"TC-QA-055","FR-008;NFR-004;NFR-009","","cart","a lost quote response retries the original key once and recovers without another quote operation","Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.
+Quote response mất sau server effect","1. Chạy đầy đủ pnpm test:cart; test có thể dùng trạng thái từ các ca trước trong cùng suite.
+2. Giữ key
+3. retry một lần và tra operation gốc","Quote response mất sau server effect; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.","Không tạo quote operation thứ hai hoặc giữ SKU/quota","This reviewed test was not found in a fresh executed report","Not Run","P1","","tests/cart-browser/cart.spec.ts :: a lost quote response retries the original key once and recovers without another quote operation :: test-results/cart-e2e.json"
+"TC-QA-056","FR-008;NFR-008","","cart","cart and quote render without errors or horizontal page overflow at 320/390/768/1440","Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.
+Giỏ và quote ở320/390/768/1440","1. Chạy đầy đủ pnpm test:cart; test có thể dùng trạng thái từ các ca trước trong cùng suite.
+2. Mở/sửa giỏ và quote
+3. theo dõi lỗi JS và width","Giỏ và quote ở320/390/768/1440; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.","Không lỗi render/tràn ngang
+controls dùng được","This reviewed test was not found in a fresh executed report","Not Run","P2","","tests/cart-browser/cart.spec.ts :: cart and quote render without errors or horizontal page overflow at 320/390/768/1440 :: test-results/cart-e2e.json"
+"TC-QA-057","FR-009;FR-006;NFR-007","AC-032","checkout","checkout rejects unsafe, duplicate-query/JSON, missing consent and client outcome/price overrides","Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.
+consent thiếu; query/JSON trùng; client paid/price","1. Chạy đầy đủ pnpm test:checkout; test có thể dùng trạng thái từ các ca trước trong cùng suite.
+2. Gửi các payload checkout sai qua HTTP","consent thiếu; query/JSON trùng; client paid/price; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.","Không tạo order/hold
+server không tin giá hoặc outcome client","This reviewed test was not found in a fresh executed report","Not Run","P1","","tests/checkout-browser/checkout.spec.ts :: checkout rejects unsafe, duplicate-query/JSON, missing consent and client outcome/price overrides :: test-results/checkout-e2e.json"
+"TC-QA-058","FR-006;FR-009;FR-010","AC-031;AC-034","checkout","Guest checkout returns exact operation DTO, separate private order cookie and atomic Pending effects","Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.
+Guest có quote đúng consent; chưa có order","1. Chạy đầy đủ pnpm test:checkout; test có thể dùng trạng thái từ các ca trước trong cùng suite.
+2. Submit checkout
+3. kiểm DTO/proof cookie và dữ liệu liên kết","Guest có quote đúng consent; chưa có order; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.","Một Pending
+request/order/hold/quota/cart close nguyên tử
+chưa paid","This reviewed test was not found in a fresh executed report","Not Run","P1","","tests/checkout-browser/checkout.spec.ts :: Guest checkout returns exact operation DTO, separate private order cookie and atomic Pending effects :: test-results/checkout-e2e.json"
+"TC-QA-059","FR-029;FR-009;NFR-006","AC-029;AC-047","checkout","cart proof cannot read order PII; order proof cannot read carts; six-role object scope is enforced","Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.
+Cart proof và order proof riêng; owner khác; sáu role","1. Chạy đầy đủ pnpm test:checkout; test có thể dùng trạng thái từ các ca trước trong cùng suite.
+2. Dùng từng proof sai mục đích để đọc carts/orders và PII","Cart proof và order proof riêng; owner khác; sáu role; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.","Không hoán đổi proof
+không lộ đơn người khác
+staff không dùng own route","This reviewed test was not found in a fresh executed report","Not Run","P1","","tests/checkout-browser/checkout.spec.ts :: cart proof cannot read order PII; order proof cannot read carts; six-role object scope is enforced :: test-results/checkout-e2e.json"
+"TC-QA-060","FR-009;FR-010","AC-032","checkout","expired/stale quotes and POS-only cash fail without creating orders or holds","Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.
+Quote hết hạn/cũ; phương thức cash chỉ POS","1. Chạy đầy đủ pnpm test:checkout; test có thể dùng trạng thái từ các ca trước trong cùng suite.
+2. Checkout các quote/phương thức sai","Quote hết hạn/cũ; phương thức cash chỉ POS; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.","Không tạo order hoặc giữ hàng/quota
+web không tự nhận POS cash","This reviewed test was not found in a fresh executed report","Not Run","P1","","tests/checkout-browser/checkout.spec.ts :: expired/stale quotes and POS-only cash fail without creating orders or holds :: test-results/checkout-e2e.json"
+"TC-QA-061","FR-006;FR-009;NFR-004","AC-033","checkout","same-key recovery survives closed cart; changed payload and concurrent new keys cannot make duplicate orders","Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.
+Cart đã closed; same key khác payload; key mới cạnh tranh","1. Chạy đầy đủ pnpm test:checkout; test có thể dùng trạng thái từ các ca trước trong cùng suite.
+2. Replay đúng
+3. đổi nội dung
+4. gọi hai key khác cùng quote","Cart đã closed; same key khác payload; key mới cạnh tranh; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.","Một order
+payload khác conflict
+không tạo duplicate bởi đổi key","This reviewed test was not found in a fresh executed report","Not Run","P1","","tests/checkout-browser/checkout.spec.ts :: same-key recovery survives closed cart; changed payload and concurrent new keys cannot make duplicate orders :: test-results/checkout-e2e.json"
+"TC-QA-062","FR-010;NFR-005","AC-033","checkout","two Guest checkouts racing for the last SKU get one Pending order and no oversell","Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.
+Hai Guest có quote hợp lệ cho SKU cuối cùng","1. Chạy đầy đủ pnpm test:checkout; test có thể dùng trạng thái từ các ca trước trong cùng suite.
+2. Gửi checkout đồng thời
+3. kiểm orders và tồn khả dụng","Hai Guest có quote hợp lệ cho SKU cuối cùng; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.","Chỉ một Pending thắng
+không oversell hoặc A âm","This reviewed test was not found in a fresh executed report","Not Run","P1","","tests/checkout-browser/checkout.spec.ts :: two Guest checkouts racing for the last SKU get one Pending order and no oversell :: test-results/checkout-e2e.json"
+"TC-QA-063","FR-009;FR-006","AC-028","checkout","actual UI requires explicit consent to reviewed address/totals and opens a truthful Pending receipt","Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.
+Quote/address/totals hiện hành; consent chưa bật","1. Chạy đầy đủ pnpm test:checkout; test có thể dùng trạng thái từ các ca trước trong cùng suite.
+2. Mở UI checkout
+3. xem nội dung
+4. xác nhận rõ rồi submit","Quote/address/totals hiện hành; consent chưa bật; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.","Chỉ submit sau consent
+receipt Pending đúng snapshot, chưa báo paid","This reviewed test was not found in a fresh executed report","Not Run","P1","","tests/checkout-browser/checkout.spec.ts :: actual UI requires explicit consent to reviewed address/totals and opens a truthful Pending receipt :: test-results/checkout-e2e.json"
+"TC-QA-064","FR-009;NFR-004;NFR-009","AC-033","checkout","lost checkout response locks the draft and recovers after reload using the same durable key once","Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.
+Commit checkout nhưng mất response","1. Chạy đầy đủ pnpm test:checkout; test có thể dùng trạng thái từ các ca trước trong cùng suite.
+2. Submit
+3. mất response
+4. reload và phục hồi cùng durable key","Commit checkout nhưng mất response; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.","Giỏ bị khóa khi chưa rõ
+một order/hold, đúng kết quả gốc","This reviewed test was not found in a fresh executed report","Not Run","P1","","tests/checkout-browser/checkout.spec.ts :: lost checkout response locks the draft and recovers after reload using the same durable key once :: test-results/checkout-e2e.json"
+"TC-QA-065","FR-009;NFR-009","AC-030","checkout","a no-effect transport failure with an expired quote unlocks only after same-intent resolution and requires consent again","Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.
+Transport no-effect; quote sau đó hết hạn","1. Chạy đầy đủ pnpm test:checkout; test có thể dùng trạng thái từ các ca trước trong cùng suite.
+2. Khôi phục ý định cũ để xác định no-effect
+3. mở lại draft","Transport no-effect; quote sau đó hết hạn; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.","Chỉ unlock khi đã rõ
+báo giá/consent mới, không âm thầm đặt lại","This reviewed test was not found in a fresh executed report","Not Run","P1","","tests/checkout-browser/checkout.spec.ts :: a no-effect transport failure with an expired quote unlocks only after same-intent resolution and requires consent again :: test-results/checkout-e2e.json"
+"TC-QA-066","FR-029;FR-009","AC-043","checkout","Customer checkout creates account-owned history without a Guest order cookie or login merge","Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.
+Customer sở hữu cart","1. Chạy đầy đủ pnpm test:checkout; test có thể dùng trạng thái từ các ca trước trong cùng suite.
+2. Checkout và đọc history
+3. kiểm cookie trả về","Customer sở hữu cart; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.","Order gắn account
+không Guest-order cookie
+không merge ownership","This reviewed test was not found in a fresh executed report","Not Run","P1","","tests/checkout-browser/checkout.spec.ts :: Customer checkout creates account-owned history without a Guest order cookie or login merge :: test-results/checkout-e2e.json"
+"TC-QA-067","FR-029;NFR-001","AC-047","checkout","DB expiry denies a still-present order cookie for detail, history and order-purpose operation lookup","Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.
+Order cookie còn nhưng proof DB hết hạn","1. Chạy đầy đủ pnpm test:checkout; test có thể dùng trạng thái từ các ca trước trong cùng suite.
+2. Gọi detail/history/operation lookup","Order cookie còn nhưng proof DB hết hạn; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.","Đều bị từ chối theo nguồn DB
+không dùng envelope làm quyền","This reviewed test was not found in a fresh executed report","Not Run","P1","","tests/checkout-browser/checkout.spec.ts :: DB expiry denies a still-present order cookie for detail, history and order-purpose operation lookup :: test-results/checkout-e2e.json"
+"TC-QA-068","FR-029;NFR-006","AC-044","checkout","owned history cursors bind the proof and reject unknown/duplicate filters while skipping expired orders","Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.
+History cursor khác proof; filter trùng/lạ; order expired","1. Chạy đầy đủ pnpm test:checkout; test có thể dùng trạng thái từ các ca trước trong cùng suite.
+2. Phân trang và thử cursor/filter sai","History cursor khác proof; filter trùng/lạ; order expired; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.","Không lộ history/total ngoài owner
+bỏ order hết proof đúng scope","This reviewed test was not found in a fresh executed report","Not Run","P1","","tests/checkout-browser/checkout.spec.ts :: owned history cursors bind the proof and reject unknown/duplicate filters while skipping expired orders :: test-results/checkout-e2e.json"
+"TC-QA-069","FR-010;FR-014;NFR-009","AC-048","checkout","GET after a hold deadline displays review work without releasing R/quota or changing Pending","Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.
+Hold deadline đã tới; đơn vẫn Pending","1. Chạy đầy đủ pnpm test:checkout; test có thể dùng trạng thái từ các ca trước trong cùng suite.
+2. GET lại order/history sau deadline","Hold deadline đã tới; đơn vẫn Pending; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.","Chỉ hiện việc review
+GET không release R/quota hoặc tự hủy","This reviewed test was not found in a fresh executed report","Not Run","P1","","tests/checkout-browser/checkout.spec.ts :: GET after a hold deadline displays review work without releasing R/quota or changing Pending :: test-results/checkout-e2e.json"
+"TC-QA-070","FR-009;NFR-008","","checkout","checkout consent and Pending detail stay usable at 320/390/768/1440 without page overflow","Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.
+Checkout consent và Pending receipt ở4 viewport","1. Chạy đầy đủ pnpm test:checkout; test có thể dùng trạng thái từ các ca trước trong cùng suite.
+2. Thao tác và xem receipt
+3. kiểm reflow","Checkout consent và Pending receipt ở4 viewport; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.","Không tràn ngang
+thông tin consent/tổng và Pending đọc được","This reviewed test was not found in a fresh executed report","Not Run","P2","","tests/checkout-browser/checkout.spec.ts :: checkout consent and Pending detail stay usable at 320/390/768/1440 without page overflow :: test-results/checkout-e2e.json"
+"TC-QA-071","FR-024;NFR-001","AC-101","inventory","six-role inventory access and wrong-kind/unsafe commands are checked on the server","Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.
+Sáu role; stock document kind=count/adjustment","1. Chạy đầy đủ pnpm test:inventory; test có thể dùng trạng thái từ các ca trước trong cùng suite.
+2. Gọi route kiểm kê và lệnh sai kind/unsafe","Sáu role; stock document kind=count/adjustment; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.","Đúng role/kind được phép
+server chặn hành vi vượt quyền","This reviewed test was not found in a fresh executed report","Not Run","P1","","tests/inventory-browser/inventory.spec.ts :: six-role inventory access and wrong-kind/unsafe commands are checked on the server :: test-results/inventory-e2e.json"
+"TC-QA-072","FR-024;FR-028","AC-100;AC-102","inventory","HTTP count captures book, retains observations and rejects stale, future and repeated-input conflicts","Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.
+Book snapshot; countAt cũ/tương lai; ETag/key conflict","1. Chạy đầy đủ pnpm test:inventory; test có thể dùng trạng thái từ các ca trước trong cùng suite.
+2. Ghi số kiểm
+3. gửi mốc/version sai và lặp payload khác","Book snapshot; countAt cũ/tương lai; ETag/key conflict; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.","Giữ observation gốc
+không ép khớp sổ hoặc nhận tương lai","This reviewed test was not found in a fresh executed report","Not Run","P1","","tests/inventory-browser/inventory.spec.ts :: HTTP count captures book, retains observations and rejects stale, future and repeated-input conflicts :: test-results/inventory-e2e.json"
+"TC-QA-073","FR-024;NFR-001","AC-104","inventory","only an independent approver approves and only the assigned person may apply","Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.
+Requester; approver khác person; executor được giao","1. Chạy đầy đủ pnpm test:inventory; test có thể dùng trạng thái từ các ca trước trong cùng suite.
+2. Thử tự duyệt và apply ngoài assignment
+3. duyệt/apply hợp lệ","Requester; approver khác person; executor được giao; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.","Reviewer độc lập
+chỉ assigned executor được áp đúng quyết định","This reviewed test was not found in a fresh executed report","Not Run","P1","","tests/inventory-browser/inventory.spec.ts :: only an independent approver approves and only the assigned person may apply :: test-results/inventory-e2e.json"
+"TC-QA-074","FR-024;FR-025;NFR-004","AC-105","inventory","known drift requires reapproval, preserves delta-1 and applies one journal on replay","Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.
+Book có movement sau count; delta=-1","1. Chạy đầy đủ pnpm test:inventory; test có thể dùng trạng thái từ các ca trước trong cùng suite.
+2. Submit/approve
+3. thêm drift
+4. apply rồi reapprove/replay đúng nguồn","Book có movement sau count; delta=-1; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.","Phải xét lại
+giữ delta-1 gốc
+chỉ một journal effect","This reviewed test was not found in a fresh executed report","Not Run","P1","","tests/inventory-browser/inventory.spec.ts :: known drift requires reapproval, preserves delta-1 and applies one journal on replay :: test-results/inventory-e2e.json"
+"TC-QA-075","FR-024;FR-025","AC-103","inventory","Warehouse to Manager to assigned Warehouse completes the actual UI workflow","Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.
+Warehouse→Manager→Warehouse assigned","1. Chạy đầy đủ pnpm test:inventory; test có thể dùng trạng thái từ các ca trước trong cùng suite.
+2. Đếm/đề nghị trên UI
+3. Manager duyệt
+4. Warehouse apply","Warehouse→Manager→Warehouse assigned; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.","Nguồn/count/lý do theo quy trình
+Q thay đúng delta có journal","This reviewed test was not found in a fresh executed report","Not Run","P1","","tests/inventory-browser/inventory.spec.ts :: Warehouse to Manager to assigned Warehouse completes the actual UI workflow :: test-results/inventory-e2e.json"
+"TC-QA-076","FR-024;NFR-001","AC-104","inventory","a second account sharing the requester person is denied approval without effects","Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.
+Hai account cùng personKey của requester","1. Chạy đầy đủ pnpm test:inventory; test có thể dùng trạng thái từ các ca trước trong cùng suite.
+2. Dùng account thứ hai cố duyệt adjustment","Hai account cùng personKey của requester; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.","Bị từ chối
+hai account không thành reviewer độc lập
+không effects","This reviewed test was not found in a fresh executed report","Not Run","P1","","tests/inventory-browser/inventory.spec.ts :: a second account sharing the requester person is denied approval without effects :: test-results/inventory-e2e.json"
+"TC-QA-077","FR-024;FR-028","AC-102","inventory","unknown timing/baseline blocks reconciliation instead of forcing observed totals","Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.
+Thiếu timing/baseline hoặc coverage","1. Chạy đầy đủ pnpm test:inventory; test có thể dùng trạng thái từ các ca trước trong cùng suite.
+2. Yêu cầu reconcile khi chưa biết mốc/chuyển động","Thiếu timing/baseline hoặc coverage; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.","Blocked có lý do nghiệp vụ
+không ép Q theo tổng quan sát","This reviewed test was not found in a fresh executed report","Not Run","P1","","tests/inventory-browser/inventory.spec.ts :: unknown timing/baseline blocks reconciliation instead of forcing observed totals :: test-results/inventory-e2e.json"
+"TC-QA-078","FR-024;NFR-008","","inventory","inventory controls retain the MODEVA layout at 320/390/768/1440 with real screenshots","Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.
+Workspace kiểm kê ở320/390/768/1440","1. Chạy đầy đủ pnpm test:inventory; test có thể dùng trạng thái từ các ca trước trong cùng suite.
+2. Mở và dùng controls
+3. kiểm reflow và chụp ảnh","Workspace kiểm kê ở320/390/768/1440; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.","Giữ nhận diện MODEVA
+không overflow trên mobile/tablet/desktop","This reviewed test was not found in a fresh executed report","Not Run","P2","","tests/inventory-browser/inventory.spec.ts :: inventory controls retain the MODEVA layout at 320/390/768/1440 with real screenshots :: test-results/inventory-e2e.json"
+"TC-QA-079","FR-013;NFR-007","","payments","strict start API rejects CSRF/query/JSON/mass assignment and missing/stale order version","Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.
+Origin/query/JSON sai; price/paid mass assignment; ETag thiếu/cũ","1. Chạy đầy đủ pnpm test:payments; test có thể dùng trạng thái từ các ca trước trong cùng suite.
+2. Gọi payment-start bằng từng payload/header sai","Origin/query/JSON sai; price/paid mass assignment; ETag thiếu/cũ; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.","Chặn input/precondition trước tạo payment/capture","This reviewed test was not found in a fresh executed report","Not Run","P1","","tests/payments-browser/payments.spec.ts :: strict start API rejects CSRF/query/JSON/mass assignment and missing/stale order version :: test-results/payments-e2e.json"
+"TC-QA-080","FR-013;FR-014;NFR-004","AC-037","payments","success uses scoped DTO and target ETag, leaves Pending and stock unchanged, and replays stale version safely","Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.
+Pending online đã có đúng total; scenario success","1. Chạy đầy đủ pnpm test:payments; test có thể dùng trạng thái từ các ca trước trong cùng suite.
+2. Start mock
+3. đọc DTO/ETag
+4. replay bằng version cũ","Pending online đã có đúng total; scenario success; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.","Một capture
+order còn Pending
+stock không đổi
+replay an toàn","This reviewed test was not found in a fresh executed report","Not Run","P1","","tests/payments-browser/payments.spec.ts :: success uses scoped DTO and target ETag, leaves Pending and stock unchanged, and replays stale version safely :: test-results/payments-e2e.json"
+"TC-QA-081","FR-013;FR-029;NFR-001","AC-047","payments","requires order proof/current role; other owner, cart-only, all staff and stale account cannot read/replay","Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.
+Owner khác; cart-only proof; staff; session stale","1. Chạy đầy đủ pnpm test:payments; test có thể dùng trạng thái từ các ca trước trong cùng suite.
+2. Đọc/start/replay payment từ context sai","Owner khác; cart-only proof; staff; session stale; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.","Đều bị cấm
+không lộ payment/PII hoặc fallback proof","This reviewed test was not found in a fresh executed report","Not Run","P1","","tests/payments-browser/payments.spec.ts :: requires order proof/current role; other owner, cart-only, all staff and stale account cannot read/replay :: test-results/payments-e2e.json"
+"TC-QA-082","FR-013;NFR-005","AC-037","payments","concurrent different keys against one due produce one payment/capture","Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.
+Một order còn due; hai key start khác nhau","1. Chạy đầy đủ pnpm test:payments; test có thể dùng trạng thái từ các ca trước trong cùng suite.
+2. Gửi hai payment command đồng thời","Một order còn due; hai key start khác nhau; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.","Chỉ một payment/capture cho due
+không thu hai lần","This reviewed test was not found in a fresh executed report","Not Run","P1","","tests/payments-browser/payments.spec.ts :: concurrent different keys against one due produce one payment/capture :: test-results/payments-e2e.json"
+"TC-QA-083","FR-013;FR-012","AC-038","payments","definitive no-effect allows retry only after fetching current order; COD is not converted to online","Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.
+Nguồn xác nhận no-effect; COD order","1. Chạy đầy đủ pnpm test:payments; test có thể dùng trạng thái từ các ca trước trong cùng suite.
+2. Start fail rồi thử lại sau fetch current order
+3. thử đổi COD sang online","Nguồn xác nhận no-effect; COD order; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.","Chỉ no-effect rõ mới mở attempt mới
+không tự đổi phương thức COD","This reviewed test was not found in a fresh executed report","Not Run","P1","","tests/payments-browser/payments.spec.ts :: definitive no-effect allows retry only after fetching current order; COD is not converted to online :: test-results/payments-e2e.json"
+"TC-QA-084","FR-013;NFR-009","AC-038","payments","unknown is 202 with intent refs, read-only GET and changed key cannot retry as a new capture","Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.
+Nguồn unknown; response202","1. Chạy đầy đủ pnpm test:payments; test có thể dùng trạng thái từ các ca trước trong cùng suite.
+2. GET và thử key mới sau unknown","Nguồn unknown; response202; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.","Giữ original intent
+GET chỉ đọc
+không capture mới hoặc paid giả","This reviewed test was not found in a fresh executed report","Not Run","P1","","tests/payments-browser/payments.spec.ts :: unknown is 202 with intent refs, read-only GET and changed key cannot retry as a new capture :: test-results/payments-e2e.json"
+"TC-QA-085","FR-013;NFR-001","AC-038","payments","trusted ingress rejects cookie-only/wrong audience/unknown fixture/caller amount and deduplicates semantic source","Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.
+Cookie-only/wrong audience; fixture sai; amount client; source aliases","1. Chạy đầy đủ pnpm test:payments; test có thể dùng trạng thái từ các ca trước trong cùng suite.
+2. Gọi mock ingress sai rồi replay nguồn cùng effect","Cookie-only/wrong audience; fixture sai; amount client; source aliases; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.","Không tin caller outcome
+đúng source mới post
+một economic effect","This reviewed test was not found in a fresh executed report","Not Run","P1","","tests/payments-browser/payments.spec.ts :: trusted ingress rejects cookie-only/wrong audience/unknown fixture/caller amount and deduplicates semantic source :: test-results/payments-e2e.json"
+"TC-QA-086","FR-013;FR-015","AC-039","payments","late capture after changed order records reconciliation without resurrection or stock/refund effects","Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.
+Capture đến muộn khi order đã đổi/hủy","1. Chạy đầy đủ pnpm test:payments; test có thể dùng trạng thái từ các ca trước trong cùng suite.
+2. Nhập late source
+3. đọc order/kho/refund","Capture đến muộn khi order đã đổi/hủy; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.","Giữ liability/reconciliation
+không hồi order, giữ hàng hoặc auto-refund","This reviewed test was not found in a fresh executed report","Not Run","P1","","tests/payments-browser/payments.spec.ts :: late capture after changed order records reconciliation without resurrection or stock/refund effects :: test-results/payments-e2e.json"
+"TC-QA-087","FR-013;NFR-008;NFR-006","","payments","UI success and payment panel are responsive, use immutable order total and no browser adapter secret","Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.
+Payment panel success; total immutable;390/1440","1. Chạy đầy đủ pnpm test:payments; test có thể dùng trạng thái từ các ca trước trong cùng suite.
+2. Thực hiện UI mock success và kiểm payload/ảnh","Payment panel success; total immutable;390/1440; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.","Hiện đúng khoản thu
+responsive
+không lộ adapter secret tới browser","This reviewed test was not found in a fresh executed report","Not Run","P2","","tests/payments-browser/payments.spec.ts :: UI success and payment panel are responsive, use immutable order total and no browser adapter secret :: test-results/payments-e2e.json"
+"TC-QA-088","FR-013;NFR-004;NFR-009","AC-037","payments","UI lost response after server commit recovers same key across reload with one capture","Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.
+Server commit payment; response bị mất","1. Chạy đầy đủ pnpm test:payments; test có thể dùng trạng thái từ các ca trước trong cùng suite.
+2. Reload và khôi phục same key","Server commit payment; response bị mất; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.","Một capture
+không cho tạo ý định kinh tế mới vì timeout","This reviewed test was not found in a fresh executed report","Not Run","P1","","tests/payments-browser/payments.spec.ts :: UI lost response after server commit recovers same key across reload with one capture :: test-results/payments-e2e.json"
+"TC-QA-089","FR-013;NFR-009","AC-039","payments","UI lost request before dispatch preserves same hint across reload then succeeds","Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.
+Request mất trước dispatch","1. Chạy đầy đủ pnpm test:payments; test có thể dùng trạng thái từ các ca trước trong cùng suite.
+2. Lưu hint
+3. reload
+4. gửi lại cùng ý định","Request mất trước dispatch; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.","Không bỏ key/context
+cùng intent tiếp tục được an toàn","This reviewed test was not found in a fresh executed report","Not Run","P1","","tests/payments-browser/payments.spec.ts :: UI lost request before dispatch preserves same hint across reload then succeeds :: test-results/payments-e2e.json"
+"TC-QA-090","FR-013;NFR-009","AC-038","payments","UI unknown retains same intent and hides new scenario/payment even after reload","Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.
+Payment unknown sau reload","1. Chạy đầy đủ pnpm test:payments; test có thể dùng trạng thái từ các ca trước trong cùng suite.
+2. Xem panel và recovery controls","Payment unknown sau reload; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.","Giữ cùng intent
+không hiển thị lựa chọn capture mới","This reviewed test was not found in a fresh executed report","Not Run","P1","","tests/payments-browser/payments.spec.ts :: UI unknown retains same intent and hides new scenario/payment even after reload :: test-results/payments-e2e.json"
+"TC-QA-091","FR-013;NFR-004","AC-039","payments","UI LATE explicitly looks up same intent and shows known posting after second POST","Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.
+Scenario LATE; intent gốc chưa có posting","1. Chạy đầy đủ pnpm test:payments; test có thể dùng trạng thái từ các ca trước trong cùng suite.
+2. Dùng lookup lại cùng intent theo UI","Scenario LATE; intent gốc chưa có posting; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.","Known posting hiện sau tra
+không tạo khoản thu thứ hai","This reviewed test was not found in a fresh executed report","Not Run","P1","","tests/payments-browser/payments.spec.ts :: UI LATE explicitly looks up same intent and shows known posting after second POST :: test-results/payments-e2e.json"
+"TC-QA-092","FR-013;NFR-009","AC-038","payments","UI definitive fail unlocks a new attempt, while disabled storage prevents dispatch","Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.
+Definitive failed hoặc storage disabled","1. Chạy đầy đủ pnpm test:payments; test có thể dùng trạng thái từ các ca trước trong cùng suite.
+2. Thử lại sau fail rõ
+3. thử dispatch khi không lưu hint","Definitive failed hoặc storage disabled; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.","Fail rõ mới mở attempt
+thiếu durable hint thì không dispatch","This reviewed test was not found in a fresh executed report","Not Run","P1","","tests/payments-browser/payments.spec.ts :: UI definitive fail unlocks a new attempt, while disabled storage prevents dispatch :: test-results/payments-e2e.json"
+"TC-QA-093","FR-023;FR-025;NFR-001","AC-098","stock","Guest and six-role stock routes enforce current server scope and receipt kind","Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.
+Guest và5 role; stock routes/document kind","1. Chạy đầy đủ pnpm test:stock; test có thể dùng trạng thái từ các ca trước trong cùng suite.
+2. Gọi stock/receipt endpoints từng scope","Guest và5 role; stock routes/document kind; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.","Đúng role/kind
+không tự có quyền kho từ Admin/Customer","This reviewed test was not found in a fresh executed report","Not Run","P1","","tests/stock-browser/stock.spec.ts :: Guest and six-role stock routes enforce current server scope and receipt kind :: test-results/stock-e2e.json"
+"TC-QA-094","FR-003;FR-025","AC-019","stock","HTTP keeps unknown balances, binds cursors and rejects duplicate queries or direct-set","Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.
+Unknown balance; cursor khác query; duplicate fields; direct-set","1. Chạy đầy đủ pnpm test:stock; test có thể dùng trạng thái từ các ca trước trong cùng suite.
+2. Đọc tồn và thử cursor/query/set tổng không hợp lệ","Unknown balance; cursor khác query; duplicate fields; direct-set; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.","Unknown giữ unknown
+cursor đúng scope
+không sửa trực tiếp số tổng","This reviewed test was not found in a fresh executed report","Not Run","P1","","tests/stock-browser/stock.spec.ts :: HTTP keeps unknown balances, binds cursors and rejects duplicate queries or direct-set :: test-results/stock-e2e.json"
+"TC-QA-095","FR-023;NFR-003;NFR-004","AC-099","stock","receipt HTTP validates CSRF/preconditions, replay and physical evidence without partial effects","Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.
+Receipt source; Origin/version sai; repeated intent","1. Chạy đầy đủ pnpm test:stock; test có thể dùng trạng thái từ các ca trước trong cùng suite.
+2. Gửi count/accept thiếu proof/version
+3. replay và multi-line invalid","Receipt source; Origin/version sai; repeated intent; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.","Không ghi dở
+chỉ nguồn vật lý hợp lệ được áp
+không cộng lần hai","This reviewed test was not found in a fresh executed report","Not Run","P1","","tests/stock-browser/stock.spec.ts :: receipt HTTP validates CSRF/preconditions, replay and physical evidence without partial effects :: test-results/stock-e2e.json"
+"TC-QA-096","FR-023;FR-025","AC-097","stock","Warehouse creates, counts and accepts a sourced receipt through the UI","Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.
+Warehouse; supplier/physical/inspection refs cùng receipt","1. Chạy đầy đủ pnpm test:stock; test có thể dùng trạng thái từ các ca trước trong cùng suite.
+2. Tạo phiếu
+3. ghi count
+4. accept qua UI","Warehouse; supplier/physical/inspection refs cùng receipt; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.","Q/H theo thực nhận có nguồn
+có journal, không giả từ expected","This reviewed test was not found in a fresh executed report","Not Run","P1","","tests/stock-browser/stock.spec.ts :: Warehouse creates, counts and accepts a sourced receipt through the UI :: test-results/stock-e2e.json"
+"TC-QA-097","FR-023;FR-003","AC-090","stock","held inspection moves only remaining source H to Q and updates public availability","Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.
+Phần H còn lại có source inspection","1. Chạy đầy đủ pnpm test:stock; test có thể dùng trạng thái từ các ca trước trong cùng suite.
+2. Qualify một phần rồi kiểm lại/replay","Phần H còn lại có source inspection; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.","Chỉ H còn lại sang Q
+public availability cập nhật đúng","This reviewed test was not found in a fresh executed report","Not Run","P1","","tests/stock-browser/stock.spec.ts :: held inspection moves only remaining source H to Q and updates public availability :: test-results/stock-e2e.json"
+"TC-QA-098","FR-003;NFR-001","","stock","Sales assignment exposes availability only and revocation removes the object immediately","Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.
+Sales có assignment rồi bị thu","1. Chạy đầy đủ pnpm test:stock; test có thể dùng trạng thái từ các ca trước trong cùng suite.
+2. Đọc operational availability trước/sau reassignment","Sales có assignment rồi bị thu; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.","Chỉ A trong scope
+không thấy Q/R/H/PII
+mất quyền ngay","This reviewed test was not found in a fresh executed report","Not Run","P1","","tests/stock-browser/stock.spec.ts :: Sales assignment exposes availability only and revocation removes the object immediately :: test-results/stock-e2e.json"
+"TC-QA-099","FR-023;FR-028","AC-098","stock","unknown expected source remains pending and multi-line physical evidence cannot be applied as totals","Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.
+Expected source unknown; multi-line physical totals","1. Chạy đầy đủ pnpm test:stock; test có thể dùng trạng thái từ các ca trước trong cùng suite.
+2. Count và accept dữ liệu chưa đủ hoặc gán tổng cho từng dòng","Expected source unknown; multi-line physical totals; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.","Giữ pending review
+không cộng Q từ số không có căn cứ","This reviewed test was not found in a fresh executed report","Not Run","P1","","tests/stock-browser/stock.spec.ts :: unknown expected source remains pending and multi-line physical evidence cannot be applied as totals :: test-results/stock-e2e.json"
+"TC-QA-100","FR-025;NFR-008","","stock","stockroom and sourced ledger stay readable on mobile/tablet/desktop with runtime screenshots","Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.
+Stockroom và sourced ledger ở4 viewport","1. Chạy đầy đủ pnpm test:stock; test có thể dùng trạng thái từ các ca trước trong cùng suite.
+2. Mở kho/journal
+3. kiểm layout và ảnh","Stockroom và sourced ledger ở4 viewport; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.","Không overflow
+dữ liệu nguồn đọc được trên desktop/tablet/mobile","This reviewed test was not found in a fresh executed report","Not Run","P2","","tests/stock-browser/stock.spec.ts :: stockroom and sourced ledger stay readable on mobile/tablet/desktop with runtime screenshots :: test-results/stock-e2e.json"
+"TC-QA-101","FR-012;FR-026;FR-028","AC-109","cod","real UI records collection and shop net separately with responsive evidence","Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.
+Nguồn COD collected gross và settled net/fee độc lập","1. Chạy đầy đủ pnpm test:cod; test có thể dùng trạng thái từ các ca trước trong cùng suite.
+2. Ghi collection
+3. đối soát
+4. nhập settlement qua UI","Nguồn COD collected gross và settled net/fee độc lập; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.","Tách gross/fee/net
+không cộng gross+net hoặc coi giao là tiền về","This reviewed test was not found in a fresh executed report","Not Run","P1","","tests/cod-browser/cod.spec.ts :: real UI records collection and shop net separately with responsive evidence :: test-results/cod-e2e.json"
+"TC-QA-102","FR-014;FR-012;FR-026","AC-036","completion","sourced Delivered recognizes unpaid COD, then complete UI waits for actual settlement","Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.
+Delivered COD đã recognition nhưng chưa settled","1. Chạy đầy đủ pnpm test:completion; test có thể dùng trạng thái từ các ca trước trong cùng suite.
+2. Thử complete trước đủ tiền
+3. đối soát settlement rồi complete","Delivered COD đã recognition nhưng chưa settled; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.","Unpaid vẫn recognition
+T05 chỉ sau đủ nguồn net
+không issue/thu lại","This reviewed test was not found in a fresh executed report","Not Run","P1","","tests/completion-browser/completion.spec.ts :: sourced Delivered recognizes unpaid COD, then complete UI waits for actual settlement :: test-results/completion-e2e.json"
+"TC-QA-103","FR-014;FR-012;FR-028","AC-046;AC-048","delivery","real own order UI shows sourced Delivered and COD outstanding on desktop and mobile","Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.
+Own order có carrier delivered source; COD chưa thu","1. Chạy đầy đủ pnpm test:delivery; test có thể dùng trạng thái từ các ca trước trong cùng suite.
+2. Mở timeline và payment progress trên desktop/mobile","Own order có carrier delivered source; COD chưa thu; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.","Hiện Delivered theo nguồn
+COD outstanding riêng, chưa shop nhận tiền","This reviewed test was not found in a fresh executed report","Not Run","P1","","tests/delivery-browser/delivery.spec.ts :: real own order UI shows sourced Delivered and COD outstanding on desktop and mobile :: test-results/delivery-e2e.json"
+"TC-QA-104","FR-032;FR-028","AC-064","disputes","real workspace records investigation and delegated conclusion, publishes only public result","Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.
+Sales điều tra; Manager được delegate conclusion; evidence đúng case","1. Chạy đầy đủ pnpm test:disputes; test có thể dùng trạng thái từ các ca trước trong cùng suite.
+2. Ghi investigation
+3. xét conclusion
+4. xem own view","Sales điều tra; Manager được delegate conclusion; evidence đúng case; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.","Giữ claim/carrier
+chỉ public result được công bố
+không economic effects","This reviewed test was not found in a fresh executed report","Not Run","P1","","tests/disputes-browser/disputes.spec.ts :: real workspace records investigation and delegated conclusion, publishes only public result :: test-results/disputes-e2e.json"
+"TC-QA-105","FR-014;FR-025;FR-028","AC-079;AC-082","fulfillment","actual responsive UI packs then sources T03 without COD collection","Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.
+Assigned order Processing; packed lines; physical source","1. Chạy đầy đủ pnpm test:fulfillment; test có thể dùng trạng thái từ các ca trước trong cùng suite.
+2. Đóng gói rồi ghi bàn giao nguồn T03 qua UI","Assigned order Processing; packed lines; physical source; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.","Issue Q/R đúng một lần
+Shipping
+không coi là đã thu COD","This reviewed test was not found in a fresh executed report","Not Run","P1","","tests/fulfillment-browser/fulfillment.spec.ts :: actual responsive UI packs then sources T03 without COD collection :: test-results/fulfillment-e2e.json"
+"TC-QA-106","FR-007;FR-004","AC-070","orders","handoff changes both links and immediately revokes former Sales scope","Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.
+Request/order cùng assigned SalesA; receiverSalesB","1. Chạy đầy đủ pnpm test:orders; test có thể dùng trạng thái từ các ca trước trong cùng suite.
+2. Thực hiện handoff
+3. đọc lại hai link bằng A và B","Request/order cùng assigned SalesA; receiverSalesB; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.","Assignment hai phía đồng bộ
+A mất scope ngay, lịch sử vẫn giữ","This reviewed test was not found in a fresh executed report","Not Run","P1","","tests/orders-browser/orders.spec.ts :: handoff changes both links and immediately revokes former Sales scope :: test-results/orders-e2e.json"
+"TC-QA-107","FR-014;NFR-004;NFR-005","AC-073","orders","same-key replay and concurrent keys cannot append duplicate T01/T02 or issue stock/money","Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.
+Cùng order/version; T01/T02 keys lặp hoặc cạnh tranh","1. Chạy đầy đủ pnpm test:orders; test có thể dùng trạng thái từ các ca trước trong cùng suite.
+2. Replay và gửi đồng thời các key
+3. kiểm events/kho/tiền","Cùng order/version; T01/T02 keys lặp hoặc cạnh tranh; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.","Không nhân T01/T02
+stage command chưa issue hoặc capture","This reviewed test was not found in a fresh executed report","Not Run","P1","","tests/orders-browser/orders.spec.ts :: same-key replay and concurrent keys cannot append duplicate T01/T02 or issue stock/money :: test-results/orders-e2e.json"
+"TC-QA-108","FR-013;FR-014","AC-074","orders","online unknown blocks T01; same late intent recovery enables it only after posting","Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.
+Online payment unknown; late source cùng original intent","1. Chạy đầy đủ pnpm test:orders; test có thể dùng trạng thái từ các ca trước trong cùng suite.
+2. Thử confirm
+3. bổ sung source/posting rồi confirm","Online payment unknown; late source cùng original intent; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.","Unknown chặn T01
+chỉ sau actual posting mới xử lý được","This reviewed test was not found in a fresh executed report","Not Run","P1","","tests/orders-browser/orders.spec.ts :: online unknown blocks T01; same late intent recovery enables it only after posting :: test-results/orders-e2e.json"
+"TC-QA-109","FR-007;FR-014","AC-073","orders","UI chooses receiver, confirms and accepts preparation with truthful owner timeline","Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.
+Manager phân công; assigned Sales; owner view","1. Chạy đầy đủ pnpm test:orders; test có thể dùng trạng thái từ các ca trước trong cùng suite.
+2. Chọn receiver
+3. confirm và process
+4. xem timeline khách","Manager phân công; assigned Sales; owner view; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.","Đúng actor và state
+owner biết đang xử lý, không báo giao hoặc paid giả","This reviewed test was not found in a fresh executed report","Not Run","P1","","tests/orders-browser/orders.spec.ts :: UI chooses receiver, confirms and accepts preparation with truthful owner timeline :: test-results/orders-e2e.json"
+"TC-QA-110","FR-002;NFR-008","AC-016","showcase","Nam and Nu select the matching collection without changing featured products or hero portraits","Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.
+Danh mục Nam/Nữ; featured/hero hiện hành","1. Chạy đầy đủ pnpm test:showcase; test có thể dùng trạng thái từ các ca trước trong cùng suite.
+2. Chọn Nam/Nữ
+3. kiểm cards và href ảnh/nổi bật trước/sau","Danh mục Nam/Nữ; featured/hero hiện hành; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.","Gợi ý đúng collection
+không suy giới tính hồ sơ
+hero/featured giữ nguyên","This reviewed test was not found in a fresh executed report","Not Run","P2","","tests/showcase-browser/showcase.spec.ts :: Nam and Nu select the matching collection without changing featured products or hero portraits :: test-results/showcase-e2e.json"
+"TC-QA-111","FR-002;FR-001","AC-019","showcase","ten original costumes are connected onesies with real variants and shared collection membership","Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.
+10 bộ liền thân unisex; variants và media có nguồn","1. Chạy đầy đủ pnpm test:showcase; test có thể dùng trạng thái từ các ca trước trong cùng suite.
+2. Lọc novelty
+3. mở chi tiết và kiểm cả mobile/desktop","10 bộ liền thân unisex; variants và media có nguồn; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.","Đủ10 bộ nối áo xuống quần;4SKU/mẫu
+category membership đúng","This reviewed test was not found in a fresh executed report","Not Run","P2","","tests/showcase-browser/showcase.spec.ts :: ten original costumes are connected onesies with real variants and shared collection membership :: test-results/showcase-e2e.json"
+"TC-QA-112","FR-029;FR-030;FR-027","AC-116","showcase","all five staff and a generated customer can sign in while report rights stay separate","Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.
+5staff và1Customer trong showcase riêng","1. Chạy đầy đủ pnpm test:showcase; test có thể dùng trạng thái từ các ca trước trong cùng suite.
+2. Đăng nhập từng account
+3. gọi report","5staff và1Customer trong showcase riêng; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.","Đăng nhập được
+chỉ Manager có report permission, không mở rộng role khác","This reviewed test was not found in a fresh executed report","Not Run","P2","","tests/showcase-browser/showcase.spec.ts :: all five staff and a generated customer can sign in while report rights stay separate :: test-results/showcase-e2e.json"
+"TC-QA-113","FR-006;FR-017;FR-018","","checkout","an unexpired quote cannot commit a coupon that expired after the preview","Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.
+Quote còn hạn5 phút; coupon đổi effectiveTo thành quá khứ sau preview","1. Chạy đầy đủ pnpm test:integration; test có thể dùng trạng thái từ các ca trước trong cùng suite.
+2. Submit quote cũ với consent
+3. đọc snapshot toàn bộ collections trước/sau","Quote còn hạn5 phút; coupon đổi effectiveTo thành quá khứ sau preview; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.","HTTP409 COUPON_CHANGED
+không order/R/usage/payment hoặc consume quote","This reviewed test was not found in a fresh executed report","Not Run","P1","","tests/integration/checkout.test.ts :: an unexpired quote cannot commit a coupon that expired after the preview :: test-results/qa-integration.json"
+"TC-QA-114","FR-006;FR-017","","checkout","catalogue repricing after checkout preserves the consented order while a new buyer sees the new price","Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.
+Đơn đã chốt; currentPriceVnd tăng100000VND trong DB test","1. Chạy đầy đủ pnpm test:integration; test có thể dùng trạng thái từ các ca trước trong cùng suite.
+2. Đọc lại own order và raw revisions
+3. buyer mới tạo quote","Đơn đã chốt; currentPriceVnd tăng100000VND trong DB test; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.","Đơn/snapshot/tổng cũ giữ nguyên
+quote mới tăng100000VND đúng nguồn","This reviewed test was not found in a fresh executed report","Not Run","P1","","tests/integration/checkout.test.ts :: catalogue repricing after checkout preserves the consented order while a new buyer sees the new price :: test-results/qa-integration.json"
+"TC-QA-115","FR-017","","cart","distinguishes expired/not-yet-active offers from missing time evidence and uses only the eligible threshold basis","Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.
+Offer expired/not-yet-active/thiếu effectiveFrom; minimum500000 chỉ selected SKU","1. Chạy đầy đủ pnpm test:integration; test có thể dùng trạng thái từ các ca trước trong cùng suite.
+2. Đổi từng nguồn thời hạn
+3. quote
+4. đặt ngưỡng theo eligible basis","Offer expired/not-yet-active/thiếu effectiveFrom; minimum500000 chỉ selected SKU; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.","Expired và chưa hiệu lực rejected
+thiếu thời gian409
+không lấy dòng ngoài điều kiện bù minimum","This reviewed test was not found in a fresh executed report","Not Run","P1","","tests/integration/cart.test.ts :: distinguishes expired/not-yet-active offers from missing time evidence and uses only the eligible threshold basis :: test-results/qa-integration.json"
+"TC-QA-116","FR-018","","cart","reads exhausted total/per-customer holds, including pending-review usage, without consuming or restoring a slot","Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.
+SIM-QUOTA total1/perCustomer1; usage pending_review holdsQuota=true","1. Chạy đầy đủ pnpm test:integration; test có thể dùng trạng thái từ các ca trước trong cùng suite.
+2. Quote khi hết tổng
+3. tăng tổng nhưng giữ per-customer
+4. sau fixture restored thì quote","SIM-QUOTA total1/perCustomer1; usage pending_review holdsQuota=true; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.","Reject cả hai giới hạn
+quote không chiếm/trả lượt
+restored đủ căn cứ mới eligible","This reviewed test was not found in a fresh executed report","Not Run","P1","","tests/integration/cart.test.ts :: reads exhausted total/per-customer holds, including pending-review usage, without consuming or restoring a slot :: test-results/qa-integration.json"
+"TC-QA-117","FR-017;FR-018","","cart","uses only eligible lines for threshold/allocation and refuses unknown policy and quota evidence","Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.
+Một SKU eligible và một ineligible; cap hoặc counter thiếu coverage","1. Chạy đầy đủ pnpm test:integration; test có thể dùng trạng thái từ các ca trước trong cùng suite.
+2. Quote selected_skus
+3. bỏ cap
+4. làm counter không khớp usage","Một SKU eligible và một ineligible; cap hoặc counter thiếu coverage; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.","Phân bổ40000/0 cho đúng dòng
+unknown rule/counter chặn409 thay suy0","This reviewed test was not found in a fresh executed report","Not Run","P1","","tests/integration/cart.test.ts :: uses only eligible lines for threshold/allocation and refuses unknown policy and quota evidence :: test-results/qa-integration.json"
+"TC-QA-118","FR-017;FR-041","","cart","keeps product discount separate and rejects coupon stacking and unknown compatibility","Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.
+Product discount40000; coupon cùng đơn; compatibility forbidden/unknown","1. Chạy đầy đủ pnpm test:integration; test có thể dùng trạng thái từ các ca trước trong cùng suite.
+2. Quote khi hai loại giảm cùng tồn tại
+3. chuyển compatibility thành unknown","Product discount40000; coupon cùng đơn; compatibility forbidden/unknown; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.","Product discount riêng
+coupon incompatible
+total419000
+unknown409","This reviewed test was not found in a fresh executed report","Not Run","P1","","tests/integration/cart.test.ts :: keeps product discount separate and rejects coupon stacking and unknown compatibility :: test-results/qa-integration.json"
+"TC-QA-119","FR-017;NFR-007","","cart","rounds half up using integer arithmetic, then caps and clamps","Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.
+Rate1000bps; cap40000; fixed100 trên basis20; tiền vượt trần","1. Chạy đầy đủ pnpm test; test có thể dùng trạng thái từ các ca trước trong cùng suite.
+2. Tính giảm cho basis500000/5/20
+3. kiểm thiếu cap và tràn MoneyVND","Rate1000bps; cap40000; fixed100 trên basis20; tiền vượt trần; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.","Kết quả40000/1/20
+thiếu cap hoặc vượt giới hạn phải reject","This reviewed test was not found in a fresh executed report","Not Run","P1","","tests/unit/cart.test.ts :: rounds half up using integer arithmetic, then caps and clamps :: test-results/qa-unit.json"
+"TC-QA-120","FR-020;FR-028","","order-work","the seven-day change-of-mind window uses the sourced delivery and records a refusal without erasing the case","Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.
+Sourced delivery đã8ngày; policy change-of-mind7ngày","1. Chạy đầy đủ pnpm test:integration; test có thể dùng trạng thái từ các ca trước trong cùng suite.
+2. Gửi request
+3. nhận kiểm hàng
+4. thử eligible rồi quyết định ineligible","Sourced delivery đã8ngày; policy change-of-mind7ngày; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.","Không eligible quá hạn
+case rejected vẫn lưu
+order giữ Delivered","This reviewed test was not found in a fresh executed report","Not Run","P1","","tests/integration/order-work.test.ts :: the seven-day change-of-mind window uses the sourced delivery and records a refusal without erasing the case :: test-results/qa-integration.json"
+"TC-QA-121","FR-027;FR-026","","reporting","reconciles gross/net without subtracting refund money or carrier fees","Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.
+Canonical reporting-fixtures; recognition và commercial reductions trong kỳ","1. Chạy đầy đủ pnpm test; test có thể dùng trạng thái từ các ca trước trong cùng suite.
+2. Tính RPT01 và RPT02 trên cùng grain","Canonical reporting-fixtures; recognition và commercial reductions trong kỳ; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.","Gross850000
+net605000
+không trừ refund hoặc carrier fee lần hai","This reviewed test was not found in a fresh executed report","Not Run","P1","","tests/unit/reporting.test.ts :: reconciles gross/net without subtracting refund money or carrier fees :: test-results/qa-unit.json"
+"TC-QA-122","FR-027","","reporting","uses created cohort for cancellations and delivered cohort for eligible returns","Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.
+4 đơn tạo;1hủy;3đơn giao;1return eligible trong fixture","1. Chạy đầy đủ pnpm test; test có thể dùng trạng thái từ các ca trước trong cùng suite.
+2. Tính count, cancellation và return ratios","4 đơn tạo;1hủy;3đơn giao;1return eligible trong fixture; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.","Count4
+hủy1/4 theo created cohort
+trả1/3 theo delivered cohort","This reviewed test was not found in a fresh executed report","Not Run","P1","","tests/unit/reporting.test.ts :: uses created cohort for cancellations and delivered cohort for eligible returns :: test-results/qa-unit.json"
+"TC-QA-123","FR-027;FR-028","","reporting","excludes sources observed after asOf and keeps window end exclusive","Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.
+Kỳ [start,end); source recordedAt sau asOf","1. Chạy đầy đủ pnpm test; test có thể dùng trạng thái từ các ca trước trong cùng suite.
+2. Tính gross với end ngày2
+3. đổi recordedAt của sales sang ngày9","Kỳ [start,end); source recordedAt sau asOf; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.","End exclusive giữ400000
+nguồn biết muộn bị loại khỏi asOf cũ","This reviewed test was not found in a fresh executed report","Not Run","P1","","tests/unit/reporting.test.ts :: excludes sources observed after asOf and keeps window end exclusive :: test-results/qa-unit.json"
+"TC-QA-124","FR-006;FR-010;FR-018;NFR-003","","checkout","rolls back the whole multi-SKU transaction when the second reservation fails","Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.
+Quote2SKU + coupon; fault tại insert reservation thứ2","1. Chạy đầy đủ pnpm test:integration; test có thể dùng trạng thái từ các ca trước trong cùng suite.
+2. Snapshot collections
+3. submit với fault injection
+4. đối chiếu sau lỗi","Quote2SKU + coupon; fault tại insert reservation thứ2; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.","Rollback toàn bộ order/request/holds/quota/cart
+không partial commit","This reviewed test was not found in a fresh executed report","Not Run","P1","","tests/integration/checkout.test.ts :: rolls back the whole multi-SKU transaction when the second reservation fails :: test-results/qa-integration.json"
+"TC-QA-125","FR-022;NFR-005","","order-work","two approved refunds race against the live C-Rf-P and entitlement budget","Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.
+Hai đề nghị đã approved; mỗi đề nghị2/3 khoản đã thu","1. Chạy đầy đủ pnpm test:integration; test có thể dùng trạng thái từ các ca trước trong cùng suite.
+2. Execute hai refund đồng thời trên live budget","Hai đề nghị đã approved; mỗi đề nghị2/3 khoản đã thu; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.","Chỉ một execute thắng
+P bằng đúng2/3 C
+không vượt entitlement","This reviewed test was not found in a fresh executed report","Not Run","P1","","tests/integration/order-work.test.ts :: two approved refunds race against the live C-Rf-P and entitlement budget :: test-results/qa-integration.json"
+"TC-QA-126","FR-027;FR-028;TR-001","","demo-data","matches the real Manager report consumer for the full period and preserves incomplete coverage","Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.
+DB300đơn;24Cancelled;12Returned/refund; Manager/Customer","1. Chạy đầy đủ pnpm test:integration; test có thể dùng trạng thái từ các ca trước trong cùng suite.
+2. So RPT01/02/03/04 thực với totals độc lập
+3. gọi thiếu coverage và sai role","DB300đơn;24Cancelled;12Returned/refund; Manager/Customer; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.","Gross/net/count/hủy khớp
+return/history vẫn incomplete
+Customer403","This reviewed test was not found in a fresh executed report","Not Run","P1","","tests/integration/demo-data.test.ts :: matches the real Manager report consumer for the full period and preserves incomplete coverage :: test-results/qa-integration.json"
+"TC-QA-127","FR-008;FR-003;FR-010","","cart","blocks empty, unknown stock and insufficient stock quotes while retaining the editable cart","Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.
+Giỏ rỗng; stock unknown; lượng yêu cầu vượt A","1. Chạy đầy đủ pnpm test:integration; test có thể dùng trạng thái từ các ca trước trong cùng suite.
+2. Yêu cầu quote từng trường hợp
+3. đọc draft sau reject","Giỏ rỗng; stock unknown; lượng yêu cầu vượt A; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.","Không quote thành công giả
+không giữ hàng
+draft còn nguyên để sửa","This reviewed test was not found in a fresh executed report","Not Run","P1","","tests/integration/cart.test.ts :: blocks empty, unknown stock and insufficient stock quotes while retaining the editable cart :: test-results/qa-integration.json"
+"TC-QA-128","FR-021","","deferred-scope","Đổi sang size đã hết hàng bằng native exchange","Cần có producer, contract và dữ liệu nguồn của chức năng này trước khi chạy.","1. Rà nguồn scope và implementation hiện hành.
+2. Khi producer được triển khai, thiết kế fixture và thực thi tình huống theo requirement gốc; hiện chưa thực hiện thao tác giả.","Not provisioned: thiếu producer/fixture đủ authority cho phép đo này.","Kết quả phải đáp ứng requirement; hiện không đủ cơ sở thực thi để xác nhận.","Core chưa có native exchange reserve/replacement/delta flow; ví dụ Phase10 là return/refund và mua riêng.","Blocked","P1","","docs/10-demo-data/TRANSACTION_DATA_SPEC.md"
+"TC-QA-129","FR-011","AC-112;AC-113;AC-114","deferred-scope","POS và web tranh SKU cuối bằng cùng nguồn","Cần có producer, contract và dữ liệu nguồn của chức năng này trước khi chạy.","1. Rà nguồn scope và implementation hiện hành.
+2. Khi producer được triển khai, thiết kế fixture và thực thi tình huống theo requirement gốc; hiện chưa thực hiện thao tác giả.","Not provisioned: thiếu producer/fixture đủ authority cho phép đo này.","Kết quả phải đáp ứng requirement; hiện không đủ cơ sở thực thi để xác nhận.","POS workflow/endpoints chưa triển khai; không dùng web-vs-web race thay cho POS-vs-web.","Blocked","P1","","NEXT_STEPS.md"
+"TC-QA-130","FR-016","AC-076;AC-077;AC-078","deferred-scope","Sửa đơn nhiều revision và đồng bộ tồn/giá sau consent","Cần có producer, contract và dữ liệu nguồn của chức năng này trước khi chạy.","1. Rà nguồn scope và implementation hiện hành.
+2. Khi producer được triển khai, thiết kế fixture và thực thi tình huống theo requirement gốc; hiện chưa thực hiện thao tác giả.","Not provisioned: thiếu producer/fixture đủ authority cho phép đo này.","Kết quả phải đáp ứng requirement; hiện không đủ cơ sở thực thi để xác nhận.","Amendments nhiều phiên bản chưa có producer đầy đủ; handoff không chứng minh amendment.","Blocked","P1","","NEXT_STEPS.md"
+"TC-QA-131","FR-038","","deferred-scope","Khách viết và quản trị kiểm duyệt đánh giá đã mua","Cần có producer, contract và dữ liệu nguồn của chức năng này trước khi chạy.","1. Rà nguồn scope và implementation hiện hành.
+2. Khi producer được triển khai, thiết kế fixture và thực thi tình huống theo requirement gốc; hiện chưa thực hiện thao tác giả.","Not provisioned: thiếu producer/fixture đủ authority cho phép đo này.","Kết quả phải đáp ứng requirement; hiện không đủ cơ sở thực thi để xác nhận.","Phase10 chỉ review fixture có purchase proof; core review API/moderation chưa triển khai.","Blocked","P2","","docs/10-demo-data/TRANSACTION_DATA_SPEC.md"
+"TC-QA-132","FR-035","","deferred-scope","Đơn mua và incoming theo từng đợt nhận","Cần có producer, contract và dữ liệu nguồn của chức năng này trước khi chạy.","1. Rà nguồn scope và implementation hiện hành.
+2. Khi producer được triển khai, thiết kế fixture và thực thi tình huống theo requirement gốc; hiện chưa thực hiện thao tác giả.","Not provisioned: thiếu producer/fixture đủ authority cho phép đo này.","Kết quả phải đáp ứng requirement; hiện không đủ cơ sở thực thi để xác nhận.","Supplier/purchase order đầy đủ và lịch sử incoming chưa có.","Blocked","P2","","NEXT_STEPS.md"
+"TC-QA-133","NFR-010","","deferred-scope","Đạt ngưỡng response dưới tải đã định nghĩa","Cần có producer, contract và dữ liệu nguồn của chức năng này trước khi chạy.","1. Rà nguồn scope và implementation hiện hành.
+2. Khi producer được triển khai, thiết kế fixture và thực thi tình huống theo requirement gốc; hiện chưa thực hiện thao tác giả.","Not provisioned: thiếu producer/fixture đủ authority cho phép đo này.","Kết quả phải đáp ứng requirement; hiện không đủ cơ sở thực thi để xác nhận.","Chưa có benchmark workload/config/targets được thực thi; test phân trang và render không là load test.","Blocked","P2","","docs/04-requirements-specification/RTM.md"
+"TC-QA-134","NFR-011","","deferred-scope","Backup và restore trên DB tách với RPO/RTO","Cần có producer, contract và dữ liệu nguồn của chức năng này trước khi chạy.","1. Rà nguồn scope và implementation hiện hành.
+2. Khi producer được triển khai, thiết kế fixture và thực thi tình huống theo requirement gốc; hiện chưa thực hiện thao tác giả.","Not provisioned: thiếu producer/fixture đủ authority cho phép đo này.","Kết quả phải đáp ứng requirement; hiện không đủ cơ sở thực thi để xác nhận.","Chưa có thử khôi phục có số đo/RPO/RTO; seed lại không phải restore.","Blocked","P2","","docs/04-requirements-specification/RTM.md"
+"TC-QA-135","FR-034","","deferred-scope","Wishlist persistence theo ownership","Cần có producer, contract và dữ liệu nguồn của chức năng này trước khi chạy.","1. Rà nguồn scope và implementation hiện hành.
+2. Khi producer được triển khai, thiết kế fixture và thực thi tình huống theo requirement gốc; hiện chưa thực hiện thao tác giả.","Not provisioned: thiếu producer/fixture đủ authority cho phép đo này.","Kết quả phải đáp ứng requirement; hiện không đủ cơ sở thực thi để xác nhận.","Chưa có chức năng wishlist và hợp đồng đầy đủ trong scope hiện hành.","Blocked","P2","","docs/04-requirements-specification/RTM.md"
+"TC-QA-136","FR-019","AC-106;AC-107;AC-108","deferred-scope","Quản trị vòng đời promotion qua UI có audit và quyền","Cần có producer, contract và dữ liệu nguồn của chức năng này trước khi chạy.","1. Rà nguồn scope và implementation hiện hành.
+2. Khi producer được triển khai, thiết kế fixture và thực thi tình huống theo requirement gốc; hiện chưa thực hiện thao tác giả.","Not provisioned: thiếu producer/fixture đủ authority cho phép đo này.","Kết quả phải đáp ứng requirement; hiện không đủ cơ sở thực thi để xác nhận.","10 promotion seed không chứng minh chức năng CRUD/approval promotion UI đầy đủ.","Blocked","P2","","docs/04-requirements-specification/RTM.md"
+"TC-QA-137","FR-027","AC-117","deferred-scope","Chốt tỷ lệ trả/khách quay lại/incoming đầy đủ lịch sử","Cần có producer, contract và dữ liệu nguồn của chức năng này trước khi chạy.","1. Rà nguồn scope và implementation hiện hành.
+2. Khi producer được triển khai, thiết kế fixture và thực thi tình huống theo requirement gốc; hiện chưa thực hiện thao tác giả.","Not provisioned: thiếu producer/fixture đủ authority cho phép đo này.","Kết quả phải đáp ứng requirement; hiện không đủ cơ sở thực thi để xác nhận.","RPT05/08/09 giữ incomplete do native exchange/identity/incoming history thiếu; không gọi null đúng là KPI full đã đạt.","Blocked","P2","","docs/10-demo-data/TRANSACTION_DATA_SPEC.md"

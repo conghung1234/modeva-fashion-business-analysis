@@ -1,8 +1,10 @@
 # MODEVA — Fashion & Everyday
 
+**Đang thực hiện Phase 11 QA:** [13 đầu ra](docs/11-testing/TEST_PLAN.md), [137 test case](docs/11-testing/TEST_CASES.md), [coverage/RTM thực thi](docs/11-testing/TEST_COVERAGE_MATRIX.md) và [Simulated UAT](docs/11-testing/UAT_SCENARIOS.md). 127 binding thực thi,10 blocker có nguồn; đang chốt kết quả mới từng test. Lệnh: `pnpm verify:qa`, `pnpm verify:qa-evidence`.
+
 **Bộ dữ liệu giao dịch Phase10:** 300 đơn có nguồn trong6 tháng giả lập,10 khuyến mãi,638 số dư kho đã đối soát,12 khoản hoàn đã ghi sổ,56 đánh giá fixture gắn đơn mua và6 ví dụ trả/hoàn rồi mua thay thế riêng. Giữ giao diện MODEVA hiện hành. [Cách chạy, công thức và giới hạn](docs/10-demo-data/TRANSACTION_DATA_SPEC.md) · [Manifest mô phỏng thực tế](docs/10-demo-data/evidence/manifest.json).
 
-**Kiểm chứng hiện hành: 78 unit / 278 integration / 164 Playwright Passed**, lint/typecheck/build/peers/audit trên [CI đúng source](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/51038209225) (`c7b85e5`). [Receipt](docs/09-development/evidence/phase10/validation.json): 354 source hashes và103 ảnh runtime. [Báo cáo300đơn](docs/09-development/evidence/phase10/demo/report-1440.png). Commit tài liệu/bằng chứng sau giữ nguyên nguồn đã kiểm.
+**Kiểm chứng Phase10 trước bộ QA: 78 unit / 278 integration / 164 Playwright Passed**, lint/typecheck/build/peers/audit trên [CI đúng source](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/51038209225) (`c7b85e5`). [Receipt](docs/09-development/evidence/phase10/validation.json): 354 source hashes và103 ảnh runtime. [Báo cáo300đơn](docs/09-development/evidence/phase10/demo/report-1440.png). Commit tài liệu/bằng chứng sau giữ nguyên nguồn đã kiểm.
 
 Footer đã có **Liên hệ và Giờ mở cửa**, icon địa chỉ/điện thoại/email/đồng hồ theo mẫu và bố cục responsive. [Nội dung và kiểm chứng](docs/09-development/FOOTER_CONTACT_GUIDE.md).
 

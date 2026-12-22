@@ -16,10 +16,10 @@
     "test:showcase": "playwright test --config playwright.showcase.config.ts",
     "build": "next build",
     "start": "next start --hostname 127.0.0.1",
-    "lint": "eslint src database tests next.config.ts playwright.config.ts playwright.accounts.config.ts playwright.stock.config.ts playwright.inventory.config.ts playwright.cart.config.ts playwright.checkout.config.ts playwright.payments.config.ts playwright.orders.config.ts playwright.fulfillment.config.ts playwright.delivery.config.ts playwright.disputes.config.ts playwright.cod.config.ts playwright.completion.config.ts playwright.cancellations.config.ts playwright.aftersales.config.ts playwright.showcase.config.ts vitest.config.ts",
+    "lint": "eslint src database tests qa next.config.ts playwright.config.ts playwright.accounts.config.ts playwright.stock.config.ts playwright.inventory.config.ts playwright.cart.config.ts playwright.checkout.config.ts playwright.payments.config.ts playwright.orders.config.ts playwright.fulfillment.config.ts playwright.delivery.config.ts playwright.disputes.config.ts playwright.cod.config.ts playwright.completion.config.ts playwright.cancellations.config.ts playwright.aftersales.config.ts playwright.showcase.config.ts vitest.config.ts",
     "typecheck": "next typegen && tsc --noEmit",
-    "test": "vitest run --project unit",
-    "test:integration": "vitest run --project integration",
+    "test": "vitest run --project unit --reporter=default --reporter=json --outputFile=test-results/qa-unit.json",
+    "test:integration": "vitest run --project integration --reporter=default --reporter=json --outputFile=test-results/qa-integration.json",
     "test:e2e": "playwright test",
     "test:orders": "playwright test --config playwright.orders.config.ts",
     "verify:orders": "node scripts/orders-validation.mjs",
@@ -95,7 +95,12 @@
     "demo:verify": "tsx database/demo-data.ts --verify",
     "demo:export": "tsx database/demo-data.ts --export",
     "demo:dev": "tsx database/serve-demo.ts",
-    "test:demo-data": "vitest run --project integration tests/integration/demo-data.test.ts"
+    "test:demo-data": "vitest run --project integration tests/integration/demo-data.test.ts",
+    "verify:qa": "node scripts/qa-validation.mjs",
+    "verify:qa-evidence": "node scripts/qa-validation.mjs --check",
+    "qa:design": "tsx qa/cli.ts --design",
+    "qa:report": "tsx qa/cli.ts --publish",
+    "qa:check": "tsx qa/cli.ts --check"
   },
   "dependencies": {
     "argon2": "0.45.3",

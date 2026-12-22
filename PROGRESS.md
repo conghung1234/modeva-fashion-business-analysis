@@ -1,3 +1,13 @@
+# Phase11 — hồ sơ kiểm thử và QA đang thực thi
+
+Đã thiết kế13 đầu ra QA (DOC209–221) tại [docs/11-testing](docs/11-testing/TEST_PLAN.md):137 TC có đủ trường,127 binding duy nhất tới test thực và10 Blocked có nguồn;13 hành trình **Simulated UAT**, coverage80 requirement/120AC với giới hạn supporting examples. Không nhân số case theo role/viewport/300order và không suy full AC từ tên FR. [Test cases](docs/11-testing/TEST_CASES.md) · [Coverage/RTM runtime](docs/11-testing/TEST_COVERAGE_MATRIX.md).
+
+Đã bổ sung2 integration case cho coupon hết hạn sau quote và snapshot giá sau checkout:23 checkout tests Passed. Thêm10 unit tests cho bộ đọc kết quả QA: loại report cũ/tương lai, binding mơ hồ, skip/todo/retry/expected-failure, giữ Blocked riêng; tổng88 unit cùng lint/typecheck Passed. Chưa ghi127TC làPassed khi chưa có batch full hiện hành.
+
+Đã tìm và sửa lỗi generator RTM lệch nhãn hiển thị với file đã lưu; --write/--check khớp trở lại, giữ41FR/103paths/39other/40US/120AC. Thêm runtime overlay thay vì sửa mọi baseline thành Passed. CI đổi sang `pnpm verify:qa`, lưu JSON theo từng test, báo cáo/ảnh trong release phase11; alias verify:aftersales dùng active QA, giữ evidence phase10 lịch sử. Mốc nguồn/CI và kết quả full đang chốt; chưa công bố production/full UAT/load/restore/native exchange/review/POS Passed.
+
+---
+
 # Phase10 — bộ dữ liệu giao dịch sáu tháng
 
 Đã dựng thực tế trong DB local sở hữu riêng: **160 sản phẩm /11 danh mục /638SKU /50 khách /5staff /300đơn /10khuyếnmãi**. Sáu tháng UTC đã đóng2026-06→2026-11,50đơn/tháng. Có638balance/1807movement,288payment,12refundposted,192recognition;56reviewfixture và6 mapping trả/hoàn→mua thay thế. [Manifest mô phỏng](docs/10-demo-data/evidence/manifest.json) · [đặc tả208](docs/10-demo-data/TRANSACTION_DATA_SPEC.md) · [self-review060](docs/project-control/REVIEW_PHASE10.md).

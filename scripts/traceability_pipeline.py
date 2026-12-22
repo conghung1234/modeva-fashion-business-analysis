@@ -138,6 +138,11 @@ Review P08-01 đã ghi [disposition từng core path](CORE_GATE_BASELINE.md); c�
     text+=f'Raw BRL gaps: {len(missing_brl)} paths, trong đó{sum(r[13]=="Core" for r in missing_brl)}core dependency (FR016/US024 bàn giao không phải amendment); các path còn lại ngoài core. Core Screen gaps13/API gaps10 là nhánh hỗ trợ đã review, giữ exact IDs thay vì blanket join. [Disposition](CORE_GATE_BASELINE.md).\n\n'
     text+='| FR có contract core | API IDs (Draft-Simulated) |\n|---|---|\n'
     for fid in sorted({r[2] for r in mapped}):text+='| '+fid+' | '+', '.join(sorted({a for r in mapped if r[2]==fid for a in r[8].split(', ')}))+' |\n'
+    labels={'P04-07':'bước 04.07','P07-05':'bước 07.05','P06-05':'bước 06.05','P06-06':'bước 06.06','P08-01':'bước 08.01'}
+    for old,new in labels.items():text=text.replace(old,new)
+    marker='## File Excel'
+    overlay='## Runtime overlay — Phase11 QA\n\nQuan hệ103 đường bên dưới là baseline thiết kế lịch sử. Trạng thái TC/implementation/Not Run trong baseline và Excel không phải trạng thái runtime hiện hành. Xem [137 testcase có binding/scope](../11-testing/TEST_CASES.md), [coverage80 requirement/120 AC](../11-testing/TEST_COVERAGE_MATRIX.md) và [execution](../11-testing/TEST_EXECUTION_REPORT.md) để biết kết quả thực tế cùng source/evidence. Không blanket join test Passed theo FR vào mọi UC/US/AC hoặc coi số route là full acceptance. Runtime overlay giữ mapping chưa đủ là Not Run/Blocked; workbook cũ là snapshot, không tự refresh.\n\n'
+    text=text.replace(marker,overlay+marker)
     return text
 
 
@@ -148,7 +153,7 @@ def main():
         path.write_bytes(text.encode('utf-8'));temp=ROOT/'tmp/p04-07';temp.mkdir(parents=True,exist_ok=True)
         (temp/'workbooks.json').write_bytes((json.dumps(data,ensure_ascii=False,indent=2)+'\n').encode('utf-8'))
     else:assert path.read_text(encoding='utf-8')==text
-    print(f'Passed:41 FR/{len(data["trace"])} paths;39 other requirements;31 core FR/40 US/120 AC;Screen support Proposed/Partial-UI; API core Contract-Draft-Simulated/remaining Planned; TC Planned, implementation Not Started, product Not Run.')
+    print(f'Passed:41 FR/{len(data["trace"])} paths;39 other requirements;31 core FR/40 US/120 AC;Screen support Proposed/Partial-UI; API core Contract-Draft-Simulated/remaining Planned; baseline TC Planned/implementation Not Started/product Not Run; runtime results are a separate Phase11 overlay.')
 
 
 if __name__=='__main__':main()

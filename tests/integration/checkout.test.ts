@@ -91,4 +91,18 @@ describe("atomic cart checkout and owned Pending orders",()=>{
     const g=guest(),x=await quote(g);await expect(submit({...g,sessionRef:"f".repeat(64)},x.q)).rejects.toMatchObject({status:401});
   });
   it("bootstrap is additive and refuses altered stage policy without resetting orders or holds",async()=>{const before=await snapshot();await bootstrapCheckout(client,db);expect(await snapshot()).toEqual(before);const p=(await db.collection("policies").findOne({_id:checkoutPolicyId}))!;await db.collection("policies").updateOne({_id:p._id},{$set:{contentText:"SIM altered"}});try{await expect(bootstrapCheckout(client,db)).rejects.toMatchObject({status:409});}finally{await db.collection("policies").updateOne({_id:p._id},{$set:{contentText:p.contentText}});}});
+  it("an unexpired quote cannot commit a coupon that expired after the preview",async()=>{
+    const g=guest(),{q}=await quote(g,[{skuId:sku,qty:1}],"SIM-MODEVA10");
+    expect(q.couponOutcome).toBe("eligible");expect(Date.parse(q.validUntil)).toBeGreaterThan(Date.now());
+    const policy=(await db.collection("policies").findOne({_id:couponPolicyId}))!;
+    await db.collection("policies").updateOne({_id:policy._id},{$set:{effectiveTo:new Date(Date.now()-1)}});
+    try{const before=await snapshot();await expect(submit(g,q)).rejects.toMatchObject({status:409,code:"COUPON_CHANGED"});expect(await snapshot()).toEqual(before);}
+    finally{await db.collection("policies").updateOne({_id:policy._id},{$set:{effectiveTo:policy.effectiveTo}});}
+  });
+  it("catalogue repricing after checkout preserves the consented order while a new buyer sees the new price",async()=>{
+    const g=guest(),{q}=await quote(g),submitted=await submit(g,q),orderId=new ObjectId(submitted.operation.resultId!),saved=(await db.collection("orders").findOne({_id:orderId}))!,master=(await db.collection("skus").findOne({_id:new ObjectId(sku)}))!;
+    await db.collection("skus").updateOne({_id:master._id},{$set:{currentPriceVnd:master.currentPriceVnd.add(Long.fromNumber(100000))},$inc:{version:Long.ONE}});
+    try{const own=await readOwnOrder(db,orderCtx(g,submitted),orderId.toHexString());expect(own.pricing.totalVnd).toBe(q.pricing.totalVnd);expect(own.lines[0].unitPriceVnd).toBe(q.lines[0].unitPriceVnd);expect((await db.collection("orders").findOne({_id:orderId}))!.revisions).toEqual(saved.revisions);const fresh=await quote(guest());expect(BigInt(fresh.q.pricing.totalVnd)).toBe(BigInt(q.pricing.totalVnd)+100000n);}
+    finally{await db.collection("skus").updateOne({_id:master._id},{$set:{currentPriceVnd:master.currentPriceVnd},$inc:{version:Long.ONE}});}
+  });
 });

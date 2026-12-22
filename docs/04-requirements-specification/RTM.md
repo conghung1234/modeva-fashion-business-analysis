@@ -7,6 +7,10 @@
 | Phạm vi | 41 FR, 103 đường FR×UC×US; 39 BR/SHR/NFR/TR riêng; 80 yêu cầu nguồn |
 | Core | 31 FR có story; 40 US/120 AC nguồn không đổi |
 
+## Runtime overlay — Phase11 QA
+
+Quan hệ103 đường bên dưới là baseline thiết kế lịch sử. Trạng thái TC/implementation/Not Run trong baseline và Excel không phải trạng thái runtime hiện hành. Xem [137 testcase có binding/scope](../11-testing/TEST_CASES.md), [coverage80 requirement/120 AC](../11-testing/TEST_COVERAGE_MATRIX.md) và [execution](../11-testing/TEST_EXECUTION_REPORT.md) để biết kết quả thực tế cùng source/evidence. Không blanket join test Passed theo FR vào mọi UC/US/AC hoặc coi số route là full acceptance. Runtime overlay giữ mapping chưa đủ là Not Run/Blocked; workbook cũ là snapshot, không tự refresh.
+
 ## File Excel
 
 - [Requirements Traceability Matrix](../../exports/excel/Requirements_Traceability_Matrix.xlsx): FR_trace, Other_requirements và Read_me.

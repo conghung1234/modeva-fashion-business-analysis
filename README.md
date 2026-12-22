@@ -1,8 +1,10 @@
 # MODEVA — Fashion & Everyday
 
+**Phase 11 QA in progress:** [13 deliverables](docs/11-testing/TEST_PLAN.md), [137 reviewed cases](docs/11-testing/TEST_CASES.md), [requirement/AC runtime coverage](docs/11-testing/TEST_COVERAGE_MATRIX.md) and [Simulated UAT](docs/11-testing/UAT_SCENARIOS.md). 127 executable bindings and 10 explicit scope blockers; fresh per-test results are being validated. Run `pnpm verify:qa` and `pnpm verify:qa-evidence`.
+
 **Phase 10 transaction dataset:** 300 sourced orders over six simulated months, 10 promotions, 638 reconciled stock balances, 12 posted refunds, 56 purchase-linked review fixtures and 6 return/refund plus separate replacement-purchase examples. Existing MODEVA design stays in place. [Setup, formulas and boundaries](docs/10-demo-data/TRANSACTION_DATA_SPEC.md) · [Actual simulated manifest](docs/10-demo-data/evidence/manifest.json).
 
-**Current validation: 78 unit / 278 integration / 164 Playwright Passed**, lint/typecheck/build/peers/audit on [exact-source CI](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/51038209225) (`c7b85e5`). [Receipt](docs/09-development/evidence/phase10/validation.json): 354 source hashes and 103 runtime screenshots. [300-order report](docs/09-development/evidence/phase10/demo/report-1440.png). Later documentation/evidence preserves validated application sources.
+**Phase10 validation before the QA harness: 78 unit / 278 integration / 164 Playwright Passed**, lint/typecheck/build/peers/audit on [exact-source CI](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/51038209225) (`c7b85e5`). [Receipt](docs/09-development/evidence/phase10/validation.json): 354 source hashes and 103 runtime screenshots. [300-order report](docs/09-development/evidence/phase10/demo/report-1440.png). Later documentation/evidence preserves validated application sources.
 
 The shared footer now includes **Contact and Opening Hours**, outline location/phone/mail/clock icons, working contact links and a responsive layout. [Details and validation](docs/09-development/FOOTER_CONTACT_GUIDE.md).
 

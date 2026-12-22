@@ -1,2 +1,2 @@
-process.env.MODEVA_VALIDATION_PART="P09-16";
-await import("./foundation-validation.mjs");
+// Compatibility alias: full validation now uses the active Phase11 QA release.
+await import("./qa-validation.mjs");
