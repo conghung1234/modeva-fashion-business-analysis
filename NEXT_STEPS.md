@@ -1,7 +1,9 @@
 # Điểm tiếp tục
 
-Đã có báo cáo10 định nghĩa/công thức, quyền Manager hiện hành, query asOf, số tổng và drilldown phân trang trong giao diện MODEVA mới. CI đầy đủ và receipt tại PROGRESS; chưa đủ mọi nguồn cho số cuối của mọi chỉ số.
+Theo prompt chính và yêu cầu mới nhất, đang ở dữ liệu demo. Phần đầu đã có 60 sản phẩm, 8 danh mục, 238 SKU, 50 khách hàng và 5 nhân viên; CI/receipt ở [PROGRESS](PROGRESS.md). [Hướng dẫn chạy](docs/10-demo-data/SHOWCASE_GUIDE.md). Không làm lại phần lõi trả/hoàn đã xong.
 
-Ưu tiên tiếp: chốt và cung cấp coverage lịch sử nhận diện/đổi hàng và incoming theo thời gian, rồi bổ sung test nguồn đầy đủ cho các metric đang null. Không thêm cờ complete từ client, không dùng fixture làm actual, không sửa lịch sử để làm đẹp số. POS/Sales report scope chỉ mở khi có POS producer và delegation được đặc tả.
+Bước tiếp theo là phần giao dịch của dữ liệu demo (phần hai WP-10): 300 đơn trải trong 6 tháng giả lập, 10 khuyến mãi, nhập/xuất, hủy/trả/hoàn, reviews và tình huống sắp hết/hết hàng theo prompt chính. Trước seed phải chốt ma trận phân bố/mốc thời gian/expected totals và nguồn cho từng luồng, rà producer/policy/delegation hiện có. Tạo qua nghiệp vụ thật, không trực tiếp cấy trạng thái Completed, balances, money hoặc recognition để lấp dashboard. Thiếu producer cho review/khuyến mãi/đổi hàng thì ghi rõ và hoàn thiện hợp đồng/triển khai cần thiết trước, không gán đã đạt.
 
-Các phần còn ngoài core: full exchange, amendment nhiều phiên bản, production bank/carrier/POS/social, full UAT/load/restore/deploy. Mọi bước mới cần yêu cầu tiếp theo và hợp đồng/quyền/nguồn rõ trước code.
+Giữ DB showcase và receipt private hiện có; không drop/reset DB đang sử dụng hoặc ghi đè catalogue đã chỉnh. Seed giao dịch cần ID ổn định, checkpoint chạy lại, current authorization, nguồn độc lập và đối soát kho–đơn–tiền–báo cáo; bảo toàn lịch sử/asOf. Tài khoản và dữ liệu `.test` là giả lập, không actual bán hàng.
+
+Sau khi hoàn thành đủ yêu cầu dữ liệu mới sang QA theo prompt chính. Backlog chức năng vẫn còn: exchange/history/incoming coverage báo cáo, full exchange, amendments nhiều phiên bản, POS/social, tích hợp nguồn thật, full UAT/load/restore/deploy. Không suy từ 99 business route-method hoặc receipt CI rằng thiết kế 112 API/120 AC đã nghiệm thu toàn bộ.

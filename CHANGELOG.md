@@ -1,3 +1,7 @@
+## Dữ liệu demo: catalogue và tài khoản — 22/12/2026
+
+60 sản phẩm, 8 danh mục, 238 SKU, 50 khách hàng và 5 staff giả lập. CLI seed/verify/dev dùng DB localhost sở hữu riêng, giữ nguyên môi trường/DB hiện tại, không reset hash/lock/quyền hoặc ghi đè catalogue đã chỉnh. 8 atlas AI có nguồn và renderer 4×2, editor giữ media hiện hành. Full **74 unit / 272 Mongo / 162 browser Passed**; [CI](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/51004751733) / [receipt](docs/09-development/evidence/showcase/validation.json), 322 source hashes / 95 ảnh. Chưa seed giao dịch/kho/tiền/khuyến mãi; phần tiếp là 300 đơn/6 tháng theo prompt chính.
+
 > Mới: báo cáo nguồn tại `/van-hanh/bao-cao`,10 công thức/API100/101/phân trang, producer coverage đầu kỳ và quyền Manager. 70 unit / 268 Mongo / 158 browser; [CI](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/50995334474), [guide](docs/09-development/REPORTING_GUIDE.md).
 
 > Hiện hành: MODEVA — Fashion & Everyday, nhận diện trắng/xanh theo mẫu mới. Xem [tiến độ](PROGRESS.md) và [nhận diện](docs/09-development/BRAND_REFRESH.md). Nội dung bên dưới giữ lịch sử từng bước; receipts cũ không kiểm chứng giao diện hiện tại.

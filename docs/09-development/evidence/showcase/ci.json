@@ -1,0 +1,114 @@
+{
+  "id": 51004751733,
+  "status": "completed",
+  "conclusion": "success",
+  "html_url": "https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/51004751733",
+  "head_sha": "0176c1f4d593b5589102a1f9bda62b1de441e632",
+  "run_started_at": "2026-12-22T07:53:56Z",
+  "updated_at": "2026-12-22T08:01:53Z",
+  "scope": "Owned local showcase catalogue and account seed (60 products, 8 categories, 238 SKUs, 50 fictional customers, 5 staff), strict namespace and atomic ownership guard, rerun preservation, eight sourced AI atlases, current-image editor and responsive UI. Full prior reporting and commerce regression; no seeded orders, inventory, money or promotions yet. Not full Phase10, independent UAT, load, restore or deployment acceptance. Later docs and evidence preserve validated source hashes.",
+  "jobs": [
+    {
+      "name": "validate",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run pnpm install --frozen-lockfile",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run cp .env.example .env.local",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run pnpm db:up",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run pnpm db:migrate",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run pnpm db:seed",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run pnpm db:verify",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run pnpm exec playwright install --with-deps chromium",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run pnpm verify:aftersales",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python3 scripts/check_documents.py",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Upload actual browser and foundation evidence",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Stop local test database",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ]
+}

@@ -1,3 +1,7 @@
+## DEC-149 — Demo catalogue/tài khoản có ownership, tách phần giao dịch
+
+Theo MASTER_PROMPT Phase10 và hai phần WP-10, hoàn thành trước 60 sản phẩm/8 danh mục/238 SKU/50 khách/5 staff. Namespace local sinh mới và sourceRef cùng transaction migration; không mở guard DB gốc hoặc thêm schema field/endpoint. Receipt và credential ngẫu nhiên chỉ local; rerun giữ state/hash/grants, catalogue khác fixture báo xung đột. 8 atlas AI có prompt/hash, chỉ assetKey allowlist, primary colour có SKU và secondary chưa ảnh ghi rõ; không giả availability hoặc report totals. 300 đơn/6 tháng và 10 khuyến mãi cần producer/authority/chronology/đối soát riêng ở phần sau, không cấy trạng thái cuối. [Guide](docs/10-demo-data/SHOWCASE_GUIDE.md) · [Counterexamples](docs/project-control/REVIEW_SHOWCASE.md).
+
 ## DEC-148 — Báo cáo nguồn và coverage theo thời gian
 
 Chốt10 định nghĩa DOC-SPEC-096 cho core mô phỏng tại DOC-SPEC-204. Read-only API100/101, Manager W/current authority/shop scope; Admin/Sales C chưa provisioned không được nâng quyền. UTC/offset explicit, [start,end), observed và occurred tách biệt; nguồn phải được thiết lập từ đầu kỳ, không lùi effectiveFrom để bịa coverage. BigInt/decimal strings, grain trước join, không double-subtract refund/COD. Source type cancellation được thêm rõ vào schema/generator; metadata/PII riêng không đi trong report sources. Null/incomplete cho missing feed, historical coverage và incoming; không full exchange/POS/export hoặc business sign-off. [Review](docs/project-control/REVIEW_REPORTING.md).

@@ -1,3 +1,18 @@
+> Hiện hành: dữ liệu demo phần catalogue/tài khoản đã xong: 60 sản phẩm / 8 danh mục / 238 SKU / 50 khách / 5 staff, DB riêng và seed an toàn. **74 unit / 272 Mongo / 162 browser Passed**, [CI đúng source](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/51004751733), [hướng dẫn](docs/10-demo-data/SHOWCASE_GUIDE.md). Tiếp theo là 300 đơn/6 tháng và 10 khuyến mãi/luồng kho–tiền; chưa hoàn tất toàn bộ Phase10. Các ghi chú bên dưới giữ lịch sử, không thay trạng thái mới tại [PROGRESS](PROGRESS.md).
+
+## Checklist dữ liệu demo hiện hành
+
+- [x] Đọc bước sau phát triển trong prompt chính và WP-10.
+- [x] 60 sản phẩm / 8 danh mục / 238 SKU / 50 khách / 5 staff qua Mongo và auth thật.
+- [x] 8 atlas có nguồn/prompt/hash; giữ màu và nhận diện; editor chọn đúng media.
+- [x] DB riêng, ownership guard, seed lặp không reset/ghi đè dữ liệu người dùng.
+- [x] Kiểm thử local, full CI đúng source, lưu ảnh/receipt và push từng nhóm.
+- [x] Cập nhật README song ngữ, guide, review, tiến độ và bàn giao.
+- [ ] 300 đơn/6 tháng, 10 khuyến mãi, kho–tiền–hủy–trả/reviews/hết-sắp-hết và đối soát.
+- [ ] Full UAT/load/restore/deploy, không suy nghiệm thu từ fixture.
+
+## Lịch sử các phần trước
+
 > Báo cáo có nguồn hiện hành:10 công thức, API tổng/nguồn và giao diện; coverage còn thiếu được giữ null. 70 unit / 268 Mongo / 158 browser trong [CI đúng source](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/50995334474); [guide](docs/09-development/REPORTING_GUIDE.md). Các đoạn báo cáo “chưa bắt đầu” bên dưới là lịch sử.
 
 > Nhận diện mới đã hoàn thành và kiểm chứng: 59 unit / 265 Mongo / 154 browser; [kết quả đúng source](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/50989553093), [ảnh và review](docs/09-development/BRAND_REFRESH.md). Báo cáo/10chỉ số chưa bắt đầu.
