@@ -1,5 +1,11 @@
 # MODEVA — Changelog
 
+## P09-15 — 2026-12-22
+
+- Scoped cancellation request, independent current custody and stop-source receipts, separately delegated assessment and atomic T06/T07/T08 with R-only release.
+- Known paid money remains a separate liability; uncertain sources/ACK/physical handoff block forced cancellation. Separate Manager unpaid coupon restoration runs once.
+- Durable request/assessment/quota UI, scoped queue, response-loss recovery and full prior regression: **59 unit / 238 Mongo / 142 browser**, 270 source hashes / 79 runtime screenshots; [CI bbd3dfb success](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/50959621765), [guide200](docs/09-development/CANCELLATION_GUIDE.md)/[review054](docs/project-control/REVIEW_P09_15.md).
+
 ## P09-14 — 2026-12-22
 
 - First-sourced Delivered recognition, immutable original revision/time and separately observed history, optional policy activation and per-order source-checked backfill.

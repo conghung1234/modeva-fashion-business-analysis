@@ -1,5 +1,17 @@
 # Điểm tiếp tục
 
+**Hiện hành: P09-15 hoàn thành phần lõi mô phỏng, chưa triển khai production.** Đã có yêu cầu hủy riêng với quyết định C theo nguồn. T06/T07/T08 chỉ nhả R còn giữ khi nguồn lưu ký hiện hành xác nhận chưa bàn giao và tiền đã rõ; Q, consent/revision và khoản đã thu giữ nguyên. ACK, nguồn unknown hoặc actual physical handoff không đủ để ép Cancelled. Hàng có thể đã rời shop giữ ý định chặn giao/đối soát theo hồ sơ gốc. Hoàn lượt mã là hành động Manager C riêng khi đủ nguồn chưa thu.
+
+[Hướng dẫn P09-15](docs/09-development/CANCELLATION_GUIDE.md) · [Quyết định thiết kế](docs/09-development/ADR-015-SOURCED-CANCELLATION.md) · [Review và bằng chứng](docs/project-control/REVIEW_P09_15.md) · [Portfolio](docs/09-development/PORTFOLIO_CASE_STUDY.md) · [Hợp đồng triển khai](docs/09-development/IMPLEMENTATION_CONTRACT.md).
+
+`pnpm verify:cancellations` trên CI Ubuntu/Chromium Passed **59 unit / 238 Mongo / 142 browser**, cùng lint/typecheck/build/peers/audit production dependencies. [Receipt](docs/09-development/evidence/p09-15/validation.json) có 270 source hashes / 79 runtime screenshots; [CI đúng commit bbd3dfb thành công](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/50959621765), [receipt CI](docs/09-development/evidence/p09-15/ci.json). `pnpm verify:cancellations-evidence` kiểm độ khớp nguồn/ảnh. Backend ced5857, UI/runner d21b85e và bản sửa nguồn muộn bbd3dfb đã kiểm và push riêng; commit chốt chỉ tài liệu/bằng chứng.
+
+Local đã cài policy và cấu hình adapter server, không cấp C, không tạo order/source hoặc reset tiền/tồn/quota. Manager/Sales cần delegation P15 riêng và đăng nhập lại; Sales chỉ assess assigned, Manager có restore C riêng. API067/086/096 mới trong scope, API105 mở mode stop với audience/bearer độc lập; API062 giữ lookup đúng owner/purpose/current scope. Tổng85 route-method nghiệp vụ +2 health,112 API thiết kế/120 AC vẫn partial. Giữ6 vai trò/24 collection/368 field/migration0001/stack/Design System và nguồn cũ.
+
+Áp dụng tham khảo vào contract/resource version, SRS preconditions/alternative flows, counterexamples và portfolio trace-to-evidence; giữ phần đã đủ. Chưa multi-revision amendments, return/refund execution, carrier/bank/POS/social thật,10metrics/report APIs, full UAT/load/restore/deploy. P09-16 mới đề xuất lát cắt trả hàng/hoàn tiền có nguồn sau rà hợp đồng/phụ thuộc khi được giao; chưa thực hiện, chưa tìm thấy prompt con nguyên văn. Next IDs DOC-SPEC-201 / DEC-145 / CTRL-REVIEW-055.
+
+## Lịch sử đến P09-14 / earlier snapshot
+
 **Hiện hành: P09-14 hoàn thành phần lõi mô phỏng, chưa triển khai production.** Đã có ghi nhận bán tại first Delivered có nguồn T04/T12, độc lập tiền, giữ thời điểm giao và phiên bản gốc. T05 hoàn tất là hành động riêng: Sales đúng assignment hoặc Manager có ủy quyền P14, tiền/đối soát đủ và không còn việc chưa rõ. Completed giữ hồ sơ ghi nhận; nguồn muộn hoặc phản ánh sau hoàn tất tiếp tục được lưu và xử lý riêng.
 
 [Hướng dẫn P09-14](docs/09-development/COMPLETION_GUIDE.md) · [Quyết định thiết kế](docs/09-development/ADR-014-SOURCED-COMPLETION.md) · [Review và bằng chứng](docs/project-control/REVIEW_P09_14.md) · [Portfolio](docs/09-development/PORTFOLIO_CASE_STUDY.md) · [Hợp đồng triển khai](docs/09-development/IMPLEMENTATION_CONTRACT.md).

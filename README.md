@@ -1,5 +1,17 @@
 # MODEVA — Fashion Commerce & Store Operations
 
+**Current implementation: P09-15, simulated core.** Cancellation requests remain separate from authorized decisions and independent custody/stop evidence. Sourced T06/T07/T08 release only held R, preserving Q, original consent/revision and captured money. ACK, uncertain money or actual physical handoff cannot force cancellation. Possible handoff retains the original stop/reconciliation intent. Coupon restoration is a separate Manager decision for a proven unpaid cancellation before handoff.
+
+[Setup/demo/recovery guide](docs/09-development/CANCELLATION_GUIDE.md) · [ADR](docs/09-development/ADR-015-SOURCED-CANCELLATION.md) · [Review](docs/project-control/REVIEW_P09_15.md) · [Portfolio](docs/09-development/PORTFOLIO_CASE_STUDY.md) · [Implementation contract](docs/09-development/IMPLEMENTATION_CONTRACT.md).
+
+Full Ubuntu/Chromium CI regression: **59 unit / 238 Mongo / 142 browser**, lint/typecheck/build/peers/audit. [Runtime receipt](docs/09-development/evidence/p09-15/validation.json), 270 source hashes / 79 runtime screenshots; [exact application code bbd3dfb CI passed](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/50959621765), [CI receipt](docs/09-development/evidence/p09-15/ci.json). Backend ced5857, UI/runner d21b85e and late-source fix bbd3dfb were tested/pushed separately; the final docs/evidence commit changes no application source. Use `pnpm verify:cancellations` / `pnpm verify:cancellations-evidence`.
+
+Local policy and server adapter are configured without business grants, sources, orders or data resets. Manager/Sales require explicit P15 delegation and fresh sign-in; Sales stay assigned-only and cannot restore coupon quota. API067/086/096 are new scoped methods; API105 adds a separate stop-source audience/bearer, API062 retains current owner/purpose checks.85 business route-method pairs +2 health remain partial against112 design operations/120AC. Six roles,24collections/368fields/migration0001, stack, Design System and historical sources are preserved. Return/refund execution, commercial amendments, reports/10metrics, production bank/carrier/POS/social/full UAT/load/restore/deploy remain pending. Proposed P09-16 is subject to the next user instruction and contract/dependency review; it has not started.
+
+![MODEVA sourced cancellation](docs/09-development/evidence/p09-15/cancelled-1440.png)
+
+## Lịch sử đến P09-14 / earlier snapshot
+
 **Current implementation: P09-14, simulated core.** First sourced Delivered (T04/T12) records the original sales revision and delivery time independently of money. T05 completion is separate: current assigned Sales authority or separately delegated Manager authority, full sourced payment/COD reconciliation and no unresolved work. Later claims and sources remain visible after Completed without erasing recognition or silently reverting the order.
 
 [Setup/demo/recovery guide](docs/09-development/COMPLETION_GUIDE.md) · [ADR](docs/09-development/ADR-014-SOURCED-COMPLETION.md) · [Review](docs/project-control/REVIEW_P09_14.md) · [Portfolio](docs/09-development/PORTFOLIO_CASE_STUDY.md) · [Implementation contract](docs/09-development/IMPLEMENTATION_CONTRACT.md).

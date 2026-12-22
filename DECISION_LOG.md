@@ -265,3 +265,10 @@ P09-09 A b1814ea/B 2bcd05f đã kiểm/push riêng: 50unit/146Mongo/90browser, 1
 |---|---|---|---|
 | DEC-141 | 2026-12-22 | Recognition tại first sourced Delivered, độc lập money/T05, giữ revision/occurredAt và observed operation recordedAt. | SIM-COM-10/ADR197; T04/T12 cùng transaction, source replay/GET không backfill; CLI lịch sử từng đơn không hồi thời điểm nhập hoặc đổi snapshot. Không phải triển khai report10metrics. |
 | DEC-142 | 2026-12-22 | T05 là action riêng có current role/identity/purpose/assignment/version và nguồn tiền/work đủ, không tự theo ngày hoặc Delivered. | SIM-COM-04/API082/guide198; COD known gross/fee/net, no open disputes/returns/refunds/source work. Completed giữ hậu mãi/nguồn muộn; 59 unit / 218 Mongo / 132 browser, exact CIb36b284 success. |
+
+## Quyết định P09-15
+
+| ID | Ngày | Quyết định | Căn cứ và hệ quả |
+|---|---|---|---|
+| DEC-143 | 2026-12-22 | Tách request W/own, source độc lập và assessment C, chỉ hủy trước bàn giao có positive current custody/money known; nhả R không tăng Q. | API067/086/SIM-COM-08/ADR199; actual physical/issue/unknown/ACK giữ needs_review, durable stop intent và API105 audience riêng. Known paid giữ liability, không tự refund; common transaction fence/audit rollback/lost ACK/current scope. |
+| DEC-144 | 2026-12-22 | Hoàn lượt mã là Manager C riêng, chỉ cancellation before-handoff xác định chưa thu và usage/counter còn đúng. | API096/SIM-COM-03/guide200; giữ quota khi request/cancel, Sales không restore, counter/version/quotaRevision và restoreOperationId chống trả hai lần. 59 unit / 238 Mongo / 142 browser, exact CI bbd3dfb success; chưa return/refund/production acceptance. |

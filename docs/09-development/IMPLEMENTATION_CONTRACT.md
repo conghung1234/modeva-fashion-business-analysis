@@ -65,3 +65,7 @@ API097 annotation không biến input gross thành nguồn; statement độc l�
 ## Ví dụ nối tiếp P09-14
 
 First sourced Delivered T04/T12 và T05 là hai trigger riêng: recognition giữ first revision/occurredAt cùng observed operation recordedAt, độc lập tiền. API082 chỉ ReasonRequest/If-Match order; current authority/assignment/source/money/work kiểm lại trước commit, không charge/issue mới hoặc đóng claim thay người có trách nhiệm. [ADR197](ADR-014-SOURCED-COMPLETION.md)/[guide198](COMPLETION_GUIDE.md) chốt explicit Manager C, historical backfill boundary, target ETag sau pickup metadata và after-completion claims. Report asOf cần observed time của operation; report endpoints chưa triển khai.
+
+## Ví dụ nối tiếp P09-15
+
+API067 If-Match order và chỉ reason; API086 If-Match cancellation root và actual handoffEvidenceRefs; API096 If-Match promotion, cancellationOperationId/reason. Source authority độc lập từ local fixture/stop callback API105 audience riêng; staff selection không tạo nguồn. Transaction hủy nhả đúng R, Q/consent/captured money giữ nguyên. Known paid giữ liability; unknown/ACK/issued giữ work. Hoàn lượt mã Manager C riêng, known unpaid before-handoff/counter fence, không auto refund/quota. [ADR199](ADR-015-SOURCED-CANCELLATION.md)/[guide200](CANCELLATION_GUIDE.md) có preconditions/latest-source guards, durable stop intent, rollback/unknown recovery và boundaries; GET không thêm nguồn.

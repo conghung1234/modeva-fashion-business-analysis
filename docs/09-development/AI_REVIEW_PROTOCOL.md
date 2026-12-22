@@ -50,3 +50,7 @@ Counterexamples: obligation không paid và không làm kẹt giao; staff annota
 ## Thực thi tiếp P09-14
 
 Counterexamples: unpaid Delivered vẫn có recognition nhưng không T05; old Delivered không tự backfill; metadata không chứng minh tiền/work đã đủ; ghi recognition không được trả pickup version cũ; nguồn sau Completed không xóa claim hoặc lịch sử. Đọc cả private readiness và owner pending/timeline: text cũ “chưa ghi nhận” phải khớp metadata đã có. Sales W identity change kiểm session epoch như supported flow; Manager C có proof identity-bound riêng. [Review053](../project-control/REVIEW_P09_14.md) nối từng assertion/receipt và disposition, không biến self-review thành independent QA/business acceptance.
+
+## Thực thi tiếp P09-15
+
+Phản biện request≠decision≠source, “không có shipment”≠positive custody, registration/ACK≠stop confirmed, paid cancel≠refund/quota restore và version root/order/promotion không thay nhau. Đọc source/money/current-work guards cùng UI hint và lịch sử sau quyết định. Named transaction/HTTP/browser assertions,3 fixture corrections và selector trùng cùng disposition ở [review054](../project-control/REVIEW_P09_15.md); actual CI/receipts giữ riêng khỏi self-review và business acceptance.

@@ -1,3 +1,15 @@
+MODEVA — BÀN GIAO HIỆN HÀNH P09-15 — 2026-12-22
+
+P09-15 core mô phỏng đã xong: API067 request W/own riêng với API086 C assessment. Positive current custody/latest source và money known mới T06/T07/T08: nhả R còn held, Q/consent/revision/captured money không đổi. Unknown/ACK/physical source/Shipping không ép Cancelled; durable stop intent trước callback API105 audience modeva.mock-cancellations/bearer server riêng. Paid giữ nghĩa vụ refund; chưa refund execution. API096 Manager C restore quota riêng chỉ known unpaid before-handoff, counter/usage/version fence, đúng một lần; Sales không restore.
+
+Full CI 59 unit / 238 Mongo / 142 browser Passed; 270 source hashes / 79 runtime screenshots. Exact app bbd3dfb91299cc62891ea75f47f63a1a8aed3981: https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/50959621765; receipts docs/09-development/evidence/p09-15/validation.json và ci.json. Backend ced5857/UI d21b85e/late-source bbd3dfb kiểm/push riêng; final docs/evidence-only commit xem Git log. Local bootstrap policy+adapter additive no grants/order/source/tiền/tồn/quota/reset; token ở ignored .env.local không in, cần restart app, explicit current-version delegation + login mới cho Manager/Sales. Test namespaces owned/teardown/orphan check sạch.
+
+Đọc README.vi.md/PROGRESS/NEXT_STEPS/TASKS/AGENTS, CANCELLATION_GUIDE.md, ADR-015-SOURCED-CANCELLATION.md, REVIEW_P09_15.md, IMPLEMENTATION_CONTRACT.md và AI_REVIEW_PROTOCOL.md. Verify:cancellations / verify:cancellations-evidence. Request If-Match order; assess root operation; restore promotion. API062 lookup current owner/purpose/assignment, không ETag child thay target. UI hint codes-only persist trước dispatch; mất mạng/202/quyền đổi giữ original intent, không storage thì chưa POST.
+
+Giữ6roles/24collections/368fields/migration0001/stack/Design System/master prompt/reference/design/evidence cũ.85business+2health,112APIs/120AC partial. Chưa multi-revision amendments/return-refund execution/report10metrics/production sources/POS/social/full UAT/load/restore/deploy. P09-16 mới đề xuất trả hàng/hoàn tiền có nguồn sau rà contract/phụ thuộc khi được giao, chưa triển khai/chưa tìm thấy prompt con nguyên văn. Next DOC-SPEC-201 / DEC-145 / CTRL-REVIEW-055. User mới nhất ưu tiên; không tạo lại handoff download đã hủy.
+
+===== LỊCH SỬ ĐẾN P09-14 =====
+
 MODEVA — BÀN GIAO HIỆN HÀNH P09-14 — 2026-12-22
 
 P09-14 xong core mô phỏng: first sourced Delivered T04/T12 recognition độc lập tiền, giữ revision/source occurredAt và operation recordedAt. T05/API082 riêng: Sales assigned W/Manager P14 role-identity-purpose C, exact current source/consent/money/work/version. COD cần gross/fee/net known và settlement, không public paid flag. No charge/refund/stock/quota effect lặp. Source/claim sau Completed giữ hồ sơ và recognition, không lùi đơn.

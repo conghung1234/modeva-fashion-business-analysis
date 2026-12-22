@@ -95,3 +95,18 @@ flowchart LR
 ```
 
 Full CI **59 unit / 218 Mongo / 132 browser**, 256 source hashes / 72 runtime screenshots; [receipt](evidence/p09-14/validation.json), [CIb36b284 success](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/50953893757), [ảnh hoàn tất](evidence/p09-14/completed-390.png). Đây là bằng chứng kỹ thuật mô phỏng; chưa10metrics/report API/business pilot/full UAT/production acceptance.
+
+## Bằng chứng P09-15 — Ý định, nguồn và quyết định
+
+[Hủy đơn có nguồn](CANCELLATION_GUIDE.md) thể hiện năng lực BA ở preconditions/alternative flows thay vì chỉ happy path: request không tự hủy; unknown/ACK không phải0 hoặc dừng thật; paid cancellation vẫn còn nghĩa vụ tiền. [Review054](../project-control/REVIEW_P09_15.md) trace các phản ví dụ tới assertion/source và UI recovery, giữ phần tài liệu cũ đã đủ theo yêu cầu người dùng.
+
+```mermaid
+flowchart LR
+  R["Request: ý định hủy, chưa effect"] --> S["Rà nguồn lưu ký, stop và tiền"]
+  S -->|"Unknown / ACK / đã bàn giao"| W["Giữ nghĩa vụ, chặn giao và đối soát"]
+  S -->|"Positive current before-handoff + C"| C["Cancelled: R release, Q không tăng"]
+  C --> M["Khoản đã thu giữ nghĩa vụ refund riêng"]
+  C --> P["Manager C: xét quota riêng nếu chưa thu"]
+```
+
+Full CI **59 unit / 238 Mongo / 142 browser**, 270 source hashes / 79 runtime screenshots; [receipt](evidence/p09-15/validation.json), [CI bbd3dfb success](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/50959621765), [ảnh hủy mobile](evidence/p09-15/cancelled-390.png). Đây là bằng chứng kỹ thuật mô phỏng, không chỉ số kinh doanh đo thật hoặc merchant/full UAT/production acceptance. Return/refund execution/report10metrics chưa hoàn thành.

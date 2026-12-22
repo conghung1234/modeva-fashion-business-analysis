@@ -1,6 +1,6 @@
 # Checklist phần hiện hành
 
-**Hiện hành: P09-14 hoàn thành hoàn tất đơn/ghi nhận theo nguồn trong phạm vi mô phỏng.** Checklist cũ giữ trạng thái tại thời điểm bàn giao.
+**Hiện hành: P09-15 hoàn thành hủy đơn có nguồn trong phạm vi mô phỏng.** Checklist cũ giữ trạng thái tại thời điểm bàn giao.
 
 ## P01-01 — Hoàn thành đầu ra và review nội bộ
 
@@ -532,3 +532,16 @@ Bản ghi review/README/trạng thái là nhóm riêng sau hai nhóm nghiệp v�
 - [x] 59 unit / 218 Mongo / 132 browser; 256 source hashes / 72 runtime screenshots; CI exact code b36b284 success; document/freshness/gate checks riêng.
 - [x] Backend8324a46/UIb36b284 push riêng; README/tracking/guide/review/handoff và receipts cập nhật.
 - [ ] P09-15 chỉ đề xuất hủy đơn có nguồn sau rà hợp đồng/quyền; chưa thực hiện.
+
+## P09-15 — Hủy đơn có nguồn
+
+- [x] Rà API067/086/096/105/062, SIM-COM-03/08/11, permission matrix và schema; request/decision/source tách riêng, đúng version từng resource.
+- [x] Customer/verified Guest hoặc staff W request; assess C riêng gắn role/person/purpose/policy và current assignment; không Admin mặc định/role union.
+- [x] Positive current custody/latest source + money known → T06/T07/T08, R-only release, Q/consent/captured money giữ nguyên; audit failure rollback.
+- [x] Durable stop intent trước callback; độc lập audience/bearer, ACK/registration không nhả; physical/issued giữ needs_review, không tăng Q.
+- [x] Separate Manager C unpaid quota restoration một lần với counter/version/usage fence; Sales không restore, cancel không auto refund/quota.
+- [x] Request/assessment original replay, source dedup, unknown commit IDs, stale/contrary sources, refund pending và physical-source race; current identity/assignment rechecked.
+- [x] Scoped queue/workspace/owner request, codes-only hint trước dispatch, lost-response reload, disabled storage zero dispatch; responsive320/390/768/1440.
+- [x] 59 unit / 238 Mongo / 142 browser; 270 source hashes / 79 runtime screenshots; exact CI bbd3dfb success, receipts/freshness/document checks riêng.20 P15 Mongo +10 P15 browser nằm trong tổng CI, không cộng rerun.
+- [x] Backend ced5857/UI d21b85e/late-source bbd3dfb push riêng, README/tracking/guide/review/portfolio/handoff cập nhật, sources/prompts/evidence cũ giữ nguyên.
+- [ ] P09-16 trả hàng/hoàn tiền có nguồn mới là đề xuất sau rà contract/phụ thuộc khi được giao; chưa triển khai.

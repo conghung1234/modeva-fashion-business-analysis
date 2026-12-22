@@ -3,7 +3,7 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-SPEC-199 |
-| Trạng thái | Lõi mô phỏng; chờ bằng chứng regression/CI cuối |
+| Trạng thái | Lõi mô phỏng đã kiểm/CI; chưa production |
 
 ## Hợp đồng và quyết định
 
