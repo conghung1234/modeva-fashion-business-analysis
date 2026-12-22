@@ -12,7 +12,7 @@
     "dev": "next dev --hostname 127.0.0.1",
     "build": "next build",
     "start": "next start --hostname 127.0.0.1",
-    "lint": "eslint src database tests next.config.ts playwright.config.ts playwright.accounts.config.ts playwright.stock.config.ts playwright.inventory.config.ts playwright.cart.config.ts playwright.checkout.config.ts playwright.payments.config.ts playwright.orders.config.ts playwright.fulfillment.config.ts playwright.delivery.config.ts playwright.disputes.config.ts playwright.cod.config.ts playwright.completion.config.ts vitest.config.ts",
+    "lint": "eslint src database tests next.config.ts playwright.config.ts playwright.accounts.config.ts playwright.stock.config.ts playwright.inventory.config.ts playwright.cart.config.ts playwright.checkout.config.ts playwright.payments.config.ts playwright.orders.config.ts playwright.fulfillment.config.ts playwright.delivery.config.ts playwright.disputes.config.ts playwright.cod.config.ts playwright.completion.config.ts playwright.cancellations.config.ts vitest.config.ts",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run --project unit",
     "test:integration": "vitest run --project integration",
@@ -76,7 +76,12 @@
     "completion:bootstrap": "tsx database/bootstrap-completion.ts",
     "test:completion": "playwright test --config playwright.completion.config.ts",
     "verify:completion": "node scripts/completion-validation.mjs",
-    "verify:completion-evidence": "node scripts/completion-validation.mjs --check"
+    "verify:completion-evidence": "node scripts/completion-validation.mjs --check",
+    "cancellations:bootstrap": "tsx database/bootstrap-cancellations.ts",
+    "cancellations:source": "tsx database/cancellation-source.ts",
+    "test:cancellations": "playwright test --config playwright.cancellations.config.ts",
+    "verify:cancellations": "node scripts/cancellations-validation.mjs",
+    "verify:cancellations-evidence": "node scripts/cancellations-validation.mjs --check"
   },
   "dependencies": {
     "argon2": "0.45.3",
