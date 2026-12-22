@@ -1,0 +1,2384 @@
+{
+  "version": "QA-1",
+  "evidenceType": "Simulated",
+  "createdAt": "2026-12-22T13:09:42.311Z",
+  "sourceCommit": "30e225d8b19ee568bb03577b36fc2e797f74330f",
+  "runtimeFile": "docs/09-development/evidence/phase13/validation.json",
+  "runtimeSha256": "fcee50cb7fbd9022bf0adfa3d33fb036dcd107848f5a14fd6e9770edc6ac5083",
+  "catalogueSha256": "2b2aef243972949cab4cdae5a1be5e012dcb32f210a965adb1bbd0ad98a9eb81",
+  "journeysSha256": "6d045f963b93b2fc7274251a4681939f1642e35e9aa69954bd7d134d7cb10c69",
+  "assertionsSha256": "a54d9ff49646c701bb8dbeab979c3372a377fe1a20747cc8e151c5addca8bda2",
+  "reportProofs": [
+    {
+      "file": "test-results/accounts-e2e.json",
+      "sha256": "76704dea95df520de61954442fc16606b7ec7c888d516f83d91f18770e377752",
+      "command": "pnpm test:accounts"
+    },
+    {
+      "file": "test-results/aftersales-e2e.json",
+      "sha256": "b8ecfe55cfb7fca8f86ce3b600d4f0e2d616691b1e08f3decd7788bc4d5dba6f",
+      "command": "pnpm test:aftersales"
+    },
+    {
+      "file": "test-results/cancellations-e2e.json",
+      "sha256": "ce2292d63919b78d1a6d7455e3f2c67e1134a347020d56c13c8238646c2c2631",
+      "command": "pnpm test:cancellations"
+    },
+    {
+      "file": "test-results/cart-e2e.json",
+      "sha256": "9cea36fab311c9647cbc9ee50dea797f4242d0528a5f843d8c6fa42909ce08fe",
+      "command": "pnpm test:cart"
+    },
+    {
+      "file": "test-results/checkout-e2e.json",
+      "sha256": "a6761ab3d30ad3a155f1898bf104bb8b4223bc2646bf12290a6a44336415be2b",
+      "command": "pnpm test:checkout"
+    },
+    {
+      "file": "test-results/inventory-e2e.json",
+      "sha256": "06f1cc914f61e534fc750e0d670a4b58fe8f6365d4909603845fa84fa1d9ad1e",
+      "command": "pnpm test:inventory"
+    },
+    {
+      "file": "test-results/payments-e2e.json",
+      "sha256": "2b916c47aa9a65801df880b410c483738f9de62fe65279633a4fc9779ec07f9a",
+      "command": "pnpm test:payments"
+    },
+    {
+      "file": "test-results/stock-e2e.json",
+      "sha256": "e68ffbaf2c58faa086667dec68bba6ec2367507a42331f6e51ba97833b4caa16",
+      "command": "pnpm test:stock"
+    },
+    {
+      "file": "test-results/cod-e2e.json",
+      "sha256": "d3ea5431e1990e0c292f4bbb96cd62eb46fa59784273a572e919e9aad7ee5ce4",
+      "command": "pnpm test:cod"
+    },
+    {
+      "file": "test-results/completion-e2e.json",
+      "sha256": "962a5014749892146a5c19117490c478f82ccab8d17b2f8cb005369b1885826b",
+      "command": "pnpm test:completion"
+    },
+    {
+      "file": "test-results/delivery-e2e.json",
+      "sha256": "df819460916726d4cf2af34ec7183ce0ff35efe511964960c0c2f623760f2a0f",
+      "command": "pnpm test:delivery"
+    },
+    {
+      "file": "test-results/disputes-e2e.json",
+      "sha256": "6a3a52bdeb049b00becab88d1cdf49ca8a80131dd423e3e1f7a987c697a91d58",
+      "command": "pnpm test:disputes"
+    },
+    {
+      "file": "test-results/fulfillment-e2e.json",
+      "sha256": "7a72b0bfd0bfb7d419555bc3ddb6f8be42e1d8d762939c2bb5eaf0bc93848b8b",
+      "command": "pnpm test:fulfillment"
+    },
+    {
+      "file": "test-results/orders-e2e.json",
+      "sha256": "d65e3dee2b242a65e5f7f9f4e2cc9388e44ce2869014863d02d13549b99b4ea1",
+      "command": "pnpm test:orders"
+    },
+    {
+      "file": "test-results/showcase-e2e.json",
+      "sha256": "db8f028b0ba5eb39db619c9cdd0fba5b6ef2ec8305f911c0c7aa58039ac54c84",
+      "command": "pnpm test:showcase"
+    },
+    {
+      "file": "test-results/qa-integration.json",
+      "sha256": "3bc370021c8787fbb9449583c6fde480f4db6351051b51efa21b77432fe8bce8",
+      "command": "pnpm test:integration"
+    },
+    {
+      "file": "test-results/qa-unit.json",
+      "sha256": "27611751e3cc36231080aacc5280835730e8d097033c3d298ae142f0a45f3930",
+      "command": "pnpm check"
+    }
+  ],
+  "hardGate": "Passed",
+  "decision": "Conditional: implemented simulated web scope verified; full-scope/production No-Go",
+  "counts": {
+    "Passed": 141,
+    "Failed": 0,
+    "Blocked": 9,
+    "Not Run": 0
+  },
+  "automatedCases": 141,
+  "blockedScopeCases": 9,
+  "results": [
+    {
+      "id": "TC-QA-001",
+      "status": "Passed",
+      "actual": "Single expected passing Playwright attempt",
+      "severity": null,
+      "assertion": {
+        "file": "tests/accounts-browser/accounts.spec.ts",
+        "title": "Guest is redirected and unsafe/malformed requests are rejected before side effects",
+        "status": "Passed",
+        "durationMs": 611,
+        "reason": "Single expected passing Playwright attempt",
+        "report": "test-results/accounts-e2e.json"
+      }
+    },
+    {
+      "id": "TC-QA-002",
+      "status": "Passed",
+      "actual": "Single expected passing Playwright attempt",
+      "severity": null,
+      "assertion": {
+        "file": "tests/accounts-browser/accounts.spec.ts",
+        "title": "registration is generic, has no automatic session, and the form works with keyboard",
+        "status": "Passed",
+        "durationMs": 580,
+        "reason": "Single expected passing Playwright attempt",
+        "report": "test-results/accounts-e2e.json"
+      }
+    },
+    {
+      "id": "TC-QA-003",
+      "status": "Passed",
+      "actual": "Single expected passing Playwright attempt",
+      "severity": null,
+      "assertion": {
+        "file": "tests/accounts-browser/accounts.spec.ts",
+        "title": "Customer edits own contact and addresses; logout revokes captured session",
+        "status": "Passed",
+        "durationMs": 1148,
+        "reason": "Single expected passing Playwright attempt",
+        "report": "test-results/accounts-e2e.json"
+      }
+    },
+    {
+      "id": "TC-QA-004",
+      "status": "Passed",
+      "actual": "Single expected passing Playwright attempt",
+      "severity": null,
+      "assertion": {
+        "file": "tests/accounts-browser/accounts.spec.ts",
+        "title": "all five authenticated roles enforce server routes; Guest remains without a role grant",
+        "status": "Passed",
+        "durationMs": 525,
+        "reason": "Single expected passing Playwright attempt",
+        "report": "test-results/accounts-e2e.json"
+      }
+    },
+    {
+      "id": "TC-QA-005",
+      "status": "Passed",
+      "actual": "Single expected passing Playwright attempt",
+      "severity": null,
+      "assertion": {
+        "file": "tests/accounts-browser/accounts.spec.ts",
+        "title": "profile HTTP preconditions, duplicate intent replay, address validation and object isolation",
+        "status": "Passed",
+        "durationMs": 148,
+        "reason": "Single expected passing Playwright attempt",
+        "report": "test-results/accounts-e2e.json"
+      }
+    },
+    {
+      "id": "TC-QA-006",
+      "status": "Passed",
+      "actual": "Single expected passing Playwright attempt",
+      "severity": null,
+      "assertion": {
+        "file": "tests/accounts-browser/accounts.spec.ts",
+        "title": "Sales sees only assigned contacts; reassignment revokes object access and replay",
+        "status": "Passed",
+        "durationMs": 1490,
+        "reason": "Single expected passing Playwright attempt",
+        "report": "test-results/accounts-e2e.json"
+      }
+    },
+    {
+      "id": "TC-QA-007",
+      "status": "Passed",
+      "actual": "Single expected passing Playwright attempt",
+      "severity": null,
+      "assertion": {
+        "file": "tests/accounts-browser/accounts.spec.ts",
+        "title": "Admin creates locked staff, cannot activate missing identity, and cannot self-lock",
+        "status": "Passed",
+        "durationMs": 1312,
+        "reason": "Single expected passing Playwright attempt",
+        "report": "test-results/accounts-e2e.json"
+      }
+    },
+    {
+      "id": "TC-QA-008",
+      "status": "Passed",
+      "actual": "Single expected passing Playwright attempt",
+      "severity": null,
+      "assertion": {
+        "file": "tests/accounts-browser/accounts.spec.ts",
+        "title": "grant editor changes a role and immediately revokes target's open session",
+        "status": "Passed",
+        "durationMs": 1453,
+        "reason": "Single expected passing Playwright attempt",
+        "report": "test-results/accounts-e2e.json"
+      }
+    },
+    {
+      "id": "TC-QA-009",
+      "status": "Passed",
+      "actual": "Single expected passing Playwright attempt",
+      "severity": null,
+      "assertion": {
+        "file": "tests/accounts-browser/accounts.spec.ts",
+        "title": "durable login limits return 429 Retry-After without leaking unknown accounts",
+        "status": "Passed",
+        "durationMs": 642,
+        "reason": "Single expected passing Playwright attempt",
+        "report": "test-results/accounts-e2e.json"
+      }
+    },
+    {
+      "id": "TC-QA-010",
+      "status": "Passed",
+      "actual": "Single expected passing Playwright attempt",
+      "severity": null,
+      "assertion": {
+        "file": "tests/accounts-browser/accounts.spec.ts",
+        "title": "responsive login, profile and workspace keep readable layouts and real screenshots",
+        "status": "Passed",
+        "durationMs": 2677,
+        "reason": "Single expected passing Playwright attempt",
+        "report": "test-results/accounts-e2e.json"
+      }
+    },
+    {
+      "id": "TC-QA-011",
+      "status": "Passed",
+      "actual": "Single expected passing Playwright attempt",
+      "severity": null,
+      "assertion": {
+        "file": "tests/accounts-browser/catalogue.spec.ts",
+        "title": "catalogue public HTTP validates filters, binds opaque cursors and masks private fields",
+        "status": "Passed",
+        "durationMs": 76,
+        "reason": "Single expected passing Playwright attempt",
+        "report": "test-results/accounts-e2e.json"
+      }
+    },
+    {
+      "id": "TC-QA-012",
+      "status": "Passed",
+      "actual": "Single expected passing Playwright attempt",
+      "severity": null,
+      "assertion": {
+        "file": "tests/accounts-browser/catalogue.spec.ts",
+        "title": "Guest searches and filters from the UI with persistent URL and honest empty state",
+        "status": "Passed",
+        "durationMs": 411,
+        "reason": "Single expected passing Playwright attempt",
+        "report": "test-results/accounts-e2e.json"
+      }
+    },
+    {
+      "id": "TC-QA-013",
+      "status": "Passed",
+      "actual": "Single expected passing Playwright attempt",
+      "severity": null,
+      "assertion": {
+        "file": "tests/accounts-browser/catalogue.spec.ts",
+        "title": "detail selects only real SKU and rechecks availability without fake stock or cart",
+        "status": "Passed",
+        "durationMs": 333,
+        "reason": "Single expected passing Playwright attempt",
+        "report": "test-results/accounts-e2e.json"
+      }
+    },
+    {
+      "id": "TC-QA-014",
+      "status": "Passed",
+      "actual": "Single expected passing Playwright attempt",
+      "severity": null,
+      "assertion": {
+        "file": "tests/accounts-browser/catalogue.spec.ts",
+        "title": "six-role catalogue routes and field projections are enforced on the server",
+        "status": "Passed",
+        "durationMs": 410,
+        "reason": "Single expected passing Playwright attempt",
+        "report": "test-results/accounts-e2e.json"
+      }
+    },
+    {
+      "id": "TC-QA-015",
+      "status": "Passed",
+      "actual": "Single expected passing Playwright attempt",
+      "severity": null,
+      "assertion": {
+        "file": "tests/accounts-browser/catalogue.spec.ts",
+        "title": "catalogue writes reject CSRF, missing precondition and changed intent; operation lookup recovers",
+        "status": "Passed",
+        "durationMs": 164,
+        "reason": "Single expected passing Playwright attempt",
+        "report": "test-results/accounts-e2e.json"
+      }
+    },
+    {
+      "id": "TC-QA-016",
+      "status": "Passed",
+      "actual": "Single expected passing Playwright attempt",
+      "severity": null,
+      "assertion": {
+        "file": "tests/accounts-browser/catalogue.spec.ts",
+        "title": "Manager creates a draft through the workspace and Warehouse submits a proposal",
+        "status": "Passed",
+        "durationMs": 2097,
+        "reason": "Single expected passing Playwright attempt",
+        "report": "test-results/accounts-e2e.json"
+      }
+    },
+    {
+      "id": "TC-QA-017",
+      "status": "Passed",
+      "actual": "Single expected passing Playwright attempt",
+      "severity": null,
+      "assertion": {
+        "file": "tests/accounts-browser/catalogue.spec.ts",
+        "title": "Manager prepares SKU, media and size guide then publishes and archives through the UI",
+        "status": "Passed",
+        "durationMs": 3659,
+        "reason": "Single expected passing Playwright attempt",
+        "report": "test-results/accounts-e2e.json"
+      }
+    },
+    {
+      "id": "TC-QA-018",
+      "status": "Passed",
+      "actual": "Single expected passing Playwright attempt",
+      "severity": null,
+      "assertion": {
+        "file": "tests/accounts-browser/catalogue.spec.ts",
+        "title": "catalogue, detail and Manager workspace render on mobile and desktop without overflow",
+        "status": "Passed",
+        "durationMs": 2154,
+        "reason": "Single expected passing Playwright attempt",
+        "report": "test-results/accounts-e2e.json"
+      }
+    },
+    {
+      "id": "TC-QA-019",
+      "status": "Passed",
+      "actual": "Single expected passing Playwright attempt",
+      "severity": null,
+      "assertion": {
+        "file": "tests/accounts-browser/reporting.spec.ts",
+        "title": "reports enforce current six-role scope for summary and drilldown",
+        "status": "Passed",
+        "durationMs": 509,
+        "reason": "Single expected passing Playwright attempt",
+        "report": "test-results/accounts-e2e.json"
+      }
+    },
+    {
+      "id": "TC-QA-020",
+      "status": "Passed",
+      "actual": "Single expected passing Playwright attempt",
+      "severity": null,
+      "assertion": {
+        "file": "tests/accounts-browser/reporting.spec.ts",
+        "title": "report filters reject unknown authority, duplicate, future and invalid cursor inputs",
+        "status": "Passed",
+        "durationMs": 109,
+        "reason": "Single expected passing Playwright attempt",
+        "report": "test-results/accounts-e2e.json"
+      }
+    },
+    {
+      "id": "TC-QA-021",
+      "status": "Passed",
+      "actual": "Single expected passing Playwright attempt",
+      "severity": null,
+      "assertion": {
+        "file": "tests/accounts-browser/reporting.spec.ts",
+        "title": "all ten report modes expose coverage and typed values without fabricating missing data",
+        "status": "Passed",
+        "durationMs": 224,
+        "reason": "Single expected passing Playwright attempt",
+        "report": "test-results/accounts-e2e.json"
+      }
+    },
+    {
+      "id": "TC-QA-022",
+      "status": "Passed",
+      "actual": "Single expected passing Playwright attempt",
+      "severity": null,
+      "assertion": {
+        "file": "tests/accounts-browser/reporting.spec.ts",
+        "title": "report UI preserves the selected identity and fits mobile and desktop",
+        "status": "Passed",
+        "durationMs": 1867,
+        "reason": "Single expected passing Playwright attempt",
+        "report": "test-results/accounts-e2e.json"
+      }
+    },
+    {
+      "id": "TC-QA-023",
+      "status": "Passed",
+      "actual": "Single expected passing Playwright attempt",
+      "severity": null,
+      "assertion": {
+        "file": "tests/aftersales-browser/aftersales.spec.ts",
+        "title": "strict return/refund HTTP rejects force flags, wrong resource version, role and unowned source",
+        "status": "Passed",
+        "durationMs": 545,
+        "reason": "Single expected passing Playwright attempt",
+        "report": "test-results/aftersales-e2e.json"
+      }
+    },
+    {
+      "id": "TC-QA-024",
+      "status": "Passed",
+      "actual": "Single expected passing Playwright attempt",
+      "severity": null,
+      "assertion": {
+        "file": "tests/aftersales-browser/aftersales.spec.ts",
+        "title": "owner return UI keeps a request separate, responsive and private",
+        "status": "Passed",
+        "durationMs": 2556,
+        "reason": "Single expected passing Playwright attempt",
+        "report": "test-results/aftersales-e2e.json"
+      }
+    },
+    {
+      "id": "TC-QA-025",
+      "status": "Passed",
+      "actual": "Single expected passing Playwright attempt",
+      "severity": null,
+      "assertion": {
+        "file": "tests/aftersales-browser/aftersales.spec.ts",
+        "title": "Warehouse receives into H through real UI and Manager eligibility permits damaged return without refund",
+        "status": "Passed",
+        "durationMs": 5548,
+        "reason": "Single expected passing Playwright attempt",
+        "report": "test-results/aftersales-e2e.json"
+      }
+    },
+    {
+      "id": "TC-QA-026",
+      "status": "Passed",
+      "actual": "Single expected passing Playwright attempt",
+      "severity": null,
+      "assertion": {
+        "file": "tests/aftersales-browser/aftersales.spec.ts",
+        "title": "maker/checker UI reserves P then resolves the original execution through sourced refund",
+        "status": "Passed",
+        "durationMs": 4834,
+        "reason": "Single expected passing Playwright attempt",
+        "report": "test-results/aftersales-e2e.json"
+      }
+    },
+    {
+      "id": "TC-QA-027",
+      "status": "Passed",
+      "actual": "Single expected passing Playwright attempt",
+      "severity": null,
+      "assertion": {
+        "file": "tests/aftersales-browser/aftersales.spec.ts",
+        "title": "lost return response keeps machine-only intent even after all remaining qty was requested",
+        "status": "Passed",
+        "durationMs": 2358,
+        "reason": "Single expected passing Playwright attempt",
+        "report": "test-results/aftersales-e2e.json"
+      }
+    },
+    {
+      "id": "TC-QA-028",
+      "status": "Passed",
+      "actual": "Single expected passing Playwright attempt",
+      "severity": null,
+      "assertion": {
+        "file": "tests/aftersales-browser/aftersales.spec.ts",
+        "title": "lost receipt apply response reloads and recovers without receiving twice",
+        "status": "Passed",
+        "durationMs": 3374,
+        "reason": "Single expected passing Playwright attempt",
+        "report": "test-results/aftersales-e2e.json"
+      }
+    },
+    {
+      "id": "TC-QA-029",
+      "status": "Passed",
+      "actual": "Single expected passing Playwright attempt",
+      "severity": null,
+      "assertion": {
+        "file": "tests/aftersales-browser/aftersales.spec.ts",
+        "title": "lost approval response remains recoverable after the decision changes",
+        "status": "Passed",
+        "durationMs": 1670,
+        "reason": "Single expected passing Playwright attempt",
+        "report": "test-results/aftersales-e2e.json"
+      }
+    },
+    {
+      "id": "TC-QA-030",
+      "status": "Passed",
+      "actual": "Single expected passing Playwright attempt",
+      "severity": null,
+      "assertion": {
+        "file": "tests/aftersales-browser/aftersales.spec.ts",
+        "title": "disabled browser storage prevents return dispatch",
+        "status": "Passed",
+        "durationMs": 2210,
+        "reason": "Single expected passing Playwright attempt",
+        "report": "test-results/aftersales-e2e.json"
+      }
+    },
+    {
+      "id": "TC-QA-031",
+      "status": "Passed",
+      "actual": "Single expected passing Playwright attempt",
+      "severity": null,
+      "assertion": {
+        "file": "tests/aftersales-browser/aftersales.spec.ts",
+        "title": "refund mock ingress requires its own audience and forbids caller amount/result",
+        "status": "Passed",
+        "durationMs": 645,
+        "reason": "Single expected passing Playwright attempt",
+        "report": "test-results/aftersales-e2e.json"
+      }
+    },
+    {
+      "id": "TC-QA-032",
+      "status": "Passed",
+      "actual": "Single expected passing Playwright attempt",
+      "severity": null,
+      "assertion": {
+        "file": "tests/aftersales-browser/aftersales.spec.ts",
+        "title": "Manager cannot approve their own proposal and unrelated Sales cannot read its budget",
+        "status": "Passed",
+        "durationMs": 569,
+        "reason": "Single expected passing Playwright attempt",
+        "report": "test-results/aftersales-e2e.json"
+      }
+    },
+    {
+      "id": "TC-QA-033",
+      "status": "Passed",
+      "actual": "Single expected passing Playwright attempt",
+      "severity": null,
+      "assertion": {
+        "file": "tests/aftersales-browser/aftersales.spec.ts",
+        "title": "Shipping failure does not become Returned or restore stock through a carrier callback",
+        "status": "Passed",
+        "durationMs": 364,
+        "reason": "Single expected passing Playwright attempt",
+        "report": "test-results/aftersales-e2e.json"
+      }
+    },
+    {
+      "id": "TC-QA-034",
+      "status": "Passed",
+      "actual": "Single expected passing Playwright attempt",
+      "severity": null,
+      "assertion": {
+        "file": "tests/aftersales-browser/aftersales.spec.ts",
+        "title": "work queue is scoped and responsive",
+        "status": "Passed",
+        "durationMs": 1197,
+        "reason": "Single expected passing Playwright attempt",
+        "report": "test-results/aftersales-e2e.json"
+      }
+    },
+    {
+      "id": "TC-QA-035",
+      "status": "Passed",
+      "actual": "Single expected passing Playwright attempt",
+      "severity": null,
+      "assertion": {
+        "file": "tests/cancellations-browser/cancellations.spec.ts",
+        "title": "strict HTTP uses order/root/promotion versions and current roles without force flags",
+        "status": "Passed",
+        "durationMs": 224,
+        "reason": "Single expected passing Playwright attempt",
+        "report": "test-results/cancellations-e2e.json"
+      }
+    },
+    {
+      "id": "TC-QA-036",
+      "status": "Passed",
+      "actual": "Single expected passing Playwright attempt",
+      "severity": null,
+      "assertion": {
+        "file": "tests/cancellations-browser/cancellations.spec.ts",
+        "title": "owner request UI and C assessment release R only; desktop and mobile remain usable",
+        "status": "Passed",
+        "durationMs": 3557,
+        "reason": "Single expected passing Playwright attempt",
+        "report": "test-results/cancellations-e2e.json"
+      }
+    },
+    {
+      "id": "TC-QA-037",
+      "status": "Passed",
+      "actual": "Single expected passing Playwright attempt",
+      "severity": null,
+      "assertion": {
+        "file": "tests/cancellations-browser/cancellations.spec.ts",
+        "title": "lost request response keeps codes-only original intent across reload",
+        "status": "Passed",
+        "durationMs": 1222,
+        "reason": "Single expected passing Playwright attempt",
+        "report": "test-results/cancellations-e2e.json"
+      }
+    },
+    {
+      "id": "TC-QA-038",
+      "status": "Passed",
+      "actual": "Single expected passing Playwright attempt",
+      "severity": null,
+      "assertion": {
+        "file": "tests/cancellations-browser/cancellations.spec.ts",
+        "title": "lost assessment response recovers original source refs without a second release",
+        "status": "Passed",
+        "durationMs": 1396,
+        "reason": "Single expected passing Playwright attempt",
+        "report": "test-results/cancellations-e2e.json"
+      }
+    },
+    {
+      "id": "TC-QA-039",
+      "status": "Passed",
+      "actual": "Single expected passing Playwright attempt",
+      "severity": null,
+      "assertion": {
+        "file": "tests/cancellations-browser/cancellations.spec.ts",
+        "title": "disabled storage prevents a cancellation request dispatch",
+        "status": "Passed",
+        "durationMs": 643,
+        "reason": "Single expected passing Playwright attempt",
+        "report": "test-results/cancellations-e2e.json"
+      }
+    },
+    {
+      "id": "TC-QA-040",
+      "status": "Passed",
+      "actual": "Single expected passing Playwright attempt",
+      "severity": null,
+      "assertion": {
+        "file": "tests/cancellations-browser/cancellations.spec.ts",
+        "title": "stop callback requires independent audience and durable intent; ACK cannot cancel",
+        "status": "Passed",
+        "durationMs": 1053,
+        "reason": "Single expected passing Playwright attempt",
+        "report": "test-results/cancellations-e2e.json"
+      }
+    },
+    {
+      "id": "TC-QA-041",
+      "status": "Passed",
+      "actual": "Single expected passing Playwright attempt",
+      "severity": null,
+      "assertion": {
+        "file": "tests/cancellations-browser/cancellations.spec.ts",
+        "title": "paid cancellation retains captured money and a visible separate liability",
+        "status": "Passed",
+        "durationMs": 898,
+        "reason": "Single expected passing Playwright attempt",
+        "report": "test-results/cancellations-e2e.json"
+      }
+    },
+    {
+      "id": "TC-QA-042",
+      "status": "Passed",
+      "actual": "Single expected passing Playwright attempt",
+      "severity": null,
+      "assertion": {
+        "file": "tests/cancellations-browser/cancellations.spec.ts",
+        "title": "Manager restores an unpaid coupon once while Sales has no restore control",
+        "status": "Passed",
+        "durationMs": 1900,
+        "reason": "Single expected passing Playwright attempt",
+        "report": "test-results/cancellations-e2e.json"
+      }
+    },
+    {
+      "id": "TC-QA-043",
+      "status": "Passed",
+      "actual": "Single expected passing Playwright attempt",
+      "severity": null,
+      "assertion": {
+        "file": "tests/cancellations-browser/cancellations.spec.ts",
+        "title": "Shipping stop evidence does not reverse issued stock or force Cancelled",
+        "status": "Passed",
+        "durationMs": 393,
+        "reason": "Single expected passing Playwright attempt",
+        "report": "test-results/cancellations-e2e.json"
+      }
+    },
+    {
+      "id": "TC-QA-044",
+      "status": "Passed",
+      "actual": "Single expected passing Playwright attempt",
+      "severity": null,
+      "assertion": {
+        "file": "tests/cancellations-browser/cancellations.spec.ts",
+        "title": "queue and operation lookup remain scoped after assignment changes",
+        "status": "Passed",
+        "durationMs": 1242,
+        "reason": "Single expected passing Playwright attempt",
+        "report": "test-results/cancellations-e2e.json"
+      }
+    },
+    {
+      "id": "TC-QA-045",
+      "status": "Passed",
+      "actual": "Single expected passing Playwright attempt",
+      "severity": null,
+      "assertion": {
+        "file": "tests/cart-browser/cart.spec.ts",
+        "title": "Guest cart cookie is scoped and private; unsafe, malformed and mass-assignment requests have no effects",
+        "status": "Passed",
+        "durationMs": 64,
+        "reason": "Single expected passing Playwright attempt",
+        "report": "test-results/cart-e2e.json"
+      }
+    },
+    {
+      "id": "TC-QA-046",
+      "status": "Passed",
+      "actual": "Single expected passing Playwright attempt",
+      "severity": null,
+      "assertion": {
+        "file": "tests/cart-browser/cart.spec.ts",
+        "title": "six-role server scope permits Customer/Guest and denies staff even with a valid Guest cookie",
+        "status": "Passed",
+        "durationMs": 205,
+        "reason": "Single expected passing Playwright attempt",
+        "report": "test-results/cart-e2e.json"
+      }
+    },
+    {
+      "id": "TC-QA-047",
+      "status": "Passed",
+      "actual": "Single expected passing Playwright attempt",
+      "severity": null,
+      "assertion": {
+        "file": "tests/cart-browser/cart.spec.ts",
+        "title": "line edits enforce versions, exact intent, boundaries and atomic concurrent replacement",
+        "status": "Passed",
+        "durationMs": 116,
+        "reason": "Single expected passing Playwright attempt",
+        "report": "test-results/cart-e2e.json"
+      }
+    },
+    {
+      "id": "TC-QA-048",
+      "status": "Passed",
+      "actual": "Single expected passing Playwright attempt",
+      "severity": null,
+      "assertion": {
+        "file": "tests/cart-browser/cart.spec.ts",
+        "title": "quote HTTP returns exact immutable DTO and a scoped recovery operation without stock or quota holds",
+        "status": "Passed",
+        "durationMs": 102,
+        "reason": "Single expected passing Playwright attempt",
+        "report": "test-results/cart-e2e.json"
+      }
+    },
+    {
+      "id": "TC-QA-049",
+      "status": "Passed",
+      "actual": "Single expected passing Playwright attempt",
+      "severity": null,
+      "assertion": {
+        "file": "tests/cart-browser/cart.spec.ts",
+        "title": "unknown stock prevents a quote while preserving the draft; invalid source lines cannot partially replace it",
+        "status": "Passed",
+        "durationMs": 86,
+        "reason": "Single expected passing Playwright attempt",
+        "report": "test-results/cart-e2e.json"
+      }
+    },
+    {
+      "id": "TC-QA-050",
+      "status": "Passed",
+      "actual": "Single expected passing Playwright attempt",
+      "severity": null,
+      "assertion": {
+        "file": "tests/cart-browser/cart.spec.ts",
+        "title": "actual UI adds the selected SKU, saves quantity/coupon and previews delivery totals",
+        "status": "Passed",
+        "durationMs": 1861,
+        "reason": "Single expected passing Playwright attempt",
+        "report": "test-results/cart-e2e.json"
+      }
+    },
+    {
+      "id": "TC-QA-051",
+      "status": "Passed",
+      "actual": "Single expected passing Playwright attempt",
+      "severity": null,
+      "assertion": {
+        "file": "tests/cart-browser/cart.spec.ts",
+        "title": "invalid coupon is explicit in the UI, removal re-quotes and draft line deletion persists",
+        "status": "Passed",
+        "durationMs": 2322,
+        "reason": "Single expected passing Playwright attempt",
+        "report": "test-results/cart-e2e.json"
+      }
+    },
+    {
+      "id": "TC-QA-052",
+      "status": "Passed",
+      "actual": "Single expected passing Playwright attempt",
+      "severity": null,
+      "assertion": {
+        "file": "tests/cart-browser/cart.spec.ts",
+        "title": "Customer login and reload preserve its own cart and leave the Guest cart separate",
+        "status": "Passed",
+        "durationMs": 1622,
+        "reason": "Single expected passing Playwright attempt",
+        "report": "test-results/cart-e2e.json"
+      }
+    },
+    {
+      "id": "TC-QA-053",
+      "status": "Passed",
+      "actual": "Single expected passing Playwright attempt",
+      "severity": null,
+      "assertion": {
+        "file": "tests/cart-browser/cart.spec.ts",
+        "title": "DB expiry overrides a still-present Guest cookie before lookup or same-key replay",
+        "status": "Passed",
+        "durationMs": 48,
+        "reason": "Single expected passing Playwright attempt",
+        "report": "test-results/cart-e2e.json"
+      }
+    },
+    {
+      "id": "TC-QA-054",
+      "status": "Passed",
+      "actual": "Single expected passing Playwright attempt",
+      "severity": null,
+      "assertion": {
+        "file": "tests/cart-browser/cart.spec.ts",
+        "title": "the UI marks a quote expired after five minutes and never presents it as a reservation",
+        "status": "Passed",
+        "durationMs": 1231,
+        "reason": "Single expected passing Playwright attempt",
+        "report": "test-results/cart-e2e.json"
+      }
+    },
+    {
+      "id": "TC-QA-055",
+      "status": "Passed",
+      "actual": "Single expected passing Playwright attempt",
+      "severity": null,
+      "assertion": {
+        "file": "tests/cart-browser/cart.spec.ts",
+        "title": "a lost quote response retries the original key once and recovers without another quote operation",
+        "status": "Passed",
+        "durationMs": 1324,
+        "reason": "Single expected passing Playwright attempt",
+        "report": "test-results/cart-e2e.json"
+      }
+    },
+    {
+      "id": "TC-QA-056",
+      "status": "Passed",
+      "actual": "Single expected passing Playwright attempt",
+      "severity": null,
+      "assertion": {
+        "file": "tests/cart-browser/cart.spec.ts",
+        "title": "cart and quote render without errors or horizontal page overflow at 320/390/768/1440",
+        "status": "Passed",
+        "durationMs": 1432,
+        "reason": "Single expected passing Playwright attempt",
+        "report": "test-results/cart-e2e.json"
+      }
+    },
+    {
+      "id": "TC-QA-057",
+      "status": "Passed",
+      "actual": "Single expected passing Playwright attempt",
+      "severity": null,
+      "assertion": {
+        "file": "tests/checkout-browser/checkout.spec.ts",
+        "title": "checkout rejects unsafe, duplicate-query/JSON, missing consent and client outcome/price overrides",
+        "status": "Passed",
+        "durationMs": 137,
+        "reason": "Single expected passing Playwright attempt",
+        "report": "test-results/checkout-e2e.json"
+      }
+    },
+    {
+      "id": "TC-QA-058",
+      "status": "Passed",
+      "actual": "Single expected passing Playwright attempt",
+      "severity": null,
+      "assertion": {
+        "file": "tests/checkout-browser/checkout.spec.ts",
+        "title": "Guest checkout returns exact operation DTO, separate private order cookie and atomic Pending effects",
+        "status": "Passed",
+        "durationMs": 162,
+        "reason": "Single expected passing Playwright attempt",
+        "report": "test-results/checkout-e2e.json"
+      }
+    },
+    {
+      "id": "TC-QA-059",
+      "status": "Passed",
+      "actual": "Single expected passing Playwright attempt",
+      "severity": null,
+      "assertion": {
+        "file": "tests/checkout-browser/checkout.spec.ts",
+        "title": "cart proof cannot read order PII; order proof cannot read carts; six-role object scope is enforced",
+        "status": "Passed",
+        "durationMs": 396,
+        "reason": "Single expected passing Playwright attempt",
+        "report": "test-results/checkout-e2e.json"
+      }
+    },
+    {
+      "id": "TC-QA-060",
+      "status": "Passed",
+      "actual": "Single expected passing Playwright attempt",
+      "severity": null,
+      "assertion": {
+        "file": "tests/checkout-browser/checkout.spec.ts",
+        "title": "expired/stale quotes and POS-only cash fail without creating orders or holds",
+        "status": "Passed",
+        "durationMs": 181,
+        "reason": "Single expected passing Playwright attempt",
+        "report": "test-results/checkout-e2e.json"
+      }
+    },
+    {
+      "id": "TC-QA-061",
+      "status": "Passed",
+      "actual": "Single expected passing Playwright attempt",
+      "severity": null,
+      "assertion": {
+        "file": "tests/checkout-browser/checkout.spec.ts",
+        "title": "same-key recovery survives closed cart; changed payload and concurrent new keys cannot make duplicate orders",
+        "status": "Passed",
+        "durationMs": 246,
+        "reason": "Single expected passing Playwright attempt",
+        "report": "test-results/checkout-e2e.json"
+      }
+    },
+    {
+      "id": "TC-QA-062",
+      "status": "Passed",
+      "actual": "Single expected passing Playwright attempt",
+      "severity": null,
+      "assertion": {
+        "file": "tests/checkout-browser/checkout.spec.ts",
+        "title": "two Guest checkouts racing for the last SKU get one Pending order and no oversell",
+        "status": "Passed",
+        "durationMs": 168,
+        "reason": "Single expected passing Playwright attempt",
+        "report": "test-results/checkout-e2e.json"
+      }
+    },
+    {
+      "id": "TC-QA-063",
+      "status": "Passed",
+      "actual": "Single expected passing Playwright attempt",
+      "severity": null,
+      "assertion": {
+        "file": "tests/checkout-browser/checkout.spec.ts",
+        "title": "actual UI requires explicit consent to reviewed address/totals and opens a truthful Pending receipt",
+        "status": "Passed",
+        "durationMs": 1936,
+        "reason": "Single expected passing Playwright attempt",
+        "report": "test-results/checkout-e2e.json"
+      }
+    },
+    {
+      "id": "TC-QA-064",
+      "status": "Passed",
+      "actual": "Single expected passing Playwright attempt",
+      "severity": null,
+      "assertion": {
+        "file": "tests/checkout-browser/checkout.spec.ts",
+        "title": "lost checkout response locks the draft and recovers after reload using the same durable key once",
+        "status": "Passed",
+        "durationMs": 906,
+        "reason": "Single expected passing Playwright attempt",
+        "report": "test-results/checkout-e2e.json"
+      }
+    },
+    {
+      "id": "TC-QA-065",
+      "status": "Passed",
+      "actual": "Single expected passing Playwright attempt",
+      "severity": null,
+      "assertion": {
+        "file": "tests/checkout-browser/checkout.spec.ts",
+        "title": "a no-effect transport failure with an expired quote unlocks only after same-intent resolution and requires consent again",
+        "status": "Passed",
+        "durationMs": 562,
+        "reason": "Single expected passing Playwright attempt",
+        "report": "test-results/checkout-e2e.json"
+      }
+    },
+    {
+      "id": "TC-QA-066",
+      "status": "Passed",
+      "actual": "Single expected passing Playwright attempt",
+      "severity": null,
+      "assertion": {
+        "file": "tests/checkout-browser/checkout.spec.ts",
+        "title": "Customer checkout creates account-owned history without a Guest order cookie or login merge",
+        "status": "Passed",
+        "durationMs": 841,
+        "reason": "Single expected passing Playwright attempt",
+        "report": "test-results/checkout-e2e.json"
+      }
+    },
+    {
+      "id": "TC-QA-067",
+      "status": "Passed",
+      "actual": "Single expected passing Playwright attempt",
+      "severity": null,
+      "assertion": {
+        "file": "tests/checkout-browser/checkout.spec.ts",
+        "title": "DB expiry denies a still-present order cookie for detail, history and order-purpose operation lookup",
+        "status": "Passed",
+        "durationMs": 153,
+        "reason": "Single expected passing Playwright attempt",
+        "report": "test-results/checkout-e2e.json"
+      }
+    },
+    {
+      "id": "TC-QA-068",
+      "status": "Passed",
+      "actual": "Single expected passing Playwright attempt",
+      "severity": null,
+      "assertion": {
+        "file": "tests/checkout-browser/checkout.spec.ts",
+        "title": "owned history cursors bind the proof and reject unknown/duplicate filters while skipping expired orders",
+        "status": "Passed",
+        "durationMs": 353,
+        "reason": "Single expected passing Playwright attempt",
+        "report": "test-results/checkout-e2e.json"
+      }
+    },
+    {
+      "id": "TC-QA-069",
+      "status": "Passed",
+      "actual": "Single expected passing Playwright attempt",
+      "severity": null,
+      "assertion": {
+        "file": "tests/checkout-browser/checkout.spec.ts",
+        "title": "GET after a hold deadline displays review work without releasing R/quota or changing Pending",
+        "status": "Passed",
+        "durationMs": 654,
+        "reason": "Single expected passing Playwright attempt",
+        "report": "test-results/checkout-e2e.json"
+      }
+    },
+    {
+      "id": "TC-QA-070",
+      "status": "Passed",
+      "actual": "Single expected passing Playwright attempt",
+      "severity": null,
+      "assertion": {
+        "file": "tests/checkout-browser/checkout.spec.ts",
+        "title": "checkout consent and Pending detail stay usable at 320/390/768/1440 without page overflow",
+        "status": "Passed",
+        "durationMs": 1066,
+        "reason": "Single expected passing Playwright attempt",
+        "report": "test-results/checkout-e2e.json"
+      }
+    },
+    {
+      "id": "TC-QA-071",
+      "status": "Passed",
+      "actual": "Single expected passing Playwright attempt",
+      "severity": null,
+      "assertion": {
+        "file": "tests/inventory-browser/inventory.spec.ts",
+        "title": "six-role inventory access and wrong-kind/unsafe commands are checked on the server",
+        "status": "Passed",
+        "durationMs": 585,
+        "reason": "Single expected passing Playwright attempt",
+        "report": "test-results/inventory-e2e.json"
+      }
+    },
+    {
+      "id": "TC-QA-072",
+      "status": "Passed",
+      "actual": "Single expected passing Playwright attempt",
+      "severity": null,
+      "assertion": {
+        "file": "tests/inventory-browser/inventory.spec.ts",
+        "title": "HTTP count captures book, retains observations and rejects stale, future and repeated-input conflicts",
+        "status": "Passed",
+        "durationMs": 269,
+        "reason": "Single expected passing Playwright attempt",
+        "report": "test-results/inventory-e2e.json"
+      }
+    },
+    {
+      "id": "TC-QA-073",
+      "status": "Passed",
+      "actual": "Single expected passing Playwright attempt",
+      "severity": null,
+      "assertion": {
+        "file": "tests/inventory-browser/inventory.spec.ts",
+        "title": "only an independent approver approves and only the assigned person may apply",
+        "status": "Passed",
+        "durationMs": 138,
+        "reason": "Single expected passing Playwright attempt",
+        "report": "test-results/inventory-e2e.json"
+      }
+    },
+    {
+      "id": "TC-QA-074",
+      "status": "Passed",
+      "actual": "Single expected passing Playwright attempt",
+      "severity": null,
+      "assertion": {
+        "file": "tests/inventory-browser/inventory.spec.ts",
+        "title": "known drift requires reapproval, preserves delta-1 and applies one journal on replay",
+        "status": "Passed",
+        "durationMs": 220,
+        "reason": "Single expected passing Playwright attempt",
+        "report": "test-results/inventory-e2e.json"
+      }
+    },
+    {
+      "id": "TC-QA-075",
+      "status": "Passed",
+      "actual": "Single expected passing Playwright attempt",
+      "severity": null,
+      "assertion": {
+        "file": "tests/inventory-browser/inventory.spec.ts",
+        "title": "Warehouse to Manager to assigned Warehouse completes the actual UI workflow",
+        "status": "Passed",
+        "durationMs": 4793,
+        "reason": "Single expected passing Playwright attempt",
+        "report": "test-results/inventory-e2e.json"
+      }
+    },
+    {
+      "id": "TC-QA-076",
+      "status": "Passed",
+      "actual": "Single expected passing Playwright attempt",
+      "severity": null,
+      "assertion": {
+        "file": "tests/inventory-browser/inventory.spec.ts",
+        "title": "a second account sharing the requester person is denied approval without effects",
+        "status": "Passed",
+        "durationMs": 222,
+        "reason": "Single expected passing Playwright attempt",
+        "report": "test-results/inventory-e2e.json"
+      }
+    },
+    {
+      "id": "TC-QA-077",
+      "status": "Passed",
+      "actual": "Single expected passing Playwright attempt",
+      "severity": null,
+      "assertion": {
+        "file": "tests/inventory-browser/inventory.spec.ts",
+        "title": "unknown timing/baseline blocks reconciliation instead of forcing observed totals",
+        "status": "Passed",
+        "durationMs": 206,
+        "reason": "Single expected passing Playwright attempt",
+        "report": "test-results/inventory-e2e.json"
+      }
+    },
+    {
+      "id": "TC-QA-078",
+      "status": "Passed",
+      "actual": "Single expected passing Playwright attempt",
+      "severity": null,
+      "assertion": {
+        "file": "tests/inventory-browser/inventory.spec.ts",
+        "title": "inventory controls retain the MODEVA layout at 320/390/768/1440 with real screenshots",
+        "status": "Passed",
+        "durationMs": 1786,
+        "reason": "Single expected passing Playwright attempt",
+        "report": "test-results/inventory-e2e.json"
+      }
+    },
+    {
+      "id": "TC-QA-079",
+      "status": "Passed",
+      "actual": "Single expected passing Playwright attempt",
+      "severity": null,
+      "assertion": {
+        "file": "tests/payments-browser/payments.spec.ts",
+        "title": "strict start API rejects CSRF/query/JSON/mass assignment and missing/stale order version",
+        "status": "Passed",
+        "durationMs": 204,
+        "reason": "Single expected passing Playwright attempt",
+        "report": "test-results/payments-e2e.json"
+      }
+    },
+    {
+      "id": "TC-QA-080",
+      "status": "Passed",
+      "actual": "Single expected passing Playwright attempt",
+      "severity": null,
+      "assertion": {
+        "file": "tests/payments-browser/payments.spec.ts",
+        "title": "success uses scoped DTO and target ETag, leaves Pending and stock unchanged, and replays stale version safely",
+        "status": "Passed",
+        "durationMs": 217,
+        "reason": "Single expected passing Playwright attempt",
+        "report": "test-results/payments-e2e.json"
+      }
+    },
+    {
+      "id": "TC-QA-081",
+      "status": "Passed",
+      "actual": "Single expected passing Playwright attempt",
+      "severity": null,
+      "assertion": {
+        "file": "tests/payments-browser/payments.spec.ts",
+        "title": "requires order proof/current role; other owner, cart-only, all staff and stale account cannot read/replay",
+        "status": "Passed",
+        "durationMs": 540,
+        "reason": "Single expected passing Playwright attempt",
+        "report": "test-results/payments-e2e.json"
+      }
+    },
+    {
+      "id": "TC-QA-082",
+      "status": "Passed",
+      "actual": "Single expected passing Playwright attempt",
+      "severity": null,
+      "assertion": {
+        "file": "tests/payments-browser/payments.spec.ts",
+        "title": "concurrent different keys against one due produce one payment/capture",
+        "status": "Passed",
+        "durationMs": 147,
+        "reason": "Single expected passing Playwright attempt",
+        "report": "test-results/payments-e2e.json"
+      }
+    },
+    {
+      "id": "TC-QA-083",
+      "status": "Passed",
+      "actual": "Single expected passing Playwright attempt",
+      "severity": null,
+      "assertion": {
+        "file": "tests/payments-browser/payments.spec.ts",
+        "title": "definitive no-effect allows retry only after fetching current order; COD is not converted to online",
+        "status": "Passed",
+        "durationMs": 337,
+        "reason": "Single expected passing Playwright attempt",
+        "report": "test-results/payments-e2e.json"
+      }
+    },
+    {
+      "id": "TC-QA-084",
+      "status": "Passed",
+      "actual": "Single expected passing Playwright attempt",
+      "severity": null,
+      "assertion": {
+        "file": "tests/payments-browser/payments.spec.ts",
+        "title": "unknown is 202 with intent refs, read-only GET and changed key cannot retry as a new capture",
+        "status": "Passed",
+        "durationMs": 163,
+        "reason": "Single expected passing Playwright attempt",
+        "report": "test-results/payments-e2e.json"
+      }
+    },
+    {
+      "id": "TC-QA-085",
+      "status": "Passed",
+      "actual": "Single expected passing Playwright attempt",
+      "severity": null,
+      "assertion": {
+        "file": "tests/payments-browser/payments.spec.ts",
+        "title": "trusted ingress rejects cookie-only/wrong audience/unknown fixture/caller amount and deduplicates semantic source",
+        "status": "Passed",
+        "durationMs": 195,
+        "reason": "Single expected passing Playwright attempt",
+        "report": "test-results/payments-e2e.json"
+      }
+    },
+    {
+      "id": "TC-QA-086",
+      "status": "Passed",
+      "actual": "Single expected passing Playwright attempt",
+      "severity": null,
+      "assertion": {
+        "file": "tests/payments-browser/payments.spec.ts",
+        "title": "late capture after changed order records reconciliation without resurrection or stock/refund effects",
+        "status": "Passed",
+        "durationMs": 172,
+        "reason": "Single expected passing Playwright attempt",
+        "report": "test-results/payments-e2e.json"
+      }
+    },
+    {
+      "id": "TC-QA-087",
+      "status": "Passed",
+      "actual": "Single expected passing Playwright attempt",
+      "severity": null,
+      "assertion": {
+        "file": "tests/payments-browser/payments.spec.ts",
+        "title": "UI success and payment panel are responsive, use immutable order total and no browser adapter secret",
+        "status": "Passed",
+        "durationMs": 1385,
+        "reason": "Single expected passing Playwright attempt",
+        "report": "test-results/payments-e2e.json"
+      }
+    },
+    {
+      "id": "TC-QA-088",
+      "status": "Passed",
+      "actual": "Single expected passing Playwright attempt",
+      "severity": null,
+      "assertion": {
+        "file": "tests/payments-browser/payments.spec.ts",
+        "title": "UI lost response after server commit recovers same key across reload with one capture",
+        "status": "Passed",
+        "durationMs": 1130,
+        "reason": "Single expected passing Playwright attempt",
+        "report": "test-results/payments-e2e.json"
+      }
+    },
+    {
+      "id": "TC-QA-089",
+      "status": "Passed",
+      "actual": "Single expected passing Playwright attempt",
+      "severity": null,
+      "assertion": {
+        "file": "tests/payments-browser/payments.spec.ts",
+        "title": "UI lost request before dispatch preserves same hint across reload then succeeds",
+        "status": "Passed",
+        "durationMs": 1179,
+        "reason": "Single expected passing Playwright attempt",
+        "report": "test-results/payments-e2e.json"
+      }
+    },
+    {
+      "id": "TC-QA-090",
+      "status": "Passed",
+      "actual": "Single expected passing Playwright attempt",
+      "severity": null,
+      "assertion": {
+        "file": "tests/payments-browser/payments.spec.ts",
+        "title": "UI unknown retains same intent and hides new scenario/payment even after reload",
+        "status": "Passed",
+        "durationMs": 1756,
+        "reason": "Single expected passing Playwright attempt",
+        "report": "test-results/payments-e2e.json"
+      }
+    },
+    {
+      "id": "TC-QA-091",
+      "status": "Passed",
+      "actual": "Single expected passing Playwright attempt",
+      "severity": null,
+      "assertion": {
+        "file": "tests/payments-browser/payments.spec.ts",
+        "title": "UI LATE explicitly looks up same intent and shows known posting after second POST",
+        "status": "Passed",
+        "durationMs": 1202,
+        "reason": "Single expected passing Playwright attempt",
+        "report": "test-results/payments-e2e.json"
+      }
+    },
+    {
+      "id": "TC-QA-092",
+      "status": "Passed",
+      "actual": "Single expected passing Playwright attempt",
+      "severity": null,
+      "assertion": {
+        "file": "tests/payments-browser/payments.spec.ts",
+        "title": "UI definitive fail unlocks a new attempt, while disabled storage prevents dispatch",
+        "status": "Passed",
+        "durationMs": 1719,
+        "reason": "Single expected passing Playwright attempt",
+        "report": "test-results/payments-e2e.json"
+      }
+    },
+    {
+      "id": "TC-QA-093",
+      "status": "Passed",
+      "actual": "Single expected passing Playwright attempt",
+      "severity": null,
+      "assertion": {
+        "file": "tests/stock-browser/stock.spec.ts",
+        "title": "Guest and six-role stock routes enforce current server scope and receipt kind",
+        "status": "Passed",
+        "durationMs": 194,
+        "reason": "Single expected passing Playwright attempt",
+        "report": "test-results/stock-e2e.json"
+      }
+    },
+    {
+      "id": "TC-QA-094",
+      "status": "Passed",
+      "actual": "Single expected passing Playwright attempt",
+      "severity": null,
+      "assertion": {
+        "file": "tests/stock-browser/stock.spec.ts",
+        "title": "HTTP keeps unknown balances, binds cursors and rejects duplicate queries or direct-set",
+        "status": "Passed",
+        "durationMs": 52,
+        "reason": "Single expected passing Playwright attempt",
+        "report": "test-results/stock-e2e.json"
+      }
+    },
+    {
+      "id": "TC-QA-095",
+      "status": "Passed",
+      "actual": "Single expected passing Playwright attempt",
+      "severity": null,
+      "assertion": {
+        "file": "tests/stock-browser/stock.spec.ts",
+        "title": "receipt HTTP validates CSRF/preconditions, replay and physical evidence without partial effects",
+        "status": "Passed",
+        "durationMs": 200,
+        "reason": "Single expected passing Playwright attempt",
+        "report": "test-results/stock-e2e.json"
+      }
+    },
+    {
+      "id": "TC-QA-096",
+      "status": "Passed",
+      "actual": "Single expected passing Playwright attempt",
+      "severity": null,
+      "assertion": {
+        "file": "tests/stock-browser/stock.spec.ts",
+        "title": "Warehouse creates, counts and accepts a sourced receipt through the UI",
+        "status": "Passed",
+        "durationMs": 2085,
+        "reason": "Single expected passing Playwright attempt",
+        "report": "test-results/stock-e2e.json"
+      }
+    },
+    {
+      "id": "TC-QA-097",
+      "status": "Passed",
+      "actual": "Single expected passing Playwright attempt",
+      "severity": null,
+      "assertion": {
+        "file": "tests/stock-browser/stock.spec.ts",
+        "title": "held inspection moves only remaining source H to Q and updates public availability",
+        "status": "Passed",
+        "durationMs": 115,
+        "reason": "Single expected passing Playwright attempt",
+        "report": "test-results/stock-e2e.json"
+      }
+    },
+    {
+      "id": "TC-QA-098",
+      "status": "Passed",
+      "actual": "Single expected passing Playwright attempt",
+      "severity": null,
+      "assertion": {
+        "file": "tests/stock-browser/stock.spec.ts",
+        "title": "Sales assignment exposes availability only and revocation removes the object immediately",
+        "status": "Passed",
+        "durationMs": 548,
+        "reason": "Single expected passing Playwright attempt",
+        "report": "test-results/stock-e2e.json"
+      }
+    },
+    {
+      "id": "TC-QA-099",
+      "status": "Passed",
+      "actual": "Single expected passing Playwright attempt",
+      "severity": null,
+      "assertion": {
+        "file": "tests/stock-browser/stock.spec.ts",
+        "title": "unknown expected source remains pending and multi-line physical evidence cannot be applied as totals",
+        "status": "Passed",
+        "durationMs": 53,
+        "reason": "Single expected passing Playwright attempt",
+        "report": "test-results/stock-e2e.json"
+      }
+    },
+    {
+      "id": "TC-QA-100",
+      "status": "Passed",
+      "actual": "Single expected passing Playwright attempt",
+      "severity": null,
+      "assertion": {
+        "file": "tests/stock-browser/stock.spec.ts",
+        "title": "stockroom and sourced ledger stay readable on mobile/tablet/desktop with runtime screenshots",
+        "status": "Passed",
+        "durationMs": 2569,
+        "reason": "Single expected passing Playwright attempt",
+        "report": "test-results/stock-e2e.json"
+      }
+    },
+    {
+      "id": "TC-QA-101",
+      "status": "Passed",
+      "actual": "Single expected passing Playwright attempt",
+      "severity": null,
+      "assertion": {
+        "file": "tests/cod-browser/cod.spec.ts",
+        "title": "real UI records collection and shop net separately with responsive evidence",
+        "status": "Passed",
+        "durationMs": 5265,
+        "reason": "Single expected passing Playwright attempt",
+        "report": "test-results/cod-e2e.json"
+      }
+    },
+    {
+      "id": "TC-QA-102",
+      "status": "Passed",
+      "actual": "Single expected passing Playwright attempt",
+      "severity": null,
+      "assertion": {
+        "file": "tests/completion-browser/completion.spec.ts",
+        "title": "sourced Delivered recognizes unpaid COD, then complete UI waits for actual settlement",
+        "status": "Passed",
+        "durationMs": 3147,
+        "reason": "Single expected passing Playwright attempt",
+        "report": "test-results/completion-e2e.json"
+      }
+    },
+    {
+      "id": "TC-QA-103",
+      "status": "Passed",
+      "actual": "Single expected passing Playwright attempt",
+      "severity": null,
+      "assertion": {
+        "file": "tests/delivery-browser/delivery.spec.ts",
+        "title": "real own order UI shows sourced Delivered and COD outstanding on desktop and mobile",
+        "status": "Passed",
+        "durationMs": 1209,
+        "reason": "Single expected passing Playwright attempt",
+        "report": "test-results/delivery-e2e.json"
+      }
+    },
+    {
+      "id": "TC-QA-104",
+      "status": "Passed",
+      "actual": "Single expected passing Playwright attempt",
+      "severity": null,
+      "assertion": {
+        "file": "tests/disputes-browser/disputes.spec.ts",
+        "title": "real workspace records investigation and delegated conclusion, publishes only public result",
+        "status": "Passed",
+        "durationMs": 3473,
+        "reason": "Single expected passing Playwright attempt",
+        "report": "test-results/disputes-e2e.json"
+      }
+    },
+    {
+      "id": "TC-QA-105",
+      "status": "Passed",
+      "actual": "Single expected passing Playwright attempt",
+      "severity": null,
+      "assertion": {
+        "file": "tests/fulfillment-browser/fulfillment.spec.ts",
+        "title": "actual responsive UI packs then sources T03 without COD collection",
+        "status": "Passed",
+        "durationMs": 3113,
+        "reason": "Single expected passing Playwright attempt",
+        "report": "test-results/fulfillment-e2e.json"
+      }
+    },
+    {
+      "id": "TC-QA-106",
+      "status": "Passed",
+      "actual": "Single expected passing Playwright attempt",
+      "severity": null,
+      "assertion": {
+        "file": "tests/orders-browser/orders.spec.ts",
+        "title": "handoff changes both links and immediately revokes former Sales scope",
+        "status": "Passed",
+        "durationMs": 215,
+        "reason": "Single expected passing Playwright attempt",
+        "report": "test-results/orders-e2e.json"
+      }
+    },
+    {
+      "id": "TC-QA-107",
+      "status": "Passed",
+      "actual": "Single expected passing Playwright attempt",
+      "severity": null,
+      "assertion": {
+        "file": "tests/orders-browser/orders.spec.ts",
+        "title": "same-key replay and concurrent keys cannot append duplicate T01/T02 or issue stock/money",
+        "status": "Passed",
+        "durationMs": 273,
+        "reason": "Single expected passing Playwright attempt",
+        "report": "test-results/orders-e2e.json"
+      }
+    },
+    {
+      "id": "TC-QA-108",
+      "status": "Passed",
+      "actual": "Single expected passing Playwright attempt",
+      "severity": null,
+      "assertion": {
+        "file": "tests/orders-browser/orders.spec.ts",
+        "title": "online unknown blocks T01; same late intent recovery enables it only after posting",
+        "status": "Passed",
+        "durationMs": 266,
+        "reason": "Single expected passing Playwright attempt",
+        "report": "test-results/orders-e2e.json"
+      }
+    },
+    {
+      "id": "TC-QA-109",
+      "status": "Passed",
+      "actual": "Single expected passing Playwright attempt",
+      "severity": null,
+      "assertion": {
+        "file": "tests/orders-browser/orders.spec.ts",
+        "title": "UI chooses receiver, confirms and accepts preparation with truthful owner timeline",
+        "status": "Passed",
+        "durationMs": 3678,
+        "reason": "Single expected passing Playwright attempt",
+        "report": "test-results/orders-e2e.json"
+      }
+    },
+    {
+      "id": "TC-QA-110",
+      "status": "Passed",
+      "actual": "Single expected passing Playwright attempt",
+      "severity": null,
+      "assertion": {
+        "file": "tests/showcase-browser/showcase.spec.ts",
+        "title": "Nam and Nu select the matching collection without changing featured products or hero portraits",
+        "status": "Passed",
+        "durationMs": 14314,
+        "reason": "Single expected passing Playwright attempt",
+        "report": "test-results/showcase-e2e.json"
+      }
+    },
+    {
+      "id": "TC-QA-111",
+      "status": "Passed",
+      "actual": "Single expected passing Playwright attempt",
+      "severity": null,
+      "assertion": {
+        "file": "tests/showcase-browser/showcase.spec.ts",
+        "title": "ten original costumes are connected onesies with real variants and shared collection membership",
+        "status": "Passed",
+        "durationMs": 3619,
+        "reason": "Single expected passing Playwright attempt",
+        "report": "test-results/showcase-e2e.json"
+      }
+    },
+    {
+      "id": "TC-QA-112",
+      "status": "Passed",
+      "actual": "Single expected passing Playwright attempt",
+      "severity": null,
+      "assertion": {
+        "file": "tests/showcase-browser/showcase.spec.ts",
+        "title": "all five staff and a generated customer can sign in while report rights stay separate",
+        "status": "Passed",
+        "durationMs": 491,
+        "reason": "Single expected passing Playwright attempt",
+        "report": "test-results/showcase-e2e.json"
+      }
+    },
+    {
+      "id": "TC-QA-113",
+      "status": "Passed",
+      "actual": "Assertions executed and passed",
+      "severity": null,
+      "assertion": {
+        "file": "tests/integration/checkout.test.ts",
+        "title": "an unexpired quote cannot commit a coupon that expired after the preview",
+        "status": "Passed",
+        "durationMs": 60.010085999999774,
+        "reason": "Assertions executed and passed",
+        "report": "test-results/qa-integration.json"
+      }
+    },
+    {
+      "id": "TC-QA-114",
+      "status": "Passed",
+      "actual": "Assertions executed and passed",
+      "severity": null,
+      "assertion": {
+        "file": "tests/integration/checkout.test.ts",
+        "title": "catalogue repricing after checkout preserves the consented order while a new buyer sees the new price",
+        "status": "Passed",
+        "durationMs": 74.75399600000037,
+        "reason": "Assertions executed and passed",
+        "report": "test-results/qa-integration.json"
+      }
+    },
+    {
+      "id": "TC-QA-115",
+      "status": "Passed",
+      "actual": "Assertions executed and passed",
+      "severity": null,
+      "assertion": {
+        "file": "tests/integration/cart.test.ts",
+        "title": "distinguishes expired/not-yet-active offers from missing time evidence and uses only the eligible threshold basis",
+        "status": "Passed",
+        "durationMs": 70.86776800000007,
+        "reason": "Assertions executed and passed",
+        "report": "test-results/qa-integration.json"
+      }
+    },
+    {
+      "id": "TC-QA-116",
+      "status": "Passed",
+      "actual": "Assertions executed and passed",
+      "severity": null,
+      "assertion": {
+        "file": "tests/integration/cart.test.ts",
+        "title": "reads exhausted total/per-customer holds, including pending-review usage, without consuming or restoring a slot",
+        "status": "Passed",
+        "durationMs": 65.99246900000003,
+        "reason": "Assertions executed and passed",
+        "report": "test-results/qa-integration.json"
+      }
+    },
+    {
+      "id": "TC-QA-117",
+      "status": "Passed",
+      "actual": "Assertions executed and passed",
+      "severity": null,
+      "assertion": {
+        "file": "tests/integration/cart.test.ts",
+        "title": "uses only eligible lines for threshold/allocation and refuses unknown policy and quota evidence",
+        "status": "Passed",
+        "durationMs": 57.71759300000008,
+        "reason": "Assertions executed and passed",
+        "report": "test-results/qa-integration.json"
+      }
+    },
+    {
+      "id": "TC-QA-118",
+      "status": "Passed",
+      "actual": "Assertions executed and passed",
+      "severity": null,
+      "assertion": {
+        "file": "tests/integration/cart.test.ts",
+        "title": "keeps product discount separate and rejects coupon stacking and unknown compatibility",
+        "status": "Passed",
+        "durationMs": 32.807583999999906,
+        "reason": "Assertions executed and passed",
+        "report": "test-results/qa-integration.json"
+      }
+    },
+    {
+      "id": "TC-QA-119",
+      "status": "Passed",
+      "actual": "Assertions executed and passed",
+      "severity": null,
+      "assertion": {
+        "file": "tests/unit/cart.test.ts",
+        "title": "rounds half up using integer arithmetic, then caps and clamps",
+        "status": "Passed",
+        "durationMs": 1.6051879999999983,
+        "reason": "Assertions executed and passed",
+        "report": "test-results/qa-unit.json"
+      }
+    },
+    {
+      "id": "TC-QA-120",
+      "status": "Passed",
+      "actual": "Assertions executed and passed",
+      "severity": null,
+      "assertion": {
+        "file": "tests/integration/order-work.test.ts",
+        "title": "the seven-day change-of-mind window uses the sourced delivery and records a refusal without erasing the case",
+        "status": "Passed",
+        "durationMs": 381.3890210000027,
+        "reason": "Assertions executed and passed",
+        "report": "test-results/qa-integration.json"
+      }
+    },
+    {
+      "id": "TC-QA-121",
+      "status": "Passed",
+      "actual": "Assertions executed and passed",
+      "severity": null,
+      "assertion": {
+        "file": "tests/unit/reporting.test.ts",
+        "title": "reconciles gross/net without subtracting refund money or carrier fees",
+        "status": "Passed",
+        "durationMs": 2.021618999999987,
+        "reason": "Assertions executed and passed",
+        "report": "test-results/qa-unit.json"
+      }
+    },
+    {
+      "id": "TC-QA-122",
+      "status": "Passed",
+      "actual": "Assertions executed and passed",
+      "severity": null,
+      "assertion": {
+        "file": "tests/unit/reporting.test.ts",
+        "title": "uses created cohort for cancellations and delivered cohort for eligible returns",
+        "status": "Passed",
+        "durationMs": 0.8380580000000464,
+        "reason": "Assertions executed and passed",
+        "report": "test-results/qa-unit.json"
+      }
+    },
+    {
+      "id": "TC-QA-123",
+      "status": "Passed",
+      "actual": "Assertions executed and passed",
+      "severity": null,
+      "assertion": {
+        "file": "tests/unit/reporting.test.ts",
+        "title": "excludes sources observed after asOf and keeps window end exclusive",
+        "status": "Passed",
+        "durationMs": 0.1991710000000353,
+        "reason": "Assertions executed and passed",
+        "report": "test-results/qa-unit.json"
+      }
+    },
+    {
+      "id": "TC-QA-124",
+      "status": "Passed",
+      "actual": "Assertions executed and passed",
+      "severity": null,
+      "assertion": {
+        "file": "tests/integration/checkout.test.ts",
+        "title": "rolls back the whole multi-SKU transaction when the second reservation fails",
+        "status": "Passed",
+        "durationMs": 51.20232299999998,
+        "reason": "Assertions executed and passed",
+        "report": "test-results/qa-integration.json"
+      }
+    },
+    {
+      "id": "TC-QA-125",
+      "status": "Passed",
+      "actual": "Assertions executed and passed",
+      "severity": null,
+      "assertion": {
+        "file": "tests/integration/order-work.test.ts",
+        "title": "two approved refunds race against the live C-Rf-P and entitlement budget",
+        "status": "Passed",
+        "durationMs": 444.95799500000066,
+        "reason": "Assertions executed and passed",
+        "report": "test-results/qa-integration.json"
+      }
+    },
+    {
+      "id": "TC-QA-126",
+      "status": "Passed",
+      "actual": "Assertions executed and passed",
+      "severity": null,
+      "assertion": {
+        "file": "tests/integration/demo-data.test.ts",
+        "title": "matches the real Manager report consumer for the full period and preserves incomplete coverage",
+        "status": "Passed",
+        "durationMs": 3201.2233270000143,
+        "reason": "Assertions executed and passed",
+        "report": "test-results/qa-integration.json"
+      }
+    },
+    {
+      "id": "TC-QA-127",
+      "status": "Passed",
+      "actual": "Assertions executed and passed",
+      "severity": null,
+      "assertion": {
+        "file": "tests/integration/cart.test.ts",
+        "title": "blocks empty, unknown stock and insufficient stock quotes while retaining the editable cart",
+        "status": "Passed",
+        "durationMs": 54.21044900000015,
+        "reason": "Assertions executed and passed",
+        "report": "test-results/qa-integration.json"
+      }
+    },
+    {
+      "id": "TC-QA-128",
+      "status": "Blocked",
+      "actual": "Core chưa có native exchange reserve/replacement/delta flow; ví dụ Phase10 là return/refund và mua riêng.",
+      "severity": null,
+      "assertion": null
+    },
+    {
+      "id": "TC-QA-129",
+      "status": "Blocked",
+      "actual": "POS workflow/endpoints chưa triển khai; không dùng web-vs-web race thay cho POS-vs-web.",
+      "severity": null,
+      "assertion": null
+    },
+    {
+      "id": "TC-QA-130",
+      "status": "Blocked",
+      "actual": "Amendments nhiều phiên bản chưa có producer đầy đủ; handoff không chứng minh amendment.",
+      "severity": null,
+      "assertion": null
+    },
+    {
+      "id": "TC-QA-131",
+      "status": "Blocked",
+      "actual": "Phase10 chỉ review fixture có purchase proof; core review API/moderation chưa triển khai.",
+      "severity": null,
+      "assertion": null
+    },
+    {
+      "id": "TC-QA-132",
+      "status": "Blocked",
+      "actual": "Supplier/purchase order đầy đủ và lịch sử incoming chưa có.",
+      "severity": null,
+      "assertion": null
+    },
+    {
+      "id": "TC-QA-133",
+      "status": "Blocked",
+      "actual": "Chưa có benchmark workload/config/targets được thực thi; test phân trang và render không là load test.",
+      "severity": null,
+      "assertion": null
+    },
+    {
+      "id": "TC-QA-134",
+      "status": "Passed",
+      "actual": "Assertions executed and passed",
+      "severity": null,
+      "assertion": {
+        "file": "tests/integration/demo-data.test.ts",
+        "title": "restores all 300 orders on an isolated replica set and verifies BSON, stock, money and sourced reports",
+        "status": "Passed",
+        "durationMs": 5819.4619539999985,
+        "reason": "Assertions executed and passed",
+        "report": "test-results/qa-integration.json"
+      }
+    },
+    {
+      "id": "TC-QA-135",
+      "status": "Blocked",
+      "actual": "Chưa có chức năng wishlist và hợp đồng đầy đủ trong scope hiện hành.",
+      "severity": null,
+      "assertion": null
+    },
+    {
+      "id": "TC-QA-136",
+      "status": "Blocked",
+      "actual": "10 promotion seed không chứng minh chức năng CRUD/approval promotion UI đầy đủ.",
+      "severity": null,
+      "assertion": null
+    },
+    {
+      "id": "TC-QA-137",
+      "status": "Blocked",
+      "actual": "RPT05/08/09 giữ incomplete do native exchange/identity/incoming history thiếu; không gọi null đúng là KPI full đã đạt.",
+      "severity": null,
+      "assertion": null
+    },
+    {
+      "id": "TC-QA-138",
+      "status": "Passed",
+      "actual": "Single expected passing Playwright attempt",
+      "severity": null,
+      "assertion": {
+        "file": "tests/cart-browser/cart.spec.ts",
+        "title": "saved addresses require explicit selection and copy only editable delivery fields without profile writes",
+        "status": "Passed",
+        "durationMs": 972,
+        "reason": "Single expected passing Playwright attempt",
+        "report": "test-results/cart-e2e.json"
+      }
+    },
+    {
+      "id": "TC-QA-139",
+      "status": "Passed",
+      "actual": "Single expected passing Playwright attempt",
+      "severity": null,
+      "assertion": {
+        "file": "tests/cart-browser/cart.spec.ts",
+        "title": "changing a saved address invalidates quote and consent while missing phone blocks a new preview",
+        "status": "Passed",
+        "durationMs": 700,
+        "reason": "Single expected passing Playwright attempt",
+        "report": "test-results/cart-e2e.json"
+      }
+    },
+    {
+      "id": "TC-QA-140",
+      "status": "Passed",
+      "actual": "Single expected passing Playwright attempt",
+      "severity": null,
+      "assertion": {
+        "file": "tests/cart-browser/cart.spec.ts",
+        "title": "address-book empty and unavailable states preserve manual delivery and discard stale saved choices",
+        "status": "Passed",
+        "durationMs": 755,
+        "reason": "Single expected passing Playwright attempt",
+        "report": "test-results/cart-e2e.json"
+      }
+    },
+    {
+      "id": "TC-QA-141",
+      "status": "Passed",
+      "actual": "Single expected passing Playwright attempt",
+      "severity": null,
+      "assertion": {
+        "file": "tests/cart-browser/cart.spec.ts",
+        "title": "expired account sessions cannot reload saved addresses or quote an old visible delivery copy",
+        "status": "Passed",
+        "durationMs": 484,
+        "reason": "Single expected passing Playwright attempt",
+        "report": "test-results/cart-e2e.json"
+      }
+    },
+    {
+      "id": "TC-QA-142",
+      "status": "Passed",
+      "actual": "Single expected passing Playwright attempt",
+      "severity": null,
+      "assertion": {
+        "file": "tests/cart-browser/cart.spec.ts",
+        "title": "Guest delivery stays manual and never requests a customer address book",
+        "status": "Passed",
+        "durationMs": 2109,
+        "reason": "Single expected passing Playwright attempt",
+        "report": "test-results/cart-e2e.json"
+      }
+    },
+    {
+      "id": "TC-QA-143",
+      "status": "Passed",
+      "actual": "Single expected passing Playwright attempt",
+      "severity": null,
+      "assertion": {
+        "file": "tests/checkout-browser/checkout.spec.ts",
+        "title": "checkout preserves the selected delivery snapshot when the address book changes before and after ordering",
+        "status": "Passed",
+        "durationMs": 860,
+        "reason": "Single expected passing Playwright attempt",
+        "report": "test-results/checkout-e2e.json"
+      }
+    },
+    {
+      "id": "TC-QA-144",
+      "status": "Passed",
+      "actual": "Assertions executed and passed",
+      "severity": null,
+      "assertion": {
+        "file": "tests/unit/deployment.test.ts",
+        "title": "accepts runtime-only HTTPS configuration without claiming an online deployment",
+        "status": "Passed",
+        "durationMs": 2.52731399999999,
+        "reason": "Assertions executed and passed",
+        "report": "test-results/qa-unit.json"
+      }
+    },
+    {
+      "id": "TC-QA-145",
+      "status": "Passed",
+      "actual": "Assertions executed and passed",
+      "severity": null,
+      "assertion": {
+        "file": "tests/unit/deployment.test.ts",
+        "title": "rejects HTTP, path-bearing or credential-bearing origins before the server starts",
+        "status": "Passed",
+        "durationMs": 0.6087309999999917,
+        "reason": "Assertions executed and passed",
+        "report": "test-results/qa-unit.json"
+      }
+    },
+    {
+      "id": "TC-QA-146",
+      "status": "Passed",
+      "actual": "Assertions executed and passed",
+      "severity": null,
+      "assertion": {
+        "file": "tests/unit/deployment.test.ts",
+        "title": "rejects missing or placeholder secrets and accidentally public server credentials without echoing them",
+        "status": "Passed",
+        "durationMs": 0.44767800000001046,
+        "reason": "Assertions executed and passed",
+        "report": "test-results/qa-unit.json"
+      }
+    },
+    {
+      "id": "TC-QA-147",
+      "status": "Passed",
+      "actual": "Assertions executed and passed",
+      "severity": null,
+      "assertion": {
+        "file": "tests/unit/deployment.test.ts",
+        "title": "rejects demo setup, malformed ports and reused adapter credentials",
+        "status": "Passed",
+        "durationMs": 0.44271999999999423,
+        "reason": "Assertions executed and passed",
+        "report": "test-results/qa-unit.json"
+      }
+    },
+    {
+      "id": "TC-QA-148",
+      "status": "Passed",
+      "actual": "Assertions executed and passed",
+      "severity": null,
+      "assertion": {
+        "file": "tests/integration/backup.test.ts",
+        "title": "backs up and restores real BSON, validators and indexes without reseeding or changing its source",
+        "status": "Passed",
+        "durationMs": 1083.901338,
+        "reason": "Assertions executed and passed",
+        "report": "test-results/qa-integration.json"
+      }
+    },
+    {
+      "id": "TC-QA-149",
+      "status": "Passed",
+      "actual": "Assertions executed and passed",
+      "severity": null,
+      "assertion": {
+        "file": "tests/integration/backup.test.ts",
+        "title": "refuses non-quiesced dumps, corrupted archives and occupied or non-recovery targets before overwriting data",
+        "status": "Passed",
+        "durationMs": 35.28302299999996,
+        "reason": "Assertions executed and passed",
+        "report": "test-results/qa-integration.json"
+      }
+    },
+    {
+      "id": "TC-QA-150",
+      "status": "Passed",
+      "actual": "Assertions executed and passed",
+      "severity": null,
+      "assertion": {
+        "file": "tests/integration/backup.test.ts",
+        "title": "allows one restore to claim a fresh namespace while a competing restore cannot append duplicates",
+        "status": "Passed",
+        "durationMs": 895.1229830000002,
+        "reason": "Assertions executed and passed",
+        "report": "test-results/qa-integration.json"
+      }
+    }
+  ],
+  "uat": [
+    {
+      "id": "UAT-SIM-001",
+      "objective": "Đăng ký, hồ sơ và rời thiết bị dùng chung",
+      "actor": "Guest→Customer",
+      "caseIds": [
+        "TC-QA-001",
+        "TC-QA-002",
+        "TC-QA-003",
+        "TC-QA-005"
+      ],
+      "acceptance": "Đúng ownership, hồ sơ lưu được, logout thu hồi phiên.",
+      "status": "Passed",
+      "kind": "Simulated UAT; mapped automated evidence, no independent business approval"
+    },
+    {
+      "id": "UAT-SIM-002",
+      "objective": "Khám phá và chọn SKU đúng màu/size",
+      "actor": "Guest",
+      "caseIds": [
+        "TC-QA-011",
+        "TC-QA-012",
+        "TC-QA-013",
+        "TC-QA-110",
+        "TC-QA-111"
+      ],
+      "acceptance": "Chỉ mẫu public, đúng biến thể và nguồn ảnh; không bịa stock.",
+      "status": "Passed",
+      "kind": "Simulated UAT; mapped automated evidence, no independent business approval"
+    },
+    {
+      "id": "UAT-SIM-003",
+      "objective": "Nhập kho có nguồn và giữ hàng kiểm",
+      "actor": "Warehouse",
+      "caseIds": [
+        "TC-QA-095",
+        "TC-QA-096",
+        "TC-QA-097",
+        "TC-QA-099"
+      ],
+      "acceptance": "Phần đủ nguồn mới vào Q, H không tự sẵn bán, replay không cộng lại.",
+      "status": "Passed",
+      "kind": "Simulated UAT; mapped automated evidence, no independent business approval"
+    },
+    {
+      "id": "UAT-SIM-004",
+      "objective": "Kiểm kê với reviewer độc lập",
+      "actor": "Warehouse→Manager→assigned Warehouse",
+      "caseIds": [
+        "TC-QA-072",
+        "TC-QA-073",
+        "TC-QA-074",
+        "TC-QA-075",
+        "TC-QA-076"
+      ],
+      "acceptance": "Đúng count/mốc/delta và người duyệt, không force tổng.",
+      "status": "Passed",
+      "kind": "Simulated UAT; mapped automated evidence, no independent business approval"
+    },
+    {
+      "id": "UAT-SIM-005",
+      "objective": "Giỏ, ưu đãi và báo giá có hạn",
+      "actor": "Guest/Customer",
+      "caseIds": [
+        "TC-QA-048",
+        "TC-QA-050",
+        "TC-QA-051",
+        "TC-QA-054",
+        "TC-QA-115",
+        "TC-QA-116",
+        "TC-QA-119"
+      ],
+      "acceptance": "Giá/giảm/phí đúng nguồn, không giữ SKU/lượt khi xem quote.",
+      "status": "Passed",
+      "kind": "Simulated UAT; mapped automated evidence, no independent business approval"
+    },
+    {
+      "id": "UAT-SIM-006",
+      "objective": "Đặt hàng cạnh tranh và phục hồi response mất",
+      "actor": "Guest/Customer",
+      "caseIds": [
+        "TC-QA-058",
+        "TC-QA-062",
+        "TC-QA-063",
+        "TC-QA-064",
+        "TC-QA-066",
+        "TC-QA-113",
+        "TC-QA-114",
+        "TC-QA-124"
+      ],
+      "acceptance": "Một cam kết thắng SKU cuối, không trùng đơn, snapshot không đổi theo master.",
+      "status": "Passed",
+      "kind": "Simulated UAT; mapped automated evidence, no independent business approval"
+    },
+    {
+      "id": "UAT-SIM-007",
+      "objective": "Thanh toán online và kết quả chưa rõ",
+      "actor": "Customer",
+      "caseIds": [
+        "TC-QA-080",
+        "TC-QA-082",
+        "TC-QA-084",
+        "TC-QA-086",
+        "TC-QA-088",
+        "TC-QA-090"
+      ],
+      "acceptance": "Một effect thu, unknown/late giữ nghĩa vụ riêng, không tự thu lại.",
+      "status": "Passed",
+      "kind": "Simulated UAT; mapped automated evidence, no independent business approval"
+    },
+    {
+      "id": "UAT-SIM-008",
+      "objective": "Phân công, xử lý và bàn giao",
+      "actor": "Manager→Sales",
+      "caseIds": [
+        "TC-QA-106",
+        "TC-QA-107",
+        "TC-QA-108",
+        "TC-QA-109",
+        "TC-QA-105"
+      ],
+      "acceptance": "Current assignment, T01/T02 và issue nguồn đúng, chưa giả COD về.",
+      "status": "Passed",
+      "kind": "Simulated UAT; mapped automated evidence, no independent business approval"
+    },
+    {
+      "id": "UAT-SIM-009",
+      "objective": "Giao hàng và phản ánh hai phía",
+      "actor": "Customer/Sales/delegated Manager",
+      "caseIds": [
+        "TC-QA-103",
+        "TC-QA-104"
+      ],
+      "acceptance": "Giữ nguồn giao cùng claim; kết luận đủ quyền, không tự hoàn tiền.",
+      "status": "Passed",
+      "kind": "Simulated UAT; mapped automated evidence, no independent business approval"
+    },
+    {
+      "id": "UAT-SIM-010",
+      "objective": "COD và chốt đơn có nguồn",
+      "actor": "Sales/Manager",
+      "caseIds": [
+        "TC-QA-101",
+        "TC-QA-102"
+      ],
+      "acceptance": "Gross/fee/net tách biệt, chỉ complete khi actual settlement đủ.",
+      "status": "Passed",
+      "kind": "Simulated UAT; mapped automated evidence, no independent business approval"
+    },
+    {
+      "id": "UAT-SIM-011",
+      "objective": "Hủy đúng custody và trả lượt riêng",
+      "actor": "Customer→Manager",
+      "caseIds": [
+        "TC-QA-036",
+        "TC-QA-038",
+        "TC-QA-040",
+        "TC-QA-041",
+        "TC-QA-042",
+        "TC-QA-043"
+      ],
+      "acceptance": "Không nhả hàng đã xuất; paid cancellation không tự refund.",
+      "status": "Passed",
+      "kind": "Simulated UAT; mapped automated evidence, no independent business approval"
+    },
+    {
+      "id": "UAT-SIM-012",
+      "objective": "Trả lỗi, maker/checker và báo cáo sau điều chỉnh",
+      "actor": "Customer→Warehouse→Sales→Manager",
+      "caseIds": [
+        "TC-QA-024",
+        "TC-QA-025",
+        "TC-QA-026",
+        "TC-QA-028",
+        "TC-QA-032",
+        "TC-QA-120",
+        "TC-QA-121",
+        "TC-QA-122",
+        "TC-QA-125",
+        "TC-QA-126"
+      ],
+      "acceptance": "Hàng lỗi có thể eligible; cash riêng; không hoàn vượt budget hoặc trừ doanh thu hai lần.",
+      "status": "Passed",
+      "kind": "Simulated UAT; mapped automated evidence, no independent business approval"
+    },
+    {
+      "id": "UAT-SIM-013",
+      "objective": "Đổi size hết hàng — chưa thể nghiệm thu",
+      "actor": "Customer/Manager",
+      "caseIds": [
+        "TC-QA-128"
+      ],
+      "acceptance": "Cần native exchange trước khi xác nhận phương án giữ SKU thay thế có consent.",
+      "status": "Blocked",
+      "kind": "Simulated UAT; mapped automated evidence, no independent business approval"
+    },
+    {
+      "id": "UAT-SIM-014",
+      "actor": "Customer / Guest",
+      "objective": "Chọn địa chỉ own, kiểm bản sao, báo giá/consent lại và giữ snapshot đơn",
+      "caseIds": [
+        "TC-QA-138",
+        "TC-QA-139",
+        "TC-QA-140",
+        "TC-QA-141",
+        "TC-QA-142",
+        "TC-QA-143"
+      ],
+      "acceptance": "Chọn tường minh, không sửa sổ/hồi tính đơn, required phone và current session, lỗi sổ vẫn nhập tay; không là business sign-off.",
+      "status": "Passed",
+      "kind": "Simulated UAT; mapped automated evidence, no independent business approval"
+    },
+    {
+      "id": "UAT-SIM-015",
+      "actor": "Technical operator; simulated",
+      "objective": "Chuẩn bị runtime an toàn, backup và restore vào replica set riêng có đo/đối chiếu",
+      "caseIds": [
+        "TC-QA-134",
+        "TC-QA-144",
+        "TC-QA-145",
+        "TC-QA-146",
+        "TC-QA-147",
+        "TC-QA-148",
+        "TC-QA-149",
+        "TC-QA-150"
+      ],
+      "acceptance": "Quiesced real dump/restore không overwrite; same full data and reports; config guard; local drill không là online/production sign-off.",
+      "status": "Passed",
+      "kind": "Simulated UAT; mapped automated evidence, no independent business approval"
+    }
+  ],
+  "fullRuntimeCounts": {
+    "unit": 92,
+    "integration": 284,
+    "playwright": 170
+  },
+  "coverageMeaning": "Related requirements and AC have supporting executed examples only; no blanket full-criterion or business acceptance."
+}

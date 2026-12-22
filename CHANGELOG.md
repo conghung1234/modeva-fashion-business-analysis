@@ -1,6 +1,6 @@
 ## Đóng gói triển khai và20tài liệu bàn giao
 
-Docker standalone/Linux native/non-root/read-only; runtime config/private build context; Compose HTTPS edge/Render Blueprint, online Blocked do owner chưa accounts/config. Thêm standard quiesced mongodump/mongorestore, private config/archive, occupied/corrupt/concurrent guards và isolated replica-set300-order report drill. Local92unit/3backup/6HTTPS container groups Passed; full CI pending. Sửa raw snapshot assertion sang orders.revisions thật; case134 là supporting measured recovery, không production SLA. Tài liệu/test/evidence tách release Phase13, giữ dữ liệu/brand/schema/API và các batch trước.
+Docker standalone/Linux native/non-root/read-only; runtime config/private build context; Compose HTTPS edge/Render Blueprint, online Blocked do owner chưa accounts/config. Thêm standard quiesced mongodump/mongorestore, private config/archive, occupied/corrupt/concurrent guards và isolated replica-set300-order report drill. Local92unit/3backup/6HTTPS container groups Passed; [CI `30e225d`](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/51063479331) Passed: 92 unit / 284 integration / 170 Playwright,6Docker groups,141TC/14SimulatedUAT Passed (9TC/1journeyBlocked); source/image/evidence verified. Sửa raw snapshot assertion sang orders.revisions thật; case134 là supporting measured recovery, không production SLA. Tài liệu/test/evidence tách release Phase13, giữ dữ liệu/brand/schema/API và các batch trước.
 
 ## Chọn địa chỉ đã lưu và quản lý thay đổi sau MVP
 

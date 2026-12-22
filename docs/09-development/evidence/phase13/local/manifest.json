@@ -1,0 +1,27 @@
+{
+  "kind": "Historical local pre-commit preparation, not current-source CI",
+  "sourceGitSnapshot": "30e225d8b19ee568bb03577b36fc2e797f74330f",
+  "records": [
+    {
+      "historicalPath": "docs/09-development/evidence/phase13/deployment-local.json",
+      "archivePath": "docs/09-development/evidence/phase13/local/deployment.json",
+      "sha256": "c767f8cbaab448f0db0457eb41ef3c1b6030a85e12580f54e348051bb8352d23"
+    },
+    {
+      "historicalPath": "docs/09-development/evidence/phase13/recovery-drill.json",
+      "archivePath": "docs/09-development/evidence/phase13/local/recovery-drill.json",
+      "sha256": "4ce2a48e7d170e1c443094400bc1c69305dd374da75f473f22863596f7f9735e"
+    },
+    {
+      "historicalPath": "docs/09-development/evidence/phase13/container-home-390.png",
+      "archivePath": "docs/09-development/evidence/phase13/local/container-home-390.png",
+      "sha256": "842b7293b5a704455ea76daad14b3ea18a22f5a5a32329750abef68468fd8f66"
+    },
+    {
+      "historicalPath": "docs/09-development/evidence/phase13/container-home-1440.png",
+      "archivePath": "docs/09-development/evidence/phase13/local/container-home-1440.png",
+      "sha256": "d9b3faaf4ebe1e3ac4e3758b13e5360b431511792d27f81f1c0f09372fc2fb16"
+    }
+  ],
+  "meaning": "Original receipt paths resolve within sourceGitSnapshot; archivePath maps each original file to its byte-for-byte retained local copy. Current release evidence is the separate root CI batch."
+}

@@ -1,6 +1,6 @@
 # MODEVA — Fashion & Everyday
 
-**Triển khai và bàn giao:** [20đầu ra vận hành](docs/13-deployment-handover/README.md), Docker/HTTPS/Render config và backup/restore có kiểm soát. Local92unit/3backup tests, phục hồi300đơn trên replica set riêng và6nhóm HTTPS container Passed; đang chờ CI đầy đủ đúng source. **Online còn Blocked:** bạn chưa có hosting/Atlas account/config, chưa có URL live.
+**Đã kiểm chứng đóng gói và bàn giao:** [20đầu ra](docs/13-deployment-handover/README.md), Docker/HTTPS và backup/restore thật. [CI đúng source `30e225d`](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/51063479331): **92 unit / 284 integration / 170 Playwright Passed**, thêm6nhóm Docker smoke và phục hồi300đơn trên replica set riêng.141TC đạt/9Blocked;14/15SimulatedUAT đạt. **Chưa deploy online** vì chưa tài khoản/cấu hình hosting và Atlas; [hướng dẫn phần còn thiếu](docs/13-deployment-handover/DEPLOYMENT_GUIDE.md).
 
 **Đã chốt quản lý thay đổi:** [3 CR mô phỏng](docs/12-change-management/CHANGE_REQUESTS.md); triển khai chọn địa chỉ đã lưu cho lần mua, giữ consent và snapshot đơn; tích điểm/freeship hoãn. [CI đúng source `b6f4732`](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/51054615637): **88 unit / 280 integration / 170 Playwright Passed**,133TC đạt/10Blocked,13/14SimulatedUAT đạt; 383 source hashes / 105 ảnh. [Tổng kết và giới hạn](docs/12-change-management/TEST_SUMMARY_REPORT.md). Bước tiếp theo: triển khai và bàn giao.
 
