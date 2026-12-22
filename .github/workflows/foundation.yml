@@ -31,7 +31,7 @@ jobs:
       - run: pnpm db:seed
       - run: pnpm db:verify
       - run: pnpm exec playwright install --with-deps chromium
-      - run: pnpm verify:disputes
+      - run: pnpm verify:cod
       - run: python3 scripts/check_documents.py
       - name: Upload actual browser and foundation evidence
         if: always()
@@ -39,7 +39,7 @@ jobs:
         with:
           name: foundation-evidence
           path: |
-            docs/09-development/evidence/p09-12/
+            docs/09-development/evidence/p09-13/
             test-results/
           retention-days: 7
       - name: Stop local test database
