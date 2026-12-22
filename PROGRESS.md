@@ -1,5 +1,11 @@
 # Tiến độ MODEVA
 
+## P09-15 đang triển khai — 2026-12-22
+
+Backend hủy có nguồn đã qua lint/typecheck,59 unit và234 Mongo integration (16 case P15 mới). Có API067 request riêng,086 assessment C theo nguồn lưu ký/chặn giao và096 Manager restore quota C riêng. T06/T07/T08 chỉ nhả R, Q/consent/money gốc giữ nguyên; unknown/ACK/actual physical handoff chặn nhả. [ADR199](docs/09-development/ADR-015-SOURCED-CANCELLATION.md) ghi preconditions, transaction và counterexamples; [guide200](docs/09-development/CANCELLATION_GUIDE.md) có cách cài additive và nguồn độc lập. UI/browser/CI cuối và tài liệu chốt đang tiếp tục; chưa báo toàn bộ P15 hoàn thành.
+
+## Lịch sử đến P09-14
+
 **Hiện hành: P09-14 hoàn thành phần lõi mô phỏng, chưa triển khai production.** Đã có ghi nhận bán tại first Delivered có nguồn T04/T12, độc lập tiền, giữ thời điểm giao và phiên bản gốc. T05 hoàn tất là hành động riêng: Sales đúng assignment hoặc Manager có ủy quyền P14, tiền/đối soát đủ và không còn việc chưa rõ. Completed giữ hồ sơ ghi nhận; nguồn muộn hoặc phản ánh sau hoàn tất tiếp tục được lưu và xử lý riêng.
 
 [Hướng dẫn P09-14](docs/09-development/COMPLETION_GUIDE.md) · [Quyết định thiết kế](docs/09-development/ADR-014-SOURCED-COMPLETION.md) · [Review và bằng chứng](docs/project-control/REVIEW_P09_14.md) · [Portfolio](docs/09-development/PORTFOLIO_CASE_STUDY.md) · [Hợp đồng triển khai](docs/09-development/IMPLEMENTATION_CONTRACT.md).
