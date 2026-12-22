@@ -1,0 +1,78 @@
+{
+  "version": "SIM-DEMO10:1",
+  "evidenceType": "simulated",
+  "start": "2026-06-01T00:00:00.000Z",
+  "end": "2026-12-01T00:00:00.000Z",
+  "catalogueAt": "2026-05-31T00:00:00.000Z",
+  "counts": {
+    "products": 160,
+    "skus": 638,
+    "categories": 11,
+    "customers": 50,
+    "staff": 5,
+    "orders": 300,
+    "promotions": 10,
+    "reviews": 56,
+    "replacementExamples": 6,
+    "stockBalances": 638,
+    "stockMovements": 1807,
+    "payments": 288,
+    "refunds": 12,
+    "recognitions": 192
+  },
+  "states": {
+    "Returned": 12,
+    "Pending": 24,
+    "Confirmed": 18,
+    "Processing": 18,
+    "Shipping": 24,
+    "Delivered": 12,
+    "Completed": 168,
+    "Cancelled": 24
+  },
+  "months": {
+    "2026-06": 50,
+    "2026-07": 50,
+    "2026-08": 50,
+    "2026-09": 50,
+    "2026-10": 50,
+    "2026-11": 50
+  },
+  "stockScenarios": {
+    "outOfStock": [
+      "510000000000000000000062",
+      "510000000000000000000063",
+      "510000000000000000000064"
+    ],
+    "lowStock": [
+      "51000000000000000000005f",
+      "510000000000000000000060",
+      "510000000000000000000061"
+    ],
+    "lowThreshold": 3
+  },
+  "money": {
+    "captureVnd": "66458120",
+    "codCollectedVnd": "80559660",
+    "codSettledNetVnd": "69153920",
+    "refundVnd": "8136120"
+  },
+  "reportExpectations": {
+    "RPT01": "135914000",
+    "RPT02": "124990540",
+    "RPT03": "300",
+    "RPT04": {
+      "numerator": "24",
+      "denominator": "300"
+    },
+    "RPT05": "incomplete: native exchange coverage deferred",
+    "RPT08": "incomplete: incoming history deferred",
+    "RPT09": "incomplete: identity history deferred"
+  },
+  "fingerprint": "209e2788d784c6470f3ded2856590f665175a10c8a12c28171ece4534c90f9a6",
+  "limitations": [
+    "Review fixtures only; core review API deferred",
+    "Return/refund and independent replacement purchase; native exchange deferred",
+    "Simulated web data; no production or UAT acceptance"
+  ]
+}

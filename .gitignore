@@ -16,6 +16,7 @@ test-results/
 *.p12
 *.pfx
 .credentials/
+.demo-data/
 
 # Local databases and temporary files
 *.db

@@ -7,7 +7,7 @@ import {expandedFamilies} from "../src/lib/expanded-catalogue";
 export const showcaseSource="SIM-SHOWCASE-CATALOGUE:1";
 const oid=(prefix:string,n:number)=>new ObjectId(prefix+n.toString(16).padStart(22,"0"));
 const slug=(s:string)=>s.normalize("NFD").replace(/\p{Diacritic}/gu,"").replaceAll("đ","d").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
-export function showcaseFixtures(){
+export function showcaseFixtures(recordedAt?:Date){
  const groups=seedFixtures(),categories=groups.find(x=>x.collection==="categories")!.documents,products=groups.find(x=>x.collection==="products")!.documents,skus=groups.find(x=>x.collection==="skus")!.documents;
  let productNo=0,skuNo=0;
  for(const [f,family]of demoFamilies.entries()){
@@ -29,5 +29,6 @@ export function showcaseFixtures(){
   products.push({...commonDocument(id,expansionSource),name,slug:slug(name),categoryIds:[categoryId,...audiences],description,state:"published",media:[{assetKey:`COLL-${family.key.toUpperCase()}-${i+1}`,path:`/media/collections/${family.key}.png`,alt:`${name}, màu ${demoColorNames[primary]} — ảnh AI minh họa`,credit:fashionCredit,rightsRef:fashionRights,state:"published"}],sizeGuide:{rows:["M","L"].flatMap((size,index)=>[{sizeCode:size,label:"Vòng ngực",valueText:String(96+index*4),unit:"cm"},{sizeCode:size,label:"Chiều dài",valueText:String((costume?150:family.category===4?98:70)+index*3),unit:"cm"}]),method:"Số đo mô phỏng; không dùng làm thông số hàng thật.",creditRef:expansionSource}});
   for(const color of [primary,secondary])for(const size of ["M","L"])skus.push({...commonDocument(oid("61",++newSku),expansionSource),productId:id,code:`COLL-${family.key.toUpperCase()}-${i+1}-${color}-${size}`,sizeCode:size,colorCode:color,currentPriceVnd:Long.fromNumber(family.price+(i%3)*30000),state:"active"});
  }
+ if(recordedAt)for(const group of groups)for(const document of group.documents)document.recordedAt=recordedAt;
  return groups as {collection:string;documents:Document[]}[];
 }

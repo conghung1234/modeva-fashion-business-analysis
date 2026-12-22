@@ -90,7 +90,12 @@
     "aftersales:source": "tsx database/aftersales-source.ts",
     "test:aftersales": "playwright test --config playwright.aftersales.config.ts",
     "verify:aftersales": "node scripts/aftersales-validation.mjs",
-    "verify:aftersales-evidence": "node scripts/aftersales-validation.mjs --check"
+    "verify:aftersales-evidence": "node scripts/aftersales-validation.mjs --check",
+    "demo:seed": "tsx database/demo-data.ts",
+    "demo:verify": "tsx database/demo-data.ts --verify",
+    "demo:export": "tsx database/demo-data.ts --export",
+    "demo:dev": "tsx database/serve-demo.ts",
+    "test:demo-data": "vitest run --project integration tests/integration/demo-data.test.ts"
   },
   "dependencies": {
     "argon2": "0.45.3",

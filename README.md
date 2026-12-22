@@ -1,5 +1,7 @@
 # MODEVA — Fashion & Everyday
 
+**Phase 10 transaction dataset:** 300 sourced orders over six simulated months, 10 promotions, 638 reconciled stock balances, 12 posted refunds, 56 purchase-linked review fixtures and 6 return/refund plus separate replacement-purchase examples. Existing MODEVA design stays in place. [Setup, formulas and boundaries](docs/10-demo-data/TRANSACTION_DATA_SPEC.md) · [Actual simulated manifest](docs/10-demo-data/evidence/manifest.json).
+
 The shared footer now includes **Contact and Opening Hours**, outline location/phone/mail/clock icons, working contact links and a responsive layout. [Details and validation](docs/09-development/FOOTER_CONTACT_GUIDE.md).
 
 Choose **Men/Women** for matching recommendations; the featured collection and both hero portraits stay unchanged. Added 100 products: 45 menswear, 45 womenswear and 10 original connected unisex costume onesies, including superhero, dinosaur and cockroach designs. [Guide](docs/10-demo-data/COLLECTIONS_GUIDE.md).
@@ -37,12 +39,16 @@ Use the pinned Node 24/pnpm versions and Docker Desktop Linux containers. Instal
 
 After configuring the local environment and starting `pnpm db:up`, run `pnpm showcase:seed`, `pnpm showcase:verify`, then `pnpm showcase:dev`. Open `http://127.0.0.1:4700`; credentials are local in `.credentials/showcase.json`. Existing environment files and databases are preserved. Stock availability stays unknown until sourced stock flows are seeded. [Details and limits](docs/10-demo-data/SHOWCASE_GUIDE.md).
 
+## Open the full transaction demo
+
+Run `pnpm demo:seed`, `pnpm demo:verify`, `pnpm build`, then `pnpm demo:dev`; open <http://127.0.0.1:4800>. Private role accounts are in `.credentials/phase10.json`. This uses a separately owned local database and keeps the catalogue demo at port4700. `pnpm demo:export` exports the manifest, review fixtures and sourced replacement mappings to ignored `.demo-data/<database>/`. Completed replay is read-only; edited data is rejected without overwrite. [Guide](docs/10-demo-data/TRANSACTION_DATA_SPEC.md).
+
 ## Validation
 
 `pnpm check`, `pnpm test:integration`, `pnpm build`; `pnpm verify:aftersales` executes the full browser regression and records actual screenshots. [GitHub CI](https://github.com/conghung1234/modeva-fashion-commerce/actions) runs the same chain on Ubuntu/Chromium. [Progress](PROGRESS.md) distinguishes current results from historical receipts.
 
 ## Next work
 
-Continue the transaction demo: 300 orders over six simulated months, 10 promotions and sourced stock, payment, cancellation and return flows. This first part seeds no orders, inventory, money or promotions; the complete demo requirement remains open. Ten report definitions exist, with exchange/history/incoming coverage still incomplete. Full exchanges, amendments, POS/social and full UAT/load/restore/deployment remain pending. See [next steps](NEXT_STEPS.md).
+Continue Phase11 Testing & Quality Assurance: test strategy/plan, at least100 meaningful traced cases, real execution/defect/coverage evidence and Simulated UAT. Dataset reviews are fixtures; the core review API and native full exchange remain deferred. Ten report definitions retain incomplete exchange/history/incoming coverage. Amendments, POS/social, production adapters, load/restore/deployment remain pending. See [next steps](NEXT_STEPS.md).
 
 Previous identity release: **59 unit / 265 Mongo / 154 browser Passed**, lint/typecheck/build/peers/audit on [exact-source Ubuntu/Chromium CI](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/50989553093) (`7a3d716`). [Runtime receipt](docs/09-development/evidence/brand-refresh/validation.json): 292 source hashes and 89 actual screenshots. [CI receipt](docs/09-development/evidence/brand-refresh/ci.json). Subsequent documentation/evidence changes do not alter validated application sources.

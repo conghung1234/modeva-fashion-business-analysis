@@ -1,5 +1,7 @@
 # MODEVA — Fashion & Everyday
 
+**Bộ dữ liệu giao dịch Phase10:** 300 đơn có nguồn trong6 tháng giả lập,10 khuyến mãi,638 số dư kho đã đối soát,12 khoản hoàn đã ghi sổ,56 đánh giá fixture gắn đơn mua và6 ví dụ trả/hoàn rồi mua thay thế riêng. Giữ giao diện MODEVA hiện hành. [Cách chạy, công thức và giới hạn](docs/10-demo-data/TRANSACTION_DATA_SPEC.md) · [Manifest mô phỏng thực tế](docs/10-demo-data/evidence/manifest.json).
+
 Footer đã có **Liên hệ và Giờ mở cửa**, icon địa chỉ/điện thoại/email/đồng hồ theo mẫu và bố cục responsive. [Nội dung và kiểm chứng](docs/09-development/FOOTER_CONTACT_GUIDE.md).
 
 Chọn **Nam/Nữ** để nhận gợi ý tương ứng; Gợi ý nổi bật và hai ảnh hero giữ nguyên. Đã thêm 100 mẫu: 45 nam, 45 nữ, 10 bộ unisex liền từ áo xuống quần, gồm siêu nhân, khủng long, gián và các thiết kế riêng khác. [Hướng dẫn](docs/10-demo-data/COLLECTIONS_GUIDE.md).
@@ -57,12 +59,16 @@ Với dữ liệu đang dùng, làm theo bootstrap từng tính năng trong [hư
 
 Sau khi cấu hình môi trường và chạy `pnpm db:up`: `pnpm showcase:seed`, `pnpm showcase:verify`, rồi `pnpm showcase:dev`. Mở `http://127.0.0.1:4700`; tài khoản nằm trong `.credentials/showcase.json` trên máy, không công bố. Helper không đổi `.env.local`/DB hiện có. Tồn vẫn chưa xác định khi chưa seed luồng kho. [Chi tiết và giới hạn](docs/10-demo-data/SHOWCASE_GUIDE.md).
 
+## Mở demo giao dịch đầy đủ
+
+Chạy `pnpm demo:seed`, `pnpm demo:verify`, `pnpm build`, rồi `pnpm demo:dev`; mở <http://127.0.0.1:4800>. Tài khoản từng vai trò ở `.credentials/phase10.json` trên máy. Dùng DB local sở hữu riêng, giữ demo catalogue ở port4700. `pnpm demo:export` xuất manifest/review fixtures/mapping mua thay thế vào `.demo-data/<database>/` đã ignore. Seed đã complete thì chạy lại chỉ đọc; phát hiện thay đổi sẽ từ chối ghi đè. [Hướng dẫn](docs/10-demo-data/TRANSACTION_DATA_SPEC.md).
+
 ## Kiểm chứng
 
 `pnpm check`, `pnpm test:integration`, `pnpm build`; `pnpm verify:aftersales` chạy chuỗi hồi quy đầy đủ và chụp màn hình thực. [GitHub CI](https://github.com/conghung1234/modeva-fashion-commerce/actions) chạy cùng chuỗi trên Ubuntu/Chromium. [Tiến độ](PROGRESS.md) ghi kết quả bản mới; các số kiểm thử cũ không được xem là kết quả của giao diện mới.
 
 ## Phần tiếp theo
 
-Tiếp tục dữ liệu giao dịch: 300 đơn/6 tháng giả lập, 10 khuyến mãi cùng luồng kho–tiền–hủy–trả có nguồn. Phần hiện tại chưa seed order/stock/payment/promotion và chưa hoàn tất toàn bộ dữ liệu demo. Báo cáo có 10 công thức; coverage exchange/lịch sử/incoming vẫn thiếu. Đổi hàng đầy đủ, amendments, POS/social và full UAT/load/restore/deploy còn trong backlog. [Kế hoạch tiếp tục](NEXT_STEPS.md).
+Tiếp Phase11 Testing & Quality Assurance: chiến lược/kế hoạch, ít nhất100 test case có truy vết, kết quả thực thi/defect/coverage và Simulated UAT. Review là fixture dữ liệu; core review API và native full exchange vẫn deferred. Báo cáo10 công thức giữ coverage thiếu cho exchange/lịch sử/incoming. Amendments, POS/social, nguồn production, load/restore/deploy còn backlog. [Kế hoạch tiếp tục](NEXT_STEPS.md).
 
 Bản nhận diện trước đó: **59 unit / 265 Mongo / 154 browser Passed**, lint/typecheck/build/peers/audit trên [CI Ubuntu/Chromium đúng mã nguồn](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/50989553093) (`7a3d716`). [Receipt runtime](docs/09-development/evidence/brand-refresh/validation.json): 292 source hashes / 89 ảnh thực. [CI receipt](docs/09-development/evidence/brand-refresh/ci.json). Commit tài liệu/bằng chứng sau đó không đổi mã nguồn đã kiểm.

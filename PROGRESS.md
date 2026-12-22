@@ -1,3 +1,15 @@
+# Phase10 — bộ dữ liệu giao dịch sáu tháng
+
+Đã dựng thực tế trong DB local sở hữu riêng: **160 sản phẩm /11 danh mục /638SKU /50 khách /5staff /300đơn /10khuyếnmãi**. Sáu tháng UTC đã đóng2026-06→2026-11,50đơn/tháng. Có638balance/1807movement,288payment,12refundposted,192recognition;56reviewfixture và6 mapping trả/hoàn→mua thay thế. [Manifest mô phỏng](docs/10-demo-data/evidence/manifest.json) · [đặc tả208](docs/10-demo-data/TRANSACTION_DATA_SPEC.md) · [self-review060](docs/project-control/REVIEW_PHASE10.md).
+
+Dữ liệu qua producer cart/quote/checkout và từng nguồn kho/giao/COD/hủy/trả/refund, không cấy trạng thái kinh tế. Checkpoint trước effect, lease/CAS, replay đúng intent; seed complete chỉ đọc và báo drift/no-overwrite. Giờ giả lập chỉ child CLI; nền mới tại start−1day. DB/showcase cũ, `.env.local`, ảnh/hero/footer/NamNữ được giữ. Demo đầy đủ port4800, credential private `.credentials/phase10.json`, exports private `.demo-data/<database>/`.
+
+Local hiện tại:78unit,lint/typecheck/build Passed;4 Mongo dataset tests Passed (661s: lost checkout ACK, lease,300 orders, reports, readonly/drift). Seed đủ300, rerun, `demo:verify` và export Passed; UI thực tế390/1440 và HTTP report count300 Passed, ảnh tại [runtime](docs/10-demo-data/evidence/runtime/report-390.png). Showcase cũ verify vẫn160/11/638,0order/stock. Hồi quy đầy đủ và CI sau push đang chốt, không ghi Passed trước khi có kết quả. RPT01 kỳ vọng135.914.000đ, RPT02=124.990.540đ, RPT03=300, RPT04=24/300; đây là số mô phỏng, không doanh thu thực.
+
+Review chỉ fixture có purchase proof; native exchange/review API vẫn deferred. Exchange/history/incoming report coverage vẫn incomplete/null. Không claim full112API/120AC, independent UAT, production hoặc deploy. Bước tiếp sau chốt validation: Phase11 QA theo [NEXT_STEPS](NEXT_STEPS.md).
+
+---
+
 # Tiến độ MODEVA
 
 ## Footer liên hệ và giờ mở cửa — hiện hành
