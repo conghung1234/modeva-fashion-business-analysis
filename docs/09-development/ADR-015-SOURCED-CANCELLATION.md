@@ -32,3 +32,5 @@ Browser lưu hint trước POST: mã target/root/source refs, expected version, 
 ACK nhưng vẫn có thể rời shop; positive cũ bị nguồn mới trái; independent physical source chưa issue journal; known paid nhưng chưa refund; nguồn tiền unknown không phải0; Sales có assess C không có restore C; audit lỗi sau release; hai key cùng version; mất commit ACK; đổi identity/assignment trước replay; quota counter drift/đã trả; page GET không đăng ký nguồn. Kiểm thử transaction và browser quan sát state, Q/R, journal, money, usages, original IDs và visibility; xem [guide](CANCELLATION_GUIDE.md) và review P09-15 khi chốt.
 
 Chưa bao gồm refund/return execution, carrier thật, POS/social, commercial amendments,10metrics/report APIs, full UAT/load/restore/deploy hoặc merchant sign-off. Tài liệu tự phản biện không phải QA độc lập.
+
+Nguồn lưu ký đến sau Cancelled cập nhật nextAction và durable stopIntent khi trái/chưa rõ; giữ nguyên state/decision.applied/sourceIds/economic effects. UI chỉ gọi actual applied.sourceIds là nguồn tại quyết định, không gán nhãn lịch sử đó cho nguồn mới đến sau. Case late-custody kiểm root/workspace projection và money/stock/order unchanged qua callback.
