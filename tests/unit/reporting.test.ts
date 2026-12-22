@@ -1,0 +1,23 @@
+import {describe,it,expect} from "vitest";
+import {type Document} from "mongodb";
+import fixture from "../../docs/05-business-rules/reporting-fixtures.json";
+import {calculateReport,reportQuery,type ReportFacts,type ReportQuery} from "../../database/reporting";
+const raw=fixture.data as unknown as Record<string,Document[]>;
+const iso=(day:number)=>new Date(Date.UTC(2026,0,day)).toISOString();
+const stamp=(x:Document)=>({occurredAt:iso(x.at??x.created_at),recordedAt:iso(x.known_at)});
+const data:ReportFacts={complete:true,orders:raw.orders.map(x=>({id:x.id,customerId:x.customer,skus:raw.lines.filter(l=>l.order===x.id).map(l=>l.sku),...stamp(x)})),sales:raw.recognitions.map(x=>({orderId:x.order,campaignId:raw.usages.some(u=>u.order===x.order)?"campaign":null,lines:raw.lines.filter(l=>l.order===x.order).map(l=>({skuId:l.sku,qty:l.qty,unitPriceVnd:String(l.unit_gross),productDiscountVnd:"0",couponDiscountVnd:String(l.discount)})),...stamp(x)})),adjustments:raw.adjustments.map(x=>({orderId:x.order,skuId:x.sku,qty:x.qty_reduction,amountVnd:String(x.net_reduction),...stamp(x)})),cancellations:raw.cancellations.map(x=>({orderId:x.order,...stamp(x)})),deliveries:raw.deliveries.map(x=>({orderId:x.order,...stamp(x)})),returns:raw.returns.filter(x=>x.status==="Accepted").map(x=>({orderId:x.order,...stamp(x)})),stock:[]};
+const q:ReportQuery={start:iso(1),end:iso(4),asOf:iso(5),channel:"all",definitionVersion:"SIM-COM-1",campaignId:"campaign"};
+const calc=(n:number,query=q,d=data)=>calculateReport(`RPT-${String(n).padStart(2,"0")}`,query,d);
+describe("source-grain reporting formulas",()=>{
+ it("reconciles gross/net without subtracting refund money or carrier fees",()=>{expect(calc(1).value.amountVnd).toBe("850000");expect(calc(2).value.amountVnd).toBe("605000");});
+ it("uses created cohort for cancellations and delivered cohort for eligible returns",()=>{expect(calc(3).value.count).toBe("4");expect(calc(4).value).toEqual({kind:"ratio",numerator:"1",denominator:"4"});expect(calc(5).value).toEqual({kind:"ratio",numerator:"1",denominator:"3"});});
+ it("computes initial AOV from its own numerator and denominator",()=>{expect(calc(6).value).toMatchObject({numeratorVnd:"780000",denominator:"3",roundedVnd:"260000"});});
+ it("nets SKU quantities before ranking, including returns from older sales",()=>{expect(calc(7).value.rows).toEqual([{skuId:"SIM-REP-SKU-A",netQty:"3"},{skuId:"SIM-REP-SKU-B",netQty:"0"}]);expect(calc(2,{...q,start:iso(3)}).value.amountVnd).toBe("-175000");});
+ it("preserves separate stock projections rather than summing snapshots",()=>{const stock=[{skuId:"sku",q:3,r:1,a:2,h:1,incoming:null}];expect(calc(8,q,{...data,stock}).value.rows).toEqual(stock);});
+ it("uses identified customer history, and counts customers once",()=>{expect(calc(9).value).toEqual({kind:"ratio",numerator:"1",denominator:"2"});});
+ it("reports campaign cohort after known adjustments without claiming ROI",()=>{expect(calc(10).value).toMatchObject({orders:"2",discountVnd:"70000",netBeforeReturnVnd:"530000",netAfterKnownAdjustVnd:"355000",shareNumerator:"2",shareDenominator:"3"});});
+ it("does not turn incomplete coverage into zero or not-applicable",()=>{expect(calc(2,q,{...data,complete:false}).value.amountVnd).toBeNull();expect(calc(4,q,{...data,orders:[],complete:false}).notApplicable).toBe(false);expect(calc(4,q,{...data,orders:[]}).notApplicable).toBe(true);});
+ it("excludes sources observed after asOf and keeps window end exclusive",()=>{expect(calc(1,{...q,end:iso(2)}).value.amountVnd).toBe("400000");const late={...data,sales:data.sales.map(x=>({...x,recordedAt:iso(9)}))};expect(calc(1,q,late).value.amountVnd).toBe("0");});
+ it("preserves money above Number.MAX_SAFE_INTEGER",()=>{const d={...data,sales:[{...data.sales[0],lines:[{skuId:"a",qty:1,unitPriceVnd:"999999999999999999",productDiscountVnd:"0",couponDiscountVnd:"0"}]}]};expect(calc(1,q,d).value.amountVnd).toBe("999999999999999999");});
+ it("rejects duplicate/unknown/future/reversed/unsupported filter requests",()=>{const p=new URLSearchParams({...q,campaignId:undefined} as unknown as Record<string,string>);p.delete("campaignId");expect(reportQuery("RPT-01",p,new Date(iso(10)))).toMatchObject({channel:"all"});for(const extra of ["&channel=web","&role=Manager","&asOf=2999-01-01T00%3A00%3A00Z"]){expect(()=>reportQuery("RPT-01",new URLSearchParams(p+extra),new Date(iso(10)))).toThrow();}expect(()=>reportQuery("RPT-08",p)).toThrow();expect(()=>reportQuery("RPT-10",p)).toThrow();});
+});

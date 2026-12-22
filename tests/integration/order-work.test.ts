@@ -1,3 +1,4 @@
+import {loadReport,reportActor,reportQuery} from "../../database/reporting";
 import { afterCaseWorkspace } from "../../database/aftersales-workspace";
 import { codLedger } from "../../database/cod-ledger";
 import type { User } from "../../database/account-policy";
@@ -272,6 +273,26 @@ describe("order intake handoff confirmation and processing",()=>{
     it("sourced COD refunds keep gross, fee and shop net separate after Returned",async()=>{const p=await shipped();await ingestMockShipment(client,db,carrier(p),key());await afterCodFunds(p);const c=(await ret(p)).view as Document&{id:string},src=await observation(c);await receipt(c,src);await assess(c,src);const r=await proposal(p,c);await approve(r);await execute(r);const event=await refundSource(r);await ingestMockRefund(client,db,event.event,key());const view=await readPayment(db,p.ctx,(await payment(p))._id.toHexString());expect(view.status).toBe("confirmed");expect(view.refundedVnd).toBe("100000");expect(view.capturedVnd).toBe((await payment(p)).requestedVnd.toString());const l=await codLedger(db,await payment(p));expect(l.net+l.fee).toBe(l.collected);expect(l.complete).toBe(true);expect((await order(p)).state).toBe("Returned");});
     it("two proposals borrowing one customer request cannot refund that request twice",async()=>{const{p,c}=await accepted(),request=await refundRequest(p,c),input={sourceRequestOperationId:request.id,paymentId:(await payment(p))._id.toHexString(),returnCaseId:c.id,amountVnd:"100000",reason:"SIM same customer source"},a=(await proposeRefund(client,db,ctx("sales"),ai("","new",input))).view as Document&{id:string},b=(await proposeRefund(client,db,ctx("sales"),ai("","new",input))).view as Document&{id:string};await approve(a);await approve(b);await execute(a);await expect(execute(b)).rejects.toMatchObject({code:"REFUND_BUDGET_EXCEEDED"});expect((await payment(p)).refundPendingVnd.toString()).toBe("100000");});
 
+  });
+
+  describe("source-backed reporting runtime",()=>{
+    const rq=()=>reportQuery("RPT-01",new URLSearchParams({start:"2026-01-01T00:00:00Z",end:"2027-01-01T00:00:00Z",asOf:new Date().toISOString(),channel:"web",definitionVersion:"SIM-COM-1"}));
+    it("reports immutable first-delivery gross and sources without treating a payment as another sale",async()=>{
+      await bootstrapCompletion(client,db);const p=await shipped(),before=(await loadReport(client,db,ref(),"RPT-01",rq()))!;
+      await ingestMockShipment(client,db,carrier(p),key());const after=(await loadReport(client,db,ref(),"RPT-01",rq()))!;
+      expect(BigInt(after.view.value.amountVnd)-BigInt(before.view.value.amountVnd)).toBe(459000n);
+      expect(after.sources.filter(x=>x.orderId===p.id&&x.sourceType==="recognition")).toHaveLength(1);
+      expect(JSON.stringify(after)).not.toMatch(/guestProofRef|recipient|lookupVerifier|identityEvidenceRef/);
+      const past=await loadReport(client,db,ref(),"RPT-01",{...rq(),asOf:before.view.asOf});expect(past!.view.value).toEqual(before.view.value);
+    });
+    it("report read denies Guest and every undelegated non-manager role",async()=>{
+      await expect(reportActor(db,undefined)).rejects.toMatchObject({status:401});
+      for(const role of ["admin","sales","warehouse","customer"])await expect(reportActor(db,ref(role))).rejects.toMatchObject({status:403});
+    });
+    it("report stock uses a historical version, preserves unknown incoming and has no write effects",async()=>{
+      const q={...rq(),stockAt:new Date().toISOString(),skuId:sku},before=await db.collection("stockMovements").countDocuments();
+      const r=(await loadReport(client,db,ref(),"RPT-08",q))!;expect(r.view.coverage).toBe("incomplete");expect(r.view.value.rows[0].incoming).toBeNull();expect(r.view.value.rows[0].a).toBe(r.view.value.rows[0].q-r.view.value.rows[0].r);expect(await db.collection("stockMovements").countDocuments()).toBe(before);
+    });
   });
 
 });
