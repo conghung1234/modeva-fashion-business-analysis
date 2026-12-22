@@ -17515,6 +17515,7 @@ components:
           - order_created
           - delivery
           - return_case
+          - cancellation
         amountVnd:
           anyOf:
           - $ref: '#/components/schemas/SignedMoneyVnd'

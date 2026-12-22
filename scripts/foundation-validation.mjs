@@ -22,7 +22,7 @@ const stock = inventory || process.env.MODEVA_VALIDATION_PART === "P09-04";
 const catalogue = stock || process.env.MODEVA_VALIDATION_PART === "P09-03";
 const accounts = catalogue || process.env.MODEVA_VALIDATION_PART === "P09-02";
 const part = aftersales ? "P09-16" : cancellations ? "P09-15" : completion ? "P09-14" : cod ? "P09-13" : disputes ? "P09-12" : delivery ? "P09-11" : fulfillment ? "P09-10" : orders ? "P09-09" : payments ? "P09-08" : checkout ? "P09-07" : cart ? "P09-06" : inventory ? "P09-05" : stock ? "P09-04" : catalogue ? "P09-03" : accounts ? "P09-02" : "P09-01";
-const evidenceFolder = aftersales ? "docs/09-development/evidence/brand-refresh" : `docs/09-development/evidence/${part.toLowerCase()}`;
+const evidenceFolder = aftersales ? "docs/09-development/evidence/reporting" : `docs/09-development/evidence/${part.toLowerCase()}`;
 const evidencePath = path.join(root, evidenceFolder, "validation.json");
 if (aftersales) process.env.MODEVA_CANCELLATION_EVIDENCE = `${evidenceFolder}/cancellations`;
 if (cancellations) process.env.MODEVA_COMPLETION_EVIDENCE = `${evidenceFolder}/completion`;
@@ -66,6 +66,7 @@ if (cod) files.push("scripts/cod-validation.mjs","playwright.cod.config.ts");
 if (completion) files.push("scripts/completion-validation.mjs","playwright.completion.config.ts");
 if (cancellations) files.push("scripts/cancellations-validation.mjs","playwright.cancellations.config.ts");
 if (aftersales) files.push("scripts/aftersales-validation.mjs","playwright.aftersales.config.ts");
+files.push("docs/06-system-design/api/openapi.yaml", "docs/05-business-rules/reporting-fixtures.json", "scripts/commerce_api_pipeline.py");
 files.sort();
 const binary = new Set([".png", ".ttf", ".jpg", ".woff", ".woff2"]);
 function hash(name) {
@@ -75,6 +76,7 @@ function hash(name) {
 const screenshots = ["home-390.png", "home-1440.png", "status-ready.png", "status-unavailable.png"].map((name) => `${process.env.MODEVA_FOUNDATION_EVIDENCE ?? evidenceFolder}/${name}`);
 if (accounts) screenshots.push(...["login-390.png", "login-1440.png", "profile-390.png", "profile-1440.png", "workspace-1440.png", "staff-1440.png", "grants-390.png"].map(name => `${process.env.MODEVA_ACCOUNT_EVIDENCE ?? evidenceFolder}/${name}`));
 
+if (accounts) screenshots.push(...["report-390.png","report-1440.png"].map(name => `${process.env.MODEVA_ACCOUNT_EVIDENCE}/reports/${name}`));
 if (catalogue) screenshots.push(...["catalogue-390.png", "catalogue-1440.png", "product-390.png", "product-1440.png", "catalogue-workspace-390.png", "catalogue-workspace-1440.png", "published-guide-1440.png"].map(name => `${process.env.MODEVA_CATALOGUE_EVIDENCE ?? evidenceFolder}/${name}`));
 
 if (stock) screenshots.push(...["receipt-applied-1440.png", "stockroom-390.png", "stockroom-1440.png", "ledger-1440.png"].map(name => `${process.env.MODEVA_STOCK_EVIDENCE ?? evidenceFolder}/${name}`));
@@ -116,7 +118,7 @@ if (process.argv.includes("--check")) {
   const report = JSON.parse(fs.readFileSync(browserReport, "utf8"));
   if (report.stats.expected !== 4 || report.stats.unexpected || report.stats.skipped || report.stats.flaky) throw new Error("BROWSER_CASES_NOT_ALL_PASSED");
   const authReport = accounts ? JSON.parse(fs.readFileSync(path.join(root, "test-results/accounts-e2e.json"), "utf8")) : null;
-  if (authReport && (authReport.stats.expected !== (catalogue ? 18 : 10) || authReport.stats.unexpected || authReport.stats.skipped || authReport.stats.flaky)) throw new Error("ACCOUNT_BROWSER_CASES_NOT_ALL_PASSED");
+  if (authReport && (authReport.stats.expected !== (catalogue ? 22 : 14) || authReport.stats.unexpected || authReport.stats.skipped || authReport.stats.flaky)) throw new Error("ACCOUNT_BROWSER_CASES_NOT_ALL_PASSED");
   const stockReport = stock ? JSON.parse(fs.readFileSync(path.join(root, "test-results/stock-e2e.json"), "utf8")) : null;
   if (stockReport && (stockReport.stats.expected !== 8 || stockReport.stats.unexpected || stockReport.stats.skipped || stockReport.stats.flaky)) throw new Error("STOCK_BROWSER_CASES_NOT_ALL_PASSED");
   const inventoryReport = inventory ? JSON.parse(fs.readFileSync(path.join(root, "test-results/inventory-e2e.json"), "utf8")) : null;
