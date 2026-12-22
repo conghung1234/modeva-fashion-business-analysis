@@ -1,0 +1,14 @@
+{
+  "asset": "/media/hero-summer-dress.png",
+  "tool": "OpenAI built-in imagegen",
+  "purpose": "Replace only the homepage right hero portrait; preserve the left portrait and catalogue product images.",
+  "prompt": "Use case: photorealistic-natural. Create a single vertical fashion editorial photograph for the right-hand portrait card of MODEVA, a fresh white-and-blue fashion website. One fictional adult Asian woman in her late twenties wearing an elegant light sky-blue flowing midi summer dress, a natural straw sun hat and opaque black sunglasses. Relaxed graceful standing pose, slightly turned, one hand lightly touching the hat brim, other hand relaxed. Warm natural daylight, pale ivory Mediterranean courtyard with softly blurred arch and a little greenery, refined everyday fashion styling. Frame from a little above the complete hat down to below the knees; leave comfortable headroom and side margins so the complete hat, sunglasses and dress silhouette remain visible in a narrow portrait crop. Natural skin and fabric texture, realistic anatomy, soft editorial contrast. Vertical 2:3 composition, person centered. This is a standalone photo only, not a web mockup, no collage, no borders, no text, no watermark, no logos, no other people. Match the warm airy outdoor feeling of the existing cream-shirt portrait; that existing left portrait will remain a separate unchanged file.",
+  "generatedImage": "1024×1536 PNG",
+  "review": "One fictional adult model in a light-blue dress, straw hat, black sunglasses; warm courtyard; no text/logos. Original colours retained.",
+  "sha256": "5866502e61772e2cbc82ad9aca7f8455fd594b075df3e4906dea26db7f175e94",
+  "unchangedLeftAsset": {
+    "path": "/media/everyday-collection.png",
+    "panel": 0,
+    "sha256": "ab27fba0a861e80c24d7a0b56f2e647c2eac6c16dcfea3efb4844140c9560faf"
+  }
+}
