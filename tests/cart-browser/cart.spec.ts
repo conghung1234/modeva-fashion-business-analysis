@@ -5,6 +5,7 @@ import { createDatabaseClient } from "../../database/client";
 import { loadLocalEnvironment, assertLocalDemoSetup } from "../../database/environment";
 import { initializeZeroStock } from "../../database/stock";
 import type { CartView, QuoteView } from "../../database/cart";
+import type { Profile, Address } from "../../src/lib/account-ui";
 const origin="http://127.0.0.1:3500",sku="300000000000000000000001",unknown="300000000000000000000003",product="200000000000000000000001";
 const headers={Origin:origin,"X-Modeva-Intent":"web","Content-Type":"application/json"};const evidence=process.env.MODEVA_CART_EVIDENCE??"docs/09-development/evidence/p09-06";
 const pickup={fulfillmentMode:"pickup",address:null,method:"online_mock"};const contexts=new Map<string,APIRequestContext>();
@@ -18,6 +19,12 @@ const read=async(r:APIRequestContext,id:string)=>data<CartView>(await r.get(`/ap
 async function fill(r:APIRequestContext,id=sku){const c=await create(r);return data<CartView>(await command(r,`carts/${c.id}/lines`,{lines:[{skuId:id,qty:1}]},c.version,undefined,"PUT"));}
 async function addUI(page:Page){await page.goto(`/san-pham/${product}`);await expect(page.getByRole("button",{name:"Thêm vào giỏ",exact:true})).toBeDisabled();await page.getByRole("button",{name:"M / CRM",exact:true}).click();await page.getByRole("button",{name:"Thêm vào giỏ",exact:true}).click();await expect(page.getByText("Đã thêm vào giỏ nháp. Chưa giữ hàng.",{exact:true})).toBeVisible();await page.getByRole("link",{name:"Xem giỏ hàng →",exact:true}).click();await expect(page.getByRole("form",{name:"Sửa giỏ hàng",exact:true})).toBeVisible();}
 async function previewUI(page:Page){await page.getByRole("button",{name:"Xem báo giá 5 phút",exact:true}).click();await expect(page.getByRole("heading",{name:"Đã có báo giá tham khảo.",exact:true})).toBeVisible();}
+const savedAddresses: Address[] = [
+  {addressKey:"sim-home",recipient:{name:"Khách thử A",phone:"0900000001",email:"address@example.test"},addressText:"Địa chỉ A mô phỏng",isDefault:true},
+  {addressKey:"sim-work",recipient:{name:"Khách thử B",phone:null,email:null},addressText:"Địa chỉ B mô phỏng",isDefault:false},
+];
+async function setAddresses(request:APIRequestContext,addresses:Address[]){const profile=await data<Profile>(await request.get("/api/v1/me/profile"));return data<Profile>(await command(request,"me/addresses",{addresses},profile.version,undefined,"PUT"));}
+async function accountDelivery(page:Page,addresses=savedAddresses){await login(page.request,"Customer");await setAddresses(page.request,addresses);await fill(page.request);await page.goto("/gio-hang");await page.getByLabel("Cách nhận",{exact:true}).selectOption("delivery");}
 test.beforeAll(async({playwright})=>{
   for(const role of ["Admin","Store Manager","Sales Staff","Warehouse Staff","Customer"]){const r=await playwright.request.newContext({baseURL:origin});await login(r,role);contexts.set(role,r);}
   let ready=false;await ownedDb(async(db,client)=>{const receipt=await db.collection("stockDocuments").findOne({kind:"receipt",reference:"SIM-CART-BROWSER-RECEIPT"});if(receipt){expect(receipt.state).toBe("applied");ready=true;}else await initializeZeroStock(client,db,sku,"SIM-CART-BROWSER-OPENING");});if(ready)return;const r=contexts.get("Warehouse Staff")!,label="SIM-CART-BROWSER-RECEIPT";
@@ -84,4 +91,45 @@ test("a lost quote response retries the original key once and recovers without a
 test("cart and quote render without errors or horizontal page overflow at 320/390/768/1440",async({page})=>{
   const errors:string[]=[];page.on("pageerror",e=>errors.push(e.message));await addUI(page);await previewUI(page);fs.mkdirSync(evidence,{recursive:true});
   for(const width of [320,390,768,1440]){await page.setViewportSize({width,height:1000});await page.evaluate(()=>document.fonts.ready);expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);if([390,1440].includes(width))await page.screenshot({path:`${evidence}/cart-${width}.png`,fullPage:true});}expect(errors).toEqual([]);
+});
+
+test("saved addresses require explicit selection and copy only editable delivery fields without profile writes",async({page})=>{
+  await accountDelivery(page);const profile=await data<Profile>(await page.request.get("/api/v1/me/profile"));
+  await page.getByRole("button",{name:"Tải sổ địa chỉ của tôi",exact:true}).click();
+  await expect(page.getByLabel("Chọn địa chỉ đã lưu",{exact:true})).toHaveValue("");await expect(page.getByLabel("Người nhận",{exact:true})).toHaveValue("");
+  await page.getByLabel("Chọn địa chỉ đã lưu",{exact:true}).selectOption("sim-home");await expect(page.getByLabel("Người nhận",{exact:true})).toHaveValue("Khách thử A");
+  await page.getByLabel("Địa chỉ nhận",{exact:true}).fill("Địa chỉ riêng lần mua này");
+  const response=page.waitForResponse(r=>r.url().endsWith("/quotes")&&r.request().method()==="POST");await previewUI(page);const sent=(await response).request().postDataJSON();
+  expect(sent.address).toEqual({recipient:{name:"Khách thử A",phone:"0900000001",email:null},addressText:"Địa chỉ riêng lần mua này"});expect(Object.keys(sent).sort()).toEqual(["address","fulfillmentMode","method"]);
+  expect(await data(await page.request.get("/api/v1/me/profile"))).toEqual(profile);
+  for(const width of [320,390,768,1440]){await page.setViewportSize({width,height:1000});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);if([390,1440].includes(width)){fs.mkdirSync(evidence,{recursive:true});await page.screenshot({path:`${evidence}/saved-address-${width}.png`,fullPage:true});}}
+});
+
+test("changing a saved address invalidates quote and consent while missing phone blocks a new preview",async({page})=>{
+  await accountDelivery(page);await page.getByRole("button",{name:"Tải sổ địa chỉ của tôi",exact:true}).click();await page.getByLabel("Chọn địa chỉ đã lưu",{exact:true}).selectOption("sim-home");await previewUI(page);
+  await page.getByRole("form",{name:"Đồng ý đặt đơn",exact:true}).getByRole("checkbox").check();await page.getByLabel("Chọn địa chỉ đã lưu",{exact:true}).selectOption("sim-work");
+  await expect(page.getByRole("region",{name:"Kết quả báo giá",exact:true})).toHaveCount(0);await expect(page.getByLabel("Điện thoại",{exact:true})).toHaveValue("");
+  let requests=0;page.on("request",r=>{if(r.url().endsWith("/quotes"))requests++;});await page.getByRole("button",{name:"Xem báo giá 5 phút",exact:true}).click();expect(await page.getByLabel("Điện thoại",{exact:true}).evaluate((el:HTMLInputElement)=>el.validity.valueMissing)).toBe(true);expect(requests).toBe(0);
+  await page.getByLabel("Điện thoại",{exact:true}).fill("0900000002");await previewUI(page);await expect(page.getByRole("form",{name:"Đồng ý đặt đơn",exact:true}).getByRole("checkbox")).not.toBeChecked();
+  await page.getByLabel("Cách nhận",{exact:true}).selectOption("pickup");await expect(page.getByLabel("Chọn địa chỉ đã lưu",{exact:true})).toHaveCount(0);await previewUI(page);await expect(page.getByRole("region",{name:"Kết quả báo giá",exact:true}).locator("address")).toHaveCount(0);
+  await page.getByLabel("Cách nhận",{exact:true}).selectOption("delivery");await expect(page.getByLabel("Người nhận",{exact:true})).toHaveValue("");
+});
+
+test("address-book empty and unavailable states preserve manual delivery and discard stale saved choices",async({page})=>{
+  await accountDelivery(page,[]);await page.getByRole("button",{name:"Tải sổ địa chỉ của tôi",exact:true}).click();await expect(page.getByText("Sổ địa chỉ chưa có mục nào. Nhập địa chỉ nhận hàng bên dưới.",{exact:true})).toBeVisible();
+  await setAddresses(page.request,savedAddresses);await page.getByRole("button",{name:"Tải sổ địa chỉ của tôi",exact:true}).click();await page.getByLabel("Chọn địa chỉ đã lưu",{exact:true}).selectOption("sim-home");
+  await page.route("**/api/v1/me/profile",r=>r.abort("connectionfailed"));await page.getByRole("button",{name:"Tải sổ địa chỉ của tôi",exact:true}).click();await expect(page.getByRole("form",{name:"Xem báo giá",exact:true}).getByRole("alert")).toContainText("Chưa nhận được kết quả");await expect(page.getByLabel("Chọn địa chỉ đã lưu",{exact:true})).toHaveCount(0);
+  await expect(page.getByLabel("Địa chỉ nhận",{exact:true})).toHaveValue("Địa chỉ A mô phỏng");await page.getByLabel("Địa chỉ nhận",{exact:true}).fill("Địa chỉ nhập tay sau lỗi mạng");await previewUI(page);await expect(page.locator(".order-address")).toContainText("Địa chỉ nhập tay sau lỗi mạng");
+  await page.unroute("**/api/v1/me/profile");await setAddresses(page.request,[]);await page.getByRole("button",{name:"Tải sổ địa chỉ của tôi",exact:true}).click();await expect(page.getByText("Sổ địa chỉ chưa có mục nào. Nhập địa chỉ nhận hàng bên dưới.",{exact:true})).toBeVisible();
+});
+
+test("expired account sessions cannot reload saved addresses or quote an old visible delivery copy",async({page})=>{
+  await accountDelivery(page);await page.getByRole("button",{name:"Tải sổ địa chỉ của tôi",exact:true}).click();await page.getByLabel("Chọn địa chỉ đã lưu",{exact:true}).selectOption("sim-home");
+  expect((await page.request.post("/api/v1/auth/session/logout",{headers,data:{}})).status()).toBe(204);await page.getByRole("button",{name:"Tải sổ địa chỉ của tôi",exact:true}).click();await expect(page.getByRole("form",{name:"Xem báo giá",exact:true}).getByRole("alert")).toBeVisible();await expect(page.getByLabel("Chọn địa chỉ đã lưu",{exact:true})).toHaveCount(0);
+  const response=page.waitForResponse(r=>r.url().endsWith("/quotes"));await page.getByRole("button",{name:"Xem báo giá 5 phút",exact:true}).click();expect([401,404]).toContain((await response).status());await expect(page.getByRole("region",{name:"Kết quả báo giá",exact:true})).toHaveCount(0);
+});
+
+test("Guest delivery stays manual and never requests a customer address book",async({page})=>{
+  let profileReads=0;page.on("request",r=>{if(r.url().endsWith("/api/v1/me/profile"))profileReads++;});await addUI(page);await page.getByLabel("Cách nhận",{exact:true}).selectOption("delivery");await expect(page.getByRole("button",{name:"Tải sổ địa chỉ của tôi",exact:true})).toHaveCount(0);
+  await page.getByLabel("Người nhận",{exact:true}).fill("Khách Guest mô phỏng");await page.getByLabel("Điện thoại",{exact:true}).fill("0900000003");await page.getByLabel("Địa chỉ nhận",{exact:true}).fill("Địa chỉ Guest mô phỏng");await previewUI(page);expect(profileReads).toBe(0);
 });

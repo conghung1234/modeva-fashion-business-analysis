@@ -1,3 +1,4 @@
+from change_overlay import append_change
 """Render/check P04-02 analysis documents; no application or workflow execution."""
 import argparse
 import json
@@ -423,7 +424,7 @@ RENDERERS={'srs':('SRS.md',srs),'frd':('FRD.md',frd),'data':('DATA_DICTIONARY.md
 
 def main():
     p=argparse.ArgumentParser();p.add_argument('--document',choices=RENDERERS,required=True);p.add_argument('--write',action='store_true');p.add_argument('--check',action='store_true');args=p.parse_args();assert args.write != args.check
-    rows,model=load_system();filename,render=RENDERERS[args.document];expected=render(rows,model);path=OUT/filename
+    rows,model=load_system();filename,render=RENDERERS[args.document];expected=render(rows,model);path=OUT/filename;expected=append_change(expected,path,normalize=True)
     if args.write:path.write_text(expected,encoding='utf-8')
     else:assert path.read_text(encoding='utf-8')==expected,(filename,'differs from source')
     print(f'Passed {filename}: source IDs/scope/roles/quality measurement controls and generated view match; documentation only, product tests Not Run.')

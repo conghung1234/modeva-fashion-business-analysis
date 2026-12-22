@@ -6,6 +6,7 @@ import { loadLocalEnvironment,assertLocalDemoSetup } from "../../database/enviro
 import { initializeZeroStock } from "../../database/stock";
 import type { CartView,QuoteView } from "../../database/cart";
 import type { OwnOrder,CheckoutOperation } from "../../database/checkout";
+import type { Profile,Address } from "../../src/lib/account-ui";
 const origin="http://127.0.0.1:3600",sku="300000000000000000000001",lastSku="300000000000000000000002",third="300000000000000000000003",evidence=process.env.MODEVA_CHECKOUT_EVIDENCE??"docs/09-development/evidence/p09-07";
 const headers={Origin:origin,"X-Modeva-Intent":"web","Content-Type":"application/json"},pickup={fulfillmentMode:"pickup",address:null,method:"online_mock"},delivery={fulfillmentMode:"delivery",address:{recipient:{name:"Khách mô phỏng",phone:"0900000000",email:null},addressText:"Địa chỉ mô phỏng"},method:"cod"};
 const accounts=new Map<string,APIRequestContext>();
@@ -77,4 +78,17 @@ test("GET after a hold deadline displays review work without releasing R/quota o
 });
 test("checkout consent and Pending detail stay usable at 320/390/768/1440 without page overflow",async({page})=>{
   const errors:string[]=[];page.on("pageerror",e=>errors.push(e.message));await prepareUI(page);fs.mkdirSync(evidence,{recursive:true});for(const width of[320,390,768,1440]){await page.setViewportSize({width,height:1000});await page.evaluate(()=>document.fonts.ready);expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);if([390,1440].includes(width))await page.screenshot({path:`${evidence}/checkout-${width}.png`,fullPage:true});}await consentUI(page);await expect(page).toHaveURL(/\/don-hang\/[a-f0-9]{24}$/);await expect(page.getByRole("heading",{name:"Đã tiếp nhận. Chờ bước xác nhận.",exact:true})).toBeVisible();await expect(page.getByText("Chưa có xác nhận thu tiền.",{exact:true})).toBeVisible();await page.evaluate(()=>document.fonts.ready);for(const width of[320,390,768,1440]){await page.setViewportSize({width,height:1000});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);if(width===390)await page.screenshot({path:`${evidence}/pending-390.png`,fullPage:true});}expect(errors).toEqual([]);
+});
+
+test("checkout preserves the selected delivery snapshot when the address book changes before and after ordering",async({page})=>{
+  await login(page.request,"Customer");
+  const original:Address={addressKey:"sim-snapshot",recipient:{name:"Khách snapshot mô phỏng",phone:"0900000004",email:"private@example.test"},addressText:"Địa chỉ snapshot ban đầu",isDefault:true};
+  async function replace(address:Address){const profile=await data<Profile>(await page.request.get("/api/v1/me/profile"));await data(await command(page.request,"me/addresses",{addresses:[address]},profile.version,undefined,"PUT"));}
+  await replace(original);await quote(page.request);await page.goto("/gio-hang");await page.getByLabel("Cách nhận",{exact:true}).selectOption("delivery");await page.getByLabel("Dự kiến thanh toán",{exact:true}).selectOption("cod");
+  await page.getByRole("button",{name:"Tải sổ địa chỉ của tôi",exact:true}).click();await page.getByLabel("Chọn địa chỉ đã lưu",{exact:true}).selectOption(original.addressKey);await page.getByRole("button",{name:"Xem báo giá 5 phút",exact:true}).click();await expect(page.getByRole("heading",{name:"Đã có báo giá tham khảo.",exact:true})).toBeVisible();
+  await replace({...original,addressText:"Địa chỉ hồ sơ thay trước checkout"});await consentUI(page);await expect(page).toHaveURL(/\/don-hang\/[a-f0-9]{24}$/);const id=page.url().split("/").pop()!;
+  const before=await data<OwnOrder>(await page.request.get(`/api/v1/orders/${id}`));expect(before.address).toEqual({recipient:{...original.recipient,email:null},addressText:original.addressText});expect(before.state).toBe("Pending");
+  let revision="";await ownedDb(async db=>{revision=JSON.stringify(await db.collection("orderRevisions").find({orderId:new ObjectId(id)}).toArray());});
+  await replace({...original,addressText:"Địa chỉ hồ sơ thay sau checkout"});await page.reload();expect(await data(await page.request.get(`/api/v1/orders/${id}`))).toEqual(before);await expect(page.locator(".order-address")).toContainText(original.addressText);
+  await ownedDb(async db=>{expect(JSON.stringify(await db.collection("orderRevisions").find({orderId:new ObjectId(id)}).toArray())).toBe(revision);expect(await db.collection("orders").countDocuments({_id:new ObjectId(id)})).toBe(1);});
 });

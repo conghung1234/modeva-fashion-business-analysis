@@ -1,3 +1,4 @@
+from change_overlay import append_change
 """Build trace from existing sources; preserve missing downstream artifacts explicitly."""
 import argparse
 import json
@@ -148,7 +149,7 @@ Review P08-01 đã ghi [disposition từng core path](CORE_GATE_BASELINE.md); c�
 
 def main():
     p=argparse.ArgumentParser();p.add_argument('--write',action='store_true');p.add_argument('--check',action='store_true');a=p.parse_args();assert a.write!=a.check
-    data,core=make_data(); text=render(data,core);path=SPEC/'RTM.md'
+    data,core=make_data(); text=render(data,core);path=SPEC/'RTM.md';text=append_change(text,path,normalize=True)
     if a.write:
         path.write_bytes(text.encode('utf-8'));temp=ROOT/'tmp/p04-07';temp.mkdir(parents=True,exist_ok=True)
         (temp/'workbooks.json').write_bytes((json.dumps(data,ensure_ascii=False,indent=2)+'\n').encode('utf-8'))

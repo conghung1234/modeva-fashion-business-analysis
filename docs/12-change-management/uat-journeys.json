@@ -1,0 +1,185 @@
+[
+  {
+    "id": "UAT-SIM-001",
+    "objective": "Đăng ký, hồ sơ và rời thiết bị dùng chung",
+    "actor": "Guest→Customer",
+    "caseIds": [
+      "TC-QA-001",
+      "TC-QA-002",
+      "TC-QA-003",
+      "TC-QA-005"
+    ],
+    "acceptance": "Đúng ownership, hồ sơ lưu được, logout thu hồi phiên."
+  },
+  {
+    "id": "UAT-SIM-002",
+    "objective": "Khám phá và chọn SKU đúng màu/size",
+    "actor": "Guest",
+    "caseIds": [
+      "TC-QA-011",
+      "TC-QA-012",
+      "TC-QA-013",
+      "TC-QA-110",
+      "TC-QA-111"
+    ],
+    "acceptance": "Chỉ mẫu public, đúng biến thể và nguồn ảnh; không bịa stock."
+  },
+  {
+    "id": "UAT-SIM-003",
+    "objective": "Nhập kho có nguồn và giữ hàng kiểm",
+    "actor": "Warehouse",
+    "caseIds": [
+      "TC-QA-095",
+      "TC-QA-096",
+      "TC-QA-097",
+      "TC-QA-099"
+    ],
+    "acceptance": "Phần đủ nguồn mới vào Q, H không tự sẵn bán, replay không cộng lại."
+  },
+  {
+    "id": "UAT-SIM-004",
+    "objective": "Kiểm kê với reviewer độc lập",
+    "actor": "Warehouse→Manager→assigned Warehouse",
+    "caseIds": [
+      "TC-QA-072",
+      "TC-QA-073",
+      "TC-QA-074",
+      "TC-QA-075",
+      "TC-QA-076"
+    ],
+    "acceptance": "Đúng count/mốc/delta và người duyệt, không force tổng."
+  },
+  {
+    "id": "UAT-SIM-005",
+    "objective": "Giỏ, ưu đãi và báo giá có hạn",
+    "actor": "Guest/Customer",
+    "caseIds": [
+      "TC-QA-048",
+      "TC-QA-050",
+      "TC-QA-051",
+      "TC-QA-054",
+      "TC-QA-115",
+      "TC-QA-116",
+      "TC-QA-119"
+    ],
+    "acceptance": "Giá/giảm/phí đúng nguồn, không giữ SKU/lượt khi xem quote."
+  },
+  {
+    "id": "UAT-SIM-006",
+    "objective": "Đặt hàng cạnh tranh và phục hồi response mất",
+    "actor": "Guest/Customer",
+    "caseIds": [
+      "TC-QA-058",
+      "TC-QA-062",
+      "TC-QA-063",
+      "TC-QA-064",
+      "TC-QA-066",
+      "TC-QA-113",
+      "TC-QA-114",
+      "TC-QA-124"
+    ],
+    "acceptance": "Một cam kết thắng SKU cuối, không trùng đơn, snapshot không đổi theo master."
+  },
+  {
+    "id": "UAT-SIM-007",
+    "objective": "Thanh toán online và kết quả chưa rõ",
+    "actor": "Customer",
+    "caseIds": [
+      "TC-QA-080",
+      "TC-QA-082",
+      "TC-QA-084",
+      "TC-QA-086",
+      "TC-QA-088",
+      "TC-QA-090"
+    ],
+    "acceptance": "Một effect thu, unknown/late giữ nghĩa vụ riêng, không tự thu lại."
+  },
+  {
+    "id": "UAT-SIM-008",
+    "objective": "Phân công, xử lý và bàn giao",
+    "actor": "Manager→Sales",
+    "caseIds": [
+      "TC-QA-106",
+      "TC-QA-107",
+      "TC-QA-108",
+      "TC-QA-109",
+      "TC-QA-105"
+    ],
+    "acceptance": "Current assignment, T01/T02 và issue nguồn đúng, chưa giả COD về."
+  },
+  {
+    "id": "UAT-SIM-009",
+    "objective": "Giao hàng và phản ánh hai phía",
+    "actor": "Customer/Sales/delegated Manager",
+    "caseIds": [
+      "TC-QA-103",
+      "TC-QA-104"
+    ],
+    "acceptance": "Giữ nguồn giao cùng claim; kết luận đủ quyền, không tự hoàn tiền."
+  },
+  {
+    "id": "UAT-SIM-010",
+    "objective": "COD và chốt đơn có nguồn",
+    "actor": "Sales/Manager",
+    "caseIds": [
+      "TC-QA-101",
+      "TC-QA-102"
+    ],
+    "acceptance": "Gross/fee/net tách biệt, chỉ complete khi actual settlement đủ."
+  },
+  {
+    "id": "UAT-SIM-011",
+    "objective": "Hủy đúng custody và trả lượt riêng",
+    "actor": "Customer→Manager",
+    "caseIds": [
+      "TC-QA-036",
+      "TC-QA-038",
+      "TC-QA-040",
+      "TC-QA-041",
+      "TC-QA-042",
+      "TC-QA-043"
+    ],
+    "acceptance": "Không nhả hàng đã xuất; paid cancellation không tự refund."
+  },
+  {
+    "id": "UAT-SIM-012",
+    "objective": "Trả lỗi, maker/checker và báo cáo sau điều chỉnh",
+    "actor": "Customer→Warehouse→Sales→Manager",
+    "caseIds": [
+      "TC-QA-024",
+      "TC-QA-025",
+      "TC-QA-026",
+      "TC-QA-028",
+      "TC-QA-032",
+      "TC-QA-120",
+      "TC-QA-121",
+      "TC-QA-122",
+      "TC-QA-125",
+      "TC-QA-126"
+    ],
+    "acceptance": "Hàng lỗi có thể eligible; cash riêng; không hoàn vượt budget hoặc trừ doanh thu hai lần."
+  },
+  {
+    "id": "UAT-SIM-013",
+    "objective": "Đổi size hết hàng — chưa thể nghiệm thu",
+    "actor": "Customer/Manager",
+    "caseIds": [
+      "TC-QA-128"
+    ],
+    "acceptance": "Cần native exchange trước khi xác nhận phương án giữ SKU thay thế có consent."
+  },
+  {
+    "id": "UAT-SIM-014",
+    "actor": "Customer / Guest",
+    "objective": "Chọn địa chỉ own, kiểm bản sao, báo giá/consent lại và giữ snapshot đơn",
+    "caseIds": [
+      "TC-QA-138",
+      "TC-QA-139",
+      "TC-QA-140",
+      "TC-QA-141",
+      "TC-QA-142",
+      "TC-QA-143"
+    ],
+    "acceptance": "Chọn tường minh, không sửa sổ/hồi tính đơn, required phone và current session, lỗi sổ vẫn nhập tay; không là business sign-off."
+  }
+]

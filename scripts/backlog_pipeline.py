@@ -1,3 +1,4 @@
+from change_overlay import append_change
 """Build/check proposed core product and sprint backlogs; no application execution."""
 import argparse
 import json
@@ -152,7 +153,7 @@ def main():
     p=argparse.ArgumentParser();p.add_argument('--write',action='store_true');p.add_argument('--check',action='store_true');a=p.parse_args();assert a.write!=a.check
     source,items,req,priority,order=load_validate()
     for name,text in {'PRODUCT_BACKLOG.md':product(source,items,req,priority,order),'SPRINT_BACKLOG.md':sprint_view(source,items,req,priority,order)}.items():
-        path=OUT/name;text=text.rstrip()+'\n'
+        path=OUT/name;text=append_change(text.rstrip()+'\n',path,normalize=True)
         if a.write:path.write_text(text,encoding='utf-8')
         else:assert path.read_text(encoding='utf-8')==text,name+' differs from source'
     print('Passed:40 core stories/120 AC, hard-dependency DAG, Must prerequisites,7-story candidate closure/capacity-cut closure, Planned tasks and matching product/sprint views. No sprint/product execution.')

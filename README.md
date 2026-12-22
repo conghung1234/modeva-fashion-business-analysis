@@ -1,5 +1,7 @@
 # MODEVA — Fashion & Everyday
 
+**Change management:** [three simulated CRs](docs/12-change-management/CHANGE_REQUESTS.md); CR-001 adds explicit saved-address selection for Customer delivery with editable per-purchase copies and unchanged order snapshots. Loyalty/free shipping are deferred. Local88unit and32cart/checkout browser tests Passed; full current-source CI pending. [Impact and before/after](docs/12-change-management/IMPACT_AND_TRACE.md).
+
 **Phase 11 QA:** [13 deliverables](docs/11-testing/TEST_PLAN.md), [137 reviewed cases](docs/11-testing/TEST_CASES.md): **127 Passed / 10 Blocked**, with 12/13 Simulated UAT journeys Passed and native exchange Blocked. [Exact-source CI](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/51047314349) (`db40b70`): **88 unit / 280 integration / 164 Playwright Passed**, 367 source hashes / 103 runtime screenshots. [Summary and scope limits](docs/11-testing/TEST_SUMMARY_REPORT.md). Run `pnpm verify:qa` and `pnpm verify:qa-evidence`; this verifies the implemented simulated web scope, not full business/production acceptance.
 
 **Phase 10 transaction dataset:** 300 sourced orders over six simulated months, 10 promotions, 638 reconciled stock balances, 12 posted refunds, 56 purchase-linked review fixtures and 6 return/refund plus separate replacement-purchase examples. Existing MODEVA design stays in place. [Setup, formulas and boundaries](docs/10-demo-data/TRANSACTION_DATA_SPEC.md) · [Actual simulated manifest](docs/10-demo-data/evidence/manifest.json).

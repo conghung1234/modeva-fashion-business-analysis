@@ -1,3 +1,7 @@
+## Chọn địa chỉ đã lưu và quản lý thay đổi sau MVP
+
+CR-001 nối own address book với delivery quote: explicit selection, editable copy, manual fallback, current-session reads, no implicit profile update/email reuse, new quote/consent after edits and immutable historical order address. Added6 browser cases;32cart/checkout and88unit/lint/typecheck/build Passed locally. CR-002 loyalty/CR-003 freeship remain Deferred.3full impact profiles, before/after, versioned addenda across BRD/SRS/rules/process/stories/backlog/data/UI/RTM; Phase12 evidence isolated from Phase11. Full CI pending until source push; no new schema/API or pricing policy.
+
 ## Footer liên hệ và giờ mở cửa — 22/12/2026
 
 Thêm thông tin liên hệ do người dùng cung cấp và hai khung giờ theo screenshot; lucide outline icons, tel/mailto, layout ba cột và reflow mobile. Root footer dùng chung, không đổi dữ liệu/quyền/ảnh/catalogue. UI 3 route ×5 width và full local **75 unit / 273 Mongo / 164 browser Passed**; [guide/receipt](docs/09-development/FOOTER_CONTACT_GUIDE.md). Gom code, docs và bằng chứng vào một mốc; CI chạy sau push và gắn với commit trên GitHub.

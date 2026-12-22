@@ -102,3 +102,11 @@ PP-002/003/006: dữ liệu rời/đổi người/khách phân tán; bổ sung P
 - Requirement: [FR-004](../../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-004), FR-005/006/009/010/016/017/018; NFR-003/004/005/007/009. Catalogue không đổi trạng thái chỉ nhờ vẽ thêm sơ đồ.
 - OQ-001/002/003/004/014/018/019 theo [OQ Log](../../02-requirement-elicitation/OPEN_QUESTIONS_LOG.md). Kỳ vọng từ quy trình không đóng OQ hoặc xác minh baseline Phase1.
 - Tổng quan/BO/source có trong [Process Analysis](../PROCESS_ANALYSIS.md#proc-004), [Register](../PROCESS_REGISTER.md#proc-004); BPMN tooling/evidence theo [hướng dẫn](../../project-control/BPMN_TOOLING.md). UC/US/AC/Screen/API/TC/Implementation/Test Result còn Planned/Not Run đúng phase, không tạo trace giả.
+
+<!-- change-management-overlay -->
+
+## Change addendum — CR-001 / Phase12
+
+Refinement sau MVP CR-001 bổ sung trước Quote: Customer tùy chọn tải/chọn địa chỉ own → review/edit bản sao, hoặc manual Guest/Customer; lỗi/rỗng về manual, thiếu phone chờ bổ sung. Quote/Consent/Atomic Pending giữ thứ tự. BPMN mới tại diagrams/bpmn/changes/CR-001.bpmn, giữ nguyên file/preview/editor evidence lịch sử.
+
+Đặc tả/acceptance riêng: [CR-001](../../12-change-management/CR-001.md); [impact và bằng chứng hiện hành](../../12-change-management/IMPACT_AND_TRACE.md). Baseline phía trên được giữ để so trước/sau; trạng thái execution mới không tự sửa toàn bộ acceptance lịch sử. Quyết định triển khai mô phỏng theo DEC-155, chưa business sign-off.

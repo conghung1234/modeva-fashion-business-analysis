@@ -1,3 +1,4 @@
+from change_overlay import append_change
 """Validate/generate P06-02 design documents only. Never connects to MongoDB."""
 import argparse
 import json
@@ -164,6 +165,7 @@ def main():
     d=load();validate(d)
     out=outputs(d)
     for path,text in out.items():
+        text=append_change(text,path,normalize=True)
         if args.write:path.write_text(text,encoding='utf-8')
         else:require(path.exists() and path.read_text(encoding='utf-8')==text,'Stale design view: '+path.name)
     count=sum(len(x['fields']) for x in d['collections']+d['shapes'])+len(d['common_fields'])

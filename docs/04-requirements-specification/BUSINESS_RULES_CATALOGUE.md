@@ -334,3 +334,11 @@ Một request là một ý định mua cụ thể có kênh/nguồn/người nh�
 **FR:** [FR-004](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-004), [FR-005](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-005), [FR-007](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-007), [FR-028](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-028). **Nguồn:** [UC-015/R4](use-cases/UC-015.md).
 
 **Refinement thiết kế:** [Chi tiết 1](../06-system-design/COMMERCE_DECISIONS.md). Giữ nguyên ID và quan hệ UC/Rn; không tự đóng OQ.
+
+<!-- change-management-overlay -->
+
+## Change addendum — CR-001 / Phase12
+
+BRL-007 được refine tại CR001-R1…R6: không dùng profile pointer thay snapshot, không tự chọn mặc định hoặc đồng ý checkout, không ghi sổ từ delivery form. Không thêm BRL trùng, không đổi giá/kho/quota SIM-COM-1.
+
+Đặc tả/acceptance riêng: [CR-001](../12-change-management/CR-001.md); [impact và bằng chứng hiện hành](../12-change-management/IMPACT_AND_TRACE.md). Baseline phía trên được giữ để so trước/sau; trạng thái execution mới không tự sửa toàn bộ acceptance lịch sử. Quyết định triển khai mô phỏng theo DEC-155, chưa business sign-off.

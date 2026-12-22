@@ -73,3 +73,11 @@ API067 If-Match order và chỉ reason; API086 If-Match cancellation root và ac
 ## Ví dụ nối tiếp bước 09.16
 
 Return request/API068 If-Match order không phải receive/eligibility/refund. API038 tạo draft đúng case/returnLineId; stock count/accept/qualify mode return_receipt kiểm independent source trước Q/H. API087 If-Match case cần Manager C, latest actual evidence/window/fault/physical proof; commercial reduce theo lineNet snapshot tách cash. API070 request chưa P;088 maker giữ source request;089 approve/checker khác personKey chưa reserve;090 If-Match refund và live C−Rf−P/entitlement/source-request cap trước P;091 cùng intent.105 refund audience riêng, receipt/posting riêng, confirmed-posting-unknown vẫn P. [ADR201](ADR-016-SOURCED-RETURNS-REFUNDS.md)/[guide202](AFTERSALES_GUIDE.md) chốt strict inputs, state edges, original-source recovery và role-specific API/SSR projections. Sales không nhận PaymentOwn actual C/Rf trong case workspace; private claim/finding chỉ assess C.
+
+<!-- change-management-overlay -->
+
+## Change addendum — CR-001 / Phase12
+
+CR-001 tiêu thụ GET /me/profile đúng own scope/no-store và quote/checkout DTO hiện hữu. Chỉ copy name/phone/addressText, quote recipient.email=null; không nhận addressKey/profileId/role hoặc ghi profile từ form giao hàng. Những giới hạn critical-write/source/replay trước đó tiếp tục áp dụng.
+
+Đặc tả/acceptance riêng: [CR-001](../12-change-management/CR-001.md); [impact và bằng chứng hiện hành](../12-change-management/IMPACT_AND_TRACE.md). Baseline phía trên được giữ để so trước/sau; trạng thái execution mới không tự sửa toàn bộ acceptance lịch sử. Quyết định triển khai mô phỏng theo DEC-155, chưa business sign-off.

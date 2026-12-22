@@ -1,3 +1,4 @@
+from change_overlay import append_change
 """Validate BRD refinements against the catalogue and render documentation only."""
 import argparse
 import json
@@ -132,7 +133,7 @@ P04-01 chỉ BRD/ID/MVP/catalogue, chưa SRS/FRD/rules/UC/stories/AC/RTM Excel/t
 def main():
     p=argparse.ArgumentParser();p.add_argument('--write',action='store_true');p.add_argument('--check',action='store_true');args=p.parse_args()
     assert args.write != args.check,'Choose --write or --check'
-    rows,items=load_validate();expected=render_brd(rows,items);path=OUT/'BRD.md'
+    rows,items=load_validate();expected=render_brd(rows,items);path=OUT/'BRD.md';expected=append_change(expected,path,normalize=True)
     if args.write:path.write_text(expected,encoding='utf-8')
     else:assert path.read_text(encoding='utf-8')==expected,'BRD differs from catalogue/refinement source'
     print('Passed:10 existing BR with owner/source/BO/value/priority,30 expected business scenarios, known process/OQ and derived parent traces; BRD matches sources. Documentation only, no approval/product tests.')

@@ -1,3 +1,11 @@
+# Phase12 — thay đổi sau MVP đang kiểm chứng
+
+Đã lập [3 CR mô phỏng với16 trường impact/decision](docs/12-change-management/CHANGE_REQUESTS.md), chọn **CR-001: chọn địa chỉ own đã lưu tại giao hàng**, hoãn loyalty và freeship vì cần policy/ledger/activation. Tái dùng API/schema/quyền hiện có; không auto-default, copy/edit cho lần mua, phone bắt buộc, đổi input bỏ quote/consent; profile thay không hồi tính đơn. Giữ UI MODEVA và dataset lịch sử. [Spec](docs/12-change-management/CR-001.md) · [impact/RTM](docs/12-change-management/IMPACT_AND_TRACE.md) · [trước/sau](docs/12-change-management/BEFORE_AFTER.md) · [review062](docs/project-control/REVIEW_PHASE12.md).
+
+Local đã Passed88unit/lint/typecheck/build, **17cart +15checkout browser**, gồm6case mới, bốnviewport và source snapshot A→B→C.7 source/view checks/3CR16fields/BPMN structure và local links Passed; đây là document checks riêng. Active QA chuyển riêng sang Phase12,143cases/133bindings/10blockers,14SimulatedUAT journeys; hiện báo cáo thiết kế Not Run, **chưa nhận full regression/CI Passed**. Bộ Phase11 và evidence cũ giữ nguyên. Mốc source sẽ push để CI chạy toàn bộ; kết quả cuối cập nhật sau đúng receipt.
+
+---
+
 # Phase11 — QA trong phạm vi web đã triển khai
 
 Đã chốt **13 đầu ra QA, 137 TC: 127 Passed / 10 Blocked / 0 Failed / 0 Not Run**. [Test cases và CSV](docs/11-testing/TEST_CASES.md) · [Execution](docs/11-testing/TEST_EXECUTION_REPORT.md) · [Summary](docs/11-testing/TEST_SUMMARY_REPORT.md) · [Coverage80 requirement/120AC](docs/11-testing/TEST_COVERAGE_MATRIX.md). Mỗi ca có steps/data/expected/actual/status/priority/severity/evidence và một binding được review; không nhân count theo role/viewport/300order hoặc blanket full-AC acceptance.

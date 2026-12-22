@@ -121,3 +121,11 @@ Raw BRL gaps: 6 paths, trong đó1core dependency (FR016/US024 bàn giao không 
 | FR-030 | API-004, API-026, API-027, API-028, API-029, API-030, API-031, API-047, API-102 |
 | FR-031 | API-012, API-048, API-049 |
 | FR-032 | API-072, API-073, API-103, API-104 |
+
+<!-- change-management-overlay -->
+
+## Change addendum — CR-001 / Phase12
+
+Runtime overlay hiện hành chuyển sang Phase12:143cases/133bindings/10scopeblockers,14SimulatedUAT journeys; Actual/Status ở docs/12-change-management. CR001-AC1…6 nối TC-QA-138…143, FR-005/006/009 và supporting AC-010/028/029/030 có mapping cụ thể. Giữ nguyên137case/receipts Phase11 và103designpaths lịch sử.
+
+Đặc tả/acceptance riêng: [CR-001](../12-change-management/CR-001.md); [impact và bằng chứng hiện hành](../12-change-management/IMPACT_AND_TRACE.md). Baseline phía trên được giữ để so trước/sau; trạng thái execution mới không tự sửa toàn bộ acceptance lịch sử. Quyết định triển khai mô phỏng theo DEC-155, chưa business sign-off.

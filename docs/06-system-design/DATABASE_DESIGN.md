@@ -245,3 +245,11 @@ Sửa [mongo-data-model.json](mongo-data-model.json), chạy `python -X utf8 scr
 ERD4 view cùng mô hình, phủ24 collection; hình chọn liên kết chính, register tự liệt kê cả các Ref path nhúng/self-reference. Class Diagram12 lớp tiêu biểu phân biệt service/aggregate/entity/value object, association và composition/multiplicity, method chỉ là hợp đồng dự kiến. Phần Size/Color/OrderLine nhúng không bị biến thành collection chỉ để vẽ bảng. Không đổi mẫu Use Case/Activity/Sequence, chưa bước 06.03.
 
 Sửa layout/class contract trong JSON rồi chạy `python -X utf8 scripts/render_data_design.py --write` / `--check`; field hiển thị lấy từ schema source để không gõ hai bản khác nhau. SVG/PNG vẽ trực tiếp qua Canvas của repo, không claim đã chạy engine Mermaid/PlantUML. Đây là nguồn/sơ đồ thiết kế, không code ứng dụng.
+
+<!-- change-management-overlay -->
+
+## Change addendum — CR-001 / Phase12
+
+CR-001 review: profiles.addresses đọc qua own projection, quote/đơn lưu bản sao giá trị theo các field hiện có. Không addressKey/profile pointer mới trên order, không schema/index/migration;24collections/368fields và dữ liệu demo cũ giữ nguyên.
+
+Đặc tả/acceptance riêng: [CR-001](../12-change-management/CR-001.md); [impact và bằng chứng hiện hành](../12-change-management/IMPACT_AND_TRACE.md). Baseline phía trên được giữ để so trước/sau; trạng thái execution mới không tự sửa toàn bộ acceptance lịch sử. Quyết định triển khai mô phỏng theo DEC-155, chưa business sign-off.

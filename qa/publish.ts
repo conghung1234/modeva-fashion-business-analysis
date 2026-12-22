@@ -3,7 +3,8 @@ import {readCatalogue,sha,catalogueFile,journeyFile} from "./catalogue";
 import {caseResult,playwrightAssertions,vitestAssertions,rollup} from "./results";
 import {renderDocuments} from "./render";
 import type {Assertion,Result,Runtime,Status} from "./model";
-export const folder="docs/11-testing/evidence",runtimeFile="docs/09-development/evidence/phase11/validation.json",failureFile="docs/09-development/evidence/phase11/failure.json";
+import {documents,runtimeFolder} from "./release";
+export const folder=`${documents}/evidence`,runtimeFile=`${runtimeFolder}/validation.json`,failureFile=`${runtimeFolder}/failure.json`;
 const read=(file:string)=>JSON.parse(fs.readFileSync(file,"utf8"));
 const hashFile=(file:string)=>sha(fs.readFileSync(file,"utf8"));
 export function counts(results:{status:Status}[]){return Object.fromEntries((["Passed","Failed","Blocked","Not Run"] as Status[]).map(s=>[s,results.filter(r=>r.status===s).length]));}
@@ -17,7 +18,7 @@ export function publish(){
  fs.writeFileSync(`${folder}/execution.json`,JSON.stringify(execution,null,2)+"\n");renderDocuments(result,execution);console.log(JSON.stringify({qaCases:result.cases.length,statuses:result.counts,hardGate:result.gate,decision:result.decision}));if(result.gate!=="Passed")process.exitCode=1;
 }
 export function check(){
- if(fs.existsSync("docs/09-development/evidence/phase11/running.json")||fs.existsSync("docs/09-development/evidence/phase11/interrupted.json")||fs.existsSync(failureFile))throw new Error("QA_LATEST_RUN_ACTIVE_INTERRUPTED_OR_FAILED");
+ if(fs.existsSync(`${runtimeFolder}/running.json`)||fs.existsSync(`${runtimeFolder}/interrupted.json`)||fs.existsSync(failureFile))throw new Error("QA_LATEST_RUN_ACTIVE_INTERRUPTED_OR_FAILED");
  const execution=read(`${folder}/execution.json`);if(execution.version!=="QA-1"||execution.runtimeFile!==runtimeFile||execution.runtimeSha256!==hashFile(runtimeFile)||execution.catalogueSha256!==hashFile(catalogueFile)||execution.journeysSha256!==hashFile(journeyFile)||execution.assertionsSha256!==hashFile(`${folder}/assertions.json`))throw new Error("QA_STALE_OR_CHANGED_EXECUTION_EVIDENCE");
  const runtime=read(runtimeFile) as Runtime,result=model(read(`${folder}/assertions.json`) as Assertion[],runtime);if(result.gate!=="Passed"||execution.hardGate!=="Passed"||JSON.stringify(result.results)!==JSON.stringify(execution.results)||JSON.stringify(result.uat)!==JSON.stringify(execution.uat)||JSON.stringify(result.counts)!==JSON.stringify(execution.counts))throw new Error("QA_CASE_OUTCOME_DOES_NOT_MATCH_EVIDENCE");
  renderDocuments(result,execution,true);console.log(JSON.stringify({result:"Passed",scope:"QA source/evidence/document consistency only; no product tests rerun",qaCases:result.cases.length,statuses:result.counts}));

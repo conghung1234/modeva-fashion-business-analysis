@@ -104,3 +104,11 @@ Các FR dưới đây chưa có story trong40 dòng core, không bị xóa. UC c
 | [FR-041](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md#fr-041) | Cộng dồn ưu đãi trong phạm vi đầy đủ | Full scope after core |
 
 [Sprint Backlog candidate](SPRINT_BACKLOG.md) chỉ là lựa chọn7 stories có đủ hard prerequisites trong tập, chưa sprint đã khởi động hoặc cam kết.
+
+<!-- change-management-overlay -->
+
+## Change addendum — CR-001 / Phase12
+
+Change backlog sau MVP: CR-001 chosen for simulated implementation, estimate2–3ngày công; kiểm kết quả theo receipt mới. CR-002 loyalty và CR-003 free shipping Deferred, chưa code/policy mới. Không gọi estimate là actual effort hoặc cập nhật tất cả40story thành Done.
+
+Đặc tả/acceptance riêng: [CR-001](../12-change-management/CR-001.md); [impact và bằng chứng hiện hành](../12-change-management/IMPACT_AND_TRACE.md). Baseline phía trên được giữ để so trước/sau; trạng thái execution mới không tự sửa toàn bộ acceptance lịch sử. Quyết định triển khai mô phỏng theo DEC-155, chưa business sign-off.

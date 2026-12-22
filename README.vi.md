@@ -1,5 +1,7 @@
 # MODEVA — Fashion & Everyday
 
+**Quản lý thay đổi:** [3 CR mô phỏng](docs/12-change-management/CHANGE_REQUESTS.md), chọn CR-001: Customer tải/chọn địa chỉ đã lưu, sửa bản sao cho lần mua; quote/consent và snapshot đơn được giữ đúng nguồn. Tích điểm/freeship hoãn. Local88unit và32bài browser giỏ/checkout Passed; đang chờ CI đầy đủ đúng source. [Impact và trước/sau](docs/12-change-management/IMPACT_AND_TRACE.md).
+
 **QA Phase 11:** [13 đầu ra](docs/11-testing/TEST_PLAN.md), [137 test case](docs/11-testing/TEST_CASES.md): **127 Passed /10 Blocked**; Simulated UAT12/13 đạt, native exchange còn Blocked. [CI đúng source](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/51047314349) (`db40b70`): **88 unit /280 integration /164 Playwright Passed**,367hashes/103ảnh. [Tổng kết và giới hạn](docs/11-testing/TEST_SUMMARY_REPORT.md). Lệnh `pnpm verify:qa`/`verify:qa-evidence`; chỉ xác nhận phạm vi web mô phỏng đã triển khai, chưa full business/production acceptance.
 
 **Bộ dữ liệu giao dịch Phase10:** 300 đơn có nguồn trong6 tháng giả lập,10 khuyến mãi,638 số dư kho đã đối soát,12 khoản hoàn đã ghi sổ,56 đánh giá fixture gắn đơn mua và6 ví dụ trả/hoàn rồi mua thay thế riêng. Giữ giao diện MODEVA hiện hành. [Cách chạy, công thức và giới hạn](docs/10-demo-data/TRANSACTION_DATA_SPEC.md) · [Manifest mô phỏng thực tế](docs/10-demo-data/evidence/manifest.json).

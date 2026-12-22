@@ -1,0 +1,18 @@
+{
+  "version": "CR-001-1",
+  "baselineCommit": "a20585c241b2d4444631b8ff6ae521f86ea66319",
+  "decision": "Simulated DEC-155",
+  "documents": {
+    "docs/04-requirements-specification/BRD.md": "Refine giá trị FR-005/009: Customer dùng lại địa chỉ own để giảm nhập lặp, vẫn kiểm/xác nhận từng lần. Lợi ích mới là hypothesis, chưa đo actual hoặc thêm BR giả.",
+    "docs/04-requirements-specification/SRS.md": "FR-005/006/009: chọn địa chỉ đã lưu là tùy chọn cho Customer; explicit read/selection, bản sao editable, phone bắt buộc cho delivery, đổi input làm mất quote/consent cũ, profile thay không hồi tính snapshot. Guest manual và current server authorization giữ nguyên.",
+    "docs/04-requirements-specification/BUSINESS_RULES_CATALOGUE.md": "BRL-007 được refine tại CR001-R1…R6: không dùng profile pointer thay snapshot, không tự chọn mặc định hoặc đồng ý checkout, không ghi sổ từ delivery form. Không thêm BRL trùng, không đổi giá/kho/quota SIM-COM-1.",
+    "docs/04-requirements-specification/user-stories/US-004.md": "AC-010 có supporting example TC-QA-143: profile B/C thay trước/sau checkout nhưng quote/đơn giữ địa chỉ A đã review; profile/snapshot tách. Đây không là full acceptance mọi nhánh US-004.",
+    "docs/04-requirements-specification/user-stories/US-010.md": "AC-028/030 có refinement CR001-AC1/2/6: chọn own address thành bản sao, review/quote/consent lại khi input đổi; không auto-default. TC-QA-138/139/143 chỉ hỗ trợ các ví dụ, không đánh số lại120AC.",
+    "docs/08-product-backlog/PRODUCT_BACKLOG.md": "Change backlog sau MVP: CR-001 chosen for simulated implementation, estimate2–3ngày công; kiểm kết quả theo receipt mới. CR-002 loyalty và CR-003 free shipping Deferred, chưa code/policy mới. Không gọi estimate là actual effort hoặc cập nhật tất cả40story thành Done.",
+    "docs/04-requirements-specification/RTM.md": "Runtime overlay hiện hành chuyển sang Phase12:143cases/133bindings/10scopeblockers,14SimulatedUAT journeys; Actual/Status ở docs/12-change-management. CR001-AC1…6 nối TC-QA-138…143, FR-005/006/009 và supporting AC-010/028/029/030 có mapping cụ thể. Giữ nguyên137case/receipts Phase11 và103designpaths lịch sử.",
+    "docs/07-ui-ux-design/SCREEN_REGISTER.md": "SCR-004/005 có delivery address picker cho account sau currentCart authorization; SCR-010 là upstream sổ địa chỉ đã có. Nút tải/selection explicit/manual fallback, không thêm Screen ID hoặc đổi brand/hero/footer. Kết quả runtime mới nằm trong QA Phase12.",
+    "docs/06-system-design/DATABASE_DESIGN.md": "CR-001 review: profiles.addresses đọc qua own projection, quote/đơn lưu bản sao giá trị theo các field hiện có. Không addressKey/profile pointer mới trên order, không schema/index/migration;24collections/368fields và dữ liệu demo cũ giữ nguyên.",
+    "docs/03-business-process-analysis/processes/PROC-004.md": "Refinement sau MVP CR-001 bổ sung trước Quote: Customer tùy chọn tải/chọn địa chỉ own → review/edit bản sao, hoặc manual Guest/Customer; lỗi/rỗng về manual, thiếu phone chờ bổ sung. Quote/Consent/Atomic Pending giữ thứ tự. BPMN mới tại diagrams/bpmn/changes/CR-001.bpmn, giữ nguyên file/preview/editor evidence lịch sử.",
+    "docs/09-development/IMPLEMENTATION_CONTRACT.md": "CR-001 tiêu thụ GET /me/profile đúng own scope/no-store và quote/checkout DTO hiện hữu. Chỉ copy name/phone/addressText, quote recipient.email=null; không nhận addressKey/profileId/role hoặc ghi profile từ form giao hàng. Những giới hạn critical-write/source/replay trước đó tiếp tục áp dụng."
+  }
+}

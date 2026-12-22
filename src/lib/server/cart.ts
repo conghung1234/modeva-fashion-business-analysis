@@ -18,8 +18,8 @@ export async function cartContext(create = false): Promise<{ ctx: BuyerContext; 
 }
 export async function pageCart() {
   let account = false;
-  try { const { ctx } = await cartContext(); account = !!ctx.sessionRef; return { cart: await currentCart(await getDatabase(), ctx), error: null }; }
-  catch (e) { if (e instanceof AccountError && e.status === 401) return { cart: null, error: account ? "Phiên tài khoản đã hết hạn. Vui lòng đăng nhập lại để xem giỏ riêng." : null }; return { cart: null, error: e instanceof AccountError && e.status === 403 ? "Giỏ dành cho Guest hoặc Customer. Tài khoản nhân viên dùng phần việc riêng." : "Chưa đọc được giỏ. Vui lòng thử tải lại." }; }
+  try { const { ctx } = await cartContext(); account = !!ctx.sessionRef; return { cart: await currentCart(await getDatabase(), ctx), accountCart: account, error: null }; }
+  catch (e) { if (e instanceof AccountError && e.status === 401) return { cart: null, accountCart: false, error: account ? "Phiên tài khoản đã hết hạn. Vui lòng đăng nhập lại để xem giỏ riêng." : null }; return { cart: null, accountCart: false, error: e instanceof AccountError && e.status === 403 ? "Giỏ dành cho Guest hoặc Customer. Tài khoản nhân viên dùng phần việc riêng." : "Chưa đọc được giỏ. Vui lòng thử tải lại." }; }
 }
 export async function cartRoute(request: Request, segments: string[]) {
   const requestId = crypto.randomUUID(); const respond = (data: unknown, status = 200, version?: string) => Response.json({ data, meta: { requestId, evidenceType: "simulated" } }, { status, headers: { "Cache-Control": "no-store", "X-Request-Id": requestId, ...(version ? { ETag: `"v${version}"` } : {}) } });

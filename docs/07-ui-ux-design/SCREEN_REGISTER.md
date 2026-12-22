@@ -779,3 +779,11 @@ bước 07.02 có6 màn [khám phá/tài khoản](CUSTOMER_DISCOVERY.md), bướ
 | Chi tiết thiết kế | [Screen Specification](screens/SCR-044.md); low/high Designed-Draft, xem phạm vi actor/field/AC và evidence tại spec; staff views SCR-015/016/017 có bổ sung bước 07.05 trong cùng spec. API/TC Planned; App/UI–API–DB/UAT Not Run |
 
 Không tự chốt identity/OTP/Guest proof/TTL/windows/phí/rounding/authority/reviewer/timezone/cut-off hoặc mốc trạng thái qua màn hình minh họa.24 OQ và NFR010/011 quantitative Blocked vẫn mở; API bước 06.05/06 chưa làm.
+
+<!-- change-management-overlay -->
+
+## Change addendum — CR-001 / Phase12
+
+SCR-004/005 có delivery address picker cho account sau currentCart authorization; SCR-010 là upstream sổ địa chỉ đã có. Nút tải/selection explicit/manual fallback, không thêm Screen ID hoặc đổi brand/hero/footer. Kết quả runtime mới nằm trong QA Phase12.
+
+Đặc tả/acceptance riêng: [CR-001](../12-change-management/CR-001.md); [impact và bằng chứng hiện hành](../12-change-management/IMPACT_AND_TRACE.md). Baseline phía trên được giữ để so trước/sau; trạng thái execution mới không tự sửa toàn bộ acceptance lịch sử. Quyết định triển khai mô phỏng theo DEC-155, chưa business sign-off.

@@ -1,3 +1,4 @@
+from change_overlay import append_change
 """P07-01 source-checked UX allocation and diagram/document views only."""
 import argparse
 import csv
@@ -208,6 +209,7 @@ def main():
     p=argparse.ArgumentParser();g=p.add_mutually_exclusive_group(required=True);g.add_argument('--write',action='store_true');g.add_argument('--check',action='store_true');a=p.parse_args()
     out=outputs(read(SOURCE))
     for path,content in out.items():
+        if path.suffix=='.md':content=append_change(content.decode('utf-8'),path,normalize=True).encode('utf-8')
         if path.suffix=='.svg':ET.fromstring(content)
         if a.write:path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(content)
         else:require(path.exists() and path.read_bytes().replace(b'\r\n',b'\n')==content.replace(b'\r\n',b'\n'),'Stale UX source/view: '+str(path))

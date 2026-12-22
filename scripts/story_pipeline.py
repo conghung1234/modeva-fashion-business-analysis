@@ -1,3 +1,4 @@
+from change_overlay import append_change
 """Validate/render core customer and operational stories; documentation only."""
 import argparse
 import json
@@ -179,7 +180,7 @@ def main():
     views.update({OUT/(s['id']+'.md'):render_story(s,uc) for s in model['stories']})
     assert not {p.name for p in OUT.glob('US-*.md')} - {p.name for p in views}
     for path,text in views.items():
-        text=text.rstrip()+'\n'
+        text=append_change(text.rstrip()+'\n',path,normalize=True)
         if a.write:path.write_text(text,encoding='utf-8')
         else:assert path.read_text(encoding='utf-8')==text,str(path)
     print(f"Passed: {len(model['stories'])} ordered core stories,{len(model['stories'])*3} unique global AC, scoped roles, FR/UC/rule/action/OQ and matching views. Product tests Not Run.")

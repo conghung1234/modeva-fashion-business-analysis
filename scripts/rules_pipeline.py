@@ -1,3 +1,4 @@
+from change_overlay import append_change
 """Canonical business-rule source/view and reverse UC/story trace; no product execution."""
 import argparse
 import json
@@ -73,7 +74,7 @@ Nguồn sửa: [business-rules.json](business-rules.json), [27 UC](use-cases/REA
 def main():
     parser=argparse.ArgumentParser(); parser.add_argument('--write',action='store_true'); parser.add_argument('--check',action='store_true')
     args=parser.parse_args(); assert args.write != args.check
-    model,uc=load_validate(); path=SPEC/'BUSINESS_RULES_CATALOGUE.md'; output=render(model,uc)
+    model,uc=load_validate(); path=SPEC/'BUSINESS_RULES_CATALOGUE.md'; output=append_change(render(model,uc),path,normalize=True)
     if args.write: path.write_text(output,encoding='utf-8')
     else: assert path.read_text(encoding='utf-8') == output
     print(f'Passed: {len(model["rules"])} canonical BRL; {sum(len(u['rules']) for u in uc.values())}/{sum(len(u['rules']) for u in uc.values())} local source clauses mapped; documentation only.')

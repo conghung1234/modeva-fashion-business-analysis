@@ -39,8 +39,8 @@ jobs:
         with:
           name: foundation-evidence
           path: |
-            docs/09-development/evidence/phase11/
-            docs/11-testing/
+            docs/09-development/evidence/phase12/
+            docs/12-change-management/
             test-results/
           retention-days: 7
       - name: Stop local test database

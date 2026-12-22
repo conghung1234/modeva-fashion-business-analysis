@@ -2,7 +2,8 @@ import fs from "node:fs";
 import {createHash} from "node:crypto";
 import ts from "typescript";
 import type {Case,Journey} from "./model";
-export const catalogueFile="docs/11-testing/cases.json",journeyFile="docs/11-testing/uat-journeys.json";
+import {documents} from "./release";
+export const catalogueFile=`${documents}/cases.json`,journeyFile=`${documents}/uat-journeys.json`;
 export const sha=(v:string|Buffer)=>createHash("sha256").update(typeof v==="string"?v.replaceAll("\r\n","\n"):v).digest("hex");
 export function testsIn(file:string){
  if(!/^tests\/[a-z/-]+\/[a-z-]+\.(?:spec|test)\.ts$/.test(file))throw new Error("QA_TEST_BINDING_PATH_INVALID");
