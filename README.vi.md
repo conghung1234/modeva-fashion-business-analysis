@@ -6,7 +6,9 @@
 
 Ứng dụng thương mại thời trang và vận hành cửa hàng, phục vụ portfolio Dev & BA. Giao diện trắng–xanh theo mẫu người dùng chọn, giữ màu nguyên bản của sản phẩm. Đây là mô phỏng học tập, chưa mở bán hoặc triển khai production.
 
-![Thiết kế được chọn](designs/brand/interface-selected.png)
+![Giao diện MODEVA thực tế](docs/09-development/evidence/brand-refresh/foundation/home-1440.png)
+
+[Điện thoại](docs/09-development/evidence/brand-refresh/foundation/home-390.png) · [Vận hành](docs/09-development/evidence/brand-refresh/accounts/workspace-1440.png) · [Thiết kế tham khảo được chọn](designs/brand/interface-selected.png)
 
 ## Chức năng hiện có
 
@@ -45,3 +47,5 @@ Với dữ liệu đang dùng, làm theo bootstrap từng tính năng trong [hư
 ## Phần tiếp theo
 
 Báo cáo và 10 chỉ số có nguồn; sau đó tích hợp thật, full UAT, tải, restore và triển khai. Đổi hàng đầy đủ, sửa thương mại nhiều phiên bản, POS/social vẫn còn ngoài phần lõi hiện tại. [Kế hoạch tiếp tục](NEXT_STEPS.md).
+
+Bản hiện hành: **59 unit / 265 Mongo / 154 browser Passed**, lint/typecheck/build/peers/audit trên [CI Ubuntu/Chromium đúng mã nguồn](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/50989553093) (`7a3d716`). [Receipt runtime](docs/09-development/evidence/brand-refresh/validation.json): 292 source hashes / 89 ảnh thực. [CI receipt](docs/09-development/evidence/brand-refresh/ci.json). Commit tài liệu/bằng chứng sau đó không đổi mã nguồn đã kiểm.

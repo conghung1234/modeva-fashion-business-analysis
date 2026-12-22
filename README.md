@@ -6,7 +6,9 @@
 
 A fashion commerce and store operations portfolio built with Next.js, TypeScript and MongoDB. The selected white-and-blue identity applies across storefront, accounts, shopping and operational workspaces. Garments retain their original colours. This is a simulated learning project, not a live merchant.
 
-![Selected interface reference](designs/brand/interface-selected.png)
+![MODEVA storefront — actual runtime](docs/09-development/evidence/brand-refresh/foundation/home-1440.png)
+
+[Mobile](docs/09-development/evidence/brand-refresh/foundation/home-390.png) · [Operations](docs/09-development/evidence/brand-refresh/accounts/workspace-1440.png) · [Selected design reference](designs/brand/interface-selected.png)
 
 ## Implemented scope
 
@@ -25,3 +27,5 @@ Use the pinned Node 24/pnpm versions and Docker Desktop Linux containers. Instal
 ## Next work
 
 Source-backed reporting and ten defined metrics, then production adapters, full UAT/load/restore/deployment. Full exchanges, general multi-revision commercial amendments, POS and social integrations remain pending. See [next steps](NEXT_STEPS.md).
+
+Current release: **59 unit / 265 Mongo / 154 browser Passed**, lint/typecheck/build/peers/audit on [exact-source Ubuntu/Chromium CI](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/50989553093) (`7a3d716`). [Runtime receipt](docs/09-development/evidence/brand-refresh/validation.json): 292 source hashes and 89 actual screenshots. [CI receipt](docs/09-development/evidence/brand-refresh/ci.json). Subsequent documentation/evidence changes do not alter validated application sources.

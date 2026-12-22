@@ -1,3 +1,5 @@
+> Nhận diện hiện hành đã đổi theo [logo/UI người dùng chọn](BRAND_REFRESH.md). Hướng dẫn nghiệp vụ/thiết lập bên dưới vẫn theo hợp đồng từng tính năng; số kiểm thử, receipt và ảnh đánh số bước là lịch sử. Bằng chứng UI hiện tại xem [tiến độ](../../PROGRESS.md); dùng `pnpm verify:aftersales` và `pnpm verify:aftersales-evidence` cho toàn bộ nguồn hiện hành, không dùng receipt cũ để xác nhận giao diện mới.
+
 # MODEVA — Checkout nguyên tử và đơn Pending
 
 **Kế thừa bước 09.08:** Own Pending online_mock nay có thanh toán mock theo intent/nguồn/ghi sổ riêng, xem [Payment guide182](PAYMENT_GUIDE.md). Các trạng thái/kết quả kiểm và phần “chưa payment” bên dưới là snapshot bước 09.07; checkout vẫn không tự thu tiền. Thu ở bước riêng không tự Confirmed/giao hoặc thay đổi R/quota.

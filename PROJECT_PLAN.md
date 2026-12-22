@@ -1,3 +1,7 @@
+> Nhận diện mới đã hoàn thành và kiểm chứng: 59 unit / 265 Mongo / 154 browser; [kết quả đúng source](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/50989553093), [ảnh và review](docs/09-development/BRAND_REFRESH.md). Báo cáo/10chỉ số chưa bắt đầu.
+
+> Hiện hành: MODEVA — Fashion & Everyday, nhận diện trắng/xanh theo mẫu mới. Xem [tiến độ](PROGRESS.md) và [nhận diện](docs/09-development/BRAND_REFRESH.md). Nội dung bên dưới giữ lịch sử từng bước; receipts cũ không kiểm chứng giao diện hiện tại.
+
 # Kế hoạch thực hiện MODEVA
 
 **Hiện hành: bước 09.16 hoàn thành phần lõi mô phỏng, chưa triển khai production.** Có yêu cầu trả theo dòng, chứng từ thực nhận/kiểm hàng, Manager xét điều kiện riêng và T09/T10/T11 theo nguồn. Hàng đạt kiểm vào Q, cách ly vào H; hàng ở H vẫn có thể đủ quyền hoàn do lỗi. Commercial reduce theo line snapshot tách cash refund. Đề nghị khách, staff maker, reviewer khác personKey, nhận thực hiện giữ P, nguồn xác nhận và ghi sổ hoàn là các bước riêng. Unknown/source-confirmed-posting-unknown giữ P; chỉ proof no-effect mới release, posting đủ mới P→Rf một lần.

@@ -1,3 +1,12 @@
+KẾT QUẢ CHỐT NHẬN DIỆN: 59 unit / 265 Mongo / 154 browser Passed; source 7a3d7163286c5d417e85c98b736510ad8004637e; CI https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/50989553093; 292 source hashes / 89 screenshot. Receipts docs/09-development/evidence/brand-refresh/validation.json và ci.json. Tiếp tục theo NEXT_STEPS.md, không dùng ảnh cũ làm chứng cứ UI mới.
+
+MODEVA — NHẬN DIỆN HIỆN HÀNH: FASHION & EVERYDAY
+
+Yêu cầu mới nhất: logo MODEVA M đen/xanh và UI trắng/xanh do người dùng chọn. Nguồn designs/brand/logo-selected.png và interface-selected.png. App dùng logo PNG nguyên bản, favicon SVG dẫn xuất, ảnh AI public/media/everyday-collection.png (sơ mi kem, áo thun đen), không grayscale hoặc hardcode tồn/cart/policy từ mockup. Shared CSS đổi đồng bộ các route; dữ liệu nghiệp vụ và khóa provenance giữ tương thích.
+Đã gỡ render UI cũ trên current tree; liên kết lịch sử trỏ commit b114d5f. README song ngữ/About GitHub bỏ nhãn giai đoạn, các khóa dữ liệu và original prompt vẫn nguyên. Xem PROGRESS.md, NEXT_STEPS.md, docs/09-development/BRAND_REFRESH.md và docs/project-control/REVIEW_BRAND_REFRESH.md để lấy kết quả CI cuối và bước đề xuất tiếp theo: báo cáo/10 chỉ số có nguồn. Không bắt đầu báo cáo nếu người dùng chưa giao.
+
+PHẦN DƯỚI LÀ BÀN GIAO NGHIỆP VỤ TRƯỚC ĐỔI NHẬN DIỆN; số kiểm thử/ảnh cũ không xác nhận UI mới.
+
 MODEVA — BÀN GIAO HIỆN HÀNH P09-16 — 2026-12-22
 
 P09-16 core mô phỏng xong: return claim riêng, independent receipt/inspection good→Q/quarantine→H, Manager C eligibility riêng, T09/T10/T11 khi đầy đủ physical/source/eligible. Partial return giữ state cũ; H có thể đủ quyền hoàn lỗi. Commercial reduce theo line snapshot/cumulative budget, original recognition/revision/source không đổi; không full exchange/general reversal.

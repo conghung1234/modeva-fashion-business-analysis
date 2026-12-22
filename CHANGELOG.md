@@ -1,3 +1,9 @@
+> Hiện hành: MODEVA — Fashion & Everyday, nhận diện trắng/xanh theo mẫu mới. Xem [tiến độ](PROGRESS.md) và [nhận diện](docs/09-development/BRAND_REFRESH.md). Nội dung bên dưới giữ lịch sử từng bước; receipts cũ không kiểm chứng giao diện hiện tại.
+
+## Nhận diện MODEVA mới — 22/12/2026
+
+Logo nguồn người dùng, favicon M xanh/đen, storefront trắng/xanh và shared account/commerce/workspace controls. Ảnh AI mới giữ sơ mi kem/áo thun đen, crop theo tỷ lệ; ảnh cũ được thay trên nhánh hiện tại. README song ngữ, About GitHub, token, contrast và gallery được đồng bộ. Search header có nhãn riêng; media editor dùng chung credit với server, có tương thích provenance legacy và kiểm thử Mongo. Kết quả hồi quy/CI đúng bản tại [tiến độ](PROGRESS.md).
+
 # MODEVA — Changelog
 
 ## bước 09.16 — 2026-12-22

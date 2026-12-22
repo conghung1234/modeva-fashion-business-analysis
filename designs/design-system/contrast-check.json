@@ -1,12 +1,12 @@
 {
-  "scope": "Token pairs only; not full WCAG conformance",
+  "scope": "Current selected brand token pairs only, not full accessibility conformance",
   "pairs": [
     {
       "foreground": "ink",
       "background": "canvas",
       "minimum": 4.5,
       "use": "Body/canvas",
-      "ratio": 14.713,
+      "ratio": 17.32,
       "result": "Passed"
     },
     {
@@ -14,7 +14,7 @@
       "background": "surface",
       "minimum": 4.5,
       "use": "Body/surface",
-      "ratio": 16.03,
+      "ratio": 17.32,
       "result": "Passed"
     },
     {
@@ -22,7 +22,7 @@
       "background": "surface",
       "minimum": 4.5,
       "use": "Secondary text",
-      "ratio": 5.678,
+      "ratio": 6.306,
       "result": "Passed"
     },
     {
@@ -30,7 +30,7 @@
       "background": "canvas",
       "minimum": 4.5,
       "use": "Secondary text/canvas",
-      "ratio": 5.211,
+      "ratio": 6.306,
       "result": "Passed"
     },
     {
@@ -38,7 +38,7 @@
       "background": "primary",
       "minimum": 4.5,
       "use": "Primary button",
-      "ratio": 16.03,
+      "ratio": 5.289,
       "result": "Passed"
     },
     {
@@ -46,7 +46,7 @@
       "background": "primary_hover",
       "minimum": 4.5,
       "use": "Primary hover",
-      "ratio": 11.266,
+      "ratio": 7.449,
       "result": "Passed"
     },
     {
@@ -54,7 +54,7 @@
       "background": "sand",
       "minimum": 4.5,
       "use": "Warm badge",
-      "ratio": 7.028,
+      "ratio": 6.802,
       "result": "Passed"
     },
     {
@@ -94,7 +94,7 @@
       "background": "surface",
       "minimum": 3,
       "use": "Focus ring / white",
-      "ratio": 6.914,
+      "ratio": 5.289,
       "result": "Passed"
     },
     {
@@ -102,7 +102,7 @@
       "background": "canvas",
       "minimum": 3,
       "use": "Focus ring / cream",
-      "ratio": 6.346,
+      "ratio": 5.289,
       "result": "Passed"
     },
     {
@@ -110,7 +110,7 @@
       "background": "surface",
       "minimum": 3,
       "use": "Input boundary",
-      "ratio": 4.178,
+      "ratio": 3.966,
       "result": "Passed"
     }
   ]

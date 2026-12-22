@@ -1,6 +1,6 @@
 # Điểm tiếp tục
 
-Hoàn tất kiểm chứng nhận diện MODEVA mới và công bố ảnh runtime. Giữ cơ chế nghiệp vụ đã hoàn thành đến trả hàng/hoàn tiền.
+Đã chốt nhận diện MODEVA mới, kiểm chứng CI và công bố ảnh runtime. Giữ cơ chế nghiệp vụ đã hoàn thành đến trả hàng/hoàn tiền.
 
 Prompt đề xuất tiếp theo:
 

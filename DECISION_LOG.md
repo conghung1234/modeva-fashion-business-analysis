@@ -1,3 +1,9 @@
+> Hiện hành: MODEVA — Fashion & Everyday, nhận diện trắng/xanh theo mẫu mới. Xem [tiến độ](PROGRESS.md) và [nhận diện](docs/09-development/BRAND_REFRESH.md). Nội dung bên dưới giữ lịch sử từng bước; receipts cũ không kiểm chứng giao diện hiện tại.
+
+## DEC-147 — Áp dụng logo và giao diện người dùng chọn
+
+Nguồn: yêu cầu trực tiếp kèm MODEVA_Logo_L1.png và MODEVA_UI_T4.png. Thay nhận diện be/serif bằng trắng/xanh, Be Vietnam Pro và khối bo góc trên app; giữ màu quần áo, giá/size/quyền/transaction theo nguồn hiện hữu. Gỡ ảnh UI cũ khỏi current tree và dẫn bằng chứng lịch sử theo commit gốc; ảnh runtime mới có receipt riêng. README, About GitHub và gallery dùng nhận diện mới. Bỏ mã giai đoạn khỏi nhãn trình bày; giữ các khóa provenance/policy/operation đã lưu và original prompt để dữ liệu cũ còn đọc được. Không rewrite lịch sử Git hoặc reset database. Credit media mới dùng chung, allowlist chính xác nguồn legacy, projection công khai phản ánh ảnh đang phục vụ. Chi tiết/counterexamples ở [review](docs/project-control/REVIEW_BRAND_REFRESH.md).
+
 # Nhật ký quyết định
 
 Sổ gồm quyết định quản lý thực thi và đề xuất nghiệp vụ mô phỏng. Không có phê duyệt khách hàng thật. Quyết định cũ được giữ để lưu lịch sử; chỉ dẫn mới nhất của người dùng được ưu tiên.

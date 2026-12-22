@@ -22,3 +22,7 @@ Prompt sửa sau khi đối chiếu catalogue: “Edit only the third (rightmost
 ## Tự phản biện
 
 Counterexample: sao chép số tồn/policy từ mẫu tạo thông tin sai → dùng dữ liệu thật, không tạo thêm hàng hay khuyến mại. Counterexample: xóa sourceRef để bỏ mã giai đoạn làm mất đơn cũ → giữ khóa nội bộ và bỏ nhãn trình bày. Counterexample: giữ ảnh cũ trong README gây nhầm bản hiện hành → xóa render cũ, liên kết lịch sử theo commit. Counterexample: nút thêm giỏ không có biến thể → yêu cầu chọn size ở trang chi tiết. Chạy hồi quy giao dịch hiện có cùng kiểm tra reflow 320/390/768/1440, ảnh tải đủ và keyboard skip link. Đây là self-review, không phải UAT độc lập.
+
+Nguồn ảnh được khai báo một nơi tại `src/lib/assets.ts`; client ghi media, fixture mới và server dùng chung credit/rights. Credit legacy được allowlist chính xác để đọc hồ sơ cũ, không nhận credit tùy ý. Public projection trả credit/path của ảnh hiện đang phục vụ; metadata lưu gốc giữ nguyên, private master view vẫn thấy nguồn đã lưu. Kiểm tra Mongo `resolves reviewed legacy media…` quan sát cả public DTO và dữ liệu không bị ghi lại, rồi chứng minh credit lạ bị từ chối.
+
+Hai lỗi hồi quy đầu đã được sửa: accessible name của ô tìm nhanh header tách khỏi ô lọc danh sách, và credit mới được nối đúng allowlist server. Chạy lại 18 ca account/catalogue Passed; không tính run lỗi là Passed. Crop hiển thị giữ nguyên tỷ lệ ảnh, thấy trọn áo và mặt người mẫu. [Review bản nhận diện](../project-control/REVIEW_BRAND_REFRESH.md) ghi bằng chứng cuối.
