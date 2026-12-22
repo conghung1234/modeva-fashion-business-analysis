@@ -266,3 +266,11 @@ tbody th small { display:block; font-size:12px; color:var(--muted); margin-top:6
 
 .cancellation-links { display:grid; justify-items:start; gap:14px; }
 .cancellation-action .button { max-width:100%; overflow-wrap:anywhere; }
+
+.after-fields { display:grid; gap:14px; border:1px solid var(--border); padding:18px; margin-block:18px; min-width:0; }
+.after-fields label,.after-source label,.after-action,.after-field { display:grid; gap:8px; margin-block:12px; min-width:0; }
+.after-fields input,.after-fields select,.after-field>input,.after-field>select { width:100%; min-width:0; min-height:44px; padding:10px; border:1px solid var(--border); background:var(--paper); color:var(--ink); font:inherit; }
+.after-action .checkbox-label { display:flex; }
+.after-action .button { max-width:100%; overflow-wrap:anywhere; }
+.after-source { border-top:1px solid var(--border); padding-block:18px; margin-block:14px; overflow-wrap:anywhere; }
+.after-links { display:grid; gap:15px; justify-items:start; margin-block:20px; }

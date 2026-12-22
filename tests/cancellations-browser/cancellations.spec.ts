@@ -9,7 +9,7 @@ import { loadLocalEnvironment,assertLocalDemoSetup } from "../../database/enviro
 import { initializeZeroStock } from "../../database/stock";
 import type { CartView,QuoteView } from "../../database/cart";
 import type { OwnOrder,CheckoutOperation } from "../../database/checkout";
-const origin="http://127.0.0.1:4400",sku="300000000000000000000001",lastSku="300000000000000000000002",third="300000000000000000000003",evidence="docs/09-development/evidence/p09-15";
+const origin="http://127.0.0.1:4400",sku="300000000000000000000001",lastSku="300000000000000000000002",third="300000000000000000000003",evidence=process.env.MODEVA_CANCELLATION_EVIDENCE??"docs/09-development/evidence/p09-15";
 const headers={Origin:origin,"X-Modeva-Intent":"web","Content-Type":"application/json"},pickup={fulfillmentMode:"pickup",address:null,method:"online_mock"},delivery={fulfillmentMode:"delivery",address:{recipient:{name:"Khách mô phỏng",phone:"0900000000",email:null},addressText:"Địa chỉ mô phỏng"},method:"cod"};
 const accounts=new Map<string,APIRequestContext>();
 function credential(role:string){return JSON.parse(fs.readFileSync(".credentials/p09-15.e2e.json","utf8")).accounts.find((c:{role:string})=>c.role===role);}

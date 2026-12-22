@@ -12,7 +12,7 @@
     "dev": "next dev --hostname 127.0.0.1",
     "build": "next build",
     "start": "next start --hostname 127.0.0.1",
-    "lint": "eslint src database tests next.config.ts playwright.config.ts playwright.accounts.config.ts playwright.stock.config.ts playwright.inventory.config.ts playwright.cart.config.ts playwright.checkout.config.ts playwright.payments.config.ts playwright.orders.config.ts playwright.fulfillment.config.ts playwright.delivery.config.ts playwright.disputes.config.ts playwright.cod.config.ts playwright.completion.config.ts playwright.cancellations.config.ts vitest.config.ts",
+    "lint": "eslint src database tests next.config.ts playwright.config.ts playwright.accounts.config.ts playwright.stock.config.ts playwright.inventory.config.ts playwright.cart.config.ts playwright.checkout.config.ts playwright.payments.config.ts playwright.orders.config.ts playwright.fulfillment.config.ts playwright.delivery.config.ts playwright.disputes.config.ts playwright.cod.config.ts playwright.completion.config.ts playwright.cancellations.config.ts playwright.aftersales.config.ts vitest.config.ts",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run --project unit",
     "test:integration": "vitest run --project integration",
@@ -81,7 +81,12 @@
     "cancellations:source": "tsx database/cancellation-source.ts",
     "test:cancellations": "playwright test --config playwright.cancellations.config.ts",
     "verify:cancellations": "node scripts/cancellations-validation.mjs",
-    "verify:cancellations-evidence": "node scripts/cancellations-validation.mjs --check"
+    "verify:cancellations-evidence": "node scripts/cancellations-validation.mjs --check",
+    "aftersales:bootstrap": "tsx database/bootstrap-aftersales.ts",
+    "aftersales:source": "tsx database/aftersales-source.ts",
+    "test:aftersales": "playwright test --config playwright.aftersales.config.ts",
+    "verify:aftersales": "node scripts/aftersales-validation.mjs",
+    "verify:aftersales-evidence": "node scripts/aftersales-validation.mjs --check"
   },
   "dependencies": {
     "argon2": "0.45.3",

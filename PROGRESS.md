@@ -2,7 +2,7 @@
 
 ## P09-16 đang triển khai — 2026-12-22
 
-Backend đã qua59 unit/lint/typecheck,262 full Mongo trước2 case bổ sung và26 P16 targeted Passed. Có request trả, physical receipt/inspection Q-H, Manager eligibility riêng, T09/T10/T11, commercial reduce theo snapshot, request/proposal/independent approval/live C−Rf−P và original refund execution/source/posting recovery. [ADR201](docs/09-development/ADR-016-SOURCED-RETURNS-REFUNDS.md)/[guide202](docs/09-development/AFTERSALES_GUIDE.md) ghi nguồn, preconditions, roles và boundaries. Production build đã sửa vòng phụ thuộc đọc trạng thái; UI/browser, CI cuối và tài liệu chốt đang tiếp tục, chưa báo toàn bộ P16 hoàn thành.
+Backend đã qua59 unit/lint/typecheck,262 full Mongo trước2 case bổ sung và26 P16 targeted Passed. Có request trả, physical receipt/inspection Q-H, Manager eligibility riêng, T09/T10/T11, commercial reduce theo snapshot, request/proposal/independent approval/live C−Rf−P và original refund execution/source/posting recovery. [ADR201](docs/09-development/ADR-016-SOURCED-RETURNS-REFUNDS.md)/[guide202](docs/09-development/AFTERSALES_GUIDE.md) ghi nguồn, preconditions, roles và boundaries. Production build đã sửa vòng phụ thuộc đọc trạng thái; Backend đã push5a9a1ca.12 browser P16 đã Passed sau sửa aria-label select và recovery intent khi state đã đổi; đang rà ảnh/runner/CI cuối và tài liệu chốt, chưa báo toàn bộ P16 hoàn thành.
 
 ## Lịch sử đến P09-15
 
