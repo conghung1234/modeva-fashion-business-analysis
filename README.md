@@ -1,12 +1,16 @@
 # MODEVA — Fashion & Everyday
 
+Choose **Men/Women** for matching recommendations; the featured collection and both hero portraits stay unchanged. Added 100 products: 45 menswear, 45 womenswear and 10 original connected unisex costume onesies, including superhero, dinosaur and cockroach designs. [Guide](docs/10-demo-data/COLLECTIONS_GUIDE.md).
+
 The right hero portrait now shows an AI model in a light-blue dress, straw hat and black sunglasses. The left portrait remains byte-for-byte and visually unchanged. [Image source and prompt](docs/10-demo-data/hero-summer-dress.json).
 
-**Catalogue and account demo ready:** 60 products, 8 categories, 238 SKUs, 50 fictional customers and 5 staff. Sourced AI garment images retain their colours and the selected MODEVA identity. A separately owned local database supports repeatable seeding; credentials stay private. [Guide](docs/10-demo-data/SHOWCASE_GUIDE.md) · [Image credits and prompts](docs/10-demo-data/ASSET_CREDITS.md).
+**Catalogue and account demo ready:** 160 products, 11 categories, 638 SKUs, 50 fictional customers and 5 staff. Sourced AI garment images retain their colours and the selected MODEVA identity. A separately owned local database supports repeatable seeding; credentials stay private. [Guide](docs/10-demo-data/SHOWCASE_GUIDE.md) · [Image credits and prompts](docs/10-demo-data/ASSET_CREDITS.md).
 
-**Current validation: 74 unit / 272 Mongo / 162 browser Passed** on [exact-source CI](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/51007866018) (`add3b44`); [receipt](docs/09-development/evidence/hero-dress/validation.json), 324 source hashes / 95 runtime screenshots. Later docs/evidence preserve validated sources.
+**Current validation: 75 unit / 273 Mongo / 164 browser Passed** on [exact-source CI](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/51013208499) (`cbcd096`); [receipt](docs/09-development/evidence/collections/validation.json), 342 source hashes / 101 runtime screenshots. Later docs/evidence preserve validated sources.
 
-![MODEVA storefront — updated hero](docs/09-development/evidence/hero-dress/foundation/home-1440.png)
+![MODEVA collection recommendations — actual runtime](docs/09-development/evidence/collections/showcase/men-1440.png)
+
+[Women](docs/09-development/evidence/collections/showcase/women-1440.png) · [Ten costume onesies](docs/09-development/evidence/collections/showcase/onesies-1440.png) · [Storefront](docs/09-development/evidence/collections/foundation/home-1440.png)
 
 [Tiếng Việt](README.vi.md) · [Portfolio case study](docs/09-development/PORTFOLIO_CASE_STUDY.md) · [Brand implementation](docs/09-development/BRAND_REFRESH.md)
 
@@ -15,7 +19,7 @@ The right hero portrait now shows an AI model in a light-blue dress, straw hat a
 A fashion commerce and store operations portfolio built with Next.js, TypeScript and MongoDB. The selected white-and-blue identity applies across storefront, accounts, shopping and operational workspaces. Garments retain their original colours. This is a simulated learning project, not a live merchant.
 
 
-[Mobile](docs/09-development/evidence/hero-dress/foundation/home-390.png) · [Operations](docs/09-development/evidence/hero-dress/accounts/workspace-1440.png) · [Selected design reference](designs/brand/interface-selected.png)
+[Mobile](docs/09-development/evidence/collections/foundation/home-390.png) · [Operations](docs/09-development/evidence/collections/accounts/workspace-1440.png) · [Selected design reference](designs/brand/interface-selected.png)
 
 ## Implemented scope
 

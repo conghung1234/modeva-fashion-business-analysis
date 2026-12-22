@@ -1,3 +1,5 @@
+> Kết quả cuối: **75 unit / 273 Mongo / 164 browser Passed**, [CI đúng source](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/51013208499), [receipt](../09-development/evidence/collections/validation.json); 342 source hashes/101ảnh, freshness kiểm riêng. Self-review không là UAT độc lập.
+
 # Review bộ sưu tập Nam/Nữ và đồ liền thân
 
 | Thuộc tính | Giá trị |

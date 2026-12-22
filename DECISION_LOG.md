@@ -1,3 +1,8 @@
+## DEC-151 — Bộ sưu tập Nam/Nữ, gợi ý riêng và100 mẫu bổ sung
+
+Nguồn: yêu cầu trực tiếp. Dùng categories/categoryIds hiện có để curated Nam/Nữ; không thêm hoặc suy giới tính người dùng. 45nam/45nữ/10onesie unisex; gợi ý không để10unisex chiếm hết, đọc tiếp cursor tới đủ8mẫu riêng, unisex có khu riêng và vẫn thuộc cả hai trang toàn bộ. Featured/hero và60mẫu cũ không sửa. Seed IDs mới/503docs/ownership/preflight bảo toàn dữ liệu và tài khoản, không backfillstock/tiền. 12atlas3×3 có nguồn; mỗi bộ đặc biệt phải là áo nối liền hai ống quần, không bộ rời. [Guide206](docs/10-demo-data/COLLECTIONS_GUIDE.md) · [Review059](docs/project-control/REVIEW_COLLECTIONS.md).
+
+
 ## DEC-150 — Thay riêng ảnh hero phải, bảo toàn nguồn ảnh trái
 
 Yêu cầu trực tiếp từ screenshot: thay áo đen bằng một nhân vật mặc đầm, đội nón, đeo kính đen; hình trái giữ nguyên. Tạo ảnh AI riêng thay vì sửa atlas chung vì atlas đang phục vụ hình trái và ảnh sản phẩm. Dùng Next Image chỉ tại ô phải, alt tiếng Việt đúng nội dung, fit/crop trong khung có sẵn; không đổi shared renderer, CSS, product media hoặc DB. [Prompt/hash và hash ảnh trái](docs/10-demo-data/hero-summer-dress.json). Giữ lịch sử evidence showcase, release ảnh mới có thư mục hero-dress riêng.

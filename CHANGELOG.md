@@ -1,3 +1,8 @@
+## Bộ sưu tập Nam/Nữ và10 bộ liền thân độc lạ — 22/12/2026
+
+100 sản phẩm mới với ảnh AI riêng, tổng160/638SKU/11category. Gợi ý8mẫu tương ứng lựa chọn;10unisex có khu riêng và cả hai trang collection. Gợi ý nổi bật/haihero giữ nguyên. Seed thêm503document giữ accounts/dữ liệu cũ, không stock/money/order. 12atlas3×3 có prompt/hash/credits. Kiểm bàn phím/4width, APIpagination/variant/ownership/upgrade; full **75 unit / 273 Mongo / 164 browser Passed**, [CI](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/51013208499), 342 hashes/101ảnh. [Guide](docs/10-demo-data/COLLECTIONS_GUIDE.md), [review](docs/project-control/REVIEW_COLLECTIONS.md).
+
+
 ## Ảnh hero người mẫu mặc đầm — 22/12/2026
 
 Chỉ thay ô bên phải bằng ảnh AI đầm xanh nhạt/nón cói/kính đen. File ảnh và renderer bên trái giữ nguyên, catalogue áo thun không đổi. Ảnh riêng dùng Next Image trong khung hiện có; crop giữ nón/mặt/dáng đầm ở desktop/mobile. Prompt/hash trong manifest và ASSET_CREDITS. Local check 74 unit và kiểm ảnh/reflow 4 chiều rộng Passed; full CI **74 unit / 272 Mongo / 162 browser**, [đúng source](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/51007866018), 324 source hashes / 95 ảnh. Không thay nghiệp vụ hoặc dữ liệu DB.

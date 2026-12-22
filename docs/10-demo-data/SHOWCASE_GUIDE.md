@@ -1,3 +1,5 @@
+> Cập nhật hiện hành: catalogue đã mở rộng lên160 mẫu/638SKU/11danh mục, giữ50khách/5staff. [Nam/Nữ và10 bộ liền thân](COLLECTIONS_GUIDE.md), [credits/prompt](ASSET_CREDITS.md). Các số60/238/8 bên dưới mô tả dữ liệu nền trước mở rộng; lệnh seed/verify/dev vẫn dùng chung. Kết quả kiểm thử mới tại PROGRESS.
+
 # Dữ liệu demo — catalogue và tài khoản
 
 | Thuộc tính | Giá trị |

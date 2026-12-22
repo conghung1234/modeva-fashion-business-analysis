@@ -1,25 +1,23 @@
 # Tiến độ MODEVA
 
-Hero bên phải đã đổi sang người mẫu mặc đầm xanh nhạt, đội nón cói và đeo kính đen theo yêu cầu. Hình bên trái giữ nguyên byte và cách hiển thị. [Ảnh và prompt gốc](docs/10-demo-data/hero-summer-dress.json).
+**Đã thêm lựa chọn Nam/Nữ và 100 mẫu mới:** 45 mẫu nam, 45 mẫu nữ, 10 bộ unisex áo nối liền quần. Tổng catalogue demo hiện có **160 sản phẩm / 638 SKU / 11 danh mục**, vẫn 50 khách giả lập và 5 staff. Mục Gợi ý nổi bật và hai hình hero giữ nguyên; khu gợi ý mới cùng lối vào collection ở trang catalogue là phần bổ sung.
 
-**Hoàn thành phần đầu dữ liệu demo theo prompt chính:** 60 sản phẩm, 8 danh mục, 238 SKU, 50 khách hàng giả lập và 5 nhân viên. DB showcase riêng; dữ liệu được đọc qua API/Mongo thật, không thay bằng mảng sản phẩm trên UI. Giữ nhận diện trắng–xanh, logo đã chọn và màu nguyên bản của quần áo.
+## Hành vi và nguồn
 
-## Phạm vi và an toàn dữ liệu
+Nam/Nữ là lựa chọn bộ sưu tập, không là giới tính bắt buộc của hồ sơ. Các nhóm curated dùng categories/categoryIds có sẵn, public catalogue lọc categoryId và cursor hiện hành; không suy từ tên/màu, không thêm field/endpoint/quyền. Khu gợi ý hiển thị 8 mẫu riêng của từng nhóm; bộ unisex nằm ở khu độc lạ riêng và xuất hiện trong cả hai trang xem toàn bộ. Thiếu dữ liệu và lỗi tải có trạng thái riêng, không quay về danh sách tất cả khi chưa có category.
 
-Hai mẫu/6 SKU nền giữ nguyên; thêm 58 mẫu × 4 SKU và 6 danh mục. 8 atlas AI có prompt/kích thước/SHA256 và credits, 58 ô dùng, 6 ô chưa dùng. Mỗi ảnh đại diện có màu SKU tương ứng; màu thứ hai chưa có ảnh riêng được ghi rõ. Bộ chọn media quản trị giữ đúng ảnh hiện tại.
+10 bộ liền thân: Siêu nhân Sao Băng, Khủng long Rừng Xanh, Gián Phi Hành, Phi hành gia Mặt Trăng, Rồng Lửa, Cá mập Đại Dương, Ong Mật, Gấu Trúc, Cánh Cụt và Robot Tương Lai. 12 atlas AI mới/100 ô sử dụng, prompt/hash/kích thước và review lưu rõ; 8 ô dự phòng không cộng thành sản phẩm. Màu ảnh có SKU tương ứng, màu thứ hai chưa có ảnh riêng được ghi rõ. Hai ảnh hero và atlas cũ giữ nguyên.
 
-`pnpm showcase:seed` tạo namespace localhost riêng có ownership sourceRef và receipt private. Chạy lặp giữ nguyên password/hash/lock/quyền/hồ sơ/catalogue/store; catalogue bị chỉnh thì báo xung đột, không ghi đè. Không sửa `.env.local` hoặc DB đang dùng. Credential `.test` ngẫu nhiên chỉ lưu tại `.credentials/showcase.json`, đã kiểm ignored; không đưa lên GitHub/artifact. Mở demo bằng `pnpm showcase:dev` tại cổng 4700.
+Seed thực đã thêm 503 document vào DB showcase đang dùng: 3 category +100 product +400 SKU. ID ổn định, ownership guard/preflight BSON giữ dữ liệu cũ; không reset users/password/lock/grants. 60 mẫu cũ không bị ép phân loại lại. Không sửa `.env.local`, không ghi stock/đơn/tiền/khuyến mãi. Availability thiếu nguồn vẫn unknown. Credential private/ignored, không lên GitHub. `pnpm showcase:dev` mở tại cổng 4700.
 
-**Chưa hoàn tất toàn bộ dữ liệu demo:** phần này không seed đơn, tồn kho, tiền hay khuyến mãi. Availability vẫn unknown khi chưa có nguồn. 300 đơn/6 tháng, 10 khuyến mãi, luồng nhập/xuất/hủy/trả và các tình huống hết/sắp hết/review thuộc phần tiếp nối; phải đi qua producer nghiệp vụ và đối soát, không cấy số báo cáo giả.
+## Kiểm chứng cuối
 
-## Kiểm chứng bản cuối
+Full `pnpm verify:aftersales` trên Ubuntu/Chromium: **75 unit / 273 Mongo / 164 browser Passed**, lint/typecheck/build/peers/audit; [CI đúng source `cbcd096`](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/51013208499), [runtime receipt](docs/09-development/evidence/collections/validation.json), [CI receipt](docs/09-development/evidence/collections/ci.json). 342 source hashes / 101 ảnh runtime. `pnpm verify:aftersales-evidence` kiểm freshness riêng; commit tài liệu/bằng chứng không đổi nguồn đã kiểm.
 
-Full `pnpm verify:aftersales` bao gồm reporting và showcase trên Ubuntu/Chromium: **74 unit / 272 Mongo / 162 browser Passed**, lint/typecheck/build/peers/audit. [CI đúng source `add3b44`](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/51007866018) · [CI receipt](docs/09-development/evidence/hero-dress/ci.json) · [runtime receipt](docs/09-development/evidence/hero-dress/validation.json): 324 source hashes / 95 ảnh runtime. `pnpm verify:aftersales-evidence` kiểm freshness riêng; commit tài liệu/bằng chứng không đổi nguồn đã kiểm.
+Local: check (75 unit), build, 5 Mongo showcase và 6 browser showcase Passed. Mongo quan sát nâng từ 60, giữ toàn bộ bản ghi cũ/accounts rồi thêm 503; lặp không sinh trùng, chỉnh catalogue báo no-overwrite. Browser đi 50+50+50+10, lọc đúng Nam/Nữ, giữ hrefs nổi bật và src hero, 10 bộ đủ 4 SKU, tương tác Space và reflow 320/390/768/1440. Link bỏ qua nội dung giữ Tab/Enter và chỉ hiện khi focus, tránh vẽ lạc trong capture dài. Kết quả local không cộng lặp vào CI. Seed thực và verify đạt 160/11/638/50/5. Kiểm link/tài liệu và hai contract generator tách khỏi runtime, không phải UAT.
 
-Local lần đổi ảnh: check 74 unit và kiểm hero ở 320/390/768/1440 Passed; byte ảnh trái khớp Git blob trước thay đổi. Local của phần dữ liệu demo trước đó: check 74 unit, build, 4 Mongo showcase và 4 browser showcase Passed. Browser kiểm pagination 50+10, 8 danh mục, 4 biến thể/mẫu, đăng nhập 5 staff và customer mới, report authority, media editor và reflow 320/390/768/1440. Seed thực + seed lặp + verify đạt 60/8/238/50/5; lần lặp inserted=0 và `.env.local` không đổi. Không cộng lặp các run local vào tổng CI. Hai contract generator --check và document/link checks là kiểm tài liệu riêng, không phải runtime/UAT.
+Code/ảnh/seed/UI/tests đã push trong `cbcd096`; commit cuối chỉ docs/evidence xem Git log. Model vẫn 6 vai trò/24 collection/368 field, 99 business +2 health so với 112 API/120 AC còn partial. Đặc tả mở rộng mới không phải xác nhận đủ 120 AC cũ.
 
-Các phần đã push: `153da1f` dữ liệu/ownership/ảnh/tests; `0176c1f` browser/media editor/CI/guide; `add3b44` đổi riêng ảnh hero bên phải; nhóm cuối docs/evidence xem Git log. Model vẫn 6 vai trò/24 collection/368 field, 99 business route-method +2 health so với thiết kế 112 API/120 AC còn partial. Không đồng nhất việc chuyển sang dữ liệu demo với hoàn thành toàn bộ chức năng của prompt.
+**Bước tiếp trong prompt chính vẫn là dữ liệu giao dịch:** 300 đơn/6 tháng, 10 khuyến mãi, kho–tiền–hủy–trả/reviews/hết-sắp-hết có nguồn và đối soát. Phần này chưa seed các luồng đó. Reporting 10 công thức đã có, thiếu exchange/history/incoming vẫn null/incomplete. Full exchange/amendments/POS/social/production adapters/UAT/load/restore/deploy còn backlog; dữ liệu và ảnh là mô phỏng, không KPI/ROI hoặc business sign-off.
 
-Báo cáo đã có 10 công thức, quyền Manager, kỳ [start,end), UTC/offset/asOf và nguồn phân trang; missing exchange/history/incoming giữ null/incomplete. Các phần còn thiếu gồm full exchange, general amendments, POS/social, production bank/carrier, full UAT/load/restore/deploy. Không tuyên bố KPI/ROI hoặc nghiệm thu kinh doanh thực.
-
-[Hướng dẫn demo](docs/10-demo-data/SHOWCASE_GUIDE.md) · [Credits/prompt ảnh](docs/10-demo-data/ASSET_CREDITS.md) · [Review](docs/project-control/REVIEW_SHOWCASE.md) · [Bước tiếp](NEXT_STEPS.md).
+[Hướng dẫn lựa chọn](docs/10-demo-data/COLLECTIONS_GUIDE.md) · [Nguồn ảnh và prompt](docs/10-demo-data/ASSET_CREDITS.md) · [Review](docs/project-control/REVIEW_COLLECTIONS.md) · [Bước tiếp](NEXT_STEPS.md).

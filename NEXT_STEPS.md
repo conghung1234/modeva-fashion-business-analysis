@@ -1,6 +1,6 @@
 # Điểm tiếp tục
 
-Theo prompt chính và yêu cầu mới nhất, đang ở dữ liệu demo. Phần đầu đã có 60 sản phẩm, 8 danh mục, 238 SKU, 50 khách hàng và 5 nhân viên; CI/receipt ở [PROGRESS](PROGRESS.md). [Hướng dẫn chạy](docs/10-demo-data/SHOWCASE_GUIDE.md). Không làm lại phần lõi trả/hoàn đã xong.
+Theo prompt chính và yêu cầu mới nhất, đang ở dữ liệu demo. Phần catalogue đã mở rộng lên 160 sản phẩm, 11 danh mục, 638 SKU, 50 khách hàng và 5 nhân viên; CI/receipt ở [PROGRESS](PROGRESS.md). [Hướng dẫn chạy](docs/10-demo-data/SHOWCASE_GUIDE.md). Nam/Nữ và 10 bộ liền thân đã hoàn thành theo yêu cầu bổ sung. Không làm lại phần lõi trả/hoàn đã xong.
 
 Bước tiếp theo là phần giao dịch của dữ liệu demo (phần hai WP-10): 300 đơn trải trong 6 tháng giả lập, 10 khuyến mãi, nhập/xuất, hủy/trả/hoàn, reviews và tình huống sắp hết/hết hàng theo prompt chính. Trước seed phải chốt ma trận phân bố/mốc thời gian/expected totals và nguồn cho từng luồng, rà producer/policy/delegation hiện có. Tạo qua nghiệp vụ thật, không trực tiếp cấy trạng thái Completed, balances, money hoặc recognition để lấp dashboard. Thiếu producer cho review/khuyến mãi/đổi hàng thì ghi rõ và hoàn thiện hợp đồng/triển khai cần thiết trước, không gán đã đạt.
 
