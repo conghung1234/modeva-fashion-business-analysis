@@ -12,7 +12,7 @@
     "dev": "next dev --hostname 127.0.0.1",
     "build": "next build",
     "start": "next start --hostname 127.0.0.1",
-    "lint": "eslint src database tests next.config.ts playwright.config.ts playwright.accounts.config.ts playwright.stock.config.ts playwright.inventory.config.ts playwright.cart.config.ts playwright.checkout.config.ts playwright.payments.config.ts playwright.orders.config.ts playwright.fulfillment.config.ts playwright.delivery.config.ts vitest.config.ts",
+    "lint": "eslint src database tests next.config.ts playwright.config.ts playwright.accounts.config.ts playwright.stock.config.ts playwright.inventory.config.ts playwright.cart.config.ts playwright.checkout.config.ts playwright.payments.config.ts playwright.orders.config.ts playwright.fulfillment.config.ts playwright.delivery.config.ts playwright.disputes.config.ts vitest.config.ts",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run --project unit",
     "test:integration": "vitest run --project integration",
@@ -63,7 +63,11 @@
     "delivery:bootstrap": "tsx database/bootstrap-delivery.ts",
     "test:delivery": "playwright test --config playwright.delivery.config.ts",
     "verify:delivery": "node scripts/delivery-validation.mjs",
-    "verify:delivery-evidence": "node scripts/delivery-validation.mjs --check"
+    "verify:delivery-evidence": "node scripts/delivery-validation.mjs --check",
+    "disputes:bootstrap": "tsx database/bootstrap-disputes.ts",
+    "test:disputes": "playwright test --config playwright.disputes.config.ts",
+    "verify:disputes": "node scripts/disputes-validation.mjs",
+    "verify:disputes-evidence": "node scripts/disputes-validation.mjs --check"
   },
   "dependencies": {
     "argon2": "0.45.3",
