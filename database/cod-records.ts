@@ -1,0 +1,53 @@
+import { createHash } from "node:crypto";
+import { Long,ObjectId,type Db,type Document,type ClientSession,type MongoClient } from "mongodb";
+import { z } from "zod";
+import { record,fence,audit } from "./account-policy";
+import { storeId } from "./common";
+import { parseInput,requireCondition } from "./account-input";
+import { objectId } from "./account-service";
+import { codPolicy,codPolicyKey } from "./cod-policy";
+import { handoffProof } from "./delivery";
+export const codSource="SIM-P09-13:source",codAction="SIM-P09-13:cod-action",codObligation="SIM-P09-13:obligation";
+export const codTx={readConcern:{level:"snapshot" as const},writeConcern:{w:"majority" as const}};
+export const money=z.string().regex(/^(0|[1-9][0-9]{0,18})$/).refine(v=>/^(0|[1-9][0-9]{0,18})$/.test(v)&&BigInt(v)<=9223372036854775807n);
+const ref=z.string().regex(/^[A-Za-z0-9:_-]{1,120}$/);
+export const codSourceInput=z.strictObject({paymentId:z.string().regex(/^[a-f0-9]{24}$/),sourceReceiptRef:ref,economicRef:ref,kind:z.enum(["cod_collected","cod_settled"]),grossVnd:money.nullable(),feeVnd:money.nullable(),netVnd:money.nullable(),occurredAt:z.iso.datetime().nullable()});
+export type CodSourceInput=z.infer<typeof codSourceInput>;
+export function codAmounts(v:Pick<CodSourceInput,"kind"|"grossVnd"|"feeVnd"|"netVnd"|"occurredAt">){
+ const complete=v.grossVnd!==null&&v.feeVnd!==null&&v.netVnd!==null;
+ if(complete){requireCondition(BigInt(v.grossVnd!)>0n&&BigInt(v.feeVnd!)+BigInt(v.netVnd!)===BigInt(v.grossVnd!),409,"SOURCE_CONFLICT");if(v.kind==="cod_collected")requireCondition(v.feeVnd==="0"&&v.netVnd===v.grossVnd,409,"SOURCE_CONFLICT");}
+ return complete&&v.occurredAt!==null;
+}
+export const codEconomicKey=(paymentId:string,kind:string,economicRef:string)=>`SIM-COD:${paymentId}:${kind}:${createHash("sha256").update(economicRef).digest("hex")}`;
+export function codOperation(o:Document){return{id:o._id.toHexString() as string,version:o.version.toString() as string,kind:o.kind as string,state:o.state as string,resultType:"payment",resultId:o.resultRef.slice(8) as string,nextAction:o.nextAction as string};}
+export function codRegistry(source:string,id:ObjectId,p:Document,action:string,key:string,snapshot:unknown,actor:ObjectId|null,state="requested"){return{...record(source,actor,id),scopeKey:`cod:${p._id}:${action}`,kind:"reconcile",intentKey:key,inputSnapshot:JSON.stringify(snapshot),orderId:p.orderId,returnCaseId:null,state,assignedTo:null,nextAction:"Giữ nguồn gốc và tra cùng thao tác; chưa tự xác nhận cửa hàng nhận COD.",approval:null,evidenceRefs:["SIM-COM-06"],handoffAssessment:"after_handoff",stopResult:"not_applicable",reconcileLines:[],resultRef:`payment:${p._id}`};}
+// Installing the policy activates new COD obligations; it never backfills or grants actions on GET.
+export async function createCodObligation(db:Db,order:Document,origin:Document,s:ClientSession,explicit=false){
+ const store=await db.collection("storeConfig").findOne({_id:storeId},{session:s});if(!explicit&&(order.fulfillmentMode!=="delivery"||!store?.policyBindings.some((b:Document)=>b.policyKey===codPolicyKey)))return null;
+ await codPolicy(db,s);const saved=JSON.parse(origin.inputSnapshot),rev=order.revisions.find((r:Document)=>r.revision.equals(order.currentRevision));
+ requireCondition(order.sourceRef==="SIM-P09-07:order"&&order.channel==="web"&&order.fulfillmentMode==="delivery"&&saved.action==="checkout"&&saved.method==="cod"&&origin.orderId.equals(order._id)&&rev?.pricing.consentRef&&order.currentRevision.equals(Long.ONE),409,"COD_NOT_ALLOWED");
+ const old=await db.collection("payments").find({orderId:order._id},{session:s}).toArray();if(old.length){requireCondition(old.length===1&&old[0].sourceRef===codObligation&&old[0].requestedVnd.equals(rev.pricing.payableVnd),409,"COVERAGE_REQUIRED");return old[0];}
+ requireCondition(BigInt(rev.pricing.payableVnd.toString())>0n,409,"COD_NOT_ALLOWED");const id=new ObjectId(),operationId=new ObjectId(),p={...record(codObligation,order.ownerUserId,id),orderId:order._id,method:"cod",requestedVnd:rev.pricing.payableVnd,sourceState:"pending",internalState:"pending",captureConfirmedVnd:Long.ZERO,refundConfirmedVnd:Long.ZERO,refundPendingVnd:Long.ZERO,cashTenderedVnd:null,cashChangeVnd:null,operationId,coverage:"incomplete"};
+ await db.collection("payments").insertOne(p,{session:s});await db.collection("operations").insertOne({...codRegistry(codObligation,operationId,p,"obligation",`obligation-${order._id}`,{version:1,action:"obligation",orderRevision:order.currentRevision.toString(),checkoutOperationId:origin._id.toHexString(),requestedVnd:p.requestedVnd.toString()},null,"succeeded"),kind:"capture",nextAction:"Đã lập nghĩa vụ COD theo consent. Chưa có nguồn thu khách hoặc cửa hàng nhận tiền."},{session:s});await audit(db,"cod.create_obligation","payment",id.toHexString(),null,s,operationId);return p;
+}
+export async function prepareCodObligation(client:MongoClient,db:Db,orderId:string){return client.withSession(s=>s.withTransaction(async()=>{await fence(db,s);const o=await db.collection("orders").findOne({_id:objectId(orderId)},{session:s}),origin=o&&await db.collection("operations").findOne({orderId:o._id,kind:"checkout",sourceRef:"SIM-P09-07:checkout",state:"succeeded"},{session:s});requireCondition(o&&origin,404,"NOT_FOUND");const p=(await createCodObligation(db,o,origin,s,true))!;return{paymentId:p._id.toHexString(),operationId:p.operationId.toHexString(),createdMoney:false};},codTx));}
+// A registered unpaid liability is allowed before issue; an actual/unknown collection still blocks it.
+export async function codBeforeHandoff(db:Db,o:Document,s:ClientSession){
+ const ps=await db.collection("payments").find({orderId:o._id},{session:s}).toArray(),intents=await db.collection("operations").find({orderId:o._id,kind:"capture"},{session:s}).toArray();if(!ps.length){requireCondition(!intents.length,409,"MONEY_REVIEW_REQUIRED");return;}
+ await codPolicy(db,s);const p=ps[0],origin=intents[0],v=origin&&JSON.parse(origin.inputSnapshot),rev=o.revisions.find((r:Document)=>r.revision.equals(o.currentRevision));requireCondition(ps.length===1&&intents.length===1&&p.sourceRef===codObligation&&p.method==="cod"&&p.sourceState==="pending"&&p.internalState==="pending"&&p.coverage==="incomplete"&&p.captureConfirmedVnd.equals(Long.ZERO)&&p.refundConfirmedVnd.equals(Long.ZERO)&&p.refundPendingVnd.equals(Long.ZERO)&&p.requestedVnd.equals(rev.pricing.payableVnd)&&origin.sourceRef===codObligation&&origin.state==="succeeded"&&origin._id.equals(p.operationId)&&v.action==="obligation"&&v.orderRevision===o.currentRevision.toString()&&v.checkoutOperationId===rev.operationId.toHexString()&&v.requestedVnd===p.requestedVnd.toString()&&!await db.collection("moneyEvents").findOne({paymentId:p._id},{session:s}),409,"MONEY_REVIEW_REQUIRED");
+}
+export async function codPhysicalProof(db:Db,p:Document,s:ClientSession){
+ const o=await db.collection("orders").findOne({_id:p.orderId,sourceRef:"SIM-P09-07:order"},{session:s}),intent=await db.collection("operations").findOne({orderId:p.orderId,sourceRef:"SIM-P09-10:fulfillment",kind:"handoff",state:"succeeded","handoffAssessment":"after_handoff"},{session:s});requireCondition(o&&intent,409,"HANDOFF_SOURCE_REQUIRED");return{order:o,shipment:await handoffProof(db,o,intent,s)};
+}
+export async function registerCodSource(client:MongoClient,db:Db,raw:unknown){const input=parseInput(codSourceInput,raw);return client.withSession(s=>s.withTransaction(async()=>{
+ await fence(db,s);await codPolicy(db,s);const p=await db.collection("payments").findOne({_id:objectId(input.paymentId),sourceRef:codObligation,method:"cod"},{session:s});requireCondition(p,404,"NOT_FOUND");const physical=await codPhysicalProof(db,p,s),complete=codAmounts(input);
+ if(input.occurredAt)requireCondition(new Date(input.occurredAt)>=physical.shipment.handoffAt&&new Date(input.occurredAt)<=new Date(),409,"SOURCE_TIME_CONFLICT");
+ const scopeKey=`cod-source:${input.sourceReceiptRef}`,old=await db.collection("operations").findOne({sourceRef:codSource,scopeKey,kind:"reconcile"},{session:s});if(old){requireCondition(old.inputSnapshot===JSON.stringify(input),409,"SOURCE_CONFLICT");return{sourceId:old._id.toHexString(),sourceReceiptRef:input.sourceReceiptRef,state:old.state};}
+ const aliases=await db.collection("operations").find({sourceRef:codSource,orderId:p.orderId,resultRef:`payment:${p._id}`},{session:s}).toArray();for(const a of aliases){const v=JSON.parse(a.inputSnapshot);if(v.economicRef===input.economicRef&&v.kind===input.kind){const fillsUnknown=!codAmounts(v)&&complete&&["grossVnd","feeVnd","netVnd","occurredAt"].every(k=>v[k]===null||v[k]===input[k as keyof typeof input]);requireCondition(fillsUnknown||JSON.stringify({...v,sourceReceiptRef:input.sourceReceiptRef})===JSON.stringify(input),409,"SOURCE_CONFLICT");}}
+ const op={...codRegistry(codSource,new ObjectId(),p,"source",input.sourceReceiptRef,input,null,complete?"succeeded":"unknown"),scopeKey,occurredAt:input.occurredAt?new Date(input.occurredAt):null,evidenceRefs:[input.sourceReceiptRef]};await db.collection("operations").insertOne(op,{session:s});await audit(db,"cod.register_independent_source","payment",p._id.toHexString(),null,s,op._id);return{sourceId:op._id.toHexString(),sourceReceiptRef:input.sourceReceiptRef,state:op.state};
+ },codTx));}
+export async function trustedCodSource(db:Db,p:Document,receipt:Document,s?:ClientSession){
+ const origin=await db.collection("operations").findOne({_id:receipt.operationId,sourceRef:codSource,kind:"reconcile",orderId:p.orderId,resultRef:`payment:${p._id}`},{session:s});requireCondition(origin,409,"COVERAGE_REQUIRED");const v=parseInput(codSourceInput,JSON.parse(origin.inputSnapshot)),complete=codAmounts(v),expectedKey=codEconomicKey(p._id.toHexString(),v.kind,v.economicRef);
+ requireCondition(v.paymentId===p._id.toHexString()&&receipt.paymentId.equals(p._id)&&receipt.sourceRef==="SIM-P09-13:receipt"&&receipt.recordType==="source_receipt"&&receipt.economicKey===expectedKey&&receipt.effectType===v.kind&&receipt.source.sourceSystem==="SIM-COD-CARRIER"&&receipt.source.eventRef===v.sourceReceiptRef&&receipt.source.sourcePayload===origin.inputSnapshot&&receipt.amountVnd.toString()===((v.kind==="cod_collected"?v.grossVnd:v.netVnd)??"0"),409,"COVERAGE_REQUIRED");
+ requireCondition(origin.state===(complete?"succeeded":"unknown")&&receipt.sourceResult===(complete?"confirmed":"unknown")&&receipt.refundId===null&&receipt.basedOnEventId===null&&receipt.source.eventType===v.kind&&receipt.source.effectRef===v.economicRef&&receipt.direction==="memo"&&(receipt.occurredAt?.toISOString()??null)===v.occurredAt,409,"COVERAGE_REQUIRED");return v;
+}

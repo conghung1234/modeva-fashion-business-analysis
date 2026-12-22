@@ -67,7 +67,9 @@
     "disputes:bootstrap": "tsx database/bootstrap-disputes.ts",
     "test:disputes": "playwright test --config playwright.disputes.config.ts",
     "verify:disputes": "node scripts/disputes-validation.mjs",
-    "verify:disputes-evidence": "node scripts/disputes-validation.mjs --check"
+    "verify:disputes-evidence": "node scripts/disputes-validation.mjs --check",
+    "cod:bootstrap": "tsx database/bootstrap-cod.ts",
+    "cod:source": "tsx database/register-cod-source.ts"
   },
   "dependencies": {
     "argon2": "0.45.3",

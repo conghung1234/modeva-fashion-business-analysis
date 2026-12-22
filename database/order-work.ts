@@ -1,3 +1,4 @@
+import { codBeforeHandoff } from "./cod-records";
 import { listDisputeWork } from "./dispute-work";
 import { fulfillmentScope } from "./fulfillment-policy";
 import { createHmac } from "node:crypto";
@@ -46,7 +47,7 @@ export async function stageGuards(db:Db,a:Staff,d:Document,s:ClientSession,actio
   if(meta.method==="online_mock"){
     requireCondition(await orderPaymentSummary(db,d,s)==="confirmed",409,"MONEY_REVIEW_REQUIRED");const ps=await db.collection("payments").find({orderId:d._id},{session:s}).toArray();
     for(const p of ps){const op=await db.collection("operations").findOne({_id:p.operationId,orderId:d._id,kind:"capture",sourceRef:"SIM-P09-08:capture"},{session:s});const saved=op&&JSON.parse(op.inputSnapshot),v=await paymentView(db,p,s);requireCondition(p.method==="online_mock"&&saved?.orderRevision===d.currentRevision.toString()&&saved.paymentId===p._id.toHexString()&&saved.requestedVnd===revision.pricing.payableVnd.toString()&&((v.status==="confirmed"&&op!.state==="succeeded")||(v.status==="failed"&&op!.state==="rejected")),409,"MONEY_REVIEW_REQUIRED");}
-  }else requireCondition(d.fulfillmentMode==="delivery"&&revision.address?.recipient.phone&&!await db.collection("payments").findOne({orderId:d._id},{session:s})&&!await db.collection("operations").findOne({kind:"capture",orderId:d._id},{session:s}),409,"MONEY_REVIEW_REQUIRED");
+  }else{requireCondition(d.fulfillmentMode==="delivery"&&revision.address?.recipient.phone,409,"MONEY_REVIEW_REQUIRED");await codBeforeHandoff(db,d,s);}
   const expected=action==="confirm"?["Pending"]:action==="process"?["Pending","Confirmed"]:["Pending","Confirmed","Processing"];requireCondition(d.stageEvents.length===expected.length&&d.stageEvents.every((e:Document,i:number)=>e.state===expected[i]&&e.occurredAt&&e.sourceRef),409,"COVERAGE_REQUIRED");
   if(action!=="confirm"){const e=d.stageEvents[1],op=await db.collection("operations").findOne({_id:e.operationId,orderId:d._id,kind:"edit_order",sourceRef:"SIM-P09-09:order-work",state:"succeeded"},{session:s});requireCondition(op&&JSON.parse(op.inputSnapshot).action==="confirm"&&e.policyId.equals(orderWorkPolicyId)&&d.stagePolicyId.equals(orderWorkPolicyId),409,"COVERAGE_REQUIRED");}
   if(action==="fulfill"){const e=d.stageEvents[2],op=await db.collection("operations").findOne({_id:e.operationId,orderId:d._id,kind:"edit_order",sourceRef:"SIM-P09-09:order-work",state:"succeeded"},{session:s});requireCondition(op&&JSON.parse(op.inputSnapshot).action==="process"&&e.policyId.equals(orderWorkPolicyId),409,"COVERAGE_REQUIRED");}

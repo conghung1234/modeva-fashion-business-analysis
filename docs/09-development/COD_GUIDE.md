@@ -1,0 +1,64 @@
+# Hướng dẫn P09-13 — Thu và đối soát COD có nguồn
+
+| Thuộc tính | Giá trị |
+|---|---|
+| Document ID | DOC-SPEC-196 |
+| Trạng thái | Nghiệp vụ, nguồn và tiền mô phỏng; chưa production |
+
+Đọc [ADR195](ADR-013-SOURCED-COD.md), [hợp đồng](IMPLEMENTATION_CONTRACT.md) và [OpenAPI](../06-system-design/api/openapi.yaml). API097 ghi annotation từ nguồn độc lập,098 ghi sổ receipt,111 đọc đối soát theo mốc;062 lookup và071 own payment thêm mode COD. Không mở endpoint tạo trusted source cho browser.
+
+## Cài local và cấp quyền riêng
+
+Chạy `pnpm db:up`, các bootstrap trước theo guide tương ứng, rồi:
+
+```powershell
+pnpm cod:bootstrap
+```
+
+Chỉ cài policy/binding, không grants/order/source/tiền/reset. Sau cài, checkout mới delivery/COD tự tạo pending obligation cùng consent. Order trước đó chưa có payment: `pnpm cod:bootstrap --order <orderId>` để chuẩn bị từng nghĩa vụ từ checkout gốc; in paymentId/operationId, không thu tiền. Không chạy seed/reset để thêm demo.
+
+Dùng version hiện hành của đúng verified Manager/Sales, key và lý do riêng:
+
+```powershell
+pnpm cod:bootstrap --delegate manager@modeva.test --version <currentVersion> --key SIM-COD-MANAGER-001 --reason "SIM operator delegation for COD"
+pnpm cod:bootstrap --delegate sales@modeva.test --version <currentVersion> --key SIM-COD-SALES-001 --reason "SIM assigned COD delegation"
+```
+
+Đăng nhập lại sau grant; session cũ invalid. CLI mặc định cấp hai purpose COD và reconcile cho đúng grant, không cấp domain cho Sales. Không dùng số version ví dụ hoặc bootstrap làm merchant approval. Admin không business bypass. Root demo không được tự cấp C chỉ để chụp ảnh; test fixtures riêng có delegation rõ.
+
+## Nhập statement độc lập
+
+Cần đơn web delivery/COD đã bàn giao vật lý theo P09-10, đúng issue proof. T04 giao đến khách không đồng nghĩa đã thu COD; nguồn tiền có thể đến khi vẫn Shipping. Tra paymentId từ dữ liệu scoped/owned hoặc kết quả CLI backfill; không lấy orderId thay paymentId.
+
+```powershell
+pnpm cod:source --payment <paymentId> --ref SIM-COLLECT-001 --economic SIM-COLLECT-EFFECT-001 --kind cod_collected --gross <consentedGross> --fee 0 --net <consentedGross> --at <actualSourceUtcTime>
+pnpm cod:source --payment <paymentId> --ref SIM-SETTLE-001 --economic SIM-SETTLE-EFFECT-001 --kind cod_settled --gross <settledGross> --fee <actualFee> --net <actualNet> --at <actualSourceUtcTime>
+```
+
+Các giá trị phải từ fixture/chứng từ độc lập; không lấy giờ nhập làm giờ nguồn. Gross−fee=net; collection fee0/net=gross. `--gross unknown --fee unknown --net unknown --at unknown` giữ nguồn thiếu. Bổ sung bằng ref mới cùng economic identity chỉ được điền phần null còn thiếu, giữ lịch sử. Nguồn confirmed cùng identity khác payload bị409; hai khoản thật phải có economic identity khác dù amount bằng nhau. Đây là adapter offline mô phỏng, không xác nhận giao dịch ngân hàng/carrier thật.
+
+## Luồng giao diện
+
+1. Nhân viên có delegation vào `/van-hanh` → **Thu & đối soát COD** → `/van-hanh/cod/{paymentId}`. Queue chỉ phạm vi hiện hành, không contact/raw statement.
+2. Rà nghĩa vụ, chứng từ độc lập, ba mốc và checkbox xác nhận. Chọn nguồn, **Ghi chứng từ COD**. Chỉ receipt, chưa posting; fields phải khớp nguồn đã nhập.
+3. Chọn receipt, **Đối soát chứng từ đã chọn**. Thu khách ghi C/gross memo; settlement ghi cash-in net, giữ fee thành phần. Có thể xử lý theo các đợt thật, không lấy amount để gộp khoản.
+4. Owner thấy public PaymentOwnView/nguồn thu và nextAction; không thấy private ledger/phí/authority. Nguồn mới hoặc lệch vẫn review, không yêu cầu khách trả lần nữa theo timeout.
+5. Giao hàng/recognition/hoàn tất/hoàn tiền vẫn quy trình riêng. Hồ sơ phản ánh P09-12 không bị kết luận COD ghi đè.
+
+## Contract, errors và phục hồi
+
+| API | Input và effect |
+|---|---|
+|097 POST /ops/cod-evidence | Exact CodEvidence(paymentId/sourceReceiptRef/gross/fee/net/occurredAt/reason); source match + receipt/audit/projections atomic, không posting |
+|098 POST /ops/money-reconciliations | Exact paymentId/sourceEventIds/reason; actual receipt/current proof/current permission, one posting per effect |
+|111 GET /ops/money-reconciliations/{operationId} | asOf bắt buộc, limit/cursor; canonical source lines/null/coverage; không mutate |
+|062 GET /commerce/operations/{id} | Reauthorize purpose command gốc; không trả inputSnapshot/raw source |
+|066 GET /payments/{paymentId} | Own COD allowlist sau proof đơn; staff dùng scoped workspace/111 |
+
+097/098 có Idempotency-Key, Origin/X-Modeva-Intent và strict JSON/query; không If-Match theo contract hiện hành. Input thêm confirmed/actor/state/economicRef bị422, nguồn giả/khác khoản hoặc lệch dữ liệu409, thiếu quyền403, assignment khác404. Source thiếu giờ/amount có thể ghi annotation needs_review200; không đồng nghĩa đủ ghi sổ. Mất ACK transaction trả unknown202 với operationId gốc; same-key/input replay sau current auth, changed input409.
+
+Hint `modeva.cod.pending.v1:{paymentId}` chỉ version/payment/binding/key/action/input máy: receipt refs/IDs và số tiền bất biến, reason dùng template trong app. Không free text/PII/source credential. Persist trước POST; network/unknown/401/403/404 giữ hint, reload **Tra lại cùng thao tác COD**; không đổi key khi chưa rõ. Storage lỗi chưa dispatch; context khác/corrupt hint khóa dispatch. Known no-effect source/input error cho tải/rà lại trước intent mới. CLI source confirmed và receipt đã ghi không bị rollback khi một command đối soát sau thất bại.
+
+`asOf` dùng recordedAt của nguồn/posting, không occurredAt thay recordedAt; nguồn nhận sau cutoff không xuất hiện. Cursor khác actor/authVersion/purpose/operation/cutoff bị từ chối. Coverage incomplete/unknown không biến thành known0. Dòng alias được canonical theo economic identity; không cộng source receipt + posting hoặc collection + settlement thành hai lần cash-in.
+
+Kết quả local/CI sẽ chốt theo lượt thực chạy; tài liệu và design gate không thay runtime/QA/UAT acceptance. Chưa production bank/carrier, cash/POS, online/refund reconciliation, report modes, Completed/recognition, cancellation/refund, full UAT/load/restore/deploy. Giữ schema, prompt gốc và evidence lịch sử.

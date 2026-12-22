@@ -1,0 +1,8 @@
+import { codAmounts } from "../../database/cod-records";
+import { codEvidenceInput,codReconcileInput } from "../../database/cod-work";
+import { describe,it,expect } from "vitest";
+describe("COD source contract",()=>{
+ it("requires independent amounts to balance and keeps the fee as a component of net",()=>{expect(codAmounts({kind:"cod_settled",grossVnd:"350000",feeVnd:"25000",netVnd:"325000",occurredAt:"2026-12-22T00:00:00Z"})).toBe(true);expect(()=>codAmounts({kind:"cod_settled",grossVnd:"350000",feeVnd:"25000",netVnd:"350000",occurredAt:null})).toThrow();expect(()=>codAmounts({kind:"cod_collected",grossVnd:"350000",feeVnd:"25000",netVnd:"325000",occurredAt:null})).toThrow();});
+ it("does not turn missing amounts or timestamps into a known zero",()=>{expect(codAmounts({kind:"cod_settled",grossVnd:null,feeVnd:null,netVnd:null,occurredAt:null})).toBe(false);expect(codAmounts({kind:"cod_collected",grossVnd:"350000",feeVnd:"0",netVnd:"350000",occurredAt:null})).toBe(false);});
+ it("rejects client authority, duplicate receipts, unsafe money and uncontracted fields",()=>{const v={paymentId:"a".repeat(24),sourceReceiptRef:"SIM-REF",grossVnd:"350000",feeVnd:"25000",netVnd:"325000",occurredAt:null,reason:"SIM review"};expect(codEvidenceInput.safeParse(v).success).toBe(true);for(const extra of[{confirmed:true},{actorId:"a".repeat(24)},{economicRef:"caller"},{state:"posted"},{grossVnd:"9223372036854775808"},{grossVnd:"1.5"}])expect(codEvidenceInput.safeParse({...v,...extra}).success).toBe(false);expect(codReconcileInput.safeParse({paymentId:v.paymentId,sourceEventIds:[v.paymentId,v.paymentId],reason:"SIM"}).success).toBe(false);});
+});

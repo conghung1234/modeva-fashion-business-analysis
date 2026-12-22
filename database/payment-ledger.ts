@@ -1,6 +1,8 @@
+import { codPaymentView } from "./cod-ledger";
 import { Long,type Db,type Document,type ClientSession } from "mongodb";
 export type PaymentOwnView={id:string;version:string;orderId:string;method:"online_mock"|"cash"|"cod";requestedVnd:string;status:"pending"|"confirmed"|"failed"|"unknown"|"reconciliation_required";capturedVnd:string|null;refundedVnd:string|null;refundPending:boolean;nextAction:string};
 export async function paymentView(db:Db,p:Document,s?:ClientSession):Promise<PaymentOwnView>{
+  if(p.method==="cod")return codPaymentView(db,p,s);
   const events=await db.collection("moneyEvents").find({paymentId:p._id},{session:s}).toArray(),posts=events.filter(e=>e.recordType==="posting");
   const valid=posts.every(e=>e.effectType==="capture"&&e.direction==="in"&&e.sourceResult==="confirmed"&&events.some(r=>r._id.equals(e.basedOnEventId)&&r.recordType==="source_receipt"&&r.sourceResult==="confirmed"&&r.economicKey===e.economicKey&&r.amountVnd.equals(e.amountVnd)&&r.operationId.equals(p.operationId)))&&events.filter(e=>e.recordType==="source_receipt"&&e.sourceResult==="confirmed").every(e=>posts.some(r=>r.economicKey===e.economicKey&&r.amountVnd.equals(e.amountVnd)));
   const failedSource=events.some(e=>e.recordType==="source_receipt"&&e.sourceResult==="failed"&&e.operationId.equals(p.operationId))&&!events.some(e=>e.sourceResult==="confirmed");
@@ -12,6 +14,7 @@ export async function paymentView(db:Db,p:Document,s?:ClientSession):Promise<Pay
 export async function orderPaymentSummary(db:Db,order:Document,s?:ClientSession){
   const ps=await db.collection("payments").find({orderId:order._id},{session:s}).toArray();const intents=await db.collection("operations").find({orderId:order._id,kind:"capture"},{session:s}).toArray();if(intents.some(o=>!ps.some(p=>p.operationId.equals(o._id))))return"unknown" as const;if(!ps.length)return"not_confirmed" as const;
   const views:PaymentOwnView[]=[];for(const p of ps)views.push(await paymentView(db,p,s));const rev=order.revisions.find((r:Document)=>r.revision.equals(order.currentRevision));
+  if(views.length===1&&views[0].method==="cod")return views[0].status==="confirmed"?"confirmed" as const:views[0].status==="pending"?"not_confirmed" as const:"unknown" as const;
   if(!rev||views.some(v=>!["confirmed","failed"].includes(v.status)))return"unknown" as const;
   const sum=views.reduce((n,v)=>n+BigInt(v.capturedVnd!),0n);return sum===BigInt(rev.pricing.payableVnd.toString())?"confirmed" as const:sum===0n?"not_confirmed" as const:"unknown" as const;
 }
