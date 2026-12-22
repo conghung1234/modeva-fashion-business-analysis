@@ -1,6 +1,6 @@
 # MODEVA — Fashion & Everyday
 
-**Đang thực hiện Phase 11 QA:** [13 đầu ra](docs/11-testing/TEST_PLAN.md), [137 test case](docs/11-testing/TEST_CASES.md), [coverage/RTM thực thi](docs/11-testing/TEST_COVERAGE_MATRIX.md) và [Simulated UAT](docs/11-testing/UAT_SCENARIOS.md). 127 binding thực thi,10 blocker có nguồn; đang chốt kết quả mới từng test. Lệnh: `pnpm verify:qa`, `pnpm verify:qa-evidence`.
+**QA Phase 11:** [13 đầu ra](docs/11-testing/TEST_PLAN.md), [137 test case](docs/11-testing/TEST_CASES.md): **127 Passed /10 Blocked**; Simulated UAT12/13 đạt, native exchange còn Blocked. [CI đúng source](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/51047314349) (`db40b70`): **88 unit /280 integration /164 Playwright Passed**,367hashes/103ảnh. [Tổng kết và giới hạn](docs/11-testing/TEST_SUMMARY_REPORT.md). Lệnh `pnpm verify:qa`/`verify:qa-evidence`; chỉ xác nhận phạm vi web mô phỏng đã triển khai, chưa full business/production acceptance.
 
 **Bộ dữ liệu giao dịch Phase10:** 300 đơn có nguồn trong6 tháng giả lập,10 khuyến mãi,638 số dư kho đã đối soát,12 khoản hoàn đã ghi sổ,56 đánh giá fixture gắn đơn mua và6 ví dụ trả/hoàn rồi mua thay thế riêng. Giữ giao diện MODEVA hiện hành. [Cách chạy, công thức và giới hạn](docs/10-demo-data/TRANSACTION_DATA_SPEC.md) · [Manifest mô phỏng thực tế](docs/10-demo-data/evidence/manifest.json).
 
@@ -73,6 +73,6 @@ Chạy `pnpm demo:seed`, `pnpm demo:verify`, `pnpm build`, rồi `pnpm demo:dev`
 
 ## Phần tiếp theo
 
-Tiếp Phase11 Testing & Quality Assurance: chiến lược/kế hoạch, ít nhất100 test case có truy vết, kết quả thực thi/defect/coverage và Simulated UAT. Review là fixture dữ liệu; core review API và native full exchange vẫn deferred. Báo cáo10 công thức giữ coverage thiếu cho exchange/lịch sử/incoming. Amendments, POS/social, nguồn production, load/restore/deploy còn backlog. [Kế hoạch tiếp tục](NEXT_STEPS.md).
+Tiếp Phase12 Change Management: tối thiểu3 Change Requests mô phỏng, phân tích tác động và triển khai/kiểm thử ít nhất1CR, giữ trước/sau cùng truy vết. Review là fixture dữ liệu; core review API và native full exchange vẫn deferred. Báo cáo10 công thức giữ coverage thiếu cho exchange/lịch sử/incoming. Amendments, POS/social, nguồn production, load/restore/deploy còn backlog. [Kế hoạch tiếp tục](NEXT_STEPS.md).
 
 Bản nhận diện trước đó: **59 unit / 265 Mongo / 154 browser Passed**, lint/typecheck/build/peers/audit trên [CI Ubuntu/Chromium đúng mã nguồn](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/50989553093) (`7a3d716`). [Receipt runtime](docs/09-development/evidence/brand-refresh/validation.json): 292 source hashes / 89 ảnh thực. [CI receipt](docs/09-development/evidence/brand-refresh/ci.json). Commit tài liệu/bằng chứng sau đó không đổi mã nguồn đã kiểm.

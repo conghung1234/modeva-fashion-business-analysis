@@ -1,6 +1,6 @@
 # MODEVA — Fashion & Everyday
 
-**Phase 11 QA in progress:** [13 deliverables](docs/11-testing/TEST_PLAN.md), [137 reviewed cases](docs/11-testing/TEST_CASES.md), [requirement/AC runtime coverage](docs/11-testing/TEST_COVERAGE_MATRIX.md) and [Simulated UAT](docs/11-testing/UAT_SCENARIOS.md). 127 executable bindings and 10 explicit scope blockers; fresh per-test results are being validated. Run `pnpm verify:qa` and `pnpm verify:qa-evidence`.
+**Phase 11 QA:** [13 deliverables](docs/11-testing/TEST_PLAN.md), [137 reviewed cases](docs/11-testing/TEST_CASES.md): **127 Passed / 10 Blocked**, with 12/13 Simulated UAT journeys Passed and native exchange Blocked. [Exact-source CI](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/51047314349) (`db40b70`): **88 unit / 280 integration / 164 Playwright Passed**, 367 source hashes / 103 runtime screenshots. [Summary and scope limits](docs/11-testing/TEST_SUMMARY_REPORT.md). Run `pnpm verify:qa` and `pnpm verify:qa-evidence`; this verifies the implemented simulated web scope, not full business/production acceptance.
 
 **Phase 10 transaction dataset:** 300 sourced orders over six simulated months, 10 promotions, 638 reconciled stock balances, 12 posted refunds, 56 purchase-linked review fixtures and 6 return/refund plus separate replacement-purchase examples. Existing MODEVA design stays in place. [Setup, formulas and boundaries](docs/10-demo-data/TRANSACTION_DATA_SPEC.md) · [Actual simulated manifest](docs/10-demo-data/evidence/manifest.json).
 
@@ -53,6 +53,6 @@ Run `pnpm demo:seed`, `pnpm demo:verify`, `pnpm build`, then `pnpm demo:dev`; op
 
 ## Next work
 
-Continue Phase11 Testing & Quality Assurance: test strategy/plan, at least100 meaningful traced cases, real execution/defect/coverage evidence and Simulated UAT. Dataset reviews are fixtures; the core review API and native full exchange remain deferred. Ten report definitions retain incomplete exchange/history/incoming coverage. Amendments, POS/social, production adapters, load/restore/deployment remain pending. See [next steps](NEXT_STEPS.md).
+Continue Phase12 Change Management: at least3 simulated change requests with impact analysis, then implement and test at least1 with before/after trace. Dataset reviews are fixtures; the core review API and native full exchange remain deferred. Ten report definitions retain incomplete exchange/history/incoming coverage. Amendments, POS/social, production adapters, load/restore/deployment remain pending. See [next steps](NEXT_STEPS.md).
 
 Previous identity release: **59 unit / 265 Mongo / 154 browser Passed**, lint/typecheck/build/peers/audit on [exact-source Ubuntu/Chromium CI](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/50989553093) (`7a3d716`). [Runtime receipt](docs/09-development/evidence/brand-refresh/validation.json): 292 source hashes and 89 actual screenshots. [CI receipt](docs/09-development/evidence/brand-refresh/ci.json). Subsequent documentation/evidence changes do not alter validated application sources.

@@ -1,0 +1,28 @@
+{
+  "result": "Passed",
+  "businessData": "Simulated",
+  "sourceCommit": "db40b70712460aca5d9ebab44c11da9338588215",
+  "runId": 51047314349,
+  "jobId": 157610262410,
+  "url": "https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/51047314349",
+  "artifactId": 17543281207,
+  "artifactUrl": "https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/51047314349/artifacts/17543281207",
+  "archiveSha256": "57e9089d06315b3788de60b9c860cc867fb681aba92f21afb883ea8d0bb97ada",
+  "validationSha256": "91ec052fdacab9b85c47f3019836f2b4aba6e6e9b85384a2717a9befbff32035",
+  "qaExecutionSha256": "33becfb1d9375e67a8add42355008a4762c85bc47c44d39c9c67d8d0bf29e03b",
+  "unitTests": 88,
+  "integrationTests": 280,
+  "playwrightTests": 164,
+  "qaCases": 137,
+  "qaCasesPassed": 127,
+  "qaCasesBlocked": 10,
+  "simulatedUat": {
+    "Passed": 12,
+    "Failed": 0,
+    "Blocked": 1,
+    "Not Run": 0
+  },
+  "sources": 367,
+  "screenshots": 103,
+  "note": "Exact-source CI evidence; later documentation/evidence preserves application/QA definition sources. Local full run was interrupted, not claimed Passed. Scope blockers are not passed tests or business/production acceptance."
+}

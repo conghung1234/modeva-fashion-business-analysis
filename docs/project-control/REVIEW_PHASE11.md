@@ -21,3 +21,6 @@
 | Đợt chạy bị ngắt nhưng receipt pass cũ còn | running/interrupted/failure markers; qa:check từ chối latest incomplete run | Không công bố Passed nếu batch hoặc publication chưa xong |
 
 Kết quả full/CI và source chính xác ghi tại [PROGRESS](../../PROGRESS.md), [Execution](../11-testing/TEST_EXECUTION_REPORT.md) và [Summary](../11-testing/TEST_SUMMARY_REPORT.md). Không lấy kiểm tài liệu hoặc unit kiểm adapter làm bằng chứng đạt các chức năng core chưa triển khai.
+
+
+Chốt runtime: CI source `db40b70` [Success](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/51047314349),88unit/280integration/164Playwright;127TC Passed/10Blocked,12SimulatedUAT Passed/1Blocked.367hashes/103ảnh, archiveSHA256 và `verify:qa-evidence` Passed sau lấy artifact. Localfull dừng khiCIđãđủxanh, không nhận localfullPassed. Commit chốt chỉ docs/evidence, nguồn QA/application/case definitions giữ nguyên.

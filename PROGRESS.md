@@ -1,10 +1,16 @@
-# Phase11 — hồ sơ kiểm thử và QA đang thực thi
+# Phase11 — QA trong phạm vi web đã triển khai
 
-Đã thiết kế13 đầu ra QA (DOC209–221) tại [docs/11-testing](docs/11-testing/TEST_PLAN.md):137 TC có đủ trường,127 binding duy nhất tới test thực và10 Blocked có nguồn;13 hành trình **Simulated UAT**, coverage80 requirement/120AC với giới hạn supporting examples. Không nhân số case theo role/viewport/300order và không suy full AC từ tên FR. [Test cases](docs/11-testing/TEST_CASES.md) · [Coverage/RTM runtime](docs/11-testing/TEST_COVERAGE_MATRIX.md).
+Đã chốt **13 đầu ra QA, 137 TC: 127 Passed / 10 Blocked / 0 Failed / 0 Not Run**. [Test cases và CSV](docs/11-testing/TEST_CASES.md) · [Execution](docs/11-testing/TEST_EXECUTION_REPORT.md) · [Summary](docs/11-testing/TEST_SUMMARY_REPORT.md) · [Coverage80 requirement/120AC](docs/11-testing/TEST_COVERAGE_MATRIX.md). Mỗi ca có steps/data/expected/actual/status/priority/severity/evidence và một binding được review; không nhân count theo role/viewport/300order hoặc blanket full-AC acceptance.
 
-Đã bổ sung2 integration case cho coupon hết hạn sau quote và snapshot giá sau checkout:23 checkout tests Passed. Thêm10 unit tests cho bộ đọc kết quả QA: loại report cũ/tương lai, binding mơ hồ, skip/todo/retry/expected-failure, giữ Blocked riêng; tổng88 unit cùng lint/typecheck Passed. Chưa ghi127TC làPassed khi chưa có batch full hiện hành.
+**CI đúng source `db40b70` Passed: 88 unit / 280 integration / 164 Playwright**, lint/typecheck/build/peers/audit. [CI](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/51047314349) · [Runtime](docs/09-development/evidence/phase11/validation.json) · [CI receipt](docs/09-development/evidence/phase11/ci.json) · [QA normalized evidence](docs/11-testing/evidence/execution.json). **367 source hashes / 103 ảnh**; archive SHA256 và `pnpm verify:qa-evidence` Passed sau import artifact CI. Commit chốt sau chỉ docs/evidence, không đổi nguồn đã kiểm.
 
-Đã tìm và sửa lỗi generator RTM lệch nhãn hiển thị với file đã lưu; --write/--check khớp trở lại, giữ41FR/103paths/39other/40US/120AC. Thêm runtime overlay thay vì sửa mọi baseline thành Passed. CI đổi sang `pnpm verify:qa`, lưu JSON theo từng test, báo cáo/ảnh trong release phase11; alias verify:aftersales dùng active QA, giữ evidence phase10 lịch sử. Mốc nguồn/CI và kết quả full đang chốt; chưa công bố production/full UAT/load/restore/native exchange/review/POS Passed.
+**Simulated UAT:12 Passed /1 Blocked**, tổng hợp từ testcase thật cùng batch, không independent business UAT/sign-off.10blocker: native exchange/hết size, POS-vs-web, amendments nhiều revision, review API, purchase/incoming, load, backup/restore, wishlist, promotion management đầy đủ, report history coverage. Web mô phỏng có conditional QA gate Passed; full scope/production vẫn No-Go.99business+2health/112API120AC còn partial.
+
+Đã sửa lỗi generator RTM lệch nhãn hiển thị khiến --check fail; giữ41FR/103designpaths/39other/40US/120AC và thêm runtime overlay. Hai integration case mới đạt: coupon hết hạn sau preview dù quote còn hạn; tăng catalogue price sau checkout không đổi snapshot/tổng đơn cũ.10 QA adapter unit chặn report cũ/tương lai, file/title/report mơ hồ, skipped/todo, failed hook, retry/expected-failure bị coi Passed. [Self-review061](docs/project-control/REVIEW_PHASE11.md); không gọi kiểm tài liệu là product tests.
+
+Local:88unit/lint/typecheck,23checkoutfocused và format adapters Passed. Lượt full local dừng sau khi CI đã đạt toàn bộ để tránh chờ chạy trùng; không nhận local full Passed. Đã lấy artifact đúng SHA, kiểm source/screenshot và generated documents trên Windows. DB/credentials demo, ảnh/hero/nổi bật/NamNữ/footer giữ nguyên. Lệnh hiện hành `verify:qa`/`verify:qa-evidence`; alias `verify:aftersales` đi tới active QA release, không ghi đè evidence Phase10.
+
+Bước prompt tiếp theo: **Phase12 — Change Management**, tối thiểu3 CR mô phỏng, phân tích tác động đầy đủ, chọn ít nhất1 CR triển khai/kiểm thử và lưu trước/sau. Deployment ở Phase13 sau đó theo gate và cấu hình thực tế. [NEXT_STEPS](NEXT_STEPS.md).
 
 ---
 

@@ -10,9 +10,9 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 
 | TC thiết kế | Có binding | Passed | Failed | Blocked | Not Run |
 |---|---|---|---|---|---|
-| 137 | 127 | 0 | 0 | 10 | 127 |
+| 137 | 127 | 127 | 0 | 10 | 0 |
 
-**Not Run** — đây là thiết kế kiểm thử; chưa có batch QA hiện hành. Không dùng kết quả Phase10 thay cho batch này.
+Nguồn thực thi: commit/base `db40b70712460aca5d9ebab44c11da9338588215`; [runtime](evidence/execution.json), [assertions chuẩn hóa](evidence/assertions.json), [receipt đầy đủ](../09-development/evidence/phase11/validation.json).
 
 <a id="tc-qa-001"></a>
 
@@ -27,11 +27,11 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 | Test Steps | 1. Chạy đầy đủ pnpm test:accounts; test có thể dùng trạng thái từ các ca trước trong cùng suite.<br>2. Mở trang tài khoản khi chưa đăng nhập<br>3. gửi đăng ký thiếu/sai Origin và payload thừa role |
 | Test Data | Guest; Origin khác site; JSON trùng field; role=Admin; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy. |
 | Expected Result | Redirect đăng nhập; HTTP401/403/400/422/415/413 theo loại lỗi; không cấp phiên/quyền |
-| Actual Result | This reviewed test was not found in a fresh executed report |
-| Status | Not Run |
+| Actual Result | Single expected passing Playwright attempt |
+| Status | Passed |
 | Priority / Severity | P1 / — |
 | Techniques | Negative Testing, Role-based Access Testing, Equivalence Partitioning |
-| Evidence | [source](../../tests/accounts-browser/accounts.spec.ts) · pnpm test:accounts · test-results/accounts-e2e.json · Not Run |
+| Evidence | [source](../../tests/accounts-browser/accounts.spec.ts) · pnpm test:accounts · test-results/accounts-e2e.json · [batch](evidence/execution.json) |
 
 <a id="tc-qa-002"></a>
 
@@ -46,11 +46,11 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 | Test Steps | 1. Chạy đầy đủ pnpm test:accounts; test có thể dùng trạng thái từ các ca trước trong cùng suite.<br>2. Điền form đăng ký và gửi<br>3. đăng ký lại email có sẵn<br>4. dùng Tab vào liên kết bỏ qua |
 | Test Data | Guest mới và email Customer có sẵn; mật khẩu giả lập sinh tại runtime; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy. |
 | Expected Result | Phản hồi accepted chung; không auto-login; không lộ email tồn tại; focus bàn phím dùng được |
-| Actual Result | This reviewed test was not found in a fresh executed report |
-| Status | Not Run |
+| Actual Result | Single expected passing Playwright attempt |
+| Status | Passed |
 | Priority / Severity | P1 / — |
 | Techniques | Positive Testing, Negative Testing |
-| Evidence | [source](../../tests/accounts-browser/accounts.spec.ts) · pnpm test:accounts · test-results/accounts-e2e.json · Not Run |
+| Evidence | [source](../../tests/accounts-browser/accounts.spec.ts) · pnpm test:accounts · test-results/accounts-e2e.json · [batch](evidence/execution.json) |
 
 <a id="tc-qa-003"></a>
 
@@ -65,11 +65,11 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 | Test Steps | 1. Chạy đầy đủ pnpm test:accounts; test có thể dùng trạng thái từ các ca trước trong cùng suite.<br>2. Đăng nhập qua UI<br>3. lưu hồ sơ và địa chỉ<br>4. tải lại rồi đăng xuất<br>5. gọi API bằng phiên cũ |
 | Test Data | Customer; phiên đã chụp; contact và địa chỉ mô phỏng; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy. |
 | Expected Result | Dữ liệu riêng được lưu; địa chỉ còn sau reload; phiên cũ trả401 sau logout |
-| Actual Result | This reviewed test was not found in a fresh executed report |
-| Status | Not Run |
+| Actual Result | Single expected passing Playwright attempt |
+| Status | Passed |
 | Priority / Severity | P1 / — |
 | Techniques | Positive Testing, State Transition Testing |
-| Evidence | [source](../../tests/accounts-browser/accounts.spec.ts) · pnpm test:accounts · test-results/accounts-e2e.json · Not Run |
+| Evidence | [source](../../tests/accounts-browser/accounts.spec.ts) · pnpm test:accounts · test-results/accounts-e2e.json · [batch](evidence/execution.json) |
 
 <a id="tc-qa-004"></a>
 
@@ -84,11 +84,11 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 | Test Steps | 1. Chạy đầy đủ pnpm test:accounts; test có thể dùng trạng thái từ các ca trước trong cùng suite.<br>2. Đăng nhập từng vai trò<br>3. gọi các route tài khoản/quản trị<br>4. so DTO |
 | Test Data | Admin, Manager, Sales, Warehouse, Customer và Guest; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy. |
 | Expected Result | Chỉ server scope được phép; Guest không có grant; không lộ field nội bộ |
-| Actual Result | This reviewed test was not found in a fresh executed report |
-| Status | Not Run |
+| Actual Result | Single expected passing Playwright attempt |
+| Status | Passed |
 | Priority / Severity | P1 / — |
 | Techniques | Role-based Access Testing, Equivalence Partitioning |
-| Evidence | [source](../../tests/accounts-browser/accounts.spec.ts) · pnpm test:accounts · test-results/accounts-e2e.json · Not Run |
+| Evidence | [source](../../tests/accounts-browser/accounts.spec.ts) · pnpm test:accounts · test-results/accounts-e2e.json · [batch](evidence/execution.json) |
 
 <a id="tc-qa-005"></a>
 
@@ -103,11 +103,11 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 | Test Steps | 1. Chạy đầy đủ pnpm test:accounts; test có thể dùng trạng thái từ các ca trước trong cùng suite.<br>2. Gửi lệnh profile thiếu/cũ version<br>3. replay cùng payload<br>4. đổi payload hoặc đối tượng |
 | Test Data | If-Match thiếu/cũ; cùng Idempotency-Key; địa chỉ sai; ID chủ khác; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy. |
 | Expected Result | Chặn precondition và input sai; replay không ghi lần hai; không đọc/sửa hồ sơ người khác |
-| Actual Result | This reviewed test was not found in a fresh executed report |
-| Status | Not Run |
+| Actual Result | Single expected passing Playwright attempt |
+| Status | Passed |
 | Priority / Severity | P1 / — |
 | Techniques | Negative Testing, Boundary Value Analysis |
-| Evidence | [source](../../tests/accounts-browser/accounts.spec.ts) · pnpm test:accounts · test-results/accounts-e2e.json · Not Run |
+| Evidence | [source](../../tests/accounts-browser/accounts.spec.ts) · pnpm test:accounts · test-results/accounts-e2e.json · [batch](evidence/execution.json) |
 
 <a id="tc-qa-006"></a>
 
@@ -122,11 +122,11 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 | Test Steps | 1. Chạy đầy đủ pnpm test:accounts; test có thể dùng trạng thái từ các ca trước trong cùng suite.<br>2. Đọc contact khi còn scope<br>3. chuyển phân công<br>4. thử đọc và replay bằng Sales cũ |
 | Test Data | Sales được phân công contact; reassignment sang người khác; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy. |
 | Expected Result | Chỉ contact được giao được thấy; mất quyền có hiệu lực ngay cả với replay |
-| Actual Result | This reviewed test was not found in a fresh executed report |
-| Status | Not Run |
+| Actual Result | Single expected passing Playwright attempt |
+| Status | Passed |
 | Priority / Severity | P1 / — |
 | Techniques | Role-based Access Testing, State Transition Testing |
-| Evidence | [source](../../tests/accounts-browser/accounts.spec.ts) · pnpm test:accounts · test-results/accounts-e2e.json · Not Run |
+| Evidence | [source](../../tests/accounts-browser/accounts.spec.ts) · pnpm test:accounts · test-results/accounts-e2e.json · [batch](evidence/execution.json) |
 
 <a id="tc-qa-007"></a>
 
@@ -141,11 +141,11 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 | Test Steps | 1. Chạy đầy đủ pnpm test:accounts; test có thể dùng trạng thái từ các ca trước trong cùng suite.<br>2. Tạo staff locked<br>3. yêu cầu activate khi thiếu identity<br>4. thử tự khóa Admin |
 | Test Data | Admin; staff mới locked chưa đủ identity; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy. |
 | Expected Result | Không activate thiếu căn cứ; không tự khóa; không tạo quyền nghiệp vụ mặc định |
-| Actual Result | This reviewed test was not found in a fresh executed report |
-| Status | Not Run |
+| Actual Result | Single expected passing Playwright attempt |
+| Status | Passed |
 | Priority / Severity | P1 / — |
 | Techniques | Negative Testing, State Transition Testing |
-| Evidence | [source](../../tests/accounts-browser/accounts.spec.ts) · pnpm test:accounts · test-results/accounts-e2e.json · Not Run |
+| Evidence | [source](../../tests/accounts-browser/accounts.spec.ts) · pnpm test:accounts · test-results/accounts-e2e.json · [batch](evidence/execution.json) |
 
 <a id="tc-qa-008"></a>
 
@@ -160,11 +160,11 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 | Test Steps | 1. Chạy đầy đủ pnpm test:accounts; test có thể dùng trạng thái từ các ca trước trong cùng suite.<br>2. Sửa role trong grant editor<br>3. gửi lại yêu cầu từ phiên cũ của đích |
 | Test Data | Admin và tài khoản đích có phiên đang mở; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy. |
 | Expected Result | Grant lưu đúng; phiên cũ bị thu hồi theo authVersion ngay |
-| Actual Result | This reviewed test was not found in a fresh executed report |
-| Status | Not Run |
+| Actual Result | Single expected passing Playwright attempt |
+| Status | Passed |
 | Priority / Severity | P1 / — |
 | Techniques | Role-based Access Testing, State Transition Testing |
-| Evidence | [source](../../tests/accounts-browser/accounts.spec.ts) · pnpm test:accounts · test-results/accounts-e2e.json · Not Run |
+| Evidence | [source](../../tests/accounts-browser/accounts.spec.ts) · pnpm test:accounts · test-results/accounts-e2e.json · [batch](evidence/execution.json) |
 
 <a id="tc-qa-009"></a>
 
@@ -179,11 +179,11 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 | Test Steps | 1. Chạy đầy đủ pnpm test:accounts; test có thể dùng trạng thái từ các ca trước trong cùng suite.<br>2. Gửi đủ lần đăng nhập sai<br>3. gửi thêm một lần vượt giới hạn |
 | Test Data | Email không tồn tại; bucket giới hạn đăng nhập; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy. |
 | Expected Result | HTTP429 và Retry-After; thông báo không tiết lộ tài khoản có tồn tại |
-| Actual Result | This reviewed test was not found in a fresh executed report |
-| Status | Not Run |
+| Actual Result | Single expected passing Playwright attempt |
+| Status | Passed |
 | Priority / Severity | P1 / — |
 | Techniques | Boundary Value Analysis, Negative Testing |
-| Evidence | [source](../../tests/accounts-browser/accounts.spec.ts) · pnpm test:accounts · test-results/accounts-e2e.json · Not Run |
+| Evidence | [source](../../tests/accounts-browser/accounts.spec.ts) · pnpm test:accounts · test-results/accounts-e2e.json · [batch](evidence/execution.json) |
 
 <a id="tc-qa-010"></a>
 
@@ -198,11 +198,11 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 | Test Steps | 1. Chạy đầy đủ pnpm test:accounts; test có thể dùng trạng thái từ các ca trước trong cùng suite.<br>2. Mở đăng nhập/hồ sơ/workspace<br>3. kiểm reflow và chụp ảnh |
 | Test Data | Các viewport320/390/768/1440; tài khoản fixture; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy. |
 | Expected Result | Không tràn trang; biểu mẫu đọc được; có ảnh runtime thực |
-| Actual Result | This reviewed test was not found in a fresh executed report |
-| Status | Not Run |
+| Actual Result | Single expected passing Playwright attempt |
+| Status | Passed |
 | Priority / Severity | P2 / — |
 | Techniques | Responsive / keyboard inspection, End-to-End Testing |
-| Evidence | [source](../../tests/accounts-browser/accounts.spec.ts) · pnpm test:accounts · test-results/accounts-e2e.json · Not Run |
+| Evidence | [source](../../tests/accounts-browser/accounts.spec.ts) · pnpm test:accounts · test-results/accounts-e2e.json · [batch](evidence/execution.json) |
 
 <a id="tc-qa-011"></a>
 
@@ -217,11 +217,11 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 | Test Steps | 1. Chạy đầy đủ pnpm test:accounts; test có thể dùng trạng thái từ các ca trước trong cùng suite.<br>2. Gọi danh sách với filter/cursor sai<br>3. đối chiếu fields bản public |
 | Test Data | Filter sai; cursor của query khác; public catalogue; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy. |
 | Expected Result | Từ chối query không hợp lệ; cursor gắn đúng filter; không lộ private fields |
-| Actual Result | This reviewed test was not found in a fresh executed report |
-| Status | Not Run |
+| Actual Result | Single expected passing Playwright attempt |
+| Status | Passed |
 | Priority / Severity | P1 / — |
 | Techniques | Negative Testing, Boundary Value Analysis, Equivalence Partitioning |
-| Evidence | [source](../../tests/accounts-browser/catalogue.spec.ts) · pnpm test:accounts · test-results/accounts-e2e.json · Not Run |
+| Evidence | [source](../../tests/accounts-browser/catalogue.spec.ts) · pnpm test:accounts · test-results/accounts-e2e.json · [batch](evidence/execution.json) |
 
 <a id="tc-qa-012"></a>
 
@@ -236,11 +236,11 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 | Test Steps | 1. Chạy đầy đủ pnpm test:accounts; test có thể dùng trạng thái từ các ca trước trong cùng suite.<br>2. Tìm kiếm qua UI<br>3. áp lọc<br>4. dùng từ khóa không có kết quả |
 | Test Data | Guest; từ khóa có/không khớp sản phẩm công bố; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy. |
 | Expected Result | URL giữ query; đúng sản phẩm; empty thật có hướng đổi tìm kiếm |
-| Actual Result | This reviewed test was not found in a fresh executed report |
-| Status | Not Run |
+| Actual Result | Single expected passing Playwright attempt |
+| Status | Passed |
 | Priority / Severity | P1 / — |
 | Techniques | Positive Testing, Negative Testing |
-| Evidence | [source](../../tests/accounts-browser/catalogue.spec.ts) · pnpm test:accounts · test-results/accounts-e2e.json · Not Run |
+| Evidence | [source](../../tests/accounts-browser/catalogue.spec.ts) · pnpm test:accounts · test-results/accounts-e2e.json · [batch](evidence/execution.json) |
 
 <a id="tc-qa-013"></a>
 
@@ -255,11 +255,11 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 | Test Steps | 1. Chạy đầy đủ pnpm test:accounts; test có thể dùng trạng thái từ các ca trước trong cùng suite.<br>2. Mở chi tiết<br>3. chọn tổ hợp thực và tổ hợp sai<br>4. kiểm lại availability |
 | Test Data | Product có SKU thực; tổ hợp không kinh doanh; tồn có nguồn; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy. |
 | Expected Result | Chỉ SKU thật được chọn; không bịa stock hoặc thay SKU gần giống |
-| Actual Result | This reviewed test was not found in a fresh executed report |
-| Status | Not Run |
+| Actual Result | Single expected passing Playwright attempt |
+| Status | Passed |
 | Priority / Severity | P1 / — |
 | Techniques | Positive Testing, Negative Testing |
-| Evidence | [source](../../tests/accounts-browser/catalogue.spec.ts) · pnpm test:accounts · test-results/accounts-e2e.json · Not Run |
+| Evidence | [source](../../tests/accounts-browser/catalogue.spec.ts) · pnpm test:accounts · test-results/accounts-e2e.json · [batch](evidence/execution.json) |
 
 <a id="tc-qa-014"></a>
 
@@ -274,11 +274,11 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 | Test Steps | 1. Chạy đầy đủ pnpm test:accounts; test có thể dùng trạng thái từ các ca trước trong cùng suite.<br>2. Gọi route catalogue theo từng role<br>3. kiểm field projection |
 | Test Data | Sáu vai trò; catalogue public và workspace; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy. |
 | Expected Result | Server áp đúng quyền đọc/ghi; không lấy việc ẩn nút làm quyền |
-| Actual Result | This reviewed test was not found in a fresh executed report |
-| Status | Not Run |
+| Actual Result | Single expected passing Playwright attempt |
+| Status | Passed |
 | Priority / Severity | P1 / — |
 | Techniques | Role-based Access Testing |
-| Evidence | [source](../../tests/accounts-browser/catalogue.spec.ts) · pnpm test:accounts · test-results/accounts-e2e.json · Not Run |
+| Evidence | [source](../../tests/accounts-browser/catalogue.spec.ts) · pnpm test:accounts · test-results/accounts-e2e.json · [batch](evidence/execution.json) |
 
 <a id="tc-qa-015"></a>
 
@@ -293,11 +293,11 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 | Test Steps | 1. Chạy đầy đủ pnpm test:accounts; test có thể dùng trạng thái từ các ca trước trong cùng suite.<br>2. Gửi lệnh catalogue sai header<br>3. replay đúng và đổi payload<br>4. tra operation |
 | Test Data | Origin sai; If-Match thiếu; key cũ với payload khác; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy. |
 | Expected Result | Chặn unsafe/precondition/conflict; operation lookup khôi phục đúng kết quả |
-| Actual Result | This reviewed test was not found in a fresh executed report |
-| Status | Not Run |
+| Actual Result | Single expected passing Playwright attempt |
+| Status | Passed |
 | Priority / Severity | P1 / — |
 | Techniques | Negative Testing, State Transition Testing |
-| Evidence | [source](../../tests/accounts-browser/catalogue.spec.ts) · pnpm test:accounts · test-results/accounts-e2e.json · Not Run |
+| Evidence | [source](../../tests/accounts-browser/catalogue.spec.ts) · pnpm test:accounts · test-results/accounts-e2e.json · [batch](evidence/execution.json) |
 
 <a id="tc-qa-016"></a>
 
@@ -312,11 +312,11 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 | Test Steps | 1. Chạy đầy đủ pnpm test:accounts; test có thể dùng trạng thái từ các ca trước trong cùng suite.<br>2. Manager tạo draft trong workspace<br>3. Warehouse gửi đề xuất |
 | Test Data | Manager và Warehouse; draft/proposal fixture; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy. |
 | Expected Result | Draft chưa public; proposal giữ chờ đúng quyền, không tự publish |
-| Actual Result | This reviewed test was not found in a fresh executed report |
-| Status | Not Run |
+| Actual Result | Single expected passing Playwright attempt |
+| Status | Passed |
 | Priority / Severity | P1 / — |
 | Techniques | Positive Testing, End-to-End Testing |
-| Evidence | [source](../../tests/accounts-browser/catalogue.spec.ts) · pnpm test:accounts · test-results/accounts-e2e.json · Not Run |
+| Evidence | [source](../../tests/accounts-browser/catalogue.spec.ts) · pnpm test:accounts · test-results/accounts-e2e.json · [batch](evidence/execution.json) |
 
 <a id="tc-qa-017"></a>
 
@@ -331,11 +331,11 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 | Test Steps | 1. Chạy đầy đủ pnpm test:accounts; test có thể dùng trạng thái từ các ca trước trong cùng suite.<br>2. Tạo SKU thật<br>3. gắn ảnh/bảng size<br>4. publish rồi archive qua UI |
 | Test Data | Manager; draft từ suite; media/size guide có nguồn; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy. |
 | Expected Result | Chỉ bản đủ điều kiện public; archive giữ lịch sử và không mất nguồn ảnh |
-| Actual Result | This reviewed test was not found in a fresh executed report |
-| Status | Not Run |
+| Actual Result | Single expected passing Playwright attempt |
+| Status | Passed |
 | Priority / Severity | P1 / — |
 | Techniques | Positive Testing, State Transition Testing |
-| Evidence | [source](../../tests/accounts-browser/catalogue.spec.ts) · pnpm test:accounts · test-results/accounts-e2e.json · Not Run |
+| Evidence | [source](../../tests/accounts-browser/catalogue.spec.ts) · pnpm test:accounts · test-results/accounts-e2e.json · [batch](evidence/execution.json) |
 
 <a id="tc-qa-018"></a>
 
@@ -350,11 +350,11 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 | Test Steps | 1. Chạy đầy đủ pnpm test:accounts; test có thể dùng trạng thái từ các ca trước trong cùng suite.<br>2. Mở ba bề mặt<br>3. kiểm width và chụp ảnh |
 | Test Data | Catalogue, detail và workspace; nhiều viewport; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy. |
 | Expected Result | Không overflow; bảng đo/ảnh/control đọc được trên mobile và desktop |
-| Actual Result | This reviewed test was not found in a fresh executed report |
-| Status | Not Run |
+| Actual Result | Single expected passing Playwright attempt |
+| Status | Passed |
 | Priority / Severity | P2 / — |
 | Techniques | Responsive / keyboard inspection, End-to-End Testing |
-| Evidence | [source](../../tests/accounts-browser/catalogue.spec.ts) · pnpm test:accounts · test-results/accounts-e2e.json · Not Run |
+| Evidence | [source](../../tests/accounts-browser/catalogue.spec.ts) · pnpm test:accounts · test-results/accounts-e2e.json · [batch](evidence/execution.json) |
 
 <a id="tc-qa-019"></a>
 
@@ -369,11 +369,11 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 | Test Steps | 1. Chạy đầy đủ pnpm test:accounts; test có thể dùng trạng thái từ các ca trước trong cùng suite.<br>2. Gọi report và drilldown với từng role |
 | Test Data | Guest và năm vai trò đăng nhập; summary và sources; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy. |
 | Expected Result | Chỉ Manager có report scope được xem; các vai trò khác401/403; private no-store |
-| Actual Result | This reviewed test was not found in a fresh executed report |
-| Status | Not Run |
+| Actual Result | Single expected passing Playwright attempt |
+| Status | Passed |
 | Priority / Severity | P1 / — |
 | Techniques | Role-based Access Testing |
-| Evidence | [source](../../tests/accounts-browser/reporting.spec.ts) · pnpm test:accounts · test-results/accounts-e2e.json · Not Run |
+| Evidence | [source](../../tests/accounts-browser/reporting.spec.ts) · pnpm test:accounts · test-results/accounts-e2e.json · [batch](evidence/execution.json) |
 
 <a id="tc-qa-020"></a>
 
@@ -388,11 +388,11 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 | Test Steps | 1. Chạy đầy đủ pnpm test:accounts; test có thể dùng trạng thái từ các ca trước trong cùng suite.<br>2. Gửi từng filter sai vào report/source endpoint |
 | Test Data | Query trùng/field lạ; cursor sai; asOf tương lai; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy. |
 | Expected Result | HTTP4xx có căn cứ; không tự bỏ filter hoặc nhận cờ quyền client |
-| Actual Result | This reviewed test was not found in a fresh executed report |
-| Status | Not Run |
+| Actual Result | Single expected passing Playwright attempt |
+| Status | Passed |
 | Priority / Severity | P1 / — |
 | Techniques | Negative Testing, Boundary Value Analysis |
-| Evidence | [source](../../tests/accounts-browser/reporting.spec.ts) · pnpm test:accounts · test-results/accounts-e2e.json · Not Run |
+| Evidence | [source](../../tests/accounts-browser/reporting.spec.ts) · pnpm test:accounts · test-results/accounts-e2e.json · [batch](evidence/execution.json) |
 
 <a id="tc-qa-021"></a>
 
@@ -407,11 +407,11 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 | Test Steps | 1. Chạy đầy đủ pnpm test:accounts; test có thể dùng trạng thái từ các ca trước trong cùng suite.<br>2. Gọi lần lượt RPT01..10<br>3. kiểm typed value và coverage |
 | Test Data | Mười metric; stockAt/campaignId khi bắt buộc; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy. |
 | Expected Result | Đúng loại dữ liệu; missing coverage giữ null/incomplete thay vì0 |
-| Actual Result | This reviewed test was not found in a fresh executed report |
-| Status | Not Run |
+| Actual Result | Single expected passing Playwright attempt |
+| Status | Passed |
 | Priority / Severity | P1 / — |
 | Techniques | Decision Table Testing, Negative Testing |
-| Evidence | [source](../../tests/accounts-browser/reporting.spec.ts) · pnpm test:accounts · test-results/accounts-e2e.json · Not Run |
+| Evidence | [source](../../tests/accounts-browser/reporting.spec.ts) · pnpm test:accounts · test-results/accounts-e2e.json · [batch](evidence/execution.json) |
 
 <a id="tc-qa-022"></a>
 
@@ -426,11 +426,11 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 | Test Steps | 1. Chạy đầy đủ pnpm test:accounts; test có thể dùng trạng thái từ các ca trước trong cùng suite.<br>2. Mở báo cáo và vùng truy nguyên<br>3. kiểm reflow<br>4. chụp390/1440 |
 | Test Data | Manager; viewport320/390/768/1440; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy. |
 | Expected Result | Giữ MODEVA; không tràn ngang; nguồn và bộ lọc đọc được |
-| Actual Result | This reviewed test was not found in a fresh executed report |
-| Status | Not Run |
+| Actual Result | Single expected passing Playwright attempt |
+| Status | Passed |
 | Priority / Severity | P2 / — |
 | Techniques | Responsive / keyboard inspection, End-to-End Testing |
-| Evidence | [source](../../tests/accounts-browser/reporting.spec.ts) · pnpm test:accounts · test-results/accounts-e2e.json · Not Run |
+| Evidence | [source](../../tests/accounts-browser/reporting.spec.ts) · pnpm test:accounts · test-results/accounts-e2e.json · [batch](evidence/execution.json) |
 
 <a id="tc-qa-023"></a>
 
@@ -445,11 +445,11 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 | Test Steps | 1. Chạy đầy đủ pnpm test:aftersales; test có thể dùng trạng thái từ các ca trước trong cùng suite.<br>2. POST các lệnh sai contract, vai trò và source |
 | Test Data | Return/refund input thừa force; target/version sai; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy. |
 | Expected Result | Bị từ chối trước effects; không nâng request thành eligibility hoặc refund |
-| Actual Result | This reviewed test was not found in a fresh executed report |
-| Status | Not Run |
+| Actual Result | Single expected passing Playwright attempt |
+| Status | Passed |
 | Priority / Severity | P1 / — |
 | Techniques | Negative Testing, Role-based Access Testing |
-| Evidence | [source](../../tests/aftersales-browser/aftersales.spec.ts) · pnpm test:aftersales · test-results/aftersales-e2e.json · Not Run |
+| Evidence | [source](../../tests/aftersales-browser/aftersales.spec.ts) · pnpm test:aftersales · test-results/aftersales-e2e.json · [batch](evidence/execution.json) |
 
 <a id="tc-qa-024"></a>
 
@@ -464,11 +464,11 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 | Test Steps | 1. Chạy đầy đủ pnpm test:aftersales; test có thể dùng trạng thái từ các ca trước trong cùng suite.<br>2. Gửi return request bằng UI<br>3. xem case trên mobile/desktop |
 | Test Data | Customer sở hữu đơn đã giao; case chưa quyết định; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy. |
 | Expected Result | Chỉ là tiếp nhận; chưa nhận hàng/hoàn tiền; private theo chủ đơn |
-| Actual Result | This reviewed test was not found in a fresh executed report |
-| Status | Not Run |
+| Actual Result | Single expected passing Playwright attempt |
+| Status | Passed |
 | Priority / Severity | P1 / — |
 | Techniques | Positive Testing, End-to-End Testing |
-| Evidence | [source](../../tests/aftersales-browser/aftersales.spec.ts) · pnpm test:aftersales · test-results/aftersales-e2e.json · Not Run |
+| Evidence | [source](../../tests/aftersales-browser/aftersales.spec.ts) · pnpm test:aftersales · test-results/aftersales-e2e.json · [batch](evidence/execution.json) |
 
 <a id="tc-qa-025"></a>
 
@@ -483,11 +483,11 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 | Test Steps | 1. Chạy đầy đủ pnpm test:aftersales; test có thể dùng trạng thái từ các ca trước trong cùng suite.<br>2. Nhận qua UI vào H<br>3. Manager xét eligible<br>4. đọc kho/case/refund |
 | Test Data | Warehouse nhận hàng lỗi; Manager có eligibility C; nguồn inspection; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy. |
 | Expected Result | H có nguồn; hàng lỗi vẫn có thể eligible; chưa có refund chỉ do xét điều kiện |
-| Actual Result | This reviewed test was not found in a fresh executed report |
-| Status | Not Run |
+| Actual Result | Single expected passing Playwright attempt |
+| Status | Passed |
 | Priority / Severity | P1 / — |
 | Techniques | State Transition Testing, End-to-End Testing |
-| Evidence | [source](../../tests/aftersales-browser/aftersales.spec.ts) · pnpm test:aftersales · test-results/aftersales-e2e.json · Not Run |
+| Evidence | [source](../../tests/aftersales-browser/aftersales.spec.ts) · pnpm test:aftersales · test-results/aftersales-e2e.json · [batch](evidence/execution.json) |
 
 <a id="tc-qa-026"></a>
 
@@ -502,11 +502,11 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 | Test Steps | 1. Chạy đầy đủ pnpm test:aftersales; test có thể dùng trạng thái từ các ca trước trong cùng suite.<br>2. Gửi đề nghị<br>3. duyệt<br>4. execute giữ P<br>5. nhập nguồn và tra lại |
 | Test Data | Sales maker và Manager checker khác person; confirmed refund source; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy. |
 | Expected Result | P chuyển Rf một lần theo nguồn; không cộng hàng hoặc capture lần hai |
-| Actual Result | This reviewed test was not found in a fresh executed report |
-| Status | Not Run |
+| Actual Result | Single expected passing Playwright attempt |
+| Status | Passed |
 | Priority / Severity | P1 / — |
 | Techniques | State Transition Testing, End-to-End Testing |
-| Evidence | [source](../../tests/aftersales-browser/aftersales.spec.ts) · pnpm test:aftersales · test-results/aftersales-e2e.json · Not Run |
+| Evidence | [source](../../tests/aftersales-browser/aftersales.spec.ts) · pnpm test:aftersales · test-results/aftersales-e2e.json · [batch](evidence/execution.json) |
 
 <a id="tc-qa-027"></a>
 
@@ -521,11 +521,11 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 | Test Steps | 1. Chạy đầy đủ pnpm test:aftersales; test có thể dùng trạng thái từ các ca trước trong cùng suite.<br>2. Chặn response<br>3. reload<br>4. khôi phục request gốc |
 | Test Data | Mất response return sau server effect; cùng durable key; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy. |
 | Expected Result | Một case, không yêu cầu trả vượt lượng; recovery giữ đúng key/context |
-| Actual Result | This reviewed test was not found in a fresh executed report |
-| Status | Not Run |
+| Actual Result | Single expected passing Playwright attempt |
+| Status | Passed |
 | Priority / Severity | P1 / — |
 | Techniques | Negative Testing, State Transition Testing |
-| Evidence | [source](../../tests/aftersales-browser/aftersales.spec.ts) · pnpm test:aftersales · test-results/aftersales-e2e.json · Not Run |
+| Evidence | [source](../../tests/aftersales-browser/aftersales.spec.ts) · pnpm test:aftersales · test-results/aftersales-e2e.json · [batch](evidence/execution.json) |
 
 <a id="tc-qa-028"></a>
 
@@ -540,11 +540,11 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 | Test Steps | 1. Chạy đầy đủ pnpm test:aftersales; test có thể dùng trạng thái từ các ca trước trong cùng suite.<br>2. Apply nhận hàng<br>3. làm mất response<br>4. reload và phục hồi |
 | Test Data | Receipt đã apply nhưng response mất; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy. |
 | Expected Result | Không cộng Q/H lần hai; cùng operation/receipt được trả lại |
-| Actual Result | This reviewed test was not found in a fresh executed report |
-| Status | Not Run |
+| Actual Result | Single expected passing Playwright attempt |
+| Status | Passed |
 | Priority / Severity | P1 / — |
 | Techniques | Negative Testing, State Transition Testing |
-| Evidence | [source](../../tests/aftersales-browser/aftersales.spec.ts) · pnpm test:aftersales · test-results/aftersales-e2e.json · Not Run |
+| Evidence | [source](../../tests/aftersales-browser/aftersales.spec.ts) · pnpm test:aftersales · test-results/aftersales-e2e.json · [batch](evidence/execution.json) |
 
 <a id="tc-qa-029"></a>
 
@@ -559,11 +559,11 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 | Test Steps | 1. Chạy đầy đủ pnpm test:aftersales; test có thể dùng trạng thái từ các ca trước trong cùng suite.<br>2. Duyệt refund<br>3. mất response<br>4. reload/tra cùng ý định |
 | Test Data | Approval đã commit; response không tới UI; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy. |
 | Expected Result | Khôi phục quyết định gốc; không duyệt hoặc giữ nghĩa vụ lần hai |
-| Actual Result | This reviewed test was not found in a fresh executed report |
-| Status | Not Run |
+| Actual Result | Single expected passing Playwright attempt |
+| Status | Passed |
 | Priority / Severity | P1 / — |
 | Techniques | Negative Testing, State Transition Testing |
-| Evidence | [source](../../tests/aftersales-browser/aftersales.spec.ts) · pnpm test:aftersales · test-results/aftersales-e2e.json · Not Run |
+| Evidence | [source](../../tests/aftersales-browser/aftersales.spec.ts) · pnpm test:aftersales · test-results/aftersales-e2e.json · [batch](evidence/execution.json) |
 
 <a id="tc-qa-030"></a>
 
@@ -578,11 +578,11 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 | Test Steps | 1. Chạy đầy đủ pnpm test:aftersales; test có thể dùng trạng thái từ các ca trước trong cùng suite.<br>2. Thử gửi return request khi không lưu được recovery hint |
 | Test Data | Browser storage bị vô hiệu hóa; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy. |
 | Expected Result | Không dispatch thao tác nhạy cảm; giữ cảnh báo và dữ liệu nhập |
-| Actual Result | This reviewed test was not found in a fresh executed report |
-| Status | Not Run |
+| Actual Result | Single expected passing Playwright attempt |
+| Status | Passed |
 | Priority / Severity | P1 / — |
 | Techniques | Negative Testing |
-| Evidence | [source](../../tests/aftersales-browser/aftersales.spec.ts) · pnpm test:aftersales · test-results/aftersales-e2e.json · Not Run |
+| Evidence | [source](../../tests/aftersales-browser/aftersales.spec.ts) · pnpm test:aftersales · test-results/aftersales-e2e.json · [batch](evidence/execution.json) |
 
 <a id="tc-qa-031"></a>
 
@@ -597,11 +597,11 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 | Test Steps | 1. Chạy đầy đủ pnpm test:aftersales; test có thể dùng trạng thái từ các ca trước trong cùng suite.<br>2. Gọi mock ingress với credential hoặc payload sai |
 | Test Data | Refund callback; sai audience; client gửi amount/result; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy. |
 | Expected Result | Không nhận cookie staff thay source credential; không nhận client outcome/amount |
-| Actual Result | This reviewed test was not found in a fresh executed report |
-| Status | Not Run |
+| Actual Result | Single expected passing Playwright attempt |
+| Status | Passed |
 | Priority / Severity | P1 / — |
 | Techniques | Negative Testing, Role-based Access Testing |
-| Evidence | [source](../../tests/aftersales-browser/aftersales.spec.ts) · pnpm test:aftersales · test-results/aftersales-e2e.json · Not Run |
+| Evidence | [source](../../tests/aftersales-browser/aftersales.spec.ts) · pnpm test:aftersales · test-results/aftersales-e2e.json · [batch](evidence/execution.json) |
 
 <a id="tc-qa-032"></a>
 
@@ -616,11 +616,11 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 | Test Steps | 1. Chạy đầy đủ pnpm test:aftersales; test có thể dùng trạng thái từ các ca trước trong cùng suite.<br>2. Thử tự duyệt đề nghị<br>3. đọc budget từ Sales ngoài scope |
 | Test Data | Maker và approver cùng người; Sales không được phân công; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy. |
 | Expected Result | Deny independent reviewer; không lộ C/Rf/P hoặc proposal riêng |
-| Actual Result | This reviewed test was not found in a fresh executed report |
-| Status | Not Run |
+| Actual Result | Single expected passing Playwright attempt |
+| Status | Passed |
 | Priority / Severity | P1 / — |
 | Techniques | Role-based Access Testing, Decision Table Testing |
-| Evidence | [source](../../tests/aftersales-browser/aftersales.spec.ts) · pnpm test:aftersales · test-results/aftersales-e2e.json · Not Run |
+| Evidence | [source](../../tests/aftersales-browser/aftersales.spec.ts) · pnpm test:aftersales · test-results/aftersales-e2e.json · [batch](evidence/execution.json) |
 
 <a id="tc-qa-033"></a>
 
@@ -635,11 +635,11 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 | Test Steps | 1. Chạy đầy đủ pnpm test:aftersales; test có thể dùng trạng thái từ các ca trước trong cùng suite.<br>2. Nhập callback thất bại<br>3. đọc order và kho |
 | Test Data | Đơn Shipping; callback carrier thất bại; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy. |
 | Expected Result | Không tự Returned, nhận lại hàng hoặc hoàn tồn chỉ từ callback |
-| Actual Result | This reviewed test was not found in a fresh executed report |
-| Status | Not Run |
+| Actual Result | Single expected passing Playwright attempt |
+| Status | Passed |
 | Priority / Severity | P1 / — |
 | Techniques | Negative Testing, State Transition Testing |
-| Evidence | [source](../../tests/aftersales-browser/aftersales.spec.ts) · pnpm test:aftersales · test-results/aftersales-e2e.json · Not Run |
+| Evidence | [source](../../tests/aftersales-browser/aftersales.spec.ts) · pnpm test:aftersales · test-results/aftersales-e2e.json · [batch](evidence/execution.json) |
 
 <a id="tc-qa-034"></a>
 
@@ -654,11 +654,11 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 | Test Steps | 1. Chạy đầy đủ pnpm test:aftersales; test có thể dùng trạng thái từ các ca trước trong cùng suite.<br>2. Đọc hàng đợi bằng các vai trò<br>3. kiểm reflow |
 | Test Data | Queue hậu mãi; scope và viewport mobile; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy. |
 | Expected Result | Đúng case được giao; không lộ case khác; UI không tràn |
-| Actual Result | This reviewed test was not found in a fresh executed report |
-| Status | Not Run |
+| Actual Result | Single expected passing Playwright attempt |
+| Status | Passed |
 | Priority / Severity | P2 / — |
 | Techniques | Role-based Access Testing, Responsive / keyboard inspection |
-| Evidence | [source](../../tests/aftersales-browser/aftersales.spec.ts) · pnpm test:aftersales · test-results/aftersales-e2e.json · Not Run |
+| Evidence | [source](../../tests/aftersales-browser/aftersales.spec.ts) · pnpm test:aftersales · test-results/aftersales-e2e.json · [batch](evidence/execution.json) |
 
 <a id="tc-qa-035"></a>
 
@@ -673,11 +673,11 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 | Test Steps | 1. Chạy đầy đủ pnpm test:cancellations; test có thể dùng trạng thái từ các ca trước trong cùng suite.<br>2. Gửi request/assessment/restore quota với version và role sai |
 | Test Data | Các ETag order/root/promotion; cờ force và role sai; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy. |
 | Expected Result | Server dùng đúng target version; không nhận cờ ép kết quả |
-| Actual Result | This reviewed test was not found in a fresh executed report |
-| Status | Not Run |
+| Actual Result | Single expected passing Playwright attempt |
+| Status | Passed |
 | Priority / Severity | P1 / — |
 | Techniques | Negative Testing, Role-based Access Testing |
-| Evidence | [source](../../tests/cancellations-browser/cancellations.spec.ts) · pnpm test:cancellations · test-results/cancellations-e2e.json · Not Run |
+| Evidence | [source](../../tests/cancellations-browser/cancellations.spec.ts) · pnpm test:cancellations · test-results/cancellations-e2e.json · [batch](evidence/execution.json) |
 
 <a id="tc-qa-036"></a>
 
@@ -692,11 +692,11 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 | Test Steps | 1. Chạy đầy đủ pnpm test:cancellations; test có thể dùng trạng thái từ các ca trước trong cùng suite.<br>2. Khách gửi request<br>3. Manager xét nguồn<br>4. xem order và kho |
 | Test Data | Unpaid trước bàn giao; custody source độc lập; Manager C; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy. |
 | Expected Result | Request chưa Cancelled; quyết định hợp lệ nhả R, Q không tăng; UI responsive |
-| Actual Result | This reviewed test was not found in a fresh executed report |
-| Status | Not Run |
+| Actual Result | Single expected passing Playwright attempt |
+| Status | Passed |
 | Priority / Severity | P1 / — |
 | Techniques | State Transition Testing, End-to-End Testing |
-| Evidence | [source](../../tests/cancellations-browser/cancellations.spec.ts) · pnpm test:cancellations · test-results/cancellations-e2e.json · Not Run |
+| Evidence | [source](../../tests/cancellations-browser/cancellations.spec.ts) · pnpm test:cancellations · test-results/cancellations-e2e.json · [batch](evidence/execution.json) |
 
 <a id="tc-qa-037"></a>
 
@@ -711,11 +711,11 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 | Test Steps | 1. Chạy đầy đủ pnpm test:cancellations; test có thể dùng trạng thái từ các ca trước trong cùng suite.<br>2. Gửi request<br>3. mất response<br>4. reload/tra lại |
 | Test Data | Mất response request hủy; durable key gốc; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy. |
 | Expected Result | Không tạo request thứ hai; giữ context/key đã lưu |
-| Actual Result | This reviewed test was not found in a fresh executed report |
-| Status | Not Run |
+| Actual Result | Single expected passing Playwright attempt |
+| Status | Passed |
 | Priority / Severity | P1 / — |
 | Techniques | Negative Testing, State Transition Testing |
-| Evidence | [source](../../tests/cancellations-browser/cancellations.spec.ts) · pnpm test:cancellations · test-results/cancellations-e2e.json · Not Run |
+| Evidence | [source](../../tests/cancellations-browser/cancellations.spec.ts) · pnpm test:cancellations · test-results/cancellations-e2e.json · [batch](evidence/execution.json) |
 
 <a id="tc-qa-038"></a>
 
@@ -730,11 +730,11 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 | Test Steps | 1. Chạy đầy đủ pnpm test:cancellations; test có thể dùng trạng thái từ các ca trước trong cùng suite.<br>2. Xét hủy theo source<br>3. reload và phục hồi |
 | Test Data | Assessment đã commit; response mất; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy. |
 | Expected Result | Một lần nhả R; refs nguồn/operation gốc còn nguyên |
-| Actual Result | This reviewed test was not found in a fresh executed report |
-| Status | Not Run |
+| Actual Result | Single expected passing Playwright attempt |
+| Status | Passed |
 | Priority / Severity | P1 / — |
 | Techniques | Negative Testing, State Transition Testing |
-| Evidence | [source](../../tests/cancellations-browser/cancellations.spec.ts) · pnpm test:cancellations · test-results/cancellations-e2e.json · Not Run |
+| Evidence | [source](../../tests/cancellations-browser/cancellations.spec.ts) · pnpm test:cancellations · test-results/cancellations-e2e.json · [batch](evidence/execution.json) |
 
 <a id="tc-qa-039"></a>
 
@@ -749,11 +749,11 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 | Test Steps | 1. Chạy đầy đủ pnpm test:cancellations; test có thể dùng trạng thái từ các ca trước trong cùng suite.<br>2. Thử gửi cancellation request |
 | Test Data | Storage không dùng được; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy. |
 | Expected Result | Không dispatch; không tạo nghĩa vụ hủy không thể phục hồi |
-| Actual Result | This reviewed test was not found in a fresh executed report |
-| Status | Not Run |
+| Actual Result | Single expected passing Playwright attempt |
+| Status | Passed |
 | Priority / Severity | P1 / — |
 | Techniques | Negative Testing |
-| Evidence | [source](../../tests/cancellations-browser/cancellations.spec.ts) · pnpm test:cancellations · test-results/cancellations-e2e.json · Not Run |
+| Evidence | [source](../../tests/cancellations-browser/cancellations.spec.ts) · pnpm test:cancellations · test-results/cancellations-e2e.json · [batch](evidence/execution.json) |
 
 <a id="tc-qa-040"></a>
 
@@ -768,11 +768,11 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 | Test Steps | 1. Chạy đầy đủ pnpm test:cancellations; test có thể dùng trạng thái từ các ca trước trong cùng suite.<br>2. Gửi callback sai audience hoặc chưa có intent<br>3. gửi ACK |
 | Test Data | Stop intent bền vững; ACK khác confirmed stop; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy. |
 | Expected Result | ACK chưa Cancelled; không release R khi thiếu positive custody |
-| Actual Result | This reviewed test was not found in a fresh executed report |
-| Status | Not Run |
+| Actual Result | Single expected passing Playwright attempt |
+| Status | Passed |
 | Priority / Severity | P1 / — |
 | Techniques | Negative Testing, State Transition Testing |
-| Evidence | [source](../../tests/cancellations-browser/cancellations.spec.ts) · pnpm test:cancellations · test-results/cancellations-e2e.json · Not Run |
+| Evidence | [source](../../tests/cancellations-browser/cancellations.spec.ts) · pnpm test:cancellations · test-results/cancellations-e2e.json · [batch](evidence/execution.json) |
 
 <a id="tc-qa-041"></a>
 
@@ -787,11 +787,11 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 | Test Steps | 1. Chạy đầy đủ pnpm test:cancellations; test có thể dùng trạng thái từ các ca trước trong cùng suite.<br>2. Hủy hợp lệ<br>3. xem khoản thu và pending refund work |
 | Test Data | Đơn đã thu online; cancellation đủ nguồn; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy. |
 | Expected Result | Capture gốc giữ nguyên; liability hoàn riêng; không auto-refund |
-| Actual Result | This reviewed test was not found in a fresh executed report |
-| Status | Not Run |
+| Actual Result | Single expected passing Playwright attempt |
+| Status | Passed |
 | Priority / Severity | P1 / — |
 | Techniques | State Transition Testing |
-| Evidence | [source](../../tests/cancellations-browser/cancellations.spec.ts) · pnpm test:cancellations · test-results/cancellations-e2e.json · Not Run |
+| Evidence | [source](../../tests/cancellations-browser/cancellations.spec.ts) · pnpm test:cancellations · test-results/cancellations-e2e.json · [batch](evidence/execution.json) |
 
 <a id="tc-qa-042"></a>
 
@@ -806,11 +806,11 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 | Test Steps | 1. Chạy đầy đủ pnpm test:cancellations; test có thể dùng trạng thái từ các ca trước trong cùng suite.<br>2. Thử restore bằng Sales<br>3. Manager restore rồi replay |
 | Test Data | Unpaid cancellation; usage đang giữ quota; Sales và Manager; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy. |
 | Expected Result | Sales bị cấm; quota được trả một lần theo đúng cancellation source |
-| Actual Result | This reviewed test was not found in a fresh executed report |
-| Status | Not Run |
+| Actual Result | Single expected passing Playwright attempt |
+| Status | Passed |
 | Priority / Severity | P1 / — |
 | Techniques | Role-based Access Testing, State Transition Testing |
-| Evidence | [source](../../tests/cancellations-browser/cancellations.spec.ts) · pnpm test:cancellations · test-results/cancellations-e2e.json · Not Run |
+| Evidence | [source](../../tests/cancellations-browser/cancellations.spec.ts) · pnpm test:cancellations · test-results/cancellations-e2e.json · [batch](evidence/execution.json) |
 
 <a id="tc-qa-043"></a>
 
@@ -825,11 +825,11 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 | Test Steps | 1. Chạy đầy đủ pnpm test:cancellations; test có thể dùng trạng thái từ các ca trước trong cùng suite.<br>2. Xét hủy với nguồn stop<br>3. đọc order/journal |
 | Test Data | Đơn đã issue/Shipping; stop evidence sau đó; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy. |
 | Expected Result | Không ép Cancelled hoặc tăng Q của hàng đã xuất |
-| Actual Result | This reviewed test was not found in a fresh executed report |
-| Status | Not Run |
+| Actual Result | Single expected passing Playwright attempt |
+| Status | Passed |
 | Priority / Severity | P1 / — |
 | Techniques | Negative Testing, State Transition Testing |
-| Evidence | [source](../../tests/cancellations-browser/cancellations.spec.ts) · pnpm test:cancellations · test-results/cancellations-e2e.json · Not Run |
+| Evidence | [source](../../tests/cancellations-browser/cancellations.spec.ts) · pnpm test:cancellations · test-results/cancellations-e2e.json · [batch](evidence/execution.json) |
 
 <a id="tc-qa-044"></a>
 
@@ -844,11 +844,11 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 | Test Steps | 1. Chạy đầy đủ pnpm test:cancellations; test có thể dùng trạng thái từ các ca trước trong cùng suite.<br>2. Đọc queue và tra operation bằng người cũ |
 | Test Data | Case hủy đã đổi người phụ trách; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy. |
 | Expected Result | Scope và original purpose được tái kiểm cả replay/lookup |
-| Actual Result | This reviewed test was not found in a fresh executed report |
-| Status | Not Run |
+| Actual Result | Single expected passing Playwright attempt |
+| Status | Passed |
 | Priority / Severity | P1 / — |
 | Techniques | Role-based Access Testing |
-| Evidence | [source](../../tests/cancellations-browser/cancellations.spec.ts) · pnpm test:cancellations · test-results/cancellations-e2e.json · Not Run |
+| Evidence | [source](../../tests/cancellations-browser/cancellations.spec.ts) · pnpm test:cancellations · test-results/cancellations-e2e.json · [batch](evidence/execution.json) |
 
 <a id="tc-qa-045"></a>
 
@@ -863,11 +863,11 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 | Test Steps | 1. Chạy đầy đủ pnpm test:cart; test có thể dùng trạng thái từ các ca trước trong cùng suite.<br>2. Tạo giỏ<br>3. gửi lệnh unsafe và dữ liệu thừa giá/quyền |
 | Test Data | Guest cookie; Origin/query/JSON sai; mass assignment; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy. |
 | Expected Result | Cookie private; input sai không tạo effects; không nhận giá client |
-| Actual Result | This reviewed test was not found in a fresh executed report |
-| Status | Not Run |
+| Actual Result | Single expected passing Playwright attempt |
+| Status | Passed |
 | Priority / Severity | P1 / — |
 | Techniques | Negative Testing, Equivalence Partitioning |
-| Evidence | [source](../../tests/cart-browser/cart.spec.ts) · pnpm test:cart · test-results/cart-e2e.json · Not Run |
+| Evidence | [source](../../tests/cart-browser/cart.spec.ts) · pnpm test:cart · test-results/cart-e2e.json · [batch](evidence/execution.json) |
 
 <a id="tc-qa-046"></a>
 
@@ -882,11 +882,11 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 | Test Steps | 1. Chạy đầy đủ pnpm test:cart; test có thể dùng trạng thái từ các ca trước trong cùng suite.<br>2. Gọi cart routes bằng từng danh tính kể cả staff có Guest cookie |
 | Test Data | Guest/Customer và bốn vai trò staff; cookie Guest hợp lệ; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy. |
 | Expected Result | Guest/Customer đúng chủ được dùng; staff không fallback Guest |
-| Actual Result | This reviewed test was not found in a fresh executed report |
-| Status | Not Run |
+| Actual Result | Single expected passing Playwright attempt |
+| Status | Passed |
 | Priority / Severity | P1 / — |
 | Techniques | Role-based Access Testing, Equivalence Partitioning |
-| Evidence | [source](../../tests/cart-browser/cart.spec.ts) · pnpm test:cart · test-results/cart-e2e.json · Not Run |
+| Evidence | [source](../../tests/cart-browser/cart.spec.ts) · pnpm test:cart · test-results/cart-e2e.json · [batch](evidence/execution.json) |
 
 <a id="tc-qa-047"></a>
 
@@ -901,11 +901,11 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 | Test Steps | 1. Chạy đầy đủ pnpm test:cart; test có thể dùng trạng thái từ các ca trước trong cùng suite.<br>2. Thay lines bằng payload biên<br>3. replay và chạy hai replacement đồng thời |
 | Test Data | Qty0/100/phân số; duplicate SKU; ETag/key conflict; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy. |
 | Expected Result | Server chặn sai; không ghi dở; một version thắng và replay đúng |
-| Actual Result | This reviewed test was not found in a fresh executed report |
-| Status | Not Run |
+| Actual Result | Single expected passing Playwright attempt |
+| Status | Passed |
 | Priority / Severity | P1 / — |
 | Techniques | Boundary Value Analysis, Negative Testing |
-| Evidence | [source](../../tests/cart-browser/cart.spec.ts) · pnpm test:cart · test-results/cart-e2e.json · Not Run |
+| Evidence | [source](../../tests/cart-browser/cart.spec.ts) · pnpm test:cart · test-results/cart-e2e.json · [batch](evidence/execution.json) |
 
 <a id="tc-qa-048"></a>
 
@@ -920,11 +920,11 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 | Test Steps | 1. Chạy đầy đủ pnpm test:cart; test có thể dùng trạng thái từ các ca trước trong cùng suite.<br>2. Yêu cầu quote<br>3. kiểm exact DTO và operation recovery |
 | Test Data | Quote pickup/delivery; cart current; known stock; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy. |
 | Expected Result | Giá/phí từ server; quote chưa giữ SKU/quota hoặc thu tiền |
-| Actual Result | This reviewed test was not found in a fresh executed report |
-| Status | Not Run |
+| Actual Result | Single expected passing Playwright attempt |
+| Status | Passed |
 | Priority / Severity | P1 / — |
 | Techniques | Positive Testing, Decision Table Testing |
-| Evidence | [source](../../tests/cart-browser/cart.spec.ts) · pnpm test:cart · test-results/cart-e2e.json · Not Run |
+| Evidence | [source](../../tests/cart-browser/cart.spec.ts) · pnpm test:cart · test-results/cart-e2e.json · [batch](evidence/execution.json) |
 
 <a id="tc-qa-049"></a>
 
@@ -939,11 +939,11 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 | Test Steps | 1. Chạy đầy đủ pnpm test:cart; test có thể dùng trạng thái từ các ca trước trong cùng suite.<br>2. Quote giỏ chưa có coverage<br>3. thay nhiều dòng có một dòng sai |
 | Test Data | Unknown stock; dòng SKU nguồn không hợp lệ; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy. |
 | Expected Result | Giỏ cũ còn sửa được; không quote bịa hoặc partial replacement |
-| Actual Result | This reviewed test was not found in a fresh executed report |
-| Status | Not Run |
+| Actual Result | Single expected passing Playwright attempt |
+| Status | Passed |
 | Priority / Severity | P1 / — |
 | Techniques | Negative Testing |
-| Evidence | [source](../../tests/cart-browser/cart.spec.ts) · pnpm test:cart · test-results/cart-e2e.json · Not Run |
+| Evidence | [source](../../tests/cart-browser/cart.spec.ts) · pnpm test:cart · test-results/cart-e2e.json · [batch](evidence/execution.json) |
 
 <a id="tc-qa-050"></a>
 
@@ -958,11 +958,11 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 | Test Steps | 1. Chạy đầy đủ pnpm test:cart; test có thể dùng trạng thái từ các ca trước trong cùng suite.<br>2. Thêm đúng SKU<br>3. lưu lượng/mã<br>4. xem quote delivery qua UI |
 | Test Data | SKU được chọn; qty và coupon; giao hàng; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy. |
 | Expected Result | Đúng SKU/lượng; discount và shipping có nguồn; không tự checkout |
-| Actual Result | This reviewed test was not found in a fresh executed report |
-| Status | Not Run |
+| Actual Result | Single expected passing Playwright attempt |
+| Status | Passed |
 | Priority / Severity | P1 / — |
 | Techniques | Positive Testing, End-to-End Testing |
-| Evidence | [source](../../tests/cart-browser/cart.spec.ts) · pnpm test:cart · test-results/cart-e2e.json · Not Run |
+| Evidence | [source](../../tests/cart-browser/cart.spec.ts) · pnpm test:cart · test-results/cart-e2e.json · [batch](evidence/execution.json) |
 
 <a id="tc-qa-051"></a>
 
@@ -977,11 +977,11 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 | Test Steps | 1. Chạy đầy đủ pnpm test:cart; test có thể dùng trạng thái từ các ca trước trong cùng suite.<br>2. Nhập mã sai<br>3. xem lý do<br>4. bỏ mã và quote lại<br>5. xóa dòng |
 | Test Data | Mã không hợp lệ; coupon removal; dòng cần xóa; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy. |
 | Expected Result | Thông báo rõ; tính lại không giảm sai; xóa dòng tồn tại sau reload |
-| Actual Result | This reviewed test was not found in a fresh executed report |
-| Status | Not Run |
+| Actual Result | Single expected passing Playwright attempt |
+| Status | Passed |
 | Priority / Severity | P1 / — |
 | Techniques | Negative Testing, State Transition Testing |
-| Evidence | [source](../../tests/cart-browser/cart.spec.ts) · pnpm test:cart · test-results/cart-e2e.json · Not Run |
+| Evidence | [source](../../tests/cart-browser/cart.spec.ts) · pnpm test:cart · test-results/cart-e2e.json · [batch](evidence/execution.json) |
 
 <a id="tc-qa-052"></a>
 
@@ -996,11 +996,11 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 | Test Steps | 1. Chạy đầy đủ pnpm test:cart; test có thể dùng trạng thái từ các ca trước trong cùng suite.<br>2. Tạo giỏ Guest<br>3. login Customer<br>4. reload và đọc lại |
 | Test Data | Giỏ Guest khác giỏ account; Customer đăng nhập; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy. |
 | Expected Result | Cart riêng theo owner; không auto-merge hoặc mở giỏ Guest cho account |
-| Actual Result | This reviewed test was not found in a fresh executed report |
-| Status | Not Run |
+| Actual Result | Single expected passing Playwright attempt |
+| Status | Passed |
 | Priority / Severity | P1 / — |
 | Techniques | State Transition Testing |
-| Evidence | [source](../../tests/cart-browser/cart.spec.ts) · pnpm test:cart · test-results/cart-e2e.json · Not Run |
+| Evidence | [source](../../tests/cart-browser/cart.spec.ts) · pnpm test:cart · test-results/cart-e2e.json · [batch](evidence/execution.json) |
 
 <a id="tc-qa-053"></a>
 
@@ -1015,11 +1015,11 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 | Test Steps | 1. Chạy đầy đủ pnpm test:cart; test có thể dùng trạng thái từ các ca trước trong cùng suite.<br>2. Đọc/ghi/tra và replay cùng key sau DB expiry |
 | Test Data | Cookie Guest còn nhưng DB expiry đã qua; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy. |
 | Expected Result | DB expiry là căn cứ; không mở context chỉ vì cookie còn |
-| Actual Result | This reviewed test was not found in a fresh executed report |
-| Status | Not Run |
+| Actual Result | Single expected passing Playwright attempt |
+| Status | Passed |
 | Priority / Severity | P1 / — |
 | Techniques | Negative Testing, Boundary Value Analysis |
-| Evidence | [source](../../tests/cart-browser/cart.spec.ts) · pnpm test:cart · test-results/cart-e2e.json · Not Run |
+| Evidence | [source](../../tests/cart-browser/cart.spec.ts) · pnpm test:cart · test-results/cart-e2e.json · [batch](evidence/execution.json) |
 
 <a id="tc-qa-054"></a>
 
@@ -1034,11 +1034,11 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 | Test Steps | 1. Chạy đầy đủ pnpm test:cart; test có thể dùng trạng thái từ các ca trước trong cùng suite.<br>2. Cho đồng hồ UI vượt validUntil<br>3. quan sát nút và nhãn |
 | Test Data | Quote có hạn5 phút; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy. |
 | Expected Result | Hiện expired; không trình quote là reservation hoặc tự gia hạn |
-| Actual Result | This reviewed test was not found in a fresh executed report |
-| Status | Not Run |
+| Actual Result | Single expected passing Playwright attempt |
+| Status | Passed |
 | Priority / Severity | P2 / — |
 | Techniques | Boundary Value Analysis, Responsive / keyboard inspection |
-| Evidence | [source](../../tests/cart-browser/cart.spec.ts) · pnpm test:cart · test-results/cart-e2e.json · Not Run |
+| Evidence | [source](../../tests/cart-browser/cart.spec.ts) · pnpm test:cart · test-results/cart-e2e.json · [batch](evidence/execution.json) |
 
 <a id="tc-qa-055"></a>
 
@@ -1053,11 +1053,11 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 | Test Steps | 1. Chạy đầy đủ pnpm test:cart; test có thể dùng trạng thái từ các ca trước trong cùng suite.<br>2. Giữ key<br>3. retry một lần và tra operation gốc |
 | Test Data | Quote response mất sau server effect; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy. |
 | Expected Result | Không tạo quote operation thứ hai hoặc giữ SKU/quota |
-| Actual Result | This reviewed test was not found in a fresh executed report |
-| Status | Not Run |
+| Actual Result | Single expected passing Playwright attempt |
+| Status | Passed |
 | Priority / Severity | P1 / — |
 | Techniques | Negative Testing, State Transition Testing |
-| Evidence | [source](../../tests/cart-browser/cart.spec.ts) · pnpm test:cart · test-results/cart-e2e.json · Not Run |
+| Evidence | [source](../../tests/cart-browser/cart.spec.ts) · pnpm test:cart · test-results/cart-e2e.json · [batch](evidence/execution.json) |
 
 <a id="tc-qa-056"></a>
 
@@ -1072,11 +1072,11 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 | Test Steps | 1. Chạy đầy đủ pnpm test:cart; test có thể dùng trạng thái từ các ca trước trong cùng suite.<br>2. Mở/sửa giỏ và quote<br>3. theo dõi lỗi JS và width |
 | Test Data | Giỏ và quote ở320/390/768/1440; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy. |
 | Expected Result | Không lỗi render/tràn ngang; controls dùng được |
-| Actual Result | This reviewed test was not found in a fresh executed report |
-| Status | Not Run |
+| Actual Result | Single expected passing Playwright attempt |
+| Status | Passed |
 | Priority / Severity | P2 / — |
 | Techniques | Responsive / keyboard inspection, End-to-End Testing |
-| Evidence | [source](../../tests/cart-browser/cart.spec.ts) · pnpm test:cart · test-results/cart-e2e.json · Not Run |
+| Evidence | [source](../../tests/cart-browser/cart.spec.ts) · pnpm test:cart · test-results/cart-e2e.json · [batch](evidence/execution.json) |
 
 <a id="tc-qa-057"></a>
 
@@ -1091,11 +1091,11 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 | Test Steps | 1. Chạy đầy đủ pnpm test:checkout; test có thể dùng trạng thái từ các ca trước trong cùng suite.<br>2. Gửi các payload checkout sai qua HTTP |
 | Test Data | consent thiếu; query/JSON trùng; client paid/price; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy. |
 | Expected Result | Không tạo order/hold; server không tin giá hoặc outcome client |
-| Actual Result | This reviewed test was not found in a fresh executed report |
-| Status | Not Run |
+| Actual Result | Single expected passing Playwright attempt |
+| Status | Passed |
 | Priority / Severity | P1 / — |
 | Techniques | Negative Testing |
-| Evidence | [source](../../tests/checkout-browser/checkout.spec.ts) · pnpm test:checkout · test-results/checkout-e2e.json · Not Run |
+| Evidence | [source](../../tests/checkout-browser/checkout.spec.ts) · pnpm test:checkout · test-results/checkout-e2e.json · [batch](evidence/execution.json) |
 
 <a id="tc-qa-058"></a>
 
@@ -1110,11 +1110,11 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 | Test Steps | 1. Chạy đầy đủ pnpm test:checkout; test có thể dùng trạng thái từ các ca trước trong cùng suite.<br>2. Submit checkout<br>3. kiểm DTO/proof cookie và dữ liệu liên kết |
 | Test Data | Guest có quote đúng consent; chưa có order; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy. |
 | Expected Result | Một Pending; request/order/hold/quota/cart close nguyên tử; chưa paid |
-| Actual Result | This reviewed test was not found in a fresh executed report |
-| Status | Not Run |
+| Actual Result | Single expected passing Playwright attempt |
+| Status | Passed |
 | Priority / Severity | P1 / — |
 | Techniques | Positive Testing, State Transition Testing |
-| Evidence | [source](../../tests/checkout-browser/checkout.spec.ts) · pnpm test:checkout · test-results/checkout-e2e.json · Not Run |
+| Evidence | [source](../../tests/checkout-browser/checkout.spec.ts) · pnpm test:checkout · test-results/checkout-e2e.json · [batch](evidence/execution.json) |
 
 <a id="tc-qa-059"></a>
 
@@ -1129,11 +1129,11 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 | Test Steps | 1. Chạy đầy đủ pnpm test:checkout; test có thể dùng trạng thái từ các ca trước trong cùng suite.<br>2. Dùng từng proof sai mục đích để đọc carts/orders và PII |
 | Test Data | Cart proof và order proof riêng; owner khác; sáu role; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy. |
 | Expected Result | Không hoán đổi proof; không lộ đơn người khác; staff không dùng own route |
-| Actual Result | This reviewed test was not found in a fresh executed report |
-| Status | Not Run |
+| Actual Result | Single expected passing Playwright attempt |
+| Status | Passed |
 | Priority / Severity | P1 / — |
 | Techniques | Role-based Access Testing, Negative Testing |
-| Evidence | [source](../../tests/checkout-browser/checkout.spec.ts) · pnpm test:checkout · test-results/checkout-e2e.json · Not Run |
+| Evidence | [source](../../tests/checkout-browser/checkout.spec.ts) · pnpm test:checkout · test-results/checkout-e2e.json · [batch](evidence/execution.json) |
 
 <a id="tc-qa-060"></a>
 
@@ -1148,11 +1148,11 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 | Test Steps | 1. Chạy đầy đủ pnpm test:checkout; test có thể dùng trạng thái từ các ca trước trong cùng suite.<br>2. Checkout các quote/phương thức sai |
 | Test Data | Quote hết hạn/cũ; phương thức cash chỉ POS; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy. |
 | Expected Result | Không tạo order hoặc giữ hàng/quota; web không tự nhận POS cash |
-| Actual Result | This reviewed test was not found in a fresh executed report |
-| Status | Not Run |
+| Actual Result | Single expected passing Playwright attempt |
+| Status | Passed |
 | Priority / Severity | P1 / — |
 | Techniques | Boundary Value Analysis, Negative Testing |
-| Evidence | [source](../../tests/checkout-browser/checkout.spec.ts) · pnpm test:checkout · test-results/checkout-e2e.json · Not Run |
+| Evidence | [source](../../tests/checkout-browser/checkout.spec.ts) · pnpm test:checkout · test-results/checkout-e2e.json · [batch](evidence/execution.json) |
 
 <a id="tc-qa-061"></a>
 
@@ -1167,11 +1167,11 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 | Test Steps | 1. Chạy đầy đủ pnpm test:checkout; test có thể dùng trạng thái từ các ca trước trong cùng suite.<br>2. Replay đúng<br>3. đổi nội dung<br>4. gọi hai key khác cùng quote |
 | Test Data | Cart đã closed; same key khác payload; key mới cạnh tranh; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy. |
 | Expected Result | Một order; payload khác conflict; không tạo duplicate bởi đổi key |
-| Actual Result | This reviewed test was not found in a fresh executed report |
-| Status | Not Run |
+| Actual Result | Single expected passing Playwright attempt |
+| Status | Passed |
 | Priority / Severity | P1 / — |
 | Techniques | Negative Testing, State Transition Testing |
-| Evidence | [source](../../tests/checkout-browser/checkout.spec.ts) · pnpm test:checkout · test-results/checkout-e2e.json · Not Run |
+| Evidence | [source](../../tests/checkout-browser/checkout.spec.ts) · pnpm test:checkout · test-results/checkout-e2e.json · [batch](evidence/execution.json) |
 
 <a id="tc-qa-062"></a>
 
@@ -1186,11 +1186,11 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 | Test Steps | 1. Chạy đầy đủ pnpm test:checkout; test có thể dùng trạng thái từ các ca trước trong cùng suite.<br>2. Gửi checkout đồng thời<br>3. kiểm orders và tồn khả dụng |
 | Test Data | Hai Guest có quote hợp lệ cho SKU cuối cùng; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy. |
 | Expected Result | Chỉ một Pending thắng; không oversell hoặc A âm |
-| Actual Result | This reviewed test was not found in a fresh executed report |
-| Status | Not Run |
+| Actual Result | Single expected passing Playwright attempt |
+| Status | Passed |
 | Priority / Severity | P1 / — |
 | Techniques | Boundary Value Analysis, Decision Table Testing |
-| Evidence | [source](../../tests/checkout-browser/checkout.spec.ts) · pnpm test:checkout · test-results/checkout-e2e.json · Not Run |
+| Evidence | [source](../../tests/checkout-browser/checkout.spec.ts) · pnpm test:checkout · test-results/checkout-e2e.json · [batch](evidence/execution.json) |
 
 <a id="tc-qa-063"></a>
 
@@ -1205,11 +1205,11 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 | Test Steps | 1. Chạy đầy đủ pnpm test:checkout; test có thể dùng trạng thái từ các ca trước trong cùng suite.<br>2. Mở UI checkout<br>3. xem nội dung<br>4. xác nhận rõ rồi submit |
 | Test Data | Quote/address/totals hiện hành; consent chưa bật; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy. |
 | Expected Result | Chỉ submit sau consent; receipt Pending đúng snapshot, chưa báo paid |
-| Actual Result | This reviewed test was not found in a fresh executed report |
-| Status | Not Run |
+| Actual Result | Single expected passing Playwright attempt |
+| Status | Passed |
 | Priority / Severity | P1 / — |
 | Techniques | Positive Testing, End-to-End Testing |
-| Evidence | [source](../../tests/checkout-browser/checkout.spec.ts) · pnpm test:checkout · test-results/checkout-e2e.json · Not Run |
+| Evidence | [source](../../tests/checkout-browser/checkout.spec.ts) · pnpm test:checkout · test-results/checkout-e2e.json · [batch](evidence/execution.json) |
 
 <a id="tc-qa-064"></a>
 
@@ -1224,11 +1224,11 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 | Test Steps | 1. Chạy đầy đủ pnpm test:checkout; test có thể dùng trạng thái từ các ca trước trong cùng suite.<br>2. Submit<br>3. mất response<br>4. reload và phục hồi cùng durable key |
 | Test Data | Commit checkout nhưng mất response; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy. |
 | Expected Result | Giỏ bị khóa khi chưa rõ; một order/hold, đúng kết quả gốc |
-| Actual Result | This reviewed test was not found in a fresh executed report |
-| Status | Not Run |
+| Actual Result | Single expected passing Playwright attempt |
+| Status | Passed |
 | Priority / Severity | P1 / — |
 | Techniques | Negative Testing, State Transition Testing |
-| Evidence | [source](../../tests/checkout-browser/checkout.spec.ts) · pnpm test:checkout · test-results/checkout-e2e.json · Not Run |
+| Evidence | [source](../../tests/checkout-browser/checkout.spec.ts) · pnpm test:checkout · test-results/checkout-e2e.json · [batch](evidence/execution.json) |
 
 <a id="tc-qa-065"></a>
 
@@ -1243,11 +1243,11 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 | Test Steps | 1. Chạy đầy đủ pnpm test:checkout; test có thể dùng trạng thái từ các ca trước trong cùng suite.<br>2. Khôi phục ý định cũ để xác định no-effect<br>3. mở lại draft |
 | Test Data | Transport no-effect; quote sau đó hết hạn; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy. |
 | Expected Result | Chỉ unlock khi đã rõ; báo giá/consent mới, không âm thầm đặt lại |
-| Actual Result | This reviewed test was not found in a fresh executed report |
-| Status | Not Run |
+| Actual Result | Single expected passing Playwright attempt |
+| Status | Passed |
 | Priority / Severity | P1 / — |
 | Techniques | Negative Testing, State Transition Testing |
-| Evidence | [source](../../tests/checkout-browser/checkout.spec.ts) · pnpm test:checkout · test-results/checkout-e2e.json · Not Run |
+| Evidence | [source](../../tests/checkout-browser/checkout.spec.ts) · pnpm test:checkout · test-results/checkout-e2e.json · [batch](evidence/execution.json) |
 
 <a id="tc-qa-066"></a>
 
@@ -1262,11 +1262,11 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 | Test Steps | 1. Chạy đầy đủ pnpm test:checkout; test có thể dùng trạng thái từ các ca trước trong cùng suite.<br>2. Checkout và đọc history<br>3. kiểm cookie trả về |
 | Test Data | Customer sở hữu cart; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy. |
 | Expected Result | Order gắn account; không Guest-order cookie; không merge ownership |
-| Actual Result | This reviewed test was not found in a fresh executed report |
-| Status | Not Run |
+| Actual Result | Single expected passing Playwright attempt |
+| Status | Passed |
 | Priority / Severity | P1 / — |
 | Techniques | Positive Testing, Role-based Access Testing |
-| Evidence | [source](../../tests/checkout-browser/checkout.spec.ts) · pnpm test:checkout · test-results/checkout-e2e.json · Not Run |
+| Evidence | [source](../../tests/checkout-browser/checkout.spec.ts) · pnpm test:checkout · test-results/checkout-e2e.json · [batch](evidence/execution.json) |
 
 <a id="tc-qa-067"></a>
 
@@ -1281,11 +1281,11 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 | Test Steps | 1. Chạy đầy đủ pnpm test:checkout; test có thể dùng trạng thái từ các ca trước trong cùng suite.<br>2. Gọi detail/history/operation lookup |
 | Test Data | Order cookie còn nhưng proof DB hết hạn; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy. |
 | Expected Result | Đều bị từ chối theo nguồn DB; không dùng envelope làm quyền |
-| Actual Result | This reviewed test was not found in a fresh executed report |
-| Status | Not Run |
+| Actual Result | Single expected passing Playwright attempt |
+| Status | Passed |
 | Priority / Severity | P1 / — |
 | Techniques | Boundary Value Analysis, Negative Testing |
-| Evidence | [source](../../tests/checkout-browser/checkout.spec.ts) · pnpm test:checkout · test-results/checkout-e2e.json · Not Run |
+| Evidence | [source](../../tests/checkout-browser/checkout.spec.ts) · pnpm test:checkout · test-results/checkout-e2e.json · [batch](evidence/execution.json) |
 
 <a id="tc-qa-068"></a>
 
@@ -1300,11 +1300,11 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 | Test Steps | 1. Chạy đầy đủ pnpm test:checkout; test có thể dùng trạng thái từ các ca trước trong cùng suite.<br>2. Phân trang và thử cursor/filter sai |
 | Test Data | History cursor khác proof; filter trùng/lạ; order expired; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy. |
 | Expected Result | Không lộ history/total ngoài owner; bỏ order hết proof đúng scope |
-| Actual Result | This reviewed test was not found in a fresh executed report |
-| Status | Not Run |
+| Actual Result | Single expected passing Playwright attempt |
+| Status | Passed |
 | Priority / Severity | P1 / — |
 | Techniques | Negative Testing, Boundary Value Analysis |
-| Evidence | [source](../../tests/checkout-browser/checkout.spec.ts) · pnpm test:checkout · test-results/checkout-e2e.json · Not Run |
+| Evidence | [source](../../tests/checkout-browser/checkout.spec.ts) · pnpm test:checkout · test-results/checkout-e2e.json · [batch](evidence/execution.json) |
 
 <a id="tc-qa-069"></a>
 
@@ -1319,11 +1319,11 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 | Test Steps | 1. Chạy đầy đủ pnpm test:checkout; test có thể dùng trạng thái từ các ca trước trong cùng suite.<br>2. GET lại order/history sau deadline |
 | Test Data | Hold deadline đã tới; đơn vẫn Pending; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy. |
 | Expected Result | Chỉ hiện việc review; GET không release R/quota hoặc tự hủy |
-| Actual Result | This reviewed test was not found in a fresh executed report |
-| Status | Not Run |
+| Actual Result | Single expected passing Playwright attempt |
+| Status | Passed |
 | Priority / Severity | P1 / — |
 | Techniques | Boundary Value Analysis, State Transition Testing |
-| Evidence | [source](../../tests/checkout-browser/checkout.spec.ts) · pnpm test:checkout · test-results/checkout-e2e.json · Not Run |
+| Evidence | [source](../../tests/checkout-browser/checkout.spec.ts) · pnpm test:checkout · test-results/checkout-e2e.json · [batch](evidence/execution.json) |
 
 <a id="tc-qa-070"></a>
 
@@ -1338,11 +1338,11 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 | Test Steps | 1. Chạy đầy đủ pnpm test:checkout; test có thể dùng trạng thái từ các ca trước trong cùng suite.<br>2. Thao tác và xem receipt<br>3. kiểm reflow |
 | Test Data | Checkout consent và Pending receipt ở4 viewport; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy. |
 | Expected Result | Không tràn ngang; thông tin consent/tổng và Pending đọc được |
-| Actual Result | This reviewed test was not found in a fresh executed report |
-| Status | Not Run |
+| Actual Result | Single expected passing Playwright attempt |
+| Status | Passed |
 | Priority / Severity | P2 / — |
 | Techniques | Responsive / keyboard inspection, End-to-End Testing |
-| Evidence | [source](../../tests/checkout-browser/checkout.spec.ts) · pnpm test:checkout · test-results/checkout-e2e.json · Not Run |
+| Evidence | [source](../../tests/checkout-browser/checkout.spec.ts) · pnpm test:checkout · test-results/checkout-e2e.json · [batch](evidence/execution.json) |
 
 <a id="tc-qa-071"></a>
 
@@ -1357,11 +1357,11 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 | Test Steps | 1. Chạy đầy đủ pnpm test:inventory; test có thể dùng trạng thái từ các ca trước trong cùng suite.<br>2. Gọi route kiểm kê và lệnh sai kind/unsafe |
 | Test Data | Sáu role; stock document kind=count/adjustment; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy. |
 | Expected Result | Đúng role/kind được phép; server chặn hành vi vượt quyền |
-| Actual Result | This reviewed test was not found in a fresh executed report |
-| Status | Not Run |
+| Actual Result | Single expected passing Playwright attempt |
+| Status | Passed |
 | Priority / Severity | P1 / — |
 | Techniques | Role-based Access Testing, Negative Testing |
-| Evidence | [source](../../tests/inventory-browser/inventory.spec.ts) · pnpm test:inventory · test-results/inventory-e2e.json · Not Run |
+| Evidence | [source](../../tests/inventory-browser/inventory.spec.ts) · pnpm test:inventory · test-results/inventory-e2e.json · [batch](evidence/execution.json) |
 
 <a id="tc-qa-072"></a>
 
@@ -1376,11 +1376,11 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 | Test Steps | 1. Chạy đầy đủ pnpm test:inventory; test có thể dùng trạng thái từ các ca trước trong cùng suite.<br>2. Ghi số kiểm<br>3. gửi mốc/version sai và lặp payload khác |
 | Test Data | Book snapshot; countAt cũ/tương lai; ETag/key conflict; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy. |
 | Expected Result | Giữ observation gốc; không ép khớp sổ hoặc nhận tương lai |
-| Actual Result | This reviewed test was not found in a fresh executed report |
-| Status | Not Run |
+| Actual Result | Single expected passing Playwright attempt |
+| Status | Passed |
 | Priority / Severity | P1 / — |
 | Techniques | Boundary Value Analysis, Negative Testing |
-| Evidence | [source](../../tests/inventory-browser/inventory.spec.ts) · pnpm test:inventory · test-results/inventory-e2e.json · Not Run |
+| Evidence | [source](../../tests/inventory-browser/inventory.spec.ts) · pnpm test:inventory · test-results/inventory-e2e.json · [batch](evidence/execution.json) |
 
 <a id="tc-qa-073"></a>
 
@@ -1395,11 +1395,11 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 | Test Steps | 1. Chạy đầy đủ pnpm test:inventory; test có thể dùng trạng thái từ các ca trước trong cùng suite.<br>2. Thử tự duyệt và apply ngoài assignment<br>3. duyệt/apply hợp lệ |
 | Test Data | Requester; approver khác person; executor được giao; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy. |
 | Expected Result | Reviewer độc lập; chỉ assigned executor được áp đúng quyết định |
-| Actual Result | This reviewed test was not found in a fresh executed report |
-| Status | Not Run |
+| Actual Result | Single expected passing Playwright attempt |
+| Status | Passed |
 | Priority / Severity | P1 / — |
 | Techniques | Role-based Access Testing, Decision Table Testing |
-| Evidence | [source](../../tests/inventory-browser/inventory.spec.ts) · pnpm test:inventory · test-results/inventory-e2e.json · Not Run |
+| Evidence | [source](../../tests/inventory-browser/inventory.spec.ts) · pnpm test:inventory · test-results/inventory-e2e.json · [batch](evidence/execution.json) |
 
 <a id="tc-qa-074"></a>
 
@@ -1414,11 +1414,11 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 | Test Steps | 1. Chạy đầy đủ pnpm test:inventory; test có thể dùng trạng thái từ các ca trước trong cùng suite.<br>2. Submit/approve<br>3. thêm drift<br>4. apply rồi reapprove/replay đúng nguồn |
 | Test Data | Book có movement sau count; delta=-1; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy. |
 | Expected Result | Phải xét lại; giữ delta-1 gốc; chỉ một journal effect |
-| Actual Result | This reviewed test was not found in a fresh executed report |
-| Status | Not Run |
+| Actual Result | Single expected passing Playwright attempt |
+| Status | Passed |
 | Priority / Severity | P1 / — |
 | Techniques | State Transition Testing |
-| Evidence | [source](../../tests/inventory-browser/inventory.spec.ts) · pnpm test:inventory · test-results/inventory-e2e.json · Not Run |
+| Evidence | [source](../../tests/inventory-browser/inventory.spec.ts) · pnpm test:inventory · test-results/inventory-e2e.json · [batch](evidence/execution.json) |
 
 <a id="tc-qa-075"></a>
 
@@ -1433,11 +1433,11 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 | Test Steps | 1. Chạy đầy đủ pnpm test:inventory; test có thể dùng trạng thái từ các ca trước trong cùng suite.<br>2. Đếm/đề nghị trên UI<br>3. Manager duyệt<br>4. Warehouse apply |
 | Test Data | Warehouse→Manager→Warehouse assigned; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy. |
 | Expected Result | Nguồn/count/lý do theo quy trình; Q thay đúng delta có journal |
-| Actual Result | This reviewed test was not found in a fresh executed report |
-| Status | Not Run |
+| Actual Result | Single expected passing Playwright attempt |
+| Status | Passed |
 | Priority / Severity | P1 / — |
 | Techniques | Positive Testing, End-to-End Testing |
-| Evidence | [source](../../tests/inventory-browser/inventory.spec.ts) · pnpm test:inventory · test-results/inventory-e2e.json · Not Run |
+| Evidence | [source](../../tests/inventory-browser/inventory.spec.ts) · pnpm test:inventory · test-results/inventory-e2e.json · [batch](evidence/execution.json) |
 
 <a id="tc-qa-076"></a>
 
@@ -1452,11 +1452,11 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 | Test Steps | 1. Chạy đầy đủ pnpm test:inventory; test có thể dùng trạng thái từ các ca trước trong cùng suite.<br>2. Dùng account thứ hai cố duyệt adjustment |
 | Test Data | Hai account cùng personKey của requester; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy. |
 | Expected Result | Bị từ chối; hai account không thành reviewer độc lập; không effects |
-| Actual Result | This reviewed test was not found in a fresh executed report |
-| Status | Not Run |
+| Actual Result | Single expected passing Playwright attempt |
+| Status | Passed |
 | Priority / Severity | P1 / — |
 | Techniques | Negative Testing, Role-based Access Testing |
-| Evidence | [source](../../tests/inventory-browser/inventory.spec.ts) · pnpm test:inventory · test-results/inventory-e2e.json · Not Run |
+| Evidence | [source](../../tests/inventory-browser/inventory.spec.ts) · pnpm test:inventory · test-results/inventory-e2e.json · [batch](evidence/execution.json) |
 
 <a id="tc-qa-077"></a>
 
@@ -1471,11 +1471,11 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 | Test Steps | 1. Chạy đầy đủ pnpm test:inventory; test có thể dùng trạng thái từ các ca trước trong cùng suite.<br>2. Yêu cầu reconcile khi chưa biết mốc/chuyển động |
 | Test Data | Thiếu timing/baseline hoặc coverage; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy. |
 | Expected Result | Blocked có lý do nghiệp vụ; không ép Q theo tổng quan sát |
-| Actual Result | This reviewed test was not found in a fresh executed report |
-| Status | Not Run |
+| Actual Result | Single expected passing Playwright attempt |
+| Status | Passed |
 | Priority / Severity | P1 / — |
 | Techniques | Negative Testing, Decision Table Testing |
-| Evidence | [source](../../tests/inventory-browser/inventory.spec.ts) · pnpm test:inventory · test-results/inventory-e2e.json · Not Run |
+| Evidence | [source](../../tests/inventory-browser/inventory.spec.ts) · pnpm test:inventory · test-results/inventory-e2e.json · [batch](evidence/execution.json) |
 
 <a id="tc-qa-078"></a>
 
@@ -1490,11 +1490,11 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 | Test Steps | 1. Chạy đầy đủ pnpm test:inventory; test có thể dùng trạng thái từ các ca trước trong cùng suite.<br>2. Mở và dùng controls<br>3. kiểm reflow và chụp ảnh |
 | Test Data | Workspace kiểm kê ở320/390/768/1440; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy. |
 | Expected Result | Giữ nhận diện MODEVA; không overflow trên mobile/tablet/desktop |
-| Actual Result | This reviewed test was not found in a fresh executed report |
-| Status | Not Run |
+| Actual Result | Single expected passing Playwright attempt |
+| Status | Passed |
 | Priority / Severity | P2 / — |
 | Techniques | Responsive / keyboard inspection, End-to-End Testing |
-| Evidence | [source](../../tests/inventory-browser/inventory.spec.ts) · pnpm test:inventory · test-results/inventory-e2e.json · Not Run |
+| Evidence | [source](../../tests/inventory-browser/inventory.spec.ts) · pnpm test:inventory · test-results/inventory-e2e.json · [batch](evidence/execution.json) |
 
 <a id="tc-qa-079"></a>
 
@@ -1509,11 +1509,11 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 | Test Steps | 1. Chạy đầy đủ pnpm test:payments; test có thể dùng trạng thái từ các ca trước trong cùng suite.<br>2. Gọi payment-start bằng từng payload/header sai |
 | Test Data | Origin/query/JSON sai; price/paid mass assignment; ETag thiếu/cũ; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy. |
 | Expected Result | Chặn input/precondition trước tạo payment/capture |
-| Actual Result | This reviewed test was not found in a fresh executed report |
-| Status | Not Run |
+| Actual Result | Single expected passing Playwright attempt |
+| Status | Passed |
 | Priority / Severity | P1 / — |
 | Techniques | Negative Testing |
-| Evidence | [source](../../tests/payments-browser/payments.spec.ts) · pnpm test:payments · test-results/payments-e2e.json · Not Run |
+| Evidence | [source](../../tests/payments-browser/payments.spec.ts) · pnpm test:payments · test-results/payments-e2e.json · [batch](evidence/execution.json) |
 
 <a id="tc-qa-080"></a>
 
@@ -1528,11 +1528,11 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 | Test Steps | 1. Chạy đầy đủ pnpm test:payments; test có thể dùng trạng thái từ các ca trước trong cùng suite.<br>2. Start mock<br>3. đọc DTO/ETag<br>4. replay bằng version cũ |
 | Test Data | Pending online đã có đúng total; scenario success; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy. |
 | Expected Result | Một capture; order còn Pending; stock không đổi; replay an toàn |
-| Actual Result | This reviewed test was not found in a fresh executed report |
-| Status | Not Run |
+| Actual Result | Single expected passing Playwright attempt |
+| Status | Passed |
 | Priority / Severity | P1 / — |
 | Techniques | Positive Testing, State Transition Testing |
-| Evidence | [source](../../tests/payments-browser/payments.spec.ts) · pnpm test:payments · test-results/payments-e2e.json · Not Run |
+| Evidence | [source](../../tests/payments-browser/payments.spec.ts) · pnpm test:payments · test-results/payments-e2e.json · [batch](evidence/execution.json) |
 
 <a id="tc-qa-081"></a>
 
@@ -1547,11 +1547,11 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 | Test Steps | 1. Chạy đầy đủ pnpm test:payments; test có thể dùng trạng thái từ các ca trước trong cùng suite.<br>2. Đọc/start/replay payment từ context sai |
 | Test Data | Owner khác; cart-only proof; staff; session stale; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy. |
 | Expected Result | Đều bị cấm; không lộ payment/PII hoặc fallback proof |
-| Actual Result | This reviewed test was not found in a fresh executed report |
-| Status | Not Run |
+| Actual Result | Single expected passing Playwright attempt |
+| Status | Passed |
 | Priority / Severity | P1 / — |
 | Techniques | Role-based Access Testing, Negative Testing |
-| Evidence | [source](../../tests/payments-browser/payments.spec.ts) · pnpm test:payments · test-results/payments-e2e.json · Not Run |
+| Evidence | [source](../../tests/payments-browser/payments.spec.ts) · pnpm test:payments · test-results/payments-e2e.json · [batch](evidence/execution.json) |
 
 <a id="tc-qa-082"></a>
 
@@ -1566,11 +1566,11 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 | Test Steps | 1. Chạy đầy đủ pnpm test:payments; test có thể dùng trạng thái từ các ca trước trong cùng suite.<br>2. Gửi hai payment command đồng thời |
 | Test Data | Một order còn due; hai key start khác nhau; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy. |
 | Expected Result | Chỉ một payment/capture cho due; không thu hai lần |
-| Actual Result | This reviewed test was not found in a fresh executed report |
-| Status | Not Run |
+| Actual Result | Single expected passing Playwright attempt |
+| Status | Passed |
 | Priority / Severity | P1 / — |
 | Techniques | Decision Table Testing |
-| Evidence | [source](../../tests/payments-browser/payments.spec.ts) · pnpm test:payments · test-results/payments-e2e.json · Not Run |
+| Evidence | [source](../../tests/payments-browser/payments.spec.ts) · pnpm test:payments · test-results/payments-e2e.json · [batch](evidence/execution.json) |
 
 <a id="tc-qa-083"></a>
 
@@ -1585,11 +1585,11 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 | Test Steps | 1. Chạy đầy đủ pnpm test:payments; test có thể dùng trạng thái từ các ca trước trong cùng suite.<br>2. Start fail rồi thử lại sau fetch current order<br>3. thử đổi COD sang online |
 | Test Data | Nguồn xác nhận no-effect; COD order; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy. |
 | Expected Result | Chỉ no-effect rõ mới mở attempt mới; không tự đổi phương thức COD |
-| Actual Result | This reviewed test was not found in a fresh executed report |
-| Status | Not Run |
+| Actual Result | Single expected passing Playwright attempt |
+| Status | Passed |
 | Priority / Severity | P1 / — |
 | Techniques | State Transition Testing, Negative Testing |
-| Evidence | [source](../../tests/payments-browser/payments.spec.ts) · pnpm test:payments · test-results/payments-e2e.json · Not Run |
+| Evidence | [source](../../tests/payments-browser/payments.spec.ts) · pnpm test:payments · test-results/payments-e2e.json · [batch](evidence/execution.json) |
 
 <a id="tc-qa-084"></a>
 
@@ -1604,11 +1604,11 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 | Test Steps | 1. Chạy đầy đủ pnpm test:payments; test có thể dùng trạng thái từ các ca trước trong cùng suite.<br>2. GET và thử key mới sau unknown |
 | Test Data | Nguồn unknown; response202; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy. |
 | Expected Result | Giữ original intent; GET chỉ đọc; không capture mới hoặc paid giả |
-| Actual Result | This reviewed test was not found in a fresh executed report |
-| Status | Not Run |
+| Actual Result | Single expected passing Playwright attempt |
+| Status | Passed |
 | Priority / Severity | P1 / — |
 | Techniques | Negative Testing, State Transition Testing |
-| Evidence | [source](../../tests/payments-browser/payments.spec.ts) · pnpm test:payments · test-results/payments-e2e.json · Not Run |
+| Evidence | [source](../../tests/payments-browser/payments.spec.ts) · pnpm test:payments · test-results/payments-e2e.json · [batch](evidence/execution.json) |
 
 <a id="tc-qa-085"></a>
 
@@ -1623,11 +1623,11 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 | Test Steps | 1. Chạy đầy đủ pnpm test:payments; test có thể dùng trạng thái từ các ca trước trong cùng suite.<br>2. Gọi mock ingress sai rồi replay nguồn cùng effect |
 | Test Data | Cookie-only/wrong audience; fixture sai; amount client; source aliases; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy. |
 | Expected Result | Không tin caller outcome; đúng source mới post; một economic effect |
-| Actual Result | This reviewed test was not found in a fresh executed report |
-| Status | Not Run |
+| Actual Result | Single expected passing Playwright attempt |
+| Status | Passed |
 | Priority / Severity | P1 / — |
 | Techniques | Negative Testing, Decision Table Testing |
-| Evidence | [source](../../tests/payments-browser/payments.spec.ts) · pnpm test:payments · test-results/payments-e2e.json · Not Run |
+| Evidence | [source](../../tests/payments-browser/payments.spec.ts) · pnpm test:payments · test-results/payments-e2e.json · [batch](evidence/execution.json) |
 
 <a id="tc-qa-086"></a>
 
@@ -1642,11 +1642,11 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 | Test Steps | 1. Chạy đầy đủ pnpm test:payments; test có thể dùng trạng thái từ các ca trước trong cùng suite.<br>2. Nhập late source<br>3. đọc order/kho/refund |
 | Test Data | Capture đến muộn khi order đã đổi/hủy; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy. |
 | Expected Result | Giữ liability/reconciliation; không hồi order, giữ hàng hoặc auto-refund |
-| Actual Result | This reviewed test was not found in a fresh executed report |
-| Status | Not Run |
+| Actual Result | Single expected passing Playwright attempt |
+| Status | Passed |
 | Priority / Severity | P1 / — |
 | Techniques | State Transition Testing, Negative Testing |
-| Evidence | [source](../../tests/payments-browser/payments.spec.ts) · pnpm test:payments · test-results/payments-e2e.json · Not Run |
+| Evidence | [source](../../tests/payments-browser/payments.spec.ts) · pnpm test:payments · test-results/payments-e2e.json · [batch](evidence/execution.json) |
 
 <a id="tc-qa-087"></a>
 
@@ -1661,11 +1661,11 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 | Test Steps | 1. Chạy đầy đủ pnpm test:payments; test có thể dùng trạng thái từ các ca trước trong cùng suite.<br>2. Thực hiện UI mock success và kiểm payload/ảnh |
 | Test Data | Payment panel success; total immutable;390/1440; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy. |
 | Expected Result | Hiện đúng khoản thu; responsive; không lộ adapter secret tới browser |
-| Actual Result | This reviewed test was not found in a fresh executed report |
-| Status | Not Run |
+| Actual Result | Single expected passing Playwright attempt |
+| Status | Passed |
 | Priority / Severity | P2 / — |
 | Techniques | Responsive / keyboard inspection, End-to-End Testing |
-| Evidence | [source](../../tests/payments-browser/payments.spec.ts) · pnpm test:payments · test-results/payments-e2e.json · Not Run |
+| Evidence | [source](../../tests/payments-browser/payments.spec.ts) · pnpm test:payments · test-results/payments-e2e.json · [batch](evidence/execution.json) |
 
 <a id="tc-qa-088"></a>
 
@@ -1680,11 +1680,11 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 | Test Steps | 1. Chạy đầy đủ pnpm test:payments; test có thể dùng trạng thái từ các ca trước trong cùng suite.<br>2. Reload và khôi phục same key |
 | Test Data | Server commit payment; response bị mất; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy. |
 | Expected Result | Một capture; không cho tạo ý định kinh tế mới vì timeout |
-| Actual Result | This reviewed test was not found in a fresh executed report |
-| Status | Not Run |
+| Actual Result | Single expected passing Playwright attempt |
+| Status | Passed |
 | Priority / Severity | P1 / — |
 | Techniques | Negative Testing, State Transition Testing |
-| Evidence | [source](../../tests/payments-browser/payments.spec.ts) · pnpm test:payments · test-results/payments-e2e.json · Not Run |
+| Evidence | [source](../../tests/payments-browser/payments.spec.ts) · pnpm test:payments · test-results/payments-e2e.json · [batch](evidence/execution.json) |
 
 <a id="tc-qa-089"></a>
 
@@ -1699,11 +1699,11 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 | Test Steps | 1. Chạy đầy đủ pnpm test:payments; test có thể dùng trạng thái từ các ca trước trong cùng suite.<br>2. Lưu hint<br>3. reload<br>4. gửi lại cùng ý định |
 | Test Data | Request mất trước dispatch; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy. |
 | Expected Result | Không bỏ key/context; cùng intent tiếp tục được an toàn |
-| Actual Result | This reviewed test was not found in a fresh executed report |
-| Status | Not Run |
+| Actual Result | Single expected passing Playwright attempt |
+| Status | Passed |
 | Priority / Severity | P1 / — |
 | Techniques | Negative Testing, State Transition Testing |
-| Evidence | [source](../../tests/payments-browser/payments.spec.ts) · pnpm test:payments · test-results/payments-e2e.json · Not Run |
+| Evidence | [source](../../tests/payments-browser/payments.spec.ts) · pnpm test:payments · test-results/payments-e2e.json · [batch](evidence/execution.json) |
 
 <a id="tc-qa-090"></a>
 
@@ -1718,11 +1718,11 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 | Test Steps | 1. Chạy đầy đủ pnpm test:payments; test có thể dùng trạng thái từ các ca trước trong cùng suite.<br>2. Xem panel và recovery controls |
 | Test Data | Payment unknown sau reload; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy. |
 | Expected Result | Giữ cùng intent; không hiển thị lựa chọn capture mới |
-| Actual Result | This reviewed test was not found in a fresh executed report |
-| Status | Not Run |
+| Actual Result | Single expected passing Playwright attempt |
+| Status | Passed |
 | Priority / Severity | P1 / — |
 | Techniques | Negative Testing, State Transition Testing |
-| Evidence | [source](../../tests/payments-browser/payments.spec.ts) · pnpm test:payments · test-results/payments-e2e.json · Not Run |
+| Evidence | [source](../../tests/payments-browser/payments.spec.ts) · pnpm test:payments · test-results/payments-e2e.json · [batch](evidence/execution.json) |
 
 <a id="tc-qa-091"></a>
 
@@ -1737,11 +1737,11 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 | Test Steps | 1. Chạy đầy đủ pnpm test:payments; test có thể dùng trạng thái từ các ca trước trong cùng suite.<br>2. Dùng lookup lại cùng intent theo UI |
 | Test Data | Scenario LATE; intent gốc chưa có posting; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy. |
 | Expected Result | Known posting hiện sau tra; không tạo khoản thu thứ hai |
-| Actual Result | This reviewed test was not found in a fresh executed report |
-| Status | Not Run |
+| Actual Result | Single expected passing Playwright attempt |
+| Status | Passed |
 | Priority / Severity | P1 / — |
 | Techniques | State Transition Testing |
-| Evidence | [source](../../tests/payments-browser/payments.spec.ts) · pnpm test:payments · test-results/payments-e2e.json · Not Run |
+| Evidence | [source](../../tests/payments-browser/payments.spec.ts) · pnpm test:payments · test-results/payments-e2e.json · [batch](evidence/execution.json) |
 
 <a id="tc-qa-092"></a>
 
@@ -1756,11 +1756,11 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 | Test Steps | 1. Chạy đầy đủ pnpm test:payments; test có thể dùng trạng thái từ các ca trước trong cùng suite.<br>2. Thử lại sau fail rõ<br>3. thử dispatch khi không lưu hint |
 | Test Data | Definitive failed hoặc storage disabled; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy. |
 | Expected Result | Fail rõ mới mở attempt; thiếu durable hint thì không dispatch |
-| Actual Result | This reviewed test was not found in a fresh executed report |
-| Status | Not Run |
+| Actual Result | Single expected passing Playwright attempt |
+| Status | Passed |
 | Priority / Severity | P1 / — |
 | Techniques | State Transition Testing, Negative Testing |
-| Evidence | [source](../../tests/payments-browser/payments.spec.ts) · pnpm test:payments · test-results/payments-e2e.json · Not Run |
+| Evidence | [source](../../tests/payments-browser/payments.spec.ts) · pnpm test:payments · test-results/payments-e2e.json · [batch](evidence/execution.json) |
 
 <a id="tc-qa-093"></a>
 
@@ -1775,11 +1775,11 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 | Test Steps | 1. Chạy đầy đủ pnpm test:stock; test có thể dùng trạng thái từ các ca trước trong cùng suite.<br>2. Gọi stock/receipt endpoints từng scope |
 | Test Data | Guest và5 role; stock routes/document kind; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy. |
 | Expected Result | Đúng role/kind; không tự có quyền kho từ Admin/Customer |
-| Actual Result | This reviewed test was not found in a fresh executed report |
-| Status | Not Run |
+| Actual Result | Single expected passing Playwright attempt |
+| Status | Passed |
 | Priority / Severity | P1 / — |
 | Techniques | Role-based Access Testing, Negative Testing |
-| Evidence | [source](../../tests/stock-browser/stock.spec.ts) · pnpm test:stock · test-results/stock-e2e.json · Not Run |
+| Evidence | [source](../../tests/stock-browser/stock.spec.ts) · pnpm test:stock · test-results/stock-e2e.json · [batch](evidence/execution.json) |
 
 <a id="tc-qa-094"></a>
 
@@ -1794,11 +1794,11 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 | Test Steps | 1. Chạy đầy đủ pnpm test:stock; test có thể dùng trạng thái từ các ca trước trong cùng suite.<br>2. Đọc tồn và thử cursor/query/set tổng không hợp lệ |
 | Test Data | Unknown balance; cursor khác query; duplicate fields; direct-set; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy. |
 | Expected Result | Unknown giữ unknown; cursor đúng scope; không sửa trực tiếp số tổng |
-| Actual Result | This reviewed test was not found in a fresh executed report |
-| Status | Not Run |
+| Actual Result | Single expected passing Playwright attempt |
+| Status | Passed |
 | Priority / Severity | P1 / — |
 | Techniques | Negative Testing, Boundary Value Analysis |
-| Evidence | [source](../../tests/stock-browser/stock.spec.ts) · pnpm test:stock · test-results/stock-e2e.json · Not Run |
+| Evidence | [source](../../tests/stock-browser/stock.spec.ts) · pnpm test:stock · test-results/stock-e2e.json · [batch](evidence/execution.json) |
 
 <a id="tc-qa-095"></a>
 
@@ -1813,11 +1813,11 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 | Test Steps | 1. Chạy đầy đủ pnpm test:stock; test có thể dùng trạng thái từ các ca trước trong cùng suite.<br>2. Gửi count/accept thiếu proof/version<br>3. replay và multi-line invalid |
 | Test Data | Receipt source; Origin/version sai; repeated intent; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy. |
 | Expected Result | Không ghi dở; chỉ nguồn vật lý hợp lệ được áp; không cộng lần hai |
-| Actual Result | This reviewed test was not found in a fresh executed report |
-| Status | Not Run |
+| Actual Result | Single expected passing Playwright attempt |
+| Status | Passed |
 | Priority / Severity | P1 / — |
 | Techniques | Negative Testing, State Transition Testing |
-| Evidence | [source](../../tests/stock-browser/stock.spec.ts) · pnpm test:stock · test-results/stock-e2e.json · Not Run |
+| Evidence | [source](../../tests/stock-browser/stock.spec.ts) · pnpm test:stock · test-results/stock-e2e.json · [batch](evidence/execution.json) |
 
 <a id="tc-qa-096"></a>
 
@@ -1832,11 +1832,11 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 | Test Steps | 1. Chạy đầy đủ pnpm test:stock; test có thể dùng trạng thái từ các ca trước trong cùng suite.<br>2. Tạo phiếu<br>3. ghi count<br>4. accept qua UI |
 | Test Data | Warehouse; supplier/physical/inspection refs cùng receipt; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy. |
 | Expected Result | Q/H theo thực nhận có nguồn; có journal, không giả từ expected |
-| Actual Result | This reviewed test was not found in a fresh executed report |
-| Status | Not Run |
+| Actual Result | Single expected passing Playwright attempt |
+| Status | Passed |
 | Priority / Severity | P1 / — |
 | Techniques | Positive Testing, End-to-End Testing |
-| Evidence | [source](../../tests/stock-browser/stock.spec.ts) · pnpm test:stock · test-results/stock-e2e.json · Not Run |
+| Evidence | [source](../../tests/stock-browser/stock.spec.ts) · pnpm test:stock · test-results/stock-e2e.json · [batch](evidence/execution.json) |
 
 <a id="tc-qa-097"></a>
 
@@ -1851,11 +1851,11 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 | Test Steps | 1. Chạy đầy đủ pnpm test:stock; test có thể dùng trạng thái từ các ca trước trong cùng suite.<br>2. Qualify một phần rồi kiểm lại/replay |
 | Test Data | Phần H còn lại có source inspection; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy. |
 | Expected Result | Chỉ H còn lại sang Q; public availability cập nhật đúng |
-| Actual Result | This reviewed test was not found in a fresh executed report |
-| Status | Not Run |
+| Actual Result | Single expected passing Playwright attempt |
+| Status | Passed |
 | Priority / Severity | P1 / — |
 | Techniques | State Transition Testing |
-| Evidence | [source](../../tests/stock-browser/stock.spec.ts) · pnpm test:stock · test-results/stock-e2e.json · Not Run |
+| Evidence | [source](../../tests/stock-browser/stock.spec.ts) · pnpm test:stock · test-results/stock-e2e.json · [batch](evidence/execution.json) |
 
 <a id="tc-qa-098"></a>
 
@@ -1870,11 +1870,11 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 | Test Steps | 1. Chạy đầy đủ pnpm test:stock; test có thể dùng trạng thái từ các ca trước trong cùng suite.<br>2. Đọc operational availability trước/sau reassignment |
 | Test Data | Sales có assignment rồi bị thu; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy. |
 | Expected Result | Chỉ A trong scope; không thấy Q/R/H/PII; mất quyền ngay |
-| Actual Result | This reviewed test was not found in a fresh executed report |
-| Status | Not Run |
+| Actual Result | Single expected passing Playwright attempt |
+| Status | Passed |
 | Priority / Severity | P1 / — |
 | Techniques | Role-based Access Testing, State Transition Testing |
-| Evidence | [source](../../tests/stock-browser/stock.spec.ts) · pnpm test:stock · test-results/stock-e2e.json · Not Run |
+| Evidence | [source](../../tests/stock-browser/stock.spec.ts) · pnpm test:stock · test-results/stock-e2e.json · [batch](evidence/execution.json) |
 
 <a id="tc-qa-099"></a>
 
@@ -1889,11 +1889,11 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 | Test Steps | 1. Chạy đầy đủ pnpm test:stock; test có thể dùng trạng thái từ các ca trước trong cùng suite.<br>2. Count và accept dữ liệu chưa đủ hoặc gán tổng cho từng dòng |
 | Test Data | Expected source unknown; multi-line physical totals; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy. |
 | Expected Result | Giữ pending review; không cộng Q từ số không có căn cứ |
-| Actual Result | This reviewed test was not found in a fresh executed report |
-| Status | Not Run |
+| Actual Result | Single expected passing Playwright attempt |
+| Status | Passed |
 | Priority / Severity | P1 / — |
 | Techniques | Negative Testing, Decision Table Testing |
-| Evidence | [source](../../tests/stock-browser/stock.spec.ts) · pnpm test:stock · test-results/stock-e2e.json · Not Run |
+| Evidence | [source](../../tests/stock-browser/stock.spec.ts) · pnpm test:stock · test-results/stock-e2e.json · [batch](evidence/execution.json) |
 
 <a id="tc-qa-100"></a>
 
@@ -1908,11 +1908,11 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 | Test Steps | 1. Chạy đầy đủ pnpm test:stock; test có thể dùng trạng thái từ các ca trước trong cùng suite.<br>2. Mở kho/journal<br>3. kiểm layout và ảnh |
 | Test Data | Stockroom và sourced ledger ở4 viewport; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy. |
 | Expected Result | Không overflow; dữ liệu nguồn đọc được trên desktop/tablet/mobile |
-| Actual Result | This reviewed test was not found in a fresh executed report |
-| Status | Not Run |
+| Actual Result | Single expected passing Playwright attempt |
+| Status | Passed |
 | Priority / Severity | P2 / — |
 | Techniques | Responsive / keyboard inspection, End-to-End Testing |
-| Evidence | [source](../../tests/stock-browser/stock.spec.ts) · pnpm test:stock · test-results/stock-e2e.json · Not Run |
+| Evidence | [source](../../tests/stock-browser/stock.spec.ts) · pnpm test:stock · test-results/stock-e2e.json · [batch](evidence/execution.json) |
 
 <a id="tc-qa-101"></a>
 
@@ -1927,11 +1927,11 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 | Test Steps | 1. Chạy đầy đủ pnpm test:cod; test có thể dùng trạng thái từ các ca trước trong cùng suite.<br>2. Ghi collection<br>3. đối soát<br>4. nhập settlement qua UI |
 | Test Data | Nguồn COD collected gross và settled net/fee độc lập; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy. |
 | Expected Result | Tách gross/fee/net; không cộng gross+net hoặc coi giao là tiền về |
-| Actual Result | This reviewed test was not found in a fresh executed report |
-| Status | Not Run |
+| Actual Result | Single expected passing Playwright attempt |
+| Status | Passed |
 | Priority / Severity | P1 / — |
 | Techniques | State Transition Testing, End-to-End Testing |
-| Evidence | [source](../../tests/cod-browser/cod.spec.ts) · pnpm test:cod · test-results/cod-e2e.json · Not Run |
+| Evidence | [source](../../tests/cod-browser/cod.spec.ts) · pnpm test:cod · test-results/cod-e2e.json · [batch](evidence/execution.json) |
 
 <a id="tc-qa-102"></a>
 
@@ -1946,11 +1946,11 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 | Test Steps | 1. Chạy đầy đủ pnpm test:completion; test có thể dùng trạng thái từ các ca trước trong cùng suite.<br>2. Thử complete trước đủ tiền<br>3. đối soát settlement rồi complete |
 | Test Data | Delivered COD đã recognition nhưng chưa settled; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy. |
 | Expected Result | Unpaid vẫn recognition; T05 chỉ sau đủ nguồn net; không issue/thu lại |
-| Actual Result | This reviewed test was not found in a fresh executed report |
-| Status | Not Run |
+| Actual Result | Single expected passing Playwright attempt |
+| Status | Passed |
 | Priority / Severity | P1 / — |
 | Techniques | State Transition Testing, End-to-End Testing |
-| Evidence | [source](../../tests/completion-browser/completion.spec.ts) · pnpm test:completion · test-results/completion-e2e.json · Not Run |
+| Evidence | [source](../../tests/completion-browser/completion.spec.ts) · pnpm test:completion · test-results/completion-e2e.json · [batch](evidence/execution.json) |
 
 <a id="tc-qa-103"></a>
 
@@ -1965,11 +1965,11 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 | Test Steps | 1. Chạy đầy đủ pnpm test:delivery; test có thể dùng trạng thái từ các ca trước trong cùng suite.<br>2. Mở timeline và payment progress trên desktop/mobile |
 | Test Data | Own order có carrier delivered source; COD chưa thu; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy. |
 | Expected Result | Hiện Delivered theo nguồn; COD outstanding riêng, chưa shop nhận tiền |
-| Actual Result | This reviewed test was not found in a fresh executed report |
-| Status | Not Run |
+| Actual Result | Single expected passing Playwright attempt |
+| Status | Passed |
 | Priority / Severity | P1 / — |
 | Techniques | State Transition Testing, End-to-End Testing |
-| Evidence | [source](../../tests/delivery-browser/delivery.spec.ts) · pnpm test:delivery · test-results/delivery-e2e.json · Not Run |
+| Evidence | [source](../../tests/delivery-browser/delivery.spec.ts) · pnpm test:delivery · test-results/delivery-e2e.json · [batch](evidence/execution.json) |
 
 <a id="tc-qa-104"></a>
 
@@ -1984,11 +1984,11 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 | Test Steps | 1. Chạy đầy đủ pnpm test:disputes; test có thể dùng trạng thái từ các ca trước trong cùng suite.<br>2. Ghi investigation<br>3. xét conclusion<br>4. xem own view |
 | Test Data | Sales điều tra; Manager được delegate conclusion; evidence đúng case; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy. |
 | Expected Result | Giữ claim/carrier; chỉ public result được công bố; không economic effects |
-| Actual Result | This reviewed test was not found in a fresh executed report |
-| Status | Not Run |
+| Actual Result | Single expected passing Playwright attempt |
+| Status | Passed |
 | Priority / Severity | P1 / — |
 | Techniques | State Transition Testing, End-to-End Testing |
-| Evidence | [source](../../tests/disputes-browser/disputes.spec.ts) · pnpm test:disputes · test-results/disputes-e2e.json · Not Run |
+| Evidence | [source](../../tests/disputes-browser/disputes.spec.ts) · pnpm test:disputes · test-results/disputes-e2e.json · [batch](evidence/execution.json) |
 
 <a id="tc-qa-105"></a>
 
@@ -2003,11 +2003,11 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 | Test Steps | 1. Chạy đầy đủ pnpm test:fulfillment; test có thể dùng trạng thái từ các ca trước trong cùng suite.<br>2. Đóng gói rồi ghi bàn giao nguồn T03 qua UI |
 | Test Data | Assigned order Processing; packed lines; physical source; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy. |
 | Expected Result | Issue Q/R đúng một lần; Shipping; không coi là đã thu COD |
-| Actual Result | This reviewed test was not found in a fresh executed report |
-| Status | Not Run |
+| Actual Result | Single expected passing Playwright attempt |
+| Status | Passed |
 | Priority / Severity | P1 / — |
 | Techniques | State Transition Testing, End-to-End Testing |
-| Evidence | [source](../../tests/fulfillment-browser/fulfillment.spec.ts) · pnpm test:fulfillment · test-results/fulfillment-e2e.json · Not Run |
+| Evidence | [source](../../tests/fulfillment-browser/fulfillment.spec.ts) · pnpm test:fulfillment · test-results/fulfillment-e2e.json · [batch](evidence/execution.json) |
 
 <a id="tc-qa-106"></a>
 
@@ -2022,11 +2022,11 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 | Test Steps | 1. Chạy đầy đủ pnpm test:orders; test có thể dùng trạng thái từ các ca trước trong cùng suite.<br>2. Thực hiện handoff<br>3. đọc lại hai link bằng A và B |
 | Test Data | Request/order cùng assigned SalesA; receiverSalesB; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy. |
 | Expected Result | Assignment hai phía đồng bộ; A mất scope ngay, lịch sử vẫn giữ |
-| Actual Result | This reviewed test was not found in a fresh executed report |
-| Status | Not Run |
+| Actual Result | Single expected passing Playwright attempt |
+| Status | Passed |
 | Priority / Severity | P1 / — |
 | Techniques | State Transition Testing, Role-based Access Testing |
-| Evidence | [source](../../tests/orders-browser/orders.spec.ts) · pnpm test:orders · test-results/orders-e2e.json · Not Run |
+| Evidence | [source](../../tests/orders-browser/orders.spec.ts) · pnpm test:orders · test-results/orders-e2e.json · [batch](evidence/execution.json) |
 
 <a id="tc-qa-107"></a>
 
@@ -2041,11 +2041,11 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 | Test Steps | 1. Chạy đầy đủ pnpm test:orders; test có thể dùng trạng thái từ các ca trước trong cùng suite.<br>2. Replay và gửi đồng thời các key<br>3. kiểm events/kho/tiền |
 | Test Data | Cùng order/version; T01/T02 keys lặp hoặc cạnh tranh; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy. |
 | Expected Result | Không nhân T01/T02; stage command chưa issue hoặc capture |
-| Actual Result | This reviewed test was not found in a fresh executed report |
-| Status | Not Run |
+| Actual Result | Single expected passing Playwright attempt |
+| Status | Passed |
 | Priority / Severity | P1 / — |
 | Techniques | State Transition Testing, Decision Table Testing |
-| Evidence | [source](../../tests/orders-browser/orders.spec.ts) · pnpm test:orders · test-results/orders-e2e.json · Not Run |
+| Evidence | [source](../../tests/orders-browser/orders.spec.ts) · pnpm test:orders · test-results/orders-e2e.json · [batch](evidence/execution.json) |
 
 <a id="tc-qa-108"></a>
 
@@ -2060,11 +2060,11 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 | Test Steps | 1. Chạy đầy đủ pnpm test:orders; test có thể dùng trạng thái từ các ca trước trong cùng suite.<br>2. Thử confirm<br>3. bổ sung source/posting rồi confirm |
 | Test Data | Online payment unknown; late source cùng original intent; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy. |
 | Expected Result | Unknown chặn T01; chỉ sau actual posting mới xử lý được |
-| Actual Result | This reviewed test was not found in a fresh executed report |
-| Status | Not Run |
+| Actual Result | Single expected passing Playwright attempt |
+| Status | Passed |
 | Priority / Severity | P1 / — |
 | Techniques | Negative Testing, State Transition Testing |
-| Evidence | [source](../../tests/orders-browser/orders.spec.ts) · pnpm test:orders · test-results/orders-e2e.json · Not Run |
+| Evidence | [source](../../tests/orders-browser/orders.spec.ts) · pnpm test:orders · test-results/orders-e2e.json · [batch](evidence/execution.json) |
 
 <a id="tc-qa-109"></a>
 
@@ -2079,11 +2079,11 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 | Test Steps | 1. Chạy đầy đủ pnpm test:orders; test có thể dùng trạng thái từ các ca trước trong cùng suite.<br>2. Chọn receiver<br>3. confirm và process<br>4. xem timeline khách |
 | Test Data | Manager phân công; assigned Sales; owner view; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy. |
 | Expected Result | Đúng actor và state; owner biết đang xử lý, không báo giao hoặc paid giả |
-| Actual Result | This reviewed test was not found in a fresh executed report |
-| Status | Not Run |
+| Actual Result | Single expected passing Playwright attempt |
+| Status | Passed |
 | Priority / Severity | P1 / — |
 | Techniques | State Transition Testing, End-to-End Testing |
-| Evidence | [source](../../tests/orders-browser/orders.spec.ts) · pnpm test:orders · test-results/orders-e2e.json · Not Run |
+| Evidence | [source](../../tests/orders-browser/orders.spec.ts) · pnpm test:orders · test-results/orders-e2e.json · [batch](evidence/execution.json) |
 
 <a id="tc-qa-110"></a>
 
@@ -2098,11 +2098,11 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 | Test Steps | 1. Chạy đầy đủ pnpm test:showcase; test có thể dùng trạng thái từ các ca trước trong cùng suite.<br>2. Chọn Nam/Nữ<br>3. kiểm cards và href ảnh/nổi bật trước/sau |
 | Test Data | Danh mục Nam/Nữ; featured/hero hiện hành; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy. |
 | Expected Result | Gợi ý đúng collection; không suy giới tính hồ sơ; hero/featured giữ nguyên |
-| Actual Result | This reviewed test was not found in a fresh executed report |
-| Status | Not Run |
+| Actual Result | Single expected passing Playwright attempt |
+| Status | Passed |
 | Priority / Severity | P2 / — |
 | Techniques | Responsive / keyboard inspection, Positive Testing |
-| Evidence | [source](../../tests/showcase-browser/showcase.spec.ts) · pnpm test:showcase · test-results/showcase-e2e.json · Not Run |
+| Evidence | [source](../../tests/showcase-browser/showcase.spec.ts) · pnpm test:showcase · test-results/showcase-e2e.json · [batch](evidence/execution.json) |
 
 <a id="tc-qa-111"></a>
 
@@ -2117,11 +2117,11 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 | Test Steps | 1. Chạy đầy đủ pnpm test:showcase; test có thể dùng trạng thái từ các ca trước trong cùng suite.<br>2. Lọc novelty<br>3. mở chi tiết và kiểm cả mobile/desktop |
 | Test Data | 10 bộ liền thân unisex; variants và media có nguồn; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy. |
 | Expected Result | Đủ10 bộ nối áo xuống quần;4SKU/mẫu; category membership đúng |
-| Actual Result | This reviewed test was not found in a fresh executed report |
-| Status | Not Run |
+| Actual Result | Single expected passing Playwright attempt |
+| Status | Passed |
 | Priority / Severity | P2 / — |
 | Techniques | Positive Testing, Responsive / keyboard inspection |
-| Evidence | [source](../../tests/showcase-browser/showcase.spec.ts) · pnpm test:showcase · test-results/showcase-e2e.json · Not Run |
+| Evidence | [source](../../tests/showcase-browser/showcase.spec.ts) · pnpm test:showcase · test-results/showcase-e2e.json · [batch](evidence/execution.json) |
 
 <a id="tc-qa-112"></a>
 
@@ -2136,11 +2136,11 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 | Test Steps | 1. Chạy đầy đủ pnpm test:showcase; test có thể dùng trạng thái từ các ca trước trong cùng suite.<br>2. Đăng nhập từng account<br>3. gọi report |
 | Test Data | 5staff và1Customer trong showcase riêng; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy. |
 | Expected Result | Đăng nhập được; chỉ Manager có report permission, không mở rộng role khác |
-| Actual Result | This reviewed test was not found in a fresh executed report |
-| Status | Not Run |
+| Actual Result | Single expected passing Playwright attempt |
+| Status | Passed |
 | Priority / Severity | P2 / — |
 | Techniques | Role-based Access Testing |
-| Evidence | [source](../../tests/showcase-browser/showcase.spec.ts) · pnpm test:showcase · test-results/showcase-e2e.json · Not Run |
+| Evidence | [source](../../tests/showcase-browser/showcase.spec.ts) · pnpm test:showcase · test-results/showcase-e2e.json · [batch](evidence/execution.json) |
 
 <a id="tc-qa-113"></a>
 
@@ -2155,11 +2155,11 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 | Test Steps | 1. Chạy đầy đủ pnpm test:integration; test có thể dùng trạng thái từ các ca trước trong cùng suite.<br>2. Submit quote cũ với consent<br>3. đọc snapshot toàn bộ collections trước/sau |
 | Test Data | Quote còn hạn5 phút; coupon đổi effectiveTo thành quá khứ sau preview; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy. |
 | Expected Result | HTTP409 COUPON_CHANGED; không order/R/usage/payment hoặc consume quote |
-| Actual Result | This reviewed test was not found in a fresh executed report |
-| Status | Not Run |
+| Actual Result | Assertions executed and passed |
+| Status | Passed |
 | Priority / Severity | P1 / — |
 | Techniques | Boundary Value Analysis, State Transition Testing |
-| Evidence | [source](../../tests/integration/checkout.test.ts) · pnpm test:integration · test-results/qa-integration.json · Not Run |
+| Evidence | [source](../../tests/integration/checkout.test.ts) · pnpm test:integration · test-results/qa-integration.json · [batch](evidence/execution.json) |
 
 <a id="tc-qa-114"></a>
 
@@ -2174,11 +2174,11 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 | Test Steps | 1. Chạy đầy đủ pnpm test:integration; test có thể dùng trạng thái từ các ca trước trong cùng suite.<br>2. Đọc lại own order và raw revisions<br>3. buyer mới tạo quote |
 | Test Data | Đơn đã chốt; currentPriceVnd tăng100000VND trong DB test; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy. |
 | Expected Result | Đơn/snapshot/tổng cũ giữ nguyên; quote mới tăng100000VND đúng nguồn |
-| Actual Result | This reviewed test was not found in a fresh executed report |
-| Status | Not Run |
+| Actual Result | Assertions executed and passed |
+| Status | Passed |
 | Priority / Severity | P1 / — |
 | Techniques | State Transition Testing |
-| Evidence | [source](../../tests/integration/checkout.test.ts) · pnpm test:integration · test-results/qa-integration.json · Not Run |
+| Evidence | [source](../../tests/integration/checkout.test.ts) · pnpm test:integration · test-results/qa-integration.json · [batch](evidence/execution.json) |
 
 <a id="tc-qa-115"></a>
 
@@ -2193,11 +2193,11 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 | Test Steps | 1. Chạy đầy đủ pnpm test:integration; test có thể dùng trạng thái từ các ca trước trong cùng suite.<br>2. Đổi từng nguồn thời hạn<br>3. quote<br>4. đặt ngưỡng theo eligible basis |
 | Test Data | Offer expired/not-yet-active/thiếu effectiveFrom; minimum500000 chỉ selected SKU; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy. |
 | Expected Result | Expired và chưa hiệu lực rejected; thiếu thời gian409; không lấy dòng ngoài điều kiện bù minimum |
-| Actual Result | This reviewed test was not found in a fresh executed report |
-| Status | Not Run |
+| Actual Result | Assertions executed and passed |
+| Status | Passed |
 | Priority / Severity | P1 / — |
 | Techniques | Boundary Value Analysis, Decision Table Testing |
-| Evidence | [source](../../tests/integration/cart.test.ts) · pnpm test:integration · test-results/qa-integration.json · Not Run |
+| Evidence | [source](../../tests/integration/cart.test.ts) · pnpm test:integration · test-results/qa-integration.json · [batch](evidence/execution.json) |
 
 <a id="tc-qa-116"></a>
 
@@ -2212,11 +2212,11 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 | Test Steps | 1. Chạy đầy đủ pnpm test:integration; test có thể dùng trạng thái từ các ca trước trong cùng suite.<br>2. Quote khi hết tổng<br>3. tăng tổng nhưng giữ per-customer<br>4. sau fixture restored thì quote |
 | Test Data | SIM-QUOTA total1/perCustomer1; usage pending_review holdsQuota=true; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy. |
 | Expected Result | Reject cả hai giới hạn; quote không chiếm/trả lượt; restored đủ căn cứ mới eligible |
-| Actual Result | This reviewed test was not found in a fresh executed report |
-| Status | Not Run |
+| Actual Result | Assertions executed and passed |
+| Status | Passed |
 | Priority / Severity | P1 / — |
 | Techniques | Boundary Value Analysis, Decision Table Testing |
-| Evidence | [source](../../tests/integration/cart.test.ts) · pnpm test:integration · test-results/qa-integration.json · Not Run |
+| Evidence | [source](../../tests/integration/cart.test.ts) · pnpm test:integration · test-results/qa-integration.json · [batch](evidence/execution.json) |
 
 <a id="tc-qa-117"></a>
 
@@ -2231,11 +2231,11 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 | Test Steps | 1. Chạy đầy đủ pnpm test:integration; test có thể dùng trạng thái từ các ca trước trong cùng suite.<br>2. Quote selected_skus<br>3. bỏ cap<br>4. làm counter không khớp usage |
 | Test Data | Một SKU eligible và một ineligible; cap hoặc counter thiếu coverage; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy. |
 | Expected Result | Phân bổ40000/0 cho đúng dòng; unknown rule/counter chặn409 thay suy0 |
-| Actual Result | This reviewed test was not found in a fresh executed report |
-| Status | Not Run |
+| Actual Result | Assertions executed and passed |
+| Status | Passed |
 | Priority / Severity | P1 / — |
 | Techniques | Decision Table Testing, Negative Testing |
-| Evidence | [source](../../tests/integration/cart.test.ts) · pnpm test:integration · test-results/qa-integration.json · Not Run |
+| Evidence | [source](../../tests/integration/cart.test.ts) · pnpm test:integration · test-results/qa-integration.json · [batch](evidence/execution.json) |
 
 <a id="tc-qa-118"></a>
 
@@ -2250,11 +2250,11 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 | Test Steps | 1. Chạy đầy đủ pnpm test:integration; test có thể dùng trạng thái từ các ca trước trong cùng suite.<br>2. Quote khi hai loại giảm cùng tồn tại<br>3. chuyển compatibility thành unknown |
 | Test Data | Product discount40000; coupon cùng đơn; compatibility forbidden/unknown; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy. |
 | Expected Result | Product discount riêng; coupon incompatible; total419000; unknown409 |
-| Actual Result | This reviewed test was not found in a fresh executed report |
-| Status | Not Run |
+| Actual Result | Assertions executed and passed |
+| Status | Passed |
 | Priority / Severity | P1 / — |
 | Techniques | Decision Table Testing, Negative Testing |
-| Evidence | [source](../../tests/integration/cart.test.ts) · pnpm test:integration · test-results/qa-integration.json · Not Run |
+| Evidence | [source](../../tests/integration/cart.test.ts) · pnpm test:integration · test-results/qa-integration.json · [batch](evidence/execution.json) |
 
 <a id="tc-qa-119"></a>
 
@@ -2269,11 +2269,11 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 | Test Steps | 1. Chạy đầy đủ pnpm test; test có thể dùng trạng thái từ các ca trước trong cùng suite.<br>2. Tính giảm cho basis500000/5/20<br>3. kiểm thiếu cap và tràn MoneyVND |
 | Test Data | Rate1000bps; cap40000; fixed100 trên basis20; tiền vượt trần; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy. |
 | Expected Result | Kết quả40000/1/20; thiếu cap hoặc vượt giới hạn phải reject |
-| Actual Result | This reviewed test was not found in a fresh executed report |
-| Status | Not Run |
+| Actual Result | Assertions executed and passed |
+| Status | Passed |
 | Priority / Severity | P1 / — |
 | Techniques | Boundary Value Analysis |
-| Evidence | [source](../../tests/unit/cart.test.ts) · pnpm check · test-results/qa-unit.json · Not Run |
+| Evidence | [source](../../tests/unit/cart.test.ts) · pnpm check · test-results/qa-unit.json · [batch](evidence/execution.json) |
 
 <a id="tc-qa-120"></a>
 
@@ -2288,11 +2288,11 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 | Test Steps | 1. Chạy đầy đủ pnpm test:integration; test có thể dùng trạng thái từ các ca trước trong cùng suite.<br>2. Gửi request<br>3. nhận kiểm hàng<br>4. thử eligible rồi quyết định ineligible |
 | Test Data | Sourced delivery đã8ngày; policy change-of-mind7ngày; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy. |
 | Expected Result | Không eligible quá hạn; case rejected vẫn lưu; order giữ Delivered |
-| Actual Result | This reviewed test was not found in a fresh executed report |
-| Status | Not Run |
+| Actual Result | Assertions executed and passed |
+| Status | Passed |
 | Priority / Severity | P1 / — |
 | Techniques | Boundary Value Analysis, State Transition Testing |
-| Evidence | [source](../../tests/integration/order-work.test.ts) · pnpm test:integration · test-results/qa-integration.json · Not Run |
+| Evidence | [source](../../tests/integration/order-work.test.ts) · pnpm test:integration · test-results/qa-integration.json · [batch](evidence/execution.json) |
 
 <a id="tc-qa-121"></a>
 
@@ -2307,11 +2307,11 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 | Test Steps | 1. Chạy đầy đủ pnpm test; test có thể dùng trạng thái từ các ca trước trong cùng suite.<br>2. Tính RPT01 và RPT02 trên cùng grain |
 | Test Data | Canonical reporting-fixtures; recognition và commercial reductions trong kỳ; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy. |
 | Expected Result | Gross850000; net605000; không trừ refund hoặc carrier fee lần hai |
-| Actual Result | This reviewed test was not found in a fresh executed report |
-| Status | Not Run |
+| Actual Result | Assertions executed and passed |
+| Status | Passed |
 | Priority / Severity | P1 / — |
 | Techniques | Decision Table Testing |
-| Evidence | [source](../../tests/unit/reporting.test.ts) · pnpm check · test-results/qa-unit.json · Not Run |
+| Evidence | [source](../../tests/unit/reporting.test.ts) · pnpm check · test-results/qa-unit.json · [batch](evidence/execution.json) |
 
 <a id="tc-qa-122"></a>
 
@@ -2326,11 +2326,11 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 | Test Steps | 1. Chạy đầy đủ pnpm test; test có thể dùng trạng thái từ các ca trước trong cùng suite.<br>2. Tính count, cancellation và return ratios |
 | Test Data | 4 đơn tạo;1hủy;3đơn giao;1return eligible trong fixture; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy. |
 | Expected Result | Count4; hủy1/4 theo created cohort; trả1/3 theo delivered cohort |
-| Actual Result | This reviewed test was not found in a fresh executed report |
-| Status | Not Run |
+| Actual Result | Assertions executed and passed |
+| Status | Passed |
 | Priority / Severity | P1 / — |
 | Techniques | Decision Table Testing |
-| Evidence | [source](../../tests/unit/reporting.test.ts) · pnpm check · test-results/qa-unit.json · Not Run |
+| Evidence | [source](../../tests/unit/reporting.test.ts) · pnpm check · test-results/qa-unit.json · [batch](evidence/execution.json) |
 
 <a id="tc-qa-123"></a>
 
@@ -2345,11 +2345,11 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 | Test Steps | 1. Chạy đầy đủ pnpm test; test có thể dùng trạng thái từ các ca trước trong cùng suite.<br>2. Tính gross với end ngày2<br>3. đổi recordedAt của sales sang ngày9 |
 | Test Data | Kỳ [start,end); source recordedAt sau asOf; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy. |
 | Expected Result | End exclusive giữ400000; nguồn biết muộn bị loại khỏi asOf cũ |
-| Actual Result | This reviewed test was not found in a fresh executed report |
-| Status | Not Run |
+| Actual Result | Assertions executed and passed |
+| Status | Passed |
 | Priority / Severity | P1 / — |
 | Techniques | Boundary Value Analysis |
-| Evidence | [source](../../tests/unit/reporting.test.ts) · pnpm check · test-results/qa-unit.json · Not Run |
+| Evidence | [source](../../tests/unit/reporting.test.ts) · pnpm check · test-results/qa-unit.json · [batch](evidence/execution.json) |
 
 <a id="tc-qa-124"></a>
 
@@ -2364,11 +2364,11 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 | Test Steps | 1. Chạy đầy đủ pnpm test:integration; test có thể dùng trạng thái từ các ca trước trong cùng suite.<br>2. Snapshot collections<br>3. submit với fault injection<br>4. đối chiếu sau lỗi |
 | Test Data | Quote2SKU + coupon; fault tại insert reservation thứ2; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy. |
 | Expected Result | Rollback toàn bộ order/request/holds/quota/cart; không partial commit |
-| Actual Result | This reviewed test was not found in a fresh executed report |
-| Status | Not Run |
+| Actual Result | Assertions executed and passed |
+| Status | Passed |
 | Priority / Severity | P1 / — |
 | Techniques | Negative Testing, Decision Table Testing |
-| Evidence | [source](../../tests/integration/checkout.test.ts) · pnpm test:integration · test-results/qa-integration.json · Not Run |
+| Evidence | [source](../../tests/integration/checkout.test.ts) · pnpm test:integration · test-results/qa-integration.json · [batch](evidence/execution.json) |
 
 <a id="tc-qa-125"></a>
 
@@ -2383,11 +2383,11 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 | Test Steps | 1. Chạy đầy đủ pnpm test:integration; test có thể dùng trạng thái từ các ca trước trong cùng suite.<br>2. Execute hai refund đồng thời trên live budget |
 | Test Data | Hai đề nghị đã approved; mỗi đề nghị2/3 khoản đã thu; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy. |
 | Expected Result | Chỉ một execute thắng; P bằng đúng2/3 C; không vượt entitlement |
-| Actual Result | This reviewed test was not found in a fresh executed report |
-| Status | Not Run |
+| Actual Result | Assertions executed and passed |
+| Status | Passed |
 | Priority / Severity | P1 / — |
 | Techniques | Boundary Value Analysis, Decision Table Testing |
-| Evidence | [source](../../tests/integration/order-work.test.ts) · pnpm test:integration · test-results/qa-integration.json · Not Run |
+| Evidence | [source](../../tests/integration/order-work.test.ts) · pnpm test:integration · test-results/qa-integration.json · [batch](evidence/execution.json) |
 
 <a id="tc-qa-126"></a>
 
@@ -2402,11 +2402,11 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 | Test Steps | 1. Chạy đầy đủ pnpm test:integration; test có thể dùng trạng thái từ các ca trước trong cùng suite.<br>2. So RPT01/02/03/04 thực với totals độc lập<br>3. gọi thiếu coverage và sai role |
 | Test Data | DB300đơn;24Cancelled;12Returned/refund; Manager/Customer; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy. |
 | Expected Result | Gross/net/count/hủy khớp; return/history vẫn incomplete; Customer403 |
-| Actual Result | This reviewed test was not found in a fresh executed report |
-| Status | Not Run |
+| Actual Result | Assertions executed and passed |
+| Status | Passed |
 | Priority / Severity | P1 / — |
 | Techniques | End-to-End Testing, Decision Table Testing |
-| Evidence | [source](../../tests/integration/demo-data.test.ts) · pnpm test:integration · test-results/qa-integration.json · Not Run |
+| Evidence | [source](../../tests/integration/demo-data.test.ts) · pnpm test:integration · test-results/qa-integration.json · [batch](evidence/execution.json) |
 
 <a id="tc-qa-127"></a>
 
@@ -2421,11 +2421,11 @@ Nguồn thiết kế máy đọc: [cases.json](cases.json). Bản CSV đầy đ�
 | Test Steps | 1. Chạy đầy đủ pnpm test:integration; test có thể dùng trạng thái từ các ca trước trong cùng suite.<br>2. Yêu cầu quote từng trường hợp<br>3. đọc draft sau reject |
 | Test Data | Giỏ rỗng; stock unknown; lượng yêu cầu vượt A; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy. |
 | Expected Result | Không quote thành công giả; không giữ hàng; draft còn nguyên để sửa |
-| Actual Result | This reviewed test was not found in a fresh executed report |
-| Status | Not Run |
+| Actual Result | Assertions executed and passed |
+| Status | Passed |
 | Priority / Severity | P1 / — |
 | Techniques | Boundary Value Analysis, Negative Testing |
-| Evidence | [source](../../tests/integration/cart.test.ts) · pnpm test:integration · test-results/qa-integration.json · Not Run |
+| Evidence | [source](../../tests/integration/cart.test.ts) · pnpm test:integration · test-results/qa-integration.json · [batch](evidence/execution.json) |
 
 <a id="tc-qa-128"></a>
 

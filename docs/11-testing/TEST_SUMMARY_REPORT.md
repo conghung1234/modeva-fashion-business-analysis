@@ -6,13 +6,13 @@
 | Giai đoạn | Phase11 — Testing & Quality Assurance |
 | Loại bằng chứng | Simulated; AI-assisted self-review, không reviewer nghiệp vụ độc lập |
 
-**Not Run** — đây là thiết kế kiểm thử; chưa có batch QA hiện hành. Không dùng kết quả Phase10 thay cho batch này.
+Nguồn thực thi: commit/base `db40b70712460aca5d9ebab44c11da9338588215`; [runtime](evidence/execution.json), [assertions chuẩn hóa](evidence/assertions.json), [receipt đầy đủ](../09-development/evidence/phase11/validation.json).
 
 | TC thiết kế | Có binding | Passed | Failed | Blocked | Not Run |
 |---|---|---|---|---|---|
-| 137 | 127 | 0 | 0 | 10 | 127 |
+| 137 | 127 | 127 | 0 | 10 | 0 |
 
-**Hard gate của phạm vi đã triển khai: Not Run.** No-Go: execution incomplete or failed.
+**Hard gate của phạm vi đã triển khai: Passed.** Conditional: implemented simulated web scope verified; full-scope/production No-Go.
 
 Phạm vi: hệ thống web MODEVA mô phỏng đã triển khai. Test liên quan một requirement/AC là ví dụ hỗ trợ được review, không tự chứng minh toàn bộ Given/When/Then hoặc nghiệm thu kinh doanh. Giữ 99 business +2 health so với112 API/120 AC là partial. Các ca thiếu producer/load/restore được Blocked có nguồn, không đổi thành Passed.
 

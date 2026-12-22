@@ -24,6 +24,6 @@ Người thực hiện: Codex/AI hỗ trợ BA/Dev/QA trong cùng workspace; kh�
 
 | TC thiết kế | Có binding | Passed | Failed | Blocked | Not Run |
 |---|---|---|---|---|---|
-| 137 | 127 | 0 | 0 | 10 | 127 |
+| 137 | 127 | 127 | 0 | 10 | 0 |
 
-**Not Run** — đây là thiết kế kiểm thử; chưa có batch QA hiện hành. Không dùng kết quả Phase10 thay cho batch này.
+Nguồn thực thi: commit/base `db40b70712460aca5d9ebab44c11da9338588215`; [runtime](evidence/execution.json), [assertions chuẩn hóa](evidence/assertions.json), [receipt đầy đủ](../09-development/evidence/phase11/validation.json).
