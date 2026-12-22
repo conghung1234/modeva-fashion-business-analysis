@@ -62,3 +62,10 @@ RPT05/08/09 vẫn giữ incomplete/null do full exchange, incoming history và i
 `pnpm check`; `pnpm build` rồi `pnpm test:demo-data` để chạy test dataset đầy đủ (cần Chrome local hoặc Chromium đã cài trên CI). `pnpm verify:aftersales` chạy toàn bộ hồi quy và ghi bằng chứng gắn hash nguồn. Test dùng namespace/receipt mới, kiểm rỗng trước dựng và ownership trước cleanup; không drop DB của người dùng.
 
 Named assertions trong `tests/integration/demo-data.test.ts` đi qua mất phản hồi checkout rồi resume, lease cạnh tranh, dataset300 và đối soát, report consumer/quyền, report UI390/1440 và source pagination, completed replay chỉ đọc, catalogue/balance/export/owner drift. Unit plan kiểm closed months, phân bố, mapping khách mua thay thế, đường dẫn private và clock guard. Đây là runtime mô phỏng và tự review; Phase11 QA/UAT, full exchange/review API và deploy vẫn là việc tiếp theo hoặc backlog được ghi rõ.
+
+
+## Chốt truy vết TR-001
+
+TR-001 và các bullet Phase10 trong MASTER_PROMPT được kiểm ở lớp dữ liệu: cardinality catalogue/accounts,300 order/6 month,10 promotions, receipt/issue/cancel/return/refund,56 purchase-linked review fixtures,6 sourced replacement mappings và out/low stock. [Manifest local](evidence/manifest.json) giữ counts/totals, [credits](ASSET_CREDITS.md) giữ nguồn ảnh. Không thay approval/status của các requirement chức năng core deferred chỉ vì có fixture.
+
+CI source `c7b85e5`:78unit/278integration/164Playwright Passed, lint/typecheck/build/peers/audit; [CI](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/51038209225), [receipt](../09-development/evidence/phase10/validation.json), [CI metadata](../09-development/evidence/phase10/ci.json),354hashes/103ảnh. Runtime integration có dataset report UI390/1440; không đếm lặp thành test case khác. Artifact archiveSHA256 và source/screenshot freshness đã kiểm. Các commit docs/evidence sau giữ nguyên nguồn đã được CI chạy. Kết quả này chốt dữ liệu Phase10 theo giới hạn trên, không chốt độc lập QA/UAT hoặc core review/native exchange.

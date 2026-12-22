@@ -1,0 +1,18 @@
+{
+  "result": "Passed",
+  "businessData": "Simulated",
+  "sourceCommit": "c7b85e5c54385ddff200cf603367b768c11cdb3b",
+  "runId": 51038209225,
+  "jobId": 157579363289,
+  "url": "https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/51038209225",
+  "artifactId": 17539631290,
+  "artifactUrl": "https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/51038209225/artifacts/17539631290",
+  "archiveSha256": "184a99592da077a7763dc48e5ca5916480e118c0e5781b5c4df104c3935df399",
+  "validationSha256": "b1ed6fa3125d981e555dbdc7e903830b59e99b0b174c209ca4ba19d8b17ce58f",
+  "unitTests": 78,
+  "mongoIntegrationTests": 278,
+  "browserTests": 164,
+  "sources": 354,
+  "screenshots": 103,
+  "note": "Exact-source Ubuntu/Chromium CI; integration includes the seeded dataset report UI. Later docs/evidence commits preserve validated application sources. Review API/native exchange/full UAT/deployment remain outside this dataset release."
+}

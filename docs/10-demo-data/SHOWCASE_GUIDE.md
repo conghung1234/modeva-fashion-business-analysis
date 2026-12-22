@@ -1,5 +1,7 @@
 > Cập nhật hiện hành: catalogue đã mở rộng lên160 mẫu/638SKU/11danh mục, giữ50khách/5staff. [Nam/Nữ và10 bộ liền thân](COLLECTIONS_GUIDE.md), [credits/prompt](ASSET_CREDITS.md). Các số60/238/8 bên dưới mô tả dữ liệu nền trước mở rộng; lệnh seed/verify/dev vẫn dùng chung. Kết quả kiểm thử mới tại PROGRESS.
 
+**Bản đầy đủ hiện hành:** [bộ dữ liệu giao dịch DOC208](TRANSACTION_DATA_SPEC.md) có300 đơn/6 tháng và mở ở port4800. Hướng dẫn này vẫn dành cho showcase catalogue riêng ở4700; helper đó giữ0đơn/kho theo thiết kế, không phải lỗi mất dữ liệu. Catalogue đã mở rộng160/11/638 theo [bộ sưu tập](COLLECTIONS_GUIDE.md).
+
 # Dữ liệu demo — catalogue và tài khoản
 
 | Thuộc tính | Giá trị |
