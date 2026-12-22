@@ -1,3 +1,13 @@
+FOOTER LIÊN HỆ + QUY ƯỚC GIT MỚI — HIỆN HÀNH
+Đã thêm shared footer: 33B Tân Trụ, phường Tân Sơn, Thành phố Hồ Chí Minh; 0989413460 (tel:+84989413460); anhhung202008@gmail.com (mailto). Giờ theo ảnh: Thứ2–Thứ6 7:00–22:00, Thứ7–CN6:30–23:00; icon outline MapPin/Phone/Mail/Clock, giữ trắng/xanh và responsive. Người dùng chủ động cung cấp thông tin để công khai. Không đổi DB/policy/quyền/hero/nổi bật/NamNữ/160products638SKU. Guide DOC207/DEC152; next DOC208/DEC153/CTRL060, kiểm unique trước tạo.
+
+YÊU CẦU GIT MỚI ưu tiên hơn các đoạn cũ: chỉ commit theo tính năng/bản sửa/đầu ra quan trọng, gom code/test/docs/ảnh cùng mốc; hoàn thành mốc nào push ngay mốc đó. Không commit vụn per-file/per-command, không tự squash/reset/rebase/force-push lịch sử. Đã lưu trong AGENTS.md. Lần footer gom vào một mốc. Full local 75 unit / 273 Mongo / 164 browser Passed, 342 hashes/101 ảnh; 15 kiểm UI riêng và2ảnh footer tại evidence/footer. Local receipt chạy working tree trước commit, baseCommit503ff3f là nền, sourceSha256 là code thực; không nhận run local là CI của commit nền. CI sau push xem commit/checks trên GitHub, artifact foundation-evidence. Freshness verify:aftersales-evidence. Next main vẫn300đơn/6tháng/10khuyếnmãi và luồng giao dịch có nguồn, không tự làm trong task footer.
+
+Bản TXT ngoài repo D:/web/MODEVA_BAN_GIAO_CHAT_MOI.txt và MODEVA_PROMPT_BAN_DAU.txt là snapshot xuất trước footer. Prompt gốc không đổi; chat mới đọc thêm PROGRESS/AGENTS/guide hiện hành và kiểm Git mới. Không tự ghi đè các bản export lịch sử.
+
+===== LỊCH SỬ TRƯỚC FOOTER =====
+
+
 NAM/NỮ +100 MẪU +10 BỘ LIỀN THÂN — HIỆN HÀNH
 User yêu cầu thêm lựa chọn Nam/Nữ, giữ Gợi ý nổi bật, thêm khoảng100 sản phẩm và khoảng10bộ độc lạ phải áo liền quần. Đã làm đúng100 mẫu=45nam+45nữ+10unisex; tổng160products/638SKU/11categories,50khách/5staff. Nam/Nữ là collection categories/categoryIds (không field gender/hồ sơ); homepage khu riêng chọn8mẫu, loại unisex khỏi gợi ý riêng để không chiếm slot, vẫn có ở cả hai trang xem toàn bộ. Catalogue có Nam/Nữ/Bộ liền thân, giữ query khác và bỏ cursor khi đổicollection. Featured loader/markup/hrefs và haihero giữ nguyên. Costume nguyên bản siêu nhân/khủnglong/gián/phihànhgia/rồng/cámập/ong/gấutrúc/cánhcụt/robot, một thân nối áo xuống quần.12atlas3×3 tại public/media/collections,100ô dùng/8ô dư; prompt/hash/dimensions trong collection-assets.json, built-in imagegen, ảnh đã nhìn review từngô. Không công bố credential.
 

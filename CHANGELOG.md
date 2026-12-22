@@ -1,3 +1,8 @@
+## Footer liên hệ và giờ mở cửa — 22/12/2026
+
+Thêm thông tin liên hệ do người dùng cung cấp và hai khung giờ theo screenshot; lucide outline icons, tel/mailto, layout ba cột và reflow mobile. Root footer dùng chung, không đổi dữ liệu/quyền/ảnh/catalogue. UI 3 route ×5 width và full local **75 unit / 273 Mongo / 164 browser Passed**; [guide/receipt](docs/09-development/FOOTER_CONTACT_GUIDE.md). Gom code, docs và bằng chứng vào một mốc; CI chạy sau push và gắn với commit trên GitHub.
+
+
 ## Bộ sưu tập Nam/Nữ và10 bộ liền thân độc lạ — 22/12/2026
 
 100 sản phẩm mới với ảnh AI riêng, tổng160/638SKU/11category. Gợi ý8mẫu tương ứng lựa chọn;10unisex có khu riêng và cả hai trang collection. Gợi ý nổi bật/haihero giữ nguyên. Seed thêm503document giữ accounts/dữ liệu cũ, không stock/money/order. 12atlas3×3 có prompt/hash/credits. Kiểm bàn phím/4width, APIpagination/variant/ownership/upgrade; full **75 unit / 273 Mongo / 164 browser Passed**, [CI](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/51013208499), 342 hashes/101ảnh. [Guide](docs/10-demo-data/COLLECTIONS_GUIDE.md), [review](docs/project-control/REVIEW_COLLECTIONS.md).

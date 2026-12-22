@@ -1,3 +1,8 @@
+## DEC-152 — Footer liên hệ do người dùng cung cấp
+
+Địa chỉ/điện thoại/email lấy từ yêu cầu trực tiếp, lịch giờ và loại icon từ screenshot. Dùng shared SiteFooter, giữ nhận diện MODEVA; link tel/mailto, không tự thực hiện cuộc gọi/thư, không sao chép thương hiệu café. Không ghi DB/policy hoặc giả lịch “đang mở”. Theo quy ước Git mới: một mốc đủ nghĩa gồm code, docs và bằng chứng; push mốc hoàn thành, không tự sửa lịch sử. [Guide207](docs/09-development/FOOTER_CONTACT_GUIDE.md).
+
+
 ## DEC-151 — Bộ sưu tập Nam/Nữ, gợi ý riêng và100 mẫu bổ sung
 
 Nguồn: yêu cầu trực tiếp. Dùng categories/categoryIds hiện có để curated Nam/Nữ; không thêm hoặc suy giới tính người dùng. 45nam/45nữ/10onesie unisex; gợi ý không để10unisex chiếm hết, đọc tiếp cursor tới đủ8mẫu riêng, unisex có khu riêng và vẫn thuộc cả hai trang toàn bộ. Featured/hero và60mẫu cũ không sửa. Seed IDs mới/503docs/ownership/preflight bảo toàn dữ liệu và tài khoản, không backfillstock/tiền. 12atlas3×3 có nguồn; mỗi bộ đặc biệt phải là áo nối liền hai ống quần, không bộ rời. [Guide206](docs/10-demo-data/COLLECTIONS_GUIDE.md) · [Review059](docs/project-control/REVIEW_COLLECTIONS.md).

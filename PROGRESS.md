@@ -1,5 +1,15 @@
 # Tiến độ MODEVA
 
+## Footer liên hệ và giờ mở cửa — hiện hành
+
+Đã thêm địa chỉ 33B Tân Trụ, phường Tân Sơn, Thành phố Hồ Chí Minh; điện thoại 0989413460; email anhhung202008@gmail.com. Icon ghim/điện thoại/phong bì/đồng hồ theo mẫu, giữ giao diện MODEVA trắng/xanh. Giờ: Thứ 2–Thứ 6 7:00–22:00; Thứ 7–CN 6:30–23:00. Footer dùng chung mọi trang, có tel/mailto và responsive; không đổi DB hoặc dữ liệu catalogue.
+
+Kiểm UI trên 3 route ×5 chiều rộng Passed. Full **local** regression: 75 unit / 273 Mongo / 164 browser Passed, 342 source hashes/101 ảnh; [receipt](docs/09-development/evidence/footer/validation.json), [UI receipt](docs/09-development/evidence/footer/ui-check.json), [guide](docs/09-development/FOOTER_CONTACT_GUIDE.md). Receipt local chạy trước commit gom, baseCommit là nền 503ff3f, mã thực kiểm theo sourceSha256; không gọi đó là CI của commit nền. CI bản push được gắn với commit tại [GitHub Actions](https://github.com/conghung1234/modeva-fashion-commerce/actions/workflows/foundation.yml). Không tạo commit vụn chỉ để lưu trạng thái CI.
+
+Quy ước Git mới đã lưu trong AGENTS.md: gom theo tính năng/bản sửa/đầu ra quan trọng; push ngay mốc hoàn thành, không tự squash/reset/force-push lịch sử. Bước tiếp prompt chính vẫn là dữ liệu giao dịch demo trong NEXT_STEPS.
+
+## Bộ sưu tập và phạm vi nghiệp vụ hiện có
+
 **Đã thêm lựa chọn Nam/Nữ và 100 mẫu mới:** 45 mẫu nam, 45 mẫu nữ, 10 bộ unisex áo nối liền quần. Tổng catalogue demo hiện có **160 sản phẩm / 638 SKU / 11 danh mục**, vẫn 50 khách giả lập và 5 staff. Mục Gợi ý nổi bật và hai hình hero giữ nguyên; khu gợi ý mới cùng lối vào collection ở trang catalogue là phần bổ sung.
 
 ## Hành vi và nguồn
@@ -10,7 +20,7 @@ Nam/Nữ là lựa chọn bộ sưu tập, không là giới tính bắt buộc 
 
 Seed thực đã thêm 503 document vào DB showcase đang dùng: 3 category +100 product +400 SKU. ID ổn định, ownership guard/preflight BSON giữ dữ liệu cũ; không reset users/password/lock/grants. 60 mẫu cũ không bị ép phân loại lại. Không sửa `.env.local`, không ghi stock/đơn/tiền/khuyến mãi. Availability thiếu nguồn vẫn unknown. Credential private/ignored, không lên GitHub. `pnpm showcase:dev` mở tại cổng 4700.
 
-## Kiểm chứng cuối
+## Kiểm chứng bộ sưu tập trước thay đổi footer
 
 Full `pnpm verify:aftersales` trên Ubuntu/Chromium: **75 unit / 273 Mongo / 164 browser Passed**, lint/typecheck/build/peers/audit; [CI đúng source `cbcd096`](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/51013208499), [runtime receipt](docs/09-development/evidence/collections/validation.json), [CI receipt](docs/09-development/evidence/collections/ci.json). 342 source hashes / 101 ảnh runtime. `pnpm verify:aftersales-evidence` kiểm freshness riêng; commit tài liệu/bằng chứng không đổi nguồn đã kiểm.
 

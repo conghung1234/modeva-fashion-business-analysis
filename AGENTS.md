@@ -18,6 +18,12 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 ## MODEVA project context and review
 
+Group commits around meaningful completed features, important fixes or reviewable
+deliverables, including their related tests and documentation. Avoid tiny commits
+per file or command. Push each completed meaningful milestone promptly. This is a
+prospective preference: do not squash, reset, rewrite history or force-push unless
+the user explicitly requests it.
+
 Read the latest entries in `PROGRESS.md` and `NEXT_STEPS.md`, then
 `docs/09-development/IMPLEMENTATION_CONTRACT.md` and the guide for the assigned
 phase before changing business behaviour. Historical snapshots remain historical;

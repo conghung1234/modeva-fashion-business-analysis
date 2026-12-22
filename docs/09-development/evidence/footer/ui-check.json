@@ -1,0 +1,92 @@
+{
+  "result": "Passed",
+  "kind": "targeted local browser check",
+  "origin": "http://127.0.0.1:4601",
+  "browser": "Installed Chrome",
+  "checks": [
+    {
+      "route": "/",
+      "width": 320,
+      "result": "Passed"
+    },
+    {
+      "route": "/",
+      "width": 390,
+      "result": "Passed"
+    },
+    {
+      "route": "/",
+      "width": 768,
+      "result": "Passed"
+    },
+    {
+      "route": "/",
+      "width": 1024,
+      "result": "Passed"
+    },
+    {
+      "route": "/",
+      "width": 1440,
+      "result": "Passed"
+    },
+    {
+      "route": "/san-pham",
+      "width": 320,
+      "result": "Passed"
+    },
+    {
+      "route": "/san-pham",
+      "width": 390,
+      "result": "Passed"
+    },
+    {
+      "route": "/san-pham",
+      "width": 768,
+      "result": "Passed"
+    },
+    {
+      "route": "/san-pham",
+      "width": 1024,
+      "result": "Passed"
+    },
+    {
+      "route": "/san-pham",
+      "width": 1440,
+      "result": "Passed"
+    },
+    {
+      "route": "/dang-nhap",
+      "width": 320,
+      "result": "Passed"
+    },
+    {
+      "route": "/dang-nhap",
+      "width": 390,
+      "result": "Passed"
+    },
+    {
+      "route": "/dang-nhap",
+      "width": 768,
+      "result": "Passed"
+    },
+    {
+      "route": "/dang-nhap",
+      "width": 1024,
+      "result": "Passed"
+    },
+    {
+      "route": "/dang-nhap",
+      "width": 1440,
+      "result": "Passed"
+    }
+  ],
+  "sourceSha256": {
+    "src/components/brand.tsx": "49a16ccbbf87ecb1c3c6ffbe7224e2ab153c9cdf62eeda0c9f5d3f5acf43e45c",
+    "src/app/globals.css": "f367e9d8778f9b26fe75712740381fe5105d26dbb0019a702d4c05015df3c642"
+  },
+  "screenshotSha256": {
+    "docs/09-development/evidence/footer/footer-390.png": "fc5611b6460580738872b64ed49f769fd95ce29b8c0cf96534c5776224cd065c",
+    "docs/09-development/evidence/footer/footer-1440.png": "6ffc157b9228c6acb52cd922938c87d21d80207f4370b250f70d12c25b1f8931"
+  },
+  "source": "User-provided address, phone and email; hours and outline icon types from reference screenshot. No calls or emails sent."
+}

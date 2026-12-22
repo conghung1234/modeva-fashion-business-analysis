@@ -1,12 +1,14 @@
 # MODEVA — Fashion & Everyday
 
+The shared footer now includes **Contact and Opening Hours**, outline location/phone/mail/clock icons, working contact links and a responsive layout. [Details and validation](docs/09-development/FOOTER_CONTACT_GUIDE.md).
+
 Choose **Men/Women** for matching recommendations; the featured collection and both hero portraits stay unchanged. Added 100 products: 45 menswear, 45 womenswear and 10 original connected unisex costume onesies, including superhero, dinosaur and cockroach designs. [Guide](docs/10-demo-data/COLLECTIONS_GUIDE.md).
 
 The right hero portrait now shows an AI model in a light-blue dress, straw hat and black sunglasses. The left portrait remains byte-for-byte and visually unchanged. [Image source and prompt](docs/10-demo-data/hero-summer-dress.json).
 
 **Catalogue and account demo ready:** 160 products, 11 categories, 638 SKUs, 50 fictional customers and 5 staff. Sourced AI garment images retain their colours and the selected MODEVA identity. A separately owned local database supports repeatable seeding; credentials stay private. [Guide](docs/10-demo-data/SHOWCASE_GUIDE.md) · [Image credits and prompts](docs/10-demo-data/ASSET_CREDITS.md).
 
-**Current validation: 75 unit / 273 Mongo / 164 browser Passed** on [exact-source CI](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/51013208499) (`cbcd096`); [receipt](docs/09-development/evidence/collections/validation.json), 342 source hashes / 101 runtime screenshots. Later docs/evidence preserve validated sources.
+**Collection release validation before the footer update: 75 unit / 273 Mongo / 164 browser Passed** on [exact-source CI](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/51013208499) (`cbcd096`); [receipt](docs/09-development/evidence/collections/validation.json), 342 source hashes / 101 runtime screenshots. Later docs/evidence preserve validated sources.
 
 ![MODEVA collection recommendations — actual runtime](docs/09-development/evidence/collections/showcase/men-1440.png)
 

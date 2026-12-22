@@ -1,12 +1,14 @@
 # MODEVA — Fashion & Everyday
 
+Footer đã có **Liên hệ và Giờ mở cửa**, icon địa chỉ/điện thoại/email/đồng hồ theo mẫu và bố cục responsive. [Nội dung và kiểm chứng](docs/09-development/FOOTER_CONTACT_GUIDE.md).
+
 Chọn **Nam/Nữ** để nhận gợi ý tương ứng; Gợi ý nổi bật và hai ảnh hero giữ nguyên. Đã thêm 100 mẫu: 45 nam, 45 nữ, 10 bộ unisex liền từ áo xuống quần, gồm siêu nhân, khủng long, gián và các thiết kế riêng khác. [Hướng dẫn](docs/10-demo-data/COLLECTIONS_GUIDE.md).
 
 Hero bên phải đã đổi sang người mẫu mặc đầm xanh nhạt, đội nón cói và đeo kính đen theo yêu cầu. Hình bên trái giữ nguyên byte và cách hiển thị. [Ảnh và prompt gốc](docs/10-demo-data/hero-summer-dress.json).
 
 **Demo catalogue và tài khoản đã sẵn sàng:** 160 sản phẩm, 11 danh mục, 638 SKU, 50 khách hàng giả lập và 5 nhân viên. Ảnh AI nhiều màu có nguồn/prompt; giao diện MODEVA trắng–xanh được giữ nguyên. DB showcase riêng, seed chạy lặp an toàn và credential local không đưa lên GitHub. [Hướng dẫn](docs/10-demo-data/SHOWCASE_GUIDE.md) · [Credits ảnh](docs/10-demo-data/ASSET_CREDITS.md).
 
-**Kiểm chứng hiện hành: 75 unit / 273 Mongo / 164 browser Passed** trên [CI đúng source](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/51013208499) (`cbcd096`); [receipt](docs/09-development/evidence/collections/validation.json), 342 source hashes / 101 ảnh runtime. Commit tài liệu/bằng chứng sau không đổi nguồn đã kiểm.
+**Kiểm chứng bản bộ sưu tập trước thay đổi footer: 75 unit / 273 Mongo / 164 browser Passed** trên [CI đúng source](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/51013208499) (`cbcd096`); [receipt](docs/09-development/evidence/collections/validation.json), 342 source hashes / 101 ảnh runtime. Commit tài liệu/bằng chứng sau không đổi nguồn đã kiểm.
 
 ![Gợi ý bộ sưu tập MODEVA thực tế](docs/09-development/evidence/collections/showcase/men-1440.png)
 
