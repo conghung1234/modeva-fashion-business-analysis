@@ -1,3 +1,5 @@
+CI Phase14 documentation f5cb9e3: SUCCESS — https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/51086388236 . Full application CI riêng, không nhận kết quả doc checks thành product gate. Bản chốt thêm logo hash:8visuals, local439Markdown/331IDs/17948links Passed.
+
 # Phase14 — GitHub Portfolio
 
 Đã viết lại README Anh/Việt theo26nhóm nội dung của prompt, logo/live demo,12shortcut BA +website, diagram/editable sources, actual website/report previews và claims/limits rõ. Có docs/14-github-portfolio: index277/map278/case279/evidence280/manifest, root ASSET_CREDITS, checker và workflow tài liệu riêng. [Index](docs/14-github-portfolio/README.md), [review064](docs/project-control/REVIEW_PHASE14.md). Giữ paths/remote/DB/code/UI/source receipts, không bulk move hoặc tạo repo mới. Bản README trước còn trong Git e8ce730.

@@ -32,3 +32,9 @@ Không di chuyển tài liệu gốc hoặc tạo repository thay thế. Tên re
 ## Kiểm tra
 
 Chạy `python -X utf8 scripts/check_portfolio.py` và `python -X utf8 scripts/check_documents.py`. Product/CI evidence chỉ nhận theo đúng SHA và phạm vi trong Evidence Guide. Việc Git push thành công không chứng minh Render đã sync hoặc toàn bộ hành trình online đã đạt.
+
+## Kết quả kiểm chứng mốc portfolio
+
+[CI tài liệu f5cb9e3](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/51086388236) đã Success: hai entry point,26nhóm/bản,12BA shortcuts,7visualhash ở commit đó và toàn bộ local links/IDs. Bổ sung hash logo trong bản chốt thành8visuals; hai checker local đạt439Markdown/331DocumentIDs/17948links. Đây là kiểm tra tài liệu, không product regression hoặc live acceptance. Workflow fullapplication của cùng commit được theo dõi riêng; không thay bằng kết quả workflow tài liệu.
+
+Sau mốc này dừng theo yêu cầu, chờ người dùng giao việc tiếp.

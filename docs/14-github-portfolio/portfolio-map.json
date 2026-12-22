@@ -82,6 +82,11 @@
       "kind": "ui-reference",
       "path": "designs/brand/interface-selected.png",
       "sha256": "1614563a317280cdb2c5b80a040e6c14ff401f921a892c11fb3ac2376dc3c810"
+    },
+    {
+      "kind": "logo",
+      "path": "designs/brand/logo-selected.png",
+      "sha256": "fb3532f2d26b5e39c71795d0573e5211c06c142eb9d2ef3ab0936cd960ba4c9c"
     }
   ],
   "checks": "python scripts/check_portfolio.py",
