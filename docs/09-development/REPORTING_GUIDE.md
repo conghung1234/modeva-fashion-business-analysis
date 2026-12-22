@@ -31,6 +31,10 @@ Tính bằng BigInt và DTO decimal string; không cộng theo join tiền×dòn
 
 Web từ checkout/recognition/aftersales core hiện có. Nhận biết nguồn theo producer sourceRef và operation succeeded, không suy bán từ current state/tiền. Order/recognition snapshot và commercialAdjustments gốc được giữ; thời điểm tạo dùng order.occurredAt, schema không có createdAt. Bản report cũ không lấy metadata tương lai hoặc tự ghi nhận đơn Delivered cũ. Legacy web không có producer hỗ trợ làm coverage incomplete.
 
+Không coi DB chưa cài producer là tập rỗng đầy đủ. Coverage số cuối cần binding và policy complete đúng ID/SIM-COM-1, đã được ghi nhận và có hiệu lực tới asOf: checkout cho cohort tạo; completion cho bán; aftersales cho điều chỉnh; cancellation cho tỷ lệ hủy. Thiếu một feed liên quan giữ null/incomplete. Dùng bootstrap hiện có của từng tính năng nếu cần theo guide tương ứng; GET báo cáo không tự cài policy hay cấp quyền.
+
+Nguồn phải đã được thiết lập/ghi nhận và có hiệu lực **không sau start**, đồng thời đã biết tới asOf. Một policy có effectiveFrom lùi ngày không tự chứng minh coverage của khoảng trước recordedAt. Kỳ vượt trước thời điểm nguồn được thiết lập giữ incomplete, kể cả query không tìm thấy dòng nào. Stock projection dùng version cụ thể; hai metric thiếu feed lịch sử vẫn giữ null như trên.
+
 Kênh all có coverage incomplete vì POS/social chưa có feed. Các query pos/social không suy0 từ dữ liệu web. SKU filter chỉ áp dụng cho gross/net/count/SKU/stock; AOV, tỷ lệ và campaign từ chối SKU filter chưa đủ định nghĩa phân bổ cohort. Campaign filter chỉ RPT-10, bắt buộc ID; không suy causal ROI/uplift.
 
 **Giới hạn được công bố:** tỷ lệ trả giữ null vì chưa bao phủ full exchange; khách quay lại giữ null vì chưa có chứng nhận coverage lịch sử nhận diện. Công thức của cả hai đã có và được kiểm trên fixture, không thay null bằng số từ tập thiếu nguồn. Kho trả Q/R/A/H nếu có movement phiên bản; incoming chưa có lịch sử đầy đủ nên null và coverage incomplete. SKU chưa có projection đủ căn cứ giữ các lượng null; không dùng balance hiện tại điền quá khứ. Kho là phạm vi chung MODEVA_MAIN, không phân chia tồn ảo theo kênh.

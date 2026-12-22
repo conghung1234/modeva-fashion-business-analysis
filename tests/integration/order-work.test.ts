@@ -276,12 +276,14 @@ describe("order intake handoff confirmation and processing",()=>{
   });
 
   describe("source-backed reporting runtime",()=>{
-    const rq=()=>reportQuery("RPT-01",new URLSearchParams({start:"2026-01-01T00:00:00Z",end:"2027-01-01T00:00:00Z",asOf:new Date().toISOString(),channel:"web",definitionVersion:"SIM-COM-1"}));
+    let reportStart=new Date().toISOString();
+    const rq=()=>reportQuery("RPT-01",new URLSearchParams({start:reportStart,end:"2027-01-01T00:00:00Z",asOf:new Date().toISOString(),channel:"web",definitionVersion:"SIM-COM-1"}));
     it("reports immutable first-delivery gross and sources without treating a payment as another sale",async()=>{
-      await bootstrapCompletion(client,db);const p=await shipped(),before=(await loadReport(client,db,ref(),"RPT-01",rq()))!;
+      await bootstrapCompletion(client,db);reportStart=new Date().toISOString();const p=await shipped(),before=(await loadReport(client,db,ref(),"RPT-01",rq()))!;
       await ingestMockShipment(client,db,carrier(p),key());const after=(await loadReport(client,db,ref(),"RPT-01",rq()))!;
       expect(BigInt(after.view.value.amountVnd)-BigInt(before.view.value.amountVnd)).toBe(459000n);
       expect(after.sources.filter(x=>x.orderId===p.id&&x.sourceType==="recognition")).toHaveLength(1);
+      const outside=(await loadReport(client,db,ref(),"RPT-01",{...rq(),start:"2026-01-01T00:00:00Z"}))!;expect(outside.view.coverage).toBe("incomplete");expect(outside.view.value.amountVnd).toBeNull();
       expect(JSON.stringify(after)).not.toMatch(/guestProofRef|recipient|lookupVerifier|identityEvidenceRef/);
       const past=await loadReport(client,db,ref(),"RPT-01",{...rq(),asOf:before.view.asOf});expect(past!.view.value).toEqual(before.view.value);
     });

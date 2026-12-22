@@ -1,8 +1,9 @@
-import { type Db, type MongoClient, type Document, type ClientSession } from "mongodb";
+import { ObjectId,type Db, type MongoClient, type Document, type ClientSession } from "mongodb";
 import { z } from "zod";
 import { parseInput, requireCondition } from "./account-input";
 import { resolveActor } from "./account-auth";
 import { activeGrants, authorityAvailable, shopScope,type User } from "./account-policy";
+import { storeId } from "./common";
 
 export const metricNames = ["Tiền hàng trước giảm", "Doanh thu thuần quản trị", "Đơn tạo trong kỳ", "Tỷ lệ hủy theo cohort tạo", "Tỷ lệ trả theo cohort giao", "AOV lúc ghi nhận ban đầu", "SKU bán ròng", "Tồn kho tại mốc", "Khách quay lại có nhận diện", "Khuyến mãi — mô tả"];
 export const metricFormulas=["Σ số lượng × giá gốc snapshot, theo mốc ghi nhận bán lần đầu.","Tiền hàng gộp − giảm giá cùng tập bán − điều chỉnh giảm được ghi nhận trong kỳ; không trừ refund lần hai.","Đếm đơn chuẩn tạo hợp lệ trong kỳ, mỗi đơn một lần.","Đơn cohort tạo đã hủy có nguồn tới asOf / số đơn cùng cohort tạo.","Đơn cohort giao có case đủ điều kiện tới asOf / số đơn có nguồn giao trong kỳ.","Giá trị bán ban đầu sau giảm / số đơn bán lần đầu cùng kỳ; trước điều chỉnh trả về sau.","Số lượng ghi nhận bán − số lượng điều chỉnh giảm trong kỳ, nhóm theo SKU; đồng lượng là đồng hạng.","Projection ghi sổ mới nhất không sau stockAt và asOf. A = Q − R; H/I không nằm trong A.","Khách có mua trong kỳ và có lần mua trước được chứng minh / khách có nhận diện có mua cùng kỳ.","Đơn bán gắn mã, giảm mã, tiền trước trả và sau điều chỉnh đã biết của cohort; tỷ trọng trên cùng cohort bán. Không suy ROI hoặc tác động nhân quả."];
@@ -46,6 +47,9 @@ export async function loadReport(client:MongoClient,db:Db,ref:string|undefined,m
  const orders=await db.collection("orders").find({sourceRef:"SIM-P09-07:order",recordedAt:{$lte:at}},{session:s}).limit(5001).toArray();requireCondition(orders.length<=5000,413,"REPORT_TOO_LARGE");
  const ops=await db.collection("operations").find({orderId:{$in:orders.map(o=>o._id)},state:"succeeded",recordedAt:{$lte:at}},{session:s}).limit(20001).toArray();requireCondition(ops.length<=20000,413,"REPORT_TOO_LARGE");
  const facts:ReportFacts={orders:[],sales:[],adjustments:[],cancellations:[],deliveries:[],returns:[],stock:[],complete:q.channel==="web"};
+ // A working query over an uninitialized producer is not evidence of a complete empty feed.
+ const config=await db.collection("storeConfig").findOne({_id:storeId},{session:s}),required=[ ["commerce.checkout","900000000000000000000008"],...(["RPT-01","RPT-02","RPT-06","RPT-07","RPT-10"].includes(metric)?[["commerce.completion","90000000000000000000000f"]]:[]),...(["RPT-02","RPT-07","RPT-10"].includes(metric)?[["commerce.aftersales","900000000000000000000011"]]:[]),...(metric==="RPT-04"?[["commerce.cancellation","900000000000000000000010"]]:[]) ];
+ for(const [key,id]of required){if(!config?.policyBindings.some((b:Document)=>b.policyKey===key&&b.policyId.equals(new ObjectId(id)))||!await db.collection("policies").findOne({_id:new ObjectId(id),policyKey:key,coverage:"complete",state:"proposed",authorityRef:"SIM-COM-1",recordedAt:{$lte:new Date(Math.min(at.getTime(),start.getTime()))},effectiveFrom:{$lte:new Date(Math.min(at.getTime(),start.getTime()))},$or:[{effectiveTo:null},{effectiveTo:{$gt:at}}]},{session:s}))facts.complete=false;}
  if(await db.collection("orders").countDocuments({channel:"web",sourceRef:{$ne:"SIM-P09-07:order"},recordedAt:{$lte:at}},{session:s}))facts.complete=false;
  const registry=new Map<string,Document>(),stocks:Document[]=[],assessments=new Map<string,Document>();
  const add=(op:Document,orderId:string|null,sourceType:string,occurredAt:Date)=>{const id=op._id.toHexString();registry.set(id,{sourceId:id,orderId,sourceType,amountVnd:null,qty:null,occurredAt:occurredAt.toISOString(),recordedAt:op.recordedAt.toISOString(),definitionVersion:q.definitionVersion});return id;};
