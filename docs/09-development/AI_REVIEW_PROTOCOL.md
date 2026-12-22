@@ -34,3 +34,7 @@ Mỗi finding ghi: surface/caller, expected nguồn, counterexample, test đã �
 | Mất ACK dễ tạo ý định xuất lần hai | lostCommitAcknowledgement helper commit thật rồi mất ACK | Giữ original operation; same-key replay; UI durable hint trước dispatch |
 
 Review hoàn tất khi finding có disposition, checks phù hợp Passed và phần chưa làm được công bố. Không tự tạo business sign-off, không phải full security audit hoặc production readiness.
+
+## Thực thi tiếp P09-11
+
+Counterexamples được kiểm qua runtime: staff cookie/payment bearer không được thay credential carrier; request không set state/amount/verified; source có label/unknown hoặc thiếu giờ không phải T04; alias/race không thêm mốc; source delivery và customer claim giữ hai phía. Named evidence và disposition ở [review050](../project-control/REVIEW_P09_11.md). Một selector UI ban đầu thiếu nhãn in đậm đã được sửa để kiểm đúng cả nhãn/nội dung; không bỏ assertion hoặc gọi failed run là Passed.

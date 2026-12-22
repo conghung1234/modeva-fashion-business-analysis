@@ -53,3 +53,9 @@ Chỉ bổ sung số test/CI vào CV từ receipt hiện hành, không cộng sn
 ## English interview summary
 
 MODEVA is a simulated fashion commerce and store operations portfolio. It connects problem analysis, process models, requirements traceability and explicit data/API contracts to a tested implementation. The work demonstrates scoped authorization, atomic checkout, source-backed fulfillment and recovery from uncertain responses. Business outcomes, full UAT, performance at scale and production readiness remain unvalidated. AI assisted the work; self-review is not independent acceptance.
+
+## Bổ sung bằng chứng P09-11
+
+[Nguồn giao/T04 và phản ánh nhận hàng](DELIVERY_SOURCE_GUIDE.md) bổ sung một ví dụ có thể bảo vệ khi phỏng vấn: event identity khác business effect; carrier reported delivery khác lời khách và khác COD settlement. Cùng nguồn không tạo T04 lặp; thiếu occurredAt không dùng giờ nhập thay thế; customer claim giữ nguyên trước/sau callback. Đây là kiểm chứng kỹ thuật trên dữ liệu mô phỏng, không kết quả kinh doanh.
+
+Runtime hiện hành **54 unit / 169 Mongo / 106 browser**, 218 source hashes / 54 runtime screenshots; [receipt](evidence/p09-11/validation.json), [CI exact-code 4914b4b success](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/50936627714), [ảnh hai phía của phản ánh](evidence/p09-11/dispute-390.png). Giữ các giới hạn full UAT, production carrier, reporting và business pilot đã nêu.

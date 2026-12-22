@@ -1,5 +1,11 @@
 # MODEVA — Changelog
 
+## P09-11 — 2026-12-22
+
+- Trusted carrier source mode105, T04 source/physical issue/time guards, duplicate/effect dedup, late/unknown/failure handling.
+- Own dispute request/read and Sales assigned view; source/customer claims remain separate; durable UI recovery and responsive source timeline.
+- 54 unit / 169 Mongo / 106 browser, 218 source hashes / 54 runtime screenshots; lint/typecheck/build/peers/audit and exact-code CI 4914b4b Passed. [Guide192](docs/09-development/DELIVERY_SOURCE_GUIDE.md), [review050](docs/project-control/REVIEW_P09_11.md).
+
 ## P09-10 và cải tiến tham khảo — 2026-12-21
 
 - SRS generated reading/verification map, implementation contract, reference audit, portfolio case study và AI review protocol/AGENTS; giữ phần đã đủ, không đổi Mongo/schema/IDs.

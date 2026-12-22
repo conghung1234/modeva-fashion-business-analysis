@@ -1,5 +1,17 @@
 # MODEVA — Fashion Commerce & Store Operations
 
+**Current implementation: P09-11, local simulated core.** A separately authorized carrier adapter now supports shipment events on API105. Verified original handoff/issue sources enable T04 Shipping→Delivered once. ACK, unknown, missing source time and failure remain distinct; late callbacks cannot regress or resurrect an order. Own dispute request/read and assigned Sales read preserve the customer's claim beside carrier truth, with no automatic conclusion, refund or payment.
+
+[Demo/source/recovery guide](docs/09-development/DELIVERY_SOURCE_GUIDE.md) · [ADR](docs/09-development/ADR-011-CARRIER-DELIVERY.md) · [Review](docs/project-control/REVIEW_P09_11.md) · [Portfolio case study](docs/09-development/PORTFOLIO_CASE_STUDY.md) · [Implementation contract](docs/09-development/IMPLEMENTATION_CONTRACT.md).
+
+Final checks: **54 unit / 169 Mongo / 106 browser**, lint/typecheck/build/peers/audit; [receipt](docs/09-development/evidence/p09-11/validation.json), 218 source hashes / 54 runtime screenshots. [Exact application code CI passed](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/50936627714) at 4914b4b; [verified receipt](docs/09-development/evidence/p09-11/ci.json). Backend80151ff and UI/runner4914b4b were tested and pushed separately; later documentation/evidence does not change application sources. Use `pnpm verify:delivery` / `pnpm verify:delivery-evidence`.
+
+`pnpm delivery:bootstrap` installs policy without granting roles or resetting data. A separate server-only carrier credential and audience are required; see the guide for the offline source adapter.76non-health route-method pairs +2health are scoped implementations; multi-mode APIs remain partial. T04 changes no stock, money, COD settlement or recognition. Carrier production, dispute investigations/conclusions, reporting/recognition, completion, cancellation/returns/refunds/POS/fullUAT/load/restore/deployment remain pending. All identities, sources and money are simulated; no business outcome is claimed.
+
+![MODEVA sourced delivery](docs/09-development/evidence/p09-11/delivery-1440.png)
+
+## Lịch sử đến P09-10 / earlier snapshot
+
 **Current implementation: P09-10, local simulated core; not deployed.** Reviewed the project against four reference goals: explicit data/API contracts, deeper SRS navigation and verification, an evidence-led portfolio case study, and a counterexample-based AI review protocol. Existing complete artifacts and historical evidence are preserved.
 
 Packing now records a prepared fulfillment while the order remains Processing. Independently verified simulated physical sources enable T03 delivery→Shipping or T12 pickup→Delivered, atomically issuing Q/R once while preserving available stock A. Warehouse gets only assigned packing data; Manager conditional actions require separate delegation. Label/ACK/uncertain handoff cannot issue stock, collect COD or recognize sales.

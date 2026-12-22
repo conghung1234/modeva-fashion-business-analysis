@@ -1,3 +1,15 @@
+MODEVA — BÀN GIAO HIỆN HÀNH P09-11 — 2026-12-22
+
+P09-11 hoàn thành core local: carrier source API105 riêng bearer/audience, verified physical/issue chain, T04 Shipping→Delivered source-time và dedup một lần. API072/073 own/Sales-assigned dispute giữ lời khách và nguồn carrier riêng; no auto conclusion/refund. Đọc README.vi.md, PROGRESS.md, NEXT_STEPS.md, TASKS.md, AGENTS.md, docs/09-development/DELIVERY_SOURCE_GUIDE.md/ADR-011-CARRIER-DELIVERY.md và docs/project-control/REVIEW_P09_11.md.
+
+54 unit / 169 Mongo / 106 browser Passed; 218 source hashes / 54 runtime screenshots; lint/typecheck/build/peers/auditprod; CI code B 4914b4b6f168001cc1392510c932f794d8a5f91b success https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/50936627714; receipts p09-11/validation.json và ci.json. A80151ff/B4914b4b đã kiểm/push; C chỉ docs/receipts, hash theo Git log. Giữ lịch sử/source/design assets/master prompt. No fake source/stock/money/Passed.
+
+Dùng pnpm delivery:bootstrap để cài policy additive; CLI --handoff-for/--source theo guide. Local policy và credential riêng đã setup trong .env.local ignored, không đưa token ra chat/source/browser/log. Không grant/stock/order/source hoặc reset. Current permission trước replay, missing time không dùng giờ nhập, claim/carrier hai trục, unknown giữ ý định, no timeout release.
+
+76non-health+2health,112APIs/120AC vẫn partial;6roles/24collections/368fields/migration0001 giữ nguyên. Mọi dữ liệu/nguồn/người/tiền mô phỏng. Chưa carrier production/case queue/investigate/conclude/Manager C/COD/recognition/reporting/Completed/cancel/return/refund/POS/social/fullUAT/load/restore/deploy. P09-12 chỉ đề xuất case investigation/conclusion theo contract/authority, chưa thực hiện. ID tiếp193/DEC137/CTRL051. Yêu cầu người dùng mới nhất ưu tiên; không tạo lại file download bàn giao đã hủy.
+
+===== LỊCH SỬ ĐẾN P09-10 =====
+
 MODEVA — BÀN GIAO HIỆN HÀNH P09-10 — 21/12/2026
 
 Đã hoàn thành P09-10 core local và cải tiến theo4mục tiêu tham khảo. Đọc README.vi.md/PROGRESS.md/NEXT_STEPS.md/TASKS.md, AGENTS.md, docs/09-development/FULFILLMENT_GUIDE.md, IMPLEMENTATION_CONTRACT.md, REFERENCE_IMPROVEMENT_REVIEW.md, PORTFOLIO_CASE_STUDY.md, AI_REVIEW_PROTOCOL.md và docs/project-control/REVIEW_P09_10.md. Các khối sau là snapshot lịch sử, không phủ định trạng thái này.

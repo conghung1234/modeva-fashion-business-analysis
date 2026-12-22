@@ -47,3 +47,9 @@ Nguồn label/ACK không đủ; may_have_left giữ chờ. Browser không tạo 
 ## Hoàn thành một lát cắt
 
 Trace đến FR/UC/AC/API/model và named tests; compile/lint/DB/HTTP/UI phù hợp; adversarial race/rollback/revocation nếu có critical write; screenshots thật; receipts gắn source hash; CI đúng application SHA; README/progress/limitations đồng bộ. Tài liệu/gate Passed chỉ chứng minh đúng phạm vi tài liệu. Không tự nghiệm thu full UAT/load/restore/deploy.
+
+## Ví dụ nối tiếp P09-11
+
+API105 giữ strict MockEvent và thêm shipment source mode: credential/audience riêng, original physical intent/T03/issue proof và timestamp nguồn phải đủ trước T04. Transport replay trả receipt gốc; alias cùng delivery effect không thêm mốc. ACK/unknown/failure không Delivered/Returned; thiếu mốc không dùng recordedAt thay thế. T04 không thu COD, issue kho hoặc commercial recognition.
+
+API072/073 giữ claim khách và carrierClaim riêng, own proof/current capabilities hoặc Sales assigned purpose; không tự kết luận, refund hoặc rewrite nguồn. [ADR191](ADR-011-CARRIER-DELIVERY.md)/[guide192](DELIVERY_SOURCE_GUIDE.md) nối guards/transaction/errors/unknown đến named tests và receipts, không tạo schema/API song song.

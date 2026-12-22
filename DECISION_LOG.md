@@ -237,3 +237,10 @@ P09-09 A b1814ea/B 2bcd05f đã kiểm/push riêng: 50unit/146Mongo/90browser, 1
 |---|---|---|---|
 | DEC-133 | 2026-12-21 | Áp dụng4mục tiêu tham khảo cho toàn project, giữ phần hoàn chỉnh và nguồn canonical. | Thêm SRS generated reading map, implementation contract, case study và review protocol;42checks thiết kế Passed. Không thấy bản02-schema/03-api/SaaS trong nguồn local nên không giả đã đọc. |
 | DEC-134 | 2026-12-21 | P09-10 pack và physical handoff có nguồn độc lập, conditional authority riêng, Q/R once. | ADR185/guide186; Warehouse assigned fulfillment DTO; nguồn may-left tăng order version, không issue; T03/T12 cùng cancel fence; 52 unit / 157 Mongo / 98 browser, exact CI 4a7fc4e success. |
+
+## Quyết định P09-11
+
+| ID | Ngày | Quyết định | Cơ sở và hệ quả |
+|---|---|---|---|
+| DEC-135 | 2026-12-22 | Mở shipment source mode105 và T04 có nguồn, policy/bearer/audience carrier riêng. | ADR191/guide192; current physical/issue proof, source timestamp, transport/effect dedup, unknown/late/failure giữ lịch sử. Không tác động kho/tiền/COD/recognition/reporting. |
+| DEC-136 | 2026-12-22 | Giữ customer claim và carrier claim riêng qua API072/073, current own/Sales-assigned purpose. | Một case mở/order, version/replay/audit; UI hint chỉ refs/codes/binding, no PII/secret; investigation/conclusion/C authority để bước sau. 54 unit / 169 Mongo / 106 browser, CI 4914b4b success. |

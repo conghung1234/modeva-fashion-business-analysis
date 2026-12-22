@@ -1,6 +1,6 @@
 # Checklist phần hiện hành
 
-**Hiện hành: P09-10 hoàn thành core local và cải tiến tài liệu theo4mục tiêu tham khảo.** Checklist cũ giữ trạng thái tại thời điểm bàn giao.
+**Hiện hành: P09-11 hoàn thành nguồn giao/T04 và own delivery dispute core local.** Checklist cũ giữ trạng thái tại thời điểm bàn giao.
 
 ## P01-01 — Hoàn thành đầu ra và review nội bộ
 
@@ -491,3 +491,12 @@ Bản ghi review/README/trạng thái là nhóm riêng sau hai nhóm nghiệp v�
 - [x] 52 unit / 157 Mongo / 98 browser; 208 source hashes / 50 runtime screenshots, full regression/lint/typecheck/build/peers/audit Passed.
 - [x] A7471255/B8fd4bf8/C022e08b/D4a7fc4e đã commit/push; CI exact D success; README/tracking/review/guide/handoff chốt.
 - [ ] P09-11 và các phạm vi còn lại chỉ đề xuất/chưa thực hiện.
+
+## P09-11 — Nguồn giao đến khách/T04
+
+- [x] Rà API105 shipment mode/T04 và API072/073; giữ schema/stack/IDs, áp dụng contract/review protocol hiện có.
+- [x] Bearer/audience carrier riêng, source-time/original T03/issue proof, effect/transport dedup, late/unknown/failure guards và transaction/audit/replay.
+- [x] Own request/read và Sales assigned dispute read, hai claim giữ riêng; durable UI hint/reload/no-storage dispatch.
+- [x] 54 unit / 169 Mongo / 106 browser; 218 source hashes / 54 runtime screenshots; full regression/lint/typecheck/build/peers/audit Passed.
+- [x] A80151ff/B4914b4b commit/push riêng; exact-code CI success, tài liệu C chốt.
+- [ ] P09-12 investigation/conclusion và các phạm vi còn lại chỉ đề xuất/chưa thực hiện.

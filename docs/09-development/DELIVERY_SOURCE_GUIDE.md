@@ -54,8 +54,16 @@ Case được giữ trước/sau T04. GET073 cập nhật carrierClaim hiện h�
 |NFR001/002, source decisions | Strict bearer/audience/DTO, atomic audit rollback, real lost-commit-ACK, durable reload/no-storage dispatch |
 |Design System + reference review protocol | Actual UI at320/390/768/1440; named counterexamples và source-hashed receipts, không test prose |
 
-`pnpm verify:delivery` chạy toàn bộ regression trước +8browser delivery; `pnpm verify:delivery-evidence` kiểm freshness. Evidence mới ở evidence/p09-11, các phase trước giữ nguyên. Chỉ owned generated test databases, không reset demo. Kết quả local/CI sẽ ghi khi đã thực chạy; không dùng tài liệu này làm Passed.
+`pnpm verify:delivery` chạy toàn bộ regression trước +8browser delivery; `pnpm verify:delivery-evidence` kiểm freshness. Evidence mới ở evidence/p09-11, các phase trước giữ nguyên. Chỉ owned generated test databases, không reset demo. Kết quả local/CI thực tế được chốt bên dưới; không suy rộng ngoài phạm vi kiểm.
 
 ## Giới hạn
 
 Chưa carrier production, COD collection/settlement, commercial recognition/reports, completion, case investigation/conclusion, cancellation/returns/refunds/POS/social conversion/full UAT/load/restore/deploy. Source failure không Returned/stock receipt. Source policy hỗ trợ core original web revision/physical handoff hiện có; future amendments/return workflows phải rà lại nguồn, không tự mở bằng body flags. Manager C investigation/conclusion cần bước authority riêng.
+
+## Kết quả chốt
+
+`pnpm verify:delivery` Passed **54 unit / 169 Mongo / 106 browser**, lint/typecheck/build/peers/auditprod; 218 source hashes / 54 runtime screenshots. [Receipt](evidence/p09-11/validation.json), [CI exact B 4914b4b success](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/50936627714), [CI receipt](evidence/p09-11/ci.json). Source/screenshot freshness Passed. A80151ff backend/B4914b4b UI+runner đã kiểm/push từng nhóm; C chỉ docs/receipts.
+
+Đã cài policy local và tạo credential carrier riêng trong .env.local ignored, không in/copy secret. Bootstrap ordersCreated/grantsChanged/countersReset false; không tạo source/order/stock hoặc đổi password/grants. Test DB có ownership/teardown; snapshots P09-01…10 và design assets giữ nguyên.
+
+ID tiếp DOC-SPEC-193 / DEC-137 / CTRL-REVIEW-051. Dừng ở P09-11; P09-12 chỉ đề xuất case investigation/conclusion theo contract và authority trước khi code.
