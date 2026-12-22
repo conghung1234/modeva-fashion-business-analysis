@@ -22,4 +22,6 @@
 | Dashboard biến thiếu nguồn thành0? | Actual report RPT01/02/03/04 đối chiếu số độc lập; RPT05/09 giữ incomplete/null; giao diện có sources và không overflow390/1440 |
 | Credential lọt artifact? | Dataset projection allowlist; test loại password/authHandle/lookupVerifier/workerKey; receipt/export private ignored; log chỉ mã/progress/tổng giả lập |
 
+CI đầu de3f05d chạy đạt78unit/278integration/164browser nhưng job Failed vì consumer ảnh hậu mãi còn hard-code thư mục footer, thiếu ảnh trong release phase10. Sửa test nhận MODEVA_AFTERSALES_EVIDENCE do runner truyền và fallback hiện hành; không sao chép ảnh cũ để lấp chỗ trống. Chạy lại targeted hậu mãi và CI full; failed run không ghi Passed.
+
 Kết quả runtime/CI đúng source và giới hạn công bố tại [PROGRESS](../../PROGRESS.md); [đặc tả và hướng dẫn](../10-demo-data/TRANSACTION_DATA_SPEC.md). Không lấy 300 đơn mô phỏng làm KPI/ROI thực, không đổi112API/120AC thành nghiệm thu đầy đủ.
