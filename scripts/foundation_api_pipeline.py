@@ -199,6 +199,20 @@ def decision_outputs():
     rows+=['','Các OQ chỉ được làm rõ phần foundation bằng quyết định mô phỏng có version. Không đóng toàn bộ24OQ, không đổi priority/release, không giả merchant/carrier/identity provider thật. NFR010/011 và luật đơn/tiền/promo/report cònP06-06/decisionpack tương ứng. GateP08 đã review vẫn Blocked và cần review lại sau khi đủ inputs.','']
     return {ROOT/'docs/06-system-design/FOUNDATION_DECISIONS.md':'\n'.join(rows).encode('utf-8')}
 
+def present_outputs(out):
+    # Keep stable IDs/URLs/code, but match the user-selected phase-free presentation.
+    import re
+    result={}
+    for path,content in out.items():
+        if path.suffix=='.md':
+            parts=re.split(r'(https?://[^\s)]+|\]\([^)]*\)|`[^`]*`)',content.decode('utf-8'))
+            for i in range(0,len(parts),2):
+                parts[i]=re.sub(r'\bP(\d{2})[-_](\d{2})\b',r'bước \1.\2',parts[i])
+                parts[i]=re.sub(r'\bP(\d{2})\b',r'bước \1',parts[i])
+            content=''.join(parts).encode('utf-8')
+        result[path]=content
+    return result
+
 def outputs():
     doc,ops=spec()
     from commerce_api_pipeline import extend
@@ -219,11 +233,12 @@ def outputs():
     rows+=md_table(['API / operation','HTTP / path','Capability','FR / UC / screen'],[[o['id']+' / '+o['operationId'],o['method'].upper()+' '+o['path'],', '.join(o['actions']),', '.join(o['fr'])+'; '+', '.join(o['uc'])+'; '+', '.join(o['screens'])] for o in ops])
     rows+=['','Xem hai guide để biết per-kind/per-field guards: không hợp quyền mọi hành động; returnreceipt có AND return.inspect_goods, lookupoperation kiểm lại action gốc; adapter không là human role. Có contract core cho đơn/tiền/return eligibility/report; không supplier/POCRUD, full exchange, wishlist/review/export/stacking ngoài core. Không bịa TC hoặc product result.','']
     out[ROOT/'docs/06-system-design/API_TRACEABILITY.md']='\n'.join(rows).encode('utf-8')
-    return out
+    return present_outputs(out)
 
 def main():
     p=argparse.ArgumentParser();g=p.add_mutually_exclusive_group(required=True);g.add_argument('--write',action='store_true');g.add_argument('--check',action='store_true');g.add_argument('--write-decisions',action='store_true');a=p.parse_args()
     out=decision_outputs() if a.write_decisions else outputs()
+    out=present_outputs(out)
     for path,b in out.items():
         if a.check:assert path.exists() and path.read_bytes().replace(b'\r\n',b'\n')==b,'Stale foundation artifact '+str(path)
         else:path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(b)

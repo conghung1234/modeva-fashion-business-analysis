@@ -224,6 +224,7 @@ def extend(doc,foundation_ops):
 def main():
     p=argparse.ArgumentParser();g=p.add_mutually_exclusive_group(required=True);g.add_argument('--write',action='store_true');g.add_argument('--check',action='store_true');g.add_argument('--write-decisions',action='store_true');a=p.parse_args()
     out=decision_outputs() if a.write_decisions else {**f.outputs(),**decision_outputs()}
+    out=f.present_outputs(out)
     for path,b in out.items():
         if a.check:assert path.exists() and path.read_bytes().replace(b'\r\n',b'\n')==b,'Stale commerce view '+str(path)
         else:path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(b)

@@ -66,7 +66,7 @@ if (cod) files.push("scripts/cod-validation.mjs","playwright.cod.config.ts");
 if (completion) files.push("scripts/completion-validation.mjs","playwright.completion.config.ts");
 if (cancellations) files.push("scripts/cancellations-validation.mjs","playwright.cancellations.config.ts");
 if (aftersales) files.push("scripts/aftersales-validation.mjs","playwright.aftersales.config.ts");
-files.push("docs/06-system-design/api/openapi.yaml", "docs/05-business-rules/reporting-fixtures.json", "scripts/commerce_api_pipeline.py");
+files.push("docs/06-system-design/api/openapi.yaml", "docs/05-business-rules/reporting-fixtures.json", "scripts/commerce_api_pipeline.py", "scripts/foundation_api_pipeline.py");
 files.sort();
 const binary = new Set([".png", ".ttf", ".jpg", ".woff", ".woff2"]);
 function hash(name) {
