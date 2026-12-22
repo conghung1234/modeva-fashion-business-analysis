@@ -14,5 +14,5 @@ export const receiptAccept = z.strictObject({ lines: z.array(z.strictObject({ li
 export const qualifyHeld = z.strictObject({ lines: z.array(z.strictObject({ lineId: key, qualifiedQty: qty.refine(v => v > 0), inspectionRef: text(120) })).min(1).max(100).refine(uniqueLines), reason });
 export function stockQuery(params: URLSearchParams, allowed: string[]) {
   requireCondition([...params.keys()].every(k => allowed.includes(k) && params.getAll(k).length === 1), 400, "BAD_REQUEST");
-  return parseInput(z.strictObject({ limit: z.string().regex(/^[1-9][0-9]?$/).transform(Number).refine(n => n <= 50).default(20), cursor: z.string().max(2048).optional(), skuId: idInput.optional(), kind: z.enum(["receipt", "count", "adjustment"]).optional(), state: z.enum(["draft", "received", "applied", "pending_review"]).optional() }), Object.fromEntries(params));
+  return parseInput(z.strictObject({ limit: z.string().regex(/^[1-9][0-9]?$/).transform(Number).refine(n => n <= 50).default(20), cursor: z.string().max(2048).optional(), skuId: idInput.optional(), kind: z.enum(["receipt", "return_receipt", "count", "adjustment"]).optional(), state: z.enum(["draft", "received", "applied", "pending_review"]).optional() }), Object.fromEntries(params));
 }

@@ -1,5 +1,11 @@
 # Tiến độ MODEVA
 
+## P09-16 đang triển khai — 2026-12-22
+
+Backend đã qua59 unit/lint/typecheck,262 full Mongo trước2 case bổ sung và26 P16 targeted Passed. Có request trả, physical receipt/inspection Q-H, Manager eligibility riêng, T09/T10/T11, commercial reduce theo snapshot, request/proposal/independent approval/live C−Rf−P và original refund execution/source/posting recovery. [ADR201](docs/09-development/ADR-016-SOURCED-RETURNS-REFUNDS.md)/[guide202](docs/09-development/AFTERSALES_GUIDE.md) ghi nguồn, preconditions, roles và boundaries. Production build đã sửa vòng phụ thuộc đọc trạng thái; UI/browser, CI cuối và tài liệu chốt đang tiếp tục, chưa báo toàn bộ P16 hoàn thành.
+
+## Lịch sử đến P09-15
+
 **Hiện hành: P09-15 hoàn thành phần lõi mô phỏng, chưa triển khai production.** Đã có yêu cầu hủy riêng với quyết định C theo nguồn. T06/T07/T08 chỉ nhả R còn giữ khi nguồn lưu ký hiện hành xác nhận chưa bàn giao và tiền đã rõ; Q, consent/revision và khoản đã thu giữ nguyên. ACK, nguồn unknown hoặc actual physical handoff không đủ để ép Cancelled. Hàng có thể đã rời shop giữ ý định chặn giao/đối soát theo hồ sơ gốc. Hoàn lượt mã là hành động Manager C riêng khi đủ nguồn chưa thu.
 
 [Hướng dẫn P09-15](docs/09-development/CANCELLATION_GUIDE.md) · [Quyết định thiết kế](docs/09-development/ADR-015-SOURCED-CANCELLATION.md) · [Review và bằng chứng](docs/project-control/REVIEW_P09_15.md) · [Portfolio](docs/09-development/PORTFOLIO_CASE_STUDY.md) · [Hợp đồng triển khai](docs/09-development/IMPLEMENTATION_CONTRACT.md).

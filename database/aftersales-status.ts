@@ -1,0 +1,3 @@
+import { type Db,ObjectId,type ClientSession } from "mongodb";
+import { afterSource } from "./aftersales-policy";
+export async function afterPending(db:Db,orderId:ObjectId,s?:ClientSession){const cases=await db.collection("returnCases").find({orderId,sourceRef:`${afterSource}:case`},{projection:{state:1,eligibility:1},session:s}).limit(20).toArray();return cases.map(c=>c.eligibility==="eligible"?"Hồ sơ trả đã đủ điều kiện theo nguồn; hoàn tiền có đề nghị/duyệt/thực hiện riêng.":c.eligibility==="ineligible"?"Có hồ sơ trả chưa đủ điều kiện; giữ kết luận và nguồn phản ánh.":"Có hồ sơ trả chờ rà nguồn nhận/kiểm và điều kiện; chưa tự hoàn tiền.");}

@@ -17,6 +17,7 @@ describe("receipt source and quantity validation", () => {
     expect(receiptCount.safeParse({ countAt: new Date().toISOString(), lines: [{ lineId: line.lineId, countedQty: 9, comparisonVersion: "1" }], reason: "Test" }).success).toBe(false);
   });
   it("rejects repeated or unknown pagination parameters", () => {
-    for (const q of ["limit=51", "limit=1&limit=2", "q=anything", "kind=return_receipt"]) expect(() => stockQuery(new URLSearchParams(q), ["limit", "cursor", "kind"])).toThrow();
+    expect(stockQuery(new URLSearchParams("kind=return_receipt"),["kind"]).kind).toBe("return_receipt");
+    for (const q of ["limit=51", "limit=1&limit=2", "q=anything", "kind=transfer"]) expect(() => stockQuery(new URLSearchParams(q), ["limit", "cursor", "kind"])).toThrow();
   });
 });

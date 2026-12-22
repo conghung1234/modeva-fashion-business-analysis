@@ -1,3 +1,5 @@
+import { afterScope } from "../../../database/aftersales-policy";
+import { returnDocument,returnDocumentView,writeReturnStock } from "../../../database/return-stock";
 import "server-only";
 import { sealData, unsealData } from "iron-session";
 import { getDatabase, getDatabaseClient } from "../../../database/client";
@@ -27,9 +29,9 @@ export async function stockRoute(request: Request, segments: string[]) {
       if (path === "ops/stock") result = await stockList(db, actor, query.limit, after, query.skuId);
       else {
         if (sku) { await stockPermission(db, actor, "stock.read_operational"); await stockView(db, actor, sku[1]); }
-        else { requireCondition(query.kind, 400, "BAD_REQUEST"); if (query.kind === "receipt") await stockPermission(db, actor, "purchase.read_receipts"); else await inventoryReadPermission(db, actor, query.kind); }
+        else { requireCondition(query.kind, 400, "BAD_REQUEST"); if(query.kind === "return_receipt") requireCondition(await afterScope(db,actor.user,["return.inspect_goods"]),403,"FORBIDDEN"); else if (query.kind === "receipt") await stockPermission(db, actor, "purchase.read_receipts"); else await inventoryReadPermission(db, actor, query.kind); }
         const rows = await db.collection(sku ? "stockMovements" : "stockDocuments").find({ ...(sku ? { skuId: objectId(sku[1]) } : { kind: query.kind, ...(query.state ? { state: query.state } : {}) }), ...(after ? { _id: { $gt: objectId(after) } } : {}) }).sort({ _id: 1 }).limit(query.limit + 1).toArray();
-        result = { items: sku ? rows.slice(0, query.limit).map(movementView) : await Promise.all(rows.slice(0, query.limit).map(d => d.kind === "receipt" ? documentView(db, d) : Promise.resolve(inventoryDocumentView(d)))), after: rows.length > query.limit ? rows[query.limit - 1]._id.toHexString() : null };
+        result = { items: sku ? rows.slice(0, query.limit).map(movementView) : await Promise.all(rows.slice(0, query.limit).map(d => d.kind === "return_receipt" ? Promise.resolve(returnDocumentView(d)) : d.kind === "receipt" ? documentView(db, d) : Promise.resolve(inventoryDocumentView(d)))), after: rows.length > query.limit ? rows[query.limit - 1]._id.toHexString() : null };
       }
       const nextCursor = result.after ? await sealData({ binding, after: result.after }, { password: authConfiguration().secret, ttl: 900 }) : null;
       return respond({ items: result.items, nextCursor });
@@ -38,6 +40,7 @@ export async function stockRoute(request: Request, segments: string[]) {
     if (method === "GET" && doc && !doc[2]) {
       let access = await permits(db, actor.user, "purchase.read_receipts", "stock"); for (const c of inventoryCodes) if (await permits(db, actor.user, c, "stock")) access = true; requireCondition(access, 403, "FORBIDDEN");
       const kind = (await db.collection("stockDocuments").findOne({ _id: objectId(doc[1]) }, { projection: { kind: 1 } }))?.kind;
+      if(kind==="return_receipt"){const v=returnDocumentView((await returnDocument(db,{sessionRef:envelope.sessionRef},doc[1])).d);return respond(v,200,v.version);}
       const view = kind === "count" || kind === "adjustment" ? inventoryDocumentView(await inventoryDocument(db, actor, doc[1])) : await documentView(db, await documentFor(db, actor, doc[1])); return respond(view, 200, view.version);
     }
     if (method === "GET" && sku && !sku[2]) { const view = await stockView(db, actor, sku[1]); return respond(view, 200, "version" in view ? view.version : undefined); }
@@ -47,6 +50,7 @@ export async function stockRoute(request: Request, segments: string[]) {
     const key = request.headers.get("idempotency-key"); requireCondition(key && /^[A-Za-z0-9_-]{8,100}$/.test(key), 400, "BAD_REQUEST");
     const expected = create ? null : versionHeader(request.headers.get("if-match"));
     const resourceKind = create ? path.endsWith("/counts") ? "count" : path.endsWith("/adjustments") ? "adjustment" : "receipt" : (await db.collection("stockDocuments").findOne({ _id: objectId(doc![1]) }, { projection: { kind: 1 } }))?.kind;
+    if(resourceKind==="return_receipt"){const result=await writeReturnStock(await getDatabaseClient(),db,{sessionRef:envelope.sessionRef},{action:doc![2]==="record-count"?"count":doc![2]==="accept-receipt"?"accept":"qualify",target:doc![1],key,expected,input:await jsonBody(request,false),secret:authConfiguration().secret});return respond(result.operation,result.operation.state==="unknown"?202:200);}
     const command = create ? resourceKind === "count" ? "inventory_count.create" : resourceKind === "adjustment" ? "inventory_adjustment.create" : null : doc![2] === "record-count" && resourceKind === "count" ? "inventory_count.record" : doc![2] === "submit-count" ? "inventory_count.submit" : doc![2] === "approve-adjustment" ? "inventory_adjustment.approve" : doc![2] === "apply-adjustment" ? "inventory_adjustment.apply" : null;
     const action = create ? "create" : doc![2] === "record-count" ? "count" : doc![2] === "accept-receipt" ? "accept" : "qualify";
     const result = command ? await writeInventory(await getDatabaseClient(), db, envelope.sessionRef!, { action: command, target: create ? "new" : doc![1], key, expected, input: await jsonBody(request, false), secret: authConfiguration().secret }) : await writeStock(await getDatabaseClient(), db, envelope.sessionRef!, { action, target: create ? "new" : doc![1], key, expected, input: await jsonBody(request, false), secret: authConfiguration().secret });
