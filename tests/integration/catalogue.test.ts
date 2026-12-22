@@ -46,6 +46,19 @@ describe("Catalogue MongoDB transactions and published discovery", () => {
       const next = await searchProducts(db, q(`sort=${sort}&limit=1`), first.after!); expect(next.items).toHaveLength(1); expect(next.items[0].id).not.toBe(first.items[0].id); expect(next.after).toBeNull();
     }
   });
+  it("resolves reviewed legacy media to current assets without rewriting stored provenance or accepting unknown credits", async () => {
+    const products = db.collection("products");
+    const original = (await products.findOne({ _id: linenId }))!.media;
+    try {
+      const legacy = [{ ...original[0], credit: "MODEVA / OpenAI image_gen, P07-02", path: "/media/fashion-triptych.png" }];
+      await products.updateOne({ _id: linenId }, { $set: { media: legacy } });
+      const current = await publicProduct(db, linenId.toHexString());
+      expect(current).toMatchObject({ media: [{ path: "/media/everyday-collection.png", credit: assetCredit }] });
+      expect((await products.findOne({ _id: linenId }))!.media).toEqual(legacy);
+      await products.updateOne({ _id: linenId }, { $set: { "media.0.credit": "Unknown external source" } });
+      await expect(publicProduct(db, linenId.toHexString())).rejects.toMatchObject({ status: 404 });
+    } finally { await products.updateOne({ _id: linenId }, { $set: { media: original } }); }
+  });
   it("keeps Admin, Sales and Customer out of catalogue master, and masks Warehouse price/media", async () => {
     for (const role of ["admin", "sales", "customer"]) await expect(workProducts(db, a(role).actor)).rejects.toMatchObject({ status: 403 });
     const view = await workProducts(db, a("warehouse").actor); expect(JSON.stringify(view)).not.toMatch(/currentPriceVnd|rightsRef|description|459000/);

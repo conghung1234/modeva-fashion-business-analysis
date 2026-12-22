@@ -1,5 +1,6 @@
 import { Long, ObjectId, type Document } from "mongodb";
 import { commonDocument } from "./common";
+import { fashionAsset, fashionCredit, fashionRights } from "../src/lib/assets";
 
 export const seedSource = "SIM-P09-01:catalogue-v1";
 export const linenId = new ObjectId("200000000000000000000001");
@@ -16,10 +17,10 @@ export function seedFixtures(): { collection: string; documents: Document[] }[] 
     { collection: "products", documents: [
       { ...commonDocument(linenId, seedSource), name: "Sơ mi linen phom thoải mái", slug: "so-mi-linen-kem", categoryIds: [shirts],
         description: "Sắc kem nhẹ nhàng, phom dáng thoải mái. Sản phẩm và mức giá mô phỏng phục vụ phát triển MODEVA.", state: "published",
-        media: [{ assetKey: "SIM-LINEN-01", path: "/media/fashion-triptych.png", alt: "Sơ mi linen màu kem — hình AI minh họa", credit: "MODEVA / OpenAI image_gen, P07-02", rightsRef: "MODEVA-AI-TRIPTYCH-01", state: "published" }], sizeGuide: null },
+        media: [{ assetKey: "SIM-LINEN-01", path: fashionAsset, alt: "Sơ mi linen màu kem — hình AI minh họa", credit: fashionCredit, rightsRef: fashionRights, state: "published" }], sizeGuide: null },
       { ...commonDocument(cottonId, seedSource), name: "Áo thun cotton cổ tròn", slug: "ao-thun-cotton-den", categoryIds: [essentials],
         description: "Đen nguyên bản, đường nét tối giản cho mỗi ngày. Sản phẩm và mức giá mô phỏng phục vụ phát triển MODEVA.", state: "published",
-        media: [{ assetKey: "SIM-COTTON-01", path: "/media/fashion-triptych.png", alt: "Áo thun cotton đen — hình AI minh họa", credit: "MODEVA / OpenAI image_gen, P07-02", rightsRef: "MODEVA-AI-TRIPTYCH-01", state: "published" }], sizeGuide: null },
+        media: [{ assetKey: "SIM-COTTON-01", path: fashionAsset, alt: "Áo thun cotton đen — hình AI minh họa", credit: fashionCredit, rightsRef: fashionRights, state: "published" }], sizeGuide: null },
     ] },
     { collection: "skus", documents: [linSeed("M", 1), linSeed("L", 2), linSeed("XL", 3), cottonSeed("M", 4), cottonSeed("L", 5), cottonSeed("XL", 6)] },
   ];

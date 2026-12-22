@@ -4,16 +4,18 @@ import { permits, record, type Actor } from "./account-policy";
 import { mutate, objectId, checkVersion, operationView } from "./account-service";
 import * as inputs from "./catalogue-input";
 import { storeId } from "./common";
-import { publicAssets } from "../src/lib/assets";
+import { publicAssets, fashionCredit, fashionRights } from "../src/lib/assets";
 
-export const assetRights = "MODEVA-AI-TRIPTYCH-01";
-export const assetCredit = "MODEVA / OpenAI image_gen, P07-02";
+export const assetRights = fashionRights;
+export const assetCredit = fashionCredit;
+// Existing records keep their original metadata; only these reviewed credits are accepted.
+const legacyAssetCredit = "MODEVA / OpenAI image_gen, P07-02";
 export async function catalogueAccess(db: Db, a: Actor, write = false, s?: ClientSession) {
   return await permits(db, a.user, "catalogue.write_master", "catalogue", s) || (!write && await permits(db, a.user, "catalogue.propose_identity", "catalogue", s));
 }
 function base(d: Document) { return { id: d._id.toHexString() as string, version: d.version.toString() as string, name: String(d.name), slug: String(d.slug) }; }
 export function categoryView(d: Document) { return { ...base(d), parentId: d.parentId?.toHexString() ?? null, state: String(d.state) }; }
-function validMedia(m: Document) { return !!publicAssets[m.assetKey] && m.rightsRef === assetRights && m.credit === assetCredit && !!m.alt; }
+function validMedia(m: Document) { return !!publicAssets[m.assetKey] && m.rightsRef === assetRights && [assetCredit, legacyAssetCredit].includes(m.credit) && !!m.alt; }
 export async function availability(db: Db, skuId: ObjectId, s?: ClientSession) {
   const balance = await db.collection("inventory").findOne({ skuId }, { session: s });
   return !balance || balance.coverage !== "known" ? "unknown" : balance.q > balance.r ? "in_stock" : "out_of_stock";
@@ -29,7 +31,7 @@ export async function productView(db: Db, p: Document, mode: "public" | "master"
   }));
   const shared = { ...base(p), categoryIds: p.categoryIds.map((x: ObjectId) => x.toHexString()) as string[], sizeGuide: p.sizeGuide ?? null, skus };
   if (mode === "identity") return { ...shared, view: "identity", state: p.state };
-  const media = p.media.filter((m: Document) => mode !== "public" || m.state === "published" && validMedia(m)).map((m: Document) => mode === "public" ? { assetKey: m.assetKey, path: publicAssets[m.assetKey].src, alt: m.alt, credit: m.credit } : { assetKey: m.assetKey, alt: m.alt, credit: m.credit, rightsRef: m.rightsRef, state: m.state });
+  const media = p.media.filter((m: Document) => mode !== "public" || m.state === "published" && validMedia(m)).map((m: Document) => mode === "public" ? { assetKey: m.assetKey, path: publicAssets[m.assetKey].src, alt: m.alt, credit: assetCredit } : { assetKey: m.assetKey, alt: m.alt, credit: m.credit, rightsRef: m.rightsRef, state: m.state });
   return mode === "public" ? { ...shared, description: p.description as string, media } : { ...shared, view: "master", state: p.state, description: p.description, media };
 }
 export type PublicProduct = Awaited<ReturnType<typeof publicProduct>>;
