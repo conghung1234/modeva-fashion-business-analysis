@@ -12,7 +12,7 @@
     "dev": "next dev --hostname 127.0.0.1",
     "build": "next build",
     "start": "next start --hostname 127.0.0.1",
-    "lint": "eslint src database tests next.config.ts playwright.config.ts playwright.accounts.config.ts playwright.stock.config.ts playwright.inventory.config.ts playwright.cart.config.ts playwright.checkout.config.ts playwright.payments.config.ts playwright.orders.config.ts playwright.fulfillment.config.ts vitest.config.ts",
+    "lint": "eslint src database tests next.config.ts playwright.config.ts playwright.accounts.config.ts playwright.stock.config.ts playwright.inventory.config.ts playwright.cart.config.ts playwright.checkout.config.ts playwright.payments.config.ts playwright.orders.config.ts playwright.fulfillment.config.ts playwright.delivery.config.ts vitest.config.ts",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run --project unit",
     "test:integration": "vitest run --project integration",
@@ -59,7 +59,11 @@
     "fulfillment:bootstrap": "tsx database/bootstrap-fulfillment.ts",
     "test:fulfillment": "playwright test --config playwright.fulfillment.config.ts",
     "verify:fulfillment": "node scripts/fulfillment-validation.mjs",
-    "verify:fulfillment-evidence": "node scripts/fulfillment-validation.mjs --check"
+    "verify:fulfillment-evidence": "node scripts/fulfillment-validation.mjs --check",
+    "delivery:bootstrap": "tsx database/bootstrap-delivery.ts",
+    "test:delivery": "playwright test --config playwright.delivery.config.ts",
+    "verify:delivery": "node scripts/delivery-validation.mjs",
+    "verify:delivery-evidence": "node scripts/delivery-validation.mjs --check"
   },
   "dependencies": {
     "argon2": "0.45.3",

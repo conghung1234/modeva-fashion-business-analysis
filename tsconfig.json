@@ -7,6 +7,6 @@
     "incremental": true, "plugins": [{"name": "next"}], "paths": {"@/*": ["./src/*"]}
   },
   "include": ["next-env.d.ts", "src/**/*.ts", "src/**/*.tsx", "database/**/*.ts", "tests/**/*.ts", "next.config.ts", "vitest.config.ts", "playwright.config.ts", "playwright.stock.config.ts", "playwright.inventory.config.ts", "playwright.cart.config.ts", "playwright.checkout.config.ts", "playwright.payments.config.ts", "playwright.orders.config.ts",
-    "playwright.fulfillment.config.ts", ".next/types/**/*.ts", ".next/dev/types/**/*.ts"],
+    "playwright.fulfillment.config.ts", "playwright.delivery.config.ts", ".next/types/**/*.ts", ".next/dev/types/**/*.ts"],
   "exclude": ["node_modules"]
 }
