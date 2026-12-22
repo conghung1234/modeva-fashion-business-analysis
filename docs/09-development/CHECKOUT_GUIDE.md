@@ -1,11 +1,11 @@
 # MODEVA — Checkout nguyên tử và đơn Pending
 
-**Kế thừa P09-08:** Own Pending online_mock nay có thanh toán mock theo intent/nguồn/ghi sổ riêng, xem [Payment guide182](PAYMENT_GUIDE.md). Các trạng thái/kết quả kiểm và phần “chưa payment” bên dưới là snapshot P09-07; checkout vẫn không tự thu tiền. Thu ở bước riêng không tự Confirmed/giao hoặc thay đổi R/quota.
+**Kế thừa bước 09.08:** Own Pending online_mock nay có thanh toán mock theo intent/nguồn/ghi sổ riêng, xem [Payment guide182](PAYMENT_GUIDE.md). Các trạng thái/kết quả kiểm và phần “chưa payment” bên dưới là snapshot bước 09.07; checkout vẫn không tự thu tiền. Thu ở bước riêng không tự Confirmed/giao hoặc thay đổi R/quota.
 
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-SPEC-180 |
-| Phần | P09-07 / MÔ PHỎNG, chưa mở bán |
+| Phần | bước 09.07 / MÔ PHỎNG, chưa mở bán |
 
 ## Chạy và chuẩn bị
 
@@ -17,13 +17,13 @@ pnpm checkout:bootstrap
 pnpm dev
 ```
 
-Hai bootstrap đã chạy local theo phạm vi: additive/no reset, không sinh hàng, đơn, người hoặc quyền. Pricing/coupon theo P09-06, policy checkout chỉ web→Pending theo SIM-COM-1. Căn cứ mô phỏng hiệu lực UTC2026–2029, không tự kéo dài hoặc sửa policy có sẵn. Không cần migration mới hoặc chạy seed cũ lại.
+Hai bootstrap đã chạy local theo phạm vi: additive/no reset, không sinh hàng, đơn, người hoặc quyền. Pricing/coupon theo bước 09.06, policy checkout chỉ web→Pending theo SIM-COM-1. Căn cứ mô phỏng hiệu lực UTC2026–2029, không tự kéo dài hoặc sửa policy có sẵn. Không cần migration mới hoặc chạy seed cũ lại.
 
 SKU phải published/active, có balance known đủ A và journal nguồn khớp; R phải khớp tổng held reservations. Chuẩn bị nguồn nhập qua [stock guide](STOCK_GUIDE.md) nếu cần. Không lấy0 thay Chưa rõ hoặc reset/direct-set kho để demo. Toàn bộ hàng/giá/địa chỉ/định danh và kết quả đều mô phỏng, không giao dịch thật.
 
 ## Demo từ giỏ đến Pending
 
-1. Guest hoặc Customer chọn đúng variant trong bộ sưu tập, thêm vào [giỏ](http://127.0.0.1:3000/gio-hang), sửa qty/mã và lưu. Chi tiết theo [cart/quote guide](CART_QUOTE_GUIDE.md), có refinement P09-07: cash chỉ dành POS, web pickup dùng online_mock; delivery dùng online_mock hoặc COD. Quote cash/pickup cũ chỉ là snapshot lịch sử, không được checkout.
+1. Guest hoặc Customer chọn đúng variant trong bộ sưu tập, thêm vào [giỏ](http://127.0.0.1:3000/gio-hang), sửa qty/mã và lưu. Chi tiết theo [cart/quote guide](CART_QUOTE_GUIDE.md), có refinement bước 09.07: cash chỉ dành POS, web pickup dùng online_mock; delivery dùng online_mock hoặc COD. Quote cash/pickup cũ chỉ là snapshot lịch sử, không được checkout.
 2. Chọn cách nhận và phương thức dự kiến, nhập người nhận/điện thoại/địa chỉ khi delivery. Xem báo giá5phút còn hạn; đọc lại từng SKU/qty/giá/giảm/phí/tổng, cách nhận, phương thức và địa chỉ hiển thị tại bản xem. Với linen459.000×2, mã cap40.000 và delivery25.000, tổng903.000đ.
 3. Chỉ khi đã đồng ý đúng bản, tick checkbox đồng ý và bấm **Đặt đơn mô phỏng**. Không client total/paid/hold/quota/owner. Mã rejected/identity_required/incompatible hoặc quote expired không đủ điều kiện. Đổi bản cần quote mới và tick lại; không âm thầm consent giá mới.
 4. Thành công chuyển tới /don-hang/{orderId}. Trang ghi **Đã tiếp nhận — chờ bước xác nhận**, state Pending, nội dung/giá/địa chỉ snapshot và việc còn chờ. Chưa thu tiền, chưa tự Confirmed, giao hàng hoặc ghi nhận bán.
@@ -60,7 +60,7 @@ Nếu browser có cookie giỏ và cookie đơn thuộc các Guest context khác
 
 ## DTO, trace và scope
 
-| Contract | Runtime P09-07 |
+| Contract | Runtime bước 09.07 |
 |---|---|
 | API-061, UC-010, AC-028…036 theo checkout core | POST /checkouts → CommerceOperationView, nguyên tử tạo Pending và giữ nguồn |
 | API-062 | Mở kind checkout với action/purpose scope; cart chỉ cart và checkout gốc, order proof chỉ own order; không union quyền |
@@ -68,7 +68,7 @@ Nếu browser có cookie giỏ và cookie đơn thuộc các Guest context khác
 | API-064, SCR-007/012 | GET /orders/{id}, chỉ own OrderOwnView trong phần này, không staff work/packing DTO |
 | SCR-005 | Consent đúng quote còn hạn và recovery cùng ý định |
 
-Thêm3business route-method pairs, tổng63business+2health theo scope. API062/064 và các màn/order workflows vẫn partial; không112API/120AC hoàn tất. Không payment start/capture/COD settlement, staff request conversion/POS/assignment/confirm/process/pack/handoff/cancel/return/refund/report/fullUAT/load/restore/deploy. Unknown opening/reject-cancel/return_receipt/ngoại lệ kho vẫn giữ giới hạn cũ. Mọi snapshot thiết kế và bằng chứng P09-01…06 được giữ.
+Thêm3business route-method pairs, tổng63business+2health theo scope. API062/064 và các màn/order workflows vẫn partial; không112API/120AC hoàn tất. Không payment start/capture/COD settlement, staff request conversion/POS/assignment/confirm/process/pack/handoff/cancel/return/refund/report/fullUAT/load/restore/deploy. Unknown opening/reject-cancel/return_receipt/ngoại lệ kho vẫn giữ giới hạn cũ. Mọi snapshot thiết kế và bằng chứng bước 09.01…06 được giữ.
 
 ## Kiểm thực thi
 
@@ -81,4 +81,4 @@ pnpm verify:checkout-evidence
 
 Fault injection second-reservation/audit chỉ ở DBtest được sở hữu, có kiểm snapshot rollback đầy đủ. Race last-SKU/last-coupon và Pending/reservation/usage là runtime thật trong namespace test; không lấy model arithmetic hoặc document checks thay bằng chứng DB/UI, không nhận nghiệm thu UAT/load/restore.
 
-[ADR179](ADR-007-ATOMIC-CHECKOUT.md) · [Consent mobile](evidence/p09-07/checkout-390.png) · [Pending](evidence/p09-07/pending-1440.png).
+[ADR179](ADR-007-ATOMIC-CHECKOUT.md) · [Consent mobile](https://github.com/conghung1234/modeva-fashion-commerce/blob/b114d5f/docs/09-development/evidence/p09-07/checkout-390.png) · [Pending](https://github.com/conghung1234/modeva-fashion-commerce/blob/b114d5f/docs/09-development/evidence/p09-07/pending-1440.png).

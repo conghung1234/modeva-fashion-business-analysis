@@ -3,7 +3,7 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-SPEC-175 |
-| Phần | P09-05 / MÔ PHỎNG |
+| Phần | bước 09.05 / MÔ PHỎNG |
 | Basis | SIM-FND-1, UC-021, US-034/035, AC-100…105; API-035/036/039…041/044…047 |
 
 Người dùng giao kiểm kê và đề nghị–duyệt–áp điều chỉnh. Giữ Next.js/TypeScript/Node.js/MongoDB,6role/24collections/migration0001 và Design System. Đọc Next docs cài trước code. Không đổi baseline nghiệp vụ, schema hoặc tạo reviewer giả để qua gate.
@@ -28,6 +28,6 @@ Apply ghi journal adjustment bất biến, giữ R/H, cập nhật projection/co
 
 ## Phạm vi
 
-Mở5route-method pairs mới: counts/adjustments create và submit/approve/apply. Mở nhánh count/adjustment cho list/detail, record-count và operation lookup; receipt thường P09-04 giữ regression. Tổng54business route-method pairs trong scope và2health, không112API hoàn tất. Chưa return_receipt, duyệt ngoại lệ nhập, rejection/cancel adjustment endpoint ngoài contract, baseline dương/unknown reconciliation, giỏ/đơn/tiền/POS/report/deploy/fullUAT/load/restore. Các thiếu sót này không được xử lý bằng direct-set hoặc xóa lịch sử.
+Mở5route-method pairs mới: counts/adjustments create và submit/approve/apply. Mở nhánh count/adjustment cho list/detail, record-count và operation lookup; receipt thường bước 09.04 giữ regression. Tổng54business route-method pairs trong scope và2health, không112API hoàn tất. Chưa return_receipt, duyệt ngoại lệ nhập, rejection/cancel adjustment endpoint ngoài contract, baseline dương/unknown reconciliation, giỏ/đơn/tiền/POS/report/deploy/fullUAT/load/restore. Các thiếu sót này không được xử lý bằng direct-set hoặc xóa lịch sử.
 
 Toàn bộ verify:inventory đã thực thi Passed sau tích hợp UI:40unit/64Mongo integration/38browser, lint/typecheck/build/peer/auditprod;138source hashes/26ảnh runtime. Có kiểm same-person/counter approval, nguồn/timestamp/bridge, R guard, revocation/evidence changes, rollback multi-SKU, apply race và audit trước/sau reapproval. [Guide176](INVENTORY_GUIDE.md), [receipt thực](evidence/p09-05/validation.json) và [review/CI](../project-control/REVIEW_P09_05.md) tách kết quả local với CI code cuối.

@@ -3,7 +3,7 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-SPEC-143 |
-| Phần / trạng thái | P07-05 / Designed-Draft-Proposed / MÔ PHỎNG |
+| Phần / trạng thái | bước 07.05 / Designed-Draft-Proposed / MÔ PHỎNG |
 | Implementation / Product Test | Not Started / Not Run |
 
 [Prototype chung](../../designs/prototypes/index.html) · [Mockup/gallery](../../designs/mockups/admin-operations/README.md) · [Wireframe](../../designs/wireframes/admin-operations/index.html) · [UI Review](UI_REVIEW.md)
@@ -26,7 +26,7 @@
 | [SCR-032 — Xét đề nghị hoàn](screens/SCR-032.md) | Store Manager | C−Rf−P là trần khả dụng; authority/reviewer/version/source phải đủ, duyệt khác thực hiện. |
 | [SCR-033 — Thực hiện & tra hoàn MOCK](screens/SCR-033.md) | Store Manager | Giữ cùng intent/P khi sourceconfirmed nhưng posting/ACK unknown; không hoàn mới khi timeout. |
 | [SCR-034 — Đối soát tiền & COD](screens/SCR-034.md) | Store Manager | Đối chiếu thu gộp, phí, thực về và posting; một nguồn chỉ một tác động, nguồn thật khác không gộp vì cùng tiền. |
-| [SCR-035 — Thống kê core](screens/SCR-035.md) | Store Manager | Chọn metric/kỳ/as-of/coverage rồi mở dòng nguồn; tính từ fixture P05-04, chưa query database. |
+| [SCR-035 — Thống kê core](screens/SCR-035.md) | Store Manager | Chọn metric/kỳ/as-of/coverage rồi mở dòng nguồn; tính từ fixture bước 05.04, chưa query database. |
 | [SCR-036 — Dòng nguồn báo cáo](screens/SCR-036.md) | Store Manager | Giữ metric/kênh/kỳ/as-of từ báo cáo; đúng grain nguồn tiền, không nhân theo dòng hàng. |
 | [SCR-037 — Khuyến mãi & mã core](screens/SCR-037.md) | Store Manager | Preview điều kiện/phiên bản/quota; xem không dùng quota, restore cần xét nguồn, full stacking hoãn. |
 
@@ -35,9 +35,9 @@
 - SIM-OPS là ca vận hành độc lập: request thiếu địa chỉ → đơn snapshot v2 → soạn/handoff hoặc hủy có căn cứ. Không tự chuyển state/cộng kho/thu tiền bằng navigation.
 - POS250.000đ, tender300.000đ, change50.000đ, applied250.000đ. SKU/quota cùng online, giỏ/quote không giữ. ACK unknown tra cùng intent, không submit lại.
 - Refund:450.000−100.000−150.000=200.000đ; request/approve/execute/lookup tách. Nguồnconfirmed/postingunknown giữ P; hai account cùng người không reviewer độc lập.
-- Báo cáo dùng nguyên reporting-fixtures P05-04/10metric, kỳ[D1,D4),as-ofD3/D5, stockAtD3, kênh. Chỉ VNĐ giả/mốc trừu tượng. REP-S1 thiếu adjustment/return coverage không hiển thị net hoặc tỷ lệ trả thành0; REP-S2net605.000đ, receipts755.000đ là hai đại lượng. Không chạy DB.
+- Báo cáo dùng nguyên reporting-fixtures bước 05.04/10metric, kỳ[D1,D4),as-ofD3/D5, stockAtD3, kênh. Chỉ VNĐ giả/mốc trừu tượng. REP-S1 thiếu adjustment/return coverage không hiển thị net hoặc tỷ lệ trả thành0; REP-S2net605.000đ, receipts755.000đ là hai đại lượng. Không chạy DB.
 - Mã400.000đ×15% trần50.000đ cho350.000đ trước phí; quota preview không commit/restore, version ngừng không xóa nghĩa vụ cũ. Full stacking/full exchange/dashboard/review/export/PO/alerts/notification vẫn ngoài core/chưa làm.
 
 [Trace cụ thể](admin-operations-trace.csv) bổ sung42 AC chưa có điểm UI và nhắc lại các AC dùng chung; hợp4 model đạt120/120 AC có lý do thiết kế, không120 AC Passed. [RTM](../04-requirements-specification/RTM.md) giữ API/TC Planned, implementation Not Started/product Not Run, mapping Screen cần FR+UC+story+AC trực tiếp.
 
-Source [admin-operations.json](admin-operations.json); [pipeline](../../scripts/admin_operations_pipeline.py) kiểm known IDs/actor/field/rule/collections/AC/reportarithmetic. [Chrome QA](../../scripts/admin_operations_qa.cjs) kiểm DOM role/field/form/keyboard/reflow/native dialog; manifest/source/ảnh kiểm hash qua check_design_evidence.py. Chưa serverauthz/race/UAT/fullWCAG. Assets reused từ [credits](../../designs/design-system/ASSET_CREDITS.md). API contracts và gate8 phải xong trước code; phần tiếp theo chỉ khi giao P08-01.
+Source [admin-operations.json](admin-operations.json); [pipeline](../../scripts/admin_operations_pipeline.py) kiểm known IDs/actor/field/rule/collections/AC/reportarithmetic. [Chrome QA](../../scripts/admin_operations_qa.cjs) kiểm DOM role/field/form/keyboard/reflow/native dialog; manifest/source/ảnh kiểm hash qua check_design_evidence.py. Chưa serverauthz/race/UAT/fullWCAG. Assets reused từ [credits](../../designs/design-system/ASSET_CREDITS.md). API contracts và gate8 phải xong trước code; phần tiếp theo chỉ khi giao bước 08.01.

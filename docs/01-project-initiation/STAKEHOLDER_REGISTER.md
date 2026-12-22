@@ -4,7 +4,7 @@
 |---|---|
 | Document ID | DOC-INIT-007 |
 | Version / ngày | 0.3 / 2026-12-19 |
-| Phần | P01-02 — Stakeholder và trách nhiệm |
+| Phần | bước 01.02 — Stakeholder và trách nhiệm |
 | Trạng thái | Danh mục mô phỏng, chưa xác nhận bằng phỏng vấn hoặc hợp đồng thật |
 | Revision | 0.1: nhận diện chín nhóm, đại diện và đầu mối tương tác; 0.2: điều chỉnh phạm vi công bố, giữ bản nguồn riêng; 0.3: khôi phục đầy đủ theo chỉ dẫn mới nhất |
 

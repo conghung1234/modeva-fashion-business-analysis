@@ -3,10 +3,10 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-SPEC-142 |
-| Phần / trạng thái | P07-04 / Design contract Draft-Proposed / MÔ PHỎNG |
+| Phần / trạng thái | bước 07.04 / Design contract Draft-Proposed / MÔ PHỎNG |
 | API / Implementation / Product Test | Planned / Not Started / Not Run |
 
-Đối chiếu ở mức thiết kế với [Mongo data model](../06-system-design/mongo-data-model.json), [Permission Matrix](../04-requirements-specification/ROLE_PERMISSION_MATRIX.md), [UX register](SCREEN_REGISTER.md). API P06-05/06 chưa hoàn thành; cột API dưới đây cố ý Planned, chưa kiểm endpoint/DTO/authz thật. Không lấy collection hoặc capability code làm API ID.
+Đối chiếu ở mức thiết kế với [Mongo data model](../06-system-design/mongo-data-model.json), [Permission Matrix](../04-requirements-specification/ROLE_PERMISSION_MATRIX.md), [UX register](SCREEN_REGISTER.md). API bước 06.05/06 chưa hoàn thành; cột API dưới đây cố ý Planned, chưa kiểm endpoint/DTO/authz thật. Không lấy collection hoặc capability code làm API ID.
 
 ## Field / collection / action / scope
 
@@ -62,7 +62,7 @@ T technical scope, W work scope, O own scope, C condition, D deny. Actor list c�
 | Danh mục/mẫu/SKU/ảnh/size guide | SCR-038 có draft/preview theo quyền; full media/collection management FR-033 vẫn hoãn. |
 | Kho/nhập/kiểm kê/điều chỉnh/lịch sử | SCR-025…030 đã thiết kế, request/approve/apply có điều kiện. Automatic low-stock alert FR-036 vẫn hoãn, không đặt ngưỡng bịa. |
 | Nhà cung cấp/PO | FR-035 full module hoãn. Core chỉ chứng từ giấy/ref/lần nhận; không supplier master, giá/contact hoặc mua hàng đầy đủ. |
-| Khách hàng | Own profile SCR-010 đã có P07-02; profile.confirm_link/assigned intake SCR-019 thuộc workflow P07-05 còn Planned. Không tạo CRUD toàn khách hoặc auto-merge bằng contact. |
+| Khách hàng | Own profile SCR-010 đã có bước 07.02; profile.confirm_link/assigned intake SCR-019 thuộc workflow bước 07.05 còn Planned. Không tạo CRUD toàn khách hoặc auto-merge bằng contact. |
 | Nhân viên/tập quyền/audit | SCR-039…041 đúng canonical roles.4 accounts mẫu/3 người không thêm headcount; ORD không role thứ7. |
 | Xét trả/tiền/báo cáo | SCR-031…037 và vận hành đơn/POS còn Planned ở phần phù hợp; không nhân quyền Kho thành refund approver hoặc biến Admin thành Manager. |
 

@@ -4,7 +4,7 @@
 |---|---|
 | Document ID | DOC-SPEC-003 |
 | Version / ngày | 0.1 / 2026-12-20 |
-| Phần | P04-01 |
+| Phần | bước 04.01 |
 | Trạng thái | Proposed MVP/core, chưa Approved/baseline/fit effort hoặc triển khai |
 
 ## Quyết định phạm vi và căn cứ
@@ -336,7 +336,7 @@ MVP khi đến triển khai phải có UI–API–database thật và xử lý n
 
 ## Demo data, effort và điều kiện phát hành
 
-TR-001 full scope giữ nguyên tối thiểu60 sản phẩm/8 danh mục/200 SKU (kịch bản~240),50 khách/5 nhân viên/300 đơn trong6 tháng/10 promotion cùng nhận/xuất/hủy/đổi/case biên và asset có quyền. Chưa tạo seed ở P04-01. Core vẫn cần dữ liệu/khởi tạo đủ để kiểm luồng thực theo NFR-013, không trì hoãn toàn bộ data prerequisite vì TR-001 fullscope; một bộ fixture nhỏ không thay chỉ tiêu bộ demo đầy đủ khi tuyên bố xong toàn dự án.
+TR-001 full scope giữ nguyên tối thiểu60 sản phẩm/8 danh mục/200 SKU (kịch bản~240),50 khách/5 nhân viên/300 đơn trong6 tháng/10 promotion cùng nhận/xuất/hủy/đổi/case biên và asset có quyền. Chưa tạo seed ở bước 04.01. Core vẫn cần dữ liệu/khởi tạo đủ để kiểm luồng thực theo NFR-013, không trì hoãn toàn bộ data prerequisite vì TR-001 fullscope; một bộ fixture nhỏ không thay chỉ tiêu bộ demo đầy đủ khi tuyên bố xong toàn dự án.
 
 Core400h×100k/h+20%=48 triệu là ASM-B11, không ngân sách toàn dự án hoặc chứng minh31 FR fit; WBS976–1580h trước dự phòng là ước lượng toàn phạm vi, không actual/remaining từ hôm nay. Cần breakdown/tiêu chí/thiết kế/capacity/độ rủi ro thật ở bước sau, thêm dự phòng một lần theo nguồn; không lấy số requirement làm giờ công. Nếu vượt phải báo trade-off/replan đúng scope, không âm thầm xóa phần full scope.
 
@@ -344,10 +344,10 @@ Core400h×100k/h+20%=48 triệu là ASM-B11, không ngân sách toàn dự án h
 
 ## Liên kết và trạng thái bàn giao
 
-[BRD](BRD.md), [quy ước ID](ID_CONVENTIONS.md), [catalogue](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md), [GAP/cải tiến](../03-business-process-analysis/PROCESS_IMPROVEMENTS.md) và15 quy trình vẫn cùng nguồn/mô phỏng. Chuỗi trace chi tiết BRL/UC/US/AC/Screen/API/TC/Implementation/Test Result còn Planned, không cấp ID hoặc tạo workbook RTM giả để tuyên bố hoàn thành cả phase. P04-01 chỉ chốt đầu ra nội bộ theo phạm vi, chưa P04-02 hoặc code.
+[BRD](BRD.md), [quy ước ID](ID_CONVENTIONS.md), [catalogue](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md), [GAP/cải tiến](../03-business-process-analysis/PROCESS_IMPROVEMENTS.md) và15 quy trình vẫn cùng nguồn/mô phỏng. Chuỗi trace chi tiết BRL/UC/US/AC/Screen/API/TC/Implementation/Test Result còn Planned, không cấp ID hoặc tạo workbook RTM giả để tuyên bố hoàn thành cả phase. bước 04.01 chỉ chốt đầu ra nội bộ theo phạm vi, chưa bước 04.02 hoặc code.
 
-## Refinement P05-04 — nguồn hiện có và điểm bàn giao
+## Refinement bước 05.04 — nguồn hiện có và điểm bàn giao
 
-Các đoạn Planned/chưa thực hiện trong phạm vi P04-01/02 phía trên là **snapshot khi lập tài liệu**, không phủ nhận những phần được bổ sung sau đó. Đã có [catalogue BRL](BUSINESS_RULES_CATALOGUE.md), [27 UC](use-cases/README.md), [stories/AC](user-stories/README.md), [RTM/Excel](RTM.md) và [refinement/reporting Phase5](../05-business-rules/REPORTING_METRICS.md).
+Các đoạn Planned/chưa thực hiện trong phạm vi bước 04.01/02 phía trên là **snapshot khi lập tài liệu**, không phủ nhận những phần được bổ sung sau đó. Đã có [catalogue BRL](BUSINESS_RULES_CATALOGUE.md), [27 UC](use-cases/README.md), [stories/AC](user-stories/README.md), [RTM/Excel](RTM.md) và [refinement/reporting Phase5](../05-business-rules/REPORTING_METRICS.md).
 
-[Business Rules Review P05-04](../05-business-rules/BUSINESS_RULES_REVIEW.md) đối chiếu các tầng và ghi cách xử lý gap/policy còn mở. Định nghĩa số là Proposed có grain/kỳ/as-of/coverage, không tự chọn Delivered thành doanh thu hoặc đổi requirement/release. Đây là snapshot đầu vào thiết kế P05-04. Hiện đã có [SIM-FND-1](../06-system-design/FOUNDATION_DECISIONS.md), [SIM-COM-1](../06-system-design/COMMERCE_DECISIONS.md), [OpenAPI](../06-system-design/api/openapi.yaml) và [gate review hiện hành](REQUIREMENTS_REVIEW.md). Quyết định mới chốt demo recognition/targets có version, không hồi tính fixture lịch sử; trạng thái triển khai/gate theo báo cáo mới. Không coi tài liệu hay fixture là sản phẩm đã chạy.
+[Business Rules Review bước 05.04](../05-business-rules/BUSINESS_RULES_REVIEW.md) đối chiếu các tầng và ghi cách xử lý gap/policy còn mở. Định nghĩa số là Proposed có grain/kỳ/as-of/coverage, không tự chọn Delivered thành doanh thu hoặc đổi requirement/release. Đây là snapshot đầu vào thiết kế bước 05.04. Hiện đã có [SIM-FND-1](../06-system-design/FOUNDATION_DECISIONS.md), [SIM-COM-1](../06-system-design/COMMERCE_DECISIONS.md), [OpenAPI](../06-system-design/api/openapi.yaml) và [gate review hiện hành](REQUIREMENTS_REVIEW.md). Quyết định mới chốt demo recognition/targets có version, không hồi tính fixture lịch sử; trạng thái triển khai/gate theo báo cáo mới. Không coi tài liệu hay fixture là sản phẩm đã chạy.

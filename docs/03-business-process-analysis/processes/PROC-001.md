@@ -4,7 +4,7 @@
 |---|---|
 | Document ID | DOC-PROC-007 |
 | Version / ngày | 0.1 / 2026-12-19 |
-| Phần | P03-02 |
+| Phần | bước 03.02 |
 | Process ID / alias | PROC-001 / PR-001 theo tên gợi ý prompt |
 | Trạng thái | Chi tiết AS-IS mô phỏng / TO-BE Proposed; BPMN non-executable, chưa ứng dụng hoặc policy baseline |
 
@@ -21,7 +21,7 @@ Pool black-box biểu diễn bên gửi/nhận thông tin; pool còn lại là t
 - **Trigger:** AS-IS khách liên hệ/mua cần thông tin nhận diện; TO-BE yêu cầu đăng ký/đăng nhập/đăng xuất, gồm đầu vào chưa đúng.
 - **Input:** thông tin khách tự cung cấp/phiếu trao đổi giả lập; TO-BE dữ liệu tác vụ tài khoản, trạng thái và tập quyền theo policy chưa chốt. Không có giá trị mật khẩu/token/PII thật trong tài liệu.
 - **Output:** thông tin nhận diện đủ hoặc còn thiếu; TO-BE kết quả đăng ký/phiên/đăng xuất đã được xác nhận hoặc từ chối/chưa rõ. Không tự biến tạo account thành liên kết đúng mọi hồ sơ khách.
-- **Preconditions:** có đường xử lý đúng vai trò; trước triển khai phải chốt ma trận quyền, định danh/gộp và phiên phù hợp. Khách quầy không buộc account. P03-02 chỉ có mô hình, chưa dịch vụ xác thực thật.
+- **Preconditions:** có đường xử lý đúng vai trò; trước triển khai phải chốt ma trận quyền, định danh/gộp và phiên phù hợp. Khách quầy không buộc account. bước 03.02 chỉ có mô hình, chưa dịch vụ xác thực thật.
 - **Postconditions:** chưa cấp phiên/quyền nếu không đủ điều kiện; kết quả chưa rõ được nêu rõ và tra theo tham chiếu thích hợp, không báo đã tạo/đã logout khi chưa biết. Cấp quyền quản trị không phát sinh từ đăng ký công khai.
 
 ## BPMN và preview
@@ -98,4 +98,4 @@ PP-006 nhận nhầm/dùng lại dữ liệu và PP-009 quyền/trách nhiệm. 
 
 Hai file qua XSD BPMN được cache từ bpmn-moddle10.4.0, check reference/lane/control/message/DI và import Modeler18.33.1 không warning. Sửa nhãn/save/reimport, move/undo và roundtrip ID đã chạy trong Chrome qua Playwright; xem [evidence](../../../diagrams/bpmn/PROC-001/editor-validation.json) và [công cụ/giới hạn](../../project-control/BPMN_TOOLING.md). PNG đã mở để rà, sửa nhãn trùng/đường data object chồng trước công bố; chưa bảo đảm mọi editor đều render giống hệt.
 
-Đây là compatibility/document review, không workflow engine execution, app build/test/UAT hoặc khách phê duyệt. Catalogue/BO/24 OQ giữ trạng thái; không thay baseline hoặc mở P03-03.
+Đây là compatibility/document review, không workflow engine execution, app build/test/UAT hoặc khách phê duyệt. Catalogue/BO/24 OQ giữ trạng thái; không thay baseline hoặc mở bước 03.03.

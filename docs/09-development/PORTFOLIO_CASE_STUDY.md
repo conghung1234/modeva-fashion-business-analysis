@@ -13,7 +13,7 @@
 2. [SRS](../04-requirements-specification/SRS.md) và [RTM](../04-requirements-specification/RTM.md): chuyển vấn đề thành yêu cầu, tiêu chí và trace.
 3. [Order states](../05-business-rules/ORDER_STATE_RULES.md), [Mongo model](../06-system-design/mongo-data-model.json), [OpenAPI](../06-system-design/api/openapi.yaml): lựa chọn trạng thái/dữ liệu/biên hệ thống.
 4. [Implementation contract](IMPLEMENTATION_CONTRACT.md), [checkout guide](CHECKOUT_GUIDE.md), [fulfillment guide](FULFILLMENT_GUIDE.md): xem hành vi thực và tradeoff.
-5. [Runtime P09-09](evidence/p09-09/validation.json) cùng receipt P09-10 được chốt ở guide: lệnh, counts, source hash và CI có phạm vi; thiết kế ≠ kết quả chạy ≠ kết quả kinh doanh.
+5. [Runtime bước 09.09](evidence/p09-09/validation.json) cùng receipt bước 09.10 được chốt ở guide: lệnh, counts, source hash và CI có phạm vi; thiết kế ≠ kết quả chạy ≠ kết quả kinh doanh.
 
 ## Ví dụ phân tích có thể trình bày khi phỏng vấn
 
@@ -54,19 +54,19 @@ Chỉ bổ sung số test/CI vào CV từ receipt hiện hành, không cộng sn
 
 MODEVA is a simulated fashion commerce and store operations portfolio. It connects problem analysis, process models, requirements traceability and explicit data/API contracts to a tested implementation. The work demonstrates scoped authorization, atomic checkout, source-backed fulfillment and recovery from uncertain responses. Business outcomes, full UAT, performance at scale and production readiness remain unvalidated. AI assisted the work; self-review is not independent acceptance.
 
-## Bổ sung bằng chứng P09-11
+## Bổ sung bằng chứng bước 09.11
 
 [Nguồn giao/T04 và phản ánh nhận hàng](DELIVERY_SOURCE_GUIDE.md) bổ sung một ví dụ có thể bảo vệ khi phỏng vấn: event identity khác business effect; carrier reported delivery khác lời khách và khác COD settlement. Cùng nguồn không tạo T04 lặp; thiếu occurredAt không dùng giờ nhập thay thế; customer claim giữ nguyên trước/sau callback. Đây là kiểm chứng kỹ thuật trên dữ liệu mô phỏng, không kết quả kinh doanh.
 
-Runtime hiện hành **54 unit / 169 Mongo / 106 browser**, 218 source hashes / 54 runtime screenshots; [receipt](evidence/p09-11/validation.json), [CI exact-code 4914b4b success](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/50936627714), [ảnh hai phía của phản ánh](evidence/p09-11/dispute-390.png). Giữ các giới hạn full UAT, production carrier, reporting và business pilot đã nêu.
+Runtime hiện hành **54 unit / 169 Mongo / 106 browser**, 218 source hashes / 54 runtime screenshots; [receipt](evidence/p09-11/validation.json), [CI exact-code 4914b4b success](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/50936627714), [ảnh hai phía của phản ánh](https://github.com/conghung1234/modeva-fashion-commerce/blob/b114d5f/docs/09-development/evidence/p09-11/dispute-390.png). Giữ các giới hạn full UAT, production carrier, reporting và business pilot đã nêu.
 
-## Bổ sung bằng chứng P09-12
+## Bổ sung bằng chứng bước 09.12
 
 [Điều tra/kết luận phản ánh](DISPUTE_WORK_GUIDE.md) minh họa capability/purpose khác role label, evidence/context khác client flags, conclusion khác việc tự hoàn tiền hoặc sửa source. Phiên bản hồ sơ và nguồn được kiểm lại trước ghi; nguồn mới có thể mở lại case trong khi kết luận trước còn truy vết. Đây là kiểm chứng kỹ thuật trên mô phỏng, không số liệu vận hành thực.
 
-Runtime hiện hành **56 unit / 182 Mongo / 114 browser**, 230 source hashes / 59 runtime screenshots; [receipt](evidence/p09-12/validation.json), [CI exact-code 5858ba1 success](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/50943744611), [ảnh case reopened](evidence/p09-12/reopened-390.png). Giữ các giới hạn business pilot/fullUAT/production/load/restore đã nêu.
+Runtime hiện hành **56 unit / 182 Mongo / 114 browser**, 230 source hashes / 59 runtime screenshots; [receipt](evidence/p09-12/validation.json), [CI exact-code 5858ba1 success](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/50943744611), [ảnh case reopened](https://github.com/conghung1234/modeva-fashion-commerce/blob/b114d5f/docs/09-development/evidence/p09-12/reopened-390.png). Giữ các giới hạn business pilot/fullUAT/production/load/restore đã nêu.
 
-## Bằng chứng P09-13 — Một khoản COD, nhiều mốc
+## Bằng chứng bước 09.13 — Một khoản COD, nhiều mốc
 
 [Case COD](COD_GUIDE.md) tách nghĩa vụ, nguồn, annotation và posting để Dev không phải đoán “đã giao” có phải “đã thu” hay không. Conditional capability khác role label; gross/fee/net khác việc cộng tất cả số tiền nhìn thấy. [Review052](../project-control/REVIEW_P09_13.md) ghi counterexamples và lỗi guard/validation thực tế đã sửa, cùng giới hạn simulated/self-review.
 
@@ -79,9 +79,9 @@ flowchart LR
   R --> U["Thiếu/lệch: giữ nghĩa vụ review"]
 ```
 
-Runtime full CI **59 unit / 200 Mongo / 123 browser**, 245 source hashes / 65 runtime screenshots; [receipt](evidence/p09-13/validation.json), [CI4c3b397 success](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/50949624552), [ảnh đối soát](evidence/p09-13/settled-390.png). Không có số liệu merchant/kinh doanh thực; chưa production/full UAT/reporting acceptance.
+Runtime full CI **59 unit / 200 Mongo / 123 browser**, 245 source hashes / 65 runtime screenshots; [receipt](evidence/p09-13/validation.json), [CI4c3b397 success](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/50949624552), [ảnh đối soát](https://github.com/conghung1234/modeva-fashion-commerce/blob/b114d5f/docs/09-development/evidence/p09-13/settled-390.png). Không có số liệu merchant/kinh doanh thực; chưa production/full UAT/reporting acceptance.
 
-## Bằng chứng P09-14 — Hai mốc khác nhau
+## Bằng chứng bước 09.14 — Hai mốc khác nhau
 
 [Hoàn tất/ghi nhận](COMPLETION_GUIDE.md) biến rule thành trigger, quyền, nguồn và error/recovery cụ thể. Unpaid Delivered có thể ghi nhận theo SIM-COM-10 nhưng chưa đủ T05; cash period, source delivery và observed time của recognition giữ riêng. [Review053](../project-control/REVIEW_P09_14.md) chỉ ra consumer text/version cần kiểm cùng backend guard, tránh portfolio chỉ có diagram và happy path.
 
@@ -94,9 +94,9 @@ flowchart LR
   C --> A["Nguồn mới và hậu mãi giữ hồ sơ riêng"]
 ```
 
-Full CI **59 unit / 218 Mongo / 132 browser**, 256 source hashes / 72 runtime screenshots; [receipt](evidence/p09-14/validation.json), [CIb36b284 success](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/50953893757), [ảnh hoàn tất](evidence/p09-14/completed-390.png). Đây là bằng chứng kỹ thuật mô phỏng; chưa10metrics/report API/business pilot/full UAT/production acceptance.
+Full CI **59 unit / 218 Mongo / 132 browser**, 256 source hashes / 72 runtime screenshots; [receipt](evidence/p09-14/validation.json), [CIb36b284 success](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/50953893757), [ảnh hoàn tất](https://github.com/conghung1234/modeva-fashion-commerce/blob/b114d5f/docs/09-development/evidence/p09-14/completed-390.png). Đây là bằng chứng kỹ thuật mô phỏng; chưa10metrics/report API/business pilot/full UAT/production acceptance.
 
-## Bằng chứng P09-15 — Ý định, nguồn và quyết định
+## Bằng chứng bước 09.15 — Ý định, nguồn và quyết định
 
 [Hủy đơn có nguồn](CANCELLATION_GUIDE.md) thể hiện năng lực BA ở preconditions/alternative flows thay vì chỉ happy path: request không tự hủy; unknown/ACK không phải0 hoặc dừng thật; paid cancellation vẫn còn nghĩa vụ tiền. [Review054](../project-control/REVIEW_P09_15.md) trace các phản ví dụ tới assertion/source và UI recovery, giữ phần tài liệu cũ đã đủ theo yêu cầu người dùng.
 
@@ -109,9 +109,9 @@ flowchart LR
   C --> P["Manager C: xét quota riêng nếu chưa thu"]
 ```
 
-Full CI **59 unit / 238 Mongo / 142 browser**, 270 source hashes / 79 runtime screenshots; [receipt](evidence/p09-15/validation.json), [CI bbd3dfb success](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/50959621765), [ảnh hủy mobile](evidence/p09-15/cancelled-390.png). Đây là bằng chứng kỹ thuật mô phỏng, không chỉ số kinh doanh đo thật hoặc merchant/full UAT/production acceptance. Return/refund execution/report10metrics chưa hoàn thành.
+Full CI **59 unit / 238 Mongo / 142 browser**, 270 source hashes / 79 runtime screenshots; [receipt](evidence/p09-15/validation.json), [CI bbd3dfb success](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/50959621765), [ảnh hủy mobile](https://github.com/conghung1234/modeva-fashion-commerce/blob/b114d5f/docs/09-development/evidence/p09-15/cancelled-390.png). Đây là bằng chứng kỹ thuật mô phỏng, không chỉ số kinh doanh đo thật hoặc merchant/full UAT/production acceptance. Return/refund execution/report10metrics chưa hoàn thành.
 
-## Bằng chứng P09-16 — Một yêu cầu, bốn đường kiểm soát
+## Bằng chứng bước 09.16 — Một yêu cầu, bốn đường kiểm soát
 
 [Trả hàng/hoàn tiền](AFTERSALES_GUIDE.md) chuyển policy thành trigger/source/current authority/transaction cụ thể. Nhận hàng, đủ quyền lợi, giảm giá trị bán và cash refund có thời điểm/authority riêng; damaged H không tự mất quyền hoàn, nhưng source unknown không phải0 hoặc refundpaid. [Review055](../project-control/REVIEW_P09_16.md) nối phản ví dụ tới actual assertions và consumer field scope, gồm một lỗi SSR data leak tiềm tàng đã được chặn bằng role-specific projection.
 
@@ -127,4 +127,4 @@ flowchart LR
   S --> F["Posting đủ: P chuyển Rf một lần"]
 ```
 
-Full CI **59 unit / 264 Mongo / 154 browser**, 292 source hashes / 89 runtime screenshots; [receipt](evidence/p09-16/validation.json), [CI57d77ae success](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/50981892005), [ảnh refund mobile](evidence/p09-16/refund-posted-390.png). Kết quả đo kỹ thuật mô phỏng, không business KPI/merchant pilot/full UAT/production acceptance; reports/10metrics và general commercial reversal còn ngoài scope.
+Full CI **59 unit / 264 Mongo / 154 browser**, 292 source hashes / 89 runtime screenshots; [receipt](evidence/p09-16/validation.json), [CI57d77ae success](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/50981892005), [ảnh refund mobile](https://github.com/conghung1234/modeva-fashion-commerce/blob/b114d5f/docs/09-development/evidence/p09-16/refund-posted-390.png). Kết quả đo kỹ thuật mô phỏng, không business KPI/merchant pilot/full UAT/production acceptance; reports/10metrics và general commercial reversal còn ngoài scope.

@@ -3,11 +3,11 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-SPEC-100 |
-| Phần / phiên bản | P06-02 / 0.2-P06-06 |
+| Phần / phiên bản | bước 06.02 / 0.2-bước 06.06 |
 | Ngày / trạng thái | 2026-12-20 / Draft-Proposed |
 | Bằng chứng | **MÔ PHỎNG phục vụ học tập; chưa tạo collection, validator, index hoặc dữ liệu trên database** |
 
-Nguồn sửa [mongo-data-model.json](mongo-data-model.json), sinh/kiểm qua [pipeline](../../scripts/data_design_pipeline.py). [Thiết kế và transaction](DATABASE_DESIGN.md). Tài liệu này cụ thể hóa [từ điển logic P04](../04-requirements-specification/DATA_DICTIONARY.md), không ghi đè nguồn phân tích.
+Nguồn sửa [mongo-data-model.json](mongo-data-model.json), sinh/kiểm qua [pipeline](../../scripts/data_design_pipeline.py). [Thiết kế và transaction](DATABASE_DESIGN.md). Tài liệu này cụ thể hóa [từ điển logic bước 04](../04-requirements-specification/DATA_DICTIONARY.md), không ghi đè nguồn phân tích.
 
 ## Quy ước kiểu và có mặt
 

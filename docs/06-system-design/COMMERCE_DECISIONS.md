@@ -3,7 +3,7 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-SPEC-163 |
-| Phần / phiên bản | P06-06 / SIM-COM-1 |
+| Phần / phiên bản | bước 06.06 / SIM-COM-1 |
 | Trạng thái | Quyết định thiết kế MÔ PHỎNG cho contract; không khách hàng phê duyệt hoặc kết quả sản phẩm |
 
 Bổ sung [SIM-FND-1](FOUNDATION_DECISIONS.md), giữ Next.js/Node.js/MongoDB,6role/8orderstates/24collections. Source [commerce-decisions.json](api/commerce-decisions.json) giữ tham số để review/gate; không dựng app hoặc thực hiện giao dịch.
@@ -64,7 +64,7 @@ FR: FR-020, FR-022. OQ liên quan: OQ-006, OQ-007, OQ-019. Storage: refunds,paym
 
 ## SIM-COM-10 — Báo cáo, recognition và dispute
 
-10metrics giữ định nghĩa P05-04: grain/period/asof/coverage và economicmoney khác sales recognition. Chọn recognition khi firstDelivered hợp lệ, dùng revisionđó/line snapshot; không đổi currentrevision hồi kỳ. Delivered không capture/cash. Commercial return adjustment chỉ sau eligiblecase có source và linebudget, không đợi goodsresale; refund thuộc cashperiod riêng. TimezoneAsia/Ho_Chi_Minh, ngày[00:00,next00:00), UTC persistence, ghi muộn cập nhật snapshotasof mới chứ không sửa bản cũ. Thiếu source/queryfail không0. SalesC chỉ assigned POS cohort, ManagerW scope shop; view khôngexport. Dispute giữ carrierclaim và customerclaim; SalesinvestigateW, conclude chỉ delegatedC với evidence, không tự sửa tiền/kho/giờ gốc.
+10metrics giữ định nghĩa bước 05.04: grain/period/asof/coverage và economicmoney khác sales recognition. Chọn recognition khi firstDelivered hợp lệ, dùng revisionđó/line snapshot; không đổi currentrevision hồi kỳ. Delivered không capture/cash. Commercial return adjustment chỉ sau eligiblecase có source và linebudget, không đợi goodsresale; refund thuộc cashperiod riêng. TimezoneAsia/Ho_Chi_Minh, ngày[00:00,next00:00), UTC persistence, ghi muộn cập nhật snapshotasof mới chứ không sửa bản cũ. Thiếu source/queryfail không0. SalesC chỉ assigned POS cohort, ManagerW scope shop; view khôngexport. Dispute giữ carrierclaim và customerclaim; SalesinvestigateW, conclude chỉ delegatedC với evidence, không tự sửa tiền/kho/giờ gốc.
 
 FR: FR-026, FR-027, FR-028, FR-032. OQ liên quan: OQ-005, OQ-011, OQ-012, OQ-020. Storage: orders.recognition*,commercialAdjustments,payments,operations,auditLogs.
 
@@ -90,9 +90,9 @@ Eligibility dưới đây không là grant active có sẵn. Staff vẫn cần a
 - Guest: checkout.submit, order.create, order.read_scope, cancel.request, payment.start_online_mock, price.preview, return.request, return.read_scope, exchange.record_choice, refund.request, dispute.request.
 ## Cách áp dụng với hồ sơ cũ
 
-Đây là overlay quyết định cho contract demo, không sửa lịch sử Proposed/conditional của P04/P05/P06-01…04. T05/T09/T10/T11/T12 nay có guard cụ thể trong SIM-COM-04; vẫn đúng12cạnh nguồn, không thêmstate. Không tự gọi đã qua gateP08.
+Đây là overlay quyết định cho contract demo, không sửa lịch sử Proposed/conditional của bước 04/bước 05/bước 06.01…04. T05/T09/T10/T11/T12 nay có guard cụ thể trong SIM-COM-04; vẫn đúng12cạnh nguồn, không thêmstate. Không tự gọi đã qua gateP08.
 
-SIM-COM-10 chọn recognition tại Delivered có nguồn cho phiên bản demo mới. REP-S1/S2 của P05-04 có recognition events riêng để minh họa công thức/as-of, giữ nguyên như fixture định nghĩa lịch sử; không lấy timestamp của fixture đó làm sự kiện Delivered thật hoặc trộn hai definition versions. Cùng công thức nhưng khác phiên bản/mốc phải ghi nhãn, không hồi tính snapshot.
+SIM-COM-10 chọn recognition tại Delivered có nguồn cho phiên bản demo mới. REP-S1/S2 của bước 05.04 có recognition events riêng để minh họa công thức/as-of, giữ nguyên như fixture định nghĩa lịch sử; không lấy timestamp của fixture đó làm sự kiện Delivered thật hoặc trộn hai definition versions. Cùng công thức nhưng khác phiên bản/mốc phải ghi nhãn, không hồi tính snapshot.
 
 Targets NFR010/011 ở SIM-COM-12 là lựa chọn kiểm cho demo, có lý do giới hạn dataset/tài nguyên; không là SLA hoặc số đã đo. Chạy load/restore/SimulatedUAT chỉ sau implementation.24OQ vẫn chưa tự Closed: quyết định nội bộ mô phỏng là đầu vào gate mới, không xác nhận dữ liệu/merchant/provider thật. Các vấn đề scope/full/adoption/cost thật vẫn theo log.
 

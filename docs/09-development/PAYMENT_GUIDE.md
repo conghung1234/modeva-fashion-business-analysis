@@ -3,14 +3,14 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-SPEC-182 |
-| Phần | P09-08 / MÔ PHỎNG |
+| Phần | bước 09.08 / MÔ PHỎNG |
 | Basis | [ADR181](ADR-008-ONLINE-MOCK-PAYMENTS.md), SIM-COM-06; API-065/066/105 và API-062 capture lookup |
 
 Runtime nối tiếp [checkout/Pending](CHECKOUT_GUIDE.md). Mọi tiền, nguồn adapter, người và dữ liệu đều mô phỏng; không tích hợp gateway/thẻ/tài khoản thật. Thu mock thành công chưa Confirmed/giao/ghi nhận doanh thu. Phạm vi là own Guest/Customer; assigned staff, COD settlement/cash POS/refund và các mode shipment/refund của internal event chưa triển khai.
 
 ## Chạy local
 
-Giữ Node24/pnpm11 và Mongo replica set theo README. Với môi trường đã có P09-07, chạy:
+Giữ Node24/pnpm11 và Mongo replica set theo README. Với môi trường đã có bước 09.07, chạy:
 
 ```powershell
 pnpm payments:bootstrap
@@ -36,7 +36,7 @@ SessionStorage chỉ thuộc tab/session trình duyệt. Nếu mất hint hoàn 
 
 ## API runtime và kiểm chứng
 
-| Route / contract | Runtime P09-08 | Guard / bằng chứng chính |
+| Route / contract | Runtime bước 09.08 | Guard / bằng chứng chính |
 |---|---|---|
 | POST /orders/{id}/online-payments — API065 | Own web Pending/online_mock, scenarioKey strict; CommerceOperationView200/202 | Origin/intention/strict JSON/query, order If-Match, current owner/capability/policy, immutable due/revision/consent/reservations, idempotency/fence |
 | GET /payments/{id} — API066 | PaymentOwnView allowlist/no-store/target ETag | Order proof/current own account, source→posting/counter coverage, không raw source/private registry |
@@ -49,11 +49,11 @@ Source receipt memo được commit độc lập; posting mới cộng C. Lỗi 
 
 ## Bộ kiểm và trace
 
-`pnpm verify:payments` chạy lint/typecheck/unit, Mongo integration, production build, browser foundation/accounts+catalogue/stock/inventory/cart/checkout/payments, peers và audit prod. `pnpm verify:payments-evidence` chỉ xác minh freshness của source/ảnh với [receipt thực](evidence/p09-08/validation.json), không chạy lại sản phẩm. Bằng chứng P09-01…07 và316ảnh thiết kế được giữ, không cộng snapshot thành test mới.
+`pnpm verify:payments` chạy lint/typecheck/unit, Mongo integration, production build, browser foundation/accounts+catalogue/stock/inventory/cart/checkout/payments, peers và audit prod. `pnpm verify:payments-evidence` chỉ xác minh freshness của source/ảnh với [receipt thực](evidence/p09-08/validation.json), không chạy lại sản phẩm. Bằng chứng bước 09.01…07 và316ảnh thiết kế được giữ, không cộng snapshot thành test mới.
 
 Unit kiểm strict scenario/ingress. Mongo kiểm intent/effect once, same/different-key races, current authorization/version/owner/DB proof expiry, fail→fresh attempt, unknown/late, source confirmed/posting fault/recovery, initial audit rollback, economic alias/extra capture, late after cancellation và mất receipt/posting proof. Các fault state chỉ DBtest tạo mới có ownership; không tuyên bố cancel/refund workflow đã chạy. Browser kiểm HTTP strict/CSRF/DTO/ETag/roles/source authority, race, fail/unknown/late, actual UI, response/request loss qua reload, unavailable storage và responsive320/390/768/1440.
 
-UC011/FR013/AC037–039 được hỗ trợ trong scope mock online own; không đóng toàn AC bởi ba route. Nguồn confirm/ghi sổ và unknown xử lý rõ hơn theo SIM-COM06; UI nối SCR006 vào detail own hiện có. Thêm3route-method pairs (gồm trusted internal payment mode), tổng66non-health+2health; API062/066/105 vẫn partial đa mode. Chưa staff assignment/confirm/process/fulfillment/cancel/return/refund/POS/COD/report/fullUAT/load/restore/deploy. Đề xuất P09-09 tiếp nhận/phân công và xác nhận/xử lý đơn sau rà contract; chỉ thực hiện khi được giao, chưa tìm thấy prompt con gốc.
+UC011/FR013/AC037–039 được hỗ trợ trong scope mock online own; không đóng toàn AC bởi ba route. Nguồn confirm/ghi sổ và unknown xử lý rõ hơn theo SIM-COM06; UI nối SCR006 vào detail own hiện có. Thêm3route-method pairs (gồm trusted internal payment mode), tổng66non-health+2health; API062/066/105 vẫn partial đa mode. Chưa staff assignment/confirm/process/fulfillment/cancel/return/refund/POS/COD/report/fullUAT/load/restore/deploy. Đề xuất bước 09.09 tiếp nhận/phân công và xác nhận/xử lý đơn sau rà contract; chỉ thực hiện khi được giao, chưa tìm thấy prompt con gốc.
 
 Snapshot nhóm B: verify:payments Passed48unit/119Mongo/78browser, lint/typecheck/build/peers/auditprod,182source hashes/40ảnh runtime. Bằng chứng/CI hiện hành theo kết quả chốt nhóm C bên dưới.
 

@@ -3,7 +3,7 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-SPEC-101 |
-| Phần / phiên bản | P06-03 / 0.1 |
+| Phần / phiên bản | bước 06.03 / 0.1 |
 | Ngày / trạng thái | 2026-12-20 / Draft-Proposed |
 | Bằng chứng | **MÔ PHỎNG phục vụ học tập; sơ đồ/contract dự kiến, chưa UI/API/database hoặc giao dịch chạy thật** |
 
@@ -13,7 +13,7 @@ Năm Sequence: đăng nhập, thêm/sửa giỏ, đặt hàng, thanh toán onlin
 
 Mỗi Sequence đúng **1 actor +4 lifeline đối tượng**, lần lượt2 Boundary,1 Control và1 Entity. Boundary là màn hình logic dự kiến, không đã dựng UI. Actor chỉ gửi vào Boundary; chỉ Control gọi Entity; Entity trả về Control; DTO có scope mới qua Boundary cho actor. `break` kết thúc nhánh lỗi, `alt` tách kết quả, `opt` có điều kiện; `group` có nhãn transaction là chú thích ranh giới thực thi dự kiến. Các thanh activation minh họa xử lý, không thời gian đo hoặc app trace.
 
-Entity là **facade phân tích của aggregate và UoW/repositories liên quan**, không một collection tự có mọi field. Ví dụ AccountSession ánh xạ users/sessions; Order lúc checkout điều phối cả snapshot/kho/quota/intent/audit; Payment tách receipt nguồn với posting. Next.js server boundary/use-case coordinator/DAL trong P06-01/02 vẫn giữ; Controller ở hình không có nghĩa đã tách NestJS backend.
+Entity là **facade phân tích của aggregate và UoW/repositories liên quan**, không một collection tự có mọi field. Ví dụ AccountSession ánh xạ users/sessions; Order lúc checkout điều phối cả snapshot/kho/quota/intent/audit; Payment tách receipt nguồn với posting. Next.js server boundary/use-case coordinator/DAL trong bước 06.01/02 vẫn giữ; Controller ở hình không có nghĩa đã tách NestJS backend.
 
 Theo mẫu cố định bốn cột, MongoDB và adapter mock không thêm lifeline. Self-call PaymentController mô tả phần adapter/source nằm ngoài góc nhìn này; **nguồn phải là scenario/adapter server đã xác minh**, không cờ success/amount/event từ browser. `payment.ingest_mock` là external_mock action, không quyền của Customer. Đây là lược đồ tương tác có ranh giới rõ, không đầy đủ protocol tích hợp hoặc bằng chứng chống giả mạo đã kiểm thử.
 
@@ -280,11 +280,11 @@ Mốc tạo Pending/Confirmed còn Proposed; hình checkout chỉ trả state th
 | State trước bàn giao | [SVG](../../diagrams/uml/confirmation-state.svg) · [PNG](../../diagrams/uml/confirmation-state.png) · [guard/table](../../diagrams/uml/confirmation-state.md) · [PlantUML](../../diagrams/uml/confirmation-state.puml) |
 | Use Case focused | [SVG](../../diagrams/uml/interaction-use-cases.svg) · [PNG](../../diagrams/uml/interaction-use-cases.png) · [PlantUML](../../diagrams/uml/interaction-use-cases.puml) · [JSON](interaction-support.json) |
 
-P06-04 cập nhật theo yêu cầu mới: cả Activity checkout hiện hành và mẫu cũ đều13 node/15 cạnh, đúng1 final ở System; các nhánh hội tụ qua merge. Sequence chi tiết giữ quote/consent/transaction/recovery. State4 node/5 cạnh T01/T02/T06/T07/T08 lấy guard nguyên từ source P05-02, chỉ lát cắt trước bàn giao; không đổi8 state/12 cạnh hoặc tự gán initial/final Order. Use Case focused6 UC/7 association theo actor chính của5 Sequence, gồm UC-009 trong checkout; không thêm UC canonical hoặc thay tổng quan27 UC. Guest checkout còn điều kiện trong matrix/tổng quan, sơ đồ focused không cấp hoặc thu quyền mới.
+bước 06.04 cập nhật theo yêu cầu mới: cả Activity checkout hiện hành và mẫu cũ đều13 node/15 cạnh, đúng1 final ở System; các nhánh hội tụ qua merge. Sequence chi tiết giữ quote/consent/transaction/recovery. State4 node/5 cạnh T01/T02/T06/T07/T08 lấy guard nguyên từ source bước 05.02, chỉ lát cắt trước bàn giao; không đổi8 state/12 cạnh hoặc tự gán initial/final Order. Use Case focused6 UC/7 association theo actor chính của5 Sequence, gồm UC-009 trong checkout; không thêm UC canonical hoặc thay tổng quan27 UC. Guest checkout còn điều kiện trong matrix/tổng quan, sơ đồ focused không cấp hoặc thu quyền mới.
 
-Phạm vi mở rộng P06-04: [27 cặp Activity–Sequence theo chức năng](../../diagrams/uml/functions/README.md) và [10 Sequence chi tiết](../../diagrams/uml/sequences/README.md), gồm thanh toán, thống kê/báo cáo và nhập hàng. Nhận diện hiện hành [MODEVA — Fashion Commerce & Store Operations](../../PROJECT_IDENTITY.md), portfolio Developer Intern + BA Intern; mô tả P06-03 phía trên là snapshot phạm vi lúc lập.
+Phạm vi mở rộng bước 06.04: [27 cặp Activity–Sequence theo chức năng](../../diagrams/uml/functions/README.md) và [10 Sequence chi tiết](../../diagrams/uml/sequences/README.md), gồm thanh toán, thống kê/báo cáo và nhập hàng. Nhận diện hiện hành [MODEVA — Fashion Commerce & Store Operations](../../PROJECT_IDENTITY.md), portfolio Developer Intern + BA Intern; mô tả bước 06.03 phía trên là snapshot phạm vi lúc lập.
 
-Sinh/kiểm các view này: `python -X utf8 scripts/interaction_support.py --write` / `--check`. Renderer dùng lại Canvas/Activity của repo và nguồn riêng của lượt này; Draw.io/PlantUML engines chưa chạy. Sitemap/navigation và5 luồng vận hành còn lại thuộc P06-04, chưa thực hiện ở đây.
+Sinh/kiểm các view này: `python -X utf8 scripts/interaction_support.py --write` / `--check`. Renderer dùng lại Canvas/Activity của repo và nguồn riêng của lượt này; Draw.io/PlantUML engines chưa chạy. Sitemap/navigation và5 luồng vận hành còn lại thuộc bước 06.04, chưa thực hiện ở đây.
 
 ## Cách chỉnh nguồn
 

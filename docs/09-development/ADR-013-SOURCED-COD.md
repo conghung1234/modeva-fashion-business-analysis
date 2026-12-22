@@ -3,11 +3,11 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-SPEC-195 |
-| Phần | P09-13, người/nguồn/tiền mô phỏng |
+| Phần | bước 09.13, người/nguồn/tiền mô phỏng |
 
 ## Nguồn, quyết định và phạm vi
 
-Theo yêu cầu P09-13, nối FR-012/026/028, UC-023/026, AC-109…111 và SCR-034 tới API097/098/111 trong [OpenAPI](../06-system-design/api/openapi.yaml), [quyền](../04-requirements-specification/ROLE_PERMISSION_MATRIX.md) và SIM-COM-06/10. Áp dụng cách tách preconditions, nguồn, bất biến và verification của SRS template tham khảo; dùng [implementation contract](IMPLEMENTATION_CONTRACT.md)/[review protocol](AI_REVIEW_PROTOCOL.md) đã hoàn chỉnh. Không nhập framework BMAD hoặc thay schema SQL cho MongoDB.
+Theo yêu cầu bước 09.13, nối FR-012/026/028, UC-023/026, AC-109…111 và SCR-034 tới API097/098/111 trong [OpenAPI](../06-system-design/api/openapi.yaml), [quyền](../04-requirements-specification/ROLE_PERMISSION_MATRIX.md) và SIM-COM-06/10. Áp dụng cách tách preconditions, nguồn, bất biến và verification của SRS template tham khảo; dùng [implementation contract](IMPLEMENTATION_CONTRACT.md)/[review protocol](AI_REVIEW_PROTOCOL.md) đã hoàn chỉnh. Không nhập framework BMAD hoặc thay schema SQL cho MongoDB.
 
 Giao hàng, carrier thu khách và cửa hàng nhận tiền là ba mốc khác nhau. COD obligation theo consent không chứng minh thu tiền. Khi policy commerce.cod được cài, checkout delivery/COD tạo thêm payment pending và operation capture ghi việc lập nghĩa vụ trong cùng transaction. Không tạo MoneyEvent. Root operation succeeded nghĩa đã lập nghĩa vụ, không paid. Checkout trước policy giữ nguyên; CLI backfill từng đơn có nguồn, không reset/backfill hàng loạt hoặc GET mutate.
 

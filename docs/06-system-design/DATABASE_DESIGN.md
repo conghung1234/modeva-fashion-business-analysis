@@ -3,7 +3,7 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-SPEC-099 |
-| Phần / phiên bản | P06-02 / 0.1 |
+| Phần / phiên bản | bước 06.02 / 0.1 |
 | Ngày / trạng thái | 2026-12-20 / Draft-Proposed |
 | Bằng chứng | **MÔ PHỎNG phục vụ học tập; chưa chạy MongoDB, migration, seed, index hoặc query báo cáo** |
 
@@ -14,7 +14,7 @@ Dùng MongoDB + Node.js driver theo DEC-088, trong [một ứng dụng Next.js](
 
 [Nguồn chỉnh sửa](mongo-data-model.json) sinh [Data Dictionary từng field](DATA_DICTIONARY.md), danh mục index, bridge46 khái niệm/32 thực thể gợi ý và coverage38 BRL bên dưới. [CRUD mức phân tích +refinement MongoDB](../04-requirements-specification/CRUD_MATRIX.md) giữ41 FR và bổ sung tác động collection/entry/query cho core. D1…D5 ở DFD là kho logic: D1 → users/sessions/customers/categories/products/skus/policies/promotions/couponUsages/storeConfig; D2 → carts/purchaseRequests/orders/operations; D3 → inventory/reservations/movements/stockDocuments/returnCases; D4 → payments/refunds/moneyEvents/shipments và phần operations liên quan; D5 → auditLogs. Một collection có thể phục vụ nhiều kho logic, không năm database.
 
-Phạm vi31 core FR không đổi. Giữ toàn bộ full scope, nhưng chưa thiết kế vật lý field cho NCC/PO/wishlist/review/alert/export/full exchange/full stacking/conditional notification chưa được chọn. Mapping ghi rõ phần nhúng/đọc dẫn xuất/hoãn và lý do, không giả tính năng đã có. Chưa OpenAPI hoặc interaction diagrams P06-03, chưa UI/app trước gate8.
+Phạm vi31 core FR không đổi. Giữ toàn bộ full scope, nhưng chưa thiết kế vật lý field cho NCC/PO/wishlist/review/alert/export/full exchange/full stacking/conditional notification chưa được chọn. Mapping ghi rõ phần nhúng/đọc dẫn xuất/hoãn và lý do, không giả tính năng đã có. Chưa OpenAPI hoặc interaction diagrams bước 06.03, chưa UI/app trước gate8.
 
 <a id="keys-and-relations"></a>
 ## Khóa, quan hệ và chuẩn hóa phù hợp MongoDB
@@ -242,6 +242,6 @@ Sửa [mongo-data-model.json](mongo-data-model.json), chạy `python -X utf8 scr
 | Class Diagram core | [SVG](../../diagrams/uml/classes.svg) · [PNG](../../diagrams/uml/classes.png) · [PlantUML](../../diagrams/uml/classes.puml) |
 | Source/layout/register | [JSON](../../diagrams/erd/data-views.json) · [hướng dẫn và mọi Ref path](../../diagrams/erd/README.md) |
 
-ERD4 view cùng mô hình, phủ24 collection; hình chọn liên kết chính, register tự liệt kê cả các Ref path nhúng/self-reference. Class Diagram12 lớp tiêu biểu phân biệt service/aggregate/entity/value object, association và composition/multiplicity, method chỉ là hợp đồng dự kiến. Phần Size/Color/OrderLine nhúng không bị biến thành collection chỉ để vẽ bảng. Không đổi mẫu Use Case/Activity/Sequence, chưa P06-03.
+ERD4 view cùng mô hình, phủ24 collection; hình chọn liên kết chính, register tự liệt kê cả các Ref path nhúng/self-reference. Class Diagram12 lớp tiêu biểu phân biệt service/aggregate/entity/value object, association và composition/multiplicity, method chỉ là hợp đồng dự kiến. Phần Size/Color/OrderLine nhúng không bị biến thành collection chỉ để vẽ bảng. Không đổi mẫu Use Case/Activity/Sequence, chưa bước 06.03.
 
 Sửa layout/class contract trong JSON rồi chạy `python -X utf8 scripts/render_data_design.py --write` / `--check`; field hiển thị lấy từ schema source để không gõ hai bản khác nhau. SVG/PNG vẽ trực tiếp qua Canvas của repo, không claim đã chạy engine Mermaid/PlantUML. Đây là nguồn/sơ đồ thiết kế, không code ứng dụng.

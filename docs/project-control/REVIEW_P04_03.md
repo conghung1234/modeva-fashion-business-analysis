@@ -1,10 +1,10 @@
-# Review P04-03 — Use Case Diagram và13 đặc tả đầu
+# Review bước 04.03 — Use Case Diagram và13 đặc tả đầu
 
 | Thuộc tính | Giá trị |
 |---|---|
 | Control ID | CTRL-REVIEW-017 |
 | Ngày / trạng thái | 2026-12-20 / đủ đầu ra và review nội bộ, Draft/Proposed |
-| Giới hạn | Chỉ P04-03; chưa P04-04, code ứng dụng hoặc deploy |
+| Giới hạn | Chỉ bước 04.03; chưa bước 04.04, code ứng dụng hoặc deploy |
 
 **Mô phỏng phục vụ học tập.** Không doanh nghiệp/người dùng/phê duyệt thật hoặc test sản phẩm. Giữ đầy đủ nguồn theo DEC-027. Người dùng yêu cầu đẩy nhanh, push từng nhóm và viết README để người xem hiểu dự án; không suy thành cho phép bỏ phạm vi/giả chức năng chạy.
 
@@ -19,7 +19,7 @@ Mỗi UC đủ16 trường gốc: ID, Name, Description, Primary Actor, Secondar
 
 **BRL và AC canonical vẫn Planned** cho phần được giao sau. Nội dung rule và Given/When/Then đã viết trong UC, không chỉ để trống liên kết; nhãn R/scenario cục bộ không tự là BRL-NNN/AC-NNN hoặc cộng vào chỉ tiêu catalogue. Cần deduplicate/cấp ID/nối lại khi làm catalogue chính thức. US/Screen/API/TC/RTM/Implementation chi tiết còn Planned. UC-014 trở đi chưa tạo.
 
-Trực tiếp tham chiếu15 FR hiện có:002/003/005/006/008/009/010/012/013/014/017/018/028/029/031, cùng NFR liên quan; không tuyên bố phủ toàn bộ41 FR hoặc25 UC. Parent suy SHR/BR theo CSV, BO/source/process/OQ có thật. Ranh giới Customer self-service khác thao tác staff/POS ở P04-04. Khám phá không truy vấn cụ thể khác tìm kiếm có điều kiện nhưng cùng FR-002; giỏ add/change/remove là một UC để tránh chia theo nút.
+Trực tiếp tham chiếu15 FR hiện có:002/003/005/006/008/009/010/012/013/014/017/018/028/029/031, cùng NFR liên quan; không tuyên bố phủ toàn bộ41 FR hoặc25 UC. Parent suy SHR/BR theo CSV, BO/source/process/OQ có thật. Ranh giới Customer self-service khác thao tác staff/POS ở bước 04.04. Khám phá không truy vấn cụ thể khác tìm kiếm có điều kiện nhưng cùng FR-002; giỏ add/change/remove là một UC để tránh chia theo nút.
 
 ## Rà nghiệp vụ/quyền
 
@@ -37,7 +37,7 @@ Trực tiếp tham chiếu15 FR hiện có:002/003/005/006/008/009/010/012/013/0
 | UC source/view | **Passed**13 ID đúng thứ tự/mục tiêu,16 trường, branch step hợp lệ,3 Gherkin/UC, actor/permission action/data/source/process/OQ/FR/NFR/parent và view khớp nguồn |
 | Diagram | **Passed**13 unique UC/6 role/1 mock/43 association; XML/ID duy nhất/label width, SVG/PNG/PlantUML text byte match. Đã mở PNG rà chữ/boundary/đường nối; giao đường trong vùng trống không là junction |
 | Negative guards trong bộ nhớ | **Passed**4 ca bị từ chối: role Owner giả, branch trỏ bước99, FR-999 không có, giỏ ghi StockReservation. Không sửa nguồn hoặc gọi test sản phẩm |
-| Regression | **Passed** catalogue pipeline80 dòng/19 trường,5 P04-02 view pipelines.24 OQ giữ8 partial/16 Open/0 Closed. Không chạy lại Modeler/XSD vì BPMN không đổi |
+| Regression | **Passed** catalogue pipeline80 dòng/19 trường,5 bước 04.02 view pipelines.24 OQ giữ8 partial/16 Open/0 Closed. Không chạy lại Modeler/XSD vì BPMN không đổi |
 | Source preservation | **Passed** so36c59ce: ASSUMPTIONS/Phase1/2/3/master prompt/BPMN/context, catalogue, BRD/MVP/SRS/FRD/data/CRUD/permission và JSON cũ không đổi. ID_CONVENTIONS chỉ cập nhật phân bổ UC đã có và giải thích trạng thái snapshot |
 | Markdown/diff | **Passed** local links/anchors/unique business Document ID/UTF-8/limited secret-pattern checker; 110 Markdown/73 business Document ID duy nhất/6767 local links và explicit anchors. Staged diff kiểm trước commit E; không external URL validation hoặc bảo đảm phát hiện mọi secret |
 | Product/engine | **Not Run** PlantUML engine, UI/API/DB, transaction/race/idempotency/permission/performance/restore, Simulated UAT/pilot/gate8. PNG/SVG render từ JSON, không giả PlantUML engine đã chạy |
@@ -48,4 +48,4 @@ Review cùng người soạn không independent QA/sign-off; checks nguồn/cấ
 
 Đã kiểm/push từng nhóm và đối chiếu main local/remote: A [129bb90](https://github.com/conghung1234/modeva-fashion-business-analysis/commit/129bb909d7ef38d3610086982d18417ad878a7d6), B [933ac13](https://github.com/conghung1234/modeva-fashion-business-analysis/commit/933ac13978a7ec92db1250dbbcb11752b160f3ec), C [8fc0e6c](https://github.com/conghung1234/modeva-fashion-business-analysis/commit/8fc0e6c5d854243a0f5ecc26ebf75356594bfed2), D [c273fea](https://github.com/conghung1234/modeva-fashion-business-analysis/commit/c273fea1e4650c79dcc39eb8d600bc644776c6a0). E review/README/tracking/handoff commit/push sau kiểm, mã cuối tra Git log/remote để tránh tự tham chiếu. Không force/rewrite. Thêm quy ước LF cho .puml trong .gitattributes để checkout Windows không làm sai kiểm byte-match của nguồn UML.
 
-DEC-068 mở đúng phần,069 chốt đầu ra nội bộ và README/phân quyền theo yêu cầu. **Dừng sau P04-03**, chưa toàn Phase4/25 UC hoặc code. Phần tiếp khi được giao P04-04 theo prompt18: ít nhất12 UC vận hành tiếp theo, bổ sung nếu25 chưa đủ coverage, cập nhật diagram theo cùng nguồn; không lặp các UC đầu hoặc tự đổi policy.
+DEC-068 mở đúng phần,069 chốt đầu ra nội bộ và README/phân quyền theo yêu cầu. **Dừng sau bước 04.03**, chưa toàn Phase4/25 UC hoặc code. Phần tiếp khi được giao bước 04.04 theo prompt18: ít nhất12 UC vận hành tiếp theo, bổ sung nếu25 chưa đủ coverage, cập nhật diagram theo cùng nguồn; không lặp các UC đầu hoặc tự đổi policy.

@@ -4,7 +4,7 @@
 |---|---|
 | Document ID | DOC-PROC-003 |
 | Version / ngày | 0.2 / 2026-12-20 |
-| Phần | P03-01, hoàn thiện sau P03-06 |
+| Phần | bước 03.01, hoàn thiện sau bước 03.06 |
 | Trạng thái | 12 GAP/12 BPI Proposed đã rà với15 mô tả/30 BPMN; chưa triển khai hoặc xác thực hiệu quả |
 
 ## Phương pháp
@@ -135,9 +135,9 @@ Nguyên nhân là giả thuyết RCA cần đối chứng. “Kiểm tiếp” l
 
 ## Handoff và cách theo dõi lợi ích
 
-Mỗi BPI cần đối chiếu source/owner/quyền và chi phí tác vụ khi đặc tả; giữ tách Proposed, Implemented và Verified. Chưa tạo BRL/UC/AC/TC/CR mới tại P03-01. BO-001/002/003/005 dùng baseline giả định Phase1; BO-004/006/007/008/009 có cách đo/điều kiện riêng, không điền tỷ lệ từ survey. BPI không đủ căn cứ để hạ risk hoặc tuyên bố hoàn vốn.
+Mỗi BPI cần đối chiếu source/owner/quyền và chi phí tác vụ khi đặc tả; giữ tách Proposed, Implemented và Verified. Chưa tạo BRL/UC/AC/TC/CR mới tại bước 03.01. BO-001/002/003/005 dùng baseline giả định Phase1; BO-004/006/007/008/009 có cách đo/điều kiện riêng, không điền tỷ lệ từ survey. BPI không đủ căn cứ để hạ risk hoặc tuyên bố hoàn vốn.
 
-24 OQ vẫn8 Partially clarified — Proposed/16 Open/0 Closed; MoSCoW và core400 giờ chưa được duyệt. Sau P03-06 đủ30 BPMN/15 mô tả và đã kiểm tài liệu; không đồng nghĩa GAP đã khép hoặc BPI đã thực hiện. Để qua gate Phase8 vẫn cần policy/đặc tả/tiêu chí kiểm/thiết kế đầy đủ. App build/test/workflow execution/UAT/pilot **Not Run**.
+24 OQ vẫn8 Partially clarified — Proposed/16 Open/0 Closed; MoSCoW và core400 giờ chưa được duyệt. Sau bước 03.06 đủ30 BPMN/15 mô tả và đã kiểm tài liệu; không đồng nghĩa GAP đã khép hoặc BPI đã thực hiện. Để qua gate Phase8 vẫn cần policy/đặc tả/tiêu chí kiểm/thiết kế đầy đủ. App build/test/workflow execution/UAT/pilot **Not Run**.
 
 ## Đối chiếu15 quy trình sau khi đủ mô tả/BPMN
 

@@ -4,7 +4,7 @@
 |---|---|
 | Document ID | DOC-ELIC-005 |
 | Version / ngày | 0.1 / 2026-12-19 |
-| Phần | P02-03 |
+| Phần | bước 02.03 |
 | Trạng thái | Năm xung đột đã phân tích; quyết định đề xuất trong mô phỏng, chưa baseline/triển khai/phê duyệt thật |
 | Revision | 0.1: phương án, trade-off, hướng chọn và điểm cần đặc tả tiếp |
 
@@ -153,4 +153,4 @@ Nếu khách chọn món thay có sẵn, kiểm/giữ lượng hợp lệ **trư
 
 Các khuyến nghị trên giải quyết **hướng mâu thuẫn** ở mức phân tích mô phỏng, không chứng minh tính năng chạy hoặc doanh thu tăng. CND giữ Draft/Unprioritized; OQ có thể chuyển Partially clarified — Proposed nhưng không Closed khi tiêu chí chi tiết chưa đủ. Không sửa lời của INT-001…006 để làm như stakeholder đã chấp thuận recommendations.
 
-P02-05 hợp nhất catalogue; Phase 3 mô hình hóa AS-IS/TO-BE, Phase 4–5 đặc tả/decision/AC, Phase 6 thiết kế, Phase 8 review trước code, Phase 9–11 triển khai/test. Các tình huống cần đưa vào kiểm thử sau gồm tranh SKU cuối, retry/rollback, hết giữ và payment đến muộn, hủy sau giao, sửa phiên bản đã đổi, voucher cap/quota/stacking và đổi size hết hàng; hiện đều **chưa chạy**.
+bước 02.05 hợp nhất catalogue; Phase 3 mô hình hóa AS-IS/TO-BE, Phase 4–5 đặc tả/decision/AC, Phase 6 thiết kế, Phase 8 review trước code, Phase 9–11 triển khai/test. Các tình huống cần đưa vào kiểm thử sau gồm tranh SKU cuối, retry/rollback, hết giữ và payment đến muộn, hủy sau giao, sửa phiên bản đã đổi, voucher cap/quota/stacking và đổi size hết hàng; hiện đều **chưa chạy**.

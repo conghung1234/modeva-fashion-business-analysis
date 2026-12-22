@@ -3,7 +3,7 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-SPEC-095 |
-| Phần / trạng thái | P05-03; Draft/Proposed, mọi dữ liệu/tình huống mô phỏng |
+| Phần / trạng thái | bước 05.03; Draft/Proposed, mọi dữ liệu/tình huống mô phỏng |
 
 Nguồn sửa: [promotion-return-model.json](promotion-return-model.json), sinh/kiểm bằng [pipeline](../../scripts/promotion_return_pipeline.py). Dùng [Promotion Rules](PROMOTION_RULES.md), [Return/Refund Rules](RETURN_REFUND_RULES.md), tái dùng [trần/hoàn tiền](PAYMENT_RULES.md#refund-cap) và [bảng kho](INVENTORY_DECISION_TABLES.md). Không test API/database thật, không rule shop đã được phê duyệt.
 

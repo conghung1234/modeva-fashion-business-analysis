@@ -1,6 +1,6 @@
 import Image from "next/image";
 
-export function FashionImage({ src = "/media/fashion-triptych.png", panel, alt, priority = false, className = "" }: {
+export function FashionImage({ src = "/media/everyday-collection.png", panel, alt, priority = false, className = "" }: {
   src?: string; panel: 0 | 1 | 2; alt: string; priority?: boolean; className?: string;
 }) {
   return <div className={`fashion-frame ${className}`}>

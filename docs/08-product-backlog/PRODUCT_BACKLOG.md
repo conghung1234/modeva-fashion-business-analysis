@@ -3,7 +3,7 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-SPEC-079 |
-| Phần / ngày | P04-06 / 2026-12-20 |
+| Phần / ngày | bước 04.06 / 2026-12-20 |
 | Trạng thái | Proposed, mô phỏng phục vụ học tập; chưa release/scope được duyệt |
 | Phạm vi |40 stories/120 AC;31 FR core, 39 Must Have và 1 Should Have theo FR chính |
 | Readiness / implementation / test | Draft, chưa Ready for Build / Not Started / Not Run |
@@ -72,7 +72,7 @@ Tất cả các dòng dưới còn Draft/Not Ready for Build, chưa ước lư�
 
 **Cho implementation/sprint cam kết:** đủ điều kiện trên; dependency/enabler đã có phương án; policy liên quan được chốt hoặc có quyết định workaround kiểm soát được; role×action×object×field×stage/maker-checker rõ; thiết kế giao diện/API/data và cách kiểm được review; dữ liệu/asset hợp lệ, mock/secret/config rõ; Requirement Review Gate Phase8 có evidence; nhóm đã ước lượng, capacity và scope được xác nhận. Hiện chưa qua các điều kiện này.
 
-[BRL canonical](../04-requirements-specification/BUSINESS_RULES_CATALOGUE.md) và [RTM/Excel](../04-requirements-specification/RTM.md) đã có tại P04-07; Screen/API/TC còn Planned, implementation Not Started, product test Not Run. Không gán ID giả hoặc nâng OQ thành Closed. User muốn nhanh được đáp ứng bằng core và lược phần lặp, không bỏ kiểm quyền/toàn vẹn hoặc tạo thành công giả.
+[BRL canonical](../04-requirements-specification/BUSINESS_RULES_CATALOGUE.md) và [RTM/Excel](../04-requirements-specification/RTM.md) đã có tại bước 04.07; Screen/API/TC còn Planned, implementation Not Started, product test Not Run. Không gán ID giả hoặc nâng OQ thành Closed. User muốn nhanh được đáp ứng bằng core và lược phần lặp, không bỏ kiểm quyền/toàn vẹn hoặc tạo thành công giả.
 
 ## Definition of Done dự kiến
 
@@ -88,7 +88,7 @@ Sau khi được phép code: story chạy thật UI–API–database, role/objec
 
 ## Parking lot ngoài core — giữ yêu cầu gốc
 
-Các FR dưới đây chưa có story trong40 dòng core, không bị xóa. UC chi tiết của034/035/036/038/039 đã được hoãn rõ ở P04-04; các mục khác có một phần trong UC nhưng không tự coi đã có story/UI/sản phẩm fullscope.
+Các FR dưới đây chưa có story trong40 dòng core, không bị xóa. UC chi tiết của034/035/036/038/039 đã được hoãn rõ ở bước 04.04; các mục khác có một phần trong UC nhưng không tự coi đã có story/UI/sản phẩm fullscope.
 
 | FR | Năng lực giữ lại | Release nguồn |
 |---|---|---|

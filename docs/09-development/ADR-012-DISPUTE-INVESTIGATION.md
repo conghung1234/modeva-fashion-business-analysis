@@ -3,13 +3,13 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-SPEC-193 |
-| Phần | P09-12 / nghiệp vụ, người và nguồn mô phỏng |
+| Phần | bước 09.12 / nghiệp vụ, người và nguồn mô phỏng |
 
 ## Nguồn và phạm vi
 
-Người dùng giao P09-12, tiếp tục yêu cầu kiểm/CI/commit/push từng phần, giữ các phần đã hoàn chỉnh và đẩy nhanh tiến độ. Tái dùng [hợp đồng triển khai](IMPLEMENTATION_CONTRACT.md)/[review protocol](AI_REVIEW_PROTOCOL.md), policy/transaction/fixtures/evidence runner đã kiểm. Áp dụng cách trace yêu cầu→guard→counterexample→runtime evidence của tài liệu tham khảo, không thay stack hoặc cài framework ngoài.
+Người dùng giao bước 09.12, tiếp tục yêu cầu kiểm/CI/commit/push từng phần, giữ các phần đã hoàn chỉnh và đẩy nhanh tiến độ. Tái dùng [hợp đồng triển khai](IMPLEMENTATION_CONTRACT.md)/[review protocol](AI_REVIEW_PROTOCOL.md), policy/transaction/fixtures/evidence runner đã kiểm. Áp dụng cách trace yêu cầu→guard→counterexample→runtime evidence của tài liệu tham khảo, không thay stack hoặc cài framework ngoài.
 
-Theo [OpenAPI](../06-system-design/api/openapi.yaml), dùng API103 InvestigationRequest(finding,evidenceRefs) và API104 ConclusionRequest(conclusion,evidenceRefs), If-Match **dispute**; mở mode case trên074/073 và lookup062 cho original action. Không thêm API/collection/field/state ngoài schema: giữ6roles/24collections/368fields/migration0001. Claim gốc P09-11 là root operation; finding/conclusion là child operations cùng kind delivery_dispute, source riêng và resultRef trỏ root.
+Theo [OpenAPI](../06-system-design/api/openapi.yaml), dùng API103 InvestigationRequest(finding,evidenceRefs) và API104 ConclusionRequest(conclusion,evidenceRefs), If-Match **dispute**; mở mode case trên074/073 và lookup062 cho original action. Không thêm API/collection/field/state ngoài schema: giữ6roles/24collections/368fields/migration0001. Claim gốc bước 09.11 là root operation; finding/conclusion là child operations cùng kind delivery_dispute, source riêng và resultRef trỏ root.
 
 ## Authority
 
@@ -31,7 +31,7 @@ Same key/input sau current authority trả saved DTO trước stale/state guards
 
 Material source mới trong carrier transaction bump case version và yêu cầu rà finding; snapshot đã điều tra mà đổi nguồn thì không kết luận bằng finding cũ. Context canonical theo original intent/scenario/occurredAt, không theo transport ID: ACK và duplicate aliases cùng effect không reopen. Nguồn mới sau conclusion mở lại **case mới nhất** needs_review, giữ public conclusion/history trước và ghi audit case liên kết source operation; không tạo nhiều case mở bằng cách reopen mọi case lịch sử.
 
-Work queue074 merge request/dispute theo ObjectId và cursor chung trong scope hiện hành, WorkItem không PII/claim/finding. Staff case SSR có private history/evidence sau đúng purpose; API073 giữ DisputeView allowlist. Case assignment kế thừa P09-11 và phải khớp order; không có standalone case-handoff API trong contract hiện hành, không tự invent. Manager đủ delegation domain có thể xử lý case người phụ trách cũ thiếu quyền; Sales không self-claim hoặc mượn domain.
+Work queue074 merge request/dispute theo ObjectId và cursor chung trong scope hiện hành, WorkItem không PII/claim/finding. Staff case SSR có private history/evidence sau đúng purpose; API073 giữ DisputeView allowlist. Case assignment kế thừa bước 09.11 và phải khớp order; không có standalone case-handoff API trong contract hiện hành, không tự invent. Manager đủ delegation domain có thể xử lý case người phụ trách cũ thiếu quyền; Sales không self-claim hoặc mượn domain.
 
 ## Giới hạn
 

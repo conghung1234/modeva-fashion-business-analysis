@@ -1,4 +1,4 @@
-# Review P09-16 — Trả hàng và hoàn tiền có nguồn
+# Review bước 09.16 — Trả hàng và hoàn tiền có nguồn
 
 | Thuộc tính | Giá trị |
 |---|---|
@@ -9,9 +9,9 @@
 
 ## Bằng chứng
 
-Full `pnpm verify:aftersales` CI Ubuntu/Chromium Passed **59 unit / 264 Mongo / 154 browser**, lint/typecheck/build/peers/auditprod; [runtime receipt](../09-development/evidence/p09-16/validation.json) chứa 292 source hashes / 89 runtime screenshots.154 browser =142 prior +12 P16;264 Mongo gồm26 P16. [Exact application 57d77ae CI success](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/50981892005)/[CI receipt](../09-development/evidence/p09-16/ci.json), head_sha 57d77ae946c643dc59881a01a81d5161597ae944, mọi job success. Bằng chứng/ảnh từ artifact đúng SHA, không cộng reruns, ảnh, docs/gate vào tổng tests. Source/screenshot freshness kiểm riêng sau docs-only changes.
+Full `pnpm verify:aftersales` CI Ubuntu/Chromium Passed **59 unit / 264 Mongo / 154 browser**, lint/typecheck/build/peers/auditprod; [runtime receipt](../09-development/evidence/p09-16/validation.json) chứa 292 source hashes / 89 runtime screenshots.154 browser =142 prior +12 bước 16;264 Mongo gồm26 bước 16. [Exact application 57d77ae CI success](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/50981892005)/[CI receipt](../09-development/evidence/p09-16/ci.json), head_sha 57d77ae946c643dc59881a01a81d5161597ae944, mọi job success. Bằng chứng/ảnh từ artifact đúng SHA, không cộng reruns, ảnh, docs/gate vào tổng tests. Source/screenshot freshness kiểm riêng sau docs-only changes.
 
-Local59 unit/lint/typecheck/build Passed,262 full Mongo trước2 case bổ sung,26 P16 targeted Passed/116 skipped,12 P16 browser bản cuối Passed. Namespace owned generated/teardown, orphan check sạch; policy/adapter setup additive không grants/order/source/tiền/tồn/quota reset. Credential nằm ignored env/receipt files, không log hoặc đưa vào artifact. Historical evidence/prompts/design assets giữ nguyên.
+Local59 unit/lint/typecheck/build Passed,262 full Mongo trước2 case bổ sung,26 bước 16 targeted Passed/116 skipped,12 bước 16 browser bản cuối Passed. Namespace owned generated/teardown, orphan check sạch; policy/adapter setup additive không grants/order/source/tiền/tồn/quota reset. Credential nằm ignored env/receipt files, không log hoặc đưa vào artifact. Historical evidence/prompts/design assets giữ nguyên.
 
 ## Findings và disposition
 
@@ -39,4 +39,4 @@ Các lượt lỗi ban đầu được giữ phân biệt: Mongo validator bắt
 
 ## Giới hạn
 
-97business+2health,112design operations/120AC vẫn partial. Chỉ web revision1/source-known core; không full exchange, general commercial amendment/reversal, report10metrics, real bank/carrier/POS/social/full UAT/load/restore/deploy. Không tự reverse lịch sử khi source mới trái: giữ source/unknown/work và chặn new execution. Approve không reserve; execute reserve chưa refunded; Returned không hứa đã hoàn. Không tạo merchant sign-off hoặc số KPI kinh doanh đo thật. Next203/147/056; P09-17 mới đề xuất sau instruction và contract/dependency review.
+97business+2health,112design operations/120AC vẫn partial. Chỉ web revision1/source-known core; không full exchange, general commercial amendment/reversal, report10metrics, real bank/carrier/POS/social/full UAT/load/restore/deploy. Không tự reverse lịch sử khi source mới trái: giữ source/unknown/work và chặn new execution. Approve không reserve; execute reserve chưa refunded; Returned không hứa đã hoàn. Không tạo merchant sign-off hoặc số KPI kinh doanh đo thật. Next203/147/056; bước 09.17 mới đề xuất sau instruction và contract/dependency review.

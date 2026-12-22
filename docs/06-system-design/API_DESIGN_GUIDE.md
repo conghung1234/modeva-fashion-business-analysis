@@ -3,12 +3,12 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-SPEC-161 |
-| Phần / trạng thái | P06-05 / Contract-Draft-Simulated / SIM-FND-1 |
+| Phần / trạng thái | bước 06.05 / Contract-Draft-Simulated / SIM-FND-1 |
 | Implementation / product test | Not Started / Not Run |
 
 [OpenAPI 3.1.1](api/openapi.yaml) · [Quyết định mô phỏng](FOUNDATION_DECISIONS.md) · [API register/trace](API_TRACEABILITY.md) · [MongoDB](DATABASE_DESIGN.md).
 
-Đây là contract thiết kế, chưa có endpoint chạy hoặc kết nối MongoDB. Chỉ foundation: auth/account/profile/address, quyền, catalogue/SKU/media core, tìm kiếm, đọc tồn và chứng từ nhập/kiểm/điều chỉnh/nhận trả vật lý. Đơn/giỏ/checkout/payment/refund/promotion/reporting và review tích hợp thuộc P06-06. NCC/PO, upload/media manager, wishlist/review/export/dashboard/full exchange/notification không được mở từ prompt đầy đủ.
+Đây là contract thiết kế, chưa có endpoint chạy hoặc kết nối MongoDB. Chỉ foundation: auth/account/profile/address, quyền, catalogue/SKU/media core, tìm kiếm, đọc tồn và chứng từ nhập/kiểm/điều chỉnh/nhận trả vật lý. Đơn/giỏ/checkout/payment/refund/promotion/reporting và review tích hợp thuộc bước 06.06. NCC/PO, upload/media manager, wishlist/review/export/dashboard/full exchange/notification không được mở từ prompt đầy đủ.
 
 ## Giao thức chung
 
@@ -25,7 +25,7 @@ SIM-FND-01…04 là quyết định cho demo, không xác minh email/người th
 
 Chọn `iron-session` cho cookie envelope và `argon2` cho hash/verify, dùng API/defaults thư viện, không thuật toán tự viết. Thư viện và Node cần khóa phiên bản tương thích tại phần triển khai; native binary/deploy compatibility chưa thử. Cookie chứa sessionRef opaque; sessions.lookupVerifier lưu ref bên trong envelope, không raw bearer cookie. Mỗi request cần kiểm row session, expiry/revoked, user active/authVersion; không tin role trong cookie. Login session tuyệt đối8h, không rolling. Logout thu phiên ở DB trước xóa cookie; retry/missing cookie204 không ảnh hưởng phiên người khác, không suy Guest có quyền logout user.
 
-Unsafe JSON requests cần `Origin` khớp allowlist server và `X-Modeva-Intent:web`, từ chối cross-site Fetch Metadata; không wildcard CORS. Đây là kiểm CSRF theo browser API, không chứng minh identity. SameSite=Lax chỉ thêm lớp bảo vệ. Production cookie `__Host-modeva_session`, Secure/HttpOnly/Path=/, khôngDomain; local HTTP dùng tên dev riêng. Không gửi cookie/sessionRef/proof trong URL hoặc JSON response. Guest cookie riêng24h chỉ thiết kế cho P06-06, không được dùng thay Customer session ở `/me`.
+Unsafe JSON requests cần `Origin` khớp allowlist server và `X-Modeva-Intent:web`, từ chối cross-site Fetch Metadata; không wildcard CORS. Đây là kiểm CSRF theo browser API, không chứng minh identity. SameSite=Lax chỉ thêm lớp bảo vệ. Production cookie `__Host-modeva_session`, Secure/HttpOnly/Path=/, khôngDomain; local HTTP dùng tên dev riêng. Không gửi cookie/sessionRef/proof trong URL hoặc JSON response. Guest cookie riêng24h chỉ thiết kế cho bước 06.06, không được dùng thay Customer session ở `/me`.
 
 Throttle bền vững dùng auditLogs index có sẵn `(subjectType,subjectKey,recordedAt)`: opaque bucket theo IP/loginKey, không log email/IP/password thô. Count window và append attempt trong transaction có storeConfig fence; không dùng RAM theo instance. Login30/IP/15phút và10/loginKey/15phút; registration10/IP/giờ. Auth audit7ngày; không áp retention này lên ledger/audit nghiệp vụ. Chi tiết nguồn/khôi phục cấu hình ở SIM-FND-03, chưa benchmark hoặc runtime test.
 
@@ -60,7 +60,7 @@ Mutation thường trả resource hoặc OperationView. State requested/needs_re
 ## Kiểm dữ liệu nghiệp vụ kho / catalogue
 
 - Expected/physical/qualified là ba nguồn khác nhau; expectedQty=null được giữ draft, chưa đủ ordinary-accept authority thìneeds_review, không copy thành0. Nhận quantity vào document chưa là applied inventory; cần xem appliedOperationId. Accept kiểm good+quarantine=received và cumulative source receipt không vượt phần chưa nhận; retry giữ nguyên, đợt mới sourceReceiptKey khác. Nhận chưa kiểm có thể đưa toàn bộ vàoH, qualify-held là effect riêngH→Q.
-- Return receipt gắn case/dòng/SKU/order revision và lượng chưa nhận; physical receipt không quyết định eligibility/refund. Không nhảR đã xuất. Nhu cầu đổi đầy đủ hoặc tiền thuộc P06-06, không scope của các route kho.
+- Return receipt gắn case/dòng/SKU/order revision và lượng chưa nhận; physical receipt không quyết định eligibility/refund. Không nhảR đã xuất. Nhu cầu đổi đầy đủ hoặc tiền thuộc bước 06.06, không scope của các route kho.
 - CountCreate chụp book/version/mốc ở server; input countedQty là quan sát, không cho client đặt qAtCount. So cùng mốc; movement bridge đã biết mới xét drift. Ví dụ T0Q10/count9, movement+2→T1book12, projection11/delta−1. Thiếu bridge409, không9−12=−3. Apply phải Q+delta≥R, đúng decision/version, không force-set.
 - Dòng trùng lineId/SKU, ref sai loại/đối tượng, qty0 cho effect, thiếu physical evidence, future/inconsistent event source, over-receive, self-approval hoặc policy không đủ phải reject/hold trước journal. Ghi note/đề nghị không tạo applied state để bật bước sau.
 - ProductCreate draft, SKU chỉ tổ hợp thực bán, unique code/composite được kiểm lúc ghi. SKU mới chưa lịch sử được server khởi tạo ledgerQ/R/H/I0, không tạo lượng bán dương từ giá/form; physical source receipt mới làm tăng lượng. Migration/record có lịch sử mà baseline chưa rõ vẫn availabilityunknown, chờ đối chiếu opening có nguồn. Retire không cascade/delete nghĩa vụ/lịch sử.
@@ -68,11 +68,11 @@ Mutation thường trả resource hoặc OperationView. State requested/needs_re
 
 ## Trace và kiểm contract
 
-API IDs ở x-api-id/register là thật trong bộ thiết kế, implementation Not Started. api-trace.json chỉ nối FR+UC+US chứa AC được chỉ rõ; mỗi link là hỗ trợ một phần contract, không toàn bộ story/AC Passed. Cột API RTM được bổ sung theo exact path, các nhóm P06-06 vẫn Planned. 15BRL-gap paths và13coreScreen-gap paths không bị che bởi API mới.
+API IDs ở x-api-id/register là thật trong bộ thiết kế, implementation Not Started. api-trace.json chỉ nối FR+UC+US chứa AC được chỉ rõ; mỗi link là hỗ trợ một phần contract, không toàn bộ story/AC Passed. Cột API RTM được bổ sung theo exact path, các nhóm bước 06.06 vẫn Planned. 15BRL-gap paths và13coreScreen-gap paths không bị che bởi API mới.
 
 Schema/fixtures có kiểm bằng openapi-spec-validator và JSON Schema từ bộ công cụ tạm, không application dependencies. Re-run bằng scripts/check_foundation_api.py; versions ở api/validation-requirements.txt. Kiểm gồm spec/ref/schema/examples, ID/trace/canonical capabilities/collections, no forbidden fields và các fixture mô phỏng về retry/guards/qty. Đây là kiểm thiết kế, chưa HTTP requests, server authz, race, DB transaction hoặc integration/UAT.
 
-Gate P08-01 trước đây là snapshot Blocked; inputs nay đã đổi nên freshness check cũ không chứng minh readiness mới. Sau P06-06 phải chạy review gate mới và cập nhật resolution có bằng chứng; không đổi cờ Ready ở lượt này. NFR010/011 và quyết định đơn/promo/hoàn/báo cáo vẫn còn việc. Không mở phần sau hoặc code ứng dụng.
+Gate bước 08.01 trước đây là snapshot Blocked; inputs nay đã đổi nên freshness check cũ không chứng minh readiness mới. Sau bước 06.06 phải chạy review gate mới và cập nhật resolution có bằng chứng; không đổi cờ Ready ở lượt này. NFR010/011 và quyết định đơn/promo/hoàn/báo cáo vẫn còn việc. Không mở phần sau hoặc code ứng dụng.
 
 Cài/chạy công cụ tài liệu ở root repo (không ứng dụng):
 
@@ -82,7 +82,7 @@ python -X utf8 scripts/foundation_api_pipeline.py --check
 python -X utf8 scripts/check_foundation_api.py --write-evidence
 ```
 
-Tạo profile từ request phải đồng thời có profile.update_current và request.update_assigned, source request đang được giao; profile mới unverified không gộp account. Các helper assigned-customer có exactFR/UC/AC nhưng không tự khai Screen/action allocation mới; cần nối thao tác UI khi review tích hợp P06-06. Private catalogue categories có GET riêng để lấy draft/version; không dùng publicpublished list thay quản trị.
+Tạo profile từ request phải đồng thời có profile.update_current và request.update_assigned, source request đang được giao; profile mới unverified không gộp account. Các helper assigned-customer có exactFR/UC/AC nhưng không tự khai Screen/action allocation mới; cần nối thao tác UI khi review tích hợp bước 06.06. Private catalogue categories có GET riêng để lấy draft/version; không dùng publicpublished list thay quản trị.
 
 ## Mapping DTO vào MongoDB hiện có
 
@@ -99,4 +99,4 @@ Tạo profile từ request phải đồng thời có profile.update_current và 
 | OperationView.resultType/resultId | Parse operations.resultRef bằng allowlist typedrefs, kiểmscope, khôngevalhoặctrảinputSnapshot |
 | PublicationView.version/title | version là policies.revision, title/body lưu dạng nội dung storefront trong contentText; publish cần If-Match bindingVersion của storeConfig, không lấy policyrevision thaybinding |
 
-Profile/addresses own mutation có auditreason do server đặt; staff mutation giữreason được nhập vàscope nguồn. Product/SKU/category/publication mutations có registry/catalogue vàbefore-after tương ứng. Nguồn nhúng/Ref được đối chiếu trong review P06-06, không tự thêm collection từ tên DTO.
+Profile/addresses own mutation có auditreason do server đặt; staff mutation giữreason được nhập vàscope nguồn. Product/SKU/category/publication mutations có registry/catalogue vàbefore-after tương ứng. Nguồn nhúng/Ref được đối chiếu trong review bước 06.06, không tự thêm collection từ tên DTO.

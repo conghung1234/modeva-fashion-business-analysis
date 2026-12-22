@@ -1,11 +1,11 @@
-# Review P09-11 — Nguồn giao đến khách/T04
+# Review bước 09.11 — Nguồn giao đến khách/T04
 
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | CTRL-REVIEW-050 |
 | Trạng thái | Self-review hoàn thành trong scope; nghiệp vụ/nguồn mô phỏng |
 
-Người dùng giao nguồn giao/T04 đầy đủ theo yêu cầu trước, tiếp tục áp dụng tham khảo và đẩy nhanh tiến độ. Dùng hạ tầng/source contracts/AI review protocol P09-10, giữ phần đã hoàn chỉnh. Thay vì sửa lại template, nối trace T04/API105 và case API072/073 đến named tests; local regression và exact-code CI chạy song song sau targeted checks. Tài liệu tham khảo được dùng làm hướng dẫn; không cài hooks/framework.
+Người dùng giao nguồn giao/T04 đầy đủ theo yêu cầu trước, tiếp tục áp dụng tham khảo và đẩy nhanh tiến độ. Dùng hạ tầng/source contracts/AI review protocol bước 09.10, giữ phần đã hoàn chỉnh. Thay vì sửa lại template, nối trace T04/API105 và case API072/073 đến named tests; local regression và exact-code CI chạy song song sau targeted checks. Tài liệu tham khảo được dùng làm hướng dẫn; không cài hooks/framework.
 
 ## Kết quả và bằng chứng
 
@@ -36,4 +36,4 @@ Targeted browser đầu có7/8 do exact text locator không tính nhãn in đậ
 
 Local policy + server-only credential được setup additive; không grant/stock/order/source/reset.76non-health+2health route pairs trong scope;112design APIs/120AC vẫn partial. Giữ6roles/24collections/368fields/migration0001/stack/Design System. Chưa carrier production, case queue/investigation103/conclusion104/Manager C delegation, COD collection/settlement, recognition/reporting, completion/cancellation/returns/refunds/POS/social/fullUAT/load/restore/deploy. Source scenarios chỉ original web physical delivery, future amendment/return modes cần rà lại. Không business sign-off hoặc independent QA.
 
-Recognition* giữ null khi chưa cài runtime reporting policy; không tuyên bố hoàn tất SIM-COM-10/report FR026/027. COD Delivered chưa collected/settled. P09-12 chỉ đề xuất case investigation/conclusion sau rà authority; chưa làm. ID tiếp DOC-SPEC-193/DEC-137/CTRL-REVIEW-051.
+Recognition* giữ null khi chưa cài runtime reporting policy; không tuyên bố hoàn tất SIM-COM-10/report FR026/027. COD Delivered chưa collected/settled. bước 09.12 chỉ đề xuất case investigation/conclusion sau rà authority; chưa làm. ID tiếp DOC-SPEC-193/DEC-137/CTRL-REVIEW-051.

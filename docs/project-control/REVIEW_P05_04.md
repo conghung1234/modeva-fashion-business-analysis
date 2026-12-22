@@ -1,17 +1,17 @@
-# Review P05-04 — Chỉ số báo cáo và review rules core
+# Review bước 05.04 — Chỉ số báo cáo và review rules core
 
 | Thuộc tính | Giá trị |
 |---|---|
 | Control ID | CTRL-REVIEW-026 |
 | Ngày / trạng thái | 2026-12-20; đủ đầu ra core/review nội bộ, mô phỏng/Draft-Proposed |
-| Phạm vi | P05-04; chưa P06-01, app/report API/dashboard hoặc deploy |
+| Phạm vi | bước 05.04; chưa bước 06.01, app/report API/dashboard hoặc deploy |
 
 ## Đầu ra và thay đổi
 
 - [Reporting Metrics](../05-business-rules/REPORTING_METRICS.md), DOC-SPEC-096:đúng10 chỉ số Phase5, có công thức/grain/nguồn/filter/mốc/coverage và hủy/hoàn/đổi. Phân biệt mốc ghi nhận bán Proposed, adjustment, tiền thực nhận và cohort; không tự chọn Delivered làm doanh thu.
 - [Business Rules Review](../05-business-rules/BUSINESS_RULES_REVIEW.md), DOC-SPEC-097:9 nhóm rà đủ38 rule, đối chiếu BRD/SRS/FRD/MVP/BPMN/UC/US/AC/RTM; ghi cách xử lý từng mâu thuẫn/gap và điều kiện trước thiết kế/code. Không tự đổi OQ thành Closed hoặc coi full scope đã làm xong.
 - [Fixture nguồn](../05-business-rules/reporting-fixtures.json) và [pipeline](../../scripts/reporting_pipeline.py):2 snapshot cùng kỳ khác as-of, chống replay/join nhân dòng, late/unknown/empty/filter/time/cohort và đối chiếu số.
-- [BRD](../04-requirements-specification/BRD.md), [MVP](../04-requirements-specification/MVP_SCOPE.md), [SRS](../04-requirements-specification/SRS.md), [FRD](../04-requirements-specification/FRD.md) thêm appendix P05-04 từ renderer/[helper](../../scripts/phase5_handoff.py) để làm rõ Planned trong snapshot cũ. Thân gốc và nguồn requirement giữ nguyên. [PROC-014](../03-business-process-analysis/processes/PROC-014.md) chỉ thêm link refinement, không đổi BPMN XML.
+- [BRD](../04-requirements-specification/BRD.md), [MVP](../04-requirements-specification/MVP_SCOPE.md), [SRS](../04-requirements-specification/SRS.md), [FRD](../04-requirements-specification/FRD.md) thêm appendix bước 05.04 từ renderer/[helper](../../scripts/phase5_handoff.py) để làm rõ Planned trong snapshot cũ. Thân gốc và nguồn requirement giữ nguyên. [PROC-014](../03-business-process-analysis/processes/PROC-014.md) chỉ thêm link refinement, không đổi BPMN XML.
 - [Catalogue BRL](../04-requirements-specification/BUSINESS_RULES_CATALOGUE.md) version0.5 thêm4 refinement link reporting. Giữ38 ID/title/text/UC-Rn, lũy kế38 link trên25 rule; số link không là số rule hoặc tính năng mới.
 
 Reporting Metrics viết trực tiếp phần định nghĩa; riêng vùng reporting-fixtures:start/end do pipeline sinh từ JSON. Sửa định nghĩa không bị generator ghi đè, sửa snapshot phải đi từ nguồn JSON. RPT/REP là nhãn mô hình cục bộ, không FR/KPI/TC canonical;10 KPI Phase1 vẫn là bộ đo mục tiêu riêng.
@@ -46,4 +46,4 @@ Probe bảo toàn ban đầu dùng cách loại note PROC-014 để lại thêm 
 
 A `b253be9` định nghĩa10 chỉ số; B `1686ebb` fixture/snapshot/probe; C `696b82c` review rules/đồng bộ requirement views đã commit/push và đối chiếu local HEAD=remote main từng nhóm. D README/review/tracking sau kiểm, hash cuối tra Git log/remote; không force/rewrite.
 
-Lần cấp mới DOC-SPEC-098/BRL-039/US-041/AC-121; CR chính thức chưa cấp. Tiếp P06-01 chỉ khi người dùng giao:context/architecture/component/deployment/DFD0–1 cho core, tận dụng nguồn và ràng buộc hiện có. Chưa khởi tạo ứng dụng hoặc tự bước sang UI implementation.
+Lần cấp mới DOC-SPEC-098/BRL-039/US-041/AC-121; CR chính thức chưa cấp. Tiếp bước 06.01 chỉ khi người dùng giao:context/architecture/component/deployment/DFD0–1 cho core, tận dụng nguồn và ràng buộc hiện có. Chưa khởi tạo ứng dụng hoặc tự bước sang UI implementation.

@@ -1,4 +1,4 @@
-# Rà soát P03-05 — Đổi trả/hoàn tiền, nhập kho và sản phẩm
+# Rà soát bước 03.05 — Đổi trả/hoàn tiền, nhập kho và sản phẩm
 
 | Thuộc tính | Giá trị |
 |---|---|
@@ -6,11 +6,11 @@
 | Version / ngày | 0.1 / 2026-12-20 |
 | Phạm vi | PROC-010/011/012, mỗi quy trình AS-IS/TO-BE, mô tả/preview/evidence và handoff |
 | Loại | Review nội bộ cùng người soạn có AI hỗ trợ; kiểm XSD/checker/Modeler trong Chrome và xem hình |
-| Trạng thái | Đủ đầu ra/review nội bộ P03-05; chưa toàn Phase3 hoặc gate code |
+| Trạng thái | Đủ đầu ra/review nội bộ bước 03.05; chưa toàn Phase3 hoặc gate code |
 
 ## Đầu vào và phạm vi
 
-Đầu phiên main sạch, local/remote cùng `0192f95a91f111f5403b2d088a11520ce484000c`. Đọc prompt13/P03-05, trạng thái/kế hoạch/giả định, Scope/BO/catalogue/OQ, nguồn INT/OBS/CFX, overview và handoff các phần đã có. P03-04 đủ đầu ra; không có blocker tài liệu để thực hiện phần này. Không tìm thấy AGENTS.md qua kiểm workspace/tổ tiên. User cho phép giữ đầy đủ nội dung theo prompt và commit/push từng nhóm đã kiểm, DEC-027/055 hiện hành.
+Đầu phiên main sạch, local/remote cùng `0192f95a91f111f5403b2d088a11520ce484000c`. Đọc prompt13/bước 03.05, trạng thái/kế hoạch/giả định, Scope/BO/catalogue/OQ, nguồn INT/OBS/CFX, overview và handoff các phần đã có. bước 03.04 đủ đầu ra; không có blocker tài liệu để thực hiện phần này. Không tìm thấy AGENTS.md qua kiểm workspace/tổ tiên. User cho phép giữ đầy đủ nội dung theo prompt và commit/push từng nhóm đã kiểm, DEC-027/055 hiện hành.
 
 **Toàn bộ nguồn nghiệp vụ, actor và fixture là mô phỏng phục vụ học tập; TO-BE Proposed.** Không nhân viên/khách hàng thật, quyền ảnh thương hiệu đã xác nhận, giao hàng/thu/hoàn tiền thật, sign-off hoặc phần mềm đã chạy. PR gợi ý là alias1:1 của PROC canonical theo DEC-043. Shop vẫn một cửa hàng/khu chứa, chủ+5 nhân viên; owner/Admin cùng một người. Chưa chốt policy/TTL/quyền/fees/SLA hoặc bất kỳ OQ chỉ nhờ sơ đồ.
 
@@ -64,4 +64,4 @@ DEC-055 mở đúng phần; DEC-056 làm rõ trace overview010…012, sửa tham
 
 Đã push/đối chiếu local-remote từng nhóm: A [8fec7dc](https://github.com/conghung1234/modeva-fashion-business-analysis/commit/8fec7dce8a06452821346f7a5708c9185e7c9a43) đổi trả/hoàn và mở rộng tooling; B [26e06f5](https://github.com/conghung1234/modeva-fashion-business-analysis/commit/26e06f5d6de47303a684a8650a9789ffe276c4bf) nhập/kiểm nhận; C [f50f4e3](https://github.com/conghung1234/modeva-fashion-business-analysis/commit/f50f4e3c36493b9ae9493b29132b4af0784d660c) sản phẩm và sửa ký hiệu PostHold011. D là review/tracking/trace/README/tiến độ sau kiểm, commit riêng; mã cuối tra Git log/remote sau push để tránh tự tham chiếu. Không force/rewrite.
 
-**P03-05 đủ đầu ra/review nội bộ.** Lũy kế24/30 BPMN,48 SVG/PNG,12/15 mô tả và132 scenario qua bốn lượt chi tiết; không là % effort/TC Passed. PROC-013…015 còn Planned. Khi được giao P03-06: ba cặp khuyến mãi/báo cáo doanh thu/bán tại quầy và hoàn thiện GAP/cải tiến trên15 quy trình theo prompt14. Chưa thực hiện P03-06, chưa đóng toàn Phase3 hoặc code ứng dụng.
+**bước 03.05 đủ đầu ra/review nội bộ.** Lũy kế24/30 BPMN,48 SVG/PNG,12/15 mô tả và132 scenario qua bốn lượt chi tiết; không là % effort/TC Passed. PROC-013…015 còn Planned. Khi được giao bước 03.06: ba cặp khuyến mãi/báo cáo doanh thu/bán tại quầy và hoàn thiện GAP/cải tiến trên15 quy trình theo prompt14. Chưa thực hiện bước 03.06, chưa đóng toàn Phase3 hoặc code ứng dụng.

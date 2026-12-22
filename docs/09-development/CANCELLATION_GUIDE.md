@@ -1,11 +1,11 @@
-# Hướng dẫn P09-15 — Hủy đơn có nguồn
+# Hướng dẫn bước 09.15 — Hủy đơn có nguồn
 
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-SPEC-200 |
 | Trạng thái | Lõi mô phỏng đã kiểm/CI; chưa production |
 
-Đọc [ADR199](ADR-015-SOURCED-CANCELLATION.md) và [hợp đồng triển khai](IMPLEMENTATION_CONTRACT.md). Giữ bootstrap P09-01…14 theo guide cũ; không reset/seed để tạo demo mới.
+Đọc [ADR199](ADR-015-SOURCED-CANCELLATION.md) và [hợp đồng triển khai](IMPLEMENTATION_CONTRACT.md). Giữ bootstrap bước 09.01…14 theo guide cũ; không reset/seed để tạo demo mới.
 
 ## Cài policy và cấp C riêng
 
@@ -56,12 +56,12 @@ Giữ cùng hint/key/nội dung/version sau mất mạng hoặc202; tải lại 
 
 ## Kết quả chốt
 
-Full `pnpm verify:cancellations` trên CI Ubuntu/Chromium Passed **59 unit / 238 Mongo / 142 browser**, lint/typecheck/build/peers/auditprod; 270 source hashes / 79 runtime screenshots. [Receipt](evidence/p09-15/validation.json), [CI exact application bbd3dfb success](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/50959621765), [CI receipt](evidence/p09-15/ci.json), [review054](../project-control/REVIEW_P09_15.md). `pnpm verify:cancellations-evidence` kiểm freshness riêng.142 browser =132 prior +10 P15;238 Mongo gồm20 P15, không cộng targeted reruns/ảnh thành tests mới.
+Full `pnpm verify:cancellations` trên CI Ubuntu/Chromium Passed **59 unit / 238 Mongo / 142 browser**, lint/typecheck/build/peers/auditprod; 270 source hashes / 79 runtime screenshots. [Receipt](evidence/p09-15/validation.json), [CI exact application bbd3dfb success](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/50959621765), [CI receipt](evidence/p09-15/ci.json), [review054](../project-control/REVIEW_P09_15.md). `pnpm verify:cancellations-evidence` kiểm freshness riêng.142 browser =132 prior +10 bước 15;238 Mongo gồm20 bước 15, không cộng targeted reruns/ảnh thành tests mới.
 
-Local lint/types/59 unit/build Passed;234 Mongo full trước bổ sung4 counterexamples,20 P15 targeted Passed/96 skipped,10 browser P15 Passed trên bản cuối. Lần đầu3 assertions fixture dùng sai return/scenario/coupon đã sửa; browser selector trùng nội dung được thu hẹp đúng status, không bỏ assertion. Full CI cuối không skipped/flaky/retries. Test DB owned generated/teardown, orphan check sạch. Policy và adapter local đã cài additive; không grants/order/source/reset và credential không in. Khởi động lại app local để đọc env mới; Manager/Sales cần explicit delegation/login riêng theo phần trên.
+Local lint/types/59 unit/build Passed;234 Mongo full trước bổ sung4 counterexamples,20 bước 15 targeted Passed/96 skipped,10 browser bước 15 Passed trên bản cuối. Lần đầu3 assertions fixture dùng sai return/scenario/coupon đã sửa; browser selector trùng nội dung được thu hẹp đúng status, không bỏ assertion. Full CI cuối không skipped/flaky/retries. Test DB owned generated/teardown, orphan check sạch. Policy và adapter local đã cài additive; không grants/order/source/reset và credential không in. Khởi động lại app local để đọc env mới; Manager/Sales cần explicit delegation/login riêng theo phần trên.
 
-Backend ced5857/UI d21b85e/late-source bbd3dfb kiểm/push riêng; commit chốt docs/receipts không thay application source. Giữ prompts/design assets/evidence P09-01…14. Next IDs DOC-SPEC-201 / DEC-145 / CTRL-REVIEW-055. P09-16 mới đề xuất trả hàng/hoàn tiền có nguồn sau rà contract/phụ thuộc khi được giao; chưa thực hiện.
+Backend ced5857/UI d21b85e/late-source bbd3dfb kiểm/push riêng; commit chốt docs/receipts không thay application source. Giữ prompts/design assets/evidence bước 09.01…14. Next IDs DOC-SPEC-201 / DEC-145 / CTRL-REVIEW-055. bước 09.16 mới đề xuất trả hàng/hoàn tiền có nguồn sau rà contract/phụ thuộc khi được giao; chưa thực hiện.
 
-## Nối tiếp P09-16
+## Nối tiếp bước 09.16
 
-Scope hiện hành/bằng chứng ở [hướng dẫn trả hàng và hoàn tiền](AFTERSALES_GUIDE.md). Physical return/eligibility/commercial reduce/cash refund có nguồn và quyền riêng; H không đồng nghĩa mất quyền hoàn, source unknown không cho lặp effect. Paid cancellation giữ nguồn P15, refund proposal không tạo case nhận hàng giả; Returned giữ recognition/COD history, cash refund không tự tăng Q hoặc hoàn quota. Các kết quả/giới hạn phía trên là historical snapshot từng phase.
+Scope hiện hành/bằng chứng ở [hướng dẫn trả hàng và hoàn tiền](AFTERSALES_GUIDE.md). Physical return/eligibility/commercial reduce/cash refund có nguồn và quyền riêng; H không đồng nghĩa mất quyền hoàn, source unknown không cho lặp effect. Paid cancellation giữ nguồn bước 15, refund proposal không tạo case nhận hàng giả; Returned giữ recognition/COD history, cash refund không tự tăng Q hoặc hoàn quota. Các kết quả/giới hạn phía trên là historical snapshot từng phase.

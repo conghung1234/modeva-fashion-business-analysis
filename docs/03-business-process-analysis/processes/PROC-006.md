@@ -4,14 +4,14 @@
 |---|---|
 | Document ID | DOC-PROC-012 |
 | Version / ngày | 0.1 / 2026-12-19 |
-| Phần / Process ID | P03-03 / PROC-006; alias PR-006 theo DEC-043 |
+| Phần / Process ID | bước 03.03 / PROC-006; alias PR-006 theo DEC-043 |
 | Trạng thái | AS-IS mô phỏng / TO-BE Proposed, chưa state/permission matrix baseline hoặc ứng dụng |
 
 ## Mục tiêu, actor và ranh giới
 
 **Mô phỏng phục vụ học tập.** Chỉ xác nhận nhận xử lý theo đúng bản nội dung/điều kiện và người chịu trách nhiệm; sửa có căn cứ, kho dùng bản hiệu lực. Chủ quy trình SH-005 (E05), phối hợp bán hàng SH-003 (E02/E03), kho SH-004 (E04), quản lý SH-002 (E01) và khách SH-006. SH-001 xét ngoại lệ theo phạm vi sẽ chốt; owner kiêm Admin không tạo ra hai người độc lập. Nếu policy yêu cầu người xét độc lập mà không có thì chờ, không đổi account để giả độc lập.
 
-Nhận đơn/snapshot từ [PROC-004](PROC-004.md), nghĩa vụ/kết quả tiền từ [PROC-005](PROC-005.md), kết quả cam kết đúng SKU qua interface PROC-007. Kết quả là xác nhận có căn cứ và việc soạn/bàn giao sang PROC-008, chưa Shipping/Delivered/Completed. Chi tiết PROC-007/008/009 nằm ở P03-04; quy trình này chỉ ghi handoff/điều kiện, không hoàn thành thay các phần đó.
+Nhận đơn/snapshot từ [PROC-004](PROC-004.md), nghĩa vụ/kết quả tiền từ [PROC-005](PROC-005.md), kết quả cam kết đúng SKU qua interface PROC-007. Kết quả là xác nhận có căn cứ và việc soạn/bàn giao sang PROC-008, chưa Shipping/Delivered/Completed. Chi tiết PROC-007/008/009 nằm ở bước 03.04; quy trình này chỉ ghi handoff/điều kiện, không hoàn thành thay các phần đó.
 
 Hai pool: người yêu cầu black-box và shop/ứng dụng. AS-IS có lane ORD/bán hàng/quản lý, lane kho; TO-BE có lane ứng dụng và lane người rà/đề nghị sửa/xét hợp lệ. Message flow tổng hợp trao đổi qua biên pool; kho và ORD cùng tổ chức nên dùng sequence nội bộ/lane, không message flow giữa hai lane. Thông báo nội dung không hứa email/SMS/carrier integration tự động.
 
@@ -77,7 +77,7 @@ Prefix `PROC006_ASIS_`/`PROC006_TOBE_`. BPMN2.0 XML/BPMNDI `isExecutable=false`;
 | PROC-006 `Apply` → `Check` | Đổi SKU/lượng/giá cần kiểm/căn cứ và tác động nhất quán theo policy, trình lại khi cần | Không chỉ sửa nhãn, không tự nhả M rồi hứa L chưa giữ được |
 | PROC-006 `Handoff` → PROC-008 | Việc soạn dùng đúng bản/người phụ trách/tham chiếu; chưa rõ phải tra | Đã tạo việc chưa là kho nhận hàng vật lý, Shipping hoặc giao xong |
 
-Các interface giữ/nhả/hết hạn/tác động quota/hoàn còn cần đặc tả. P03-03 không tự hoàn thành PROC-007/008/009, state machine, API transaction hoặc schema.
+Các interface giữ/nhả/hết hạn/tác động quota/hoàn còn cần đặc tả. bước 03.03 không tự hoàn thành PROC-007/008/009, state machine, API transaction hoặc schema.
 
 ## Business Rules — rule note Proposed
 

@@ -4,7 +4,7 @@
 |---|---|
 | Document ID | DOC-ELIC-006 |
 | Version / ngày | 0.1 / 2026-12-19 |
-| Phần | P02-04 |
+| Phần | bước 02.04 |
 | Survey ID | SURVEY-001 |
 | Trạng thái | Thiết kế và bộ trả lời tổng hợp bằng script; không phát hành khảo sát hoặc tiếp xúc người thật |
 | Revision | 0.1: câu hỏi, codebook, skip logic và cơ sở tạo mẫu |
@@ -65,4 +65,4 @@ Nhãn trải nghiệm thuận/lỗi không phải bằng chứng MODEVA đã v�
 
 Chạy `python scripts/survey_pipeline.py --write` từ thư mục gốc để tạo CSV/JSON/Results. Chạy `python scripts/survey_pipeline.py --check` để kiểm schema, ID, eligibility, enum, rẽ nhánh và sự đồng bộ số liệu. Script chỉ tạo/kiểm tài liệu dữ liệu, không là ứng dụng trước gate Phase 8. Không đổi input thủ công rồi báo vẫn là bản seed ban đầu; khi thay logic phải tăng version và tái sinh, review lại nguồn liên quan.
 
-Thông tin giúp thiết kế catalogue sau này; không bắt đầu P02-05, không tự chuyển candidate sang Approved hoặc đóng OQ về policy chỉ từ bảng khảo sát này.
+Thông tin giúp thiết kế catalogue sau này; không bắt đầu bước 02.05, không tự chuyển candidate sang Approved hoặc đóng OQ về policy chỉ từ bảng khảo sát này.

@@ -4,7 +4,7 @@
 |---|---|
 | Document ID | DOC-ELIC-008 |
 | Version / ngày soạn | 0.1 / 2026-12-19 |
-| Phần | P02-04 |
+| Phần | bước 02.04 |
 | Trạng thái | Scripted walkthrough trên tình huống giấy; không quan sát cửa hàng/người thật |
 | Revision | 0.1: bảy kịch bản, hiện vật tổng hợp và phân biệt diễn biến với suy luận |
 

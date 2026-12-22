@@ -5,11 +5,11 @@
 | Document ID | DOC-SPEC-186 |
 | Trạng thái | Mô phỏng; cập nhật theo yêu cầu người dùng 2026-12-21 |
 
-P09-10 nối web checkout/order-work; mọi dữ liệu/nguồn/người/tiền mô phỏng. [ADR185](ADR-010-SOURCED-FULFILLMENT.md), [implementation contract187](IMPLEMENTATION_CONTRACT.md), [reference review188](REFERENCE_IMPROVEMENT_REVIEW.md), [portfolio189](PORTFOLIO_CASE_STUDY.md), [review protocol190](AI_REVIEW_PROTOCOL.md).
+bước 09.10 nối web checkout/order-work; mọi dữ liệu/nguồn/người/tiền mô phỏng. [ADR185](ADR-010-SOURCED-FULFILLMENT.md), [implementation contract187](IMPLEMENTATION_CONTRACT.md), [reference review188](REFERENCE_IMPROVEMENT_REVIEW.md), [portfolio189](PORTFOLIO_CASE_STUDY.md), [review protocol190](AI_REVIEW_PROTOCOL.md).
 
 ## Setup và quyền
 
-Trên môi trường Mongo replica set đã setup đến P09-09, chạy `pnpm fulfillment:bootstrap`. Lệnh chỉ cài policy additive, không tạo đơn/tồn/nguồn hoặc tự cấp Manager actions. Sales/Warehouse W cần current identity/active grant/assigned:self; Manager đọc domain, muốn pack/handoff cần delegation riêng:
+Trên môi trường Mongo replica set đã setup đến bước 09.09, chạy `pnpm fulfillment:bootstrap`. Lệnh chỉ cài policy additive, không tạo đơn/tồn/nguồn hoặc tự cấp Manager actions. Sales/Warehouse W cần current identity/active grant/assigned:self; Manager đọc domain, muốn pack/handoff cần delegation riêng:
 
 ```powershell
 pnpm fulfillment:bootstrap --delegate manager@modeva.test --version 2 --key SIM-fulfillment-manager-01 --reason "SIM explicit local fulfillment delegation"
@@ -73,16 +73,16 @@ Chưa carrier delivery T04/COD settlement/Completed/cancel/returns/refunds/POS/s
 
 Local policy bootstrap đã thực hiện, ordersCreated/grantsChanged/countersReset đều false. Không tự áp Manager delegation, không tạo physical source hoặc đơn demo. Để demo dùng assignment Sales/Warehouse hiện hành hoặc delegation explicit trong guide. Nguồn/ảnh UI test là từ DB test có ownership đã teardown; không reset DB demo.
 
-ID tiếp DOC-SPEC-191/DEC-135/CTRL-REVIEW-050. Chỉ đề xuất P09-11 nguồn giao đến khách/T04 sau rà contract; dừng sau P09-10 theo yêu cầu.
+ID tiếp DOC-SPEC-191/DEC-135/CTRL-REVIEW-050. Chỉ đề xuất bước 09.11 nguồn giao đến khách/T04 sau rà contract; dừng sau bước 09.10 theo yêu cầu.
 
-## Nối tiếp P09-14
+## Nối tiếp bước 09.14
 
-Phạm vi/kết quả P09-14 ở [hướng dẫn hoàn tất và ghi nhận](COMPLETION_GUIDE.md). Khi policy P14 được cài, first Delivered mới ghi nhận theo nguồn cùng transaction, T05 vẫn là action riêng có đủ guards. Completed giữ COD/claim/hậu mãi theo nguồn; các giới hạn và receipts P09-10…13 phía trên là snapshot của từng bước, không thay runtime hiện hành P14.
+Phạm vi/kết quả bước 09.14 ở [hướng dẫn hoàn tất và ghi nhận](COMPLETION_GUIDE.md). Khi policy bước 14 được cài, first Delivered mới ghi nhận theo nguồn cùng transaction, T05 vẫn là action riêng có đủ guards. Completed giữ COD/claim/hậu mãi theo nguồn; các giới hạn và receipts bước 09.10…13 phía trên là snapshot của từng bước, không thay runtime hiện hành bước 14.
 
-## Nối tiếp P09-15
+## Nối tiếp bước 09.15
 
-Phạm vi hiện hành và bằng chứng ở [hướng dẫn hủy có nguồn](CANCELLATION_GUIDE.md). Request hủy riêng với quyết định C/nguồn độc lập; active request giữ fence với chuyển bước/physical issue/new capture. T06/T07/T08 chỉ R-release/Qsame trước bàn giao và tiền đã rõ; actual handoff/unknown/ACK giữ stop/reconciliation work. Không tự đảo COD/recognition/refund hoặc quota; Manager restore quota là action riêng. Kết quả/giới hạn phía trên là snapshot từng phase, không thay receipt/runtime P15.
+Phạm vi hiện hành và bằng chứng ở [hướng dẫn hủy có nguồn](CANCELLATION_GUIDE.md). Request hủy riêng với quyết định C/nguồn độc lập; active request giữ fence với chuyển bước/physical issue/new capture. T06/T07/T08 chỉ R-release/Qsame trước bàn giao và tiền đã rõ; actual handoff/unknown/ACK giữ stop/reconciliation work. Không tự đảo COD/recognition/refund hoặc quota; Manager restore quota là action riêng. Kết quả/giới hạn phía trên là snapshot từng phase, không thay receipt/runtime bước 15.
 
-## Nối tiếp P09-16
+## Nối tiếp bước 09.16
 
-Scope hiện hành/bằng chứng ở [hướng dẫn trả hàng và hoàn tiền](AFTERSALES_GUIDE.md). Physical return/eligibility/commercial reduce/cash refund có nguồn và quyền riêng; H không đồng nghĩa mất quyền hoàn, source unknown không cho lặp effect. Paid cancellation giữ nguồn P15, refund proposal không tạo case nhận hàng giả; Returned giữ recognition/COD history, cash refund không tự tăng Q hoặc hoàn quota. Các kết quả/giới hạn phía trên là historical snapshot từng phase.
+Scope hiện hành/bằng chứng ở [hướng dẫn trả hàng và hoàn tiền](AFTERSALES_GUIDE.md). Physical return/eligibility/commercial reduce/cash refund có nguồn và quyền riêng; H không đồng nghĩa mất quyền hoàn, source unknown không cho lặp effect. Paid cancellation giữ nguồn bước 15, refund proposal không tạo case nhận hàng giả; Returned giữ recognition/COD history, cash refund không tự tăng Q hoặc hoàn quota. Các kết quả/giới hạn phía trên là historical snapshot từng phase.

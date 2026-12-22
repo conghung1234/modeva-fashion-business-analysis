@@ -3,13 +3,13 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-SPEC-192 |
-| Phần | P09-11 / nghiệp vụ và nguồn hoàn toàn mô phỏng |
+| Phần | bước 09.11 / nghiệp vụ và nguồn hoàn toàn mô phỏng |
 
-[ADR191](ADR-011-CARRIER-DELIVERY.md) · [hợp đồng triển khai](IMPLEMENTATION_CONTRACT.md) · [case study](PORTFOLIO_CASE_STUDY.md). P09-11 nối đúng nguồn physical-handoff P09-10, không tạo lại shipment/order/stock. Toàn bộ dữ liệu và nguồn mô phỏng.
+[ADR191](ADR-011-CARRIER-DELIVERY.md) · [hợp đồng triển khai](IMPLEMENTATION_CONTRACT.md) · [case study](PORTFOLIO_CASE_STUDY.md). bước 09.11 nối đúng nguồn physical-handoff bước 09.10, không tạo lại shipment/order/stock. Toàn bộ dữ liệu và nguồn mô phỏng.
 
 ## Setup nhanh
 
-1. Docker/Mongo replica set và setup đến P09-10; chạy `pnpm delivery:bootstrap`. Chỉ cài policy, không tạo đơn/tồn/grants/reset.
+1. Docker/Mongo replica set và setup đến bước 09.10; chạy `pnpm delivery:bootstrap`. Chỉ cài policy, không tạo đơn/tồn/grants/reset.
 2. Đặt credential carrier riêng 48–200 ký tự URL-safe vào MODEVA_MOCK_SHIPMENT_BEARER trong .env.local ignored. Không NEXT_PUBLIC, không copy vào source/browser/log/ảnh; payment credential không thay thế carrier credential. Restart dev process nếu đổi env.
 3. Tạo đơn web delivery theo guide cũ, xác nhận/soạn/pack, physical source và handoff hợp lệ. Đơn Shipping. Pickup T12 không dùng carrier/T04.
 4. Local operator dùng `pnpm delivery:bootstrap --handoff-for <orderId>` để tra minimal intentOperationId gốc; không phải API công khai/quyền của khách.
@@ -64,18 +64,18 @@ Chưa carrier production, COD collection/settlement, commercial recognition/repo
 
 `pnpm verify:delivery` Passed **54 unit / 169 Mongo / 106 browser**, lint/typecheck/build/peers/auditprod; 218 source hashes / 54 runtime screenshots. [Receipt](evidence/p09-11/validation.json), [CI exact B 4914b4b success](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/50936627714), [CI receipt](evidence/p09-11/ci.json). Source/screenshot freshness Passed. A80151ff backend/B4914b4b UI+runner đã kiểm/push từng nhóm; C chỉ docs/receipts.
 
-Đã cài policy local và tạo credential carrier riêng trong .env.local ignored, không in/copy secret. Bootstrap ordersCreated/grantsChanged/countersReset false; không tạo source/order/stock hoặc đổi password/grants. Test DB có ownership/teardown; snapshots P09-01…10 và design assets giữ nguyên.
+Đã cài policy local và tạo credential carrier riêng trong .env.local ignored, không in/copy secret. Bootstrap ordersCreated/grantsChanged/countersReset false; không tạo source/order/stock hoặc đổi password/grants. Test DB có ownership/teardown; snapshots bước 09.01…10 và design assets giữ nguyên.
 
-ID tiếp DOC-SPEC-193 / DEC-137 / CTRL-REVIEW-051. Dừng ở P09-11; P09-12 chỉ đề xuất case investigation/conclusion theo contract và authority trước khi code.
+ID tiếp DOC-SPEC-193 / DEC-137 / CTRL-REVIEW-051. Dừng ở bước 09.11; bước 09.12 chỉ đề xuất case investigation/conclusion theo contract và authority trước khi code.
 
-## Nối tiếp P09-14
+## Nối tiếp bước 09.14
 
-Phạm vi/kết quả P09-14 ở [hướng dẫn hoàn tất và ghi nhận](COMPLETION_GUIDE.md). Khi policy P14 được cài, first Delivered mới ghi nhận theo nguồn cùng transaction, T05 vẫn là action riêng có đủ guards. Completed giữ COD/claim/hậu mãi theo nguồn; các giới hạn và receipts P09-10…13 phía trên là snapshot của từng bước, không thay runtime hiện hành P14.
+Phạm vi/kết quả bước 09.14 ở [hướng dẫn hoàn tất và ghi nhận](COMPLETION_GUIDE.md). Khi policy bước 14 được cài, first Delivered mới ghi nhận theo nguồn cùng transaction, T05 vẫn là action riêng có đủ guards. Completed giữ COD/claim/hậu mãi theo nguồn; các giới hạn và receipts bước 09.10…13 phía trên là snapshot của từng bước, không thay runtime hiện hành bước 14.
 
-## Nối tiếp P09-15
+## Nối tiếp bước 09.15
 
-Phạm vi hiện hành và bằng chứng ở [hướng dẫn hủy có nguồn](CANCELLATION_GUIDE.md). Request hủy riêng với quyết định C/nguồn độc lập; active request giữ fence với chuyển bước/physical issue/new capture. T06/T07/T08 chỉ R-release/Qsame trước bàn giao và tiền đã rõ; actual handoff/unknown/ACK giữ stop/reconciliation work. Không tự đảo COD/recognition/refund hoặc quota; Manager restore quota là action riêng. Kết quả/giới hạn phía trên là snapshot từng phase, không thay receipt/runtime P15.
+Phạm vi hiện hành và bằng chứng ở [hướng dẫn hủy có nguồn](CANCELLATION_GUIDE.md). Request hủy riêng với quyết định C/nguồn độc lập; active request giữ fence với chuyển bước/physical issue/new capture. T06/T07/T08 chỉ R-release/Qsame trước bàn giao và tiền đã rõ; actual handoff/unknown/ACK giữ stop/reconciliation work. Không tự đảo COD/recognition/refund hoặc quota; Manager restore quota là action riêng. Kết quả/giới hạn phía trên là snapshot từng phase, không thay receipt/runtime bước 15.
 
-## Nối tiếp P09-16
+## Nối tiếp bước 09.16
 
-Scope hiện hành/bằng chứng ở [hướng dẫn trả hàng và hoàn tiền](AFTERSALES_GUIDE.md). Physical return/eligibility/commercial reduce/cash refund có nguồn và quyền riêng; H không đồng nghĩa mất quyền hoàn, source unknown không cho lặp effect. Paid cancellation giữ nguồn P15, refund proposal không tạo case nhận hàng giả; Returned giữ recognition/COD history, cash refund không tự tăng Q hoặc hoàn quota. Các kết quả/giới hạn phía trên là historical snapshot từng phase.
+Scope hiện hành/bằng chứng ở [hướng dẫn trả hàng và hoàn tiền](AFTERSALES_GUIDE.md). Physical return/eligibility/commercial reduce/cash refund có nguồn và quyền riêng; H không đồng nghĩa mất quyền hoàn, source unknown không cho lặp effect. Paid cancellation giữ nguồn bước 15, refund proposal không tạo case nhận hàng giả; Returned giữ recognition/COD history, cash refund không tự tăng Q hoặc hoàn quota. Các kết quả/giới hạn phía trên là historical snapshot từng phase.

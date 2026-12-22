@@ -3,7 +3,7 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-SPEC-082 |
-| Phần / trạng thái | P04-07; Draft/Proposed, mô phỏng |
+| Phần / trạng thái | bước 04.07; Draft/Proposed, mô phỏng |
 
 Y=đủ/đúng, N=không đủ/sai, U=chưa xác định, dấu `-`=không ảnh hưởng kết quả dòng đó. Điều kiện đánh giá theo thứ tự cột, không đọc thông tin riêng tư trước kiểm quyền. Mỗi tổ hợp khớp đúng một dòng; thiếu dữ liệu không chuyển thành N/0. Đây là quyết định kỳ vọng để thiết kế, chưa test ứng dụng.
 

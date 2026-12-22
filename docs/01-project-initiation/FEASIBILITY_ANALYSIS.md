@@ -4,7 +4,7 @@
 |---|---|
 | Document ID | DOC-INIT-017 |
 | Version / ngày | 0.3 / 2026-12-19 |
-| Phần | P01-03 |
+| Phần | bước 01.03 |
 | Trạng thái | Đánh giá sơ bộ có điều kiện cho portfolio; không phải phê duyệt đầu tư/production |
 | Revision | 0.1: khả thi kỹ thuật, kinh tế, vận hành, lịch và điều kiện kiểm chứng; 0.2: điều chỉnh phạm vi công bố, giữ bản nguồn riêng; 0.3: khôi phục đầy đủ theo chỉ dẫn mới nhất |
 
@@ -37,9 +37,9 @@ Chưa có estimate core bottom-up đủ tách phần dùng chung nên không tha
 
 ## Điều kiện go, hold và không được suy diễn
 
-| Mốc quyết định | Điều kiện | Trạng thái ở P01-03 |
+| Mốc quyết định | Điều kiện | Trạng thái ở bước 01.03 |
 |---|---|---|
-| Tiếp tục học tập sang P02-01 | Hồ sơ khởi tạo đủ nội dung, giả định và giới hạn công bố, người dùng yêu cầu mở phần kế | Có thể đề xuất sau review Phase 1; **không tự bắt đầu** P02-01 |
+| Tiếp tục học tập sang bước 02.01 | Hồ sơ khởi tạo đủ nội dung, giả định và giới hạn công bố, người dùng yêu cầu mở phần kế | Có thể đề xuất sau review Phase 1; **không tự bắt đầu** bước 02.01 |
 | Bắt đầu lập trình | Elicitation/đặc tả/quy trình/rule/design/UI/RTM đủ và Phase 8 đạt | Chưa đủ; Hold code |
 | Pilot kinh doanh thật | Baseline đủ, dữ liệu mở đầu đúng, test đạt, người dùng thật/quyền vận hành và kế hoạch đối soát | Ngoài thực tế dự án hiện có; không có pilot hay kết quả KPI thật |
 | Public demo | Cấu hình, quyền, điều kiện dịch vụ, dữ liệu/tài khoản và checks phù hợp | Chưa xác nhận; local là phương án bàn giao dự phòng, không giả deploy |

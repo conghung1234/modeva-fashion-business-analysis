@@ -11,7 +11,7 @@
 
 Mọi baseline và target số dưới đây là **giả định thiết kế**, không phải benchmark ngành. Quy mô cơ sở là 400 yêu cầu mua hợp lệ/tháng (ASM-B04). “Hợp lệ” nghĩa là khách thể hiện ý định mua, đã xác định được sản phẩm/số lượng và thông tin liên hệ cần thiết; không đếm tin nhắn hỏi giá hoặc spam. Phải có sổ tiếp nhận cả yêu cầu bị từ chối trước tạo đơn, nếu không tỷ lệ thiếu hàng sẽ bị thấp giả.
 
-Mốc T0 là ngày bắt đầu pilot có giám sát sau khi hệ thống đã qua kiểm thử và đối soát tồn mở đầu. T0 chưa có ngày lịch. Nếu là cửa hàng thật: đo baseline bốn tuần trước T0; đánh giá từ T0+60 đến T0+90 ngày. Hiện không có pilot thật; không được ghi target thành kết quả đạt được. Chi tiết KPI sẽ mở rộng ở P01-03.
+Mốc T0 là ngày bắt đầu pilot có giám sát sau khi hệ thống đã qua kiểm thử và đối soát tồn mở đầu. T0 chưa có ngày lịch. Nếu là cửa hàng thật: đo baseline bốn tuần trước T0; đánh giá từ T0+60 đến T0+90 ngày. Hiện không có pilot thật; không được ghi target thành kết quả đạt được. Chi tiết KPI sẽ mở rộng ở bước 01.03.
 
 ## Danh mục mục tiêu SMART
 

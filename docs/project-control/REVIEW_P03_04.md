@@ -1,4 +1,4 @@
-# Rà soát P03-04 — Giữ tồn, giao hàng và hủy đơn
+# Rà soát bước 03.04 — Giữ tồn, giao hàng và hủy đơn
 
 | Thuộc tính | Giá trị |
 |---|---|
@@ -6,11 +6,11 @@
 | Version / ngày | 0.1 / 2026-12-20 |
 | Phạm vi | PROC-007/008/009, AS-IS/TO-BE, mô tả/preview/evidence và handoff |
 | Loại | Review nội bộ cùng người soạn có AI hỗ trợ; XSD/checker/Modeler trong Chrome và review hình |
-| Trạng thái | Đủ đầu ra/review nội bộ P03-04; chưa toàn Phase3 hoặc gate code |
+| Trạng thái | Đủ đầu ra/review nội bộ bước 03.04; chưa toàn Phase3 hoặc gate code |
 
 ## Đầu vào, phạm vi và tính mô phỏng
 
-Đầu phiên main sạch, local/remote cùng `00c84b43a7d2313d69f22d54dc2ffde44bc98d30`. Đã đọc prompt12/P03-04, trạng thái/kế hoạch/giả định, Scope, catalogue/OQ và nguồn INT/OBS/CFX/overview/interface P03-03 liên quan. P03-03 đủ đầu ra. Không thấy AGENTS.md qua kiểm tổ tiên/workspace; giữ quy ước repository. Người dùng cho phép công bố đầy đủ theo prompt và commit/push từng nhóm đã kiểm; DEC-027 vẫn hiện hành.
+Đầu phiên main sạch, local/remote cùng `00c84b43a7d2313d69f22d54dc2ffde44bc98d30`. Đã đọc prompt12/bước 03.04, trạng thái/kế hoạch/giả định, Scope, catalogue/OQ và nguồn INT/OBS/CFX/overview/interface bước 03.03 liên quan. bước 03.03 đủ đầu ra. Không thấy AGENTS.md qua kiểm tổ tiên/workspace; giữ quy ước repository. Người dùng cho phép công bố đầy đủ theo prompt và commit/push từng nhóm đã kiểm; DEC-027 vẫn hiện hành.
 
 **Tất cả actor, dữ liệu, nguồn nghiệp vụ và tình huống là mô phỏng phục vụ học tập.** TO-BE Proposed, không khách hàng/nhân viên thật phê duyệt, carrier/tiền/giao hàng thật hoặc sản phẩm đang chạy. PR-007…009 gợi ý trong prompt ánh xạ PROC canonical cùng số theo DEC-043, không tách hai bộ ID. Shop vẫn chủ +5 nhân viên, chủ kiêm Admin cùng người.
 
@@ -24,7 +24,7 @@
 
 Tổng lượt6 XML/BPMNDI,6 SVG/6 PNG,3 mô tả đủ14 nhóm trường,38 tình huống (12/12/14);186 flow node/185 sequence/20 message,16 pool/13 lane. Cặp007 có2 pool;008/009 có3 pool gồm carrier mock black-box. Đúng một process nội bộ/file, start/end/task/XOR/default/điều kiện/ngoại lệ và DI có thật; không flowchart đổi đuôi. Message là dữ liệu giữa participant, không hàng/tiền vật lý; lane nội bộ không nối nhau bằng message.
 
-Editor evidence theo cặp: [007](../../diagrams/bpmn/PROC-007/editor-validation.json), [008](../../diagrams/bpmn/PROC-008/editor-validation.json), [009](../../diagrams/bpmn/PROC-009/editor-validation.json). Công cụ [bootstrap P03-04](../../scripts/build_bpmn_p03_04.py) tái sử dụng Model tài liệu, bảo vệ file sẵn có, không UI/API/database hoặc workflow engine.
+Editor evidence theo cặp: [007](../../diagrams/bpmn/PROC-007/editor-validation.json), [008](../../diagrams/bpmn/PROC-008/editor-validation.json), [009](../../diagrams/bpmn/PROC-009/editor-validation.json). Công cụ [bootstrap bước 03.04](../../scripts/build_bpmn_p03_04.py) tái sử dụng Model tài liệu, bảo vệ file sẵn có, không UI/API/database hoặc workflow engine.
 
 ## Đối chiếu nghiệp vụ và các điểm đồng bộ
 
@@ -53,7 +53,7 @@ Nguồn chính: [OBS-003](../02-requirement-elicitation/OBSERVATION_NOTES.md#obs
 
 Các kiểm đếm/negative guard thực hiện trực tiếp trong phiên bằng Python, không là test suite sản phẩm đã tồn tại. Bộ kiểm chỉ hiểu cấu trúc/ràng buộc cụ thể, không tự chứng minh mọi invariant nghiệp vụ hay không có lỗi. Review cùng người soạn không là independent QA/khách sign-off;38 scenario của lượt và93 lũy kế không tự là TC Passed.
 
-[Tooling](BPMN_TOOLING.md)/[provenance](BPMN_TOOLCHAIN_PROVENANCE.json) giữ pin/cache P03-02. OMG XSD trực tiếp trả403 ở bước chuẩn bị trước, dùng bộ kèm bpmn-moddle10.4.0 có nguồn/hash; **chưa đối chiếu byte-identical với bản normative tải trực tiếp**. Lượt này không tải bản OMG mới hoặc đổi runtime ứng dụng. Passed dựa bộ XSD đã nêu cộng Modeler, không mọi editor tương thích hoặc quy trình đã thực thi.
+[Tooling](BPMN_TOOLING.md)/[provenance](BPMN_TOOLCHAIN_PROVENANCE.json) giữ pin/cache bước 03.02. OMG XSD trực tiếp trả403 ở bước chuẩn bị trước, dùng bộ kèm bpmn-moddle10.4.0 có nguồn/hash; **chưa đối chiếu byte-identical với bản normative tải trực tiếp**. Lượt này không tải bản OMG mới hoặc đổi runtime ứng dụng. Passed dựa bộ XSD đã nêu cộng Modeler, không mọi editor tương thích hoặc quy trình đã thực thi.
 
 ## Tracking, Git và điểm dừng
 
@@ -61,4 +61,4 @@ Các kiểm đếm/negative guard thực hiện trực tiếp trong phiên bằn
 
 Đã push từng nhóm và đối chiếu local/remote: A [ee23a8b](https://github.com/conghung1234/modeva-fashion-business-analysis/commit/ee23a8b6838071100778d2a14061d7e9d5e652f6), B [9e0bad3](https://github.com/conghung1234/modeva-fashion-business-analysis/commit/9e0bad3f62bf8fb9e0f62ea7eaea103c197d6362), C [a7db4f3](https://github.com/conghung1234/modeva-fashion-business-analysis/commit/a7db4f3d662b9914b77bbe363f5ce3bc84cdc755). Nhóm D review/tracking/README/tiến độ được commit riêng sau kiểm; mã cuối tra Git log/remote sau push để tránh tự tham chiếu, không force/rewrite.
 
-P03-04 đủ đầu ra/review nội bộ; lũy kế18/30 BPMN,36 preview,9/15 mô tả chi tiết và93 scenario của ba lượt. Không là % effort/hiệu quả. Còn PROC-010…015 Planned, chưa hoàn thành toàn Phase3. P03-05 khi được giao chỉ đổi trả/hoàn, nhập kho và quản lý sản phẩm; đặc biệt nhận/kiểm, hết size thay và SKU trùng phải nối đúng interface hiện tại. Dừng trước P03-05 và code ứng dụng.
+bước 03.04 đủ đầu ra/review nội bộ; lũy kế18/30 BPMN,36 preview,9/15 mô tả chi tiết và93 scenario của ba lượt. Không là % effort/hiệu quả. Còn PROC-010…015 Planned, chưa hoàn thành toàn Phase3. bước 03.05 khi được giao chỉ đổi trả/hoàn, nhập kho và quản lý sản phẩm; đặc biệt nhận/kiểm, hết size thay và SKU trùng phải nối đúng interface hiện tại. Dừng trước bước 03.05 và code ứng dụng.

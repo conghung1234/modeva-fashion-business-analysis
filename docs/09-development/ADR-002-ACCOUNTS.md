@@ -3,7 +3,7 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-SPEC-169 |
-| Phần / dữ liệu | P09-02 / MÔ PHỎNG |
+| Phần / dữ liệu | bước 09.02 / MÔ PHỎNG |
 | Contract | SIM-FND-1, MongoDB24collections hiện có; không đổi schema0001 |
 
 ## Quyết định triển khai
@@ -24,4 +24,4 @@ Staff mới luôn locked/no credential/no grant; API không nhận mật khẩu/
 
 ## Nhóm A đã kiểm
 
-Lint/typecheck/production build Passed;30unit và21Mongo integration Passed (gồm17/6 nền tảng). Đã gọi HTTP thật: unauthenticated401, loginCustomer200, thiếuOrigin403. Integration bao gồm đăng ký trùng song song, transaction/replay/version, current assignment, khóa/thu phiên, trước-sau quyền, cùng personKey, concurrency throttle. Đây là kiểm runtime theo scope, không toàn bộ120AC hoặc UAT/load/deploy. UI và browser regression được bàn giao trong nhóm tiếp theo của P09-02.
+Lint/typecheck/production build Passed;30unit và21Mongo integration Passed (gồm17/6 nền tảng). Đã gọi HTTP thật: unauthenticated401, loginCustomer200, thiếuOrigin403. Integration bao gồm đăng ký trùng song song, transaction/replay/version, current assignment, khóa/thu phiên, trước-sau quyền, cùng personKey, concurrency throttle. Đây là kiểm runtime theo scope, không toàn bộ120AC hoặc UAT/load/deploy. UI và browser regression được bàn giao trong nhóm tiếp theo của bước 09.02.

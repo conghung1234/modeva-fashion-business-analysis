@@ -3,12 +3,12 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-SPEC-131 |
-| Phần / trạng thái | P07-04 / Designed-Draft-Proposed / MÔ PHỎNG học tập |
+| Phần / trạng thái | bước 07.04 / Designed-Draft-Proposed / MÔ PHỎNG học tập |
 | Implementation / Product Test | Not Started / Not Run |
 
 [Mở mockup](../../designs/mockups/admin-data/index.html) · [Wireframe](../../designs/wireframes/admin-data/index.html) · [Gallery/cách dùng](../../designs/mockups/admin-data/README.md) · [Contract field/action/quyền](ADMIN_DATA_CONTRACT.md)
 
-10 core screen có low/high fidelity trong workspace vận hành/kỹ thuật, kế thừa Design System. Cộng P07-02/03:30/44 Screen ID có design,14 màn còn Planned; staff-specific views P07-03 chưa làm vẫn Planned. Không gọi role picker của công cụ là RBAC đã chạy; không app/API/MongoDB/seed/transaction hoặc deploy.
+10 core screen có low/high fidelity trong workspace vận hành/kỹ thuật, kế thừa Design System. Cộng bước 07.02/03:30/44 Screen ID có design,14 màn còn Planned; staff-specific views bước 07.03 chưa làm vẫn Planned. Không gọi role picker của công cụ là RBAC đã chạy; không app/API/MongoDB/seed/transaction hoặc deploy.
 
 ## Màn hình
 
@@ -38,8 +38,8 @@
 
 [Trace CSV](admin-data-trace.csv):30 Screen–AC links/18 AC duy nhất cho6 operations stories (US-021/030/033/034/035/040),28 Partial-UI +2 Deferred-server. Cộng phần khách có78/120 AC có điểm thiết kế có lý do; không78 AC Passed và không đủ toàn bộ40 stories. [Contract](ADMIN_DATA_CONTRACT.md) ghi scope còn lại thay vì giả hoàn tất.
 
-Source: [admin-data.json](admin-data.json), frontend admin-data.js sinh từ fixtures +actors/actions của ux-model/access-policy.10 spec DOC-SPEC-132…141, contract DOC-SPEC-142. Field/collection đối chiếu Mongo P06-02; API contracts chưa có giữ Planned, không bịa API ID hoặc kết quả interoperability.
+Source: [admin-data.json](admin-data.json), frontend admin-data.js sinh từ fixtures +actors/actions của ux-model/access-policy.10 spec DOC-SPEC-132…141, contract DOC-SPEC-142. Field/collection đối chiếu Mongo bước 06.02; API contracts chưa có giữ Planned, không bịa API ID hoặc kết quả interoperability.
 
 [Browser evidence](../../designs/mockups/admin-data/qa-evidence.json):100 layout,160 common-state,120 role renders và toàn bộ declared domain scenarios cho2 fidelity.60 normal screenshots/3 viewport +các ảnh trạng thái trong evidence; controls/table/dialog/keyboard/validation/role-field/preview thực được kiểm trên Chrome. Không server authorization, dedup, concurrency/transaction, full WCAG hoặc UAT.
 
-Ảnh/font/logo reused [credits P07-02](../../designs/mockups/customer-discovery/README.md) và [Design System](../../designs/design-system/ASSET_CREDITS.md), không asset bên ngoài mới. Native source chỉnh sửa/offline; dữ liệu giả, nhập sai cũng không có network/storage/business writes. Dừng P07-04; không tự P07-05 hoặc API.
+Ảnh/font/logo reused [credits bước 07.02](../../designs/mockups/customer-discovery/README.md) và [Design System](../../designs/design-system/ASSET_CREDITS.md), không asset bên ngoài mới. Native source chỉnh sửa/offline; dữ liệu giả, nhập sai cũng không có network/storage/business writes. Dừng bước 07.04; không tự bước 07.05 hoặc API.

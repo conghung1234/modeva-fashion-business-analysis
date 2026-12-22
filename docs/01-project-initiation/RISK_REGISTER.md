@@ -4,7 +4,7 @@
 |---|---|
 | Document ID | DOC-INIT-013 |
 | Version / ngày | 0.3 / 2026-12-19 |
-| Phần | P01-03 |
+| Phần | bước 01.03 |
 | Trạng thái | Sổ rủi ro mô phỏng và vấn đề môi trường đã biết; biện pháp chủ yếu chưa thực hiện |
 | Revision | 0.1: xếp mức định tính, owner đề xuất, trigger và phương án ứng phó; 0.2: điều chỉnh phạm vi công bố, giữ bản nguồn riêng; 0.3: khôi phục đầy đủ theo chỉ dẫn mới nhất |
 
@@ -32,7 +32,7 @@ Owner dưới đây là người/góc nhìn theo dõi và tổng hợp xử lý 
 | RSK-008 | Owner/Admin hoặc MGR kiêm nhiệm → tự duyệt/thừa quyền → sửa dữ liệu không truy nguyên | 2 | 3 | 6 / Cao | SH-001 | Cùng người tạo/duyệt hoặc account bán hàng sửa kho/hoàn tiền; rà permission/gate | RACI, tập quyền tối thiểu, log, người kiểm tra khác và điểm dừng khi thiếu người | Thu hẹp quyền theo quy trình, bảo toàn log, rà giao dịch bị ảnh hưởng; test deny và review kiêm nhiệm trước đóng |
 | RSK-009 | PII/secret/asset không rõ quyền → đưa lên repo public → lộ thông tin hoặc không dùng được ảnh | 2 | 3 | 6 / Cao | TECH | Diff có token/dữ liệu thật/ảnh thiếu nguồn; rà trước từng commit và release | Dữ liệu giả, .env.example, không commit secret; nguồn asset và kiểm tra diff | Ngừng xuất bản phần ảnh hưởng; thu hồi secret nếu có, xử lý phạm vi đã lộ và thay asset; không tự force-push để che sự cố |
 | RSK-010 | Runtime/container/công cụ xuất chưa đủ → không chạy được DB hoặc bộ xuất → Blocked phase sau | 2 | 2 | 4 / Vừa | TECH | Docker daemon/công cụ báo lỗi, file không mở/render; rà trước phần dùng công cụ | Kiểm tra sớm ở đúng mốc, hướng dẫn setup, công cụ thay thế tương thích có ghi lý do | Ghi Blocked và bước còn thiếu, không giả build/export PASS; chỉ đóng khi mở/chạy thật được |
-| RSK-011 | Thiếu tài khoản/quota/điều kiện deploy → không có demo online → link portfolio không đúng kỳ vọng | 2 | 2 | 4 / Vừa | PF | Không có quyền hoặc giới hạn dịch vụ không đáp ứng; rà trước P13-02 | Chuẩn bị local/Docker và cấu hình có thể bàn giao; kiểm điều kiện/chi phí ở thời điểm deploy | Công bố chưa deploy, giữ demo local và hướng dẫn; không tự mua dịch vụ hoặc tạo URL giả |
+| RSK-011 | Thiếu tài khoản/quota/điều kiện deploy → không có demo online → link portfolio không đúng kỳ vọng | 2 | 2 | 4 / Vừa | PF | Không có quyền hoặc giới hạn dịch vụ không đáp ứng; rà trước bước 13.02 | Chuẩn bị local/Docker và cấu hình có thể bàn giao; kiểm điều kiện/chi phí ở thời điểm deploy | Công bố chưa deploy, giữ demo local và hướng dẫn; không tự mua dịch vụ hoặc tạo URL giả |
 | RSK-012 | Sửa tay Markdown/Excel/Word nhiều nơi → nguồn không khớp → RTM/test/export mâu thuẫn | 3 | 2 | 6 / Cao | BA | ID không tìm thấy, version khác nhau, số TC/BRL giữa bản xuất lệch; rà mỗi gate/export | Nguồn dữ liệu chuẩn, script xuất và kiểm ID/link, revision rõ | Xác định bản chuẩn, tái sinh và đối chiếu bộ bị ảnh hưởng; đóng bằng manifest và audit nhất quán |
 | RSK-013 | Cùng người làm và review → bỏ sót hoặc thiết kế test theo code → báo đạt sai | 2 | 3 | 6 / Cao | BA | TC chỉ happy-path hoặc expected lấy trực tiếp từ kết quả chương trình; rà test plan/summary | AC/decision table trước triển khai, negative/boundary/concurrency, fixture tính độc lập; công bố self-review | Mở lại review/test liên quan và sửa claim; không gọi independent QA hoặc khách hàng nghiệm thu |
 | RSK-014 | Sổ tiếp nhận/mốc sự kiện không đầy đủ → mẫu số KPI thiếu → không đo được BO | 2 | 2 | 4 / Vừa | SH-002 | Chỉ đếm đơn tạo thành công, thiếu thời điểm thực xảy ra hoặc không có mẫu hợp lệ; rà Phase 2 và trước pilot | Data contract cho KPI, tách missing khỏi zero, lấy mẫu hai kênh | Báo chưa đo được và coverage, bổ sung cách ghi nhận; không thay bằng target/seed rồi gọi actual |
@@ -41,7 +41,7 @@ Owner dưới đây là người/góc nhìn theo dõi và tổng hợp xử lý 
 
 | Issue ID | Bằng chứng đã có | Ảnh hưởng hiện tại / người theo dõi | Bước tiếp theo |
 |---|---|---|---|
-| ISS-001 | [Kiểm tra môi trường lượt 0](../project-control/ENVIRONMENT_CHECK.md) ghi Docker client có nhưng daemon kết nối thất bại | Chưa xác nhận đã xử lý; không chặn tài liệu Phase 1; TECH theo dõi | Kiểm lại trước P09-01, xử lý nếu vẫn lỗi. Không gọi đây là lỗi mới vừa tái hiện ở P01-03 |
+| ISS-001 | [Kiểm tra môi trường lượt 0](../project-control/ENVIRONMENT_CHECK.md) ghi Docker client có nhưng daemon kết nối thất bại | Chưa xác nhận đã xử lý; không chặn tài liệu Phase 1; TECH theo dõi | Kiểm lại trước bước 09.01, xử lý nếu vẫn lỗi. Không gọi đây là lỗi mới vừa tái hiện ở bước 01.03 |
 
 Chưa có timesheet, kết quả test sản phẩm hoặc dữ liệu pilot để xác nhận rủi ro nghiệp vụ đã xảy ra. ISS-001 là quan sát môi trường cũ, không tự gán P=100% cho mọi lỗi tương lai.
 

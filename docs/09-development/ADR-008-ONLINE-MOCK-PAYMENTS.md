@@ -3,10 +3,10 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-SPEC-181 |
-| Phần | P09-08 / MÔ PHỎNG |
+| Phần | bước 09.08 / MÔ PHỎNG |
 | Basis | SIM-COM-06, API-065/066/105 và lookup API-062; UC-011, AC-037/038/039 |
 
-Người dùng giao thanh toán online mock, kiểm thử, CI và commit/push từng nhóm. Giữ stack, MODEVA Design System, 6 roles/24 collections/368 fields/migration0001; không tiền thật. Phạm vi runtime là chủ đơn web Pending của P09-07: Guest order proof riêng còn hạn DB hoặc Customer current own grants. Bốn role staff chưa có assigned order workflow/financial purpose đủ nguồn nên deny, không cấp business authority bằng Admin. API đa mode vẫn partial.
+Người dùng giao thanh toán online mock, kiểm thử, CI và commit/push từng nhóm. Giữ stack, MODEVA Design System, 6 roles/24 collections/368 fields/migration0001; không tiền thật. Phạm vi runtime là chủ đơn web Pending của bước 09.07: Guest order proof riêng còn hạn DB hoặc Customer current own grants. Bốn role staff chưa có assigned order workflow/financial purpose đủ nguồn nên deny, không cấp business authority bằng Admin. API đa mode vẫn partial.
 
 ## Intent và nguồn
 
@@ -26,7 +26,7 @@ Thu mock thành công giữ order Pending, chưa Confirmed/giao/ghi nhận doanh
 
 ## Kiểm và giới hạn
 
-Nhóm backend có unit input và Mongo tests trên namespace test tạo mới, kiểm ownership trước drop: once/races, current auth/owner/expiry, no-effect retry, unknown/late, source confirmed/posting fault/recovery, intent audit rollback, event conflicts/semantic dedup, hai capture cùng amount, late after cancel và mất posting proof. UI/browser/CI và số đếm cuối theo receipts P09-08 sau tích hợp. Cancelled trong fault test là fixture chuyển trạng thái trong DBtest, không tuyên bố đã triển khai cancel workflow.
+Nhóm backend có unit input và Mongo tests trên namespace test tạo mới, kiểm ownership trước drop: once/races, current auth/owner/expiry, no-effect retry, unknown/late, source confirmed/posting fault/recovery, intent audit rollback, event conflicts/semantic dedup, hai capture cùng amount, late after cancel và mất posting proof. UI/browser/CI và số đếm cuối theo receipts bước 09.08 sau tích hợp. Cancelled trong fault test là fixture chuyển trạng thái trong DBtest, không tuyên bố đã triển khai cancel workflow.
 
 Nhóm backend A đã chạy lint/typecheck/build,48unit/118Mongo integration Passed (17ca payment mới), document hygiene và diff check. UI/full browser/CI chưa chốt ở nhóm A.
 

@@ -4,7 +4,7 @@
 |---|---|
 | Document ID | DOC-INIT-008 |
 | Version / ngày | 0.3 / 2026-12-19 |
-| Phần | P01-02 |
+| Phần | bước 01.02 |
 | Trạng thái | Phân tích mô phỏng, chưa phỏng vấn hoặc quan sát người dùng thật |
 | Revision | 0.1: phân tích nhu cầu, ảnh hưởng, rào cản và chiến lược tương tác; 0.2: điều chỉnh phạm vi công bố, giữ bản nguồn riêng; 0.3: khôi phục đầy đủ theo chỉ dẫn mới nhất |
 
@@ -64,6 +64,6 @@ Nhân viên E05 xử lý đơn là vai trò nghiệp vụ; chưa chốt thêm m�
 
 ## Tín hiệu đánh giá mức tham gia
 
-Khi làm elicitation sau này, kiểm tra đã nhận đủ ví dụ quầy/tin nhắn/kho/giao/tiền, có phản hồi trái chiều hay chỉ đồng ý xã giao, có ca làm/nhóm khách bị bỏ sót hay không. Nếu người dùng bỏ bước hoặc ghi ngoài hệ thống, tìm nguyên nhân thao tác và động cơ trước khi kết luận thiếu đào tạo. Chưa có điểm hài lòng, tỷ lệ adoption hoặc thái độ thực đo tại P01-02.
+Khi làm elicitation sau này, kiểm tra đã nhận đủ ví dụ quầy/tin nhắn/kho/giao/tiền, có phản hồi trái chiều hay chỉ đồng ý xã giao, có ca làm/nhóm khách bị bỏ sót hay không. Nếu người dùng bỏ bước hoặc ghi ngoài hệ thống, tìm nguyên nhân thao tác và động cơ trước khi kết luận thiếu đào tạo. Chưa có điểm hài lòng, tỷ lệ adoption hoặc thái độ thực đo tại bước 01.02.
 
 Khi phỏng vấn tuyển dụng, có thể giải thích: “Tôi phân tích ai quyết định, ai dùng, ai cung cấp dữ liệu và ai chịu hậu quả. Kho có ít quyền đầu tư nhưng hiểu lỗi SKU; đối tác ngoài có ràng buộc dữ liệu nhưng demo của tôi chỉ mock. Tôi không dùng ý kiến chủ shop thay cho trải nghiệm khách và nhân viên.”

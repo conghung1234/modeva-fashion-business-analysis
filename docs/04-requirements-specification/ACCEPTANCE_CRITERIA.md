@@ -3,14 +3,14 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-SPEC-037 |
-| Phần / ngày | P04-05/06 / 2026-12-20 |
+| Phần / ngày | bước 04.05/06 / 2026-12-20 |
 | Trạng thái | Draft/Proposed; mô phỏng phục vụ học tập |
 | AC đã cấp | AC-001…AC-120; 120 tiêu chí cho 40/40 stories |
 | Implementation / Product Test Result | Not Started / Not Run |
 
-Nguồn chỉnh sửa: [web-core-stories.json](web-core-stories.json), sinh/kiểm bằng [story_pipeline.py](../../scripts/story_pipeline.py). Mỗi AC một ID duy nhất toàn dự án. Scenario UC là minh họa cục bộ, không tự thành AC khác hoặc cộng vào số AC ở đây. AC-001…060 thuộc P04-05; nhóm tiếp nối của P04-06 là061…120 khi đủ40 stories. AC mới tiếp sau ID cuối đã cấp, không reset từ001.
+Nguồn chỉnh sửa: [web-core-stories.json](web-core-stories.json), sinh/kiểm bằng [story_pipeline.py](../../scripts/story_pipeline.py). Mỗi AC một ID duy nhất toàn dự án. Scenario UC là minh họa cục bộ, không tự thành AC khác hoặc cộng vào số AC ở đây. AC-001…060 thuộc bước 04.05; nhóm tiếp nối của bước 04.06 là061…120 khi đủ40 stories. AC mới tiếp sau ID cuối đã cấp, không reset từ001.
 
-Đầu vào: [27 UC](use-cases/README.md), [SRS](SRS.md), [FRD](FRD.md), [quyền](ROLE_PERMISSION_MATRIX.md), [catalogue](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md). US-001…020 Customer/Guest, US-021…040 vận hành với role đúng matrix; chỉ FR core, không mở wishlist/review/NCC/cảnh báo/notification tự động hoặc workflow đổi size đầy đủ. Tiền/carrier mock, không giao dịch thật. AC-001…060 giữ nguyên từ P04-05; các ID tiếp theo nối liên tục.
+Đầu vào: [27 UC](use-cases/README.md), [SRS](SRS.md), [FRD](FRD.md), [quyền](ROLE_PERMISSION_MATRIX.md), [catalogue](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md). US-001…020 Customer/Guest, US-021…040 vận hành với role đúng matrix; chỉ FR core, không mở wishlist/review/NCC/cảnh báo/notification tự động hoặc workflow đổi size đầy đủ. Tiền/carrier mock, không giao dịch thật. AC-001…060 giữ nguyên từ bước 04.05; các ID tiếp theo nối liên tục.
 
 Given có điều kiện policy/authority/proof đã chốt là điều kiện cho ca tương lai, chưa xác nhận OQ đã đóng. Thiếu điều kiện thì chờ/từ chối, không tự chọn OTP/provider/TTL/hạn mức/phí/rounding/thời hạn hoặc SLA. Các ca dưới đây là acceptance dự thảo, không kết quả test, sign-off hoặc baseline. BRL canonical và nguồn UC/Rn liên kết tại từng story, không đổi nội dung AC. Screen/API/TC còn Planned.
 

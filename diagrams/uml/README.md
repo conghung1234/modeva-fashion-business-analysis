@@ -53,7 +53,7 @@ Mỗi oval tổng quan có thể gom các action con: ví dụ Warehouse đề x
 
 Nguồn bổ sung tổng quan là [use-case-overview.json](use-case-overview.json), các action được đối chiếu [permission matrix](../../docs/04-requirements-specification/ROLE_PERMISSION_MATRIX.md). Bản chi tiết vẫn từ use-cases.json. Renderer sinh6 file (hai bộ SVG/PNG/PlantUML), chạy --write/--check như dưới. Nét giao nhau trong vùng trống không là junction; không dùng «uses»/include/extend để sao chép hình thức hoặc nối các bước UI.
 
-Nguồn ký pháp: [OMG UML2.5.1](https://www.omg.org/spec/UML/2.5.1/About-UML), tra trong phiên P04-03; actor/use case/system boundary/association được dùng ở mức tài liệu phân tích. Đây không phải XMI, chứng nhận UML conformance hoặc mô hình thực thi.
+Nguồn ký pháp: [OMG UML2.5.1](https://www.omg.org/spec/UML/2.5.1/About-UML), tra trong phiên bước 04.03; actor/use case/system boundary/association được dùng ở mức tài liệu phân tích. Đây không phải XMI, chứng nhận UML conformance hoặc mô hình thực thi.
 
 Nguồn chỉnh sửa là [use-cases.json](../../docs/04-requirements-specification/use-cases.json); [render_use_cases.py](../../scripts/render_use_cases.py) sinh hai bộ PlantUML text, SVG và PNG từ cùng nguồn từng mức sơ đồ. Chạy `python -X utf8 scripts/render_use_cases.py --write` rồi `--check`. Render cần Pillow và font Segoe UI của Windows như tooling sơ đồ đã có; không chọn runtime/package version cho ứng dụng.
 
@@ -68,12 +68,12 @@ Nguồn chỉnh sửa là [use-cases.json](../../docs/04-requirements-specificat
 - [Review thay đổi theo mẫu](../../docs/project-control/REVIEW_UML_STYLES.md). Đây là ví dụ được yêu cầu riêng, chưa toàn Phase6; nội dung nghiệp vụ vẫn mô phỏng/Proposed.
 
 <a id="p06-03--tương-tác-web-core"></a>
-## P06-03 — Tương tác web core
+## bước 06.03 — Tương tác web core
 
-[Interaction Design và trace](../../docs/06-system-design/INTERACTION_DESIGN.md) có5 Sequence P06-03, mỗi hình đúng1 actor+2 Boundary+1 Control+1 Entity. [Activity checkout core](activities/checkout-core.svg) đã cập nhật P06-04 về đúng1 final ở System theo yêu cầu mới; [State xác nhận](confirmation-state.md) vẫn lát cắt5 cạnh nguồn8 state/12 cạnh. [Use Case focused](interaction-use-cases.svg) dùng6 UC có sẵn; bản tổng quan27 UC vẫn giữ.
+[Interaction Design và trace](../../docs/06-system-design/INTERACTION_DESIGN.md) có5 Sequence bước 06.03, mỗi hình đúng1 actor+2 Boundary+1 Control+1 Entity. [Activity checkout core](activities/checkout-core.svg) đã cập nhật bước 06.04 về đúng1 final ở System theo yêu cầu mới; [State xác nhận](confirmation-state.md) vẫn lát cắt5 cạnh nguồn8 state/12 cạnh. [Use Case focused](interaction-use-cases.svg) dùng6 UC có sẵn; bản tổng quan27 UC vẫn giữ.
 
-## P06-04 — Toàn bộ chức năng web core
+## bước 06.04 — Toàn bộ chức năng web core
 
 [27 cặp Activity–Sequence](functions/README.md) có bảng truy cập từng chức năng; gồm thanh toán UC-011/023/026, thống kê/báo cáo UC-024 và nhập hàng UC-020. Mỗi Activity đúng1 final trong System; mỗi Sequence đúng1 actor+4 đối tượng BCE. [10 Sequence chi tiết](sequences/README.md) giữ riêng cho login/cart/checkout/payment/confirmation/reservation/cancellation/returns/refunds/receiving. Tổng27 Sequence mức chức năng +10 chi tiết, không tính ví dụ lịch sử nhập cũ. Không đổi27 UC hoặc cấp quyền mới. Mọi dữ liệu/tình huống mô phỏng, chưa ứng dụng chạy.
 
-Nguồn JSON tại docs/06-system-design/interaction-model.json, interaction-support.json và activities/checkout-core.json; chạy scripts/interaction_pipeline.py và scripts/interaction_support.py với --write/--check. PNG/SVG vẽ trực tiếp từ nguồn, PlantUML/Draw.io là file chỉnh sửa/trao đổi, chưa tuyên bố engine hoặc ứng dụng thực thi. Payment mock không thêm lifeline thứ6; trust boundary/adapter được nêu trong Control và tài liệu. **Mô phỏng / Proposed, product tests Not Run**;5 Sequence vận hành còn lại và navigation thuộc P06-04 khi được giao.
+Nguồn JSON tại docs/06-system-design/interaction-model.json, interaction-support.json và activities/checkout-core.json; chạy scripts/interaction_pipeline.py và scripts/interaction_support.py với --write/--check. PNG/SVG vẽ trực tiếp từ nguồn, PlantUML/Draw.io là file chỉnh sửa/trao đổi, chưa tuyên bố engine hoặc ứng dụng thực thi. Payment mock không thêm lifeline thứ6; trust boundary/adapter được nêu trong Control và tài liệu. **Mô phỏng / Proposed, product tests Not Run**;5 Sequence vận hành còn lại và navigation thuộc bước 06.04 khi được giao.

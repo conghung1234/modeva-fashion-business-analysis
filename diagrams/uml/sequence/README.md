@@ -4,7 +4,7 @@
 |---|---|
 | Control ID | CTRL-UML-003 |
 | Trạng thái | Mô phỏng / Draft-Proposed; ví dụ phân tích theo yêu cầu mới |
-| Phạm vi | Một sơ đồ đọc lịch sử/chi tiết phiếu nhập; chưa toàn Phase6 hoặc UC vận hành P04-04 |
+| Phạm vi | Một sơ đồ đọc lịch sử/chi tiết phiếu nhập; chưa toàn Phase6 hoặc UC vận hành bước 04.04 |
 
 ![Sequence lịch sử nhập hàng](receipt-history.svg)
 

@@ -1,16 +1,16 @@
-# Rà soát P01-03 và đóng hồ sơ Phase 1
+# Rà soát bước 01.03 và đóng hồ sơ Phase 1
 
 | Thuộc tính | Giá trị |
 |---|---|
 | Review ID | CTRL-REVIEW-003 |
 | Version / ngày | 0.1 / 2026-12-19 |
 | Loại | Review nội bộ có AI hỗ trợ và kiểm tra file/số học bằng Python |
-| Phạm vi | Bảy đầu ra P01-03 và tính đầy đủ hồ sơ Phase 1 |
+| Phạm vi | Bảy đầu ra bước 01.03 và tính đầy đủ hồ sơ Phase 1 |
 | Giới hạn | Không phải review độc lập, phê duyệt khách hàng, xác nhận ngân sách/công suất hoặc go-live |
 
 ## Đầu vào và thay đổi
 
-Đã đọc prompt P01-03, hồ sơ/tiến độ Phase 1 và đầu vào trọng tâm Objectives, Business Case, Scope, Charter, RACI. Đầu phiên Git sạch, local/remote cùng `95ea860237043a13f7c5e6bd8fc4a2420278329a`. Thêm DOC-INIT-011…017, cập nhật ASM-P01…03 và DEC-018…022. Business Case lên 0.2 để nối WBS/Feasibility; giữ nguyên mô hình kinh tế core, không tự thay target BO hoặc headcount.
+Đã đọc prompt bước 01.03, hồ sơ/tiến độ Phase 1 và đầu vào trọng tâm Objectives, Business Case, Scope, Charter, RACI. Đầu phiên Git sạch, local/remote cùng `95ea860237043a13f7c5e6bd8fc4a2420278329a`. Thêm DOC-INIT-011…017, cập nhật ASM-bước 01…03 và DEC-018…022. Business Case lên 0.2 để nối WBS/Feasibility; giữ nguyên mô hình kinh tế core, không tự thay target BO hoặc headcount.
 
 ## Coverage 18 loại nội dung khởi tạo
 
@@ -49,7 +49,7 @@ Passed ở đây chỉ nghĩa tài liệu được tạo và kiểm tra đủ n�
 | Toàn bộ hồ sơ | Kiểm 17 Document ID duy nhất, metadata, file tồn tại, link nội bộ và UTF-8; rà nhãn nguồn/mô phỏng, core/full, owner + năm nhân viên và nguyên tắc gate |
 | Git | Nhóm A/B/C đã push và local/remote cùng SHA sau mỗi push; diff check không lỗi; kiểm mẫu credential phổ biến trước xuất bản |
 
-Không phát hiện lỗi nội dung cần giữ mở trong phạm vi P01-03 sau review. Các uncertainty có nhãn ở risk/assumptions là đầu vào cần kiểm chứng sau, không được coi là đã giải quyết chỉ vì Phase 1 review đủ.
+Không phát hiện lỗi nội dung cần giữ mở trong phạm vi bước 01.03 sau review. Các uncertainty có nhãn ở risk/assumptions là đầu vào cần kiểm chứng sau, không được coi là đã giải quyết chỉ vì Phase 1 review đủ.
 
 ## Điểm cần giải thích khi phỏng vấn
 
@@ -59,7 +59,7 @@ KPI có định nghĩa chứ chưa có actual. Cửa hàng phải ghi cả reque
 
 ## Kết luận và bàn giao phần kế
 
-**P01-03 hoàn thành đầu ra và review nội bộ; Phase 1 đủ 18 loại nội dung khởi tạo.** Có cơ sở đề xuất sang P02-01 khi người dùng yêu cầu. Không lập Elicitation Plan, câu hỏi phỏng vấn, transcript hoặc source ứng dụng trong lượt này. Phase 8 chưa thực hiện nên chưa đủ điều kiện lập trình.
+**bước 01.03 hoàn thành đầu ra và review nội bộ; Phase 1 đủ 18 loại nội dung khởi tạo.** Có cơ sở đề xuất sang bước 02.01 khi người dùng yêu cầu. Không lập Elicitation Plan, câu hỏi phỏng vấn, transcript hoặc source ứng dụng trong lượt này. Phase 8 chưa thực hiện nên chưa đủ điều kiện lập trình.
 
 Chưa xác minh công suất cá nhân, baseline kinh doanh, lịch ca/ủy quyền, môi trường dev sẵn sàng, quyền ảnh/deploy hoặc công cụ xuất. Các việc này được đặt đúng mốc trong Assumptions/Constraints/Risk, không chặn tài liệu khởi tạo hiện tại và không được ghi Passed ngoài phạm vi.
 

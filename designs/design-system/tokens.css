@@ -1,17 +1,17 @@
 /* Generated design tokens, not a running application. */
 :root {
-  --canvas: #F7F5F0;
+  --canvas: #FFFFFF;
   --surface: #FFFFFF;
-  --ink: #20221F;
-  --muted: #65685F;
-  --border: #DADCD4;
-  --border-strong: #787E72;
-  --sand: #EDE5D8;
-  --sand-ink: #5B4731;
-  --primary: #20221F;
-  --primary-hover: #383C34;
+  --ink: #101A30;
+  --muted: #526176;
+  --border: #DCE4EF;
+  --border-strong: #718198;
+  --sand: #EFF5FF;
+  --sand-ink: #1949C7;
+  --primary: #245EF3;
+  --primary-hover: #1949C7;
   --on-primary: #FFFFFF;
-  --focus: #245D8F;
+  --focus: #245EF3;
   --success: #1E6048;
   --success-bg: #E9F4EC;
   --warning: #765019;
@@ -31,12 +31,12 @@
   --space-48: 48px;
   --space-64: 64px;
   --space-96: 96px;
-  --radius-small: 2px;
-  --radius-control: 6px;
-  --radius-panel: 12px;
+  --radius-small: 8px;
+  --radius-control: 12px;
+  --radius-panel: 24px;
   --radius-pill: 999px;
   --font-body: "Be Vietnam Pro", Arial, sans-serif;
-  --font-display: "Lora", "Be Vietnam Pro", serif;
+  --font-display: "Be Vietnam Pro", Arial, sans-serif;
   --target: 44px;
   --duration: 160ms;
   --content-max: 1320px;

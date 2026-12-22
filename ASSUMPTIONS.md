@@ -15,17 +15,17 @@ Sổ gồm giả định quản lý thực thi, kinh doanh và lập kế hoạc
 
 ## Giả định kinh doanh dùng chung
 
-### Giới hạn fixture thiết kế P07-02…04
+### Giới hạn fixture thiết kế bước 07.02…04
 
 | ID | Giả định thiết kế | Trạng thái / cách kiểm |
 |---|---|---|
 | ASM-UI01 |2 mẫu/5 SKU tổ hợp, giá và bảng đo trong prototype đủ minh họa chọn hàng/tìm/lọc; không là catalogue60 mẫu/240 SKU baseline hoặc seed database | MÔ PHỎNG. Có size hết/không bán/unknown; kiểm fixture bằng Chrome. Chưa đo coverage dữ liệu production hoặc performance |
 | ASM-UI02 | Email/password, maxlength input, ngưỡng giá và form địa chỉ đầy đủ là concept phục vụ bố cục | Proposed, chưa chốt identity/password/address contract hoặc OQ. Cần auth library/policy/nguồn hành chính hợp lệ và server validation trước code; không tự chọn OTP/TTL hoặc auto-merge |
 | ASM-UI03 | Ảnh thời trang AI riêng và CSS panel layout phù hợp hướng nhận diện MODEVA | Có prompt/nguồn/nhãn và xem ảnh/screenshot thực; không ảnh hàng bán thật, không research/brand approval hoặc bản quyền độc quyền. Usability với người thật Not Run |
-| ASM-UI04 | Cart/fee/promo và3 order snapshots của P07-03 là các ca độc lập, giá lịch sử có thể khác catalogue hiện hành | MÔ PHỎNG:708k+25k=733k, mã cap50k→683k; A450k/B274k/COD350k không dữ liệu bán hàng/seed hoặc KPI thật. Phí25k/nhận0 chỉ riêng fixture, không policy được phê duyệt |
+| ASM-UI04 | Cart/fee/promo và3 order snapshots của bước 07.03 là các ca độc lập, giá lịch sử có thể khác catalogue hiện hành | MÔ PHỎNG:708k+25k=733k, mã cap50k→683k; A450k/B274k/COD350k không dữ liệu bán hàng/seed hoặc KPI thật. Phí25k/nhận0 chỉ riêng fixture, không policy được phê duyệt |
 | ASM-UI05 | UI có thể minh họa nguồn unknown/late capture/warehouse chưa nhận/refund pending và consent thay đổi mà chưa chạy backend | Chỉ design artifact có kiểm Chrome; chưa chứng minh transactions/races/proof/source/dedup/posting. C450k−Rf0−P100k=350k còn xét trong ca, không số chắc chắn được hoàn hoặc auto-release pending |
-| ASM-UI06 |20 customer/shared screen concept đủ điểm chạm20 customer stories trước chuyển thiết kế vận hành | Partial design coverage/không AC Passed;24 màn vận hành và staff-specific views chưa có. API P06-05/06/gate8 vẫn dependency, không coi HTML client role/allowlist là server guard |
-| ASM-UI07 | P07-04 dùng5 SKU và các ca kho độc lập: tra tồnQ12/R5/H2/I8, receiptQ0/I10 nhận9/8đạt1lỗi, return2 món, countT0/T1 | MÔ PHỎNG, không cộng các snapshot vào sổ thật/seed hoặc KPI. Bảng đo/quantity bounds/slug/code guard chỉ đề xuất UI, không source policy đã phê duyệt |
+| ASM-UI06 |20 customer/shared screen concept đủ điểm chạm20 customer stories trước chuyển thiết kế vận hành | Partial design coverage/không AC Passed;24 màn vận hành và staff-specific views chưa có. API bước 06.05/06/gate8 vẫn dependency, không coi HTML client role/allowlist là server guard |
+| ASM-UI07 | bước 07.04 dùng5 SKU và các ca kho độc lập: tra tồnQ12/R5/H2/I8, receiptQ0/I10 nhận9/8đạt1lỗi, return2 món, countT0/T1 | MÔ PHỎNG, không cộng các snapshot vào sổ thật/seed hoặc KPI. Bảng đo/quantity bounds/slug/code guard chỉ đề xuất UI, không source policy đã phê duyệt |
 | ASM-UI08 | Field projection theo6 review roles và C-condition scenarios giúp rà thiết kế trước API | Không authz/transaction hoặc reviewer proof thật; role picker là công cụ, toàn dữ liệuSIM công khai. Admin technical không default business, Guest không user grant; scope/reviewer phải kiểm lại ở server |
 | ASM-UI09 |4 staff accounts mẫu/3 người gồm owner2 account đủ minh họa grant/reviewer | Không đổi owner+5 headcount. Account mới chỉ đề xuất locked/no proof/no grant; chưa provisioning/phiên/thu hồi. Hai account owner chung personKey không reviewer độc lập |
 
@@ -48,20 +48,20 @@ Ngày lập: 2026-12-19. Nguồn tất cả ASM-B là mô hình do người so�
 | ASM-B13 | Mô hình lợi ích cơ sở đạt target sau 3 tháng làm quen; 12 giao dịch tránh hủy đều hoàn tất và không thay thế giao dịch khác | Giả định mạnh, cần sensitivity. Tiền hàng phục hồi không tự đồng nghĩa tiền về hoặc lợi nhuận; giờ công tiết kiệm chưa đồng nghĩa cắt chi phí. |
 | ASM-B14 | 300 đơn demo trong 6 tháng là bộ mẫu tình huống, không phải toàn bộ hoạt động 400 yêu cầu/tháng | Bảo đảm đủ tình huống, không dùng bộ demo để suy ra baseline kinh doanh hoặc chứng minh BO đạt. |
 | ASM-B15 | Năm nhân viên gồm một quản lý, hai bán hàng/tư vấn, một kho, một xử lý đơn; chủ shop kiêm đầu mối quản trị tài khoản | Phân bổ vừa đủ để phân tích điểm bàn giao mà không tăng headcount. Không phải danh sách nhân sự hoặc lịch ca thật; phải hỏi cách thay ca và kiêm nhiệm khi elicitation. |
-| ASM-B16 | Điểm power/interest, lợi ích, lo ngại và thời lượng tương tác ở P01-02 là đánh giá đề xuất | Chưa có người thật chấm điểm hoặc tham gia. Cần rà lại sau elicitation, khi thay đổi scope hoặc từ mock sang tích hợp thật. |
+| ASM-B16 | Điểm power/interest, lợi ích, lo ngại và thời lượng tương tác ở bước 01.02 là đánh giá đề xuất | Chưa có người thật chấm điểm hoặc tham gia. Cần rà lại sau elicitation, khi thay đổi scope hoặc từ mock sang tích hợp thật. |
 | ASM-B17 | Vai trò xử lý đơn dự kiến dùng tập quyền giới hạn trên Sales Staff; chưa thêm application role mới | Vai trò nghiệp vụ không đồng nghĩa role ứng dụng. Phase 4 phải xác định permission đủ hẹp, không cấp quyền duyệt hoàn tiền cho mọi Sales Staff. |
 
-## Giả định lập kế hoạch P01-03
+## Giả định lập kế hoạch bước 01.03
 
 | ID | Giả định | Căn cứ / cách xác minh và xử lý khi sai |
 |---|---|---|
-| ASM-P01 | Một người học/làm với AI hỗ trợ, kịch bản 20 giờ công hữu ích/tuần | Chưa phải cam kết cá nhân; dùng sensitivity 10/20/30 giờ. Rebase khi biết công suất và remaining effort, không coi 76 lượt là 76 ngày. |
-| ASM-P02 | WBS toàn scope 976–1.580 giờ trước dự phòng, thêm 20% một lần | Ước lượng theo khối lượng đầu ra; không actual hoặc báo giá. Gồm công kiểm tra, học công cụ và quản lý trong từng gói; refine sau baseline/gate. |
-| ASM-P03 | Có thể đo baseline bốn tuần trước pilot thật và giữ log tiếp nhận/sự kiện độc lập | Chưa có cửa hàng/pilot thật; nếu thiếu sổ tiếp nhận hoặc mốc sự kiện độc lập, KPI tương ứng chưa đo được, không tự dùng 0 hoặc dữ liệu demo làm baseline. |
+| ASM-bước 01 | Một người học/làm với AI hỗ trợ, kịch bản 20 giờ công hữu ích/tuần | Chưa phải cam kết cá nhân; dùng sensitivity 10/20/30 giờ. Rebase khi biết công suất và remaining effort, không coi 76 lượt là 76 ngày. |
+| ASM-bước 02 | WBS toàn scope 976–1.580 giờ trước dự phòng, thêm 20% một lần | Ước lượng theo khối lượng đầu ra; không actual hoặc báo giá. Gồm công kiểm tra, học công cụ và quản lý trong từng gói; refine sau baseline/gate. |
+| ASM-bước 03 | Có thể đo baseline bốn tuần trước pilot thật và giữ log tiếp nhận/sự kiện độc lập | Chưa có cửa hàng/pilot thật; nếu thiếu sổ tiếp nhận hoặc mốc sự kiện độc lập, KPI tương ứng chưa đo được, không tự dùng 0 hoặc dữ liệu demo làm baseline. |
 
-## Quyết định mô phỏng cho contract P06-05
+## Quyết định mô phỏng cho contract bước 06.05
 
-Các ASM-UI về bounds/identity chưa chốt ở snapshot P07 nay có [SIM-FND-1](docs/06-system-design/FOUNDATION_DECISIONS.md) cho phần foundation. Không đổi nguồn/ASM kinh doanh thành actual hoặc đóng toàn bộ24OQ.
+Các ASM-UI về bounds/identity chưa chốt ở snapshot bước 07 nay có [SIM-FND-1](docs/06-system-design/FOUNDATION_DECISIONS.md) cho phần foundation. Không đổi nguồn/ASM kinh doanh thành actual hoặc đóng toàn bộ24OQ.
 
 | ID | Lựa chọn cho demo | Căn cứ / giới hạn |
 |---|---|---|
@@ -69,7 +69,7 @@ Các ASM-UI về bounds/identity chưa chốt ở snapshot P07 nay có [SIM-FND-
 | ASM-FND-02 | Một shop dùng fence và audit index có sẵn để throttle bền vững; phân trang20/max50; qty/input bounds theoSIM-FND-1 | Không thêm Redis/collection hoặc cam kết performance; NFR010/011 vẫn cần targets phù hợp và đo sauimplementation |
 | ASM-FND-03 | C-authority từ grant/policy có nguồn; Kho chỉ ordinaryreceipt/approved adjustment, Admintechnical không mặc định nghiệp vụ | 6role/kiêm nhiệm giữ nguyên; bodyauthorityRef/owner2account không reviewer proof; bootstrap phải ghi đúng người/nguồn trong thế giới mô phỏng |
 
-## Quyết định mô phỏng cho contract P06-06
+## Quyết định mô phỏng cho contract bước 06.06
 
 [SIM-COM-1](docs/06-system-design/COMMERCE_DECISIONS.md) là overlay có version để implement demo; không đổi dữ liệu elicitation thành khảo sát thật hoặc tự đóng24OQ. Các ASM-UI/ASM-FND trước là snapshot, targets nay được định nghĩa ở mức thiết kế nhưng chưa đo.
 
@@ -80,7 +80,7 @@ Các ASM-UI về bounds/identity chưa chốt ở snapshot P07 nay có [SIM-FND-
 | ASM-COM-03 | Refund maker/checker khác người; Sales chỉ assigned/delegated, Admin không businessC mặc định; Guest context/proof riêng | Đây là contract authority; bootstrap và kiểm server sau, owner hai account không tự độc lập |
 | ASM-COM-04 | Dataset240SKU/300orders/50profiles/5staff;10clients/1000requests; p95 read800/checkout1500/report2000ms; RPO24h/RTO60phút/7dailycopies | SIM-COM-12 quy định tài nguyên/cửa sổ/cách đo; không SLA đã đạt; load/backup/restore Not Run |
 
-## Baseline nội bộ mô phỏng khi review lại P08-01
+## Baseline nội bộ mô phỏng khi review lại bước 08.01
 
 | ID | Quyết định | Giới hạn |
 |---|---|---|
@@ -88,16 +88,16 @@ Các ASM-UI về bounds/identity chưa chốt ở snapshot P07 nay có [SIM-FND-
 | ASM-GATE-02 | Read DTO cho đối soát/refund-request dùng dữ liệu/fields đã có; BRL039 giữ một intent/source/link/assignment | Không thêm role/headcount/collection/field, không thực hiện giao dịch hoặc query DB trong review |
 | ASM-GATE-03 | Gate Ready cho portfolio theo core, prerequisites runtime/version/bootstrap/secret và tests chạy đúng phần triển khai | Chưa app/deploy; giữ MongoDB theo người dùng thay PostgreSQL/Prisma của template cũ; không SLA/benefit/adoption thật |
 
-## Thực thi nền tảng P09-01
+## Thực thi nền tảng bước 09.01
 
 | ID | Quyết định / điều kiện | Bằng chứng / giới hạn |
 |---|---|---|
 | ASM-DEV-01 | Local Node24.24.0/pnpm11.25.0, MongoDB8.0.40 Docker replica set; Next16.5.3/React19.3.1/TypeScript6.0.3 | Runtime/peer/build/tests thực, không claim Vercel/Atlas/Node khác đã chạy; không PostgreSQL/Prisma |
-| ASM-DEV-02 | Seed tối thiểu2categories/2products/6SKUs, simulated, không credentials/stock/đơn giả | Đây là fixture nền tảng, không60mẫu/240SKU/300đơn hoặc baseline kinh doanh; ảnhAI có nguồn P07 |
+| ASM-DEV-02 | Seed tối thiểu2categories/2products/6SKUs, simulated, không credentials/stock/đơn giả | Đây là fixture nền tảng, không60mẫu/240SKU/300đơn hoặc baseline kinh doanh; ảnhAI có nguồn bước 07 |
 | ASM-DEV-03 | Schema/index24collections biên dịch từ model; migration receipt trong policies/storeConfig, không thêm collection | BSON/unique/Q≥R đã kiểm; mọiFK/business invariant/authz/immutable handler và full backup/restore vẫn cần phần sau |
 | ASM-DEV-04 | Hai technical health endpoints và SSR catalogue preview để kiểm nền tảng, business contract112API vẫn giữ Planned/NotStarted | Không nhận4browser cases thành UAT/120AC Passed; auth/POS/payment/reporting chưa triển khai |
 
-## Thực thi tài khoản P09-02
+## Thực thi tài khoản bước 09.02
 
 | ID | Quyết định / điều kiện | Bằng chứng / giới hạn |
 |---|---|---|

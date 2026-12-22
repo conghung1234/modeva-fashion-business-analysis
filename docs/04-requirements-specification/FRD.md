@@ -4,7 +4,7 @@
 |---|---|
 | Document ID | DOC-SPEC-005 |
 | Version / ngày | 0.1 / 2026-12-20 |
-| Phần | P04-02 |
+| Phần | bước 04.02 |
 | Trạng thái | Draft/Proposed, mô phỏng phục vụ học tập; chưa baseline/phê duyệt/triển khai |
 
 ## Phương pháp, nguồn và giới hạn
@@ -15,7 +15,7 @@ Các actor dưới đây là người/tác nhân tham gia, **không là grant to
 
 Mỗi FR có input/precondition, luồng phân tích, output, ngoại lệ và tiêu chí positive/negative/boundary để thiết kế test sau này; **chưa cấp UC/US/AC/TC hoặc chạy test**. Dữ liệu C/R/U/D là hiệu ứng nghiệp vụ qua handler có kiểm soát, không cấp quyền SQL/sửa field tự do. C có thể ghi một intent/event/snapshot khi ca cần lưu, không buộc mọi lần xem tạo DB row. U thay đổi hiện hành qua đúng action/version, không đè lịch sử; D chỉ loại bỏ phần chưa giao dịch theo policy, không xóa lịch sử tiền/kho/đơn.
 
-Data Dictionary/CRUD/permission chi tiết thuộc cùng P04-02, được bàn giao theo nhóm; đây là tên khái niệm logic, chưa physical table/API/schema enum. Toàn bộ41 FR gồm core31/after-core9/conditional1 vẫn giữ; source Status/24 OQ không tự thay bởi việc viết chi tiết. Mọi kiểm sản phẩm/UI/API/DB/UAT Not Run.
+Data Dictionary/CRUD/permission chi tiết thuộc cùng bước 04.02, được bàn giao theo nhóm; đây là tên khái niệm logic, chưa physical table/API/schema enum. Toàn bộ41 FR gồm core31/after-core9/conditional1 vẫn giữ; source Status/24 OQ không tự thay bởi việc viết chi tiết. Mọi kiểm sản phẩm/UI/API/DB/UAT Not Run.
 
 ## Danh mục chức năng
 
@@ -1545,10 +1545,10 @@ Từng luồng chịu NFR-001…015 phù hợp trong SRS, nhất là quyền ser
 
 Giữ8 state đơn gốc và snapshot, tác vụ/money/stock/carrier riêng; không tự chốt TTL/fees/permission/eligibility/refund/window/rounding/cut-off/quota restoration. Hủy trước giao khác sau giao/bất định, nhả R khác nhận/kiểm H→Q, source thành công/ghi nội bộ chưa rõ phải reconcile gốc. Điều kiện chưa rõ không tự dùng default cho thao tác nhạy cảm.
 
-Full scope và conditional được đặc tả dù chưa MVP, workaround không thay chức năng yêu cầu. SRS/FRD hoàn thành đầu ra Draft/Proposed không là baseline/gate8 hoặc triển khai; BRL/UC/US/AC/TC/RTM/API/ERD chi tiết còn Planned đúng phần, chưa P04-03/code.
+Full scope và conditional được đặc tả dù chưa MVP, workaround không thay chức năng yêu cầu. SRS/FRD hoàn thành đầu ra Draft/Proposed không là baseline/gate8 hoặc triển khai; BRL/UC/US/AC/TC/RTM/API/ERD chi tiết còn Planned đúng phần, chưa bước 04.03/code.
 
-## Refinement P05-04 — nguồn hiện có và điểm bàn giao
+## Refinement bước 05.04 — nguồn hiện có và điểm bàn giao
 
-Các đoạn Planned/chưa thực hiện trong phạm vi P04-01/02 phía trên là **snapshot khi lập tài liệu**, không phủ nhận những phần được bổ sung sau đó. Đã có [catalogue BRL](BUSINESS_RULES_CATALOGUE.md), [27 UC](use-cases/README.md), [stories/AC](user-stories/README.md), [RTM/Excel](RTM.md) và [refinement/reporting Phase5](../05-business-rules/REPORTING_METRICS.md).
+Các đoạn Planned/chưa thực hiện trong phạm vi bước 04.01/02 phía trên là **snapshot khi lập tài liệu**, không phủ nhận những phần được bổ sung sau đó. Đã có [catalogue BRL](BUSINESS_RULES_CATALOGUE.md), [27 UC](use-cases/README.md), [stories/AC](user-stories/README.md), [RTM/Excel](RTM.md) và [refinement/reporting Phase5](../05-business-rules/REPORTING_METRICS.md).
 
-[Business Rules Review P05-04](../05-business-rules/BUSINESS_RULES_REVIEW.md) đối chiếu các tầng và ghi cách xử lý gap/policy còn mở. Định nghĩa số là Proposed có grain/kỳ/as-of/coverage, không tự chọn Delivered thành doanh thu hoặc đổi requirement/release. Đây là snapshot đầu vào thiết kế P05-04. Hiện đã có [SIM-FND-1](../06-system-design/FOUNDATION_DECISIONS.md), [SIM-COM-1](../06-system-design/COMMERCE_DECISIONS.md), [OpenAPI](../06-system-design/api/openapi.yaml) và [gate review hiện hành](REQUIREMENTS_REVIEW.md). Quyết định mới chốt demo recognition/targets có version, không hồi tính fixture lịch sử; trạng thái triển khai/gate theo báo cáo mới. Không coi tài liệu hay fixture là sản phẩm đã chạy.
+[Business Rules Review bước 05.04](../05-business-rules/BUSINESS_RULES_REVIEW.md) đối chiếu các tầng và ghi cách xử lý gap/policy còn mở. Định nghĩa số là Proposed có grain/kỳ/as-of/coverage, không tự chọn Delivered thành doanh thu hoặc đổi requirement/release. Đây là snapshot đầu vào thiết kế bước 05.04. Hiện đã có [SIM-FND-1](../06-system-design/FOUNDATION_DECISIONS.md), [SIM-COM-1](../06-system-design/COMMERCE_DECISIONS.md), [OpenAPI](../06-system-design/api/openapi.yaml) và [gate review hiện hành](REQUIREMENTS_REVIEW.md). Quyết định mới chốt demo recognition/targets có version, không hồi tính fixture lịch sử; trạng thái triển khai/gate theo báo cáo mới. Không coi tài liệu hay fixture là sản phẩm đã chạy.

@@ -3,7 +3,7 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-SPEC-107 |
-| Phần / trạng thái | P07-01 / Design assets / Draft-Proposed |
+| Phần / trạng thái | bước 07.01 / Design assets / Draft-Proposed |
 
 ## Nguồn được dùng
 

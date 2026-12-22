@@ -3,7 +3,7 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-SPEC-094 |
-| Phần / phiên bản | P05-03 / 0.1 |
+| Phần / phiên bản | bước 05.03 / 0.1 |
 | Trạng thái | Draft/Proposed; mọi yêu cầu/hàng/số tiền/tình huống đều mô phỏng |
 | Scope | FR-020/022 core; FR-021 workflow đổi đầy đủ giữ ngoài core |
 

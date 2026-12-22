@@ -22,7 +22,7 @@ const stock = inventory || process.env.MODEVA_VALIDATION_PART === "P09-04";
 const catalogue = stock || process.env.MODEVA_VALIDATION_PART === "P09-03";
 const accounts = catalogue || process.env.MODEVA_VALIDATION_PART === "P09-02";
 const part = aftersales ? "P09-16" : cancellations ? "P09-15" : completion ? "P09-14" : cod ? "P09-13" : disputes ? "P09-12" : delivery ? "P09-11" : fulfillment ? "P09-10" : orders ? "P09-09" : payments ? "P09-08" : checkout ? "P09-07" : cart ? "P09-06" : inventory ? "P09-05" : stock ? "P09-04" : catalogue ? "P09-03" : accounts ? "P09-02" : "P09-01";
-const evidenceFolder = `docs/09-development/evidence/${part.toLowerCase()}`;
+const evidenceFolder = aftersales ? "docs/09-development/evidence/brand-refresh" : `docs/09-development/evidence/${part.toLowerCase()}`;
 const evidencePath = path.join(root, evidenceFolder, "validation.json");
 if (aftersales) process.env.MODEVA_CANCELLATION_EVIDENCE = `${evidenceFolder}/cancellations`;
 if (cancellations) process.env.MODEVA_COMPLETION_EVIDENCE = `${evidenceFolder}/completion`;

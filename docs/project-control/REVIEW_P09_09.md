@@ -1,4 +1,4 @@
-# Review P09-09 — Tiếp nhận/phân công và xác nhận–xử lý đơn
+# Review bước 09.09 — Tiếp nhận/phân công và xác nhận–xử lý đơn
 
 | Thuộc tính | Giá trị |
 |---|---|
@@ -11,4 +11,4 @@ A b1814ea backend50unit/146Mongo/build đã kiểm/push. B 2bcd05f UI/HTTP/recov
 
 Mongo24ca mới kiểm scope/link/receiver/identity drift/no-role-union/explicit delegation, state legality/versions/races/replay/current revocation, audit rollback, uncertain ACK original references, money/stock/consent/coupon/T01 coverage, immutable master snapshot và no GET release. Browser12ca mới kiểm strict HTTP/6roles/DTO/cursor, link handoff/revocation, race/online unknown→known posting, actual UI COD T01/T02, request/response loss qua reload, storage disabled và responsive320/390/768/1440. Đã rà ảnh mobile/desktop ổn định, không dùng loading snapshot. Docker local phải khởi động lại sau app restart; các ca đầu bị chặn trước test setup không được ghi Passed. Sau DB healthy, target suite12/12 và full regression đều qua; chỉ DBtest generated có ownership được dùng/dọn.
 
-Chưa social/POS conversion, physical pack/handoff/ship/delivery/complete, cancel/returns/refunds/COD settlement/report/fullUAT/load/restore/deploy. Không coi112API/120AC/316ảnh thiết kế là triển khai hoàn chỉnh. Giữ toàn bộ snapshots trước. P09-10 đề xuất soạn/đóng gói và bàn giao hàng có nguồn, chỉ làm khi được giao; ID tiếp DOC-SPEC-185/DEC-133/CTRL-REVIEW-049.
+Chưa social/POS conversion, physical pack/handoff/ship/delivery/complete, cancel/returns/refunds/COD settlement/report/fullUAT/load/restore/deploy. Không coi112API/120AC/316ảnh thiết kế là triển khai hoàn chỉnh. Giữ toàn bộ snapshots trước. bước 09.10 đề xuất soạn/đóng gói và bàn giao hàng có nguồn, chỉ làm khi được giao; ID tiếp DOC-SPEC-185/DEC-133/CTRL-REVIEW-049.

@@ -3,10 +3,10 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-SPEC-171 |
-| Phần | P09-03 / MÔ PHỎNG |
+| Phần | bước 09.03 / MÔ PHỎNG |
 | Cơ sở | SIM-FND-1, US-021/005/006/007, API-008…025/047…051 |
 
-Người dùng giao tiếp P09-03 sau P09-02. Không tìm thấy prompt con nguyên bản; phạm vi được xác lập từ master prompt, backlog và contract đã có, không nhận là khôi phục nguyên văn bộ chia cũ.
+Người dùng giao tiếp bước 09.03 sau bước 09.02. Không tìm thấy prompt con nguyên bản; phạm vi được xác lập từ master prompt, backlog và contract đã có, không nhận là khôi phục nguyên văn bộ chia cũ.
 
 Giữ Next.js/TypeScript/Node.js/MongoDB, không đổi dependency hoặc migration0001. Đã đọc tài liệu Next cài tại node_modules/next/dist/docs/app trước khi code. Server Components đọc DB; Client Components xử lý form và chọn SKU. Dữ liệu tiền dùng BSON Long và chuỗi VNĐ; không float.
 
@@ -30,4 +30,4 @@ Availability chỉ in_stock/out_of_stock/unknown; thiếu balance hoặc coverag
 
 Nội dung shipping/returns/contact/about được append thành immutable storefront policy revision, bindingVersion từ storeConfig, current policy.edit_publication, không thay đổi identity authority hoặc rule engine. Public chỉ đọc bản đang được storeConfig bind; thiếu bản trả404. API-012/048/049 và các trang /thong-tin đã nối DB.
 
-P09-03 không triển khai workflow nhận/duyệt đề xuất catalogue mới, full collections/media FR-033, kho nhập/kiểm nhận, giỏ/đơn/tiền/POS/báo cáo/deploy. Kho có thể lưu đề xuất và tra own operation; Manager hiện ghi master bằng quy trình thủ công theo nguồn, chưa có hàng đợi xét đề xuất riêng. Đầu ra ảnh và số đo minh họa cần ghi đúng nguồn mô phỏng. Phase10 dữ liệu đầy đủ và full UAT vẫn chưa hoàn thành.
+bước 09.03 không triển khai workflow nhận/duyệt đề xuất catalogue mới, full collections/media FR-033, kho nhập/kiểm nhận, giỏ/đơn/tiền/POS/báo cáo/deploy. Kho có thể lưu đề xuất và tra own operation; Manager hiện ghi master bằng quy trình thủ công theo nguồn, chưa có hàng đợi xét đề xuất riêng. Đầu ra ảnh và số đo minh họa cần ghi đúng nguồn mô phỏng. Phase10 dữ liệu đầy đủ và full UAT vẫn chưa hoàn thành.

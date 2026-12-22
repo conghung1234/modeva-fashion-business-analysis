@@ -4,7 +4,7 @@
 |---|---|
 | Document ID | DOC-ELIC-007 |
 | Version / ngày | 0.1 / 2026-12-19 |
-| Phần | P02-04 |
+| Phần | bước 02.04 |
 | Trạng thái | Phân tích dữ liệu tổng hợp, không khảo sát người thật hoặc kiểm chứng KPI |
 | Revision | 0.1: sinh từ CSV bằng pipeline v1, seed 20261219 |
 
@@ -166,4 +166,4 @@ Mẫu số được hỏi: **25**; phần không áp dụng = 47/72, không tín
 
 Mẫu nhỏ, quota nhân tạo, trọng số có chủ ý, case tham chiếu gồm chưa mua thành công và có hồi tưởng/missing. Không có phân bố dân số, response rate, confidence interval, p-value hoặc quan hệ nhân quả. Dữ liệu không dùng để xác minh ASM về 400 yêu cầu, 4%/8% lỗi, 12 phút hay lợi ích tài chính; không đánh dấu BO đã đạt. Nhóm có điều kiện có thể rất ít dòng nên luôn đọc N trước tỷ lệ.
 
-P02-05 sẽ dùng các chủ đề và giới hạn như một nguồn mô phỏng để phân loại catalogue có giá trị/lý do, không chỉ đếm phiếu cao nhất. P02-04 không tự làm MoSCoW cuối, BR/FR baseline hoặc kiểm thử phần mềm. Actual KPI kinh doanh vẫn Chưa đo; test/build/UAT/pilot sản phẩm Not Run.
+bước 02.05 sẽ dùng các chủ đề và giới hạn như một nguồn mô phỏng để phân loại catalogue có giá trị/lý do, không chỉ đếm phiếu cao nhất. bước 02.04 không tự làm MoSCoW cuối, BR/FR baseline hoặc kiểm thử phần mềm. Actual KPI kinh doanh vẫn Chưa đo; test/build/UAT/pilot sản phẩm Not Run.

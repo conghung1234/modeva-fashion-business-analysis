@@ -3,11 +3,11 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-SPEC-104 |
-| Phần / trạng thái | P07-01 / Draft-Proposed / MÔ PHỎNG phục vụ học tập |
+| Phần / trạng thái | bước 07.01 / Draft-Proposed / MÔ PHỎNG phục vụ học tập |
 
-Mục tiêu: storefront thời trang thoáng/dễ mua và khu vận hành rõ việc, dùng cho portfolio Developer Intern +BA Intern. Kế thừa [27 chức năng](../../diagrams/uml/functions/README.md), [navigation P06-04](../06-system-design/NAVIGATION_DESIGN.md), [44 Screen ID Proposed](SCREEN_REGISTER.md) và [Design System](../../designs/design-system/DESIGN_SYSTEM.md). Đây là nền tảng P07-01. [P07-02](CUSTOMER_DISCOVERY.md) thêm6 và [P07-03](CUSTOMER_PURCHASE.md) thêm14 và [P07-04](ADMIN_DATA.md) thêm10 low/high-fidelity screens Draft; [P07-05](ADMIN_OPERATIONS.md) thêm14 view và3 staff refinements; tổng44/44 Screen IDs có design, chưa ứng dụng.
+Mục tiêu: storefront thời trang thoáng/dễ mua và khu vận hành rõ việc, dùng cho portfolio Developer Intern +BA Intern. Kế thừa [27 chức năng](../../diagrams/uml/functions/README.md), [navigation bước 06.04](../06-system-design/NAVIGATION_DESIGN.md), [44 Screen ID Proposed](SCREEN_REGISTER.md) và [Design System](../../designs/design-system/DESIGN_SYSTEM.md). Đây là nền tảng bước 07.01. [bước 07.02](CUSTOMER_DISCOVERY.md) thêm6 và [bước 07.03](CUSTOMER_PURCHASE.md) thêm14 và [bước 07.04](ADMIN_DATA.md) thêm10 low/high-fidelity screens Draft; [bước 07.05](ADMIN_OPERATIONS.md) thêm14 view và3 staff refinements; tổng44/44 Screen IDs có design, chưa ứng dụng.
 
-Theo yêu cầu ưu tiên sớm tới UI/UX, thực hiện concept/Draft trước khi API contracts P06-05/06 hoàn thành; các API vẫn Planned và là dependency cần bổ sung trước gate8/code. Không gọi prerequisite gốc hoặc toàn Phase6 đã đạt. Không tự lấp policy bằng nội dung UI.
+Theo yêu cầu ưu tiên sớm tới UI/UX, thực hiện concept/Draft trước khi API contracts bước 06.05/06 hoàn thành; các API vẫn Planned và là dependency cần bổ sung trước gate8/code. Không gọi prerequisite gốc hoặc toàn Phase6 đã đạt. Không tự lấp policy bằng nội dung UI.
 
 ## Cơ sở, mục tiêu trải nghiệm và giả thuyết
 
@@ -63,7 +63,7 @@ Ngôn ngữ khách: “Còn hàng / Hết size / Đang xác minh”, “Tổng d
 | Screen Flow:6 đường tác vụ mẫu | [SVG](../../diagrams/navigation/ui-screen-flow.svg) · [PNG](../../diagrams/navigation/ui-screen-flow.png) · [Mermaid](../../diagrams/navigation/ui-screen-flow.mmd) |
 | Navigation/proof/quyền tới Screen ID | [SVG](../../diagrams/navigation/ui-navigation-flow.svg) · [PNG](../../diagrams/navigation/ui-navigation-flow.png) · [Mermaid](../../diagrams/navigation/ui-navigation-flow.mmd) |
 
-P06-04 views giữ nguyên; các view P07-01 là refinement thêm Screen ID, không thay Use Case/Activity/Sequence hoặc coi Screen Flow là state machine. Mũi tên là có thể mở khi đúng ngữ cảnh/quyền, không tự chạy hành động nghiệp vụ ở màn sau. COD/unknown dùng SCR-007 để tra intent; online có nghĩa vụ đủ điều kiện tới SCR-006. Không biết Order ID không được tạo ID/đơn giả để có trang kết quả.
+bước 06.04 views giữ nguyên; các view bước 07.01 là refinement thêm Screen ID, không thay Use Case/Activity/Sequence hoặc coi Screen Flow là state machine. Mũi tên là có thể mở khi đúng ngữ cảnh/quyền, không tự chạy hành động nghiệp vụ ở màn sau. COD/unknown dùng SCR-007 để tra intent; online có nghĩa vụ đủ điều kiện tới SCR-006. Không biết Order ID không được tạo ID/đơn giả để có trang kết quả.
 
 ## Quy tắc thiết kế cần giữ
 
@@ -73,6 +73,6 @@ Không dùng dark pattern ép đăng ký, tick consent sẵn, đếm ngược TT
 
 ## Kiểm thiết kế và bàn giao
 
-Gallery là mẫu thành phần có Chrome/contrast/glyph/keyboard evidence riêng, không usability test trên44 Screen IDs. P07-02/03 có20 màn phía khách/shared, P07-04 thêm10 màn [dữ liệu/kho/quyền](ADMIN_DATA.md): wireframe/mockup, Screen Specification và partial trace cho60 customer AC; P07-05 bổ sung14 màn và3staff views, hợp120AC có điểm thiết kế/giới hạn tại [UI Review](UI_REVIEW.md); xem [discovery](CUSTOMER_DISCOVERY.md), [purchase](CUSTOMER_PURCHASE.md) và [function coverage](CUSTOMER_FUNCTION_COVERAGE.md) để đọc lý do/giới hạn, không AC Passed. Full wishlist/collections/media theo phạm vi đã hoãn phải giữ Planned, không bật bằng cách vẽ nút giả. API contracts quay lại hoàn thành trước requirement/code gate.
+Gallery là mẫu thành phần có Chrome/contrast/glyph/keyboard evidence riêng, không usability test trên44 Screen IDs. bước 07.02/03 có20 màn phía khách/shared, bước 07.04 thêm10 màn [dữ liệu/kho/quyền](ADMIN_DATA.md): wireframe/mockup, Screen Specification và partial trace cho60 customer AC; bước 07.05 bổ sung14 màn và3staff views, hợp120AC có điểm thiết kế/giới hạn tại [UI Review](UI_REVIEW.md); xem [discovery](CUSTOMER_DISCOVERY.md), [purchase](CUSTOMER_PURCHASE.md) và [function coverage](CUSTOMER_FUNCTION_COVERAGE.md) để đọc lý do/giới hạn, không AC Passed. Full wishlist/collections/media theo phạm vi đã hoãn phải giữ Planned, không bật bằng cách vẽ nút giả. API contracts quay lại hoàn thành trước requirement/code gate.
 
 24 OQ và15 nhánh RTM thiếu BRL trực tiếp/11 FR vẫn mở, quantitative NFR010/011 Blocked. Chưa chọn provider/OTP/TTL/fees/window/reviewer/timezone/cut-off hoặc ký baseline. Product/UI–API–MongoDB/UX với người dùng thật/UAT/gate8/deploy Not Run. [Nguồn ux-model.json](ux-model.json), [pipeline](../../scripts/ux_foundation_pipeline.py); sửa nguồn rồi `--write`/`--check`, không sửa riêng view sinh.

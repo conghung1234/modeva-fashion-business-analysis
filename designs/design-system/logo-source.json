@@ -1,10 +1,7 @@
 {
-  "version": "0.1",
-  "creator": "Original MODEVA project vector composition, authored with AI assistance",
-  "status": "Draft-Proposed",
-  "mark": {"viewbox": [0, 0, 80, 80], "strokes": [[[10, 64], [10, 16], [40, 46], [70, 16], [70, 64]], [[40, 46], [40, 66]]], "stroke_width": 4},
-  "wordmark": {"text": "MODEVA", "font_file": "assets/fonts/Lora-Variable.ttf", "weight": 500, "tracking_units": 105, "font_size": 58},
-  "clear_space_mark_units": 20,
-  "minimum_display_px": {"mark": 24, "lockup": 144},
-  "variants": ["ink", "reverse"]
+  "version": "1.0",
+  "source": "../brand/logo-selected.png",
+  "creator": "User-selected MODEVA identity",
+  "application": "../../public/brand/modeva-logo.png",
+  "derivatives": "Native SVG M mark and lockup for favicon and design gallery; original PNG remains the application lockup."
 }

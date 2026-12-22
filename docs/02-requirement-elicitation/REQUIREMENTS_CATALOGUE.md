@@ -4,7 +4,7 @@
 |---|---|
 | Document ID | DOC-ELIC-011 |
 | Version / ngày | 0.2 / 2026-12-20 |
-| Phần | P02-05, chuẩn hóa sau P04-01 |
+| Phần | bước 02.05, chuẩn hóa sau bước 04.01 |
 | Trạng thái | Catalogue elicitation Proposed/Needs clarification; chưa baseline, phê duyệt hoặc triển khai |
 | Revision | 0.1: hợp nhất nguồn;0.2: chuẩn hóa ID/trace, bổ sung cách rà10 BR theo chi tiết Phase3, giữ80 ID/19 trường/priority/status/scope |
 
@@ -22,7 +22,7 @@ Parent Requirements là quan hệ phân rã/đóng góp, không tính như tính
 
 Các trường CSV: Requirement_ID, Classification, Name, Description, Source, Stakeholder, Business_Value, Priority, Status, Related_Business_Objective, Dependencies, Parent_Requirements, Candidate_IDs, Open_Questions, Release_Scope, Priority_Rationale, Deferral_Impact, Validation_Approach, Evidence_Type. Mười trường bắt buộc theo prompt được giữ đủ; các trường bổ sung giúp phân loại, truy xuất và quyết định. None là không có ID trực tiếp; không dùng ô trống. Validation Approach là cách kiểm dự kiến, **không phải AC/TC hoặc kết quả đã chạy**.
 
-[Quy ước ID P04-01](../04-requirements-specification/ID_CONVENTIONS.md) phân biệt nguồn/parent/dependency, trạng thái requirement/implementation/test và Planned.0.2 chỉ làm rõ cách rà10 BR theo Phase3; không thêm/xóa/re-ID hoặc tự phê duyệt80 yêu cầu. [BRD](../04-requirements-specification/BRD.md) đặc tả10 BR hiện có, [MVP_SCOPE](../04-requirements-specification/MVP_SCOPE.md) giải thích phạm vi/hoãn mà không đổi priority/release.
+[Quy ước ID bước 04.01](../04-requirements-specification/ID_CONVENTIONS.md) phân biệt nguồn/parent/dependency, trạng thái requirement/implementation/test và Planned.0.2 chỉ làm rõ cách rà10 BR theo Phase3; không thêm/xóa/re-ID hoặc tự phê duyệt80 yêu cầu. [BRD](../04-requirements-specification/BRD.md) đặc tả10 BR hiện có, [MVP_SCOPE](../04-requirements-specification/MVP_SCOPE.md) giải thích phạm vi/hoãn mà không đổi priority/release.
 
 ## Thống kê catalogue
 
@@ -1249,7 +1249,7 @@ Tổng **80 yêu cầu cấp catalogue**, không gồm BO/CND/OQ/PP và không c
 - **Deferral Impact:** Không được bỏ kiểm soát để core trông hoàn thành; tham số chưa rõ phải chốt trước gate.
 - **Dependencies:** [FR-001](#fr-001). **Parent Requirements:** [SHR-001](#shr-001), [SHR-008](#shr-008).
 - **Candidate IDs:** [CND-018](CANDIDATE_SOURCE_MAP.md#cnd-018). **Open Questions:** [OQ-017](OPEN_QUESTIONS_LOG.md#oq-017).
-- **Validation Approach — Planned:** Rà từng asset/credit và mapping mẫu; chưa tải/cấp quyền giả trong P02-05.
+- **Validation Approach — Planned:** Rà từng asset/credit và mapping mẫu; chưa tải/cấp quyền giả trong bước 02.05.
 
 <a id="nfr-015"></a>
 ### NFR-015 — Nhất quán báo cáo và xuất

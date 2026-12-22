@@ -3,7 +3,7 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-SPEC-106 |
-| Phần / trạng thái | P07-01 / Draft-Proposed / MÔ PHỎNG phục vụ học tập |
+| Phần / trạng thái | bước 07.01 / Draft-Proposed / MÔ PHỎNG phục vụ học tập |
 
 [Mở component gallery](index.html) · [Token source](tokens.json) · [Component contracts](components.json) · [Logo source](logo-source.json) · [Asset credits](ASSET_CREDITS.md). Đây là tài liệu thiết kế HTML/CSS và mẫu tương tác cục bộ, chưa ứng dụng MODEVA hoặc demo UI–API–database.
 
@@ -98,4 +98,4 @@ Gallery chỉ minh họa nhập lỗi, chọn size/lượng, tabs và mở/đón
 
 Keyboard/native semantics, focus order/return, Escape và không trap ngoài modal; giảm chuyển động theo prefers-reduced-motion. Target44px cho control chính, form có label/hint/error và không chặn paste/auth assist. Loading có text, empty cần dữ liệu đọc thành công, denied/conflict/pending có lý do/bước tiếp phù hợp. [Focus not obscured](https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html), [Accessible authentication](https://www.w3.org/WAI/WCAG22/Understanding/accessible-authentication-minimum.html). Đây là tiêu chí thiết kế; test screen reader/user thực và product UX/UAT vẫn Not Run.
 
-Logo/token/CSS là hiện vật thiết kế có thể chỉnh sửa, không app bootstrap. Chưa chọn/cài framework, versions hoặc chuyển sang P07-02. Payment/carrier vẫn mock; API P06-05/06 Planned, cần bổ sung trước gate8/code.
+Logo/token/CSS là hiện vật thiết kế có thể chỉnh sửa, không app bootstrap. Chưa chọn/cài framework, versions hoặc chuyển sang bước 07.02. Payment/carrier vẫn mock; API bước 06.05/06 Planned, cần bổ sung trước gate8/code.

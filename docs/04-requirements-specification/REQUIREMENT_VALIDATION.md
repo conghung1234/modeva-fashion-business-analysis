@@ -3,7 +3,7 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-SPEC-085 |
-| Phần / trạng thái | Snapshot P04-07; Draft/Proposed, mô phỏng; gate hiện hành tại REQUIREMENTS_REVIEW |
+| Phần / trạng thái | Snapshot bước 04.07; Draft/Proposed, mô phỏng; gate hiện hành tại REQUIREMENTS_REVIEW |
 | Kết luận | Có bộ đặc tả core để tiếp tục thiết kế có điều kiện; chưa baseline/sign-off/gate8 hoặc đủ điều kiện code |
 
 ## Checklist review
@@ -20,7 +20,7 @@
 | Ngưỡng phi chức năng | NFR-010/011 định lượng Blocked bởi OQ-021/022 | Chốt tải/ngưỡng/phục hồi và chạy đo/restore đúng phase |
 | Điểm mở | [24 OQ](../02-requirement-elicitation/OPEN_QUESTIONS_LOG.md):8 partial Proposed/16 Open/0 Closed | Không đóng OQ bằng Given thuận lợi hoặc review tài liệu |
 | Thay đổi | [Log](CHANGE_REQUEST_LOG.md) phân biệt revision nháp với CR chính thức | Chưa baseline, chưa CR Approved/Implemented |
-| Liên kết/xuất | Chạy pipelines và check_documents; kết quả thật ghi ở review P04-07 | Mở workbook trong Excel thực tế là kiểm riêng với kiểm XLSX/Artifact Tool |
+| Liên kết/xuất | Chạy pipelines và check_documents; kết quả thật ghi ở review bước 04.07 | Mở workbook trong Excel thực tế là kiểm riêng với kiểm XLSX/Artifact Tool |
 
 <a id="web-design-handoff"></a>
 ## Hướng giao diện web core
@@ -65,8 +65,8 @@ Mọi màn hình tương lai cần thiết kế đủ loading, empty, validation
 
 Đủ loại tài liệu khác với hoàn tất toàn phạm vi: UC chi tiết5 FR ngoài core hoãn; stories chỉ core; Screen/API/TC/implementation/test chưa có. Mục tiêu100 TC thuộc phần kiểm thử sau, không gọi120 AC là120 TC hoặc Passed. Các nút kết thúc Activity vẫn ở System; Sequence giữ1 actor+2 boundary+1 control+1 entity, Use Case giữ boundary/actor theo mẫu đã chốt.
 
-## Gate hiện hành sau P07-05
+## Gate hiện hành sau bước 07.05
 
-Các mục Screen/API/11cạnh/màu UX phía trên là snapshot P04-07. [P08-01 Requirement Review](REQUIREMENTS_REVIEW.md) là kết luận gate hiện hành: **Blocked**, chưa cho phép code. Đã có [44ScreenIDs/low-high](../07-ui-ux-design/UI_REVIEW.md), [Design System](../../designs/design-system/DESIGN_SYSTEM.md), [MongoDB model](../06-system-design/DATABASE_DESIGN.md) và [8states/12cạnh](../06-system-design/STATE_DESIGN.md). UI chưa là app/API/DB/UAT; API P06-05/06 và quyết định core còn thiếu.
+Các mục Screen/API/11cạnh/màu UX phía trên là snapshot bước 04.07. [bước 08.01 Requirement Review](REQUIREMENTS_REVIEW.md) là kết luận gate hiện hành: **Blocked**, chưa cho phép code. Đã có [44ScreenIDs/low-high](../07-ui-ux-design/UI_REVIEW.md), [Design System](../../designs/design-system/DESIGN_SYSTEM.md), [MongoDB model](../06-system-design/DATABASE_DESIGN.md) và [8states/12cạnh](../06-system-design/STATE_DESIGN.md). UI chưa là app/API/DB/UAT; API bước 06.05/06 và quyết định core còn thiếu.
 
 Gate rà68 Must Have theo tầng BR/SHR/FR/NFR/TR, phân biệt criterion/verification basis với AC story-level và test thực thi. NFR010/011 vẫn thiếu target; không đòi load/restore/UAT chạy trước khi có code. Giữ24OQ/15BRL-gap paths/13coreScreen-gap paths và các mục full scope hoãn; xem report hiện hành để biết điều kiện mở lại gate.

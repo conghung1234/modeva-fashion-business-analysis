@@ -4,7 +4,7 @@
 |---|---|
 | Document ID | DOC-PROC-009 |
 | Version / ngày | 0.1 / 2026-12-19 |
-| Phần | P03-02 |
+| Phần | bước 03.02 |
 | Process ID / alias | PROC-003 / PR-003 theo tên gợi ý prompt |
 | Trạng thái | AS-IS nháp thủ công mô phỏng / TO-BE Proposed; chưa giỏ hàng hoặc checkout thật |
 
@@ -87,7 +87,7 @@ Giá dưới đây được đặt cho fixture, không là giá thị trường/
 | P032-003-S05 | SKU ngừng bán, số lượng sai hoặc thao tác không phù hợp | `Bad/BadEnd`, không ghi thay đổi bị từ chối hoặc tự chọn SKU khác |
 | P032-003-S06 | Mất phản hồi sau thao tác cập nhật | `MutationWait`, có thể đã áp dụng; tra kết quả, không tự cộng thành3 hoặc4 |
 | P032-003-S07 | Nguồn giỏ/tổng chưa rõ lúc mở hoặc checkout chưa đủ | `UnclearEnd` hoặc `CheckoutWait`; thông báo đúng, không hứa đã xác nhận mua |
-| P032-003-S08 | Khách tiếp tục giỏ đủ điều kiện | Handoff PROC-004 kiểm lại giá/tồn/thông tin; chưa bước đặt/thu/giữ chi tiết trong P03-02 |
+| P032-003-S08 | Khách tiếp tục giỏ đủ điều kiện | Handoff PROC-004 kiểm lại giá/tồn/thông tin; chưa bước đặt/thu/giữ chi tiết trong bước 03.02 |
 
 Các đường đã rà trong mô hình; phép tính đã kiểm độc lập. Chưa chạy chức năng cart/checkout trên UI/API/database; số scenario không phải test case phần mềm, conversion hoặc UAT Passed.
 
@@ -103,4 +103,4 @@ PP-001 về hứa/giữ sớm, PP-002 về sửa nhầm và PP-007 về tổng/�
 
 Hai XML qua bộ XSD kèm bpmn-moddle10.4.0, checker reference/lane/control/message/DI và Modeler18.33.1 import0 warning. Edit nhãn/save/reimport, move/undo và roundtrip giữ ID đã chạy; [editor evidence](../../../diagrams/bpmn/PROC-003/editor-validation.json). PNG được mở để rà nhãn/đường, gồm loop sửa tiếp và nhánh giỏ rỗng/nguồn chưa rõ. Nguồn/giới hạn/cách chạy tại [BPMN Tooling](../../project-control/BPMN_TOOLING.md).
 
-Không product/workflow execution test, không đăng ký dịch vụ/tiền thật, không sign-off hay baseline. Chỉ hoàn thành P03-02, không tự mở PROC-004… hoặc P03-03/code.
+Không product/workflow execution test, không đăng ký dịch vụ/tiền thật, không sign-off hay baseline. Chỉ hoàn thành bước 03.02, không tự mở PROC-004… hoặc bước 03.03/code.

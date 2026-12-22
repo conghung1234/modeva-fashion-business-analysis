@@ -3,7 +3,7 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-SPEC-091 |
-| Phần / phiên bản | P05-02 / 0.1 |
+| Phần / phiên bản | bước 05.02 / 0.1 |
 | Trạng thái | Draft/Proposed; tiền/sự kiện/chứng từ đều mô phỏng, không giao dịch thật |
 | Trace | FR-011/012/013/022/026/028; UC-011/019/023/026; US-012/013/019/031/032/037/038 |
 
@@ -64,7 +64,7 @@ Số đề nghị q phải dương, đúng khoản/case/policy/authority, không
 |---|---|
 | C350.000, Rf0, P0; q350.000 toàn phần | Có thể nhận thực hiện, P350.000/L0; sau nguồn hoàn xác nhận chuyển nghĩa vụ đó sang Rf350.000/P0, không giải phóng trần để hoàn thêm |
 | C350.000, Rf0, P0; q100.000 một phần | P100.000/L250.000; nguồn thành công cho Rf100.000/P0/L250.000 |
-| C350.000, Rf100.000, P60.000 | L190.000; q190.000 đúng biên được xét, q190.001 vượt trần. Hoàn toàn phần C350.000 không được bỏ qua khoản đã hoàn/đang xử lý |
+| C350.000, Rf100.000, bước 60.000 | L190.000; q190.000 đúng biên được xét, q190.001 vượt trần. Hoàn toàn phần C350.000 không được bỏ qua khoản đã hoàn/đang xử lý |
 | COD đã xác minh chưa thu | Không có khoản capture để hoàn. Nếu chưa rõ có thu không thì chờ đối soát, không tự gán C0 |
 
 Nguồn đã hoàn nhưng posting chưa rõ vẫn chiếm trần: hoặc đã chuyển đúng nghĩa vụ sang Rf theo nguồn, hoặc giữ nghĩa vụ đang tra ở P/đánh dấu coverage chưa rõ cho đến khi đối soát. Không trừ hai lần cùng nghĩa vụ và không giải phóng P chỉ vì ACK/timeout. Source xác nhận thất bại chắc không có hoàn mới xét giải phóng nghĩa vụ theo policy và version gốc; retry tra lại trước, không dùng nguồn thất bại của attempt khác để giải phóng.

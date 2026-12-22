@@ -3,7 +3,7 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-SPEC-083 |
-| Phần / trạng thái | P04-07; Draft/Proposed, mô phỏng |
+| Phần / trạng thái | bước 04.07; Draft/Proposed, mô phỏng |
 
 ![Trạng thái đơn đề xuất](states.svg)
 

@@ -1,15 +1,15 @@
-# Rà soát P02-05 — Catalogue, MoSCoW và coverage Phase 2
+# Rà soát bước 02.05 — Catalogue, MoSCoW và coverage Phase 2
 
 | Thuộc tính | Giá trị |
 |---|---|
 | Review ID | CTRL-REVIEW-008 |
 | Version / ngày soạn | 0.1 / 2026-12-19 |
 | Loại | Review nội bộ cùng người soạn có AI hỗ trợ, kiểm cấu trúc/số liệu bằng Python |
-| Trạng thái | Đủ đầu ra/review nội bộ P02-05 và 12 loại hồ sơ Phase 2; chưa baseline hoặc gate code |
+| Trạng thái | Đủ đầu ra/review nội bộ bước 02.05 và 12 loại hồ sơ Phase 2; chưa baseline hoặc gate code |
 
 ## Đầu vào và đầu ra
 
-Đã đọc prompt P02-05, phần Phase 2 gốc, Scope/BO/ASM, hồ sơ P02-01…04 và trạng thái quản lý. Git đầu phiên sạch, main local/remote cùng `84d629db69e75ae66fb5ba4dc4ff04241aa7ebf0`. Người dùng giao đúng P02-05 và cho phép công bố đủ/commit/push từng phần đã kiểm. Không có AGENTS.md áp dụng được tìm thấy ở repository hoặc các thư mục cha/đầu ra đã kiểm.
+Đã đọc prompt bước 02.05, phần Phase 2 gốc, Scope/BO/ASM, hồ sơ bước 02.01…04 và trạng thái quản lý. Git đầu phiên sạch, main local/remote cùng `84d629db69e75ae66fb5ba4dc4ff04241aa7ebf0`. Người dùng giao đúng bước 02.05 và cho phép công bố đủ/commit/push từng phần đã kiểm. Không có AGENTS.md áp dụng được tìm thấy ở repository hoặc các thư mục cha/đầu ra đã kiểm.
 
 | Đầu ra | Nội dung hoàn thành | Giới hạn |
 |---|---|---|
@@ -141,6 +141,6 @@ Các mức tối thiểu Phase 2 về 6 transcript, 10–15 câu/vai trò, một
 
 ## Kết luận, giới hạn và Git
 
-Đủ đầu ra/review nội bộ **P02-05 và bộ hồ sơ Phase 2**; đề xuất P03-01 khi người dùng giao. Không có sign-off khách hàng, baseline kinh doanh thật, xác nhận effect/ROI hoặc điều kiện code. OQ cần giữ mở theo mốc, đặc biệt policy/permission/TTL/công thức/measurement/performance/restore. Không đổi assumption/BO chỉ vì đã có catalogue.
+Đủ đầu ra/review nội bộ **bước 02.05 và bộ hồ sơ Phase 2**; đề xuất bước 03.01 khi người dùng giao. Không có sign-off khách hàng, baseline kinh doanh thật, xác nhận effect/ROI hoặc điều kiện code. OQ cần giữ mở theo mốc, đặc biệt policy/permission/TTL/công thức/measurement/performance/restore. Không đổi assumption/BO chỉ vì đã có catalogue.
 
-Đã push và đối chiếu local/remote sau từng nhóm: A [ebc8f3a](https://github.com/conghung1234/modeva-fashion-business-analysis/commit/ebc8f3a829e0ee0e04cb13bfa47c14fba1d4ad43), bản sửa xuất [442a7fc](https://github.com/conghung1234/modeva-fashion-business-analysis/commit/442a7fcab32224dfa5fee0cbb4afe888dbf0fd06), B [e977fbd](https://github.com/conghung1234/modeva-fashion-business-analysis/commit/e977fbd382f442d008e1eba7f745e542d80e4ec9). Nhóm C review/index/trạng thái được commit riêng sau kiểm; mã cuối tra Git log/remote sau push để tránh tự tham chiếu. Dừng sau P02-05, chưa thực hiện P03-01 hoặc code.
+Đã push và đối chiếu local/remote sau từng nhóm: A [ebc8f3a](https://github.com/conghung1234/modeva-fashion-business-analysis/commit/ebc8f3a829e0ee0e04cb13bfa47c14fba1d4ad43), bản sửa xuất [442a7fc](https://github.com/conghung1234/modeva-fashion-business-analysis/commit/442a7fcab32224dfa5fee0cbb4afe888dbf0fd06), B [e977fbd](https://github.com/conghung1234/modeva-fashion-business-analysis/commit/e977fbd382f442d008e1eba7f745e542d80e4ec9). Nhóm C review/index/trạng thái được commit riêng sau kiểm; mã cuối tra Git log/remote sau push để tránh tự tham chiếu. Dừng sau bước 02.05, chưa thực hiện bước 03.01 hoặc code.

@@ -1,4 +1,4 @@
-# Rà soát P03-02 — BPMN ba quy trình đầu
+# Rà soát bước 03.02 — BPMN ba quy trình đầu
 
 | Thuộc tính | Giá trị |
 |---|---|
@@ -6,11 +6,11 @@
 | Version / ngày | 0.1 / 2026-12-19 |
 | Phạm vi | PROC-001…003, AS-IS/TO-BE, mô tả/preview/evidence và tracking |
 | Loại | Review nội bộ cùng người soạn có AI hỗ trợ; XSD/checker, bpmn-js Modeler trong Chrome, review PNG |
-| Trạng thái | Đủ đầu ra/review nội bộ P03-02; Phase3/BPMN còn phần sau, chưa gate code |
+| Trạng thái | Đủ đầu ra/review nội bộ bước 03.02; Phase3/BPMN còn phần sau, chưa gate code |
 
 ## Đầu vào, ID và phạm vi
 
-Git đầu phiên sạch, main local/remote cùng `9504bdd903a9a47720f2b12e5af880c5f64d442d`. Đã đọc prompt P03-02, bộ P03-01/nguồn Phase2/Scope và các file quản lý. Không tìm thấy AGENTS.md áp dụng ở repository/cha/đầu ra đã kiểm. Người dùng yêu cầu công bố đủ mô phỏng và commit/push từng nhóm đã kiểm, không đợi hết lượt.
+Git đầu phiên sạch, main local/remote cùng `9504bdd903a9a47720f2b12e5af880c5f64d442d`. Đã đọc prompt bước 03.02, bộ bước 03.01/nguồn Phase2/Scope và các file quản lý. Không tìm thấy AGENTS.md áp dụng ở repository/cha/đầu ra đã kiểm. Người dùng yêu cầu công bố đủ mô phỏng và commit/push từng nhóm đã kiểm, không đợi hết lượt.
 
 PR-001…003 trong tên gợi ý prompt ánh xạ1:1 PROC-001…003 canonical theo DEC-043; giữ cùng ba nghiệp vụ, không tạo hai bộ ID. AS-IS của account/giỏ là cách xử lý nhận diện/ghi món thủ công vì website số chưa có. **Tất cả nghiệp vụ/tình huống là mô phỏng học tập**, TO-BE Proposed, không khách hàng thật/đã xác nhận policy hoặc ứng dụng đang chạy.
 
@@ -63,12 +63,12 @@ Rule note `PROC-xxx-Rnn` là nội dung đề xuất cục bộ, không BRL toà
 
 ## Coverage và điểm dừng
 
-P03-02 đủ ba quy trình đầu, mỗi quy trình có AS-IS/TO-BE chuẩn XML/BPMNDI/preview và mô tả. Lũy kế6/30 file BPMN,3/15 mô tả chi tiết của Phase3; số hiện vật không là % effort hoặc hiệu quả. Còn PROC-004…015 ở các phần sau; P03-03 chỉ PROC-004/005/006 khi được giao.
+bước 03.02 đủ ba quy trình đầu, mỗi quy trình có AS-IS/TO-BE chuẩn XML/BPMNDI/preview và mô tả. Lũy kế6/30 file BPMN,3/15 mô tả chi tiết của Phase3; số hiện vật không là % effort hoặc hiệu quả. Còn PROC-004…015 ở các phần sau; bước 03.03 chỉ PROC-004/005/006 khi được giao.
 
-[Register](../03-business-process-analysis/PROCESS_REGISTER.md) cập nhật tracking sau P03-02; nguồn overview phiên bản0.2 làm rõ actor/trace PROC-001. Không sửa review lịch sử P03-01 thành đã có BPMN lúc đó. Catalogue/24 OQ không đóng hoặc Approved chỉ nhờ bộ hình; gate Phase8 chưa thực hiện và chưa code.
+[Register](../03-business-process-analysis/PROCESS_REGISTER.md) cập nhật tracking sau bước 03.02; nguồn overview phiên bản0.2 làm rõ actor/trace PROC-001. Không sửa review lịch sử bước 03.01 thành đã có BPMN lúc đó. Catalogue/24 OQ không đóng hoặc Approved chỉ nhờ bộ hình; gate Phase8 chưa thực hiện và chưa code.
 
 ## Git và kết luận
 
 Đã push từng nhóm và đối chiếu local/remote: A [4355583](https://github.com/conghung1234/modeva-fashion-business-analysis/commit/4355583ee8e4f4e95fe8018c52cdfda000841686), B [1100ea9](https://github.com/conghung1234/modeva-fashion-business-analysis/commit/1100ea9364e03f88a74e1e885ba7bf40dd7556a4), C [5b65a6e](https://github.com/conghung1234/modeva-fashion-business-analysis/commit/5b65a6e693fd707d9096d5bf2175bcc8ea4e29a2). Nhóm D review/tracking/README/tiến độ commit sau kiểm; mã cuối tra Git log/remote sau push để tránh tự tham chiếu.
 
-Đủ đầu ra/review nội bộ P03-02; không có blocker tài liệu để đề xuất P03-03 khi được giao. Giữ nguyên giới hạn nguồn XSD/renderer, policy/OQ và sản phẩm Not Run. Dừng ở đây, chưa P03-03 hoặc lập trình ứng dụng.
+Đủ đầu ra/review nội bộ bước 03.02; không có blocker tài liệu để đề xuất bước 03.03 khi được giao. Giữ nguyên giới hạn nguồn XSD/renderer, policy/OQ và sản phẩm Not Run. Dừng ở đây, chưa bước 03.03 hoặc lập trình ứng dụng.

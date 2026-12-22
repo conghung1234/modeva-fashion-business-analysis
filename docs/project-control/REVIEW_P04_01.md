@@ -1,16 +1,16 @@
-# Review P04-01 — BRD, quy ước ID, phạm vi MVP và catalogue
+# Review bước 04.01 — BRD, quy ước ID, phạm vi MVP và catalogue
 
 | Thuộc tính | Giá trị |
 |---|---|
 | Review ID | CTRL-REVIEW-015 |
 | Version / ngày | 0.1 / 2026-12-20 |
-| Phạm vi | Ba tài liệu P04-01 và chuẩn hóa catalogue/trace, chưa SRS/FRD hoặc code |
+| Phạm vi | Ba tài liệu bước 04.01 và chuẩn hóa catalogue/trace, chưa SRS/FRD hoặc code |
 | Loại | Review nội bộ cùng người soạn có AI hỗ trợ, kiểm nội dung/nguồn/pipeline/link |
-| Trạng thái | Đủ đầu ra/review nội bộ P04-01, chưa baseline/scope approval/Phase4 đầy đủ hoặc gate Phase8 |
+| Trạng thái | Đủ đầu ra/review nội bộ bước 04.01, chưa baseline/scope approval/Phase4 đầy đủ hoặc gate Phase8 |
 
 ## Đầu vào và cách thực hiện
 
-Đầu phiên main sạch, local/remote cùng `6c563f44f3267d2a6c32ed288a42c4c4c18d0a1f`. Đã đọc prompt15/P04-01, PROGRESS/NEXT_STEPS/TASKS/DECISION_LOG/ASSUMPTIONS/PROJECT_PLAN, Scope/BO/catalogue/MoSCoW và handoff/review Phase3. Kiểm không có AGENTS.md trong workspace/tổ tiên. Phase1…3 đủ đầu ra nội bộ; không thiếu đầu vào bắt buộc. Chỉ đọc phạm vi prompt16 để bàn giao, chưa thực hiện P04-02.
+Đầu phiên main sạch, local/remote cùng `6c563f44f3267d2a6c32ed288a42c4c4c18d0a1f`. Đã đọc prompt15/bước 04.01, PROGRESS/NEXT_STEPS/TASKS/DECISION_LOG/ASSUMPTIONS/PROJECT_PLAN, Scope/BO/catalogue/MoSCoW và handoff/review Phase3. Kiểm không có AGENTS.md trong workspace/tổ tiên. Phase1…3 đủ đầu ra nội bộ; không thiếu đầu vào bắt buộc. Chỉ đọc phạm vi prompt16 để bàn giao, chưa thực hiện bước 04.02.
 
 **Nguồn nghiệp vụ, stakeholder, case và quyết định scope đều mô phỏng phục vụ học tập/Proposed.** Không xác minh doanh nghiệp/người dùng thật hoặc phê duyệt khách hàng; không phát sinh tiền/giao hàng thật. Giữ đầy đủ nguồn/câu hỏi/transcript theo DEC-027 và quyền commit/push từng nhóm đã kiểm. Owner/Admin cùng người; vẫn chủ+5 nhân viên, một cửa hàng/khu chứa và nguồn SKU chung. Không thêm reviewer/Marketing/thu ngân từ cách chia vai trò dự án.
 
@@ -25,7 +25,7 @@
 
 Các tên file khớp prompt, không tạo BR thứ11/BO thứ10 hoặc bản catalogue thứ hai cạnh tranh. Source trực tiếp Phase2/Scope giữ nguyên; Phase3/BRD là phân tích dẫn xuất từ cùng nguồn mô phỏng, không triangulation độc lập.30 tình huống BRD giúp rà ý nghĩa nhu cầu, không30 TC/nguồn phỏng vấn mới hoặc cộng vào174 scenario Phase3 để khoe coverage sản phẩm.
 
-## Đối chiếu tiêu chí P04-01
+## Đối chiếu tiêu chí bước 04.01
 
 | Tiêu chí | Kết quả review |
 |---|---|
@@ -44,7 +44,7 @@ Các tên file khớp prompt, không tạo BR thứ11/BO thứ10 hoặc bản ca
 4. **Nhập kho:** fixture nhận kho rõ đầu kỳ Q/R/H0,I10; nhận9=8 đạt1 lỗi/thiếu1 cho Q/A8,H1,I1 khi đủ quyền. Retry giữ nguyên, đợt mới1 đạt cho Q/A9,H1,I0. Ca riêng Q0/H2 kiểm1 đạt1 chờ cho Q1/H1, không nhận vật lý/tăngQ hai lần.
 5. **Tiền/giao/báo cáo:** hủy request/ACK chưa là kết quả, giao chưa là COD về. D1/D3 gross350k−phí25k=net325k không thu675k; đúng grain/kỳ/as-of/coverage, query lỗi/missing/pending khác0. Không coi số quản trị là chuẩn kế toán/thuế hoặc actual KPI.
 6. **Quyền/effort:** owner/Admin không hai reviewer; không quyền rộng để tránh chờ. Core400h×100k+20%=48 triệu là giả định khác WBS976–1580h trước dự phòng, chưa fit/actual/remaining. NFR/quyền/toàn vẹn không bị hoãn để ép lịch; khi vượt phải replan/thay đổi có nguồn, không bỏ full scope.
-7. **Data/điều kiện:** TR-001 bộ demo đầy đủ vẫn ít nhất60 sản phẩm/8 danh mục/200 SKU (kịch bản~240)/50 khách/5 nhân viên/300 đơn6 tháng/10 promotion/case biên/asset có quyền. Core vẫn cần bootstrap/data đủ chạy/kiểm theo NFR-013 sau gate, chưa tạo seed trong P04-01. MVP khi triển khai phải UI–API–DB thật, tiền/carrier mock ghi đúng, không nút thành công giả.
+7. **Data/điều kiện:** TR-001 bộ demo đầy đủ vẫn ít nhất60 sản phẩm/8 danh mục/200 SKU (kịch bản~240)/50 khách/5 nhân viên/300 đơn6 tháng/10 promotion/case biên/asset có quyền. Core vẫn cần bootstrap/data đủ chạy/kiểm theo NFR-013 sau gate, chưa tạo seed trong bước 04.01. MVP khi triển khai phải UI–API–DB thật, tiền/carrier mock ghi đúng, không nút thành công giả.
 
 Workaround core cho FR-007/021/035… không tương đương triển khai feature deferred; phải nói rõ phần thủ công và nghĩa vụ giữ lại. Conditional FR-039 chưa có quyết định gửi thật/dịch vụ trả phí. Không tự chốt TTL/quyền/hạn mức/phí/rounding/state matrix/cut-off/normalization/tải/RPO/RTO bằng ví dụ.
 
@@ -67,6 +67,6 @@ Script là công cụ tài liệu, không ứng dụng trước gate. Negative g
 
 Đã kiểm/push từng nhóm và đối chiếu local/remote: A [2de11f9](https://github.com/conghung1234/modeva-fashion-business-analysis/commit/2de11f930c26bdf3d771fd507c0f94fbdd91f402) ID/catalogue; B [5128d47](https://github.com/conghung1234/modeva-fashion-business-analysis/commit/5128d47e472e0100ad168ef3a2d7cc90fc884d57) BRD/refinement/pipeline; C [accce61](https://github.com/conghung1234/modeva-fashion-business-analysis/commit/accce617bb4e39cb76d840a82c3cb6ecc3ccb29d) MVP/full scope/links. D review/README/tiến độ/handoff kèm làm rõ giả sử đầu kỳ fixture BR-010, không đổi nghĩa yêu cầu; commit/push riêng sau kiểm, mã cuối tra Git log/remote để tránh tự tham chiếu. Không force/rewrite.
 
-DEC-062 mở đúng phần/chỉ chuẩn hóa10 cách rà;063 ghi ranh giới MVP Proposed;064 chốt đầu ra nội bộ. Không sửa ASM/OQ/ưu tiên/yêu cầu gốc/nhân sự hoặc phê duyệt policy. P04-01 đủ đầu ra/review nội bộ, chưa Phase4 đầy đủ.
+DEC-062 mở đúng phần/chỉ chuẩn hóa10 cách rà;063 ghi ranh giới MVP Proposed;064 chốt đầu ra nội bộ. Không sửa ASM/OQ/ưu tiên/yêu cầu gốc/nhân sự hoặc phê duyệt policy. bước 04.01 đủ đầu ra/review nội bộ, chưa Phase4 đầy đủ.
 
-**Phần tiếp theo P04-02 chưa bắt đầu.** Khi được giao: SRS/FRD cho41 FR và15 NFR không trùng/kiểm được, Data Dictionary mức phân tích, CRUD Matrix, Role & Permission Matrix với sáu vai trò gốc Admin/Store Manager/Sales Staff/Warehouse Staff/Customer/Guest; vai trò không làm tăng chủ+5 nhân viên hoặc thêm Owner/ORD application role mặc định. Chưa tự viết các file đó, chưa rules/UC/stories/AC/RTM Excel hoặc code ở lượt này.
+**Phần tiếp theo bước 04.02 chưa bắt đầu.** Khi được giao: SRS/FRD cho41 FR và15 NFR không trùng/kiểm được, Data Dictionary mức phân tích, CRUD Matrix, Role & Permission Matrix với sáu vai trò gốc Admin/Store Manager/Sales Staff/Warehouse Staff/Customer/Guest; vai trò không làm tăng chủ+5 nhân viên hoặc thêm Owner/ORD application role mặc định. Chưa tự viết các file đó, chưa rules/UC/stories/AC/RTM Excel hoặc code ở lượt này.

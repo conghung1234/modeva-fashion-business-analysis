@@ -1,10 +1,10 @@
-# Review P04-04 — Use Case vận hành cho phạm vi thiết kế core
+# Review bước 04.04 — Use Case vận hành cho phạm vi thiết kế core
 
 | Thuộc tính | Giá trị |
 |---|---|
 | Control ID | CTRL-REVIEW-019 |
 | Ngày / trạng thái | 2026-12-20 / đủ đầu ra nội bộ theo phạm vi ưu tiên người dùng đã điều chỉnh |
-| Giới hạn | Mô phỏng / Draft-Proposed; chưa P04-05, code, web deploy hoặc phê duyệt nghiệp vụ |
+| Giới hạn | Mô phỏng / Draft-Proposed; chưa bước 04.05, code, web deploy hoặc phê duyệt nghiệp vụ |
 
 ## Đầu ra và phạm vi
 
@@ -41,4 +41,4 @@ Mới14 UC/56 bước chính/28 alternative/28 exception/42 rule cục bộ/42 G
 
 Đã kiểm/push từng nhóm và đối chiếu main: A [66a1689](https://github.com/conghung1234/modeva-fashion-business-analysis/commit/66a1689fa2ffeb66df1d0d7c82bbb616ee5a591c), B [61def60](https://github.com/conghung1234/modeva-fashion-business-analysis/commit/61def6079d68aa95bd7978be9e2d34d6763bb89b), C [b5107ac](https://github.com/conghung1234/modeva-fashion-business-analysis/commit/b5107ac1a47e940f9117c6e1188d1945a2ddd5ce). Nhóm cuối diagram/README/review/tracking commit/push riêng sau kiểm; mã tra Git log/remote, không self-reference/force/rewrite.
 
-DEC-072 mở phạm vi ưu tiên,073 chốt kết quả và phần hoãn. Dừng sau P04-04 theo phạm vi điều chỉnh, chưa toàn Phase4 hoặc thiết kế web hoàn tất. Phần tiếp P04-05 khi được giao:20 User Stories khách +AC Gherkin theo core để chuẩn bị màn hình/luồng, giữ phần ngoài core rõ trạng thái. Không bắt đầu phần đó trong lượt này.
+DEC-072 mở phạm vi ưu tiên,073 chốt kết quả và phần hoãn. Dừng sau bước 04.04 theo phạm vi điều chỉnh, chưa toàn Phase4 hoặc thiết kế web hoàn tất. Phần tiếp bước 04.05 khi được giao:20 User Stories khách +AC Gherkin theo core để chuẩn bị màn hình/luồng, giữ phần ngoài core rõ trạng thái. Không bắt đầu phần đó trong lượt này.

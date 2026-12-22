@@ -1,4 +1,4 @@
-# Rà soát P02-03 — Nguồn còn lại và giải quyết xung đột
+# Rà soát bước 02.03 — Nguồn còn lại và giải quyết xung đột
 
 | Thuộc tính | Giá trị |
 |---|---|
@@ -6,11 +6,11 @@
 | Version / ngày | 0.1 / 2026-12-19 |
 | Phạm vi | INT-004…006, MTG-002/003, năm conflict và cập nhật nguồn/OQ |
 | Loại | Review nội bộ cùng người soạn có AI hỗ trợ và kiểm tra cấu trúc bằng Python |
-| Trạng thái | Hoàn thành đầu ra P02-03; Phase 2 chưa hoàn thành, P02-04 chưa bắt đầu |
+| Trạng thái | Hoàn thành đầu ra bước 02.03; Phase 2 chưa hoàn thành, bước 02.04 chưa bắt đầu |
 
 ## Đầu vào và đầu ra
 
-Đầu phiên Git sạch, local/remote cùng 7fe43bd. Đã đọc prompt P02-03, question bank còn lại, nguồn P02-02, candidate/OQ và các giới hạn Phase 1. Người dùng yêu cầu giữ đủ nội dung theo prompt ban đầu và commit/push từng nhóm; chỉ dẫn công bố hiện hành không thay đổi.
+Đầu phiên Git sạch, local/remote cùng 7fe43bd. Đã đọc prompt bước 02.03, question bank còn lại, nguồn bước 02.02, candidate/OQ và các giới hạn Phase 1. Người dùng yêu cầu giữ đủ nội dung theo prompt ban đầu và commit/push từng nhóm; chỉ dẫn công bố hiện hành không thay đổi.
 
 | Hiện vật | Đầu ra đã có | Giới hạn evidence |
 |---|---|---|
@@ -23,7 +23,7 @@
 | [Candidate Source Map](../02-requirement-elicitation/CANDIDATE_SOURCE_MAP.md) | 21 CND Draft/Unprioritized; thêm nhận/kiểm kê, cảnh báo tồn và tranh lệch giao; giữ ID cũ, bổ sung nguồn | Chưa là catalogue BR/FR và chưa gán MoSCoW baseline |
 | [Open Questions Log](../02-requirement-elicitation/OPEN_QUESTIONS_LOG.md) | 20 mục: 13 Open, 7 Partially clarified — Proposed, 0 Closed | Chưa đủ TTL/hạn mức/matrix/policy hoặc dữ liệu đo để đóng |
 
-MTG-001 giữ nội dung gốc và bổ sung bảng theo dõi ACT-M01…03 hoàn thành đầu ra mô phỏng ở P02-03; ACT-M04/05 vẫn Planned. Không viết lại lời họp gốc như thể đã biết quyết định tương lai.
+MTG-001 giữ nội dung gốc và bổ sung bảng theo dõi ACT-M01…03 hoàn thành đầu ra mô phỏng ở bước 02.03; ACT-M04/05 vẫn Planned. Không viết lại lời họp gốc như thể đã biết quyết định tương lai.
 
 ## Kiểm tra đã thực hiện
 
@@ -46,6 +46,6 @@ Review cùng người soạn không phải independent QA. Sáu nguồn mô ph�
 
 ## Kết luận và điểm tiếp tục
 
-P02-03 đủ đầu ra: tổng ≥6 transcript và ≥3 biên bản, năm conflict được xử lý ở mức khuyến nghị có lý do. Chưa đủ đóng Phase 2 vì survey/observation/workshop/pain point P02-04 và catalogue/MoSCoW P02-05 chưa làm. Phase 8 chưa thực hiện nên chưa code.
+bước 02.03 đủ đầu ra: tổng ≥6 transcript và ≥3 biên bản, năm conflict được xử lý ở mức khuyến nghị có lý do. Chưa đủ đóng Phase 2 vì survey/observation/workshop/pain point bước 02.04 và catalogue/MoSCoW bước 02.05 chưa làm. Phase 8 chưa thực hiện nên chưa code.
 
-Nhóm A nguồn/sourcemap đã push d504590; nhóm B conflict/meetings/trạng thái đã push 6eb69f0. Nhóm review/README/tiến độ này được commit riêng; mã chứa chính file tra qua Git log/remote, tránh mã tự tham chiếu. Chỉ mở P02-04 khi người dùng yêu cầu.
+Nhóm A nguồn/sourcemap đã push d504590; nhóm B conflict/meetings/trạng thái đã push 6eb69f0. Nhóm review/README/tiến độ này được commit riêng; mã chứa chính file tra qua Git log/remote, tránh mã tự tham chiếu. Chỉ mở bước 02.04 khi người dùng yêu cầu.

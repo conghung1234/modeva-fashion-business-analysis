@@ -3,7 +3,7 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-SPEC-089 |
-| Phần / phiên bản | P05-01 / 0.1 |
+| Phần / phiên bản | bước 05.01 / 0.1 |
 | Trạng thái | Draft/Proposed; toàn bộ dữ liệu và lịch sử là mô phỏng |
 
 Nguồn sửa: [inventory-fixtures.json](inventory-fixtures.json). [Pipeline](../../scripts/inventory_rules_pipeline.py) kiểm số học, guard, bảng quyết định và tính nhất quán của lịch sử kỳ vọng. Đây là kiểm mô hình tài liệu; không là stock service, TC canonical, test database đồng thời/rollback/recovery/permission hoặc proof triển khai đúng.

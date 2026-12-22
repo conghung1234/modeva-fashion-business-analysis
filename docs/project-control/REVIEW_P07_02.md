@@ -1,11 +1,11 @@
-# Review P07-02 — Wireframe/mockup khám phá sản phẩm và tài khoản
+# Review bước 07.02 — Wireframe/mockup khám phá sản phẩm và tài khoản
 
 | Thuộc tính | Giá trị |
 |---|---|
 | Control ID | CTRL-REVIEW-032 |
 | Ngày / trạng thái | 2026-12-20 / đủ đầu ra core và review nội bộ / Designed-Draft-Proposed |
 | Bằng chứng | MÔ PHỎNG phục vụ học tập; chưa hệ thống bán hàng hoặc nghiên cứu người dùng thật |
-| Phạm vi | Prompt33/P07-02, theo steering ưu tiên core/UI và các feature đã hoãn |
+| Phạm vi | Prompt33/bước 07.02, theo steering ưu tiên core/UI và các feature đã hoãn |
 
 ## Đầu ra được kiểm
 
@@ -15,7 +15,7 @@ Trang chủ có editorial/đường khám phá; danh sách có search/category/p
 
 Một PNG triptych AI tạo riêng bằng image_gen, có [prompt/mode/nguồn/usage](../../designs/mockups/customer-discovery/assets/generation.json) và nhãn trong prototype. Giữ nguyên PNG; CSS bố trí riêng từng panel, không lấy ảnh thương hiệu/khách thật. Đã xem ảnh gốc và screenshot desktop/mobile/tablet để kiểm bố cục/chữ/ảnh; sửa vùng hiển thị hero để không lẫn panel kế bên. Logo/fonts/OFL kế thừa Design System, không đổi asset nguồn cũ.
 
-[Trace CSV](../07-ui-ux-design/customer-discovery-trace.csv) có21 Screen–AC links/18 AC duy nhất:19 Partial-UI +2 Deferred-server, giải thích từng giới hạn và FR giao đúng. Mỗi spec có mục đích, actor, components/layout, field/type/required/validation, button action, navigation, BRL/permission/requirements, errors và7 state. Candidate allocation P07-01 vẫn ghi candidate; không đổi RTM workbook thành AC Passed. FR-031 điểm vào thông tin ở home chưa hoàn tất màn chính sách.
+[Trace CSV](../07-ui-ux-design/customer-discovery-trace.csv) có21 Screen–AC links/18 AC duy nhất:19 Partial-UI +2 Deferred-server, giải thích từng giới hạn và FR giao đúng. Mỗi spec có mục đích, actor, components/layout, field/type/required/validation, button action, navigation, BRL/permission/requirements, errors và7 state. Candidate allocation bước 07.01 vẫn ghi candidate; không đổi RTM workbook thành AC Passed. FR-031 điểm vào thông tin ở home chưa hoàn tất màn chính sách.
 
 ## Kiểm tra thực chạy
 
@@ -36,7 +36,7 @@ QA `--check` chạy lại các tương tác, đồng thời đối chiếu hash 
 
 Đối chiếu baseline `f8c60b0`: nguồn nghiệp vụ/yêu cầu/quyền/80 requirements/27 UC/40 US/120 AC/38 BRL, MongoDB design, Activity/Sequence/ERD cũ giữ nguyên. Thay đổi file cũ trong nhóm A chỉ `.gitattributes`, UX register/foundation/source/CSV/pipeline và footer sitemap UI SVG/PNG. Activity vẫn1 final System; Sequence1 actor+2 Boundary+1 Control+1 Entity, không chỉnh UML để hợp bản mẫu.
 
-Wishlist/full collection/media quản trị vẫn Planned theo core đã hoãn, giữ nội dung gốc. P07-03 chưa thực hiện. API P06-05/06, gate8, UI–API–MongoDB/auth/session/transaction/race/ownership/revocation/UAT/deploy Not Run. Chưa thử với người dùng thật, Safari/Firefox, screen reader hoặc200% zoom. Ngưỡng search/maxlength/giá và identity/password/address policy chỉ là concept, chưa business approval hoặc API contract.
+Wishlist/full collection/media quản trị vẫn Planned theo core đã hoãn, giữ nội dung gốc. bước 07.03 chưa thực hiện. API bước 06.05/06, gate8, UI–API–MongoDB/auth/session/transaction/race/ownership/revocation/UAT/deploy Not Run. Chưa thử với người dùng thật, Safari/Firefox, screen reader hoặc200% zoom. Ngưỡng search/maxlength/giá và identity/password/address policy chỉ là concept, chưa business approval hoặc API contract.
 
 24 OQ/15 nhánh RTM thiếu BRL trực tiếp/11 FR, FR-004 refinement và quantitative NFR010/011 Blocked giữ nguyên. Chưa chọn OTP/provider/TTL/fees/window/rounding/authority/reviewer/timezone/cut-off. Query/giỏ không reserve; profile không thay snapshot đơn; Admin technical không tự business approval.
 
@@ -44,4 +44,4 @@ Wishlist/full collection/media quản trị vẫn Planned theo core đã hoãn, 
 
 A [ac87a5d](https://github.com/conghung1234/modeva-fashion-commerce/commit/ac87a5d525944a1754e1db4245e8fff6e09db353) prototype/spec/assets/QA/register đã push riêng `main` và HEAD khớp remote. B README/review/tracking được commit/push sau kiểm, hash cuối tra Git log/remote để tránh tự tham chiếu. Không force/rewrite hoặc ứng dụng/deploy ngoài phạm vi.
 
-Tiếp **P07-03** chỉ khi được giao: wireframe/mockup nhóm mua hàng và đơn khách, giữ Screen ID/Design System, thanh toán mock, tình trạng đơn/tiền/giao riêng, policy chưa chốt không bịa; review/full exchange vẫn hoãn theo scope. Tiếp DOC-SPEC-115/SCR-045/DEC-101/CTRL-REVIEW-033 khi có nội dung thật, không tự cấp API/TC chưa thiết kế.
+Tiếp **bước 07.03** chỉ khi được giao: wireframe/mockup nhóm mua hàng và đơn khách, giữ Screen ID/Design System, thanh toán mock, tình trạng đơn/tiền/giao riêng, policy chưa chốt không bịa; review/full exchange vẫn hoãn theo scope. Tiếp DOC-SPEC-115/SCR-045/DEC-101/CTRL-REVIEW-033 khi có nội dung thật, không tự cấp API/TC chưa thiết kế.

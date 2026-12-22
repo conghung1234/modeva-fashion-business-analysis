@@ -4,7 +4,7 @@
 |---|---|
 | Document ID | DOC-SPEC-008 |
 | Version / ngày | 0.1 / 2026-12-20 |
-| Phần | P04-02 |
+| Phần | bước 04.02 |
 | Trạng thái | Draft/Proposed, mô phỏng phục vụ học tập; chưa baseline/phê duyệt/triển khai |
 
 ## Ý nghĩa và nguồn
@@ -908,4 +908,4 @@ Mỗi dòng có trace FR; fullscope/conditional chỉ áp khi chức năng đư�
 - Report và export riêng action/field/mục đích: quyền xem không tự quyền tải; kiểm lại lúc tải, không link public PII. Credential verifier/token không ở response/log/export, audit chỉ dữ liệu cần thiết.
 - Không action direct-edit Audit/MoneyEvent/StockMovement hoặc set balance. Reconcile/correction có operation mới/nguồn/lý do/ủy quyền, không xóa lịch sử để retry.
 
-Đây là yêu cầu kiểm dự kiến/ma trận Draft, không Passed bảo mật/permission/transaction/UAT. Policy/quota/refund/hạn mức/retention/purpose/maker-checker còn OQ như nguồn. Gate8/code và các phần API/DB/UC/AC/TC chi tiết chưa thực hiện; không tự mở P04-03.
+Đây là yêu cầu kiểm dự kiến/ma trận Draft, không Passed bảo mật/permission/transaction/UAT. Policy/quota/refund/hạn mức/retention/purpose/maker-checker còn OQ như nguồn. Gate8/code và các phần API/DB/UC/AC/TC chi tiết chưa thực hiện; không tự mở bước 04.03.

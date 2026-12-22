@@ -1,25 +1,25 @@
 # MODEVA · Mua hàng, thanh toán MOCK và quản lý đơn
 
-**P07-03 · MÔ PHỎNG học tập · Designed-Draft-Proposed.** Đây là bản mẫu thiết kế HTML/CSS/JS có thể chỉnh sửa, chưa ứng dụng bán hàng, tài khoản hoặc giao dịch thật.
+**bước 07.03 · MÔ PHỎNG học tập · Designed-Draft-Proposed.** Đây là bản mẫu thiết kế HTML/CSS/JS có thể chỉnh sửa, chưa ứng dụng bán hàng, tài khoản hoặc giao dịch thật.
 
 Tải repository rồi mở [index.html](index.html) bằng Chrome/Edge, không cần cài Node/database hoặc đăng nhập để xem. GitHub hiển thị source; muốn tương tác hãy mở file trên máy. Thanh review đầu trang chọn14 Screen ID,8 trạng thái chung và các tình huống nghiệp vụ tương ứng; thanh này không phải role selector của sản phẩm.
 
 | Màn | Desktop1440 | Tablet768 | Mobile390 |
 |---|---|---|---|
-| SCR-004 · Giỏ/voucher | [Ảnh](previews/SCR-004-1440.png) | [Ảnh](previews/SCR-004-768.png) | [Ảnh](previews/SCR-004-390.png) |
-| SCR-005 · Checkout/consent | [Ảnh](previews/SCR-005-1440.png) | [Ảnh](previews/SCR-005-768.png) | [Ảnh](previews/SCR-005-390.png) |
-| SCR-006 · Thanh toán MOCK | [Ảnh](previews/SCR-006-1440.png) | [Ảnh](previews/SCR-006-768.png) | [Ảnh](previews/SCR-006-390.png) |
-| SCR-007 · Kết quả/tra intent | [Ảnh](previews/SCR-007-1440.png) | [Ảnh](previews/SCR-007-768.png) | [Ảnh](previews/SCR-007-390.png) |
-| SCR-011 · Lịch sử đơn | [Ảnh](previews/SCR-011-1440.png) | [Ảnh](previews/SCR-011-768.png) | [Ảnh](previews/SCR-011-390.png) |
-| SCR-012 · Chi tiết/timeline | [Ảnh](previews/SCR-012-1440.png) | [Ảnh](previews/SCR-012-768.png) | [Ảnh](previews/SCR-012-390.png) |
-| SCR-013 · Đề nghị hủy/dialog | [Ảnh](previews/SCR-013-1440.png) | [Ảnh](previews/SCR-013-768.png) | [Ảnh](previews/SCR-013-390.png) |
-| SCR-014 · Đề nghị trả | [Ảnh](previews/SCR-014-1440.png) | [Ảnh](previews/SCR-014-768.png) | [Ảnh](previews/SCR-014-390.png) |
-| SCR-015 · Hồ sơ trả | [Ảnh](previews/SCR-015-1440.png) | [Ảnh](previews/SCR-015-768.png) | [Ảnh](previews/SCR-015-390.png) |
-| SCR-016 · Đề nghị hoàn/dialog | [Ảnh](previews/SCR-016-1440.png) | [Ảnh](previews/SCR-016-768.png) | [Ảnh](previews/SCR-016-390.png) |
-| SCR-017 · Phản ánh giao nhận | [Ảnh](previews/SCR-017-1440.png) | [Ảnh](previews/SCR-017-768.png) | [Ảnh](previews/SCR-017-390.png) |
-| SCR-042 · Phiên/quyền | [Ảnh](previews/SCR-042-1440.png) | [Ảnh](previews/SCR-042-768.png) | [Ảnh](previews/SCR-042-390.png) |
-| SCR-043 · Chính sách/giới thiệu/liên hệ | [Ảnh](previews/SCR-043-1440.png) | [Ảnh](previews/SCR-043-768.png) | [Ảnh](previews/SCR-043-390.png) |
-| SCR-044 · Thoát phiên/dialog | [Ảnh](previews/SCR-044-1440.png) | [Ảnh](previews/SCR-044-768.png) | [Ảnh](previews/SCR-044-390.png) |
+| SCR-004 · Giỏ/voucher | [Ảnh](https://github.com/conghung1234/modeva-fashion-commerce/blob/b114d5f/designs/mockups/customer-purchase/previews/SCR-004-1440.png) | [Ảnh](https://github.com/conghung1234/modeva-fashion-commerce/blob/b114d5f/designs/mockups/customer-purchase/previews/SCR-004-768.png) | [Ảnh](https://github.com/conghung1234/modeva-fashion-commerce/blob/b114d5f/designs/mockups/customer-purchase/previews/SCR-004-390.png) |
+| SCR-005 · Checkout/consent | [Ảnh](https://github.com/conghung1234/modeva-fashion-commerce/blob/b114d5f/designs/mockups/customer-purchase/previews/SCR-005-1440.png) | [Ảnh](https://github.com/conghung1234/modeva-fashion-commerce/blob/b114d5f/designs/mockups/customer-purchase/previews/SCR-005-768.png) | [Ảnh](https://github.com/conghung1234/modeva-fashion-commerce/blob/b114d5f/designs/mockups/customer-purchase/previews/SCR-005-390.png) |
+| SCR-006 · Thanh toán MOCK | [Ảnh](https://github.com/conghung1234/modeva-fashion-commerce/blob/b114d5f/designs/mockups/customer-purchase/previews/SCR-006-1440.png) | [Ảnh](https://github.com/conghung1234/modeva-fashion-commerce/blob/b114d5f/designs/mockups/customer-purchase/previews/SCR-006-768.png) | [Ảnh](https://github.com/conghung1234/modeva-fashion-commerce/blob/b114d5f/designs/mockups/customer-purchase/previews/SCR-006-390.png) |
+| SCR-007 · Kết quả/tra intent | [Ảnh](https://github.com/conghung1234/modeva-fashion-commerce/blob/b114d5f/designs/mockups/customer-purchase/previews/SCR-007-1440.png) | [Ảnh](https://github.com/conghung1234/modeva-fashion-commerce/blob/b114d5f/designs/mockups/customer-purchase/previews/SCR-007-768.png) | [Ảnh](https://github.com/conghung1234/modeva-fashion-commerce/blob/b114d5f/designs/mockups/customer-purchase/previews/SCR-007-390.png) |
+| SCR-011 · Lịch sử đơn | [Ảnh](https://github.com/conghung1234/modeva-fashion-commerce/blob/b114d5f/designs/mockups/customer-purchase/previews/SCR-011-1440.png) | [Ảnh](https://github.com/conghung1234/modeva-fashion-commerce/blob/b114d5f/designs/mockups/customer-purchase/previews/SCR-011-768.png) | [Ảnh](https://github.com/conghung1234/modeva-fashion-commerce/blob/b114d5f/designs/mockups/customer-purchase/previews/SCR-011-390.png) |
+| SCR-012 · Chi tiết/timeline | [Ảnh](https://github.com/conghung1234/modeva-fashion-commerce/blob/b114d5f/designs/mockups/customer-purchase/previews/SCR-012-1440.png) | [Ảnh](https://github.com/conghung1234/modeva-fashion-commerce/blob/b114d5f/designs/mockups/customer-purchase/previews/SCR-012-768.png) | [Ảnh](https://github.com/conghung1234/modeva-fashion-commerce/blob/b114d5f/designs/mockups/customer-purchase/previews/SCR-012-390.png) |
+| SCR-013 · Đề nghị hủy/dialog | [Ảnh](https://github.com/conghung1234/modeva-fashion-commerce/blob/b114d5f/designs/mockups/customer-purchase/previews/SCR-013-1440.png) | [Ảnh](https://github.com/conghung1234/modeva-fashion-commerce/blob/b114d5f/designs/mockups/customer-purchase/previews/SCR-013-768.png) | [Ảnh](https://github.com/conghung1234/modeva-fashion-commerce/blob/b114d5f/designs/mockups/customer-purchase/previews/SCR-013-390.png) |
+| SCR-014 · Đề nghị trả | [Ảnh](https://github.com/conghung1234/modeva-fashion-commerce/blob/b114d5f/designs/mockups/customer-purchase/previews/SCR-014-1440.png) | [Ảnh](https://github.com/conghung1234/modeva-fashion-commerce/blob/b114d5f/designs/mockups/customer-purchase/previews/SCR-014-768.png) | [Ảnh](https://github.com/conghung1234/modeva-fashion-commerce/blob/b114d5f/designs/mockups/customer-purchase/previews/SCR-014-390.png) |
+| SCR-015 · Hồ sơ trả | [Ảnh](https://github.com/conghung1234/modeva-fashion-commerce/blob/b114d5f/designs/mockups/customer-purchase/previews/SCR-015-1440.png) | [Ảnh](https://github.com/conghung1234/modeva-fashion-commerce/blob/b114d5f/designs/mockups/customer-purchase/previews/SCR-015-768.png) | [Ảnh](https://github.com/conghung1234/modeva-fashion-commerce/blob/b114d5f/designs/mockups/customer-purchase/previews/SCR-015-390.png) |
+| SCR-016 · Đề nghị hoàn/dialog | [Ảnh](https://github.com/conghung1234/modeva-fashion-commerce/blob/b114d5f/designs/mockups/customer-purchase/previews/SCR-016-1440.png) | [Ảnh](https://github.com/conghung1234/modeva-fashion-commerce/blob/b114d5f/designs/mockups/customer-purchase/previews/SCR-016-768.png) | [Ảnh](https://github.com/conghung1234/modeva-fashion-commerce/blob/b114d5f/designs/mockups/customer-purchase/previews/SCR-016-390.png) |
+| SCR-017 · Phản ánh giao nhận | [Ảnh](https://github.com/conghung1234/modeva-fashion-commerce/blob/b114d5f/designs/mockups/customer-purchase/previews/SCR-017-1440.png) | [Ảnh](https://github.com/conghung1234/modeva-fashion-commerce/blob/b114d5f/designs/mockups/customer-purchase/previews/SCR-017-768.png) | [Ảnh](https://github.com/conghung1234/modeva-fashion-commerce/blob/b114d5f/designs/mockups/customer-purchase/previews/SCR-017-390.png) |
+| SCR-042 · Phiên/quyền | [Ảnh](https://github.com/conghung1234/modeva-fashion-commerce/blob/b114d5f/designs/mockups/customer-purchase/previews/SCR-042-1440.png) | [Ảnh](https://github.com/conghung1234/modeva-fashion-commerce/blob/b114d5f/designs/mockups/customer-purchase/previews/SCR-042-768.png) | [Ảnh](https://github.com/conghung1234/modeva-fashion-commerce/blob/b114d5f/designs/mockups/customer-purchase/previews/SCR-042-390.png) |
+| SCR-043 · Chính sách/giới thiệu/liên hệ | [Ảnh](https://github.com/conghung1234/modeva-fashion-commerce/blob/b114d5f/designs/mockups/customer-purchase/previews/SCR-043-1440.png) | [Ảnh](https://github.com/conghung1234/modeva-fashion-commerce/blob/b114d5f/designs/mockups/customer-purchase/previews/SCR-043-768.png) | [Ảnh](https://github.com/conghung1234/modeva-fashion-commerce/blob/b114d5f/designs/mockups/customer-purchase/previews/SCR-043-390.png) |
+| SCR-044 · Thoát phiên/dialog | [Ảnh](https://github.com/conghung1234/modeva-fashion-commerce/blob/b114d5f/designs/mockups/customer-purchase/previews/SCR-044-1440.png) | [Ảnh](https://github.com/conghung1234/modeva-fashion-commerce/blob/b114d5f/designs/mockups/customer-purchase/previews/SCR-044-768.png) | [Ảnh](https://github.com/conghung1234/modeva-fashion-commerce/blob/b114d5f/designs/mockups/customer-purchase/previews/SCR-044-390.png) |
 
 ## Luồng xem ngắn
 
@@ -38,8 +38,8 @@ SCR-015/016/017 chỉ customer view; staff fields/actions của cùng Screen ID 
 
 - [customer-purchase.json](../../../docs/07-ui-ux-design/customer-purchase.json): nguồn fixtures/specs/scenarios/partial AC trace. `purchase-data.js` sinh từ JSON; không sửa riêng file sinh. `index.html`, `purchase.css`, `purchase.js` là native source chỉnh sửa layout/interaction.
 - Style nền, token, logo và font kế thừa [Design System](../../design-system/DESIGN_SYSTEM.md); [font/logo license và credits](../../design-system/ASSET_CREDITS.md).
-- Ảnh AI tái sử dụng PNG gốc của P07-02, bố trí panel bằng CSS, không sửa pixel hoặc lấy ảnh thương hiệu: [credits và prompt](../customer-discovery/README.md), [generation metadata](../customer-discovery/assets/generation.json). Không asset bên ngoài mới.
-- [Wireframe entry](../../wireframes/customer-purchase/index.html) dùng cùng data/renderer, chuyển low fidelity bằng HTML attribute; ô ảnh trung tính chỉ thuộc wireframe. [P07-02 khám phá/tài khoản](../customer-discovery/README.md) giữ thiết kế đã có.
+- Ảnh AI tái sử dụng PNG gốc của bước 07.02, bố trí panel bằng CSS, không sửa pixel hoặc lấy ảnh thương hiệu: [credits và prompt](../customer-discovery/README.md), [generation metadata](../customer-discovery/assets/generation.json). Không asset bên ngoài mới.
+- [Wireframe entry](../../wireframes/customer-purchase/index.html) dùng cùng data/renderer, chuyển low fidelity bằng HTML attribute; ô ảnh trung tính chỉ thuộc wireframe. [bước 07.02 khám phá/tài khoản](../customer-discovery/README.md) giữ thiết kế đã có.
 
 ## Kiểm tra tái lập
 
@@ -55,4 +55,4 @@ python -X utf8 scripts/customer_purchase_pipeline.py --check
 
 Sau khi sửa JSON/data phải sinh data trước QA; QA chụp ảnh thực rồi pipeline mới nhận bằng chứng để sinh spec. `--write-data` không tuyên bố browser/spec review Passed. `--check` chạy lại hành vi/layout/states và kiểm hash nguồn/ảnh, không đổi evidence thủ công.
 
-[qa-evidence.json](qa-evidence.json):140 layout/224 common-state/64 domain-scenario render,94 screenshot và26 nhóm hành vi kiểm trong Chrome thực. Các con số là kiểm artifact, không AC sản phẩm Passed hoặc full WCAG/security/usability/UAT. API P06-05/06/gate8/app/DB/auth/deploy chưa thực hiện.
+[qa-evidence.json](qa-evidence.json):140 layout/224 common-state/64 domain-scenario render,94 screenshot và26 nhóm hành vi kiểm trong Chrome thực. Các con số là kiểm artifact, không AC sản phẩm Passed hoặc full WCAG/security/usability/UAT. API bước 06.05/06/gate8/app/DB/auth/deploy chưa thực hiện.

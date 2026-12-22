@@ -3,7 +3,7 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-SPEC-084 |
-| Phần / trạng thái | P04-07; Draft/Proposed, mô phỏng |
+| Phần / trạng thái | bước 04.07; Draft/Proposed, mô phỏng |
 | CR chính thức đã cấp | 0; chưa có baseline và hồ sơ CR đủ điều kiện |
 
 Các lần sửa nháp dưới đây có nguồn quyết định thật trong phiên làm việc, không mạo nhận khách hàng thật hoặc CR được phê duyệt. Chưa cấp CR-001; giữ cho yêu cầu thay đổi chính thức có baseline và impact review sau này.
@@ -11,7 +11,7 @@ Các lần sửa nháp dưới đây có nguồn quyết định thật trong ph
 | Revision cục bộ | Nguồn yêu cầu | Thay đổi / lý do | Tác động / quyết định | Xác minh |
 |---|---|---|---|---|
 | D1 | Người dùng, DEC-072 | Ưu tiên web core, lược phần chưa cần để tiến tới thiết kế | Hoãn UC chi tiết5 FR ngoài core, giữ đủ80 yêu cầu/source/release; 10 FR ngoài core vẫn trong backlog | [Register UC](use-cases/README.md), [Product Backlog](../08-product-backlog/PRODUCT_BACKLOG.md) |
-| D2 | Người dùng, DEC-078 | Tiếp P04-07 ngắn gọn, giao diện đẹp/dễ sử dụng và dễ trình bày | Cấp BRL, quyết định/trạng thái/RTM; bàn giao hướng UI core, chưa dựng web hoặc bỏ gate | [Checklist/handoff UI](REQUIREMENT_VALIDATION.md), [rules](BUSINESS_RULES_CATALOGUE.md) |
+| D2 | Người dùng, DEC-078 | Tiếp bước 04.07 ngắn gọn, giao diện đẹp/dễ sử dụng và dễ trình bày | Cấp BRL, quyết định/trạng thái/RTM; bàn giao hướng UI core, chưa dựng web hoặc bỏ gate | [Checklist/handoff UI](REQUIREMENT_VALIDATION.md), [rules](BUSINESS_RULES_CATALOGUE.md) |
 
 Nguồn lịch sử: [Decision Log](../../DECISION_LOG.md), Git log và các review từng phần. Đây là revision tài liệu đang Proposed, chưa tác động dữ liệu/app hoặc rollout thật.
 

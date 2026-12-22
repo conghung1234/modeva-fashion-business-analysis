@@ -1,4 +1,4 @@
-# Hướng dẫn P09-14 — Hoàn tất và ghi nhận theo nguồn
+# Hướng dẫn bước 09.14 — Hoàn tất và ghi nhận theo nguồn
 
 | Thuộc tính | Giá trị |
 |---|---|
@@ -15,7 +15,7 @@ Giữ các bootstrap trước theo guide tương ứng, không reset/seed để 
 pnpm completion:bootstrap
 ```
 
-Chỉ policy/binding/audit; không order/source/tiền/tồn/grants hoặc backfill tự động. Sau cài, first Delivered mới theo T04 hoặc T12 ghi nhận ngay trong cùng transaction, độc lập tiền. Sales W assigned có thể T05 khi đủ guards. Manager C cần delegation P14 riêng, dù đã được cấp confirm/process/COD ở bước trước:
+Chỉ policy/binding/audit; không order/source/tiền/tồn/grants hoặc backfill tự động. Sau cài, first Delivered mới theo T04 hoặc T12 ghi nhận ngay trong cùng transaction, độc lập tiền. Sales W assigned có thể T05 khi đủ guards. Manager C cần delegation bước 14 riêng, dù đã được cấp confirm/process/COD ở bước trước:
 
 ```powershell
 pnpm completion:bootstrap --delegate manager@modeva.test --version <currentVersion> --key SIM-COMPLETE-MANAGER-001 --reason "SIM explicit T05 Manager delegation"
@@ -33,7 +33,7 @@ Dùng version hiện hành, target verified active và lý do thật trong mô p
 pnpm completion:bootstrap --order <orderId>
 ```
 
-CLI kiểm original consent, first Delivered/physical proof và revision; giữ giờ giao/bản cũ, ghi recordedAt mới thực tế, trả operationId để tra. Same source/backfill lại không đổi mốc hoặc thêm recognition. Không tạo source giao/mốc/tiền giả để vượt guard. Hệ báo cáo sau này phải kiểm observed recordedAt của operation khi đọc asOf; báo cáo chưa triển khai ở P14.
+CLI kiểm original consent, first Delivered/physical proof và revision; giữ giờ giao/bản cũ, ghi recordedAt mới thực tế, trả operationId để tra. Same source/backfill lại không đổi mốc hoặc thêm recognition. Không tạo source giao/mốc/tiền giả để vượt guard. Hệ báo cáo sau này phải kiểm observed recordedAt của operation khi đọc asOf; báo cáo chưa triển khai ở bước 14.
 
 ## Hoàn tất trên UI
 
@@ -43,7 +43,7 @@ CLI kiểm original consent, first Delivered/physical proof và revision; giữ 
 4. Không còn pending source/dispute/return/refund/cancel, quyền/version hiện hành và checkbox reviewer → **Hoàn tất đơn theo nguồn**. Chỉ T05 + operation/audit/version, không charge/reserve/issue lần hai, không đổi recognition.
 5. Owner thấy Completed và timeline đúng nguồn. Vẫn nhận phản ánh sau hoàn tất; nguồn mới/claim/hậu mãi là hồ sơ riêng, không xóa hoặc lùi trạng thái cũ.
 
-Giữ unknown/null/source trái nhau. Không đóng phản ánh thay khách hoặc sửa source/fee/refund flag cho màn hình đủ điều kiện. Nếu carrier source trái nguồn sau Delivered, dùng P12 với current evidence/conclusion hoặc chờ nguồn được giải quyết đúng authority; không mượn Admin.
+Giữ unknown/null/source trái nhau. Không đóng phản ánh thay khách hoặc sửa source/fee/refund flag cho màn hình đủ điều kiện. Nếu carrier source trái nguồn sau Delivered, dùng bước 12 với current evidence/conclusion hoặc chờ nguồn được giải quyết đúng authority; không mượn Admin.
 
 ## HTTP và recovery
 
@@ -59,12 +59,12 @@ Kết quả runtime/CI đã chốt bên dưới; document/gate review không tha
 
 `pnpm verify:completion` CI Ubuntu/Chromium Passed **59 unit / 218 Mongo / 132 browser**, lint/typecheck/build/peers/auditprod; 256 source hashes / 72 runtime screenshots. [Receipt](evidence/p09-14/validation.json), [CI exact application b36b284 success](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/50953893757), [CI receipt](evidence/p09-14/ci.json). `pnpm verify:completion-evidence` Passed. Local check59 unit/lint/types và build Passed;18 selected Mongo Passed/78 skipped,9 browser Passed, current pending-text check1 Passed. Không gọi targeted là full96/96 hoặc cộng targeted reruns/ảnh/document checks vào tổng full CI.
 
-Policy local additive không grants/reset/backfill/order/tiền/tồn. Test namespaces owned/teardown; orphan check sạch. Backend8324a46/UIb36b284 kiểm/push riêng, commit chốt docs/receipts không thay source ứng dụng. Giữ evidence P09-01…13/prompt/design assets và lịch sử định nghĩa P05. Next IDs DOC-SPEC-199 / DEC-143 / CTRL-REVIEW-054. P09-15 chỉ đề xuất hủy có nguồn sau rà hợp đồng/quyền khi được giao, chưa làm.
+Policy local additive không grants/reset/backfill/order/tiền/tồn. Test namespaces owned/teardown; orphan check sạch. Backend8324a46/UIb36b284 kiểm/push riêng, commit chốt docs/receipts không thay source ứng dụng. Giữ evidence bước 09.01…13/prompt/design assets và lịch sử định nghĩa bước 05. Next IDs DOC-SPEC-199 / DEC-143 / CTRL-REVIEW-054. bước 09.15 chỉ đề xuất hủy có nguồn sau rà hợp đồng/quyền khi được giao, chưa làm.
 
-## Nối tiếp P09-15
+## Nối tiếp bước 09.15
 
-Phạm vi hiện hành và bằng chứng ở [hướng dẫn hủy có nguồn](CANCELLATION_GUIDE.md). Request hủy riêng với quyết định C/nguồn độc lập; active request giữ fence với chuyển bước/physical issue/new capture. T06/T07/T08 chỉ R-release/Qsame trước bàn giao và tiền đã rõ; actual handoff/unknown/ACK giữ stop/reconciliation work. Không tự đảo COD/recognition/refund hoặc quota; Manager restore quota là action riêng. Kết quả/giới hạn phía trên là snapshot từng phase, không thay receipt/runtime P15.
+Phạm vi hiện hành và bằng chứng ở [hướng dẫn hủy có nguồn](CANCELLATION_GUIDE.md). Request hủy riêng với quyết định C/nguồn độc lập; active request giữ fence với chuyển bước/physical issue/new capture. T06/T07/T08 chỉ R-release/Qsame trước bàn giao và tiền đã rõ; actual handoff/unknown/ACK giữ stop/reconciliation work. Không tự đảo COD/recognition/refund hoặc quota; Manager restore quota là action riêng. Kết quả/giới hạn phía trên là snapshot từng phase, không thay receipt/runtime bước 15.
 
-## Nối tiếp P09-16
+## Nối tiếp bước 09.16
 
-Scope hiện hành/bằng chứng ở [hướng dẫn trả hàng và hoàn tiền](AFTERSALES_GUIDE.md). Physical return/eligibility/commercial reduce/cash refund có nguồn và quyền riêng; H không đồng nghĩa mất quyền hoàn, source unknown không cho lặp effect. Paid cancellation giữ nguồn P15, refund proposal không tạo case nhận hàng giả; Returned giữ recognition/COD history, cash refund không tự tăng Q hoặc hoàn quota. Các kết quả/giới hạn phía trên là historical snapshot từng phase.
+Scope hiện hành/bằng chứng ở [hướng dẫn trả hàng và hoàn tiền](AFTERSALES_GUIDE.md). Physical return/eligibility/commercial reduce/cash refund có nguồn và quyền riêng; H không đồng nghĩa mất quyền hoàn, source unknown không cho lặp effect. Paid cancellation giữ nguồn bước 15, refund proposal không tạo case nhận hàng giả; Returned giữ recognition/COD history, cash refund không tự tăng Q hoặc hoàn quota. Các kết quả/giới hạn phía trên là historical snapshot từng phase.

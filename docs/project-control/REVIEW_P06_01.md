@@ -1,10 +1,10 @@
-# Review P06-01 — Kiến trúc và DFD web core
+# Review bước 06.01 — Kiến trúc và DFD web core
 
 | Thuộc tính | Giá trị |
 |---|---|
 | Control ID | CTRL-REVIEW-027 |
 | Ngày / trạng thái | 2026-12-20; đủ đầu ra core/review nội bộ, mô phỏng/Draft-Proposed |
-| Phạm vi | P06-01 theo prompt26 và steering MongoDB/đơn giản/đẩy nhanh; chưa P06-02, UI, app, database hoặc deploy |
+| Phạm vi | bước 06.01 theo prompt26 và steering MongoDB/đơn giản/đẩy nhanh; chưa bước 06.02, UI, app, database hoặc deploy |
 
 ## Đầu ra và lựa chọn
 
@@ -25,7 +25,7 @@ DFD theo [quy ước/từ điển](../../diagrams/dfd/README.md): Context riêng
 | View coverage/source-view | Passed25 output:8 Mermaid/8 SVG/8 PNG +từ điển README; mỗi luồng Level0 có mặt đúng một lần trên bộ3 trang, mỗi luồng con đúng một lần trên hình Level1. SVG parse XML/độ rộng nhãn và tái sinh khớp byte sau chuẩn hóa CRLF |
 | Negative source guards | Passed6 ca trong bộ nhớ bị từ chối: sai payload core, đổi tác nhân ngoài, lệch payload con, nối store-store, tạo cổng cha giả, trùng ID luồng. Không sửa file nguồn để thử |
 | Xem hình | Đã mở8 PNG; sửa hai nhãn I02/I04 chồng nhau, điểm bám luồng vào2.0 và thêm nhãn mô phỏng. Mở lại ảnh liên quan sau sửa. Hình dài dùng để đọc phóng to, không coi mỗi trang là một mức |
-| Đồng bộ | SRS renderer thêm note MongoDB sau đoạn master-stack P04 giữ nguyên; source-view SRS được sinh/kiểm lại. README Anh-Việt sửa stack/trạng thái/bước tiếp bị cũ P04-07; ID/PROGRESS/TASKS/NEXT_STEPS/PROJECT_PLAN/DEC-088/089 nhất quán |
+| Đồng bộ | SRS renderer thêm note MongoDB sau đoạn master-stack bước 04 giữ nguyên; source-view SRS được sinh/kiểm lại. README Anh-Việt sửa stack/trạng thái/bước tiếp bị cũ bước 04.07; ID/PROGRESS/TASKS/NEXT_STEPS/PROJECT_PLAN/DEC-088/089 nhất quán |
 | Bảo toàn nguồn | Passed đối chiếu Git với2220cdc: file cũ chỉ thay tracking/README/ID/SRS-note/renderer SRS đúng whitelist; bỏ đúng paragraph note mới thì toàn thân SRS khớp bản cũ. CTX/UML/BPMN/Excel/ASM/Phase1/2/3/requirement/OQ/BRL/UC/US-AC/RTM không đổi |
 | Kiểm file | Passed8 PNG mới decode/verify, kích thước4 hình kiến trúc khớp JSON; source-view SRS và25 output design Passed. Passed200 Markdown/149 business Document ID duy nhất/11168 local links và explicit anchors; UTF-8/replacement-character/limited secret patterns và diff check. Không kiểm URL ngoài hoặc sản phẩm |
 
@@ -39,4 +39,4 @@ Nguồn nghiệp vụ/trace, CTX-001/BPMN/UML/Excel cũ giữ nguyên. SRS chỉ
 
 A [4853aa5](https://github.com/conghung1234/modeva-fashion-business-analysis/commit/4853aa52a9f1ac1d32cadfb7d5deb1ad6ab123fd) kiến trúc và B [5539a65](https://github.com/conghung1234/modeva-fashion-business-analysis/commit/5539a65fa52848f31d8b5bac7edba09dfaf9513d) DFD đã push riêng, HEAD/remote main khớp sau từng nhóm. C review/README/SRS/tracking commit sau kiểm, mã cuối tra Git log/remote để tránh tự tham chiếu.
 
-Đủ đầu ra P06-01 core/review nội bộ, không toàn Phase6 hoặc baseline/gate8. Bước tiếp khi được giao: **P06-02 — mô hình document/quan hệ MongoDB, Class Diagram, từ điển từng field và CRUD**. Chưa tự thực hiện, dựng UI, cài stack, chạy DB, UAT hoặc deploy.
+Đủ đầu ra bước 06.01 core/review nội bộ, không toàn Phase6 hoặc baseline/gate8. Bước tiếp khi được giao: **bước 06.02 — mô hình document/quan hệ MongoDB, Class Diagram, từ điển từng field và CRUD**. Chưa tự thực hiện, dựng UI, cài stack, chạy DB, UAT hoặc deploy.

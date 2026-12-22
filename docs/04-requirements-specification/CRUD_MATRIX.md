@@ -4,7 +4,7 @@
 |---|---|
 | Document ID | DOC-SPEC-007 |
 | Version / ngày | 0.1 / 2026-12-20 |
-| Phần | P04-02 |
+| Phần | bước 04.02 |
 | Trạng thái | Draft/Proposed, mô phỏng phục vụ học tập; chưa baseline/phê duyệt/triển khai |
 
 ## Cách đọc
@@ -71,7 +71,7 @@ C/R/U/D của handler có thể là tác động hệ thống dưới yêu cầu
 
 Ma trận có đủ41 FR/46 khái niệm, phần fullscope/conditional vẫn được ghi chứ không đang triển khai. Ma trận không tự chứng minh có thao tác nào cho mọi người hoặc đủ recovery; phải đối chiếu FRD/các OQ và Role & Permission Matrix trước baseline. Implementation/test/UAT/gate8 Not Run.
 
-## Refinement P06-02 — tác động lên MongoDB core
+## Refinement bước 06.02 — tác động lên MongoDB core
 
 **MÔ PHỎNG / Proposed.** Bảng41 FR/46 khái niệm phía trên giữ nguyên nguồn phân tích. [Thiết kế MongoDB](../06-system-design/DATABASE_DESIGN.md) và [field dictionary](../06-system-design/DATA_DICTIONARY.md) phân biệt collection/entry nhúng/query dẫn xuất; không là collection permission hoặc DDL đã chạy. Mapping đầy đủ46 khái niệm được ghi tại thiết kế, không ép một khái niệm thành một collection.
 
@@ -88,7 +88,7 @@ Ma trận có đủ41 FR/46 khái niệm, phần fullscope/conditional vẫn đ�
 | Nhận thực hiện/ghi hoàn | refunds, moneyEvents, operations, auditLogs | payments, refunds, returnCases, policies, users, storeConfig | payments, refunds, operations, storeConfig | — | Serialize payment budget C−Rf−P; confirmed/posting unknown giữ P, không chạy lại intent mới. |
 | Đối soát/tranh lệch | operations, moneyEvents, auditLogs | payments, refunds, moneyEvents, shipments, stockMovements, policies, storeConfig | operations, payments, refunds, shipments, storeConfig | — | Correction là event mới; nguồn chưa rõ giữ work/unknown, không ép totals. |
 | Grant/công việc | operations, auditLogs | users, sessions, operations, policies, storeConfig | users, sessions, operations, orders, purchaseRequests, storeConfig | — | Đúng authority/personKey/reviewer, subset ORD; assignee không cấp business approval. |
-| Báo cáo core | — | orders, payments, refunds, moneyEvents, inventory, stockMovements, returnCases, stockDocuments, policies, auditLogs | — | — | Read-only scope/definition/kỳ/as-of/coverage; không DB query đã chạy ở P06-02. |
-| Khởi tạo cấu hình sau gate8 | storeConfig | policies | — | — | Chỉ môi trường mới/seed có quyền, chưa chạy ở P06-02; một doc MODEVA_MAIN. |
+| Báo cáo core | — | orders, payments, refunds, moneyEvents, inventory, stockMovements, returnCases, stockDocuments, policies, auditLogs | — | — | Read-only scope/definition/kỳ/as-of/coverage; không DB query đã chạy ở bước 06.02. |
+| Khởi tạo cấu hình sau gate8 | storeConfig | policies | — | — | Chỉ môi trường mới/seed có quyền, chưa chạy ở bước 06.02; một doc MODEVA_MAIN. |
 
 C/U còn bao gồm audit/operation phù hợp, không bắt mọi truy vấn tạo event. Policies/stockMovements/moneyEvents/auditLogs append-only, không U/D lịch sử. U orders gồm append revision/stageEvents/commercialAdjustments có nguồn; không sửa snapshot đã consent. D carts.lines[] chỉ xóa entry nháp của own context; không delete transaction parent. Full exchange/stacking/NCC/PO/wishlist/review/alert/export và conditional notification giữ backlog gốc, không thêm storage giả để gọi đủ core.

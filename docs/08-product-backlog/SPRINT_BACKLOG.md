@@ -3,13 +3,13 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-SPEC-080 |
-| Phần / ngày | P04-06 / 2026-12-20 |
+| Phần / ngày | bước 04.06 / 2026-12-20 |
 | Trạng thái | Candidate — not committed; mô phỏng phục vụ học tập |
 | Sprint Goal đề xuất | Khung quyền, catalogue công bố và giỏ own-context có validation/error states. |
 | Capacity / estimate / thời lượng | Not estimated / chưa ước lượng / chưa cam kết ngày hoặc duration |
 | Execution / product tests | Not Started / Not Run |
 
-[Product Backlog/DoR/DoD](PRODUCT_BACKLOG.md) là nguồn ưu tiên và điều kiện. Candidate dùng để chọn một lát cắt thiết kế/xây dựng sau khi đủ gate, không khởi chạy sprint hoặc code ở P04-06. Không coi7 stories là bằng chứng fit capacity. Cần nhóm ước lượng/đàm phán scope trước commitment.
+[Product Backlog/DoR/DoD](PRODUCT_BACKLOG.md) là nguồn ưu tiên và điều kiện. Candidate dùng để chọn một lát cắt thiết kế/xây dựng sau khi đủ gate, không khởi chạy sprint hoặc code ở bước 04.06. Không coi7 stories là bằng chứng fit capacity. Cần nhóm ước lượng/đàm phán scope trước commitment.
 
 ## Stories đề xuất theo thứ tự phụ thuộc
 

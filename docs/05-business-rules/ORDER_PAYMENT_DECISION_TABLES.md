@@ -3,7 +3,7 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-SPEC-092 |
-| Phần / trạng thái | P05-02; Draft/Proposed, mọi số tiền/sự kiện mô phỏng |
+| Phần / trạng thái | bước 05.02; Draft/Proposed, mọi số tiền/sự kiện mô phỏng |
 
 Nguồn sửa: [order-payment-model.json](order-payment-model.json), sinh/kiểm bằng [pipeline](../../scripts/order_payment_pipeline.py). Tái dùng [ma trận8×8](ORDER_STATE_RULES.md#transition-matrix), [DT-02 xét hủy/DT-03 nhận thực hiện hoàn](../04-requirements-specification/DECISION_TABLES.md) và [bảng tồn kho](INVENTORY_DECISION_TABLES.md); không chép lại. Hai bảng dưới thêm nhận event tiền và kết thúc nghĩa vụ hoàn, không là test API/database hoặc payment thật.
 
@@ -67,7 +67,7 @@ OP-F07 nguồn đã hoàn nhưng posting chưa rõ: fixture dùng projection kin
 
 ## Hai đề nghị hoàn cùng trần — lịch sử mô phỏng
 
-C350.000/Rf100.000/P60.000 cho L190.000. Cả A và B cùng nhìn L190.000, mỗi bên xin150.000. OP-H01 A nhận thực hiện trước: P210.000/L40.000, B bị chặn khi tái kiểm. OP-H02 thứ tự đảo, B thắng và A bị chặn. Không ưu tiên người/role ngầm; cả2 đề nghị có thể được lưu/duyệt trước nhưng không cùng được nhận thực hiện vượt trần.
+C350.000/Rf100.000/bước 60.000 cho L190.000. Cả A và B cùng nhìn L190.000, mỗi bên xin150.000. OP-H01 A nhận thực hiện trước: P210.000/L40.000, B bị chặn khi tái kiểm. OP-H02 thứ tự đảo, B thắng và A bị chặn. Không ưu tiên người/role ngầm; cả2 đề nghị có thể được lưu/duyệt trước nhưng không cùng được nhận thực hiện vượt trần.
 
 Đây là hai thứ tự tuần tự hóa kỳ vọng, chưa chạy hai transaction/database thật. Bộ kiểm chỉ rà số học/guard/nguồn-view; OP-F/OP-H/OP-DT là nhãn cục bộ, không TC/AC/BRL mới hoặc test sản phẩm Passed. Payment thật, bank/carrier integration, race/rollback/recovery/permission/UX/UAT còn Not Run.
 

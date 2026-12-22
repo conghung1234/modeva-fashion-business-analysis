@@ -1,4 +1,4 @@
-# Review P09-02 — Tài khoản và phân quyền sáu vai trò
+# Review bước 09.02 — Tài khoản và phân quyền sáu vai trò
 
 | Thuộc tính | Giá trị |
 |---|---|
@@ -21,15 +21,15 @@
 
 Đã kiểm registration trùng song song/no auto-login, six-role routes, Customer own data, assigned-only/contact creation/reassignment/replay denial, current authority/scope, version428/412/replay409, stafflocked/no proof activation422, self/same-person denial, đổi quyền/khóa thu phiên, old logout cookie401, expiry/authVersion, CSRF/duplicateJSON/mass-assignment/body bounds, durable throttle concurrent+Retry-After, auth retention. Ca outage thật ready503/live200/no fake catalogue/recovery vẫn qua.
 
-Vòng browser đầu có hai lỗi locator implicit-label (select option/textarea value) và ảnh chụp loading; đã dùng role/name và chờ nội dung thật rồi chạy lại. Harness từng bị suite auth xóa JSON report foundation do chung outputDir; đã tách thư mục và chạy lại đầy đủ, không xuất Passed cho lần harness lỗi. Snapshot P09-01 và toàn bộ316ảnh thiết kế cũ không đổi.
+Vòng browser đầu có hai lỗi locator implicit-label (select option/textarea value) và ảnh chụp loading; đã dùng role/name và chờ nội dung thật rồi chạy lại. Harness từng bị suite auth xóa JSON report foundation do chung outputDir; đã tách thư mục và chạy lại đầy đủ, không xuất Passed cho lần harness lỗi. Snapshot bước 09.01 và toàn bộ316ảnh thiết kế cũ không đổi.
 
 GitHub Actions của code commit B đã Passed trên Ubuntu/Chromium từ checkout sạch: [run50741672799](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/50741672799), [receipt API GitHub thật](../09-development/evidence/p09-02/ci.json). Lệnh verify:accounts và document check đều success, artifacts đã upload. Source/document check và gate freshness là bằng chứng riêng, không cộng vào runtime test counts. Commit C chỉ bàn giao tài liệu/receipt, không phải code commit đã chạy trong run này.
 
 ## Giới hạn / bước kế tiếp
 
-P09-02 core local hoàn thành. Chưa cart/catalogue management/order/POS/payment/refund/report runtime, OTP/reset/MFA/email thật, UAT120AC/load/restore hoặc deploy. Retention là CLI thủ công, chưa scheduler. Local loopback throttle không tin forwarding headers; HTTPS có shared ingress bucket bảo thủ, cần trusted IP adapter trước nhiều người dùng. Common store fence chưa benchmark. Identity evidence là nhân vật giả lập, không proof người thật.
+bước 09.02 core local hoàn thành. Chưa cart/catalogue management/order/POS/payment/refund/report runtime, OTP/reset/MFA/email thật, UAT120AC/load/restore hoặc deploy. Retention là CLI thủ công, chưa scheduler. Local loopback throttle không tin forwarding headers; HTTPS có shared ingress bucket bảo thủ, cần trusted IP adapter trước nhiều người dùng. Common store fence chưa benchmark. Identity evidence là nhân vật giả lập, không proof người thật.
 
-Contract/SRS/design sources vẫn giữ snapshot Proposed/NotStarted ở thời điểm thiết kế; runtime scope được ghi riêng, không đổi nguồn để báo toàn bộ acceptance đã Passed. Tiếp P09-03 theo bản chia khi được giao; chưa tự thực hiện phần sau.
+Contract/SRS/design sources vẫn giữ snapshot Proposed/NotStarted ở thời điểm thiết kế; runtime scope được ghi riêng, không đổi nguồn để báo toàn bộ acceptance đã Passed. Tiếp bước 09.03 theo bản chia khi được giao; chưa tự thực hiện phần sau.
 
 ## Git
 

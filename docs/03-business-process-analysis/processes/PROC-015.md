@@ -4,7 +4,7 @@
 |---|---|
 | Document ID | DOC-PROC-021 |
 | Version / ngày | 0.1 / 2026-12-20 |
-| Phần / Process ID | P03-06 / PROC-015, alias PR-015 theo DEC-043 |
+| Phần / Process ID | bước 03.06 / PROC-015, alias PR-015 theo DEC-043 |
 | Trạng thái | AS-IS mô phỏng / TO-BE Proposed, chưa POS MODEVA hoạt động |
 
 ## Mục tiêu, actor và ranh giới

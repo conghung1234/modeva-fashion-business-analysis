@@ -1,10 +1,10 @@
-# Review P06-06 — API giao dịch core và System Design Review
+# Review bước 06.06 — API giao dịch core và System Design Review
 
 | Thuộc tính | Giá trị |
 |---|---|
 | Control ID | CTRL-REVIEW-038 |
 | Ngày / trạng thái | 2026-12-21 / hoàn thành đầu ra thiết kế core / Draft-Simulated |
-| Phạm vi | Prompt31/P06-06 theo core; chưa code ứng dụng hoặc thực hiện lại gate |
+| Phạm vi | Prompt31/bước 06.06 theo core; chưa code ứng dụng hoặc thực hiện lại gate |
 | Bằng chứng | MÔ PHỎNG; không phê duyệt từ cửa hàng hoặc kết quả vận hành thật |
 | Implementation / product test | Not Started / Not Run |
 
@@ -38,7 +38,7 @@ Các thư viện validator là công cụ tài liệu ở tmp theo validation-re
 
 Đã review kiến trúc ↔ Mongo ↔ quyền/DTO ↔ API ↔ UI. Các điểm cần áp dụng khi code có trong System Design Review: password/own profile, Guest cart/proof riêng, version/consent, scoped DTO, source/posting, POS handoff, report metric/coverage và lookup cùng intent. Không thay prototype có bằng chứng lịch sử chỉ để đồng bộ text backend trong lượt này.
 
-**Tiếp review lại P08-01 theo các inputs mới.** Gate trước API vẫn là snapshot Blocked; checker có assertion cũ về API chưa tồn tại cần cập nhật và rà lại, không chỉ đổi Ready. Cần disposition từng trace gap, promote/adjudicate valid-request rule, review 68 Must/acceptance roll-up và 24 OQ theo quyết định mô phỏng mới. Đây là bước tiếp theo, chưa tự thực hiện trong P06-06.
+**Tiếp review lại bước 08.01 theo các inputs mới.** Gate trước API vẫn là snapshot Blocked; checker có assertion cũ về API chưa tồn tại cần cập nhật và rà lại, không chỉ đổi Ready. Cần disposition từng trace gap, promote/adjudicate valid-request rule, review 68 Must/acceptance roll-up và 24 OQ theo quyết định mô phỏng mới. Đây là bước tiếp theo, chưa tự thực hiện trong bước 06.06.
 
 ## Git
 
@@ -46,4 +46,4 @@ Các thư viện validator là công cụ tài liệu ở tmp theo validation-re
 - B [5d71ba3](https://github.com/conghung1234/modeva-fashion-commerce/commit/5d71ba3faff84c95e8a73e91e5c1516b6ce681bf): OpenAPI/guide/System Design Review/RTM/Excel và công cụ kiểm, đã push riêng.
 - C: README Việt/Anh, tiến độ, giả định/quyết định, checklist và review này; commit/push sau kiểm link/index. Hash cuối theo Git log, không force/rewrite.
 
-Local HEAD/remote main đã đối chiếu khớp sau các nhóm đã push; kiểm lại sau nhóm C. Dừng tại P06-06, chưa P09/app. ID tiếp DOC-SPEC-166 / DEC-113 / CTRL-REVIEW-039 / API-111 khi có nội dung cần cấp thật.
+Local HEAD/remote main đã đối chiếu khớp sau các nhóm đã push; kiểm lại sau nhóm C. Dừng tại bước 06.06, chưa bước 09/app. ID tiếp DOC-SPEC-166 / DEC-113 / CTRL-REVIEW-039 / API-111 khi có nội dung cần cấp thật.

@@ -3,7 +3,7 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-SPEC-174 |
-| Phần | P09-04 / dữ liệu MÔ PHỎNG, chưa mở bán |
+| Phần | bước 09.04 / dữ liệu MÔ PHỎNG, chưa mở bán |
 
 ## Chạy và quyền
 
@@ -49,7 +49,7 @@ Q gồm R; A=Q−R; H ngoài Q; I ngoài hàng vật lý. I suy từ các nhóm 
 
 ## Runtime/trace theo phạm vi
 
-| Luồng | Nguồn thiết kế | Thực thi P09-04 |
+| Luồng | Nguồn thiết kế | Thực thi bước 09.04 |
 |---|---|---|
 | Đọc tồn và sổ | FR-003/025, SCR-025, API-032…034 | Balance Manager/Kho, assigned availability Sales, opaque cursor và ledger |
 | Phiếu nhận | UC-020, US-033/AC-097…099, SCR-026/027, API-035…037 | List/detail chỉ kind receipt; tạo phiếu dự kiến có source |
@@ -71,4 +71,4 @@ pnpm verify:stock-evidence
 
 verify:stock chạy cả4foundation+10account+8catalogue+8stock browser, lint/typecheck/unit/Mongo/build/peer/audit. test:stock riêng ở port3300 với DBtest/receipt ownership riêng; không reset demo. Port3100/3200 dành cho regression nền tảng/tài khoản. Ca foundation tắt/bật Mongo thật nên chạy khi không có tác vụ demo ghi. Traces auth tắt; không công bố cookie/password.
 
-[ADR173](ADR-004-STOCK-RECEIVING.md) · [Review](../project-control/REVIEW_P09_04.md) · [Bằng chứng P09-04](evidence/p09-04/validation.json).
+[ADR173](ADR-004-STOCK-RECEIVING.md) · [Review](../project-control/REVIEW_P09_04.md) · [Bằng chứng bước 09.04](evidence/p09-04/validation.json).

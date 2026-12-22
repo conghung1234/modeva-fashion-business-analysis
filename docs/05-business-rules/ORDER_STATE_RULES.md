@@ -3,11 +3,11 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-SPEC-090 |
-| Phần / phiên bản | P05-02 / 0.1 |
+| Phần / phiên bản | bước 05.02 / 0.1 |
 | Trạng thái | Draft/Proposed; toàn bộ mô hình và tình huống là mô phỏng |
 | Trace | FR-006/011/014/015/020/022/025/028; UC-010/015…019/023/026; BRL-016/017/019/020/023…030 |
 
-Nguồn sửa: [order-payment-model.json](order-payment-model.json), sinh/kiểm bằng [pipeline](../../scripts/order_payment_pipeline.py). Kế thừa đúng8 state và11 cạnh có guard của [mô hình P04-07](../../diagrams/uml/states.md), thêm T12 nhận trực tiếp/quầy dưới dạng đề xuất để thiết kế. Không đổi nguồn UC/FR/quyền hoặc đóng OQ; T05/T09/T10/T11/T12 còn điều kiện policy cần quyết định trước code.
+Nguồn sửa: [order-payment-model.json](order-payment-model.json), sinh/kiểm bằng [pipeline](../../scripts/order_payment_pipeline.py). Kế thừa đúng8 state và11 cạnh có guard của [mô hình bước 04.07](../../diagrams/uml/states.md), thêm T12 nhận trực tiếp/quầy dưới dạng đề xuất để thiết kế. Không đổi nguồn UC/FR/quyền hoặc đóng OQ; T05/T09/T10/T11/T12 còn điều kiện policy cần quyết định trước code.
 
 <a id="order-state-contract"></a>
 ## Ý nghĩa8 trạng thái

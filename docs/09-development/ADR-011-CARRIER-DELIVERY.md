@@ -3,17 +3,17 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-SPEC-191 |
-| Phần | P09-11 / nghiệp vụ và nguồn hoàn toàn mô phỏng |
+| Phần | bước 09.11 / nghiệp vụ và nguồn hoàn toàn mô phỏng |
 
 ## Phạm vi và nguồn
 
-Người dùng giao P09-11, tiếp tục áp dụng tài liệu tham khảo phù hợp và đẩy nhanh tiến độ. Tái dùng [implementation contract](IMPLEMENTATION_CONTRACT.md), [review protocol](AI_REVIEW_PROTOCOL.md), hạ tầng transaction/test P09-10; giữ các phần đã hoàn chỉnh. Không cài framework/hook tham khảo. Nguồn canonical: [SIM-COM-03/06/10/11](../06-system-design/COMMERCE_DECISIONS.md), [T04](../05-business-rules/ORDER_STATE_RULES.md), [API105/072/073](../06-system-design/api/openapi.yaml). Giữ 6 roles, 24 collections/368 fields, migration0001, stack và Design System.
+Người dùng giao bước 09.11, tiếp tục áp dụng tài liệu tham khảo phù hợp và đẩy nhanh tiến độ. Tái dùng [implementation contract](IMPLEMENTATION_CONTRACT.md), [review protocol](AI_REVIEW_PROTOCOL.md), hạ tầng transaction/test bước 09.10; giữ các phần đã hoàn chỉnh. Không cài framework/hook tham khảo. Nguồn canonical: [SIM-COM-03/06/10/11](../06-system-design/COMMERCE_DECISIONS.md), [T04](../05-business-rules/ORDER_STATE_RULES.md), [API105/072/073](../06-system-design/api/openapi.yaml). Giữ 6 roles, 24 collections/368 fields, migration0001, stack và Design System.
 
 Mở shipment mode trên API105 hiện có; không thêm public callback hoặc nút client set Delivered. Thêm hai route-method API072 own dispute request và API073 own/Sales-assigned read để lời khách không bị carrier claim ghi đè. Không triển khai investigations/conclusions103/104, COD, completion, recognition/reporting hoặc hậu mãi trong phần này.
 
 ## Authority và source identity
 
-Policy commerce.carrier-delivery ID90000000000000000000000c immutable SIM-COM-1, bootstrap additive/no-reset/no-grant. Adapter bearer riêng MODEVA_MOCK_SHIPMENT_BEARER và audience modeva.mock-shipments; không dùng payment bearer, cookie staff/Customer/Guest hoặc client verified/state/amount. API105 body đúng MockEvent; sourceKind phải shipment, intentOperationId là operation physical-handoff P09-10 đã persisted và succeeded. Fixture server giới hạn ack/unknown/delivered/delivered-alias/delivery-failed; không tạo scenario tùy ý.
+Policy commerce.carrier-delivery ID90000000000000000000000c immutable SIM-COM-1, bootstrap additive/no-reset/no-grant. Adapter bearer riêng MODEVA_MOCK_SHIPMENT_BEARER và audience modeva.mock-shipments; không dùng payment bearer, cookie staff/Customer/Guest hoặc client verified/state/amount. API105 body đúng MockEvent; sourceKind phải shipment, intentOperationId là operation physical-handoff bước 09.10 đã persisted và succeeded. Fixture server giới hạn ack/unknown/delivered/delivered-alias/delivery-failed; không tạo scenario tùy ý.
 
 Transport identity là sourceEventRef; cùng ID khác canonical payload409, cùng ID/cùng payload trả receipt gốc kể cả sau chuyển bước. Different event IDs cùng delivery effect dựa original handoff chỉ áp T04 một lần. Cùng key khác source409. Không dedup theo amount/time đơn lẻ. Không lộ credential/payload nội bộ qua public order DTO.
 
@@ -25,7 +25,7 @@ Shipping→Delivered chỉ khi nguồn delivered có occurredAt từ handoffAt �
 
 ACK/unknown/failure không Delivered hoặc Returned; không release/reissue. Callback muộn không lùi Delivered; nguồn không tương thích trạng thái giữ needs_review và lịch sử, không hồi sinh đơn. Sai clock/identity/physical proof bị từ chối rõ. Source confirmed không đồng nghĩa khách đã xác nhận nhận hàng hoặc COD đã thu.
 
-Recognition theo SIM-COM-10 còn cần reporting/recognition policy và definition runtime, hiện recognitionPolicyId null. P09-11 chỉ áp nguồn/T04 và giữ recognition* chưa áp như giới hạn P09-10; không tuyên bố hoàn tất FR026/027 hoặc doanh thu kinh doanh. Không tự chuyển Completed hay sửa kỳ báo cáo.
+Recognition theo SIM-COM-10 còn cần reporting/recognition policy và definition runtime, hiện recognitionPolicyId null. bước 09.11 chỉ áp nguồn/T04 và giữ recognition* chưa áp như giới hạn bước 09.10; không tuyên bố hoàn tất FR026/027 hoặc doanh thu kinh doanh. Không tự chuyển Completed hay sửa kỳ báo cáo.
 
 ## Hai phía của phản ánh
 
@@ -37,4 +37,4 @@ UI own order hiển thị đúng Shipping/Delivered; form chỉ lựa chọn cla
 
 ## Kiểm và tradeoff
 
-Dùng named Mongo/HTTP/UI tests cho source-time/dedup/races/rollback/lost ACK/ownership/revocation/parallel claims; chụp viewport thật và full regression với nguồn hashes. Dừng sau P09-11, không fullUAT/load/restore/deploy. Store fence ưu tiên correctness core một shop, chưa benchmark throughput; adapter là nguồn mô phỏng riêng, không carrier production. Kết quả thực ghi trong guide/review sau local/CI hoàn tất.
+Dùng named Mongo/HTTP/UI tests cho source-time/dedup/races/rollback/lost ACK/ownership/revocation/parallel claims; chụp viewport thật và full regression với nguồn hashes. Dừng sau bước 09.11, không fullUAT/load/restore/deploy. Store fence ưu tiên correctness core một shop, chưa benchmark throughput; adapter là nguồn mô phỏng riêng, không carrier production. Kết quả thực ghi trong guide/review sau local/CI hoàn tất.

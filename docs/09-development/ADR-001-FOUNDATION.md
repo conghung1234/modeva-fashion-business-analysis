@@ -3,10 +3,10 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-SPEC-167 |
-| Phần / trạng thái | P09-01 / Accepted for simulated portfolio |
-| Gate đầu vào | P08-01 Ready for Development tại commit db64ec1 |
+| Phần / trạng thái | bước 09.01 / Accepted for simulated portfolio |
+| Gate đầu vào | bước 08.01 Ready for Development tại commit db64ec1 |
 
-Một ứng dụng Next.js App Router/TypeScript, server Node.js và MongoDB driver chính thức. MongoDB thay PostgreSQL/Prisma theo lựa chọn người dùng. Giữ Design System, sáu role trong thiết kế và các contract nghiệp vụ; P09-01 chỉ triển khai nền tảng, không mở rộng sang đăng nhập hoặc giao dịch.
+Một ứng dụng Next.js App Router/TypeScript, server Node.js và MongoDB driver chính thức. MongoDB thay PostgreSQL/Prisma theo lựa chọn người dùng. Giữ Design System, sáu role trong thiết kế và các contract nghiệp vụ; bước 09.01 chỉ triển khai nền tảng, không mở rộng sang đăng nhập hoặc giao dịch.
 
 ## Phiên bản và tương thích
 
@@ -36,6 +36,6 @@ Một ứng dụng Next.js App Router/TypeScript, server Node.js và MongoDB dri
 
 Migration/index creation không giả atomic DDL: nếu chưa có receipt thì app chưa ready; có thể tiếp tục cùng migration trên database demo trống sau lỗi. Khi đã có dữ liệu hoặc checksum khác, dừng và tạo migration mới/đối chiếu; không cung cấp reset/drop để che lỗi. Backup/restore và migration rollback toàn bộ chưa được thực thi; rollback transaction được kiểm riêng trên database test.
 
-Fonts dùng next/font/local từ bản gốc có OFL. Logo và ảnh AI được copy giữ bytes từ Design System/P07-02; CSS chỉ hiển thị từng panel, không chỉnh pixel. Giấy phép font nằm public/brand/licenses, nguồn ảnh tại [generation.json](../../designs/mockups/customer-discovery/assets/generation.json). Không nhận ảnh là sản phẩm/khách hàng thật.
+Fonts dùng next/font/local từ bản gốc có OFL. Logo và ảnh AI được copy giữ bytes từ Design System/bước 07.02; CSS chỉ hiển thị từng panel, không chỉnh pixel. Giấy phép font nằm public/brand/licenses, nguồn ảnh tại [generation.json](../../designs/mockups/customer-discovery/assets/generation.json). Không nhận ảnh là sản phẩm/khách hàng thật.
 
-Auth/session/RBAC giữ quyết định SIM-FND-1/SIM-COM-1 để P09-02 hiện thực; chưa form đăng nhập hoặc authority đang hoạt động. Kiểm native auth-library compatibility trước phần auth, không coi health checks là server authorization đã Passed.
+Auth/session/RBAC giữ quyết định SIM-FND-1/SIM-COM-1 để bước 09.02 hiện thực; chưa form đăng nhập hoặc authority đang hoạt động. Kiểm native auth-library compatibility trước phần auth, không coi health checks là server authorization đã Passed.

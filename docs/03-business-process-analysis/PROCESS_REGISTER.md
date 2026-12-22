@@ -4,7 +4,7 @@
 |---|---|
 | Document ID | DOC-PROC-001 |
 | Version / ngày | 0.6 / 2026-12-20 |
-| Phần | P03-01, tracking sau P03-06 |
+| Phần | bước 03.01, tracking sau bước 03.06 |
 | Trạng thái | 15 tổng quan/15 mô tả,30 BPMN/60 preview đã kiểm tài liệu; Phase3 đủ hồ sơ nội bộ |
 
 ## Nguồn và ranh giới phần này
@@ -48,7 +48,7 @@ NFR-001…015 là ràng buộc xuyên luồng phù hợp, dù không lặp mọi
 ## Quy ước ID và hiện vật cho các lượt BPMN sau
 
 - Giữ PROC-001…015, không renumber theo thứ tự vẽ. PR-001…015 trong tên file gợi ý của các prompt BPMN ánh xạ1:1 sang PROC cùng phần số, không là15 quy trình khác. Dùng Process ID canonical PROC trong nội dung và trace; không nhân tài liệu để giữ hai bộ ID.
-- Mỗi quy trình có ASIS và TOBE, version riêng; đường dẫn canonical `diagrams/bpmn/PROC-001/as-is.bpmn`, `to-be.bpmn` và preview cùng gốc; mô tả tại `docs/03-business-process-analysis/processes/PROC-001.md`. Khi kết thúc P03-01 các file còn Planned; trạng thái hiện hành theo bảng tracking bên dưới. Đây là tên tương đương theo quy tắc file gợi ý, không thay phạm vi từng lượt.
+- Mỗi quy trình có ASIS và TOBE, version riêng; đường dẫn canonical `diagrams/bpmn/PROC-001/as-is.bpmn`, `to-be.bpmn` và preview cùng gốc; mô tả tại `docs/03-business-process-analysis/processes/PROC-001.md`. Khi kết thúc bước 03.01 các file còn Planned; trạng thái hiện hành theo bảng tracking bên dưới. Đây là tên tương đương theo quy tắc file gợi ý, không thay phạm vi từng lượt.
 - ID phần tử dự kiến: `PROC001_ASIS_Task_01`, `PROC001_TOBE_Gateway_01`, `..._Flow_01`, `..._Pool_Shop`, `..._Lane_Warehouse`; duy nhất trong XML, nhãn tiếng Việt có động từ/đối tượng.
 - Mỗi mô hình kèm mục tiêu/actor/trigger/input/output/preconditions/main/alternative/exception/postconditions/rule notes/pain points/improvements; source/BO/requirement/OQ phải truy được. Rule notes còn Proposed, không tạo BRL giả.
 - Dùng một pool shop và lane theo trách nhiệm cho vận hành nội bộ; khách, carrier/payment mock là participant khác khi có tương tác. Chủ shop kiêm Admin không biến thành hai người độc lập. Không tạo lane cho Excel hoặc cho “phê duyệt độc lập” chưa có người.
@@ -65,9 +65,9 @@ Kiểm XML/schema và reference; đúng pool/lane/sequence/message, gateway và 
 
 ## Trạng thái handoff
 
-Register có15 quy trình, mức phân tích tổng quan đủ P03-01. Tám trạng thái đơn gốc và ma trận quyền/TTL/policy/công thức chưa được chốt chỉ nhờ vẽ luồng. 24 OQ giữ8 Partially clarified — Proposed/16 Open/0 Closed. Catalogue vẫn80 dòng,21 Proposed/59 Needs clarification. Gate Phase8 và build/test/UAT/pilot sản phẩm Not Run.
+Register có15 quy trình, mức phân tích tổng quan đủ bước 03.01. Tám trạng thái đơn gốc và ma trận quyền/TTL/policy/công thức chưa được chốt chỉ nhờ vẽ luồng. 24 OQ giữ8 Partially clarified — Proposed/16 Open/0 Closed. Catalogue vẫn80 dòng,21 Proposed/59 Needs clarification. Gate Phase8 và build/test/UAT/pilot sản phẩm Not Run.
 
-## Tracking chi tiết sau P03-06
+## Tracking chi tiết sau bước 03.06
 
 | Canonical / alias prompt | Mô tả và cặp BPMN | Kiểm tài liệu / giới hạn |
 |---|---|---|
@@ -87,4 +87,4 @@ Register có15 quy trình, mức phân tích tổng quan đủ P03-01. Tám tr�
 | PROC-014 / PR-014 | [Mô tả](processes/PROC-014.md), [AS-IS](../../diagrams/bpmn/PROC-014/as-is.bpmn), [TO-BE](../../diagrams/bpmn/PROC-014/to-be.bpmn) | Như trên; grain/kỳ/as-of/coverage, gross/phí/net và export full scope cùng nguồn/quyền |
 | PROC-015 / PR-015 | [Mô tả](processes/PROC-015.md), [AS-IS](../../diagrams/bpmn/PROC-015/as-is.bpmn), [TO-BE](../../diagrams/bpmn/PROC-015/to-be.bpmn) | Như trên; quầy cùng tồn/giá/quota, ca thường lệ gọn, tiền/giao bất định không áp lại mù |
 
-Hiện30/30 file BPMN AS-IS/TO-BE chi tiết,15/15 mô tả và60 SVG/PNG; đây là số hiện vật, không % effort hoặc hiệu quả. Nguồn/giới hạn XSD/editor ở [BPMN Tooling](../project-control/BPMN_TOOLING.md), review tại [P03-02](../project-control/REVIEW_P03_02.md), [P03-03](../project-control/REVIEW_P03_03.md), [P03-04](../project-control/REVIEW_P03_04.md), [P03-05](../project-control/REVIEW_P03_05.md) và [P03-06](../project-control/REVIEW_P03_06.md). [GAP](GAP_ANALYSIS.md) đối chiếu đủ15 quy trình, [kế hoạch cải tiến](PROCESS_IMPROVEMENTS.md) giữ12 BPI có owner/điều kiện/evidence. Trace013…015 chỉ làm rõ ID/nguồn đã có, không thêm requirement/headcount hoặc đổi policy/OQ; owner/Admin vẫn cùng người. Đủ hồ sơ Phase3 nội bộ, chưa baseline/sign-off/gate Phase8 hoặc ứng dụng.
+Hiện30/30 file BPMN AS-IS/TO-BE chi tiết,15/15 mô tả và60 SVG/PNG; đây là số hiện vật, không % effort hoặc hiệu quả. Nguồn/giới hạn XSD/editor ở [BPMN Tooling](../project-control/BPMN_TOOLING.md), review tại [bước 03.02](../project-control/REVIEW_P03_02.md), [bước 03.03](../project-control/REVIEW_P03_03.md), [bước 03.04](../project-control/REVIEW_P03_04.md), [bước 03.05](../project-control/REVIEW_P03_05.md) và [bước 03.06](../project-control/REVIEW_P03_06.md). [GAP](GAP_ANALYSIS.md) đối chiếu đủ15 quy trình, [kế hoạch cải tiến](PROCESS_IMPROVEMENTS.md) giữ12 BPI có owner/điều kiện/evidence. Trace013…015 chỉ làm rõ ID/nguồn đã có, không thêm requirement/headcount hoặc đổi policy/OQ; owner/Admin vẫn cùng người. Đủ hồ sơ Phase3 nội bộ, chưa baseline/sign-off/gate Phase8 hoặc ứng dụng.

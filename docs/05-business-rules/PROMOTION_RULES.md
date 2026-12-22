@@ -3,7 +3,7 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-SPEC-093 |
-| Phần / phiên bản | P05-03 / 0.1 |
+| Phần / phiên bản | bước 05.03 / 0.1 |
 | Trạng thái | Draft/Proposed; mọi chương trình, số tiền và tình huống đều mô phỏng |
 | Scope | FR-017/018/019 core; FR-041 full stacking giữ ngoài core |
 

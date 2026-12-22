@@ -1,4 +1,4 @@
-# Review P09-08 — Thanh toán online mock
+# Review bước 09.08 — Thanh toán online mock
 
 | Thuộc tính | Giá trị |
 |---|---|
@@ -22,10 +22,10 @@ Guest order proof riêng/DB expiry, Customer own current capabilities; staff ch�
 
 Coverage gồm strict input/JSON/query/Origin/preconditions, Guest/Customer/staff/owner/capability revocation/stale session/DB proof expiry; same/different key races, no-effect retry, unknown/late GET/retry, initial audit rollback, commit-ACK uncertainty giữ original operation ID/version (payment/checkout), confirmed-source/posting fault recovery, event conflict/economic alias/extra capture, late cancellation liability, thiếu receipt/posting proof, actual UI/scenario/response/request loss/storage disabled và responsive320–1440. Cancelled fixture trong DBtest không đại diện cancel workflow runtime.
 
-Các lượt UI ban đầu phát hiện nhãn select không chính xác và selector alert đụng Next route announcer; đã sửa theo semantics, không bỏ test hoặc tăng timeout. Chốt lại toàn bộ nguồn và receipts sau refinement auth/no-effect proof và ảnh unknown chờ kết quả ổn định. Lượt UI bị ngắt có receipt cũ bị ghi đè khi thử cleanup; đã khôi phục bằng chứng ownership bằng đúng namespace/mốc13:01:58–13:02:52 UTC/ba receipt fixture đã áp/capture sources và toàn bộ24collections chỉ simulated, lưu receipt hash trước khi dọn đúng một namespace. Không xóa theo prefix hoặc chạm DB demo. Setup P09-08 nay từ chối ghi đè receipt cũ. Các lượt kiểm hoàn chỉnh cuối dùng namespace/receipt riêng và cleanup có ownership; kiểm cuối không còn namespace test.
+Các lượt UI ban đầu phát hiện nhãn select không chính xác và selector alert đụng Next route announcer; đã sửa theo semantics, không bỏ test hoặc tăng timeout. Chốt lại toàn bộ nguồn và receipts sau refinement auth/no-effect proof và ảnh unknown chờ kết quả ổn định. Lượt UI bị ngắt có receipt cũ bị ghi đè khi thử cleanup; đã khôi phục bằng chứng ownership bằng đúng namespace/mốc13:01:58–13:02:52 UTC/ba receipt fixture đã áp/capture sources và toàn bộ24collections chỉ simulated, lưu receipt hash trước khi dọn đúng một namespace. Không xóa theo prefix hoặc chạm DB demo. Setup bước 09.08 nay từ chối ghi đè receipt cũ. Các lượt kiểm hoàn chỉnh cuối dùng namespace/receipt riêng và cleanup có ownership; kiểm cuối không còn namespace test.
 
 ## Giới hạn và tiếp tục
 
 Thêm3route-method pairs (gồm source-adapter payment), tổng66non-health+2health;062/066/105 đa mode partial, không112API/120AC/fullUAT hoàn tất. Chưa tiền thật, assigned staff payments/COD settlement/POS, staff phân công/confirm/process/fulfillment/cancel/return/refund/report/load/restore/deploy. Giữ stack/Design System/6roles/24collections/368fields/migration0001 và toàn bộ snapshots cũ. [Guide182](../09-development/PAYMENT_GUIDE.md), [ADR181](../09-development/ADR-008-ONLINE-MOCK-PAYMENTS.md).
 
-P09-09 đề xuất tiếp nhận/phân công và xác nhận–xử lý đơn theo nguồn/quyền, rà contract/phụ thuộc trước code; chưa tự triển khai hoặc tìm thấy prompt con gốc. ID tiếp DOC-SPEC-183/DEC-131/CTRL-REVIEW-048.
+bước 09.09 đề xuất tiếp nhận/phân công và xác nhận–xử lý đơn theo nguồn/quyền, rà contract/phụ thuộc trước code; chưa tự triển khai hoặc tìm thấy prompt con gốc. ID tiếp DOC-SPEC-183/DEC-131/CTRL-REVIEW-048.

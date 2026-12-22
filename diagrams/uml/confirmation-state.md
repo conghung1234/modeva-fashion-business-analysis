@@ -1,4 +1,4 @@
-# State xác nhận đơn — lát cắt P06-03
+# State xác nhận đơn — lát cắt bước 06.03
 
 **MÔ PHỎNG / Proposed.** [SVG](confirmation-state.svg) · [PNG](confirmation-state.png) · [PlantUML](confirmation-state.puml). Nguồn chính vẫn [order-payment-model.json](../../docs/05-business-rules/order-payment-model.json), [8 state/12 cạnh](../../docs/05-business-rules/ORDER_STATE_RULES.md); chọn5 cạnh qua [interaction-model.json](../../docs/06-system-design/interaction-model.json), không đổi nguồn gốc.
 

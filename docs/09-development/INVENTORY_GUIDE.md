@@ -3,13 +3,13 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-SPEC-176 |
-| Phần | P09-05 / MÔ PHỎNG, chưa mở bán |
+| Phần | bước 09.05 / MÔ PHỎNG, chưa mở bán |
 
 ## Chạy và chuẩn bị
 
 Giữ Mongo replica set theo [local setup](../11-deployment/LOCAL_SETUP.md), chạy `pnpm dev`, mở [Kiểm kê & điều chỉnh](http://127.0.0.1:3000/van-hanh/kiem-ke). Dùng tài khoản Warehouse và Manager riêng từ [account guide](ACCOUNT_GUIDE.md); mật khẩu chỉ ở .credentials local bị Git ignore. Admin kỹ thuật, Sales, Customer và Guest không có quyền kiểm kê/điều chỉnh mặc định.
 
-Phải có balance được xác minh và journal nguồn khớp. Với SKU mô phỏng thực sự rỗng/chưa có lịch sử, làm opening có evidence rồi nhập đủ nguồn theo [stock guide](STOCK_GUIDE.md). Không chạy opening cho hàng đang có thực hoặc reset dữ liệu để demo. Nếu seed vẫn Chưa rõ, form vô hiệu SKU đó và server cũng từ chối; P09-05 chưa giải quyết baseline dương/lịch sử chưa rõ.
+Phải có balance được xác minh và journal nguồn khớp. Với SKU mô phỏng thực sự rỗng/chưa có lịch sử, làm opening có evidence rồi nhập đủ nguồn theo [stock guide](STOCK_GUIDE.md). Không chạy opening cho hàng đang có thực hoặc reset dữ liệu để demo. Nếu seed vẫn Chưa rõ, form vô hiệu SKU đó và server cũng từ chối; bước 09.05 chưa giải quyết baseline dương/lịch sử chưa rõ.
 
 Đây là định danh, hàng và căn cứ mô phỏng, không phải xác nhận kiểm kê tại cửa hàng thật. Không chia sẻ mật khẩu để một người đóng vai hai người duyệt độc lập.
 
@@ -57,4 +57,4 @@ Lệnh tổng hợp đã Passed:40unit/64Mongo/38browser (4foundation+10account+
 
 `pnpm test:inventory` dùng port3400, DBtest ownership riêng và credential test riêng, không reset demo. Các regression dùng3100/3200/3300. Foundation outage test tắt/bật Mongo thật, nên tránh tác vụ demo ghi đồng thời. Traces auth tắt, không công bố session/password. Test reserved commitments và fault injection chỉ fixture thuộc namespace test, chưa là reservation/order runtime.
 
-[ADR175](ADR-005-INVENTORY-COUNTS.md) · [Ảnh quyết định](evidence/p09-05/approved-1440.png) · [Ảnh đã áp](evidence/p09-05/applied-1440.png).
+[ADR175](ADR-005-INVENTORY-COUNTS.md) · [Ảnh quyết định](https://github.com/conghung1234/modeva-fashion-commerce/blob/b114d5f/docs/09-development/evidence/p09-05/approved-1440.png) · [Ảnh đã áp](https://github.com/conghung1234/modeva-fashion-commerce/blob/b114d5f/docs/09-development/evidence/p09-05/applied-1440.png).

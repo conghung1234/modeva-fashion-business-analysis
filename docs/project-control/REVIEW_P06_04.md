@@ -1,18 +1,18 @@
-# Review P06-04 — Tương tác, điều hướng và cập nhật portfolio Dev +BA
+# Review bước 06.04 — Tương tác, điều hướng và cập nhật portfolio Dev +BA
 
 | Thuộc tính | Giá trị |
 |---|---|
 | Control ID | CTRL-REVIEW-030 |
 | Ngày / trạng thái | 2026-12-20 / đủ đầu ra core và review nội bộ / Draft-Proposed |
 | Bằng chứng | **MÔ PHỎNG phục vụ học tập; chưa ứng dụng hoặc giao dịch chạy thật** |
-| Phạm vi | Prompt29/P06-04 và steering đổi tên/mục tiêu Dev +BA, database diagram, đủ Activity–Sequence cho mọi chức năng web core, mỗi Activity chỉ1 final trong System |
+| Phạm vi | Prompt29/bước 06.04 và steering đổi tên/mục tiêu Dev +BA, database diagram, đủ Activity–Sequence cho mọi chức năng web core, mỗi Activity chỉ1 final trong System |
 
 ## Kết quả
 
-- [5 Sequence vận hành mới](../../diagrams/uml/sequences/README.md): giữ tồn trong checkout, xét hủy/handoff, nhận kiểm hàng trả, duyệt/thực hiện hoàn mock và nhập kho.120 message mới, đủ10 Sequence chi tiết cùng127 message P06-03. Có lỗi quyền/nguồn/bản, known/rejected/unknown và tra cùng ý định; không coi timeout là rollback.
+- [5 Sequence vận hành mới](../../diagrams/uml/sequences/README.md): giữ tồn trong checkout, xét hủy/handoff, nhận kiểm hàng trả, duyệt/thực hiện hoàn mock và nhập kho.120 message mới, đủ10 Sequence chi tiết cùng127 message bước 06.03. Có lỗi quyền/nguồn/bản, known/rejected/unknown và tra cùng ý định; không coi timeout là rollback.
 - [27 cặp Activity–Sequence mức chức năng](../../diagrams/uml/functions/README.md): mỗi UC-001…027 có cả hai hình, phủ31 core FR hiện hành. Thanh toán UC-011, đối soát/COD UC-023 và quầy UC-026; thống kê/báo cáo UC-024; nhập hàng UC-020 đều có đủ.27 Sequence mức chức năng +10 chi tiết =37 Sequence core, không tính ví dụ lịch sử nhập cũ. Hình coordinator lược gọn không thay guard nhiều bước trong bản chi tiết hoặc cấp thêm quyền.
 - **Mỗi Activity đúng1 final ở System**. Toàn29 model gồm27 chức năng và2 bản checkout cũ đều đạt; các nhánh hội tụ qua merge. Final là kết thúc lượt tương tác, không đóng nghĩa vụ pending hoặc tự chuyển Order Completed. Mỗi Sequence đúng1 actor+2 Boundary+1 Control+1 Entity; actor minh họa không ôm mọi capability của UC.
-- [DOC-SPEC-102 State Design](../06-system-design/STATE_DESIGN.md):8 state/12 cạnh lấy nguyên từ P05-02, guard/tác động kho/conditional có bảng; tiền/nguồn/posting/refund/case/chứng từ riêng. Không thêm Cancelled→Confirmed, không initial/final Order mặc định để đóng policy bằng hình.
+- [DOC-SPEC-102 State Design](../06-system-design/STATE_DESIGN.md):8 state/12 cạnh lấy nguyên từ bước 05.02, guard/tác động kho/conditional có bảng; tiền/nguồn/posting/refund/case/chứng từ riêng. Không thêm Cancelled→Confirmed, không initial/final Order mặc định để đóng policy bằng hình.
 - [DOC-SPEC-103 Navigation Design](../06-system-design/NAVIGATION_DESIGN.md): Sitemap/Screen Flow/Navigation Flow,27 UC/6 role/4 vùng và action/grant theo nguồn. Public không bị ép đăng nhập; own/proof/phân công/field/mốc được tái kiểm server, Admin kỹ thuật không tự business approval. Đây là màn hình logic/node ID cục bộ, chưa Screen ID, URL hoặc UI.
 - [Database overview mới](../../diagrams/erd/database-overview.svg): chọn12 collection/10 quan hệ Ref từ schema, gắn PNG trong README Anh-Việt.4 view chi tiết cũ vẫn phủ24 collection/79 Ref path; Class/schema/index/field dictionary không đổi. Có Mermaid chỉnh sửa và SVG/PNG; không foreign key SQL tự động hoặc database đã provision.
 - Tên hiện hành [MODEVA — Fashion Commerce & Store Operations](../../PROJECT_IDENTITY.md), repository [modeva-fashion-commerce](https://github.com/conghung1234/modeva-fashion-commerce), mục tiêu Developer Intern +Business Analyst Intern. GitHub đổi tên cùng repository ID, giữ visibility/default branch/lịch sử; origin mới đã kiểm. Local đã đổi thành `D:\web\modeva-fashion-commerce`. README, Project Overview, tiêu đề Use Case và header nhận diện hiện hành của master prompt đồng bộ; thân prompt/lời stakeholder/bằng chứng lịch sử giữ nguyên.
@@ -43,4 +43,4 @@ Nhận/kiểm/eligibility/refund tách quyền và nguồn. Hàng quay về khô
 
 Đã push riêng và kiểm local/remote main sau từng nhóm: A [68d6319](https://github.com/conghung1234/modeva-fashion-commerce/commit/68d6319c102ef4d7dbb6a18eb150d356f913c363), B [81c1c26](https://github.com/conghung1234/modeva-fashion-commerce/commit/81c1c26312b8698ab8e97ad61ec31ea2ee490a95), C [7a101a1](https://github.com/conghung1234/modeva-fashion-commerce/commit/7a101a152e051148dc2c211dbe1eff4d39c65e45), D [0fba053](https://github.com/conghung1234/modeva-fashion-commerce/commit/0fba05360932b6ea58bb750fb866f40f5552f324). E README/review/ID/tracking sau kiểm, hash cuối tra Git log/remote để tránh tự tham chiếu. Thư mục local được đổi sau D, Git history không rewrite.
 
-Ưu tiên bàn giao **P07-01 UI/UX foundation** theo yêu cầu sớm tới giao diện; P06-05/06 API contracts trong tiến trình gốc vẫn Planned và cần bổ sung trước gate8/code, không coi toàn Phase6 hoàn tất. Chưa tự tạo UI/UX trong lượt này. **App/UI/API/MongoDB/seed/migration/transaction/race/permission/recovery/query report/UX/UAT/gate8/deploy: Not Run.**
+Ưu tiên bàn giao **bước 07.01 UI/UX foundation** theo yêu cầu sớm tới giao diện; bước 06.05/06 API contracts trong tiến trình gốc vẫn Planned và cần bổ sung trước gate8/code, không coi toàn Phase6 hoàn tất. Chưa tự tạo UI/UX trong lượt này. **App/UI/API/MongoDB/seed/migration/transaction/race/permission/recovery/query report/UX/UAT/gate8/deploy: Not Run.**

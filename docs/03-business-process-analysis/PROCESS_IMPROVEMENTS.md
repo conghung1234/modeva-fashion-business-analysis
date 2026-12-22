@@ -4,7 +4,7 @@
 |---|---|
 | Document ID | DOC-PROC-022 |
 | Version / ngày | 0.1 / 2026-12-20 |
-| Phần | P03-06, tổng hợp đủ15 quy trình |
+| Phần | bước 03.06, tổng hợp đủ15 quy trình |
 | Trạng thái |12 BPI Proposed; Implementation Not Started, business verification Not Run |
 
 ## Mục đích và quy ước
@@ -121,4 +121,4 @@ Chưa có actual/baseline thực địa/nhóm đối chứng, không ghi % cải
 
 Mỗi BPI cần trace BO→BR/FR nguồn→rule/UC/US/AC→screen/API→TC→implementation/test result khi đúng phase; đoạn chưa có ghi Planned, không phát sinh ID giả. “Đóng cải tiến” sau này cần policy đã thống nhất, triển khai có evidence, kiểm đạt và phép đo/giới hạn rõ; trạng thái tài liệu hiện tại không đủ đóng bất kỳ GAP/BPI/OQ.
 
-P03-06 chỉ hoàn thành **hồ sơ phân tích**15 quy trình/12 GAP/12 BPI và kế hoạch này.24 OQ giữ8 partial/16 Open/0 Closed; wishlist/review/stacking/NCC/cảnh báo/dashboard/export và notification conditional không bị bỏ. Phần tiếp P04-01 khi được giao sẽ làm BRD/ID/MVP theo prompt15; chưa thực hiện trong tài liệu này, chưa gate8/code.
+bước 03.06 chỉ hoàn thành **hồ sơ phân tích**15 quy trình/12 GAP/12 BPI và kế hoạch này.24 OQ giữ8 partial/16 Open/0 Closed; wishlist/review/stacking/NCC/cảnh báo/dashboard/export và notification conditional không bị bỏ. Phần tiếp bước 04.01 khi được giao sẽ làm BRD/ID/MVP theo prompt15; chưa thực hiện trong tài liệu này, chưa gate8/code.

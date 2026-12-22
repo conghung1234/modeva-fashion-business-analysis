@@ -3,9 +3,9 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-SPEC-165 |
-| Phần / trạng thái | P06-06 / Reviewed-Simulated; chờ review gate mới |
+| Phần / trạng thái | bước 06.06 / Reviewed-Simulated; chờ review gate mới |
 
-**Đủ gói thiết kế giao dịch core để review lại P08-01; chưa Ready for Development.** Không code ứng dụng, kết nối MongoDB, gọi HTTP API, chạy báo cáo DB/UAT/load/restore hoặc deploy. Dữ liệu/vai trò/policy đều mô phỏng, không merchant sign-off. [Decision pack](COMMERCE_DECISIONS.md) · [OpenAPI](api/openapi.yaml) · [Guide](TRANSACTION_API_GUIDE.md) · [Review source](system-design-review.json).
+**Đủ gói thiết kế giao dịch core để review lại bước 08.01; chưa Ready for Development.** Không code ứng dụng, kết nối MongoDB, gọi HTTP API, chạy báo cáo DB/UAT/load/restore hoặc deploy. Dữ liệu/vai trò/policy đều mô phỏng, không merchant sign-off. [Decision pack](COMMERCE_DECISIONS.md) · [OpenAPI](api/openapi.yaml) · [Guide](TRANSACTION_API_GUIDE.md) · [Review source](system-design-review.json).
 
 ## Review15loại sơ đồ
 
@@ -38,9 +38,9 @@ Mọi file và source trong15nhóm được liệt kê ở JSON (không chỉ h�
 | API ↔ Mongo | 24collections/368fields giữ nguyên, operations.kind thêm purchase_request/promotion. Quote/snapshot/typedRef dùng fields có sẵn; money string DTO↔BSON integer; source receipt/posting/ledger tách, fence chống oversell/refund/handoff-cancel cần thực thi và test sau |
 | Quyền ↔ DTO | Admin T không tự có businessC; Manager C có authority/scope; Sales assigned, Warehouse physical; mask server cho order/return/report/payment. UI role picker không là bằng chứng authz |
 | UI ↔ API | 43Screen IDs có endpoint support, SCR-042 dùng error contract; bảng44IDs dưới là handoff, không tự lấp13coreScreen trace-gap paths hoặc nghiệm thu120AC |
-| Đồng bộ field khi code | P07 snapshot có text cũ: password15…128, own profile/address không reason, staff reason có, version/If-Match/bindingVersion, Guest cookie/proof riêng, money string/unknown nullable và source/posting tách. Dùng hai API guide làm contract hiện hành; chưa đổi prototype/316ảnh bằng chứng lịch sử |
+| Đồng bộ field khi code | bước 07 snapshot có text cũ: password15…128, own profile/address không reason, staff reason có, version/If-Match/bindingVersion, Guest cookie/proof riêng, money string/unknown nullable và source/posting tách. Dùng hai API guide làm contract hiện hành; chưa đổi prototype/316ảnh bằng chứng lịch sử |
 | Flow đặc biệt | Request quote và POS quote riêng tránh staff cần cart Customer; amendment quote gắn order/revision; POS cash chưa handoff; hủy/hoàn không nhập kho; Returned không đồng nghĩa đã trả tiền |
-| Report ↔ nghiệp vụ | SIM-COM-10 chốt recognition tại Delivered có nguồn; P05 fixture là historical definition. Cohort/grain/asOf/coverage/masks phải khớp drilldown, không fake query database |
+| Report ↔ nghiệp vụ | SIM-COM-10 chốt recognition tại Delivered có nguồn; bước 05 fixture là historical definition. Cohort/grain/asOf/coverage/masks phải khớp drilldown, không fake query database |
 | NFR ↔ kiểm về sau | SIM-COM-12 đã đặt dataset/load/RPO/RTO/retention cụ thể cho demo. Chưa đo; backup quiesced và restore isolated phải được kiểm thật sau implementation |
 
 ## Handoff44Screen IDs
@@ -96,9 +96,9 @@ Danh sách là hỗ trợ endpoint ở mức Screen ID. API phụ assigned-custo
 
 ## Các mục còn mở trước code
 
-- API/RTM là hỗ trợ thiết kế Draft-Simulated, TC Planned, implementation Not Started/product Not Run.Tại snapshot P06-06 có15direct-BRL gap paths/13coreScreen gaps; P08 review bổ sung BRL-039 và [disposition core](../04-requirements-specification/CORE_GATE_BASELINE.md), hiện raw6BRL gaps gồm1core dependency/5noncore.13coreScreen/10coreAPI path hỗ trợ giữ exact link thật, không tự tạo ID để xóa Planned.
-- P08 đã promote FR-004 valid request thành BRL-039/UC015-R4 từ SIM-COM-01.24OQ chưa Closed; làm rõ mô phỏng chỉ phần contract, policy/adoption/full-scope/owner approval vẫn cần disposition. Không nhận mọi FR của một story đã được từng AC nghiệm thu.
-- Review lại68Must/acceptance roll-up và7nhóm finding của P08 theo inputs mới; target NFR là mục tiêu chưa đo. Snapshot/checker gate cũ có assumption API chưa tồn tại, cần cập nhật rồi review thực, không chạy nguyên checker cũ hoặc chỉ đổi cờ Ready.
-- Trước P09: khóa runtime/library versions, bootstrap grants/person identity, cấu hình secret/adapter/fixture, Mongo replica set, phương án single shared fence và backup trên môi trường demo. Đây là điều kiện triển khai, không cài dịch vụ trong P06-06. Sau code mới kiểm API/schema binding/authz/concurrency/replay/load/restore/SimulatedUAT.
+- API/RTM là hỗ trợ thiết kế Draft-Simulated, TC Planned, implementation Not Started/product Not Run.Tại snapshot bước 06.06 có15direct-BRL gap paths/13coreScreen gaps; bước 08 review bổ sung BRL-039 và [disposition core](../04-requirements-specification/CORE_GATE_BASELINE.md), hiện raw6BRL gaps gồm1core dependency/5noncore.13coreScreen/10coreAPI path hỗ trợ giữ exact link thật, không tự tạo ID để xóa Planned.
+- bước 08 đã promote FR-004 valid request thành BRL-039/UC015-R4 từ SIM-COM-01.24OQ chưa Closed; làm rõ mô phỏng chỉ phần contract, policy/adoption/full-scope/owner approval vẫn cần disposition. Không nhận mọi FR của một story đã được từng AC nghiệm thu.
+- Review lại68Must/acceptance roll-up và7nhóm finding của bước 08 theo inputs mới; target NFR là mục tiêu chưa đo. Snapshot/checker gate cũ có assumption API chưa tồn tại, cần cập nhật rồi review thực, không chạy nguyên checker cũ hoặc chỉ đổi cờ Ready.
+- Trước bước 09: khóa runtime/library versions, bootstrap grants/person identity, cấu hình secret/adapter/fixture, Mongo replica set, phương án single shared fence và backup trên môi trường demo. Đây là điều kiện triển khai, không cài dịch vụ trong bước 06.06. Sau code mới kiểm API/schema binding/authz/concurrency/replay/load/restore/SimulatedUAT.
 
 Kết luận: reviewed trong phạm vi thiết kế core,15loại có source và previews; hợp đồng giao dịch đủ để review gate mới. Giữ Design System/prototype hiện có; không tự chạy gate hoặc bắt đầu code ứng dụng trong lượt này.

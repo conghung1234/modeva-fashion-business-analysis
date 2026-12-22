@@ -1,10 +1,10 @@
-# Review P06-05 — API nền tảng core
+# Review bước 06.05 — API nền tảng core
 
 | Thuộc tính | Giá trị |
 |---|---|
 | Control ID | CTRL-REVIEW-037 |
 | Ngày / trạng thái |2026-12-21 / đủ contract foundation core / Draft-Simulated |
-| Phạm vi | Prompt30/P06-05 theo core, không tự P06-06 hoặc code ứng dụng |
+| Phạm vi | Prompt30/bước 06.05 theo core, không tự bước 06.06 hoặc code ứng dụng |
 | Bằng chứng | MÔ PHỎNG phục vụ học tập; không khách hàng/phê duyệt/vận hành thật |
 | Implementation / product test | Not Started / Not Run |
 
@@ -34,7 +34,7 @@ Các fixtures/guard checks là kiểm mô hình contract, không chứng minh se
 
 ## Gate / phần còn lại
 
-P08-01 được giữ như snapshotBlocked trước API foundation; inputs/checksum/APIpresence hiệnđãđổi. Không rerun/fixcờ trong gatecũ để gọiReady. P06-05 chỉ cải thiện một phầnGATE001/002/003/004/006/007; không đóng toànnhóm hoặc24OQ. NFR010/011 thiếutargets, TTLgiữSKU, promotionrounding/window, refundauthority/window, orderstage/recognitioncutoff cònphầnsau. Các quyết định chỉ chốt subsetmôphỏng cần cho foundation, không sửa sourcepriority hoặc fakeapproval.
+bước 08.01 được giữ như snapshotBlocked trước API foundation; inputs/checksum/APIpresence hiệnđãđổi. Không rerun/fixcờ trong gatecũ để gọiReady. bước 06.05 chỉ cải thiện một phầnGATE001/002/003/004/006/007; không đóng toànnhóm hoặc24OQ. NFR010/011 thiếutargets, TTLgiữSKU, promotionrounding/window, refundauthority/window, orderstage/recognitioncutoff cònphầnsau. Các quyết định chỉ chốt subsetmôphỏng cần cho foundation, không sửa sourcepriority hoặc fakeapproval.
 
 Helper assigned-customer cóexactFR/UC/AC nhưng không tự nhận Screen/action allocation đã được UItest; cần nốiUI/API ởreviewP06-06. P07prototype làsnapshot: cần dùng contract mới về password15, ownprofile/address, version/masks khiimplement; chưa sửaUIảnh/tạoUXtest giả trong phần API.
 
@@ -42,4 +42,4 @@ Helper assigned-customer cóexactFR/UC/AC nhưng không tự nhận Screen/actio
 
 A [3489b96](https://github.com/conghung1234/modeva-fashion-commerce/commit/3489b96c2353e579e4d8eb948897d0e17e93924c): quyếtđịnh/model đãpushriêng. B [caf58a6](https://github.com/conghung1234/modeva-fashion-commerce/commit/caf58a619220c3b6c43b7c3547911c9c401d4194):OpenAPI/guide/trace/RTM+Excel đãpushriêng. Sau mỗi push HEAD/remote main khớp. CREADME/tiếnđộ/assumptions/review pushsaukiểm, hashcuối theoGitlog; khôngforce/rewrite.
 
-Tiếp **P06-06** khi được giao: API giao dịchcore vàSystemDesignReview, sauđóreviewgateP08 mới. Giữ API001…055, cấp API056; chưa cấp TC/BUG/CR giả. Tiếp DOC-SPEC-163/DEC-111/CTRL-REVIEW-038/SCR-045 khi có nội dung thật. Chưa bắt đầuP06-06/P09 hoặc code app.
+Tiếp **bước 06.06** khi được giao: API giao dịchcore vàSystemDesignReview, sauđóreviewgateP08 mới. Giữ API001…055, cấp API056; chưa cấp TC/BUG/CR giả. Tiếp DOC-SPEC-163/DEC-111/CTRL-REVIEW-038/SCR-045 khi có nội dung thật. Chưa bắt đầuP06-06/bước 09 hoặc code app.

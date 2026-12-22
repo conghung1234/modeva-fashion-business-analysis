@@ -4,9 +4,9 @@
 |---|---|
 | Document ID | DOC-ELIC-012 |
 | Version / ngày | 0.2 / 2026-12-20 |
-| Phần | P02-05, chuẩn hóa sau P04-01 |
+| Phần | bước 02.05, chuẩn hóa sau bước 04.01 |
 | Trạng thái | Đề xuất BA từ nguồn mô phỏng; chưa duyệt core/budget/baseline |
-| Revision | 0.1: ranh giới core;0.2: đồng bộ catalogue P04-01, giữ nguyên priority/release và các điểm chưa đủ |
+| Revision | 0.1: ranh giới core;0.2: đồng bộ catalogue bước 04.01, giữ nguyên priority/release và các điểm chưa đủ |
 
 <a id="priority-boundary"></a>
 ## Ranh giới và tiêu chí quyết định
@@ -152,4 +152,4 @@ Các dòng dưới sinh từ CSV, không là 80 quyết định stakeholder đ�
 
 BA tiếp tục truy xuất/loại trùng/phân rã ở các phần sau; vai trò owner/quản lý trong mô phỏng cần xem giá trị/thẩm quyền, TECH/QA xem khả thi/cách kiểm; chủ portfolio quyết định nhịp/capacity học tập. Chưa có ai thật biểu quyết hoặc nhận deadline. Chỉ thay priority/phạm vi có lý do và cập nhật CSV → catalogue/MoSCoW → nguồn/OQ/tiến độ; giữ ID đã dùng, không renumber làm mất truy xuất.
 
-Phase 8 còn phải có BRD/SRS, quy trình/BRL/UC/US/AC, thiết kế/RTM, xử lý mâu thuẫn và điều kiện kiểm được của từng Must. P02-05 không thay gate đó và không cho phép code. Build/test/UAT/pilot sản phẩm Not Run.
+Phase 8 còn phải có BRD/SRS, quy trình/BRL/UC/US/AC, thiết kế/RTM, xử lý mâu thuẫn và điều kiện kiểm được của từng Must. bước 02.05 không thay gate đó và không cho phép code. Build/test/UAT/pilot sản phẩm Not Run.

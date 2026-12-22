@@ -1,4 +1,4 @@
-# Review P09-13 — Thu và đối soát COD theo nguồn
+# Review bước 09.13 — Thu và đối soát COD theo nguồn
 
 | Thuộc tính | Giá trị |
 |---|---|
@@ -36,4 +36,4 @@ Code assertions được đọc ở tests/integration/order-work.test.ts, tests/
 
 Giữ6roles/24collections/368fields/migration0001/stack.81 business route-method pairs +2 health,112design operations/120AC còn partial. Chưa production carrier/bank, cash/POS, general online/refund reconcile hoặc report modes, cancellation/refund execution, Completed/recognition/reporting/full UAT/load/restore/deploy. Fee dùng net posting grain có source, không tuyên bố đây là sổ kế toán production. Không tự thêm maker/checker không có trong matrix; self-review không là independent QA hoặc merchant approval.
 
-ID tiếp197/DEC141/CTRL053. P09-14 chỉ đề xuất hoàn tất/ghi nhận sau rà contracts và được người dùng giao; chưa thực hiện.
+ID tiếp197/DEC141/CTRL053. bước 09.14 chỉ đề xuất hoàn tất/ghi nhận sau rà contracts và được người dùng giao; chưa thực hiện.

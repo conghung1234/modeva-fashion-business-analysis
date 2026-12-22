@@ -1,10 +1,10 @@
-# Review P06-02 — Dữ liệu MongoDB và Class Diagram core
+# Review bước 06.02 — Dữ liệu MongoDB và Class Diagram core
 
 | Thuộc tính | Giá trị |
 |---|---|
 | Control ID | CTRL-REVIEW-028 |
 | Ngày / trạng thái | 2026-12-20; đủ đầu ra core/review nội bộ, mô phỏng/Draft-Proposed |
-| Phạm vi | Prompt27/P06-02 và steering MongoDB/đơn giản/sớm tới UI đẹp/dễ dùng; chưa P06-03 hoặc triển khai |
+| Phạm vi | Prompt27/bước 06.02 và steering MongoDB/đơn giản/sớm tới UI đẹp/dễ dùng; chưa bước 06.03 hoặc triển khai |
 
 ## Đầu ra và quyết định
 
@@ -29,7 +29,7 @@ Bridge46 khái niệm/32 thực thể gợi ý Phase6 và7 nhóm coverage đủ3
 | Source-view | Passed data_design_pipeline --check (2 tài liệu), render_data_design --check (16 output:4 Mermaid/1 PlantUML/5 SVG/5 PNG/README register), specification_pipeline --document crud --check. Schema/diagram selected fields cùng nguồn |
 | Xem sơ đồ | Đã mở5 PNG; sửa nhãn giỏ/quota bị gần nhau và signature available(): Qty/legend composition; hình liên quan được mở/kiểm lại. PNG decode/verify và SVG XML/độ rộng nhãn Passed. Không chạy Mermaid/PlantUML engine |
 | Negative design guards | Passed8 mutant trong bộ nhớ bị từ chối: thiếu concept, thiếu thực thể prompt, thiếu BRL coverage, index path sai, target Ref sai, tiền double, U moneyEvents và class field không có trong schema. Không đổi file nguồn để thử |
-| Regression phù hợp | P06-01 design_diagrams --check giữ25 output/context-DFD balance; SRS source-view --check Passed. Không rerun BPMN editor/XSD hoặc workbook khi nguồn tương ứng không đổi |
+| Regression phù hợp | bước 06.01 design_diagrams --check giữ25 output/context-DFD balance; SRS source-view --check Passed. Không rerun BPMN editor/XSD hoặc workbook khi nguồn tương ứng không đổi |
 | Bảo toàn nguồn | Passed đối chiếu93f47e1: file cũ chỉ thay tracking/README/ID/CRUD-appendix/3 dòng renderer CRUD. Toàn thân41 FR CRUD trước appendix khớp bản cũ; renderer bỏ đúng3 dòng mới thì nguyên bản.80 yêu cầu/24 OQ/BRL/UC/US-AC/quyền/RTM/Excel/ASM/Phase1-3/context/BPMN/UML/architecture/DFD trước lượt không đổi |
 | Kiểm tài liệu | Passed204 Markdown/151 business Document ID duy nhất/11364 local links và explicit anchors; UTF-8/replacement-character/limited secret patterns và diff check. Không kiểm URL ngoài hoặc sản phẩm |
 
@@ -43,4 +43,4 @@ Thiếu identity/Guest proof/normalization/TTL/window/fees/rounding/authority/re
 
 A [3dfa978](https://github.com/conghung1234/modeva-fashion-business-analysis/commit/3dfa9784ad76be3ea97bb4e93adcff751f6ef037) dữ liệu/field và B [72877b8](https://github.com/conghung1234/modeva-fashion-business-analysis/commit/72877b85c69b67f7869b7589159bebf52076d0dd) ERD/Class/CRUD đã push riêng, local/remote main khớp sau từng nhóm. C README/review/ID/tracking commit sau kiểm, hash cuối tra Git log/remote để tránh tự tham chiếu.
 
-Đủ P06-02 core/review nội bộ, không toàn Phase6 hoặc baseline/gate8. **App/UI/API/DB/transaction/recovery/UX/UAT/deploy: Not Run.** Bước tiếp khi được giao là P06-03:5 sequence đăng nhập/giỏ/đặt/thanh toán/xác nhận, Activity/State liên quan và đồng bộ UseCase; giữ1 actor+2 Boundary+1 Control+1 Entity, mọi Activity final/stop ở System. Chưa tự thực hiện phần đó.
+Đủ bước 06.02 core/review nội bộ, không toàn Phase6 hoặc baseline/gate8. **App/UI/API/DB/transaction/recovery/UX/UAT/deploy: Not Run.** Bước tiếp khi được giao là bước 06.03:5 sequence đăng nhập/giỏ/đặt/thanh toán/xác nhận, Activity/State liên quan và đồng bộ UseCase; giữ1 actor+2 Boundary+1 Control+1 Entity, mọi Activity final/stop ở System. Chưa tự thực hiện phần đó.

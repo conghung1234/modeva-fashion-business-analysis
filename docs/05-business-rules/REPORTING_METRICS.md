@@ -3,7 +3,7 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-SPEC-096 |
-| Phần / phiên bản | P05-04 / 0.1 |
+| Phần / phiên bản | bước 05.04 / 0.1 |
 | Trạng thái | Draft/Proposed; định nghĩa và số liệu minh họa mô phỏng, chưa baseline/actual kinh doanh |
 | Trace | FR-027/028, UC-024/023, US-039/AC-115…117, BRL-021/034/035/036 |
 

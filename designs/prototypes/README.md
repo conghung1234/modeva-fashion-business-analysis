@@ -12,7 +12,7 @@ Luồng để mở lần lượt bằng danh sách:
 4. Tiền/báo cáo:034 →035 →036; chọn REP-S1/S2/kênh/metric.037cấu hình mã core.
 5. Kho/kỹ thuật:025…030/038 theo nhiệm vụ; Admin039/040/041, không mặc định phê duyệt nghiệp vụ.
 
-Đây là bước mở screen tham khảo, không saga/transaction hoặc workflow tự thực thi. Dữ liệu các bộ SIM-OPS/SIM-REP và P07-02/03/04 độc lập, không truyền số dư hoặc nghĩa vụ qua URL. UI profile/contact/amount không thật. Không app/API/MongoDB/seed/thu-hoàn/vận chuyển/deploy. Full dashboard/review/export/exchange/stacking/PO/alerts/media vẫn hoãn theo core.
+Đây là bước mở screen tham khảo, không saga/transaction hoặc workflow tự thực thi. Dữ liệu các bộ SIM-OPS/SIM-REP và bước 07.02/03/04 độc lập, không truyền số dư hoặc nghĩa vụ qua URL. UI profile/contact/amount không thật. Không app/API/MongoDB/seed/thu-hoàn/vận chuyển/deploy. Full dashboard/review/export/exchange/stacking/PO/alerts/media vẫn hoãn theo core.
 
 ![Prototype index desktop](previews/index-1440.png)
 

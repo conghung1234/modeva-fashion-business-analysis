@@ -1,10 +1,10 @@
-# Rà soát P01-02 — Stakeholder và trách nhiệm
+# Rà soát bước 01.02 — Stakeholder và trách nhiệm
 
 Ngày: 2026-12-19. Phạm vi: review nội bộ tài liệu và kiểm tra cấu trúc bằng Python. Các phân công, điểm số và phản hồi dự kiến là **mô phỏng**, không phải ý kiến người thật đã được thu thập hay phê duyệt.
 
 ## Đầu vào và đầu ra
 
-Đã đọc prompt P01-02, sáu tài liệu nền tảng P01-01 và trạng thái quản lý. Đầu phiên, repository sạch; HEAD local và remote cùng `ddec4fd19aa0a8e85de2793f81ad666fc0c1053f`. Không thay đổi BO, baseline khối lượng, số nhân viên hoặc phạm vi tích hợp của P01-01.
+Đã đọc prompt bước 01.02, sáu tài liệu nền tảng bước 01.01 và trạng thái quản lý. Đầu phiên, repository sạch; HEAD local và remote cùng `ddec4fd19aa0a8e85de2793f81ad666fc0c1053f`. Không thay đổi BO, baseline khối lượng, số nhân viên hoặc phạm vi tích hợp của bước 01.01.
 
 Bốn đầu ra có Document ID riêng:
 
@@ -41,6 +41,6 @@ Làm rõ diễn đạt về dữ liệu thanh toán để không tạo hiểu nh
 
 ## Kết luận và tồn đọng đúng phạm vi
 
-**P01-02 đủ bốn đầu ra và review nội bộ.** Phase 1 chưa hoàn thành. P01-03 chưa bắt đầu; cần timeline/WBS/risk/assumptions-constraints/KPI/glossary/feasibility ở phần đó. Lịch ca, ủy quyền, hạn mức duyệt, nhu cầu khách, mức phù hợp vendor và mapping permission cần elicitation/thiết kế ở các phần sau; không âm thầm coi là dữ liệu thật.
+**bước 01.02 đủ bốn đầu ra và review nội bộ.** Phase 1 chưa hoàn thành. bước 01.03 chưa bắt đầu; cần timeline/WBS/risk/assumptions-constraints/KPI/glossary/feasibility ở phần đó. Lịch ca, ủy quyền, hạn mức duyệt, nhu cầu khách, mức phù hợp vendor và mapping permission cần elicitation/thiết kế ở các phần sau; không âm thầm coi là dữ liệu thật.
 
 Nhóm cập nhật review/tiến độ được commit và push riêng sau nhóm A/B. Tra commit chứa bản ghi bằng Git log và đối chiếu remote khi tiếp tục, tránh ghi mã tự tham chiếu vào chính file của commit đó.

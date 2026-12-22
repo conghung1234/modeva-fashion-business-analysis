@@ -4,7 +4,7 @@
 |---|---|
 | Document ID | DOC-PROC-004 |
 | Version / ngày | 0.1 / 2026-12-19 |
-| Phần | P03-01 |
+| Phần | bước 03.01 |
 | Trạng thái | 6 proto-persona do BA dựng từ nguồn mô phỏng; chưa nghiên cứu/tuyển người thật |
 
 ## Cách sử dụng
@@ -105,7 +105,7 @@ Không persona nào tự phê duyệt policy, TTL, hạn mức hoặc scope; 24 
 
 <!-- p07-persona-refinement:start -->
 
-## P07-01 — Refine cho UI/UX (mô phỏng)
+## bước 07.01 — Refine cho UI/UX (mô phỏng)
 
 Giữ nguyên nội dung/nguồn Phase3 phía trên. Đây là refinement thiết kế Proposed, chưa nghiên cứu hoặc đo tác vụ thật; không đổi headcount/policy hoặc coi gallery là sản phẩm. [UX Foundation](../07-ui-ux-design/UX_FOUNDATION.md), [Screen Register](../07-ui-ux-design/SCREEN_REGISTER.md).
 

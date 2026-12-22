@@ -4,7 +4,7 @@
 |---|---|
 | Document ID | DOC-SPEC-006 |
 | Version / ngày | 0.1 / 2026-12-20 |
-| Phần | P04-02 |
+| Phần | bước 04.02 |
 | Trạng thái | Draft/Proposed, mô phỏng phục vụ học tập; chưa baseline/phê duyệt/triển khai |
 
 ## Ranh giới và quy ước
@@ -674,7 +674,7 @@ Không mọi entity là persisted record: Report/StockBalance có thể là snap
 | report_ref | Ref | R | internal | Bản/căn cứ report và nguồn đúng định nghĩa. | SIM-REPORT-01 | [Report](DATA_DICTIONARY.md#data-report) |
 | format_filter_snapshot | Record | R | internal | Excel/CSV/filter/kỳ/as-of/coverage/grain đúng nguồn. | CSV mock cùng kỳD1-D3 | — |
 | authorized_scope | Record | R | internal | Actor/capability/field/mục đích tải; không public link dữ liệu riêng. | SIM-EXPORT-SCOPE | — |
-| artifact_result | Record | R | internal | Tham chiếu file khi thật sự tạo/đọc được và trạng thái lỗi/unknown, không URL fake. | Chưa tạo file ở P04-02 | — |
+| artifact_result | Record | R | internal | Tham chiếu file khi thật sự tạo/đọc được và trạng thái lỗi/unknown, không URL fake. | Chưa tạo file ở bước 04.02 | — |
 | validation_evidence | EvidenceRef | N | internal | Mở file/so tổng-dòng/text-safe khi triển khai, chưa test Passed. | Not Run | — |
 
 <a id="data-audit"></a>

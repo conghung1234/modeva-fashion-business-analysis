@@ -4,21 +4,21 @@
 |---|---|
 | Document ID | DOC-SPEC-004 |
 | Version / ngày | 0.2 / 2026-12-21 |
-| Phần | P04-02 |
+| Phần | bước 04.02 |
 | Trạng thái | Draft/Proposed, mô phỏng phục vụ học tập; chưa baseline/phê duyệt/triển khai |
 
 ## Lịch sử sửa đổi SRS
 
 | Phiên bản | Ngày | Nội dung | Nguồn thay đổi |
 |---|---|---|---|
-| 0.1 | 2026-12-20 | SRS P04 và các overlay quyết định thiết kế đã ghi trong lịch sử | Nguồn catalogue/BRD/MVP, Git history |
+| 0.1 | 2026-12-20 | SRS bước 04 và các overlay quyết định thiết kế đã ghi trong lịch sử | Nguồn catalogue/BRD/MVP, Git history |
 | 0.2 | 2026-12-21 | Bổ sung hướng dẫn đọc hiện hành, phân cấp nguồn và verification map; giữ IDs/basis của yêu cầu | Yêu cầu người dùng về4mục tiêu tham khảo; review188 |
 
 Nguồn ràng buộc trong đúng phạm vi: catalogue/FRD cho yêu cầu, matrix cho quyền, SIM/DEC cho quyết định có version, OpenAPI cho giao thức, Mongo model cho shape/index; chỉ dẫn mới nhất của người dùng ưu tiên. Các template SRS/PRD, BMAD và portfolio tham khảo là **informative**, không tự cấp policy, business sign-off hoặc thay stack. Xung đột phải được ghi và xử lý theo [implementation contract](../09-development/IMPLEMENTATION_CONTRACT.md), không chọn nguồn tùy ý.
 
 ## Hướng dẫn đọc hiện hành — bổ sung 2026-12-21
 
-SRS giữ nguyên yêu cầu/ID và snapshot phân tích P04; các câu “chưa code/Not Run” trong nội dung lịch sử là trạng thái tại mốc đó. Trạng thái triển khai hiện hành theo [README](../../README.vi.md), từng [guide/contract triển khai](../09-development/IMPLEMENTATION_CONTRACT.md) và receipts P09. Không coi một bộ runtime test là mọi FR/NFR đã Passed.
+SRS giữ nguyên yêu cầu/ID và snapshot phân tích bước 04; các câu “chưa code/Not Run” trong nội dung lịch sử là trạng thái tại mốc đó. Trạng thái triển khai hiện hành theo [README](../../README.vi.md), từng [guide/contract triển khai](../09-development/IMPLEMENTATION_CONTRACT.md) và receipts bước 09. Không coi một bộ runtime test là mọi FR/NFR đã Passed.
 
 | Mục cấu trúc theo mẫu SRS tham khảo | Nơi có nội dung MODEVA / cách dùng |
 |---|---|
@@ -52,7 +52,7 @@ Khi Dev gặp phần chưa rõ, dùng [hợp đồng triển khai](../09-develop
 
 **Mô phỏng phục vụ học tập**, không khách hàng/đơn/tiền/nhân viên thật hoặc kết quả kiểm sản phẩm. [BRD](BRD.md), [MVP](MVP_SCOPE.md), [ID conventions](ID_CONVENTIONS.md), [catalogue](../02-requirement-elicitation/REQUIREMENTS_CATALOGUE.md) và15 quy trình Phase3 là đầu vào. CSV giữ tên/nội dung/nguồn/parent/priority/status/release; JSON system-requirements bổ sung cách đo NFR. Đây là phân tích dẫn xuất, không nghiên cứu độc lập xác nhận nguồn mô phỏng.
 
-SRS mô tả điều hệ thống phải đáp ứng ở phạm vi core/full/conditional và điều kiện kiểm. FRD, Data Dictionary, CRUD Matrix và Role & Permission Matrix thuộc cùng P04-02, được bàn giao theo nhóm đã kiểm; chưa API specification/ERD/SQL/migration/UI/code hoặc UC/BRL/AC/TC canonical của các phần sau. Cách kiểm dưới đây là tiêu chí SRS, **không cấp AC/TC hoặc ghi test Passed**.
+SRS mô tả điều hệ thống phải đáp ứng ở phạm vi core/full/conditional và điều kiện kiểm. FRD, Data Dictionary, CRUD Matrix và Role & Permission Matrix thuộc cùng bước 04.02, được bàn giao theo nhóm đã kiểm; chưa API specification/ERD/SQL/migration/UI/code hoặc UC/BRL/AC/TC canonical của các phần sau. Cách kiểm dưới đây là tiêu chí SRS, **không cấp AC/TC hoặc ghi test Passed**.
 
 ## Tổng quan sản phẩm và actor
 
@@ -66,9 +66,9 @@ Customer chỉ dữ liệu mình sở hữu đã xác minh. Guest được xem n
 
 Giữ80 yêu cầu catalogue:10 BR/9 SHR/41 FR/15 NFR/5 TR,21 Proposed/59 Needs clarification. MVP đề xuất69 dòng Core gồm31 FR,10 after-core gồm9 FR+TR-001,1 conditional FR-039; không69 feature hoặc xác nhận fit400h. Full scope đổi021/media033/wishlist034/NCC035/cảnh báo036/dashboard037/review038/export040/stacking041 không bị bỏ vì chưa core. Không hứa notification/email/SMS thật khi FR-039 chưa chọn.
 
-Master prompt ưu tiên Next.js/TypeScript/Tailwind/shadcn-ui/PostgreSQL/Prisma/Auth.js hoặc giải pháp phù hợp/Zod/React Hook Form/Recharts/Docker Compose/Vitest hoặc Jest/Playwright/GitHub Actions. Đây là định hướng nguồn cho phase thiết kế/triển khai, **chưa chọn phiên bản/cài đặt/khẳng định tương thích** ở P04-02. Khi thay công nghệ cần decision có lý do, chưa dựng stack hoặc dịch vụ trả phí.
+Master prompt ưu tiên Next.js/TypeScript/Tailwind/shadcn-ui/PostgreSQL/Prisma/Auth.js hoặc giải pháp phù hợp/Zod/React Hook Form/Recharts/Docker Compose/Vitest hoặc Jest/Playwright/GitHub Actions. Đây là định hướng nguồn cho phase thiết kế/triển khai, **chưa chọn phiên bản/cài đặt/khẳng định tương thích** ở bước 04.02. Khi thay công nghệ cần decision có lý do, chưa dựng stack hoặc dịch vụ trả phí.
 
-**Cập nhật P06-01 / DEC-088:** theo gợi ý MongoDB và ưu tiên kiến trúc đơn giản của người dùng, hướng hiện hành là một ứng dụng Next.js/TypeScript, Node.js + MongoDB Node.js driver, dự kiến Vercel/Atlas; thay định hướng PostgreSQL/Prisma ở snapshot trên. [Kiến trúc hiện hành](../06-system-design/SYSTEM_ARCHITECTURE.md#architecture-decision) giữ nguyên yêu cầu nghiệp vụ/quyền/tính nhất quán; chưa cài stack, dựng UI, chạy DB/báo cáo hoặc qua gate8.
+**Cập nhật bước 06.01 / DEC-088:** theo gợi ý MongoDB và ưu tiên kiến trúc đơn giản của người dùng, hướng hiện hành là một ứng dụng Next.js/TypeScript, Node.js + MongoDB Node.js driver, dự kiến Vercel/Atlas; thay định hướng PostgreSQL/Prisma ở snapshot trên. [Kiến trúc hiện hành](../06-system-design/SYSTEM_ARCHITECTURE.md#architecture-decision) giữ nguyên yêu cầu nghiệp vụ/quyền/tính nhất quán; chưa cài stack, dựng UI, chạy DB/báo cáo hoặc qua gate8.
 
 Chưa có số concurrency/dataset/workload/ngưỡng response/RPO/RTO/retention được thống nhất.400 request/tháng,60 mẫu/~240 SKU và mục tiêu6h→1h là giả định, không benchmark hệ thống. Không chuyển ASM thành SLA. Không hứa bán offline, real-time carrier hoặc báo cáo pháp định.
 
@@ -106,7 +106,7 @@ Thông tin định danh đối tượng/nguồn/bản/ý định, MoneyVND chín
 
 ## Danh mục41 FR trong SRS
 
-Danh mục normative lấy trực tiếp CSV; FRD phân rã hành vi/biên/kiểm dự kiến trong cùng P04-02, không tạo FR mới hoặc bỏ full scope. NFR toàn cục áp dụng cho các luồng liên quan dù bảng không lặp hết.
+Danh mục normative lấy trực tiếp CSV; FRD phân rã hành vi/biên/kiểm dự kiến trong cùng bước 04.02, không tạo FR mới hoặc bỏ full scope. NFR toàn cục áp dụng cho các luồng liên quan dù bảng không lặp hết.
 
 | ID | Năng lực bắt buộc ở mức catalogue | Priority / release | Status / OQ trực tiếp |
 |---|---|---|---|
@@ -467,7 +467,7 @@ Mỗi mục nêu đại lượng/đối chứng/kết quả mong đợi và đi�
 
 **Phương pháp/bằng chứng tương lai:** Fixture gross350k/phí25k/net325k, hoàn khác kỳ,2 dòng×2 khoản thu, sự kiện muộn; mở exporter thực khi được giao, so file và report cùng filter và quyền.
 
-**Tham số/chính sách chưa chốt:** Demo baseline mô phỏng: SIM-COM-10 +10metrics/P05 formulas: aggregate đúng grain/cùng scope/kỳ/asOf/definition; full export ngoài core. OQ nguồn giữ lịch sử/chưa có business sign-off; kết quả sản phẩm Not Run.
+**Tham số/chính sách chưa chốt:** Demo baseline mô phỏng: SIM-COM-10 +10metrics/bước 05 formulas: aggregate đúng grain/cùng scope/kỳ/asOf/definition; full export ngoài core. OQ nguồn giữ lịch sử/chưa có business sign-off; kết quả sản phẩm Not Run.
 
 **OQ trực tiếp:** OQ-005. **Test Result:** Not Run; review tài liệu không là Passed sản phẩm.
 
@@ -475,10 +475,10 @@ Mỗi mục nêu đại lượng/đối chứng/kết quả mong đợi và đi�
 
 Giữ24 OQ (8 partial/16 Open/0 Closed), ưu tiên/release/status và ASM gốc. Có tiêu chí kiểm định tính/toàn vẹn không tự đóng OQ về quyền/policy/threshold. Cần người có trách nhiệm cùng nguồn chốt workload/threshold/permission/state/retention trước baseline/gate; không lấy400 giờ/48 triệu hoặc WBS làm bằng chứng fit.
 
-TR-001 fullscope vẫn đủ60 sản phẩm/8 danh mục/200 SKU (kịch bản~240)/50 khách/5 nhân viên/300 đơn6 tháng/10 promotion/case biên/asset có quyền; core cần bootstrap đủ NFR-013, chưa seed ở P04-02. Chỉ kiểm tài liệu/script, chưa lập trình ứng dụng trước gate Phase8. SRS/FRD Proposed không khách hàng sign-off, không code/UI/API/DB/test/UAT hoặc production approval. Các phần rules/UC/stories/AC/RTM Excel/ERD/API chi tiết vẫn Planned đúng phần.
+TR-001 fullscope vẫn đủ60 sản phẩm/8 danh mục/200 SKU (kịch bản~240)/50 khách/5 nhân viên/300 đơn6 tháng/10 promotion/case biên/asset có quyền; core cần bootstrap đủ NFR-013, chưa seed ở bước 04.02. Chỉ kiểm tài liệu/script, chưa lập trình ứng dụng trước gate Phase8. SRS/FRD Proposed không khách hàng sign-off, không code/UI/API/DB/test/UAT hoặc production approval. Các phần rules/UC/stories/AC/RTM Excel/ERD/API chi tiết vẫn Planned đúng phần.
 
-## Refinement P05-04 — nguồn hiện có và điểm bàn giao
+## Refinement bước 05.04 — nguồn hiện có và điểm bàn giao
 
-Các đoạn Planned/chưa thực hiện trong phạm vi P04-01/02 phía trên là **snapshot khi lập tài liệu**, không phủ nhận những phần được bổ sung sau đó. Đã có [catalogue BRL](BUSINESS_RULES_CATALOGUE.md), [27 UC](use-cases/README.md), [stories/AC](user-stories/README.md), [RTM/Excel](RTM.md) và [refinement/reporting Phase5](../05-business-rules/REPORTING_METRICS.md).
+Các đoạn Planned/chưa thực hiện trong phạm vi bước 04.01/02 phía trên là **snapshot khi lập tài liệu**, không phủ nhận những phần được bổ sung sau đó. Đã có [catalogue BRL](BUSINESS_RULES_CATALOGUE.md), [27 UC](use-cases/README.md), [stories/AC](user-stories/README.md), [RTM/Excel](RTM.md) và [refinement/reporting Phase5](../05-business-rules/REPORTING_METRICS.md).
 
-[Business Rules Review P05-04](../05-business-rules/BUSINESS_RULES_REVIEW.md) đối chiếu các tầng và ghi cách xử lý gap/policy còn mở. Định nghĩa số là Proposed có grain/kỳ/as-of/coverage, không tự chọn Delivered thành doanh thu hoặc đổi requirement/release. Đây là snapshot đầu vào thiết kế P05-04. Hiện đã có [SIM-FND-1](../06-system-design/FOUNDATION_DECISIONS.md), [SIM-COM-1](../06-system-design/COMMERCE_DECISIONS.md), [OpenAPI](../06-system-design/api/openapi.yaml) và [gate review hiện hành](REQUIREMENTS_REVIEW.md). Quyết định mới chốt demo recognition/targets có version, không hồi tính fixture lịch sử; trạng thái triển khai/gate theo báo cáo mới. Không coi tài liệu hay fixture là sản phẩm đã chạy.
+[Business Rules Review bước 05.04](../05-business-rules/BUSINESS_RULES_REVIEW.md) đối chiếu các tầng và ghi cách xử lý gap/policy còn mở. Định nghĩa số là Proposed có grain/kỳ/as-of/coverage, không tự chọn Delivered thành doanh thu hoặc đổi requirement/release. Đây là snapshot đầu vào thiết kế bước 05.04. Hiện đã có [SIM-FND-1](../06-system-design/FOUNDATION_DECISIONS.md), [SIM-COM-1](../06-system-design/COMMERCE_DECISIONS.md), [OpenAPI](../06-system-design/api/openapi.yaml) và [gate review hiện hành](REQUIREMENTS_REVIEW.md). Quyết định mới chốt demo recognition/targets có version, không hồi tính fixture lịch sử; trạng thái triển khai/gate theo báo cáo mới. Không coi tài liệu hay fixture là sản phẩm đã chạy.

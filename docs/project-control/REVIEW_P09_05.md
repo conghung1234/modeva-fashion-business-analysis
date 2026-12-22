@@ -1,4 +1,4 @@
-# Review P09-05 — Kiểm kê và điều chỉnh có quyết định độc lập
+# Review bước 09.05 — Kiểm kê và điều chỉnh có quyết định độc lập
 
 | Thuộc tính | Giá trị |
 |---|---|
@@ -16,7 +16,7 @@ Atomic document/Approval/journal/projection/registry/audit; apply race một tá
 
 ## Bằng chứng thực thi
 
-`pnpm verify:inventory` Passed:40unit/64Mongo integration/38browser (4foundation+10account+8catalogue+8stock+8inventory), lint/typecheck/production build/peers/auditprod;138source hashes/26ảnh runtime riêng P09-05. Bao gồm actual UI Warehouse→Manager→assigned Warehouse và320/390/768/1440 không page overflow. Giữ ảnh/receipt P09-01…04 và316ảnh thiết kế, không đổi baseline/gate hoặc nhận đủ112API.
+`pnpm verify:inventory` Passed:40unit/64Mongo integration/38browser (4foundation+10account+8catalogue+8stock+8inventory), lint/typecheck/production build/peers/auditprod;138source hashes/26ảnh runtime riêng bước 09.05. Bao gồm actual UI Warehouse→Manager→assigned Warehouse và320/390/768/1440 không page overflow. Giữ ảnh/receipt bước 09.01…04 và316ảnh thiết kế, không đổi baseline/gate hoặc nhận đủ112API.
 
 Test bổ sung input/CSRF/precondition/replay/DTO; unknown baseline; book10/count9+knownreceipt2→book12/projection11; self/same-person/counter approval; current proof/grant revocation; Q+delta≥R; reapproval/audit; missing/unknown/backdated chain; double-correction từ count cũ; race và fault-injection rollback. Reserved/fault fixtures chỉ trong DBtest có ownership, không chứng minh runtime order/reservation. DB test tách demo và dọn đúng namespace; không reset DB demo. Lần kiểm đầu Mongo chưa chạy đã thất bại và không được tính Passed; sau khi khởi động Docker, toàn bộ lệnh tổng hợp chạy lại thành công.
 
@@ -28,4 +28,4 @@ Backend A[0ad3539](https://github.com/conghung1234/modeva-fashion-commerce/commi
 
 5route-method pairs mới, tổng54business+2health. Chưa opening dương/unknown reconciliation, reject/cancel adjustment ngoài contract, return_receipt, duyệt ngoại lệ nhập, giỏ/quote/checkout/đơn/POS/tiền/report/fullUAT/load/restore/deploy. Không có reviewer độc lập thì giữ chờ. API đa kind vẫn partial.
 
-Đề xuất P09-06 giỏ/quote theo backlog và phụ thuộc nguồn tồn, chỉ làm khi được giao; chưa tìm thấy bộ prompt con gốc nên không gọi đề xuất là nguyên văn. Giữ sáu vai trò/24collections/368fields, Design System và stack đã chốt. ID tiếp DOC-SPEC-177/DEC-125/CTRL-REVIEW-045 khi có nội dung thật.
+Đề xuất bước 09.06 giỏ/quote theo backlog và phụ thuộc nguồn tồn, chỉ làm khi được giao; chưa tìm thấy bộ prompt con gốc nên không gọi đề xuất là nguyên văn. Giữ sáu vai trò/24collections/368fields, Design System và stack đã chốt. ID tiếp DOC-SPEC-177/DEC-125/CTRL-REVIEW-045 khi có nội dung thật.

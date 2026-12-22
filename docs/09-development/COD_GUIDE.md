@@ -1,4 +1,4 @@
-# Hướng dẫn P09-13 — Thu và đối soát COD có nguồn
+# Hướng dẫn bước 09.13 — Thu và đối soát COD có nguồn
 
 | Thuộc tính | Giá trị |
 |---|---|
@@ -28,7 +28,7 @@ pnpm cod:bootstrap --delegate sales@modeva.test --version <currentVersion> --key
 
 ## Nhập statement độc lập
 
-Cần đơn web delivery/COD đã bàn giao vật lý theo P09-10, đúng issue proof. T04 giao đến khách không đồng nghĩa đã thu COD; nguồn tiền có thể đến khi vẫn Shipping. Tra paymentId từ dữ liệu scoped/owned hoặc kết quả CLI backfill; không lấy orderId thay paymentId.
+Cần đơn web delivery/COD đã bàn giao vật lý theo bước 09.10, đúng issue proof. T04 giao đến khách không đồng nghĩa đã thu COD; nguồn tiền có thể đến khi vẫn Shipping. Tra paymentId từ dữ liệu scoped/owned hoặc kết quả CLI backfill; không lấy orderId thay paymentId.
 
 ```powershell
 pnpm cod:source --payment <paymentId> --ref SIM-COLLECT-001 --economic SIM-COLLECT-EFFECT-001 --kind cod_collected --gross <consentedGross> --fee 0 --net <consentedGross> --at <actualSourceUtcTime>
@@ -43,7 +43,7 @@ Các giá trị phải từ fixture/chứng từ độc lập; không lấy gi�
 2. Rà nghĩa vụ, chứng từ độc lập, ba mốc và checkbox xác nhận. Chọn nguồn, **Ghi chứng từ COD**. Chỉ receipt, chưa posting; fields phải khớp nguồn đã nhập.
 3. Chọn receipt, **Đối soát chứng từ đã chọn**. Thu khách ghi C/gross memo; settlement ghi cash-in net, giữ fee thành phần. Có thể xử lý theo các đợt thật, không lấy amount để gộp khoản.
 4. Owner thấy public PaymentOwnView/nguồn thu và nextAction; không thấy private ledger/phí/authority. Nguồn mới hoặc lệch vẫn review, không yêu cầu khách trả lần nữa theo timeout.
-5. Giao hàng/recognition/hoàn tất/hoàn tiền vẫn quy trình riêng. Hồ sơ phản ánh P09-12 không bị kết luận COD ghi đè.
+5. Giao hàng/recognition/hoàn tất/hoàn tiền vẫn quy trình riêng. Hồ sơ phản ánh bước 09.12 không bị kết luận COD ghi đè.
 
 ## Contract, errors và phục hồi
 
@@ -67,18 +67,18 @@ Kết quả runtime đã chốt bên dưới; tài liệu và design gate không
 
 `pnpm verify:cod` CI Ubuntu/Chromium Passed **59 unit / 200 Mongo / 123 browser**, lint/typecheck/build/peers/auditprod; 245 source hashes / 65 runtime screenshots. [Receipt](evidence/p09-13/validation.json), [CI exact code4c3b397 success](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/50949624552), [CI receipt](evidence/p09-13/ci.json). `pnpm verify:cod-evidence` Passed. Targeted local:59 unit,77-case Mongo run Passed,19 selected Passed/59 skipped sau thêm negative guard case;9 browser Passed và owner-after-payment-before-T04 check Passed. Không cộng targeted checks/screenshot/document checks vào tổng CI.
 
-Local đã cài policy không grant/reset/order/source/tiền. Test namespaces owned/teardown, orphan check sạch; evidence P09-01…12, prompt và design assets giữ nguyên. Backend 29fb961/UI4c3b397 kiểm/push riêng, commit chốt chỉ docs/evidence. Mode API066 own COD không cho chủ đơn xem private settlement/phí; API111 COD-only, chưa general report/online/refund modes.
+Local đã cài policy không grant/reset/order/source/tiền. Test namespaces owned/teardown, orphan check sạch; evidence bước 09.01…12, prompt và design assets giữ nguyên. Backend 29fb961/UI4c3b397 kiểm/push riêng, commit chốt chỉ docs/evidence. Mode API066 own COD không cho chủ đơn xem private settlement/phí; API111 COD-only, chưa general report/online/refund modes.
 
-ID tiếp DOC-SPEC-197 / DEC-141 / CTRL-REVIEW-053. P09-14 chỉ đề xuất hoàn tất/ghi nhận theo nguồn và authority sau khi người dùng giao; chưa triển khai.
+ID tiếp DOC-SPEC-197 / DEC-141 / CTRL-REVIEW-053. bước 09.14 chỉ đề xuất hoàn tất/ghi nhận theo nguồn và authority sau khi người dùng giao; chưa triển khai.
 
-## Nối tiếp P09-14
+## Nối tiếp bước 09.14
 
-Phạm vi/kết quả P09-14 ở [hướng dẫn hoàn tất và ghi nhận](COMPLETION_GUIDE.md). Khi policy P14 được cài, first Delivered mới ghi nhận theo nguồn cùng transaction, T05 vẫn là action riêng có đủ guards. Completed giữ COD/claim/hậu mãi theo nguồn; các giới hạn và receipts P09-10…13 phía trên là snapshot của từng bước, không thay runtime hiện hành P14.
+Phạm vi/kết quả bước 09.14 ở [hướng dẫn hoàn tất và ghi nhận](COMPLETION_GUIDE.md). Khi policy bước 14 được cài, first Delivered mới ghi nhận theo nguồn cùng transaction, T05 vẫn là action riêng có đủ guards. Completed giữ COD/claim/hậu mãi theo nguồn; các giới hạn và receipts bước 09.10…13 phía trên là snapshot của từng bước, không thay runtime hiện hành bước 14.
 
-## Nối tiếp P09-15
+## Nối tiếp bước 09.15
 
-Phạm vi hiện hành và bằng chứng ở [hướng dẫn hủy có nguồn](CANCELLATION_GUIDE.md). Request hủy riêng với quyết định C/nguồn độc lập; active request giữ fence với chuyển bước/physical issue/new capture. T06/T07/T08 chỉ R-release/Qsame trước bàn giao và tiền đã rõ; actual handoff/unknown/ACK giữ stop/reconciliation work. Không tự đảo COD/recognition/refund hoặc quota; Manager restore quota là action riêng. Kết quả/giới hạn phía trên là snapshot từng phase, không thay receipt/runtime P15.
+Phạm vi hiện hành và bằng chứng ở [hướng dẫn hủy có nguồn](CANCELLATION_GUIDE.md). Request hủy riêng với quyết định C/nguồn độc lập; active request giữ fence với chuyển bước/physical issue/new capture. T06/T07/T08 chỉ R-release/Qsame trước bàn giao và tiền đã rõ; actual handoff/unknown/ACK giữ stop/reconciliation work. Không tự đảo COD/recognition/refund hoặc quota; Manager restore quota là action riêng. Kết quả/giới hạn phía trên là snapshot từng phase, không thay receipt/runtime bước 15.
 
-## Nối tiếp P09-16
+## Nối tiếp bước 09.16
 
-Scope hiện hành/bằng chứng ở [hướng dẫn trả hàng và hoàn tiền](AFTERSALES_GUIDE.md). Physical return/eligibility/commercial reduce/cash refund có nguồn và quyền riêng; H không đồng nghĩa mất quyền hoàn, source unknown không cho lặp effect. Paid cancellation giữ nguồn P15, refund proposal không tạo case nhận hàng giả; Returned giữ recognition/COD history, cash refund không tự tăng Q hoặc hoàn quota. Các kết quả/giới hạn phía trên là historical snapshot từng phase.
+Scope hiện hành/bằng chứng ở [hướng dẫn trả hàng và hoàn tiền](AFTERSALES_GUIDE.md). Physical return/eligibility/commercial reduce/cash refund có nguồn và quyền riêng; H không đồng nghĩa mất quyền hoàn, source unknown không cho lặp effect. Paid cancellation giữ nguồn bước 15, refund proposal không tạo case nhận hàng giả; Returned giữ recognition/COD history, cash refund không tự tăng Q hoặc hoàn quota. Các kết quả/giới hạn phía trên là historical snapshot từng phase.

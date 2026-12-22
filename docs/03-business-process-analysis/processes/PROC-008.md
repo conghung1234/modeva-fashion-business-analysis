@@ -4,7 +4,7 @@
 |---|---|
 | Document ID | DOC-PROC-014 |
 | Version / ngày | 0.1 / 2026-12-20 |
-| Phần / Process ID | P03-04 / PROC-008; alias PR-008 theo DEC-043 |
+| Phần / Process ID | bước 03.04 / PROC-008; alias PR-008 theo DEC-043 |
 | Trạng thái | AS-IS mô phỏng / TO-BE Proposed; carrier chỉ mock, chưa SLA/tích hợp thật |
 
 ## Mục tiêu, actor và ranh giới

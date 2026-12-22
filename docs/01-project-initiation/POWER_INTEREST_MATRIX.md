@@ -4,7 +4,7 @@
 |---|---|
 | Document ID | DOC-INIT-009 |
 | Version / ngày | 0.3 / 2026-12-19 |
-| Phần | P01-02 |
+| Phần | bước 01.02 |
 | Trạng thái | Chấm điểm định tính mô phỏng, chưa được stakeholder xác nhận |
 | Revision | 0.1: thang điểm, phân nhóm và chiến lược điều chỉnh; 0.2: điều chỉnh phạm vi công bố, giữ bản nguồn riêng; 0.3: khôi phục đầy đủ theo chỉ dẫn mới nhất |
 

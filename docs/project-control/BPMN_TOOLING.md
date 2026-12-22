@@ -28,7 +28,7 @@ python -X utf8 scripts/check_bpmn_documents.py --process PROC-001
 
 Node script cần module Playwright và Chrome đã cài. Khi module không resolve mặc định, đặt biến môi trường `MODEVA_PLAYWRIGHT_MODULE` trỏ tới module có sẵn; `MODEVA_CHROME` đổi executable, `MODEVA_BPMN_CACHE` đổi cache. Không lưu đường dẫn máy cá nhân vào evidence public. Cache mặc định nằm trong local app data; Python có `--cache`, PowerShell có `-Cache`. Không tự cài/chốt thư viện ứng dụng từ các công cụ này.
 
-Sau P03-04, bỏ `--process` để kiểm/tạo preview cho các cặp đã có trong PROC-001…009 (hiện18 XML); `--check` của Node mở/kiểm lại mà không thay source/preview. Evidence hiện hành nằm trong `editor-validation.json` từng quy trình, ghi SHA-256 file nguồn cho kiểm tính còn khớp, tool/browser version và kết quả probe. Script Python kiểm source hash trước chấp nhận evidence cũ; khi `.bpmn` đổi, phải chạy lại `--write` để cập nhật.
+Sau bước 03.04, bỏ `--process` để kiểm/tạo preview cho các cặp đã có trong PROC-001…009 (hiện18 XML); `--check` của Node mở/kiểm lại mà không thay source/preview. Evidence hiện hành nằm trong `editor-validation.json` từng quy trình, ghi SHA-256 file nguồn cho kiểm tính còn khớp, tool/browser version và kết quả probe. Script Python kiểm source hash trước chấp nhận evidence cũ; khi `.bpmn` đổi, phải chạy lại `--write` để cập nhật.
 
 ## Ý nghĩa Passed và giới hạn
 
@@ -41,24 +41,24 @@ Mọi quy trình nghiệp vụ mô phỏng có `isExecutable=false`; conditionEx
 
 Checker mặc định yêu cầu evidence editor còn khớp và đủ SVG/PNG. `--structural-only` chỉ dùng khi đang soạn trước bước export/editor; không dùng kết quả đó để báo đã kiểm compatible editor. XSD/source provenance public tại [manifest thực tế](BPMN_TOOLCHAIN_PROVENANCE.json).
 
-## Mở rộng P03-03
+## Mở rộng bước 03.03
 
-[Bootstrap P03-03](../../scripts/build_bpmn_p03_03.py) dùng lại Model tài liệu P03-02, chỉ tạo PROC-004…006; dùng `--process PROC-004` tương tự các lệnh trên. Không rebuild PROC-001…003. Modeler/checker đã nhận ID001…006; khi không truyền process sẽ kiểm các cặp đã tồn tại trong phạm vi đó, chưa giả các file Planned. PowerShell schema kiểm mọi file khớp đường dẫn. Để kiểm toàn lượt P03-03, dùng lần lượt004/005/006 sau khi đủ ba cặp. Quy trình thanh toán có thể có thêm pool nguồn thu mock; checker yêu cầu đúng một process nội bộ, các pool khác black-box và message khác pool.
+[Bootstrap bước 03.03](../../scripts/build_bpmn_p03_03.py) dùng lại Model tài liệu bước 03.02, chỉ tạo PROC-004…006; dùng `--process PROC-004` tương tự các lệnh trên. Không rebuild PROC-001…003. Modeler/checker đã nhận ID001…006; khi không truyền process sẽ kiểm các cặp đã tồn tại trong phạm vi đó, chưa giả các file Planned. PowerShell schema kiểm mọi file khớp đường dẫn. Để kiểm toàn lượt bước 03.03, dùng lần lượt004/005/006 sau khi đủ ba cặp. Quy trình thanh toán có thể có thêm pool nguồn thu mock; checker yêu cầu đúng một process nội bộ, các pool khác black-box và message khác pool.
 
-Các nguồn và giới hạn phiên bản/cache giữ nguyên P03-02; P03-03 bổ sung ba cặp và kiểm participant ngoài shop, không tải mới/chọn thư viện ứng dụng. Sau khi chỉnh file XML, chạy lại schema/editor export/checker và review hình cho đúng cặp; không sửa báo cáo evidence bằng tay.
+Các nguồn và giới hạn phiên bản/cache giữ nguyên bước 03.02; bước 03.03 bổ sung ba cặp và kiểm participant ngoài shop, không tải mới/chọn thư viện ứng dụng. Sau khi chỉnh file XML, chạy lại schema/editor export/checker và review hình cho đúng cặp; không sửa báo cáo evidence bằng tay.
 
-## Mở rộng P03-04
+## Mở rộng bước 03.04
 
-[Bootstrap P03-04](../../scripts/build_bpmn_p03_04.py) chỉ tạo các quy trình007…009, giữ file có sẵn trừ khi dùng --force rõ ràng. Chạy tương tự với `--process PROC-007`. Modeler/checker nhận001…009 và kiểm các cặp đã có; chưa coi Planned là hiện vật hoàn thành. Không rebuild các cặp001…006 để kiểm. Dùng cùng cache/pin/provenance và giới hạn XSD ở trên; chưa chọn thư viện/runtime ứng dụng.
+[Bootstrap bước 03.04](../../scripts/build_bpmn_p03_04.py) chỉ tạo các quy trình007…009, giữ file có sẵn trừ khi dùng --force rõ ràng. Chạy tương tự với `--process PROC-007`. Modeler/checker nhận001…009 và kiểm các cặp đã có; chưa coi Planned là hiện vật hoàn thành. Không rebuild các cặp001…006 để kiểm. Dùng cùng cache/pin/provenance và giới hạn XSD ở trên; chưa chọn thư viện/runtime ứng dụng.
 
-## Mở rộng P03-05
+## Mở rộng bước 03.05
 
-[Bootstrap P03-05](../../scripts/build_bpmn_p03_05.py) chỉ tạo010…012, bảo vệ file sẵn có; chọn `--process PROC-010` tương tự lệnh trên. XML là hiện vật chỉnh sửa, QA không rebuild. Modeler/checker nhận001…012; không có process thì kiểm mọi cặp đã có trong phạm vi, nhận cả trường hợp chỉ có một biến thể để báo thiếu thay vì bỏ sót. Python mở rộng pattern để không bỏ các ID hai chữ số010…012, yêu cầu đúng cặp AS-IS/TO-BE.
+[Bootstrap bước 03.05](../../scripts/build_bpmn_p03_05.py) chỉ tạo010…012, bảo vệ file sẵn có; chọn `--process PROC-010` tương tự lệnh trên. XML là hiện vật chỉnh sửa, QA không rebuild. Modeler/checker nhận001…012; không có process thì kiểm mọi cặp đã có trong phạm vi, nhận cả trường hợp chỉ có một biến thể để báo thiếu thay vì bỏ sót. Python mở rộng pattern để không bỏ các ID hai chữ số010…012, yêu cầu đúng cặp AS-IS/TO-BE.
 
-Mỗi sơ đồ P03-05 dùng lane shop tổng hợp, trách nhiệm ghi trên tác vụ; nguồn bên ngoài là black-box và message chỉ dữ liệu. Lượt này sửa PostHold011 thành userTask vì kho/QL tra, không service tự kiểm kết luận. Task type/bố cục phải review ngoài XSD; checker không tự hiểu policy hoặc chứng minh invariant kho/tiền. Giữ pin/cache/provenance hiện tại; đã chạy Modeler/checker toàn24 XML đã công bố,6 negative guard trong bộ nhớ và review hình. PROC-013…015 chưa thực hiện, chưa đổi scope công cụ sang phần đó.
+Mỗi sơ đồ bước 03.05 dùng lane shop tổng hợp, trách nhiệm ghi trên tác vụ; nguồn bên ngoài là black-box và message chỉ dữ liệu. Lượt này sửa PostHold011 thành userTask vì kho/QL tra, không service tự kiểm kết luận. Task type/bố cục phải review ngoài XSD; checker không tự hiểu policy hoặc chứng minh invariant kho/tiền. Giữ pin/cache/provenance hiện tại; đã chạy Modeler/checker toàn24 XML đã công bố,6 negative guard trong bộ nhớ và review hình. PROC-013…015 chưa thực hiện, chưa đổi scope công cụ sang phần đó.
 
-## Mở rộng P03-06 và bộ đủ15 quy trình
+## Mở rộng bước 03.06 và bộ đủ15 quy trình
 
-[Bootstrap P03-06](../../scripts/build_bpmn_p03_06.py) chỉ tạo013…015 với bảo vệ file sẵn có, chọn `--process PROC-013` tương tự trên. Không rebuild001…012 để QA. Modeler/checker nhận001…015 và yêu cầu các cặp thực có; sau đủ bộ đã chạy Modeler --check/checker toàn30 XML,6 negative BPMN guard trong bộ nhớ và review6 PNG mới. Gateways/end chờ là mô hình nghiệp vụ, không token execution. Quản lý giá có ba loại việc, báo cáo phân biệt draft/coverage/export full scope, quầy có quyền giao/nguồn thu/handoff bất định; không runtime/app đang chạy.
+[Bootstrap bước 03.06](../../scripts/build_bpmn_p03_06.py) chỉ tạo013…015 với bảo vệ file sẵn có, chọn `--process PROC-013` tương tự trên. Không rebuild001…012 để QA. Modeler/checker nhận001…015 và yêu cầu các cặp thực có; sau đủ bộ đã chạy Modeler --check/checker toàn30 XML,6 negative BPMN guard trong bộ nhớ và review6 PNG mới. Gateways/end chờ là mô hình nghiệp vụ, không token execution. Quản lý giá có ba loại việc, báo cáo phân biệt draft/coverage/export full scope, quầy có quyền giao/nguồn thu/handoff bất định; không runtime/app đang chạy.
 
 [Checker phân tích](../../scripts/check_process_artifacts.py) mở rộng7 tài liệu, ma trận đủ15 quy trình/12 action plan và kiểm sự có mặt30 BPMN/60 preview/15 mô tả/evidence. Presence check không thay XSD/Modeler. Kiểm ID loại trừ prefix Document ID để không nhầm DOC-PROC-022 với PROC-022;3 negative guard tài liệu trong bộ nhớ đã từ chối thiếu mapping/action và Process ID ngoài phạm vi. Nguồn/pin/cache/XSD/provenance/giới hạn so byte giữ nguyên như trên.

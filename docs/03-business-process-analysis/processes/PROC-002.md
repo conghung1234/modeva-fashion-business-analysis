@@ -4,7 +4,7 @@
 |---|---|
 | Document ID | DOC-PROC-008 |
 | Version / ngày | 0.1 / 2026-12-19 |
-| Phần | P03-02 |
+| Phần | bước 03.02 |
 | Process ID / alias | PROC-002 / PR-002 theo tên gợi ý prompt |
 | Trạng thái | AS-IS thủ công mô phỏng / TO-BE Proposed; chưa chức năng web hoặc policy baseline |
 
@@ -59,7 +59,7 @@ BPMNDI có bounds/labels/waypoints; `isExecutable=false`, conditionExpression l�
 - `Valid` cần sửa → `Bad → BadEnd`: nêu tiêu chí chưa hợp lệ; không gọi đây là không có hàng.
 - `QueryKnown` chưa rõ → `QueryUnclear → QueryWait`: báo chưa lấy được nguồn/cần kiểm, chưa kết luận có/hết hàng. Tách rõ với kết quả query thành công nhưng rỗng.
 - `Found` không có → `NoMatch → NoEnd`: nêu không có phù hợp và có thể gợi ý thay tiêu chí; không tự hứa thay size/màu hoặc hàng đang về.
-- SKU ngừng bán/không còn phù hợp hoặc kiểm lựa chọn chưa rõ ở `ChoiceOK` → `Unavailable → Stop`: cần chọn lại/chờ kiểm, không tạo lời hứa. Hàng có thể đổi sau bước này vẫn được kiểm tiếp tại điểm cam kết của PROC-007, ngoài phạm vi P03-02.
+- SKU ngừng bán/không còn phù hợp hoặc kiểm lựa chọn chưa rõ ở `ChoiceOK` → `Unavailable → Stop`: cần chọn lại/chờ kiểm, không tạo lời hứa. Hàng có thể đổi sau bước này vẫn được kiểm tiếp tại điểm cam kết của PROC-007, ngoài phạm vi bước 03.02.
 
 ## Business Rules — rule notes Proposed
 
@@ -99,4 +99,4 @@ PP-001/002 về đúng biến thể và PP-003 công tra/hỏi lại; cải ti�
 
 Cặp file qua bộ XSD kèm bpmn-moddle10.4.0, checker reference/flow/lane/DI và bpmn-js Modeler18.33.1 import không warning. Label edit/save/reimport và move/undo đã chạy; roundtrip giữ ID. Xem [editor-validation.json](../../../diagrams/bpmn/PROC-002/editor-validation.json), [nguồn/giới hạn công cụ](../../project-control/BPMN_TOOLING.md). PNG hai biến thể đã mở review nhãn/đường; đã tách nhánh mất nguồn và kết quả rỗng, tránh nhánh mặc định đè đường chọn trước công bố.
 
-Chưa workflow engine execution, app test/UAT hoặc sign-off. Dừng trong ba quy trình của P03-02; không chuyển sang đặt hàng/giữ tồn chi tiết hoặc P03-03.
+Chưa workflow engine execution, app test/UAT hoặc sign-off. Dừng trong ba quy trình của bước 03.02; không chuyển sang đặt hàng/giữ tồn chi tiết hoặc bước 03.03.

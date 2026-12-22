@@ -3,7 +3,7 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-SPEC-097 |
-| Phần / phiên bản | P05-04 / 0.1 |
+| Phần / phiên bản | bước 05.04 / 0.1 |
 | Trạng thái | Review nội bộ mô phỏng/Draft-Proposed; chưa sign-off hoặc gate8 |
 | Kết luận | Có bộ rules/định nghĩa số làm đầu vào thiết kế core có điều kiện; policy/gap bên dưới chưa đủ để tự code |
 
@@ -31,12 +31,12 @@ Mỗi nhóm dưới được đối chiếu nội dung canonical với UC/Rn và
 
 | Tầng | Nội dung đã rà / cách đồng bộ |
 |---|---|
-| [BRD](../04-requirements-specification/BRD.md), [MVP](../04-requirements-specification/MVP_SCOPE.md) | Giữ BO/BR/priority/release/ASM, không đổi mục tiêu thành actual. Thêm ghi chú refinement P05-04 để Planned ở snapshot P04-01 không bị hiểu là trạng thái hiện tại |
+| [BRD](../04-requirements-specification/BRD.md), [MVP](../04-requirements-specification/MVP_SCOPE.md) | Giữ BO/BR/priority/release/ASM, không đổi mục tiêu thành actual. Thêm ghi chú refinement bước 05.04 để Planned ở snapshot bước 04.01 không bị hiểu là trạng thái hiện tại |
 | [SRS](../04-requirements-specification/SRS.md), [FRD](../04-requirements-specification/FRD.md) | 41 FR/15 NFR không đổi; FR-027 vẫn cần definition/grain/coverage.10 metric là đề xuất refinement, không tự chọn Delivered làm doanh thu hoặc mở FR-037/040. Thêm ghi chú nguồn rules/report hiện có; API/TC/implementation còn phần sau |
 | [PROC-014](../03-business-process-analysis/processes/PROC-014.md) / BPMN | Definition/Collect/Reconcile/Aggregate và Hold/Wait phù hợp công thức mới Proposed/nguồn thiếu. Bổ sung link refinement vào mô tả, không đổi node/flow/XML hoặc claim mới chạy Modeler/XSD; mốc bán chưa baseline không tự đi qua DefinitionOK |
 | [UC](../04-requirements-specification/use-cases/README.md), [stories/AC](../04-requirements-specification/user-stories/README.md) |27 UC/40 US/120 AC giữ nguyên. US-039/AC-115…117 được minh họa bằng grain/join/as-of/coverage và quyền đọc riêng export, không đổi criterion hoặc gọi đã test API |
 | [RTM](../04-requirements-specification/RTM.md) |41 FR/103 đường/39 yêu cầu khác,31 core FR có story; liên kết BRL theo mệnh đề có thật. Refinement/report IDs cục bộ không làm thay FR→UC→US→AC hoặc giá trị workbook; không tái xuất Excel khi không đổi dataset |
-| UML theo mẫu | Use Case giữ boundary/actor; Activity mọi final ở System; Sequence1 actor+2 boundary+1 control+1 entity. Mô hình order mới có12 cạnh Proposed, bản states.* P04-07 có11 cạnh lịch sử; primary reference mới là ORDER_STATE_RULES/order-payment-states.* |
+| UML theo mẫu | Use Case giữ boundary/actor; Activity mọi final ở System; Sequence1 actor+2 boundary+1 control+1 entity. Mô hình order mới có12 cạnh Proposed, bản states.* bước 04.07 có11 cạnh lịch sử; primary reference mới là ORDER_STATE_RULES/order-payment-states.* |
 | Scope/quyền |6 role, Admin kỹ thuật không nghiệp vụ tự động; owner hai account vẫn một người. FR-021/041 đổi/stacking đầy đủ, FR-037/040 dashboard/export giữ ngoài core;10 định nghĩa không phải10 tính năng mới được bật |
 
 <a id="issues-and-actions"></a>
@@ -46,7 +46,7 @@ Những điểm chưa đủ quyết định vẫn mở có điều kiện xử l
 
 | Điểm | Cách xử lý / trạng thái | Owner / cần đạt trước bước nào |
 |---|---|---|
-| Snapshot Planned cũ so với tài liệu hiện đã có | Đã làm rõ bằng appendix P05-04 từ renderer BRD/MVP/SRS/FRD, giữ đoạn gốc làm lịch sử | BA; source-view checks ở lượt này |
+| Snapshot Planned cũ so với tài liệu hiện đã có | Đã làm rõ bằng appendix bước 05.04 từ renderer BRD/MVP/SRS/FRD, giữ đoạn gốc làm lịch sử | BA; source-view checks ở lượt này |
 | 11 cạnh order cũ so với12 cạnh mới | Có version/scope rõ:giữ11 nguồn, T12 nhận trực tiếp Proposed; không xem hai mô hình là baseline cạnh tranh | BA/TECH; dùng nguồn mới khi thiết kế, baseline mapping POS trước code |
 | “Doanh thu” bị hiểu thành Delivered hoặc tiền về | Tách10 metric với nguồn ghi nhận bán Proposed, adjustment và cash khác kỳ; OQ-005 chưa Closed | SH-001/002 đề xuất cùng BA; chốt version/coverage/timezone/cut-off trước implementation báo cáo |
 | RPT-02 theo kỳ sự kiện so với tỷ lệ/cohort/AOV | Nhãn/công thức riêng, AOV ban đầu trước trả, cohort cập nhật theo as-of; không trung bình ngày hoặc cộng bản cohort | BA/TECH; đưa metadata/nhãn vào screen/API contract, kiểm thật sau gate |

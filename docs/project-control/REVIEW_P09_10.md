@@ -1,13 +1,13 @@
-# Review P09-10 và cải tiến tài liệu tham khảo
+# Review bước 09.10 và cải tiến tài liệu tham khảo
 
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | CTRL-REVIEW-049 |
 | Trạng thái | Self-review hoàn thành trong scope; toàn bộ nghiệp vụ mô phỏng |
 
-Yêu cầu người dùng gồm rà toàn project theo 4 mục tiêu tham khảo, giữ phần hoàn chỉnh, rồi triển khai P09-10 đầy đủ và kiểm/commit/push/CI/bàn giao. [Reference audit](../09-development/REFERENCE_IMPROVEMENT_REVIEW.md) ghi phạm vi nguồn đã đọc và phần chưa có. [SRS](../04-requirements-specification/SRS.md) được cập nhật qua generator, không chỉnh view lệch nguồn. [Portfolio](../09-development/PORTFOLIO_CASE_STUDY.md) đưa tuyến đọc ngắn và CV bullets có thể bảo vệ, không sao chép business outcomes của nguồn khác. AGENTS dẫn đến implementation contract/review protocol, không cài framework hoặc hooks tham khảo.
+Yêu cầu người dùng gồm rà toàn project theo 4 mục tiêu tham khảo, giữ phần hoàn chỉnh, rồi triển khai bước 09.10 đầy đủ và kiểm/commit/push/CI/bàn giao. [Reference audit](../09-development/REFERENCE_IMPROVEMENT_REVIEW.md) ghi phạm vi nguồn đã đọc và phần chưa có. [SRS](../04-requirements-specification/SRS.md) được cập nhật qua generator, không chỉnh view lệch nguồn. [Portfolio](../09-development/PORTFOLIO_CASE_STUDY.md) đưa tuyến đọc ngắn và CV bullets có thể bảo vệ, không sao chép business outcomes của nguồn khác. AGENTS dẫn đến implementation contract/review protocol, không cài framework hoặc hooks tham khảo.
 
-P09-10 dùng API084/085, mở fulfillment mode064/106 và handoff lookup062. Pack chưa issue; independent offline source chỉ mô phỏng, label/ACK/unknown không physical proof. Warehouse current assigned projection không commercial PII/money; Manager C delegation riêng. T03/T12 cùng store fence với source/pack/consent/revision/assignment/R/ledger/coupon/exact money/T01/T02/cancel guards; order/shipment/allocation/Q/R/movement/operation/audit atomic. COD chưa thu; nhận trực tiếp không Shipping giả; chưa recognition/Completed.
+bước 09.10 dùng API084/085, mở fulfillment mode064/106 và handoff lookup062. Pack chưa issue; independent offline source chỉ mô phỏng, label/ACK/unknown không physical proof. Warehouse current assigned projection không commercial PII/money; Manager C delegation riêng. T03/T12 cùng store fence với source/pack/consent/revision/assignment/R/ledger/coupon/exact money/T01/T02/cancel guards; order/shipment/allocation/Q/R/movement/operation/audit atomic. COD chưa thu; nhận trực tiếp không Shipping giả; chưa recognition/Completed.
 
 ## Bằng chứng
 
@@ -30,4 +30,4 @@ P09-10 dùng API084/085, mở fulfillment mode064/106 và handoff lookup062. Pac
 
 6 roles / 24 collections / 368 fields/migration0001 và stack/Design System giữ nguyên.74 non-health+2health route pairs chỉ scope đã làm, đa mode partial; không112 API / 120 AC đã nghiệm thu. Chưa production adapter/carrier delivery/COD settlement/completion/cancel/returns/refunds/POS/social/report/fullUAT/load/restore/deploy; business targets chưa được pilot. Offline source authority là boundary mô phỏng, không triển khai production trust. Store fence throughput chưa benchmark; self-review không là QA độc lập.
 
-Local chỉ cài policy additive, không tạo order/stock/source/grants hoặc reset dữ liệu. Manager actions cần delegation explicit; Sales/Warehouse assigned dùng W. Test DB ownership/teardown và historical sources/images được giữ. Master prompt nguyên vẹn. ID tiếp DOC-SPEC-191/DEC-135/CTRL-REVIEW-050; chỉ đề xuất P09-11/T04 sau rà hợp đồng, chưa thực hiện.
+Local chỉ cài policy additive, không tạo order/stock/source/grants hoặc reset dữ liệu. Manager actions cần delegation explicit; Sales/Warehouse assigned dùng W. Test DB ownership/teardown và historical sources/images được giữ. Master prompt nguyên vẹn. ID tiếp DOC-SPEC-191/DEC-135/CTRL-REVIEW-050; chỉ đề xuất bước 09.11/T04 sau rà hợp đồng, chưa thực hiện.

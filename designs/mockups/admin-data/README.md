@@ -1,21 +1,21 @@
 # MODEVA · Danh mục, kho, nhân viên và phân quyền
 
-**P07-04 · MÔ PHỎNG học tập · Designed-Draft-Proposed.** Mở [index.html](index.html) cục bộ bằng Chrome/Edge, không cần cài package hoặc đăng nhập để xem thiết kế. GitHub hiển thị source/screenshot, chưa website live.
+**bước 07.04 · MÔ PHỎNG học tập · Designed-Draft-Proposed.** Mở [index.html](index.html) cục bộ bằng Chrome/Edge, không cần cài package hoặc đăng nhập để xem thiết kế. GitHub hiển thị source/screenshot, chưa website live.
 
 Thanh review trên cùng chọn màn, vai trò, trạng thái và tình huống. **Role picker chỉ là công cụ xem bản mẫu**, không đăng nhập, cấp quyền hoặc guard dùng cho dữ liệu thật. Mọi sản phẩm/chứng từ/account/person proof/source/mốc đều giả lập, không secret hoặc khách hàng thật.
 
 | Màn | Desktop1440 | Tablet768 | Mobile390 |
 |---|---|---|---|
-| SCR-025 · Tra tồn/sổ nguồn | [Ảnh](previews/SCR-025-1440.png) | [Ảnh](previews/SCR-025-768.png) | [Ảnh](previews/SCR-025-390.png) |
-| SCR-026 · Phiếu nhận | [Ảnh](previews/SCR-026-1440.png) | [Ảnh](previews/SCR-026-768.png) | [Ảnh](previews/SCR-026-390.png) |
-| SCR-027 · Kiểm nhận/nhập | [Ảnh](previews/SCR-027-1440.png) | [Ảnh](previews/SCR-027-768.png) | [Ảnh](previews/SCR-027-390.png) |
-| SCR-028 · Nhận/kiểm hàng trả | [Ảnh](previews/SCR-028-1440.png) | [Ảnh](previews/SCR-028-768.png) | [Ảnh](previews/SCR-028-390.png) |
-| SCR-029 · Kiểm kê theo mốc | [Ảnh](previews/SCR-029-1440.png) | [Ảnh](previews/SCR-029-768.png) | [Ảnh](previews/SCR-029-390.png) |
-| SCR-030 · Hồ sơ điều chỉnh | [Ảnh](previews/SCR-030-1440.png) | [Ảnh](previews/SCR-030-768.png) | [Ảnh](previews/SCR-030-390.png) |
-| SCR-038 · Catalogue/SKU | [Ảnh](previews/SCR-038-1440.png) | [Ảnh](previews/SCR-038-768.png) | [Ảnh](previews/SCR-038-390.png) |
-| SCR-039 · Staff/account | [Ảnh](previews/SCR-039-1440.png) | [Ảnh](previews/SCR-039-768.png) | [Ảnh](previews/SCR-039-390.png) |
-| SCR-040 · Grant/scope | [Ảnh](previews/SCR-040-1440.png) | [Ảnh](previews/SCR-040-768.png) | [Ảnh](previews/SCR-040-390.png) |
-| SCR-041 · Audit scoped | [Ảnh](previews/SCR-041-1440.png) | [Ảnh](previews/SCR-041-768.png) | [Ảnh](previews/SCR-041-390.png) |
+| SCR-025 · Tra tồn/sổ nguồn | [Ảnh](https://github.com/conghung1234/modeva-fashion-commerce/blob/b114d5f/designs/mockups/admin-data/previews/SCR-025-1440.png) | [Ảnh](https://github.com/conghung1234/modeva-fashion-commerce/blob/b114d5f/designs/mockups/admin-data/previews/SCR-025-768.png) | [Ảnh](https://github.com/conghung1234/modeva-fashion-commerce/blob/b114d5f/designs/mockups/admin-data/previews/SCR-025-390.png) |
+| SCR-026 · Phiếu nhận | [Ảnh](https://github.com/conghung1234/modeva-fashion-commerce/blob/b114d5f/designs/mockups/admin-data/previews/SCR-026-1440.png) | [Ảnh](https://github.com/conghung1234/modeva-fashion-commerce/blob/b114d5f/designs/mockups/admin-data/previews/SCR-026-768.png) | [Ảnh](https://github.com/conghung1234/modeva-fashion-commerce/blob/b114d5f/designs/mockups/admin-data/previews/SCR-026-390.png) |
+| SCR-027 · Kiểm nhận/nhập | [Ảnh](https://github.com/conghung1234/modeva-fashion-commerce/blob/b114d5f/designs/mockups/admin-data/previews/SCR-027-1440.png) | [Ảnh](https://github.com/conghung1234/modeva-fashion-commerce/blob/b114d5f/designs/mockups/admin-data/previews/SCR-027-768.png) | [Ảnh](https://github.com/conghung1234/modeva-fashion-commerce/blob/b114d5f/designs/mockups/admin-data/previews/SCR-027-390.png) |
+| SCR-028 · Nhận/kiểm hàng trả | [Ảnh](https://github.com/conghung1234/modeva-fashion-commerce/blob/b114d5f/designs/mockups/admin-data/previews/SCR-028-1440.png) | [Ảnh](https://github.com/conghung1234/modeva-fashion-commerce/blob/b114d5f/designs/mockups/admin-data/previews/SCR-028-768.png) | [Ảnh](https://github.com/conghung1234/modeva-fashion-commerce/blob/b114d5f/designs/mockups/admin-data/previews/SCR-028-390.png) |
+| SCR-029 · Kiểm kê theo mốc | [Ảnh](https://github.com/conghung1234/modeva-fashion-commerce/blob/b114d5f/designs/mockups/admin-data/previews/SCR-029-1440.png) | [Ảnh](https://github.com/conghung1234/modeva-fashion-commerce/blob/b114d5f/designs/mockups/admin-data/previews/SCR-029-768.png) | [Ảnh](https://github.com/conghung1234/modeva-fashion-commerce/blob/b114d5f/designs/mockups/admin-data/previews/SCR-029-390.png) |
+| SCR-030 · Hồ sơ điều chỉnh | [Ảnh](https://github.com/conghung1234/modeva-fashion-commerce/blob/b114d5f/designs/mockups/admin-data/previews/SCR-030-1440.png) | [Ảnh](https://github.com/conghung1234/modeva-fashion-commerce/blob/b114d5f/designs/mockups/admin-data/previews/SCR-030-768.png) | [Ảnh](https://github.com/conghung1234/modeva-fashion-commerce/blob/b114d5f/designs/mockups/admin-data/previews/SCR-030-390.png) |
+| SCR-038 · Catalogue/SKU | [Ảnh](https://github.com/conghung1234/modeva-fashion-commerce/blob/b114d5f/designs/mockups/admin-data/previews/SCR-038-1440.png) | [Ảnh](https://github.com/conghung1234/modeva-fashion-commerce/blob/b114d5f/designs/mockups/admin-data/previews/SCR-038-768.png) | [Ảnh](https://github.com/conghung1234/modeva-fashion-commerce/blob/b114d5f/designs/mockups/admin-data/previews/SCR-038-390.png) |
+| SCR-039 · Staff/account | [Ảnh](https://github.com/conghung1234/modeva-fashion-commerce/blob/b114d5f/designs/mockups/admin-data/previews/SCR-039-1440.png) | [Ảnh](https://github.com/conghung1234/modeva-fashion-commerce/blob/b114d5f/designs/mockups/admin-data/previews/SCR-039-768.png) | [Ảnh](https://github.com/conghung1234/modeva-fashion-commerce/blob/b114d5f/designs/mockups/admin-data/previews/SCR-039-390.png) |
+| SCR-040 · Grant/scope | [Ảnh](https://github.com/conghung1234/modeva-fashion-commerce/blob/b114d5f/designs/mockups/admin-data/previews/SCR-040-1440.png) | [Ảnh](https://github.com/conghung1234/modeva-fashion-commerce/blob/b114d5f/designs/mockups/admin-data/previews/SCR-040-768.png) | [Ảnh](https://github.com/conghung1234/modeva-fashion-commerce/blob/b114d5f/designs/mockups/admin-data/previews/SCR-040-390.png) |
+| SCR-041 · Audit scoped | [Ảnh](https://github.com/conghung1234/modeva-fashion-commerce/blob/b114d5f/designs/mockups/admin-data/previews/SCR-041-1440.png) | [Ảnh](https://github.com/conghung1234/modeva-fashion-commerce/blob/b114d5f/designs/mockups/admin-data/previews/SCR-041-768.png) | [Ảnh](https://github.com/conghung1234/modeva-fashion-commerce/blob/b114d5f/designs/mockups/admin-data/previews/SCR-041-390.png) |
 
 ## Cách xem các ca chính
 
@@ -26,7 +26,7 @@ Thanh review trên cùng chọn màn, vai trò, trạng thái và tình huống.
 5. **Catalogue:** Kho đề xuất identity, không field giá hoặc publish. Manager C chưa authority thì master/giá bị khóa. Tình huống authorized cho preview bản có nguồn. Mã có lịch sử readonly; đề xuất mới chặn trùng code/tổ hợp, chưa tạo SKU. Tabs danh mục có đề xuất mới/slug/state; ảnh quyền/alt và bảng đo/phương pháp có nguồn; ngừng bán giữ đơn/ledger/reservation, không cascade.
 6. **Staff/grant/audit:**4 account mẫu/3 người không đổi headcount. Account mới chỉ đề xuất locked/chưa proof/grant; không tạo credential. ORD là subset Sales; scope/authority/reason có lỗi rõ, ma trận action readonly. Grant/authVersion diff chưa thu phiên thật. Admin audit chỉ security, Manager C chỉ business scope; không edit/delete/export hoặc secret.
 
-Ca nhận Q0/I10 là ca độc lập với snapshot tra tồn Q12/R5/H2/I8; ca hàng trả2 món cũng độc lập hồ sơ1 món của P07-03. Các snapshot nguồn đã áp là điều kiện giả lập để xem kết quả, không phát sinh sau một nút hoặc cộng vào sổ hiện hành. Mốc T0/T1 là ký hiệu mô phỏng, không giờ giao/nhận thật.
+Ca nhận Q0/I10 là ca độc lập với snapshot tra tồn Q12/R5/H2/I8; ca hàng trả2 món cũng độc lập hồ sơ1 món của bước 07.03. Các snapshot nguồn đã áp là điều kiện giả lập để xem kết quả, không phát sinh sau một nút hoặc cộng vào sổ hiện hành. Mốc T0/T1 là ký hiệu mô phỏng, không giờ giao/nhận thật.
 
 Mọi thao tác quan trọng có validation và confirmation trước khi phản hồi “đã xem bản mẫu”. Không API, MongoDB, storage/cookie, stock journal, nhận thực, grant/session write hoặc file upload. Reload đặt lại dữ liệu; không nhập credential/PII thật. C đủ authority trong scenario không đóng OQ/policy hoặc chứng minh server authorization.
 
@@ -36,7 +36,7 @@ Mọi thao tác quan trọng có validation và confirmation trước khi phản
 
 - [admin-data.json](../../../docs/07-ui-ux-design/admin-data.json) là nguồn fixtures/specs/scenarios/partial AC trace. `admin-data.js` sinh từ JSON +actor/capability của ux-model/access-policy, không sửa riêng. `admin.js`, `admin.css`, `index.html` là native source chỉnh sửa.
 - Kế thừa [Design System](../../design-system/DESIGN_SYSTEM.md): token trắng/đen/kem, logo SVG gốc, Be Vietnam Pro/Lora local. [Font/logo/OFL credits](../../design-system/ASSET_CREDITS.md).
-- Ảnh AI gốc P07-02 dùng lại theo panel CSS, không sửa pixel hoặc tải ảnh thương hiệu: [credits/prompt](../customer-discovery/README.md), [generation metadata](../customer-discovery/assets/generation.json). Không asset bên ngoài mới.
+- Ảnh AI gốc bước 07.02 dùng lại theo panel CSS, không sửa pixel hoặc tải ảnh thương hiệu: [credits/prompt](../customer-discovery/README.md), [generation metadata](../customer-discovery/assets/generation.json). Không asset bên ngoài mới.
 - Hai entry low/high dùng cùng renderer/data. Low fidelity dùng khối ảnh trung tính/font đơn giản, không ảnh sản phẩm bị thiếu ở mockup.
 
 ## Kiểm tra tái lập
@@ -53,4 +53,4 @@ python -X utf8 scripts/admin_data_pipeline.py --check
 
 Data phải sinh trước browser QA; QA chụp ảnh/source hash trước khi pipeline nhận bằng chứng để sinh spec. `--write-data` không tự tuyên bố review Passed. Mọi text source fingerprint phải LF để byte trong Git/clone khớp worktree; không đổi evidence bằng tay.
 
-[qa-evidence.json](qa-evidence.json) ghi các case thực chạy:100 layout/160 common-state/120 role/66 domain renders,72 screenshot và27 nhóm hành vi trên Chrome. Đây là QA artifact/projection giả lập, không Product Test Passed, full WCAG, server authz/dedup/transactions/races/usability/UAT. API P06-05/06/gate8/app/DB/deploy chưa thực hiện.
+[qa-evidence.json](qa-evidence.json) ghi các case thực chạy:100 layout/160 common-state/120 role/66 domain renders,72 screenshot và27 nhóm hành vi trên Chrome. Đây là QA artifact/projection giả lập, không Product Test Passed, full WCAG, server authz/dedup/transactions/races/usability/UAT. API bước 06.05/06/gate8/app/DB/deploy chưa thực hiện.

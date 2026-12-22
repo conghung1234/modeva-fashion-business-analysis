@@ -1,4 +1,4 @@
-# Review P03-06 và hồ sơ Phase3 — Khuyến mãi, báo cáo, bán quầy
+# Review bước 03.06 và hồ sơ Phase3 — Khuyến mãi, báo cáo, bán quầy
 
 | Thuộc tính | Giá trị |
 |---|---|
@@ -6,11 +6,11 @@
 | Version / ngày | 0.1 / 2026-12-20 |
 | Phạm vi | PROC-013/014/015, hoàn thiện GAP/cải tiến và kiểm bộ15 quy trình |
 | Loại | Review nội bộ cùng người soạn có AI hỗ trợ; schema/checker/Modeler trong Chrome và xem hình |
-| Trạng thái | P03-06 và hồ sơ Phase3 đủ đầu ra/review nội bộ; không baseline/sign-off hoặc gate Phase8 |
+| Trạng thái | bước 03.06 và hồ sơ Phase3 đủ đầu ra/review nội bộ; không baseline/sign-off hoặc gate Phase8 |
 
 ## Đầu vào, phạm vi và mô phỏng
 
-Đầu phiên main sạch, local/remote cùng `b5c60a4a32b050a2e095736c0c1a678d7ea38b46`. Đã đọc prompt14/P03-06, trạng thái/kế hoạch/giả định, Scope/catalogue/CFX/OBS/overview và handoff P03-05; không thiếu đầu vào bắt buộc. Không tìm thấy AGENTS.md qua kiểm workspace/tổ tiên. Yêu cầu hiện hành cho phép công bố đầy đủ, commit/push từng nhóm đã kiểm; giữ DEC-027/043/058. Chỉ đọc phạm vi P04-01 để bàn giao, chưa thực hiện BRD/ID/MVP phần sau.
+Đầu phiên main sạch, local/remote cùng `b5c60a4a32b050a2e095736c0c1a678d7ea38b46`. Đã đọc prompt14/bước 03.06, trạng thái/kế hoạch/giả định, Scope/catalogue/CFX/OBS/overview và handoff bước 03.05; không thiếu đầu vào bắt buộc. Không tìm thấy AGENTS.md qua kiểm workspace/tổ tiên. Yêu cầu hiện hành cho phép công bố đầy đủ, commit/push từng nhóm đã kiểm; giữ DEC-027/043/058. Chỉ đọc phạm vi bước 04.01 để bàn giao, chưa thực hiện BRD/ID/MVP phần sau.
 
 **Tất cả nguồn nghiệp vụ, actor, số liệu/case và TO-BE đều mô phỏng phục vụ học tập/Proposed.** Không nghiên cứu độc lập/khách thật phê duyệt, không chiến dịch marketing/thu/hoàn/giao thật, không sản phẩm đang chạy. Shop vẫn chủ+5 nhân viên, một nguồn tồn; owner/Admin cùng người, BA/TECH/QA là vai trò dự án, không thêm nhân viên vận hành. PR-013…015 gợi ý prompt ánh xạ canonical PROC cùng số theo DEC-043.
 
@@ -78,4 +78,4 @@ Negative guards/coverage/số học chạy Python trực tiếp trong phiên, kh
 
 DEC-058 mở đúng phần,059 giữ GAP/BPI thành kế hoạch cùng ID,060 làm rõ trace overview0.6 và061 chốt hồ sơ nội bộ. Không đổi ASM/ưu tiên/requirement/headcount/policy hoặc đóng OQ.21 Proposed/59 Needs clarification,24 OQ (8 partial/16 Open/0 Closed), core400 giờ chưa xác nhận fit; WBS976–1580h trước dự phòng không là actual hoặc remaining mới.
 
-**P03-06 và Phase3 đủ đầu ra/review nội bộ:**30 BPMN/60 preview/15 mô tả, overview/RCA/GAP/BPI/persona/journey/context/boundary. Đề xuất P04-01 khi được giao: BRD/ID conventions/MVP scope, đặc tả ít nhất10 BR và refinement catalogue theo prompt15, giữ full scope. Dừng trước P04-01 và trước code ứng dụng; chưa phê duyệt khách/baseline/gate Phase8 hoặc hiệu quả triển khai.
+**bước 03.06 và Phase3 đủ đầu ra/review nội bộ:**30 BPMN/60 preview/15 mô tả, overview/RCA/GAP/BPI/persona/journey/context/boundary. Đề xuất bước 04.01 khi được giao: BRD/ID conventions/MVP scope, đặc tả ít nhất10 BR và refinement catalogue theo prompt15, giữ full scope. Dừng trước bước 04.01 và trước code ứng dụng; chưa phê duyệt khách/baseline/gate Phase8 hoặc hiệu quả triển khai.

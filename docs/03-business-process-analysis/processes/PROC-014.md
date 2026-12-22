@@ -1,12 +1,12 @@
 # PROC-014 — Báo cáo doanh thu quản trị và đối chiếu nguồn
 
-**Refinement P05-04 (mô phỏng):** [10 chỉ số báo cáo](../../05-business-rules/REPORTING_METRICS.md) có công thức/grain/kỳ/as-of/coverage và ví dụ đối chiếu; [Business Rules Review](../../05-business-rules/BUSINESS_RULES_REVIEW.md) giữ policy/gap cần xử lý. Định nghĩa Proposed chưa tự vượt DefinitionOK hoặc chọn ngày giao làm doanh thu. Luồng/node/XML BPMN bên dưới không đổi; snapshot/source Phase3 được giữ, chưa app hoặc business approval.
+**Refinement bước 05.04 (mô phỏng):** [10 chỉ số báo cáo](../../05-business-rules/REPORTING_METRICS.md) có công thức/grain/kỳ/as-of/coverage và ví dụ đối chiếu; [Business Rules Review](../../05-business-rules/BUSINESS_RULES_REVIEW.md) giữ policy/gap cần xử lý. Định nghĩa Proposed chưa tự vượt DefinitionOK hoặc chọn ngày giao làm doanh thu. Luồng/node/XML BPMN bên dưới không đổi; snapshot/source Phase3 được giữ, chưa app hoặc business approval.
 
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-PROC-020 |
 | Version / ngày | 0.1 / 2026-12-20 |
-| Phần / Process ID | P03-06 / PROC-014, alias PR-014 theo DEC-043 |
+| Phần / Process ID | bước 03.06 / PROC-014, alias PR-014 theo DEC-043 |
 | Trạng thái | AS-IS mô phỏng / TO-BE Proposed; công thức/cut-off chưa baseline |
 
 ## Mục tiêu, actor và ranh giới

@@ -3,7 +3,7 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-SPEC-177 |
-| Phần | P09-06 / MÔ PHỎNG |
+| Phần | bước 09.06 / MÔ PHỎNG |
 | Basis | SIM-COM-01/02/03, API-056…060/062; SCR-004 và phần preview SCR-005 |
 
 Người dùng giao giỏ hàng/quote, kiểm thử/CI và commit/push từng phần. Giữ Next.js/TypeScript/Node.js/MongoDB/Design System,6roles/24collections/368fields/migration0001; đã đọc Next docs route handlers/cookies cài cùng repo. Chưa checkout, đặt đơn, giữ R/quota hoặc thu tiền.
@@ -20,6 +20,6 @@ Bootstrap commerce local riêng, additive/no reset: policy version SIM-COM-1 và
 
 Transaction cart/quote/operation/audit dùng common store fence và reauthorization trước replay; snapshot read không ghi R/stock movement/couponUsages/order/payment. Cart mutations thành công trả CartView, quote trả QuoteView,202 chưa rõ trả CommerceOperationView; API-062 chỉ resolve kind cart/action allowlist và đúng owner, không raw inputSnapshot/nguồn private. Retry cùng key/input trả snapshot gốc, input khác409; stale412/missing428. Mất response mở Guest đầu tiên trước khi cookie tới browser không đủ proof khôi phục context cũ; tạo context mới chỉ có giỏ rỗng, không effect kinh tế. Không dùng key như credential.
 
-Backend đã thực thi44unit/79Mongo integration, lint/typecheck/build Passed trước tích hợp UI. Có ownership/6roles/replay/revocation/Guest DB expiry/concurrent edits/all-line rollback, giá/policy/stock unknown, coupon outcome/identity/counter, allocation và no stock/quota/payment effects. UI/CI chốt theo receipt P09-06 sau tích hợp; không nhận fullUAT/load/restore/deploy hoặc toàn112API.
+Backend đã thực thi44unit/79Mongo integration, lint/typecheck/build Passed trước tích hợp UI. Có ownership/6roles/replay/revocation/Guest DB expiry/concurrent edits/all-line rollback, giá/policy/stock unknown, coupon outcome/identity/counter, allocation và no stock/quota/payment effects. UI/CI chốt theo receipt bước 09.06 sau tích hợp; không nhận fullUAT/load/restore/deploy hoặc toàn112API.
 
-Sau tích hợp, `pnpm verify:cart` đã Passed44unit/81Mongo/50browser và lint/typecheck/build/peers/auditprod;154source hashes/29ảnh runtime riêng P09-06. Refinement phân biệt promotion ngoài cửa sổ hiệu lực (rejected/bỏ qua) với thiếu mốc (chờ nguồn), thêm ca quota exhausted/both và eligible-only minimum. [Guide178](CART_QUOTE_GUIDE.md), [receipt thực](evidence/p09-06/validation.json), [review/CI](../project-control/REVIEW_P09_06.md).
+Sau tích hợp, `pnpm verify:cart` đã Passed44unit/81Mongo/50browser và lint/typecheck/build/peers/auditprod;154source hashes/29ảnh runtime riêng bước 09.06. Refinement phân biệt promotion ngoài cửa sổ hiệu lực (rejected/bỏ qua) với thiếu mốc (chờ nguồn), thêm ca quota exhausted/both và eligible-only minimum. [Guide178](CART_QUOTE_GUIDE.md), [receipt thực](evidence/p09-06/validation.json), [review/CI](../project-control/REVIEW_P09_06.md).

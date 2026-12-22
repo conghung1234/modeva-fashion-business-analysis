@@ -3,7 +3,7 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-SPEC-172 |
-| Phạm vi | P09-03 / dữ liệu MÔ PHỎNG, chưa mở bán |
+| Phạm vi | bước 09.03 / dữ liệu MÔ PHỎNG, chưa mở bán |
 
 ## Chạy và xem
 
@@ -53,6 +53,6 @@ Có22route-method pairs mới; tổng40business route-method pairs cùng2health 
 
 ## Kiểm tra
 
-pnpm verify:catalogue chạy lint/typecheck/unit/Mongo/build,4foundation+10account+8catalogue browser, peers và audit prod, ghi receipt riêng P09-03. pnpm verify:catalogue-evidence kiểm freshness. Ảnh và nguồn P09-01/P09-02 giữ snapshot lịch sử; freshness của chúng không phải app hiện tại. E2E dùng DBtest riêng; ca foundation tắt/bật Mongo thật nên chạy lúc không có tác vụ demo ghi.
+pnpm verify:catalogue chạy lint/typecheck/unit/Mongo/build,4foundation+10account+8catalogue browser, peers và audit prod, ghi receipt riêng bước 09.03. pnpm verify:catalogue-evidence kiểm freshness. Ảnh và nguồn bước 09.01/bước 09.02 giữ snapshot lịch sử; freshness của chúng không phải app hiện tại. E2E dùng DBtest riêng; ca foundation tắt/bật Mongo thật nên chạy lúc không có tác vụ demo ghi.
 
 [ADR](ADR-003-CATALOGUE.md) · [Review](../project-control/REVIEW_P09_03.md) · [Receipts](evidence/p09-03/validation.json).

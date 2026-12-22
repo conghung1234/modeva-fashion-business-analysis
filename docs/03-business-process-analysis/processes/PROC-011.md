@@ -4,7 +4,7 @@
 |---|---|
 | Document ID | DOC-PROC-017 |
 | Version / ngày | 0.1 / 2026-12-20 |
-| Phần / Process ID | P03-05 / PROC-011; alias PR-011 theo DEC-043 |
+| Phần / Process ID | bước 03.05 / PROC-011; alias PR-011 theo DEC-043 |
 | Trạng thái | AS-IS mô phỏng / TO-BE Proposed, chưa baseline quy tắc nhập/điều chỉnh |
 
 ## Mục tiêu, actor và ranh giới

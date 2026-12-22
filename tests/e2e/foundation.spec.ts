@@ -7,10 +7,12 @@ test("home reads the seeded catalogue, navigation and disclosure work", async ({
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   await page.goto("/");
-  await expect(page.getByRole("heading", { name: "Ít hơn, nhưng vừa đủ." })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Đơn giản tinh tế, chuẩn gu mỗi ngày." })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Sơ mi linen phom thoải mái" })).toBeVisible();
   await expect(page.getByText(/459\.000/)).toBeVisible();
-  await page.getByRole("link", { name: "Khám phá bộ sưu tập" }).click();
+  await page.getByRole("link", { name: "Mua sắm ngay" }).click();
+  await expect(page).toHaveURL(/\/san-pham$/);
+  await page.goto("/#bo-suu-tap");
   await expect(page).toHaveURL(/#bo-suu-tap$/);
   const details = page.locator("details").first();
   await details.locator("summary").click();
@@ -53,7 +55,7 @@ test("status page queries the API and keyboard navigation has a visible skip lin
   await page.goto("/duong-dan-khong-ton-tai");
   await expect(page.getByRole("heading", { name: "Một lối rẽ khác." })).toBeVisible();
   await page.getByRole("link", { name: "Về trang chủ", exact: true }).click();
-  await expect(page.getByRole("heading", { name: "Ít hơn, nhưng vừa đủ." })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Đơn giản tinh tế, chuẩn gu mỗi ngày." })).toBeVisible();
 });
 
 test("real database outage returns503 without fake catalogue; recovery succeeds", async ({ page, request }) => {

@@ -1,10 +1,10 @@
-# Review P04-07 — Quy tắc, quyết định và trace cho thiết kế web core
+# Review bước 04.07 — Quy tắc, quyết định và trace cho thiết kế web core
 
 | Thuộc tính | Giá trị |
 |---|---|
 | Control ID | CTRL-REVIEW-022 |
 | Ngày / trạng thái | 2026-12-20; đủ đầu ra core và review nội bộ, mô phỏng/Draft-Proposed |
-| Phạm vi | P04-07, không tự thực hiện P05-01 hoặc lập trình ứng dụng |
+| Phạm vi | bước 04.07, không tự thực hiện bước 05.01 hoặc lập trình ứng dụng |
 
 ## Đầu ra và quyết định
 
@@ -46,4 +46,4 @@ Application/permission/transaction/race/recovery/accessibility/E2E/UAT/gate8 **N
 
 A `6a186ed` rules/trace; B `60b41e7` decision/state; C `7eb1d33` validation/UI handoff/RTM/Excel đã commit/push và đối chiếu local HEAD=remote main từng nhóm. D README/review/tracking/trace prose sau kiểm, hash cuối tra Git log/remote để tránh tự tham chiếu. Không force hoặc rewrite lịch sử.
 
-Chỉ tiếp P05-01 khi người dùng giao: rule biến thể/SKU/tồn, hai khách mua SKU cuối, kiểm kê/điều chỉnh và decision tables theo core, tận dụng BRL đã có. Cảnh báo đầy đủ ngoài core vẫn giữ release gốc. Không tự mở phần tiếp hoặc code trước gate8.
+Chỉ tiếp bước 05.01 khi người dùng giao: rule biến thể/SKU/tồn, hai khách mua SKU cuối, kiểm kê/điều chỉnh và decision tables theo core, tận dụng BRL đã có. Cảnh báo đầy đủ ngoài core vẫn giữ release gốc. Không tự mở phần tiếp hoặc code trước gate8.

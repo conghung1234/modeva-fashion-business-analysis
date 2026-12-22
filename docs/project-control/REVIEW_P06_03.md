@@ -1,19 +1,19 @@
-# Review P06-03 — Tương tác cho5 luồng web core
+# Review bước 06.03 — Tương tác cho5 luồng web core
 
 | Thuộc tính | Giá trị |
 |---|---|
 | Control ID | CTRL-REVIEW-029 |
 | Ngày / trạng thái | 2026-12-20 / đủ đầu ra core, review nội bộ, Draft-Proposed |
 | Bằng chứng | **MÔ PHỎNG phục vụ học tập; chưa là ứng dụng hoặc giao dịch chạy thật** |
-| Phạm vi | Prompt28/P06-03; không tự P06-04, dựng UI hoặc chạy database |
+| Phạm vi | Prompt28/bước 06.03; không tự bước 06.04, dựng UI hoặc chạy database |
 
 ## Đầu ra
 
 [DOC-SPEC-101 Interaction Design](../06-system-design/INTERACTION_DESIGN.md) giữ bảng trace UC/US/AC/quyền/collection và bước cùng nguồn với5 Sequence: đăng nhập, thêm/sửa giỏ, đặt hàng, thanh toán online mock và nhân viên xác nhận đơn được phân công. Tổng127 message, mỗi hình đúng1 actor+2 Boundary+1 Control+1 Entity, có thành công/lỗi/kết quả chưa rõ. Entity là facade phân tích aggregate/UoW; tên method là contract dự kiến, không API đã lập trình.
 
-[Register và hình bổ trợ](../../diagrams/uml/README.md#p06-03--tương-tác-web-core): Activity checkout22 node/22 cạnh/4 final đều ở System; State lát cắt4 node/5 cạnh T01/T02/T06/T07/T08 đúng mô hình8 state/12 cạnh P05-02; Use Case focused6 UC/7 liên kết có thật, không thay toàn bộ27 UC. Tổng8 sơ đồ,16 SVG/PNG,7 PlantUML và1 Draw.io. Preview vẽ trực tiếp từ JSON; chưa chạy PlantUML hoặc Draw.io engine.
+[Register và hình bổ trợ](../../diagrams/uml/README.md#p06-03--tương-tác-web-core): Activity checkout22 node/22 cạnh/4 final đều ở System; State lát cắt4 node/5 cạnh T01/T02/T06/T07/T08 đúng mô hình8 state/12 cạnh bước 05.02; Use Case focused6 UC/7 liên kết có thật, không thay toàn bộ27 UC. Tổng8 sơ đồ,16 SVG/PNG,7 PlantUML và1 Draw.io. Preview vẽ trực tiếp từ JSON; chưa chạy PlantUML hoặc Draw.io engine.
 
-Checkout quote lỗi/thiếu phí-rounding-policy dừng trước consent, không điền tổng giả. Critical commit cùng order/snapshot/SKU/quota/intent/audit theo fence P06-02; không giữ dở. Payment persist intent chắc chắn trước dispatch ngoài transaction; nguồn mock trusted server/effect/amount khác return browser; nguồn receipt khác posting. Intent cũ chỉ resume khi đã tra và chứng minh chưa dispatch, có policy/quyền/dedup; unknown giữ chờ, không tự thu mới. Thu muộn không revive đơn/tự refund. Xác nhận chỉ T01 có guard, không tự giữ SKU/thu lần hai hoặc chuyển Shipping/Completed; Admin kỹ thuật không mặc nhiên có quyền nghiệp vụ.
+Checkout quote lỗi/thiếu phí-rounding-policy dừng trước consent, không điền tổng giả. Critical commit cùng order/snapshot/SKU/quota/intent/audit theo fence bước 06.02; không giữ dở. Payment persist intent chắc chắn trước dispatch ngoài transaction; nguồn mock trusted server/effect/amount khác return browser; nguồn receipt khác posting. Intent cũ chỉ resume khi đã tra và chứng minh chưa dispatch, có policy/quyền/dedup; unknown giữ chờ, không tự thu mới. Thu muộn không revive đơn/tự refund. Xác nhận chỉ T01 có guard, không tự giữ SKU/thu lần hai hoặc chuyển Shipping/Completed; Admin kỹ thuật không mặc nhiên có quyền nghiệp vụ.
 
 ## Kiểm đã chạy
 
@@ -35,4 +35,4 @@ Nguồn [interaction-model.json](../06-system-design/interaction-model.json), [i
 
 A [0772c41](https://github.com/conghung1234/modeva-fashion-business-analysis/commit/0772c41161d41d828db16caed4ce64d2fe4cecf0)5 Sequence và B [4687f0c](https://github.com/conghung1234/modeva-fashion-business-analysis/commit/4687f0c86fa05009b2eb084030172be435b27cb6) Activity/State/Use Case và refinement đã push riêng, HEAD/remote main khớp sau từng nhóm. C README/review/tracking commit sau kiểm, hash cuối tra Git log/remote để tránh tự tham chiếu.
 
-**App/UI/API/MongoDB/seed/migration/transaction/race/permission/recovery/report query/UX/UAT/deploy: Not Run.** Giới hạn4 đối tượng giữ mẫu người dùng, mock adapter được chú thích trong self-call Control, không protocol tích hợp đầy đủ hoặc nguồn do browser xác nhận. Bước tiếp khi được giao là P06-04:5 Sequence giữ tồn/hủy/trả/hoàn/nhập, Activity/State và navigation/screen flow hệ thống để bàn giao UI/UX. Chưa tự thực hiện phần đó.
+**App/UI/API/MongoDB/seed/migration/transaction/race/permission/recovery/report query/UX/UAT/deploy: Not Run.** Giới hạn4 đối tượng giữ mẫu người dùng, mock adapter được chú thích trong self-call Control, không protocol tích hợp đầy đủ hoặc nguồn do browser xác nhận. Bước tiếp khi được giao là bước 06.04:5 Sequence giữ tồn/hủy/trả/hoàn/nhập, Activity/State và navigation/screen flow hệ thống để bàn giao UI/UX. Chưa tự thực hiện phần đó.

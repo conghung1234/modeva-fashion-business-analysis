@@ -4,7 +4,7 @@
 |---|---|
 | Document ID | DOC-PROC-005 |
 | Version / ngày | 0.1 / 2026-12-19 |
-| Phần | P03-01 |
+| Phần | bước 03.01 |
 | Trạng thái | 3 journey giả thuyết, AS-IS/TO-BE tổng quan; chưa nghiên cứu/đo khách thật |
 
 ## Phạm vi và cách đọc
@@ -74,7 +74,7 @@ Chưa có prototype, người dùng thật hoặc kết quả thử. Điều ki�
 
 <!-- p07-journey-refinement:start -->
 
-## P07-01 — Journey sang Screen ID (mô phỏng)
+## bước 07.01 — Journey sang Screen ID (mô phỏng)
 
 Giữ nguyên nội dung/nguồn Phase3 phía trên. Đây là refinement thiết kế Proposed, chưa nghiên cứu hoặc đo tác vụ thật; không đổi headcount/policy hoặc coi gallery là sản phẩm. [UX Foundation](../07-ui-ux-design/UX_FOUNDATION.md), [Screen Register](../07-ui-ux-design/SCREEN_REGISTER.md).
 

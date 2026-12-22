@@ -3,10 +3,10 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-SPEC-183 |
-| Phần | P09-09 / MÔ PHỎNG |
+| Phần | bước 09.09 / MÔ PHỎNG |
 | Basis | SIM-COM04/05; API074/076/078/080/081/106, mở work view064 và action lookup062; UC015/FR004/006/007/014/016 |
 
-Người dùng giao P09-09, kiểm thử/CI/push từng nhóm/bàn giao. Scope nối web checkout của P09-07 và online mock P09-08: nhận hàng đợi, bàn giao request–đơn, T01 Pending→Confirmed và T02 Confirmed→Processing. Giữ 6roles/24collections/368fields/migration0001, stack và MODEVA Design System. Không thêm API, state, collection/field hoặc ngầm triển khai physical fulfillment/cancel/refund/POS/social conversion.
+Người dùng giao bước 09.09, kiểm thử/CI/push từng nhóm/bàn giao. Scope nối web checkout của bước 09.07 và online mock bước 09.08: nhận hàng đợi, bàn giao request–đơn, T01 Pending→Confirmed và T02 Confirmed→Processing. Giữ 6roles/24collections/368fields/migration0001, stack và MODEVA Design System. Không thêm API, state, collection/field hoặc ngầm triển khai physical fulfillment/cancel/refund/POS/social conversion.
 
 ## Contract và phân công
 
@@ -40,4 +40,4 @@ Nhóm backend A đã kiểm50unit/146Mongo integration, lint/typecheck/build Pas
 
 Nhóm B chốt local verify:orders Passed50unit/146Mongo/90browser, lint/typecheck/build/peers/auditprod,197source hashes/46ảnh runtime. Đã rà ảnh mobile/desktop; local demo đã cài policy/delegation Manager (cần đăng nhập lại), không reset hoặc tạo kho/đơn. CI code B đã success đúng SHA; receipt và kết quả chốt được ghi bên dưới.
 
-Kết quả chốt P09-09: 50unit/146Mongo/90browser, lint/typecheck/build/peers/auditprod Passed, 197source hashes/46ảnh runtime. [CI mã cuối success](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/50820530064), [receipt SHA](evidence/p09-09/ci.json). A b1814ea/B 2bcd05f đã push riêng, C bàn giao; snapshot/limitations cũ giữ nguyên.
+Kết quả chốt bước 09.09: 50unit/146Mongo/90browser, lint/typecheck/build/peers/auditprod Passed, 197source hashes/46ảnh runtime. [CI mã cuối success](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/50820530064), [receipt SHA](evidence/p09-09/ci.json). A b1814ea/B 2bcd05f đã push riêng, C bàn giao; snapshot/limitations cũ giữ nguyên.

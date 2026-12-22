@@ -4,7 +4,7 @@
 |---|---|
 | Document ID | DOC-PROC-010 |
 | Version / ngày | 0.1 / 2026-12-19 |
-| Phần / Process ID | P03-03 / PROC-004; alias PR-004 theo DEC-043 |
+| Phần / Process ID | bước 03.03 / PROC-004; alias PR-004 theo DEC-043 |
 | Trạng thái | AS-IS mô phỏng; TO-BE Proposed, non-executable, chưa policy baseline hoặc ứng dụng |
 
 ## Mục tiêu, actor và ranh giới
@@ -13,7 +13,7 @@
 
 AS-IS là gom tin/phiếu/Excel, kiểm kho thủ công; chưa website checkout MODEVA. TO-BE nhận bàn giao giỏ từ [PROC-003](PROC-003.md), đồng thời nhận yêu cầu do nhân viên nhập cho quầy/social. Pool người yêu cầu black-box gồm khách hoặc nhân viên tương tác; pool còn lại là shop thủ công hoặc ứng dụng. Lane AS-IS tách bán hàng, xử lý đơn, kho; lane TO-BE là trách nhiệm ứng dụng, không coi các vai trò nhân viên ở ngoài tổ chức.
 
-Đặt hàng chưa là xác nhận xử lý/đã thu. PROC-007 cung cấp bước kiểm/cam kết SKU chung; PROC-005 xử lý nghĩa vụ/kết quả tiền; PROC-006 xét xác nhận đơn. Ba bước có phụ thuộc điều kiện, không mặc định mọi phương thức phải thu trước. Chỉ phân tích interface của PROC-007 ở đây, chưa vẽ chi tiết phần P03-04.
+Đặt hàng chưa là xác nhận xử lý/đã thu. PROC-007 cung cấp bước kiểm/cam kết SKU chung; PROC-005 xử lý nghĩa vụ/kết quả tiền; PROC-006 xét xác nhận đơn. Ba bước có phụ thuộc điều kiện, không mặc định mọi phương thức phải thu trước. Chỉ phân tích interface của PROC-007 ở đây, chưa vẽ chi tiết phần bước 03.04.
 
 ## Trigger, input, output và điều kiện
 

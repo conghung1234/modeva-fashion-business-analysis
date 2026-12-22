@@ -1,17 +1,17 @@
-# Review P05-03 — Khuyến mãi và trả hàng core
+# Review bước 05.03 — Khuyến mãi và trả hàng core
 
 | Thuộc tính | Giá trị |
 |---|---|
 | Control ID | CTRL-REVIEW-025 |
 | Ngày / trạng thái | 2026-12-20; đủ đầu ra core/review nội bộ, mô phỏng/Draft-Proposed |
-| Phạm vi | P05-03; chưa P05-04, workflow đổi/full stacking hoặc application code |
+| Phạm vi | bước 05.03; chưa bước 05.04, workflow đổi/full stacking hoặc application code |
 
 ## Đầu ra
 
 - [Promotion Rules](../05-business-rules/PROMOTION_RULES.md), DOC-SPEC-093:minimum/cap/căn cứ giảm/phí/rounding, một mã core/tương thích giảm sản phẩm, hiệu lực/quota tổng-theo khách và restoration có nguồn. Không tự reset usage hoặc bật lại campaign hết hạn.
 - [Return Refund Rules](../05-business-rules/RETURN_REFUND_RULES.md), DOC-SPEC-094:scope/lượng/thời hạn/ngoại lệ, giữ case từ chối, nhận kiểm và eligibility khác saleability; hết size/chênh lệch có consent ở boundary ngoài core. Tái dùng inventory/payment/refund, không tự hoàn/nhập kho/khôi phục coupon.
 - [Promotion Return Decision Tables](../05-business-rules/PROMOTION_RETURN_DECISION_TABLES.md), DOC-SPEC-095:3 bảng/21 dòng/81 tổ hợp;19 fixture/3 lịch sử quota kỳ vọng;6 trace story-FR-UC-AC có thật.
-- [Catalogue BRL](../04-requirements-specification/BUSINESS_RULES_CATALOGUE.md):version0.4,38 definitions/ID/UC-Rn giữ nguyên; thêm7 refinement link P05-03. Lũy kế34 link trên23 BRL, không cấp ID trùng để đủ số.
+- [Catalogue BRL](../04-requirements-specification/BUSINESS_RULES_CATALOGUE.md):version0.4,38 definitions/ID/UC-Rn giữ nguyên; thêm7 refinement link bước 05.03. Lũy kế34 link trên23 BRL, không cấp ID trùng để đủ số.
 
 Nguồn chỉnh sửa: Promotion Rules và Return Refund Rules viết trực tiếp, [promotion-return-model.json](../05-business-rules/promotion-return-model.json)/[pipeline](../../scripts/promotion_return_pipeline.py) sinh/kiểm decision view; [business-rules.json](../04-requirements-specification/business-rules.json)/[rules pipeline](../../scripts/rules_pipeline.py) sinh catalogue. Mã chỉ kiểm mô hình tài liệu, không commerce service hoặc application code.
 
@@ -46,4 +46,4 @@ Product/API/database/concurrency/rollback/recovery/permission/UX/E2E/UAT/gate8 *
 
 A `3abe386` promotion/refinement; B `29b5458` return/refund boundary; C `8802eb1` decision/fixture/trace đã commit/push và đối chiếu local HEAD=remote main từng nhóm. D README/review/tracking/làm rõ câu rounding sau kiểm, hash cuối tra Git log/remote; không force/rewrite.
 
-Lần cấp mới DOC-SPEC-096/BRL-039/US-041/AC-121; CR chính thức chưa cấp. Tiếp P05-04 khi người dùng giao:10 chỉ số báo cáo và review rules/nguồn/RTM liên quan theo core, dùng lại định nghĩa số để viết gọn. Không tự thực hiện phần tiếp hoặc code trước gate8.
+Lần cấp mới DOC-SPEC-096/BRL-039/US-041/AC-121; CR chính thức chưa cấp. Tiếp bước 05.04 khi người dùng giao:10 chỉ số báo cáo và review rules/nguồn/RTM liên quan theo core, dùng lại định nghĩa số để viết gọn. Không tự thực hiện phần tiếp hoặc code trước gate8.

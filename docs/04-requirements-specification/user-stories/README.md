@@ -3,15 +3,15 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-SPEC-038 |
-| Phần / ngày | P04-05/06 / 2026-12-20 |
+| Phần / ngày | bước 04.05/06 / 2026-12-20 |
 | Trạng thái | Draft/Proposed; mô phỏng phục vụ học tập |
 | Hiện có | 40/40 stories, 120 AC canonical dự thảo |
 
 [AC Gherkin chung](../ACCEPTANCE_CRITERIA.md) · [UC](../use-cases/README.md) · [Nguồn JSON](../web-core-stories.json).
 
-Tập trung web core:20 stories khách và20 stories vận hành/quản trị, FR được nối theo nhu cầu thật. Public/Guest chỉ own/public; staff theo scope, Admin technical tách quyền kinh doanh. Gợi ý điểm chạm là đầu vào thiết kế, chưa UI/code/Screen ID hoặc scope đã duyệt. Backlog và phụ thuộc được lập riêng tại P04-06; số story không là số feature/effort.
+Tập trung web core:20 stories khách và20 stories vận hành/quản trị, FR được nối theo nhu cầu thật. Public/Guest chỉ own/public; staff theo scope, Admin technical tách quyền kinh doanh. Gợi ý điểm chạm là đầu vào thiết kế, chưa UI/code/Screen ID hoặc scope đã duyệt. Backlog và phụ thuộc được lập riêng tại bước 04.06; số story không là số feature/effort.
 
-Từng story dẫn BRL canonical theo đúng rule UC/Rn trong [catalogue P04-07](../BUSINESS_RULES_CATALOGUE.md). AC là ID toàn cục, giữ60 AC đầu; scenario cũ UC không được đánh số lại thành AC. Chỉ cấp40 stories/120 AC khi đã đủ file; ID mới sau đó tiếp US-041/AC-121. Các FR ngoài core giữ ở nguồn, chưa triển khai trong lượt này.
+Từng story dẫn BRL canonical theo đúng rule UC/Rn trong [catalogue bước 04.07](../BUSINESS_RULES_CATALOGUE.md). AC là ID toàn cục, giữ60 AC đầu; scenario cũ UC không được đánh số lại thành AC. Chỉ cấp40 stories/120 AC khi đã đủ file; ID mới sau đó tiếp US-041/AC-121. Các FR ngoài core giữ ở nguồn, chưa triển khai trong lượt này.
 
 | Story | Vai trò | FR | UC | Điểm chạm đề xuất |
 |---|---|---|---|---|

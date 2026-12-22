@@ -3,7 +3,7 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-SPEC-102 |
-| Phần / trạng thái | P06-04 / Draft-Proposed / MÔ PHỎNG phục vụ học tập |
+| Phần / trạng thái | bước 06.04 / Draft-Proposed / MÔ PHỎNG phục vụ học tập |
 
 [State SVG](../../diagrams/uml/core-order-states.svg) · [PNG](../../diagrams/uml/core-order-states.png) · [PlantUML](../../diagrams/uml/core-order-states.puml). Tái dùng nguyên8 state/12 cạnh từ [order-payment-model.json](../05-business-rules/order-payment-model.json); không tạo cạnh hoặc authority mới. Trường initial=Pending ở nguồn là candidate mô hình, không chốt mọi kênh phải bắt đầu Pending; mốc tạo vẫn theo policy. Hình bỏ initial/final Order để tránh hiểu Cancelled hoặc Completed là đã hết mọi nghĩa vụ.
 
@@ -24,7 +24,7 @@
 | T11 | Shipping → Returned | Candidate cho hàng giao thất bại thực quay về: cần chốt định nghĩa Returned và nguồn nhận/kiểm; callback đơn lẻ không đủ. | return_receipt_separate | Có |
 | T12 | Processing → Delivered | Nhận trực tiếp/quầy: có bằng chứng khách thực nhận đúng phần hàng, quyền/bản/tiền theo phương thức đủ; loại trừ hủy cạnh tranh. Không tạo carrier/Shipping giả. | issue_once | Có |
 
-Đây là handler theo action, không endpoint patch state tùy ý. Source/handoff/phiên/quyền/bản phải được tái kiểm tại critical write cùng fence P06-02. State/trạng thái queue/phân công/việc cần làm là các chiều khác nhau. T01 không giữ/thu lần hai; soạn/label không là T03; T12 chỉ direct handover có policy/bằng chứng, không tạo Shipping/carrier giả.
+Đây là handler theo action, không endpoint patch state tùy ý. Source/handoff/phiên/quyền/bản phải được tái kiểm tại critical write cùng fence bước 06.02. State/trạng thái queue/phân công/việc cần làm là các chiều khác nhau. T01 không giữ/thu lần hai; soạn/label không là T03; T12 chỉ direct handover có policy/bằng chứng, không tạo Shipping/carrier giả.
 
 ## Tiền, trả hàng và chứng từ kho
 

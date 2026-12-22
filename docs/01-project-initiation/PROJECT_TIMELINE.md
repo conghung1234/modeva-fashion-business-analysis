@@ -4,13 +4,13 @@
 |---|---|
 | Document ID | DOC-INIT-012 |
 | Version / ngày | 0.1 / 2026-12-19 |
-| Phần | P01-03 |
+| Phần | bước 01.03 |
 | Trạng thái | Kịch bản lịch tương đối, chưa có ngày khởi công/công suất cá nhân được xác nhận |
 | Revision | 0.1: phụ thuộc, mốc và phân tích công suất |
 
 ## Cách tính và giới hạn
 
-Dựa [WBS](WBS.md), một người với AI hỗ trợ, tuần quy đổi có **20 giờ công hữu ích** để đọc/soạn/triển khai/kiểm tra. Đây là ASM-P01 đề xuất, không phải người dùng đã cam kết 20 giờ/tuần. Tổng WBS 976–1.580 giờ, cộng **một lần** dự phòng 20%; timeline làm tròn lên tuần nguyên từ giờ chưa làm tròn. Không suy 76 prompt thành 76 ngày, không lấy giờ AI chạy làm actual của người học.
+Dựa [WBS](WBS.md), một người với AI hỗ trợ, tuần quy đổi có **20 giờ công hữu ích** để đọc/soạn/triển khai/kiểm tra. Đây là ASM-bước 01 đề xuất, không phải người dùng đã cam kết 20 giờ/tuần. Tổng WBS 976–1.580 giờ, cộng **một lần** dự phòng 20%; timeline làm tròn lên tuần nguyên từ giờ chưa làm tròn. Không suy 76 prompt thành 76 ngày, không lấy giờ AI chạy làm actual của người học.
 
 S0 = đầu tuần của lịch thực hiện giả định khi có công suất được thống nhất. Mốc trong bảng là tuần lũy kế kể từ S0 cho **toàn bộ kế hoạch**, gồm cả Phase 1. Một số đầu ra Phase 1 đã có thật nhưng không có actual hours để trừ chính xác; khi lập lịch triển khai cá nhân phải ước lượng remaining effort và rebase, không coi các tuần dưới đây là thời gian còn lại kể từ hôm nay.
 

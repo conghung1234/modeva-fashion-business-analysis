@@ -4,7 +4,7 @@
 |---|---|
 | Document ID | DOC-INIT-016 |
 | Version / ngày | 0.3 / 2026-12-19 |
-| Phần | P01-03 |
+| Phần | bước 01.03 |
 | Trạng thái | Thuật ngữ làm việc Phase 1; chi tiết rule sẽ refine sau elicitation |
 | Revision | 0.1: thống nhất thuật ngữ nghiệp vụ, đo lường và quản lý; 0.2: giữ phần giải thích cá nhân ngoài bản công khai; 0.3: khôi phục đầy đủ theo chỉ dẫn mới nhất |
 

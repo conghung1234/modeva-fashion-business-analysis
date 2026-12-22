@@ -3,7 +3,7 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-SPEC-087 |
-| Phần / phiên bản | P05-01 / 0.1 |
+| Phần / phiên bản | bước 05.01 / 0.1 |
 | Trạng thái | Draft/Proposed; dữ liệu và tình huống mô phỏng phục vụ học tập |
 | Trace | FR-001/002/003; UC-007/014; US-006/007/021; BRL-008/011/038 |
 

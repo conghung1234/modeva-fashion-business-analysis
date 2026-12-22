@@ -1,11 +1,11 @@
-# Review P09-12 — Điều tra và kết luận phản ánh giao hàng
+# Review bước 09.12 — Điều tra và kết luận phản ánh giao hàng
 
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | CTRL-REVIEW-051 |
 | Trạng thái | Self-review hoàn thành trong scope, nghiệp vụ/nguồn mô phỏng |
 
-Người dùng giao P09-12 đầy đủ theo yêu cầu trước, tiếp tục áp dụng tham khảo và đẩy nhanh. Dùng contract/review protocol hiện có; giữ phần đã ổn. Targeted DB/HTTP/UI checks trước commit, hồi quy local và CI ban đầu chạy song song, giữ nguồn lịch sử. [ADR193](../09-development/ADR-012-DISPUTE-INVESTIGATION.md)/[guide194](../09-development/DISPUTE_WORK_GUIDE.md) nối source/authority/evidence/transaction/response/error/recovery đến named tests.
+Người dùng giao bước 09.12 đầy đủ theo yêu cầu trước, tiếp tục áp dụng tham khảo và đẩy nhanh. Dùng contract/review protocol hiện có; giữ phần đã ổn. Targeted DB/HTTP/UI checks trước commit, hồi quy local và CI ban đầu chạy song song, giữ nguồn lịch sử. [ADR193](../09-development/ADR-012-DISPUTE-INVESTIGATION.md)/[guide194](../09-development/DISPUTE_WORK_GUIDE.md) nối source/authority/evidence/transaction/response/error/recovery đến named tests.
 
 ## Kết quả
 
@@ -32,8 +32,8 @@ Targeted first integration59 có1failure: source-refresh nextAction đã làm m�
 
 ## Tài liệu/vận hành/giới hạn
 
-README song ngữ, tracking/identity/tasks/decisions/changelog, guide/review/handoff cập nhật; contract/case study/review protocol thêm P12 proof, master prompt/design assets giữ nguyên. Document/gate/freshness kiểm riêng; không rerun thiết kế không đổi chỉ để cộng test, gate Ready for Development vẫn historical design review, không full product/UAT acceptance.
+README song ngữ, tracking/identity/tasks/decisions/changelog, guide/review/handoff cập nhật; contract/case study/review protocol thêm bước 12 proof, master prompt/design assets giữ nguyên. Document/gate/freshness kiểm riêng; không rerun thiết kế không đổi chỉ để cộng test, gate Ready for Development vẫn historical design review, không full product/UAT acceptance.
 
 Policy local additive không case/grants/order/stock/reset; Manager/Sales cần explicit delegation và đăng nhập lại. Giữ6roles/24collections/368fields/migration0001/stack/Design System.78non-health+ 2 health scoped,112design APIs/120AC partial. Chưa separate case reassignment, carrier production, COD/recognition/reporting/completion/cancel/return/refund/POS/social/fullUAT/load/restore/deploy. Case succeeded chỉ là kết luận phản ánh, không mọi nghĩa vụ đơn đã xong. Không tự thêm independent maker/checker khi matrix không yêu cầu; self-review không là independent QA/business sign-off.
 
-P09-13 chỉ đề xuất COD source/settlement sau rà contract/policy/authority, chưa làm. ID tiếp DOC-SPEC-195 / DEC-139 / CTRL-REVIEW-052.
+bước 09.13 chỉ đề xuất COD source/settlement sau rà contract/policy/authority, chưa làm. ID tiếp DOC-SPEC-195 / DEC-139 / CTRL-REVIEW-052.

@@ -3,7 +3,7 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-SPEC-166 |
-| Phần / phiên bản | P08-01 review lại / SIM-GATE-1 |
+| Phần / phiên bản | bước 08.01 review lại / SIM-GATE-1 |
 | Bằng chứng | MÔ PHỎNG, baseline thiết kế nội bộ; chưa khách hàng duyệt hoặc sản phẩm được nghiệm thu |
 
 Chốt basis để viết test/implement core, không tạo thêm chức năng hoặc AC/TC giả. [Nguồn chi tiết](core-gate-baseline.json) có31FR,17quyết định theo path,9SHR,4TR,24OQ và12guard chuyển trạng thái. [Gate hiện hành](REQUIREMENTS_REVIEW.md) quyết định Ready/Blocked sau kiểm; tài liệu này không tự cho phép code.
@@ -85,4 +85,4 @@ Raw Screen/API Planned hoặc BRL trống vẫn giữ khi không có exact link.
 - Trước DB execution: replica set/config/secrets ngoài Git, migration/seed chỉ demo có backup và rollback; không coi connection fail là success.
 - Trước claim Passed sản phẩm: viết TC theo từng FR/NFR/TR, chạy server authz/invariant/concurrency/source-posting/replay/UI–API–DB/load/restore/Simulated UAT và lưu evidence thật.
 
-Dừng sau review gate. Chưa code app/seed/query DB/load/restore/UAT/deploy. Gate Ready cho core nghĩa đủ cơ sở thiết kế; chỉ bắt đầu P09-01 khi người dùng giao lượt đó.
+Dừng sau review gate. Chưa code app/seed/query DB/load/restore/UAT/deploy. Gate Ready cho core nghĩa đủ cơ sở thiết kế; chỉ bắt đầu bước 09.01 khi người dùng giao lượt đó.

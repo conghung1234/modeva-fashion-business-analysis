@@ -3,9 +3,9 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-SPEC-170 |
-| Phần / dữ liệu | P09-02 / MÔ PHỎNG |
+| Phần / dữ liệu | bước 09.02 / MÔ PHỎNG |
 
-[ADR](ADR-002-ACCOUNTS.md) · [Chạy local](../11-deployment/LOCAL_SETUP.md) · [Evidence runtime](evidence/p09-02/validation.json). Đây là trạng thái implementation theo phần; các contract P06 giữ nhãn snapshot thiết kế, không được xem là toàn bộ112API đã chạy.
+[ADR](ADR-002-ACCOUNTS.md) · [Chạy local](../11-deployment/LOCAL_SETUP.md) · [Evidence runtime](evidence/p09-02/validation.json). Đây là trạng thái implementation theo phần; các contract bước 06 giữ nhãn snapshot thiết kế, không được xem là toàn bộ112API đã chạy.
 
 ## Chạy và xem demo
 
@@ -13,7 +13,7 @@ Sau install/db:up/db:migrate/db:seed, chạy `pnpm auth:bootstrap` rồi `pnpm d
 
 Mở [đăng nhập](http://127.0.0.1:3000/dang-nhap), [đăng ký](http://127.0.0.1:3000/dang-ky), [tài khoản](http://127.0.0.1:3000/tai-khoan), [workspace](http://127.0.0.1:3000/van-hanh).
 
-| Vai trò | Email local mô phỏng | Có thể trình diễn trong P09-02 |
+| Vai trò | Email local mô phỏng | Có thể trình diễn trong bước 09.02 |
 |---|---|---|
 | Admin | admin@modeva.test | Workspace kỹ thuật, tạo stafflocked, đổi trạng thái, thay quyền, ma trận6role; không xem hồ sơ khách nghiệp vụ |
 | Store Manager | manager@modeva.test | Workspace và liên hệ khách trong việc được giao; không tự có staff delegation |
@@ -38,7 +38,7 @@ Chỉ chạy sau khi tạo đúng email đó. CLI từ chối DB remote/producti
 
 Base `/api/v1`. Handler app có server-only; domain code ở database/account-*.ts. Mỗi private API đều kiểm session DB, current grants, authority binding và object scope. UI ẩn menu chỉ giúp điều hướng, không thay guard.
 
-| API thiết kế | Luồng runtime P09-02 |
+| API thiết kế | Luồng runtime bước 09.02 |
 |---|---|
 | API-001…003 | Đăng ký generic202, đăng nhập generic401/cookie8h, logout own204 |
 | API-004…007 | AccountSelf, own profile ETag, contact/address mutation với version và registry |
@@ -52,7 +52,7 @@ Register không auto-login hoặc tiết lộ email đã có. Mật khẩu15–1
 
 ## Kiểm thử và vận hành
 
-`pnpm verify:accounts` chạy lint/typecheck/unit, Mongo integration, build,4browser nền tảng,10browser tài khoản, peer check và audit prod. `pnpm verify:accounts-evidence` chỉ kiểm freshness. Receipts/hashes/11ảnh thật ở evidence/p09-02, giữ snapshot P09-01; screenshot đợi màn hình thật, không chụp loading. Hai Playwright suite dùng outputDir riêng để không xóa report của nhau.
+`pnpm verify:accounts` chạy lint/typecheck/unit, Mongo integration, build,4browser nền tảng,10browser tài khoản, peer check và audit prod. `pnpm verify:accounts-evidence` chỉ kiểm freshness. Receipts/hashes/11ảnh thật ở evidence/p09-02, giữ snapshot bước 09.01; screenshot đợi màn hình thật, không chụp loading. Hai Playwright suite dùng outputDir riêng để không xóa report của nhau.
 
 Browser auth dùng database test ngẫu nhiên modeva_test_, chỉ dọn namespace do run xác nhận sở hữu, không sửa tài khoản demo của bạn. Traces chứa auth request được tắt. Ca foundation tắt/bật Mongo container thật: chạy khi không có tác vụ khác ghi demo. Port test3100/3200 phải trống; app local3000.
 
@@ -60,6 +60,6 @@ Browser auth dùng database test ngẫu nhiên modeva_test_, chỉ dọn namespa
 
 Chưa deploy hoặc nghiệm thu production. Local server bind loopback; không tin X-Forwarded-For từ client. Nếu triển khai HTTPS, shared ingress bucket bảo thủ vẫn chặn quá nhiều thử; cần adapter lấy IP từ ingress tin cậy trước nhiều người dùng. Chưa benchmark common fence, full UAT/120AC/load/backup-restore. Design System và các sơ đồ/mô hình canonical được giữ nguyên.
 
-![Màn hình đăng nhập MODEVA desktop, mô phỏng](evidence/p09-02/login-1440.png)
+[Màn hình đăng nhập MODEVA desktop, mô phỏng](https://github.com/conghung1234/modeva-fashion-commerce/blob/b114d5f/docs/09-development/evidence/p09-02/login-1440.png)
 
-![Workspace Admin kỹ thuật, mô phỏng](evidence/p09-02/workspace-1440.png)
+[Workspace Admin kỹ thuật, mô phỏng](https://github.com/conghung1234/modeva-fashion-commerce/blob/b114d5f/docs/09-development/evidence/p09-02/workspace-1440.png)

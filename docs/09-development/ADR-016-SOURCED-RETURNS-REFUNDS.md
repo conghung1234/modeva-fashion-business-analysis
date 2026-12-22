@@ -1,4 +1,4 @@
-# P09-16 — Trả hàng và hoàn tiền có nguồn
+# bước 09.16 — Trả hàng và hoàn tiền có nguồn
 
 | Thuộc tính | Giá trị |
 |---|---|
@@ -19,7 +19,7 @@ Chỉ khi toàn bộ hàng đã giao được nhận trả và các case đủ �
 
 ## Tiền và người chịu trách nhiệm
 
-API070 Customer/Guest chỉ request operation, chưa Refund/P. API112 staff đọc đúng request amount/reason theo scope. API088 staff maker lập Refund chính thức, giữ nguồn yêu cầu; source cancellation P15 có thể returnCaseId=null, không tạo case vật lý giả. Sales chỉ đọc đề nghị mình lập trong assignment, C/Rf/P/remaining=null; không đọc budget toàn shop.
+API070 Customer/Guest chỉ request operation, chưa Refund/P. API112 staff đọc đúng request amount/reason theo scope. API088 staff maker lập Refund chính thức, giữ nguồn yêu cầu; source cancellation bước 15 có thể returnCaseId=null, không tạo case vật lý giả. Sales chỉ đọc đề nghị mình lập trong assignment, C/Rf/P/remaining=null; không đọc budget toàn shop.
 
 API089 Manager C khác maker personKey có identity evidence, không chỉ khác account. Lưu current maker/approver identity/authVersion/purpose và entitlement snapshot; approve kiểm ngân sách nhưng chưa reserve. API090 C recheck source/decision/current identities/assignment/version và min(C−Rf−P, phần quyền lợi dòng/case còn lại), rồi reserve P + original execution intent cùng transaction trước adapter lookup ngoài transaction. Không giả hạn mức cho phép split bypass. Nhiều approved proposals có thể cạnh tranh nhưng chỉ được nhận thực hiện trong ngân sách hiện hành.
 

@@ -4,14 +4,14 @@
 |---|---|
 | Document ID | DOC-PROC-015 |
 | Version / ngày | 0.1 / 2026-12-20 |
-| Phần / Process ID | P03-04 / PROC-009; alias PR-009 theo DEC-043 |
+| Phần / Process ID | bước 03.04 / PROC-009; alias PR-009 theo DEC-043 |
 | Trạng thái | AS-IS mô phỏng / TO-BE Proposed; chưa policy hủy/state/permission matrix baseline |
 
 ## Mục tiêu, actor và ranh giới
 
 **Mô phỏng phục vụ học tập.** Nhận và giải quyết đề nghị hủy theo đúng mốc/căn cứ, không báo hủy xong sớm hoặc tạo tồn/tiền ảo. Chủ quy trình đề xuất SH-005 (E05 ORD), phối hợp SH-004 (E04 kho), SH-002 (E01 quản lý), SH-006 khách, SH-007 carrier mock; SH-001 xét ngoại lệ tiền theo phạm vi chưa chốt. Owner kiêm Admin cùng một người, không giả reviewer độc lập.
 
-Đọc đơn/bản từ [PROC-004](PROC-004.md)/[PROC-006](PROC-006.md), giữ/nhả từ [PROC-007](PROC-007.md), mốc bàn giao/kiện và tranh lệch từ [PROC-008](PROC-008.md), nguồn tiền từ [PROC-005](PROC-005.md). Hàng đã xuất quay về phải có nhận/kiểm PROC-010/011, hoàn mock theo PROC-010 và quyền/số tiền có căn cứ; chưa thực hiện chi tiết toàn bộ hậu mãi phần P03-05 ở đây.
+Đọc đơn/bản từ [PROC-004](PROC-004.md)/[PROC-006](PROC-006.md), giữ/nhả từ [PROC-007](PROC-007.md), mốc bàn giao/kiện và tranh lệch từ [PROC-008](PROC-008.md), nguồn tiền từ [PROC-005](PROC-005.md). Hàng đã xuất quay về phải có nhận/kiểm PROC-010/011, hoàn mock theo PROC-010 và quyền/số tiền có căn cứ; chưa thực hiện chi tiết toàn bộ hậu mãi phần bước 03.05 ở đây.
 
 Ba pool: khách/người yêu cầu black-box, shop/ứng dụng và carrier mock black-box. AS-IS có lane ORD/quản lý và kho/ORD; TO-BE có lane ứng dụng và người kiểm/xét. Bốn message flow trao đổi dữ liệu qua pool; không là hàng/tiền vật lý, không sequence xuyên pool. Kho/ORD nội bộ dùng sequence qua lane.
 

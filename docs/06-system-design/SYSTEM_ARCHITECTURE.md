@@ -3,7 +3,7 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-SPEC-098 |
-| Phần / phiên bản | P06-01 / 0.1 |
+| Phần / phiên bản | bước 06.01 / 0.1 |
 | Ngày hồ sơ / trạng thái | 2026-12-20 / Draft-Proposed |
 | Bằng chứng | **MÔ PHỎNG phục vụ học tập**; chưa lập trình ứng dụng, chạy database, báo cáo thật hoặc deploy |
 
@@ -33,12 +33,12 @@ Nguồn sửa của bốn hình: [core-design.json](../../diagrams/architecture/
 |---|---|
 | Web/server | Next.js App Router + TypeScript; Route Handlers cho API dự kiến. Server entry point cùng dùng use case/policy, không đặt nghiệp vụ riêng trong từng màn hình. Chọn Node.js runtime để dùng driver MongoDB; Next.js có Node.js runtime mặc định, Edge có tập API giới hạn. [Nguồn Next.js](https://nextjs.org/docs/app/api-reference/edge) |
 | UI khi tới phần thiết kế | Tailwind CSS + shadcn/ui là định hướng; storefront sáng/thoáng, size/màu rõ, checkout ngắn; khu vận hành tập trung việc cần làm, tách Admin. Chưa chọn phiên bản hoặc dựng màn hình. [Bàn giao UX core](../04-requirements-specification/REQUIREMENT_VALIDATION.md#web-design-handoff) |
-| Database | MongoDB; ưu tiên nhúng snapshot dòng hàng/giá/địa chỉ trong đơn, tham chiếu SKU/tài khoản/nguồn phát sinh. Schema/collection/index/validation chi tiết thuộc P06-02. Không thêm ORM/ODM ở lựa chọn ban đầu; đổi sang Mongoose chỉ khi có lợi ích cụ thể được ghi nhận |
+| Database | MongoDB; ưu tiên nhúng snapshot dòng hàng/giá/địa chỉ trong đơn, tham chiếu SKU/tài khoản/nguồn phát sinh. Schema/collection/index/validation chi tiết thuộc bước 06.02. Không thêm ORM/ODM ở lựa chọn ban đầu; đổi sang Mongoose chỉ khi có lợi ích cụ thể được ghi nhận |
 | Kết nối | Driver MongoDB Node.js có connection pool; dự kiến tái sử dụng MongoClient theo instance runtime, không tạo/đóng client mỗi request. Pool/tổng instance/giới hạn kết nối phải đo ở môi trường triển khai, không giả một pool chung toàn deployment. [Nguồn driver](https://www.mongodb.com/docs/drivers/node/current/connect/connection-options/connection-pools/) |
 | Demo hosting | Vercel dự kiến cho Next.js, MongoDB Atlas đề xuất cho DB hỗ trợ transaction; kiểm account/region/kết nối/quota/chi phí trước deploy. Function không lưu dữ liệu nghiệp vụ bằng RAM hoặc file: `/tmp` chỉ là vùng tạm theo instance. [Nguồn Vercel](https://vercel.com/docs/functions/runtimes) |
 | Asset/auth | Ban đầu asset demo tĩnh có nguồn/quyền sử dụng trong repo; không công khai ảnh bằng chứng hoặc PII. Upload sau này cần storage bền vững và quyền truy cập. Auth dùng thư viện được duy trì, tương thích stack sẽ chọn ở phần triển khai; không tự viết cơ chế mật mã |
 
-Các trang chính thức trên được tra trong lượt P06-01, chỉ dùng để xác minh khả năng nền tảng; không chứng minh cấu hình MODEVA đã chạy. Phiên bản Next/Node/driver/MongoDB và thư viện auth phải khóa tương thích trước cài đặt. Chưa đăng ký dịch vụ hoặc hứa free tier/hiệu năng.
+Các trang chính thức trên được tra trong lượt bước 06.01, chỉ dùng để xác minh khả năng nền tảng; không chứng minh cấu hình MODEVA đã chạy. Phiên bản Next/Node/driver/MongoDB và thư viện auth phải khóa tương thích trước cài đặt. Chưa đăng ký dịch vụ hoặc hứa free tier/hiệu năng.
 
 <a id="modules"></a>
 ## Trách nhiệm và ranh giới
@@ -61,7 +61,7 @@ MongoDB ghi nguyên tử trên **một document**; nhiều document không tự 
 1. **Báo giá:** đọc bản giá/policy/tồn để hiển thị; chưa giữ SKU/quota hoặc thu tiền. UI nói rõ tồn có thể đổi trước khi chốt.
 2. **Cam kết:** server xác minh scope, intent ổn định/payload tương ứng, consent và phiên bản; kiểm lại giá/quota/tất cả SKU. Trong một transaction cục bộ, điều kiện ghi chống cạnh tranh bảo vệ các bản tồn/quota dùng chung; lưu đơn/snapshot/giữ hàng/quota/journal và ý định liên quan cùng nhau. Thiếu một SKU thì không giữ dở đơn. Không dùng mô hình đọc A rồi ghi tuyệt đối từ browser.
 3. **Thu/giao/hoàn mock:** lưu intent trước, gọi adapter sau khi commit; ghi kết quả có nguồn và tác động nội bộ trong transaction phù hợp. Không gọi HTTP hoặc side effect ngoài DB trong callback transaction có thể retry. Mất ACK không gửi ý định mới: đọc lại intent/source và đối soát. Source-confirmed nhưng posting chưa rõ giữ nghĩa vụ/chặn trần, không coi thất bại để chạy hoàn lần hai.
-4. **Tra lại:** cùng intent + cùng payload trả trạng thái đã biết; intent trùng payload khác bị từ chối. Unique key dự kiến cho intent trong scope và `(source,eventRef,eventType)`; khác ID nhưng cùng khoản gốc vẫn cần kiểm budget/trần/ngữ nghĩa. Chiến lược retry/commit-unknown cụ thể theo driver ở P06-02/triển khai, chưa có chứng minh race/idempotency Passed.
+4. **Tra lại:** cùng intent + cùng payload trả trạng thái đã biết; intent trùng payload khác bị từ chối. Unique key dự kiến cho intent trong scope và `(source,eventRef,eventType)`; khác ID nhưng cùng khoản gốc vẫn cần kiểm budget/trần/ngữ nghĩa. Chiến lược retry/commit-unknown cụ thể theo driver ở bước 06.02/triển khai, chưa có chứng minh race/idempotency Passed.
 
 Không cần queue riêng ở core: trạng thái intent, receipt nguồn và việc chờ được lưu MongoDB; người vận hành có thể tra/đối soát/retry có quyền. Nếu cần xử lý tự động bền vững, chọn cơ chế dispatch/cron sau và có kiểm chứng; không dựa tác vụ trong RAM tiếp tục chạy sau response. Mục tiêu là tác động kinh tế không lặp với tham chiếu ổn định, không tuyên bố exactly-once giữa mọi hệ thống.
 
@@ -98,6 +98,6 @@ Ba trang Level 0 là ba lớp nhìn bổ sung của cùng đồ thị:23 luồng
 
 Sinh/kiểm mọi view: `python -X utf8 scripts/design_diagrams.py --write` / `--check`. SVG/PNG vẽ trực tiếp từ nguồn JSON bằng renderer của repo; Mermaid là nguồn trao đổi được sinh cùng nội dung, chưa tuyên bố chạy Mermaid engine. Checker đối chiếu chiều/endpoint/phân hoạch payload/cổng cha-con, mọi luồng có mặt đúng một lần trên bộ view từng mức, XML SVG, độ rộng nhãn và source-view.
 
-P06-01 chưa thiết kế collection/field/index hoàn chỉnh (P06-02) hoặc OpenAPI (phần API sau đó), chưa thay đổi UML theo mẫu người dùng. Use Case giữ boundary/actor; Activity mọi final/stop ở System; Sequence giữ1 actor+2 Boundary+1 Control+1 Entity. Không áp ký pháp BCE/swimlane cho DFD.
+bước 06.01 chưa thiết kế collection/field/index hoàn chỉnh (bước 06.02) hoặc OpenAPI (phần API sau đó), chưa thay đổi UML theo mẫu người dùng. Use Case giữ boundary/actor; Activity mọi final/stop ở System; Sequence giữ1 actor+2 Boundary+1 Control+1 Entity. Không áp ký pháp BCE/swimlane cho DFD.
 
 24 OQ (8 partial/16 Open/0 Closed) và15 nhánh RTM thiếu BRL trực tiếp/11 FR vẫn theo [review rules](../05-business-rules/BUSINESS_RULES_REVIEW.md#issues-and-actions); FR-004 cần refinement đúng nguồn trước code. Pending/Confirmed/Completed/Returned/POS, Guest identity/TTL/window/phí/rounding/authority/reviewer còn Proposed/conditional. Có thể tiếp tục thiết kế có đánh dấu khoảng trống; chưa baseline hoặc qua gate8. **App/UI/API/DB/report query/concurrency/permission/restore/UAT/deploy: Not Run.**

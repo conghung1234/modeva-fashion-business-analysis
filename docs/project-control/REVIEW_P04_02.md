@@ -1,11 +1,11 @@
-# Review P04-02 — SRS, FRD, dữ liệu và quyền
+# Review bước 04.02 — SRS, FRD, dữ liệu và quyền
 
 | Thuộc tính | Giá trị |
 |---|---|
 | Control ID | CTRL-REVIEW-016 |
 | Ngày | 2026-12-20 |
-| Trạng thái | Đủ đầu ra/review nội bộ P04-02; Draft/Proposed, chưa baseline hoặc phê duyệt |
-| Phạm vi | Chỉ P04-02 theo prompt16; chưa P04-03 hoặc code ứng dụng |
+| Trạng thái | Đủ đầu ra/review nội bộ bước 04.02; Draft/Proposed, chưa baseline hoặc phê duyệt |
+| Phạm vi | Chỉ bước 04.02 theo prompt16; chưa bước 04.03 hoặc code ứng dụng |
 
 **Toàn bộ nghiệp vụ, dữ liệu, actor và tình huống MODEVA là mô phỏng phục vụ học tập.** Không khách hàng thật, xác nhận stakeholder thật, tiền/giao hàng thật hoặc kết quả sản phẩm. Giữ đầy đủ nội dung/câu hỏi/transcript/nguồn theo prompt và DEC-027. Review cùng người soạn, không independent QA/sign-off.
 
@@ -48,13 +48,13 @@ Các ví dụ là expected behavior để review, không kết quả chạy ứn
 |5 view/source pipeline | **Passed** từng tài liệu;41 FR/15 ordered NFR/6 roles, completeness của flows/exceptions/verification, data effects/reference/grants và source-view match |
 | Coverage/đếm độc lập | **Passed**41 FR ×3 hướng kiểm=123;46 khái niệm/214 field+6 định nghĩa chung;86 action/516 ô; coverage FR/data khép kín, không cộng shared field46 lần để tăng số |
 | Negative source guards | **Passed**12 ca trong bộ nhớ: thiếu NFR/role Owner/cách đo rỗng; FR trùng/Owner actor/sửa Audit; mất entity/reference sai/field trùng; Sales duyệt refund/user được ghi system effect/Guest public private order đều bị từ chối. Không sửa nguồn chuẩn; không product tests |
-| Bảo toàn nguồn | **Passed** `git diff bd93055 --` các đường dẫn bảo vệ rỗng: ASSUMPTIONS, Phase1/2/3, diagrams/master prompt và5 file P04-01 (3 Markdown/2 JSON). CSV không đổi bất kỳ field nào trong lượt này |
+| Bảo toàn nguồn | **Passed** `git diff bd93055 --` các đường dẫn bảo vệ rỗng: ASSUMPTIONS, Phase1/2/3, diagrams/master prompt và5 file bước 04.01 (3 Markdown/2 JSON). CSV không đổi bất kỳ field nào trong lượt này |
 | Regression | **Passed** requirements/BRD/MVP/process pipelines và check_process_artifacts;80 yêu cầu/24 OQ/15 quy trình/30 BPMN/60 preview/15 mô tả và hồ sơ phân tích còn đủ. Không chạy lại Modeler/XSD vì XML không đổi; evidence Phase3 giữ nguyên |
 | Text/link/ID/diff | **Passed** checker Markdown/local link/explicit anchor/UTF-8/unique business Document ID/limited secret patterns và staged diff trước commit E. 94 Markdown/59 business Document ID duy nhất/6273 local links và explicit anchors; không kiểm external URL hoặc bảo đảm phát hiện mọi secret |
 | Ngưỡng NFR-010/011 | **Blocked** cho quyết định acceptance định lượng: workload/response threshold OQ-021, RPO/RTO/retention OQ-022 chưa chốt. Đã có phương pháp/metric/cách kiểm, chưa đủ baseline để tuyên bố đáp ứng |
 | Product/gate | **Not Run** UI/API/DB, positive/negative/race/retry/idempotency/permission/UX/performance/exporter/restore, workflow execution, Simulated UAT/pilot và gate Phase8; chưa code ứng dụng |
 
-Hoàn thành draft P04-02 không đồng nghĩa mọi requirement/policy đã được duyệt, Phase4 hoàn tất, security tested hoặc fit400h. Không đóng OQ hay sửa priority/status/release. Kiểm structural/source không chứng minh nghiệp vụ thực tế đã được doanh nghiệp xác nhận.
+Hoàn thành draft bước 04.02 không đồng nghĩa mọi requirement/policy đã được duyệt, Phase4 hoàn tất, security tested hoặc fit400h. Không đóng OQ hay sửa priority/status/release. Kiểm structural/source không chứng minh nghiệp vụ thực tế đã được doanh nghiệp xác nhận.
 
 ## Git và điểm dừng
 
@@ -66,4 +66,4 @@ Hoàn thành draft P04-02 không đồng nghĩa mọi requirement/policy đã đ
 - D Role/Permission và refinement auth/Guest: [5a66f07](https://github.com/conghung1234/modeva-fashion-business-analysis/commit/5a66f07276918e246b853720d0de3a057f81ecba).
 - E review/README/tiến độ/handoff được commit/push riêng sau kiểm; mã cuối tra Git log/remote để tránh tự tham chiếu. Không force/rewrite.
 
-DEC-065 mở đúng phần,066 ghi nghĩa permission/refinement nhỏ,067 chốt đầu ra nội bộ. Không đổi assumptions/nhân sự/yêu cầu hoặc tạo approval. **Dừng sau P04-02. P04-03 chưa bắt đầu:** khi được giao mới tạo Use Case Diagram và13 UC-001…013 ưu tiên tài khoản, tìm/chọn hàng, giỏ, checkout, thanh toán, lịch sử/theo dõi đơn theo prompt17; đọc đầy đủ trường nguồn, giữ trace BRL/FR/AC đúng trạng thái, chưa có thì Planned/chưa xác định, không cấp kết quả giả. Chưa tự làm P04-04 hoặc code trước gate Phase8.
+DEC-065 mở đúng phần,066 ghi nghĩa permission/refinement nhỏ,067 chốt đầu ra nội bộ. Không đổi assumptions/nhân sự/yêu cầu hoặc tạo approval. **Dừng sau bước 04.02. bước 04.03 chưa bắt đầu:** khi được giao mới tạo Use Case Diagram và13 UC-001…013 ưu tiên tài khoản, tìm/chọn hàng, giỏ, checkout, thanh toán, lịch sử/theo dõi đơn theo prompt17; đọc đầy đủ trường nguồn, giữ trace BRL/FR/AC đúng trạng thái, chưa có thì Planned/chưa xác định, không cấp kết quả giả. Chưa tự làm bước 04.04 hoặc code trước gate Phase8.

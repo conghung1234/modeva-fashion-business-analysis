@@ -3,7 +3,7 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-SPEC-086 |
-| Phần / trạng thái | P04-07, Screen refinement P07-05/API core P06-05/P06-06; Draft/Proposed, mô phỏng |
+| Phần / trạng thái | bước 04.07, Screen refinement bước 07.05/API core bước 06.05/bước 06.06; Draft/Proposed, mô phỏng |
 | Phạm vi | 41 FR, 103 đường FR×UC×US; 39 BR/SHR/NFR/TR riêng; 80 yêu cầu nguồn |
 | Core | 31 FR có story; 40 US/120 AC nguồn không đổi |
 
@@ -14,9 +14,9 @@
 
 Mỗi bảng dữ liệu có filter và freeze tiêu đề/cột nhận diện. Workbook là snapshot sinh từ nguồn, không tự refresh khi sửa Git. Không tạo TC/Screen/API giả để lấp cột. Targets NFR-010/011 có overlay mô phỏng SIM-COM-12, chưa đo/restore; gate và OQ nguồn cần review mới, product Test Result là Not Run.
 
-## UI refinement P07-05
+## UI refinement bước 07.05
 
-44/44 Screen IDs có low/high design, gồm staff views dùng chung; hợp4 UI models có120/120 AC được ghi điểm thiết kế Partial-UI/Deferred-server có lý do. Cột Screen chỉ nối khi FR+UC của đường trace khớp Screen và có exact AC thuộc đúng story ở4 model, không nối toàn bộ Screen cùng UC. Đây là hỗ trợ thiết kế trên đường FR×UC×US, không khẳng định từng AC trong ô đã chứng minh mọi FR. Xem [UI Review](../07-ui-ux-design/UI_REVIEW.md) và4 CSV trace; API core P06-05/P06-06 có exact contract IDs ởcột API, các nhánh còn lại Planned; TC Planned, implementation Not Started/product Not Run. FR ngoài core còn Planned theo scope.BRL và các raw path còn thiếu exact link xem thống kê/gate disposition bên dưới, không che bởi UI.
+44/44 Screen IDs có low/high design, gồm staff views dùng chung; hợp4 UI models có120/120 AC được ghi điểm thiết kế Partial-UI/Deferred-server có lý do. Cột Screen chỉ nối khi FR+UC của đường trace khớp Screen và có exact AC thuộc đúng story ở4 model, không nối toàn bộ Screen cùng UC. Đây là hỗ trợ thiết kế trên đường FR×UC×US, không khẳng định từng AC trong ô đã chứng minh mọi FR. Xem [UI Review](../07-ui-ux-design/UI_REVIEW.md) và4 CSV trace; API core bước 06.05/bước 06.06 có exact contract IDs ởcột API, các nhánh còn lại Planned; TC Planned, implementation Not Started/product Not Run. FR ngoài core còn Planned theo scope.BRL và các raw path còn thiếu exact link xem thống kê/gate disposition bên dưới, không che bởi UI.
 
 ## Ý nghĩa trace
 
@@ -76,9 +76,9 @@ Nguồn: [CSV](../02-requirement-elicitation/requirements-catalogue.csv), [UC JS
 2. Chạy Node với `scripts/build_requirements_workbooks.mjs` để tạo hai workbook ở exports/excel và reopen/kiểm dữ liệu, render xem trước trong tmp/p04-07. Cần package `@oai/artifact-tool` trong đường phân giải Node.
 3. Chạy pipeline `--check`, `scripts/check_documents.py` và kiểm file XLSX đã lưu. Đối chiếu dữ liệu/filters/panes với source; không coi kiểm tài liệu là product tests hoặc sign-off.
 
-Review P08-01 đã ghi [disposition từng core path](CORE_GATE_BASELINE.md); các ô raw Planned/trống không là bằng chứng chức năng thiếu khi được giải trình dependency. TC và product execution tiếp tục Planned/Not Run; không tạo ID giả. State/policy/proof/quota/authority dùng SIM-FND-1/SIM-COM-1 hiện hành. [Checklist](REQUIREMENT_VALIDATION.md) là đầu vào thiết kế có điều kiện; chưa code trước gate8.
+Review bước 08.01 đã ghi [disposition từng core path](CORE_GATE_BASELINE.md); các ô raw Planned/trống không là bằng chứng chức năng thiếu khi được giải trình dependency. TC và product execution tiếp tục Planned/Not Run; không tạo ID giả. State/policy/proof/quota/authority dùng SIM-FND-1/SIM-COM-1 hiện hành. [Checklist](REQUIREMENT_VALIDATION.md) là đầu vào thiết kế có điều kiện; chưa code trước gate8.
 
-## API core P06-05/P06-06
+## API core bước 06.05/bước 06.06
 
 83/103 paths có API contract support qua đúng FR+UC+US+AC; chỉ contract support, không nghiệm thu toàn bộ AC. API ID là thiết kế, chưa endpoint chạy. [Guide](../06-system-design/API_DESIGN_GUIDE.md), [registry](../06-system-design/API_TRACEABILITY.md), [exact trace](../06-system-design/api/api-trace.json). Giao dịch core đã có contract; nhánh thiếu exact story vẫn Planned, không lấp ô bằng API cùng UC. Raw gaps không tự được lấp; từng nhánh core đã có disposition tại SIM-GATE-1.
 

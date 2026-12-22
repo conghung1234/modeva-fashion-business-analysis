@@ -3,7 +3,7 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-SPEC-158 |
-| Phần / ngày / trạng thái | P07-05 /2026-12-21 / Designed-Draft-Proposed, review nội bộ |
+| Phần / ngày / trạng thái | bước 07.05 /2026-12-21 / Designed-Draft-Proposed, review nội bộ |
 | Evidence | MÔ PHỎNG học tập, không nghiên cứu người dùng hoặc phê duyệt doanh nghiệp |
 | Implementation / Product Test | Not Started / Not Run |
 
@@ -15,10 +15,10 @@
 
 | Phần | Artifact / scope | Số Screen IDs |
 |---|---|---|
-| P07-02 | [P07-02 source](customer-discovery.json) | 6 |
-| P07-03 | [P07-03 source](customer-purchase.json) | 14 |
-| P07-04 | [P07-04 source](admin-data.json) | 10 |
-| P07-05 | [P07-05 source](admin-operations.json) | 17 |
+| bước 07.02 | [bước 07.02 source](customer-discovery.json) | 6 |
+| bước 07.03 | [bước 07.03 source](customer-purchase.json) | 14 |
+| bước 07.04 | [bước 07.04 source](admin-data.json) | 10 |
+| bước 07.05 | [bước 07.05 source](admin-operations.json) | 17 |
 
 Hai module cùng có15/16/17: cùng Screen ID/spec, actor/field/action khác. Tổng6+14+10+17−3=44. [Operations overview](ADMIN_OPERATIONS.md) ghi request/queue/đơn/drawer/pack/handoff/POS/hủy/trả/hoàn/COD/10metrics/drilldown/promo. [Prototype hub](../../designs/prototypes/README.md) mở44 IDs và6actor, link low/high/viewkhách/staff có kiểm route thật. Rolepicker chỉ công cụ review; không phiên/grant.
 
@@ -87,19 +87,19 @@ RTM giữ103 đường FR×UC×US: 80 đường có Screen support, 23 còn Plan
 | FR-028 | UC-021 | Planned | Planned — nhánh chưa có US/AC cụ thể |
 | FR-028 | UC-026 | US-037 | Planned — chưa exact UI link cùng FR/UC/story; cần refine trước validation/code |
 
-P08 refinement thêm BRL-039/UC015-R4 và chỉnh rule mappings; raw6BRL-gap paths gồm1core dependency đã review/5noncore.24OQ giữ8partial/16Open/0Closed, có disposition mô phỏng; NFR010/011 đã có demo targets SIM-COM-12, chưa đo.39yêu cầu BR/SHR/NFR/TR ở RTM riêng, không ép thành screen. Các NFR bảo mật/hiệu năng/khôi phục cần contract/thử nghiệm tương ứng, không thể chứng minh bằng mockup.
+bước 08 refinement thêm BRL-039/UC015-R4 và chỉnh rule mappings; raw6BRL-gap paths gồm1core dependency đã review/5noncore.24OQ giữ8partial/16Open/0Closed, có disposition mô phỏng; NFR010/011 đã có demo targets SIM-COM-12, chưa đo.39yêu cầu BR/SHR/NFR/TR ở RTM riêng, không ép thành screen. Các NFR bảo mật/hiệu năng/khôi phục cần contract/thử nghiệm tương ứng, không thể chứng minh bằng mockup.
 
 ## Kết quả review và kiểm trên trình duyệt
 
-[P07-05 evidence](../../designs/mockups/admin-operations/qa-evidence.json):170layout(17×2fidelity×5width320/390/768/1024/1440),272state(8×17×2),204role(6×17×2),114declaredscenario(57×2),22functional groups;110screenshots gồm102normal+6exception+2hub. Chạy trên Chrome headless actual; source/asset/script/screenshot hashes kiểm raw Git index bằng [evidence checker](../../scripts/check_design_evidence.py). 0page/console errors và0HTTP requests trong run, không API/database. Previous3manifest206screenshots giữ nguyên; tổng316ảnh.
+[bước 07.05 evidence](../../designs/mockups/admin-operations/qa-evidence.json):170layout(17×2fidelity×5width320/390/768/1024/1440),272state(8×17×2),204role(6×17×2),114declaredscenario(57×2),22functional groups;110screenshots gồm102normal+6exception+2hub. Chạy trên Chrome headless actual; source/asset/script/screenshot hashes kiểm raw Git index bằng [evidence checker](../../scripts/check_design_evidence.py). 0page/console errors và0HTTP requests trong run, không API/database. Previous3manifest206screenshots giữ nguyên; tổng316ảnh.
 
 - Luồng nhập liệu: lỗi inline/summary focus/aria-invalid, số tiền nguyên VNĐ/budget, SKU sai không tự thay size; preview chỉ phản hồi chưa gửi/lưu/thu/hoàn. Nhập script được hiển thị text, không tạo DOM script.
 - Native drawer21/dialog16/confirmation:Tab/ShiftTab/Escape/focus return; bảng cuộn trong vùng đặt tên/focusable; body không tràn5width. Đã xem ảnh POSdesktop/reportmobile/drawer/hub. Chưa Safari/Firefox/screenreader/200%zoom hoặc full WCAG/usability audit;44px là mục tiêu, không tuyên bố fullWCAG AA.
 - Actor/field projection: Warehouse không tiền/refundapproval, Sales theo assigned/ca Given, Admintechnical denied mặc định nghiệp vụ; C thiếu đủ giữ disabled/denied. NguồnSIM vẫn công khai trong source, chưa serverRBAC/proof/objectguards/revocation/races.
-- POS250/tender300/change50/applied250; COD350−25=325; receipt khácposting; refund450−100−150=200khả dụng, sourceconfirmed/postingunknown giữP. Báo cáo fixture P05-04 khớp REP-S1/S2, channelPOS250k, kỳ/asof/coverage/drilldown; queryfail/unknown không0. SốSIM không actualKPIs.
+- POS250/tender300/change50/applied250; COD350−25=325; receipt khácposting; refund450−100−150=200khả dụng, sourceconfirmed/postingunknown giữP. Báo cáo fixture bước 05.04 khớp REP-S1/S2, channelPOS250k, kỳ/asof/coverage/drilldown; queryfail/unknown không0. SốSIM không actualKPIs.
 
 ## Phạm vi giữ hoãn và bàn giao
 
 Full dashboard FR-037,review FR-038,export FR-040,full exchange FR-021,stacking FR-041,wishlist FR-034,NCC/PO FR-035,cảnh báo FR-036,media/collections FR-033 ngoài core giữ Deferred/Planned; notification FR-039 conditional chưa gửi. Không có màn “gửi thành công” cho các mục này. Audit core scoped đã có SCR-041, không audit/exporttoànshop.
 
-P07-05 đủ artifact core để chuyển bước review/handoff theo thứ tự, không baseline hoặc gate8Passed. Đoạn P07 là snapshot thiết kế UI. API P06-05/06 và quyết định SIM-FND-1/SIM-COM-1 nay đã có; trạng thái gate theo [review hiện hành](../04-requirements-specification/REQUIREMENTS_REVIEW.md). Điều kiện provider/runtime được kiểm lúc implementation; không tự chốt bằng UI. Chưa app/API/auth/MongoDB/seed/reportquery/transaction/idempotencyserver/UAT/deploy.
+bước 07.05 đủ artifact core để chuyển bước review/handoff theo thứ tự, không baseline hoặc gate8Passed. Đoạn bước 07 là snapshot thiết kế UI. API bước 06.05/06 và quyết định SIM-FND-1/SIM-COM-1 nay đã có; trạng thái gate theo [review hiện hành](../04-requirements-specification/REQUIREMENTS_REVIEW.md). Điều kiện provider/runtime được kiểm lúc implementation; không tự chốt bằng UI. Chưa app/API/auth/MongoDB/seed/reportquery/transaction/idempotencyserver/UAT/deploy.

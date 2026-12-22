@@ -1,4 +1,4 @@
-# Review P08-01 — Gate core sau P06-05/P06-06
+# Review bước 08.01 — Gate core sau bước 06.05/bước 06.06
 
 | Thuộc tính | Giá trị |
 |---|---|
@@ -8,7 +8,7 @@
 | Bằng chứng | Review thiết kế nội bộ; không khách hàng phê duyệt hoặc kết quả kinh doanh thật |
 | Implementation / product tests | Not Started / Not Run |
 
-Đã review lại theo contract P06-05/P06-06, xử lý các gap core và cập nhật [báo cáo gate](../04-requirements-specification/REQUIREMENTS_REVIEW.md) DOC-SPEC-159. Kết luận Blocked trước API là [snapshot lịch sử](https://github.com/conghung1234/modeva-fashion-commerce/blob/5a55f8dcae36c761ce8477ce220f6840f1a22341/docs/04-requirements-specification/REQUIREMENTS_REVIEW.md), không kết luận hiện hành. Lượt này dừng trước P09-01/code.
+Đã review lại theo contract bước 06.05/bước 06.06, xử lý các gap core và cập nhật [báo cáo gate](../04-requirements-specification/REQUIREMENTS_REVIEW.md) DOC-SPEC-159. Kết luận Blocked trước API là [snapshot lịch sử](https://github.com/conghung1234/modeva-fashion-commerce/blob/5a55f8dcae36c761ce8477ce220f6840f1a22341/docs/04-requirements-specification/REQUIREMENTS_REVIEW.md), không kết luận hiện hành. Lượt này dừng trước bước 09.01/code.
 
 ## Sửa và đầu ra
 
@@ -36,7 +36,7 @@ Sửa trong review là phân tích/thiết kế. Chưa app/framework dependencie
 
 24OQ nguồn giữ16Open/8partial/0Closed; core dùng quyết định mô phỏng có version và disposition phạm vi, không fake stakeholder sign-off. OQ008/009/012 tiếp tục giả định có nhãn;023/024 sau core;015/016 có plan/scope trước code, chưa adoption/estimate cam kết. Các FR full/conditional và requirement status nguồn giữ nguyên.
 
-**Tiếp P09-01 khi người dùng giao:** kiểm versions/tương thích, khởi tạo nền tảng Next.js/TypeScript/Node.js +MongoDB driver, config/replica set/bootstrap/migration và seed tối thiểu theo scope của phần đó; giữ Design System. MongoDB đã thay template PostgreSQL/Prisma theo người dùng. Gate Ready không tự khởi tạo app trong lượt review này.
+**Tiếp bước 09.01 khi người dùng giao:** kiểm versions/tương thích, khởi tạo nền tảng Next.js/TypeScript/Node.js +MongoDB driver, config/replica set/bootstrap/migration và seed tối thiểu theo scope của phần đó; giữ Design System. MongoDB đã thay template PostgreSQL/Prisma theo người dùng. Gate Ready không tự khởi tạo app trong lượt review này.
 
 ## Git
 

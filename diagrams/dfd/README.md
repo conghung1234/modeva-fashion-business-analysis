@@ -1,6 +1,6 @@
 # DFD web core — nguồn và quy ước
 
-**MÔ PHỎNG · Proposed · P06-01.** Đây là thiết kế dữ liệu logic; chưa có database hoặc kết quả chạy nghiệp vụ.
+**MÔ PHỎNG · Proposed · bước 06.01.** Đây là thiết kế dữ liệu logic; chưa có database hoặc kết quả chạy nghiệp vụ.
 
 Quy ước: System Context CTX-001 là bức tranh ranh giới riêng; **Level 0** phân rã MODEVA thành 1.0…5.0. Ba trang Level 0 là ba lớp nhìn của cùng đồ thị, không phải ba mức. **Level 1** chỉ phân rã 2.0 thành 2.1…2.3; chưa mở chi tiết các tiến trình còn lại. D1…D5 không phải schema vật lý.
 
@@ -94,20 +94,20 @@ Core projection giữ sáu nhóm ngoài và đủ12 cổng CTX-001/chiều, chia
 
 | Cổng cha | Cổng con giữ cùng endpoint ngoài, chiều và payload |
 |---|---|
-| DF-001.b | C_DF-001.b: CUSTOMER → P21 [customer-order-intent] |
-| DF-002.b | C_DF-002.b: P23 → CUSTOMER [customer-order-result] |
-| DF-003.a | C_DF-003.a: SALES_OPS → P21 [staff-order-intent] |
-| DF-004.a | C_DF-004.a: P23 → SALES_OPS [staff-order-result] |
-| DF-007.b | C_DF-007.b: MANAGEMENT → P21 [management-order-decision] |
-| DF-008.b | C_DF-008.b: P23 → MANAGEMENT [management-order-work] |
-| I01 | C_I01: P22 → P3 [stock-order-effect-intent] |
-| I02 | C_I02: P3 → P22 [stock-order-effect-result] |
-| I03 | C_I03: P22 → P4 [order-money-delivery-intent] |
-| I04 | C_I04: P4 → P22 [order-money-delivery-result] |
-| S04 | C_S04.a: D1 → P21 [access-policy-context]; C_S04.b: D1 → P22 [sku-price-quota-rules] |
-| S05 | C_S05: P22 → D1 [Quota cam kết / nhả theo nguồn] |
-| S06 | C_S06: D2 → P22 [Giỏ / đơn / intent / bản hiện hành] |
-| S07 | C_S07: P22 → D2 [Giỏ / đơn snapshot / intent kết quả] |
-| S08 | C_S08: P22 → D5 [Audit đơn / quyết định / nguồn] |
+| DF-001.b | C_DF-001.b: CUSTOMER → bước 21 [customer-order-intent] |
+| DF-002.b | C_DF-002.b: bước 23 → CUSTOMER [customer-order-result] |
+| DF-003.a | C_DF-003.a: SALES_OPS → bước 21 [staff-order-intent] |
+| DF-004.a | C_DF-004.a: bước 23 → SALES_OPS [staff-order-result] |
+| DF-007.b | C_DF-007.b: MANAGEMENT → bước 21 [management-order-decision] |
+| DF-008.b | C_DF-008.b: bước 23 → MANAGEMENT [management-order-work] |
+| I01 | C_I01: bước 22 → P3 [stock-order-effect-intent] |
+| I02 | C_I02: P3 → bước 22 [stock-order-effect-result] |
+| I03 | C_I03: bước 22 → P4 [order-money-delivery-intent] |
+| I04 | C_I04: P4 → bước 22 [order-money-delivery-result] |
+| S04 | C_S04.a: D1 → bước 21 [access-policy-context]; C_S04.b: D1 → bước 22 [sku-price-quota-rules] |
+| S05 | C_S05: bước 22 → D1 [Quota cam kết / nhả theo nguồn] |
+| S06 | C_S06: D2 → bước 22 [Giỏ / đơn / intent / bản hiện hành] |
+| S07 | C_S07: bước 22 → D2 [Giỏ / đơn snapshot / intent kết quả] |
+| S08 | C_S08: bước 22 → D5 [Audit đơn / quyết định / nguồn] |
 
 Hai luồng con L01/L02 chỉ nằm trong 2.0, không được phát sinh cổng cha mới. Checker so khớp multiset `(endpoint ngoài, chiều, payload item)` cho từng cổng; kiểm không chứng minh nội dung nghiệp vụ đã chạy. Thực thi quyền dùng policy server dùng chung cho mọi tiến trình, không chỉ 1.0.

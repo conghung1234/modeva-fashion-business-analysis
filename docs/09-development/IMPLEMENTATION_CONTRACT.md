@@ -36,40 +36,40 @@ Mỗi action phải xác định đủ: actor/purpose/object/field; precondition
 | 409 | source/policy/R/money chưa đủ hoặc input khác key cũ | phân biệt guard no-effect với uncertainty; không tự giao/nhả hàng |
 | 503/network | dịch vụ/đáp ứng chưa rõ | giữ intent gốc, không suy thất bại kinh tế |
 
-## Ví dụ P09-10, không phải API mới
+## Ví dụ bước 09.10, không phải API mới
 
 API084 `POST /ops/orders/{orderId}/pack`: đúng PackRequest; Processing và scope; đối chiếu đủ lineId/skuId/qty; ghi shipment prepared + operation/audit + tăng order version. Q/R/H/money/quota không đổi.
 
 API085 `POST /ops/orders/{orderId}/handoff`: PhysicalHandoff gồm handoffEvidenceRef/occurredAt/reason; source độc lập đã nhập tại local adapter phải khớp đơn/bản/mốc, pack proof và consent/R/money hiện hành. T03 delivery→Shipping; T12 pickup→Delivered. Mỗi allocation issued một lần, Q và R cùng giảm qty, A=Q−R giữ nguyên. Không ghi nhận doanh thu, thu COD hoặc xác nhận carrier đã giao đến khách.
 
-Nguồn label/ACK không đủ; may_have_left giữ chờ. Browser không tạo physical authority. Adapter offline mô phỏng được ghi audit và tách khỏi action nhân viên; production adapter/carrier callback ở bước sau. [Guide P09-10](FULFILLMENT_GUIDE.md) có setup/recovery.
+Nguồn label/ACK không đủ; may_have_left giữ chờ. Browser không tạo physical authority. Adapter offline mô phỏng được ghi audit và tách khỏi action nhân viên; production adapter/carrier callback ở bước sau. [Guide bước 09.10](FULFILLMENT_GUIDE.md) có setup/recovery.
 
 ## Hoàn thành một lát cắt
 
 Trace đến FR/UC/AC/API/model và named tests; compile/lint/DB/HTTP/UI phù hợp; adversarial race/rollback/revocation nếu có critical write; screenshots thật; receipts gắn source hash; CI đúng application SHA; README/progress/limitations đồng bộ. Tài liệu/gate Passed chỉ chứng minh đúng phạm vi tài liệu. Không tự nghiệm thu full UAT/load/restore/deploy.
 
-## Ví dụ nối tiếp P09-11
+## Ví dụ nối tiếp bước 09.11
 
 API105 giữ strict MockEvent và thêm shipment source mode: credential/audience riêng, original physical intent/T03/issue proof và timestamp nguồn phải đủ trước T04. Transport replay trả receipt gốc; alias cùng delivery effect không thêm mốc. ACK/unknown/failure không Delivered/Returned; thiếu mốc không dùng recordedAt thay thế. T04 không thu COD, issue kho hoặc commercial recognition.
 
 API072/073 giữ claim khách và carrierClaim riêng, own proof/current capabilities hoặc Sales assigned purpose; không tự kết luận, refund hoặc rewrite nguồn. [ADR191](ADR-011-CARRIER-DELIVERY.md)/[guide192](DELIVERY_SOURCE_GUIDE.md) nối guards/transaction/errors/unknown đến named tests và receipts, không tạo schema/API song song.
 
-## Ví dụ nối tiếp P09-12
+## Ví dụ nối tiếp bước 09.12
 
 Investigation103 và conclusion104 dùng If-Match dispute, không order. Evidence refs phải giải được tới claim/carrier/latest investigation của đúng case; current source/context/version và conditional authority checked tại critical write. Customer claim và source không bị public conclusion ghi đè. Nguồn material mới mở lại latest case nhưng giữ kết luận trước và source-linked audit; duplicate aliases/ACK không tạo vòng đóng/mở. [ADR193](ADR-012-DISPUTE-INVESTIGATION.md)/[guide194](DISPUTE_WORK_GUIDE.md) ghi exact inputs, private SSR projection, scoped queue/replay và giới hạn no economic effects.
 
-## Ví dụ nối tiếp P09-13
+## Ví dụ nối tiếp bước 09.13
 
 API097 annotation không biến input gross thành nguồn; statement độc lập phải đã có, đúng khoản/economic identity/mốc/physical proof. API098 chọn actual receipt, post collected gross memo và settled net cash-in; fee là thành phần. API111 ghi rõ asOf/recordedAt/purpose/cursor và canonical effect, không dùng projection hiện tại điền quá khứ. [ADR195](ADR-013-SOURCED-COD.md)/[guide196](COD_GUIDE.md) có pending obligation guard, strict input/transaction/error/recovery và boundaries cho COD-only modes.
 
-## Ví dụ nối tiếp P09-14
+## Ví dụ nối tiếp bước 09.14
 
 First sourced Delivered T04/T12 và T05 là hai trigger riêng: recognition giữ first revision/occurredAt cùng observed operation recordedAt, độc lập tiền. API082 chỉ ReasonRequest/If-Match order; current authority/assignment/source/money/work kiểm lại trước commit, không charge/issue mới hoặc đóng claim thay người có trách nhiệm. [ADR197](ADR-014-SOURCED-COMPLETION.md)/[guide198](COMPLETION_GUIDE.md) chốt explicit Manager C, historical backfill boundary, target ETag sau pickup metadata và after-completion claims. Report asOf cần observed time của operation; report endpoints chưa triển khai.
 
-## Ví dụ nối tiếp P09-15
+## Ví dụ nối tiếp bước 09.15
 
 API067 If-Match order và chỉ reason; API086 If-Match cancellation root và actual handoffEvidenceRefs; API096 If-Match promotion, cancellationOperationId/reason. Source authority độc lập từ local fixture/stop callback API105 audience riêng; staff selection không tạo nguồn. Transaction hủy nhả đúng R, Q/consent/captured money giữ nguyên. Known paid giữ liability; unknown/ACK/issued giữ work. Hoàn lượt mã Manager C riêng, known unpaid before-handoff/counter fence, không auto refund/quota. [ADR199](ADR-015-SOURCED-CANCELLATION.md)/[guide200](CANCELLATION_GUIDE.md) có preconditions/latest-source guards, durable stop intent, rollback/unknown recovery và boundaries; GET không thêm nguồn.
 
-## Ví dụ nối tiếp P09-16
+## Ví dụ nối tiếp bước 09.16
 
 Return request/API068 If-Match order không phải receive/eligibility/refund. API038 tạo draft đúng case/returnLineId; stock count/accept/qualify mode return_receipt kiểm independent source trước Q/H. API087 If-Match case cần Manager C, latest actual evidence/window/fault/physical proof; commercial reduce theo lineNet snapshot tách cash. API070 request chưa P;088 maker giữ source request;089 approve/checker khác personKey chưa reserve;090 If-Match refund và live C−Rf−P/entitlement/source-request cap trước P;091 cùng intent.105 refund audience riêng, receipt/posting riêng, confirmed-posting-unknown vẫn P. [ADR201](ADR-016-SOURCED-RETURNS-REFUNDS.md)/[guide202](AFTERSALES_GUIDE.md) chốt strict inputs, state edges, original-source recovery và role-specific API/SSR projections. Sales không nhận PaymentOwn actual C/Rf trong case workspace; private claim/finding chỉ assess C.

@@ -3,7 +3,7 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-SPEC-103 |
-| Phần / trạng thái | P06-04 / Draft-Proposed / MÔ PHỎNG phục vụ học tập |
+| Phần / trạng thái | bước 06.04 / Draft-Proposed / MÔ PHỎNG phục vụ học tập |
 
 Thiết kế mức hệ thống cho [MODEVA — Fashion Commerce & Store Operations](../../PROJECT_IDENTITY.md), phục vụ portfolio Developer Intern +BA Intern. Chưa là bố cục UI, prototype, URL/route hoặc ứng dụng chạy. Dùng local node/zone ID, chưa cấp Screen/API ID.
 

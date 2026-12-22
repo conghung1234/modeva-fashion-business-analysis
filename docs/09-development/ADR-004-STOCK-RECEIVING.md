@@ -3,10 +3,10 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-SPEC-173 |
-| Phần | P09-04 / dữ liệu MÔ PHỎNG |
+| Phần | bước 09.04 / dữ liệu MÔ PHỎNG |
 | Basis | SIM-FND-1, API-032…037/041…043/047, UC-020; không mở toàn bộ nhánh các API đa kind |
 
-Người dùng giao triển khai P09-04 đầy đủ theo phạm vi đọc tồn, nhập và kiểm nhận có nguồn. Giữ Next.js/TypeScript/Node.js/MongoDB, sáu role,24collections/migration0001 và Design System. Đã đọc Next docs cài trước code. Không đổi canonical contract/rules/UML hoặc reset DB.
+Người dùng giao triển khai bước 09.04 đầy đủ theo phạm vi đọc tồn, nhập và kiểm nhận có nguồn. Giữ Next.js/TypeScript/Node.js/MongoDB, sáu role,24collections/migration0001 và Design System. Đã đọc Next docs cài trước code. Không đổi canonical contract/rules/UML hoặc reset DB.
 
 ## Quyền và giao dịch
 
@@ -28,10 +28,10 @@ SKU mẫu chưa có baseline đáng tin phải giữ unknown. Không tự suy ch
 
 ## Phạm vi và kiểm
 
-P09-04 chỉ receipt thường, stock reads và qualify-held từ receipt đó. API035/036/041/043/047 được triển khai theo kind/action nêu trên; không nhận đã hoàn thành mọi kind return/count/adjustment. Chưa kiểm kê/duyệt điều chỉnh, nhận trả từ returnCase, cart/order/reserve/issue/POS/tiền/report/deploy. Giữ ô C thiếu authority thì deny/chờ; không tạo người duyệt giả.
+bước 09.04 chỉ receipt thường, stock reads và qualify-held từ receipt đó. API035/036/041/043/047 được triển khai theo kind/action nêu trên; không nhận đã hoàn thành mọi kind return/count/adjustment. Chưa kiểm kê/duyệt điều chỉnh, nhận trả từ returnCase, cart/order/reserve/issue/POS/tiền/report/deploy. Giữ ô C thiếu authority thì deny/chờ; không tạo người duyệt giả.
 
-Nhóm backend:37unit/48Mongo integration, lint/typecheck/build đã kiểm trước nhóm UI. Luồng Q8/H1/I1, replay, trùng physical source, vượt cumulative source, H→Q, six-role scope, thu quyền trước replay, rollback lô, opening no-reset và race hai lần nhận cùng phần dự kiến cuối có test DB thực. Kết quả full browser/CI theo receipt P09-04 sau khi hoàn thành UI; không lấy backend test làm full UAT.
+Nhóm backend:37unit/48Mongo integration, lint/typecheck/build đã kiểm trước nhóm UI. Luồng Q8/H1/I1, replay, trùng physical source, vượt cumulative source, H→Q, six-role scope, thu quyền trước replay, rollback lô, opening no-reset và race hai lần nhận cùng phần dự kiến cuối có test DB thực. Kết quả full browser/CI theo receipt bước 09.04 sau khi hoàn thành UI; không lấy backend test làm full UAT.
 
-Vòng UI cuối:37unit/48Mongo/30browser, lint/typecheck/build/peer/auditprod Passed;128source hashes/22ảnh runtime trong receipt P09-04. Version DTO khi chưa có balance dùng version SKU chỉ đọc; quantity/coverage vẫn unknown, không tạo balance giả.
+Vòng UI cuối:37unit/48Mongo/30browser, lint/typecheck/build/peer/auditprod Passed;128source hashes/22ảnh runtime trong receipt bước 09.04. Version DTO khi chưa có balance dùng version SKU chỉ đọc; quantity/coverage vẫn unknown, không tạo balance giả.
 
 Phản hồi mutation/recovery kho chỉ trả OperationView chuẩn (resultType/resultId/nextAction), không gộp snapshot phiếu vào DTO operation. UI đọc lại chứng từ hiện hành qua API036 sau kết quả đã biết; unknown202 vẫn giữ cùng ý định. Browser kiểm tập field operation theo contract và null của phiếu nháp.

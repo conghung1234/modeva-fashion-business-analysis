@@ -40,7 +40,7 @@ Phạm vi sản phẩm là toàn bộ yêu cầu gốc Phase 9 và các nghiệp
 - Docker/CI, hướng dẫn Windows, bàn giao, README hai ngôn ngữ, disclosure AI; demo public chỉ khi đủ điều kiện và quyền.
 - Đủ bộ Word/Excel/PDF, case study, CV, câu hỏi phỏng vấn, PPTX và kịch bản theo Phase 15–16; final audit và report theo Phase 17.
 
-Các con số trên là yêu cầu hoàn thành toàn dự án, không phải kết quả của P01-01. Chưa có FR, TC hay ứng dụng được xác minh ở phần này.
+Các con số trên là yêu cầu hoàn thành toàn dự án, không phải kết quả của bước 01.01. Chưa có FR, TC hay ứng dụng được xác minh ở phần này.
 
 ## Out of Scope — loại trừ hiện tại
 
@@ -59,6 +59,6 @@ Phí giao cơ bản phục vụ checkout có thể được đặc tả trong ba
 
 ## Điều kiện nghiệm thu phạm vi
 
-P01-01 hoàn thành khi có sáu tài liệu nền tảng, mục tiêu có ID/cách đo, giả định có nguồn gốc rõ và mô hình chi phí/lợi ích đối chiếu được. Toàn Phase 1 chỉ hoàn thành sau P01-02 và P01-03. Toàn sản phẩm chỉ hoàn thành khi yêu cầu baseline được trace tới triển khai và kết quả kiểm thử, có audit và công bố phần tồn đọng.
+bước 01.01 hoàn thành khi có sáu tài liệu nền tảng, mục tiêu có ID/cách đo, giả định có nguồn gốc rõ và mô hình chi phí/lợi ích đối chiếu được. Toàn Phase 1 chỉ hoàn thành sau bước 01.02 và bước 01.03. Toàn sản phẩm chỉ hoàn thành khi yêu cầu baseline được trace tới triển khai và kết quả kiểm thử, có audit và công bố phần tồn đọng.
 
 Mọi phát hiện mới ghi rõ tác động tới BO, phạm vi core/đầy đủ, chi phí, thời gian và các tài liệu liên quan. Không thay đổi âm thầm để làm đẹp tỷ lệ hoàn thành. Chỉ bắt đầu phần kế tiếp khi người dùng yêu cầu.

@@ -4,7 +4,7 @@
 |---|---|
 | Document ID | DOC-PROC-013 |
 | Version / ngày | 0.1 / 2026-12-20 |
-| Phần / Process ID | P03-04 / PROC-007; alias PR-007 theo DEC-043 |
+| Phần / Process ID | bước 03.04 / PROC-007; alias PR-007 theo DEC-043 |
 | Trạng thái | AS-IS mô phỏng / TO-BE Proposed, chưa policy TTL, schema hoặc concurrency test |
 
 ## Mục tiêu, actor và ranh giới

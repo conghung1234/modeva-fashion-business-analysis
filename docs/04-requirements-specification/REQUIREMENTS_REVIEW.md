@@ -3,13 +3,13 @@
 | Thuộc tính | Kết quả |
 |---|---|
 | Document ID | DOC-SPEC-159 |
-| Phần / ngày / phiên bản | P08-01 review lại / 2026-12-21 / 0.2-SIM-GATE-1 |
+| Phần / ngày / phiên bản | bước 08.01 review lại / 2026-12-21 / 0.2-SIM-GATE-1 |
 | Bằng chứng | MÔ PHỎNG, review thiết kế nội bộ; không phê duyệt khách hàng thật |
 | Gate | **Ready for Development — chỉ core portfolio mô phỏng** |
-| Công việc ứng dụng trong lượt review | Chưa được giao; dừng trước P09-01/code |
+| Công việc ứng dụng trong lượt review | Chưa được giao; dừng trước bước 09.01/code |
 | Product / UI–API–DB / UAT / deploy | Not Run |
 
-Review lại sau P06-05/P06-06, thay kết luận snapshot Blocked trước API. Ready chỉ nghĩa đủ cơ sở phân tích/thiết kế để bắt đầu core ở lượt được giao, không sản phẩm chạy/production approval hoặc120AC Passed. [Review source](gate-review.json) · [Baseline/dispositions](CORE_GATE_BASELINE.md) · [68Must](gate-must-have-review.json) · [Check receipts](gate-check-evidence.json).
+Review lại sau bước 06.05/bước 06.06, thay kết luận snapshot Blocked trước API. Ready chỉ nghĩa đủ cơ sở phân tích/thiết kế để bắt đầu core ở lượt được giao, không sản phẩm chạy/production approval hoặc120AC Passed. [Review source](gate-review.json) · [Baseline/dispositions](CORE_GATE_BASELINE.md) · [68Must](gate-must-have-review.json) · [Check receipts](gate-check-evidence.json).
 
 ## Checklist12mục theo core
 
@@ -36,13 +36,13 @@ Passed là đủ hiện vật và basis thiết kế trong phạm vi đã review
 
 | Finding ban đầu | Disposition | Bằng chứng đóng ở mức thiết kế |
 |---|---|---|
-| GATE-001 / Thiếu OpenAPI và contract core | Resolved-for-core-design | P06-05/P06-06 và hai read DTO gate bổ sung đã có OpenAPI lint/schema/projection/trace; version/CSRF/error/key/scope rõ. |
+| GATE-001 / Thiếu OpenAPI và contract core | Resolved-for-core-design | bước 06.05/bước 06.06 và hai read DTO gate bổ sung đã có OpenAPI lint/schema/projection/trace; version/CSRF/error/key/scope rõ. |
 | GATE-002 / Policy triển khai chưa có quyết định nhất quán | Resolved-for-core-design | 22SIM-FND/COM decisions và SIM-GATE state guard/criterion clarification chốt demo policy; full-scope và runtime evidence tách. |
 | GATE-003 / Identity / Guest proof và field scope chưa đủ contract | Resolved-for-core-design | Auth library/session8h/Guest24h riêng, no merge/accountlink, per-field DTO và current grants/deny rõ; compatibility test sau cài app. |
 | GATE-004 / Các nhánh trace core chưa được giải trình đến tiêu chí cụ thể | Resolved-for-core-design | 17path thiếu trực tiếp trước review có decision riêng;9coreBRL gaps sửa bằng clause đúng;1BRL coredependency và13Screen/10API rawPlanned không giảlink. FR004 cóBRL039. |
 | GATE-005 / Thiếu mục tiêu đo hiệu năng và khôi phục | Resolved-for-core-design | SRS NFR010/011 +SIM-COM12 nêu workload/percentile/window/error/restore scope/RPO/RTO/retention; mục tiêu mô phỏng chưa đo. |
 | GATE-006 / Acceptance theo tầng chưa đủ baseline kiểm độc lập | Resolved-for-core-design | 31FR exactAC relevance +FRD3criteria,9SHR input/expected/negative,BR corechild+businessmeasurement và4TR deliverable/verification;68Must roll-up có nguồn. |
-| GATE-007 / Cần review lại thiết kế tích hợp sau khi có contract | Resolved-for-core-design | P06-06 review15types/44Screen bridges; gate sửa hai read DTO còn thiếu, chạy current source/contract/diagram checks; không nhận là integration runtime tests. |
+| GATE-007 / Cần review lại thiết kế tích hợp sau khi có contract | Resolved-for-core-design | bước 06.06 review15types/44Screen bridges; gate sửa hai read DTO còn thiếu, chạy current source/contract/diagram checks; không nhận là integration runtime tests. |
 
 ## Acceptance và trace
 
@@ -74,4 +74,4 @@ Tái kiểm: `python -X utf8 scripts/requirements_gate_pipeline.py --run-checks`
 
 ## Điểm dừng / tiếp tục
 
-Tiếp tục P09-01 theo core và bộ prompt đã chia: khởi tạo nền tảng ứng dụng MODEVA theo kiến trúc Next.js/Node.js/MongoDB và Design System đã chốt; chỉ đúng phạm vi P09-01, ghi rõ mô phỏng và commit, push từng nhóm đã kiểm. Chỉ thực hiện khi người dùng giao lượt đó.
+Tiếp tục bước 09.01 theo core và bộ prompt đã chia: khởi tạo nền tảng ứng dụng MODEVA theo kiến trúc Next.js/Node.js/MongoDB và Design System đã chốt; chỉ đúng phạm vi bước 09.01, ghi rõ mô phỏng và commit, push từng nhóm đã kiểm. Chỉ thực hiện khi người dùng giao lượt đó.

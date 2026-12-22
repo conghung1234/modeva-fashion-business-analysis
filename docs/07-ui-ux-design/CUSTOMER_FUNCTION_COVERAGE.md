@@ -3,10 +3,10 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-SPEC-130 |
-| Phần / trạng thái | P07-03 / Design coverage Draft-Proposed / MÔ PHỎNG |
+| Phần / trạng thái | bước 07.03 / Design coverage Draft-Proposed / MÔ PHỎNG |
 | Implementation / Product Test | Not Started / Not Run |
 
-Đối chiếu chức năng core phía khách dự kiến Phase9 theo20 customer stories/AC hiện hành, không tuyên bố Phase9 đã thực hiện. Dùng Screen ID P07-01 và partial AC trace P07-02/03. Một story có nhiều điểm chạm, một screen có nhiều story; không cộng screen thành số feature.
+Đối chiếu chức năng core phía khách dự kiến Phase9 theo20 customer stories/AC hiện hành, không tuyên bố Phase9 đã thực hiện. Dùng Screen ID bước 07.01 và partial AC trace bước 07.02/03. Một story có nhiều điểm chạm, một screen có nhiều story; không cộng screen thành số feature.
 
 ## Core phía khách / không thiếu điểm thiết kế
 
@@ -46,4 +46,4 @@ SCR-042 bổ sung recovery và SCR-044 logout; SCR-043 có mua/giao/trả/thanh 
 | Stacking FR-041 / notification FR-039 | Full stacking hoãn; một mã core. Notification conditional, chưa gửi email/SMS/OTP hoặc chat. |
 | Guest proof/auth/password/address API | Concept Draft; cần policy/provider/contract và gate8, không chọn OTP/TTL/chuẩn hành chính bằng UI. |
 
-[Customer purchase overview](CUSTOMER_PURCHASE.md) · [P07-02 discovery/account](CUSTOMER_DISCOVERY.md) · [RTM](../04-requirements-specification/RTM.md). Giữ nguyên80 requirements/27 UC/40 US/120 AC/38 BRL/24 OQ; bản này không thay RTM baseline hoặc đóng gap direct BRL.
+[Customer purchase overview](CUSTOMER_PURCHASE.md) · [bước 07.02 discovery/account](CUSTOMER_DISCOVERY.md) · [RTM](../04-requirements-specification/RTM.md). Giữ nguyên80 requirements/27 UC/40 US/120 AC/38 BRL/24 OQ; bản này không thay RTM baseline hoặc đóng gap direct BRL.

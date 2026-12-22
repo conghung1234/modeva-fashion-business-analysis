@@ -4,13 +4,13 @@
 |---|---|
 | Document ID | DOC-PROC-006 |
 | Version / ngày | 0.1 / 2026-12-19 |
-| Phần | P03-01 |
+| Phần | bước 03.01 |
 | Context ID | CTX-001 |
 | Trạng thái | Ranh giới TO-BE Proposed; chưa kiến trúc triển khai, ERD/OpenAPI hoặc tích hợp thật |
 
 ## Hệ thống quan tâm
 
-**Mô phỏng phục vụ học tập.** System of interest là một MODEVA phần mềm logic gồm website khách và quản trị/POS, dùng cùng nguồn nghiệp vụ hàng/đơn/giá/quyền/báo cáo. Chưa chốt service, framework, database schema hoặc deployment tại P03-01. Không có website/POS MODEVA hiện tại: AS-IS xử lý nhu cầu bằng quầy/tin nhắn/Excel như [phân tích quy trình](PROCESS_ANALYSIS.md).
+**Mô phỏng phục vụ học tập.** System of interest là một MODEVA phần mềm logic gồm website khách và quản trị/POS, dùng cùng nguồn nghiệp vụ hàng/đơn/giá/quyền/báo cáo. Chưa chốt service, framework, database schema hoặc deployment tại bước 03.01. Không có website/POS MODEVA hiện tại: AS-IS xử lý nhu cầu bằng quầy/tin nhắn/Excel như [phân tích quy trình](PROCESS_ANALYSIS.md).
 
 Ranh giới **phần mềm** khác ranh giới **tổ chức**: owner/nhân viên đứng ngoài hộp phần mềm để nhập/nhận thông tin, nhưng vẫn nội bộ shop. Context không phải pool/lane BPMN; mũi tên chỉ hướng dữ liệu, không sequence flow/thứ tự gọi, không luồng hàng hoặc tiền thật. Khách/nhân viên không cần hiểu các tham chiếu triển khai trong trải nghiệm sản phẩm.
 
@@ -86,4 +86,4 @@ Những khái niệm dữ liệu dự kiến gồm mẫu/SKU, request, snapshot 
 
 Từ repository root: `python -X utf8 scripts/render_context.py --write` sinh SVG/PNG/Mermaid cùng model; `--check` so cả ba bản, kiểm12 flow/endpoint/9 SH, XML SVG và độ rộng nhãn. Render cần Pillow và font Segoe UI Windows đã có trong môi trường; không kèm binary font hoặc tải asset ngoài. SVG dùng text/font tham chiếu, PNG là bản xem cố định từ cùng tọa độ; không tuyên bố đã mở bằng công cụ BPMN. Mermaid là source context, không BPMN XML.
 
-PNG đã được mở để review: đủ nút/nhãn, hướng mũi tên và chú thích, không thấy chữ cắt/chồng ở bản1650×1080. SVG được kiểm XML/nội dung; chưa kiểm bằng mọi viewer. Đây là review sơ đồ tài liệu, không test hệ thống. 24 OQ vẫn8 partial/16 Open/0 Closed; catalogue80 dòng và priority không đổi. P03-01 dừng trước bộ BPMN chi tiết/Phase8/code.
+PNG đã được mở để review: đủ nút/nhãn, hướng mũi tên và chú thích, không thấy chữ cắt/chồng ở bản1650×1080. SVG được kiểm XML/nội dung; chưa kiểm bằng mọi viewer. Đây là review sơ đồ tài liệu, không test hệ thống. 24 OQ vẫn8 partial/16 Open/0 Closed; catalogue80 dòng và priority không đổi. bước 03.01 dừng trước bộ BPMN chi tiết/Phase8/code.

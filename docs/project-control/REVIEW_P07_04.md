@@ -1,19 +1,19 @@
-# Review P07-04 — Danh mục, kho, nhân viên và phân quyền
+# Review bước 07.04 — Danh mục, kho, nhân viên và phân quyền
 
 | Thuộc tính | Giá trị |
 |---|---|
 | Control ID | CTRL-REVIEW-034 |
 | Ngày / trạng thái | 2026-12-21 / đủ đầu ra core/review nội bộ / Designed-Draft-Proposed |
 | Bằng chứng | MÔ PHỎNG phục vụ học tập; không dữ liệu doanh nghiệp hoặc hệ thống đang vận hành |
-| Phạm vi | Prompt35/P07-04 theo steering core, giữ Design System, không tự P07-05 hoặc code ứng dụng |
+| Phạm vi | Prompt35/bước 07.04 theo steering core, giữ Design System, không tự bước 07.05 hoặc code ứng dụng |
 
 ## Đầu ra
 
 [10 screen low/high fidelity](../07-ui-ux-design/ADMIN_DATA.md): SCR-025…030,038…041. [Mockup/72 screenshot](../../designs/mockups/admin-data/README.md), [wireframe](../../designs/wireframes/admin-data/README.md). DOC-SPEC-131 overview,132…141 Screen Specifications,142 field/action/schema/permission contract. Bảng spec đủ actor/purpose/components/layout/field/type/required/validation/button/navigation/BRL/permission/FR/errors/states/trace/evidence/dependency.
 
-Reused token/logo/Be Vietnam Pro/Lora/OFL và ảnh AI gốc P07-01/02, không asset bên ngoài mới. Workspace sidebar dark khác vùng khách nhưng cùng nhận diện; Admin technical chỉ navigation kỹ thuật, Kho theo nhiệm vụ, Sales chỉ tra tồn theo phân công. Table mobile có vùng cuộn đặt tên/focusable; confirm native dialog cho thao tác quan trọng. Đã xem stock desktop, grant confirmation và các screenshot responsive/role để review bố cục/field.
+Reused token/logo/Be Vietnam Pro/Lora/OFL và ảnh AI gốc bước 07.01/02, không asset bên ngoài mới. Workspace sidebar dark khác vùng khách nhưng cùng nhận diện; Admin technical chỉ navigation kỹ thuật, Kho theo nhiệm vụ, Sales chỉ tra tồn theo phân công. Table mobile có vùng cuộn đặt tên/focusable; confirm native dialog cho thao tác quan trọng. Đã xem stock desktop, grant confirmation và các screenshot responsive/role để review bố cục/field.
 
-Cộng20 màn phía khách/shared có30/44 Screen IDs Designed-Draft,14 màn vận hành còn Planned (SCR-018…024/031…037). Staff-specific views của SCR-015/016/017 vẫn Planned. Không tự cấp SCR-045 hoặc đồng nhất screen count với số chức năng/người. Hoàn tất phần core P07-04 không đồng nghĩa API/gate8 hoặc toàn Phase7 đạt.
+Cộng20 màn phía khách/shared có30/44 Screen IDs Designed-Draft,14 màn vận hành còn Planned (SCR-018…024/031…037). Staff-specific views của SCR-015/016/017 vẫn Planned. Không tự cấp SCR-045 hoặc đồng nhất screen count với số chức năng/người. Hoàn tất phần core bước 07.04 không đồng nghĩa API/gate8 hoặc toàn Phase7 đạt.
 
 [Trace30 links/18 AC](../07-ui-ux-design/admin-data-trace.csv):28 Partial-UI +2 Deferred-server cho US-021/030/033/034/035/040. Cộng phía khách có78/120 AC có điểm thiết kế có lý do, không78 AC Passed. Candidate allocation register vẫn Proposed/candidate; exact trace có reason/server dependency riêng. RTM/Excel downstream không tự chuyển implementation/product test.
 
@@ -41,9 +41,9 @@ Browser evidence ở [qa-evidence.json](../../designs/mockups/admin-data/qa-evid
 
 ## Contract, phạm vi còn lại và giới hạn
 
-[Contract142](../07-ui-ux-design/ADMIN_DATA_CONTRACT.md) đối chiếu collections/StockDocLine/RoleGrant và Permission Matrix. API P06-05/06 chưa có, giữ Planned, không bịa API IDs hoặc interoperability result. UI label/sourceT0/T1/account display là metadata, không thêm schema field/collection; A derived, không lưu fieldA riêng. Unknown-SKU chưa là dòng SKU required.
+[Contract142](../07-ui-ux-design/ADMIN_DATA_CONTRACT.md) đối chiếu collections/StockDocLine/RoleGrant và Permission Matrix. API bước 06.05/06 chưa có, giữ Planned, không bịa API IDs hoặc interoperability result. UI label/sourceT0/T1/account display là metadata, không thêm schema field/collection; A derived, không lưu fieldA riêng. Unknown-SKU chưa là dòng SKU required.
 
-Supplier/PO FR-035, stock alerts FR-036, full media/collection FR-033 giữ Deferred/Planned; chỉ receipt-source core. Khách own SCR-010 đã có, assigned/customer link SCR-019 chờ workflow P07-05; không CRUD toànkhách hoặc auto-merge theo contact. Dashboard/review/export/full exchange/stacking/notification ngoài core không tự bật. Phần này không tự dựng14 screens còn lại.
+Supplier/PO FR-035, stock alerts FR-036, full media/collection FR-033 giữ Deferred/Planned; chỉ receipt-source core. Khách own SCR-010 đã có, assigned/customer link SCR-019 chờ workflow bước 07.05; không CRUD toànkhách hoặc auto-merge theo contact. Dashboard/review/export/full exchange/stacking/notification ngoài core không tự bật. Phần này không tự dựng14 screens còn lại.
 
 24 OQ (8 partial/16 Open),15 direct-BRL gaps/11 FR, FR-004 refinement, quantitative NFR010/011 Blocked giữ nguyên. Authority/reviewer/hạn mức/identity/normalization/OTP/provider/TTL/fees/window/rounding/timezone/cut-off chưa baseline. UI guard không đóng OQ, scenarioauthorized chỉ Given giả lập. Cần API và gate8 trước code app.
 
@@ -53,4 +53,4 @@ Application/API/auth/session/MongoDB/seed/stock transaction/quota-race/revocatio
 
 A [f0f09a1](https://github.com/conghung1234/modeva-fashion-commerce/commit/f0f09a1e5b6b34f8c15b341c82bdb9c5b382a864)10 prototypes/specs/QA/register/contract đã push riêng `main`, HEAD/remote khớp. B README/overview snapshot/review/tracking sau kiểm, hash cuối tra Git log/remote. Không force/rewrite hoặc đổi nguồn nghiệp vụ để hợp UI.
 
-Tiếp **P07-05** chỉ khi được giao:14 screens vận hành còn lại +staff-specific views theo scope, POS/promo/trả-hoàn/report và review UI/prototype/RTM. Mọi feature full-scope hoãn được giữ rõ. Tiếp DOC-SPEC-143/SCR-045/DEC-105/CTRL-REVIEW-035 khi có nội dung thật; chưa API/TC mới hoặc gate/code trong lượt này.
+Tiếp **bước 07.05** chỉ khi được giao:14 screens vận hành còn lại +staff-specific views theo scope, POS/promo/trả-hoàn/report và review UI/prototype/RTM. Mọi feature full-scope hoãn được giữ rõ. Tiếp DOC-SPEC-143/SCR-045/DEC-105/CTRL-REVIEW-035 khi có nội dung thật; chưa API/TC mới hoặc gate/code trong lượt này.

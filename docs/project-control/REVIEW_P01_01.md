@@ -1,4 +1,4 @@
-# Rà soát P01-01
+# Rà soát bước 01.01
 
 Ngày: 2026-12-19. Loại kiểm tra: review nội bộ có hỗ trợ AI và kiểm tra file/số học bằng Python. Không phải khách hàng phê duyệt, UAT hoặc kiểm thử ứng dụng.
 
@@ -29,6 +29,6 @@ Rà soát đã sửa ví dụ phân bổ SKU thành 40 mẫu × 1 màu × 3 size
 
 ## Giới hạn còn lại và phần tiếp
 
-Các giả định kinh doanh, giá trị giờ công, tỷ lệ lỗi, target và chi phí chưa được dữ liệu doanh nghiệp kiểm chứng. Tài liệu tham khảo Shopify/GHN hỗ trợ khái niệm nghiệp vụ, không hỗ trợ các con số của MODEVA. Chưa có stakeholder analysis, RACI, timeline, risk register hoặc feasibility đầy đủ; đây là phạm vi P01-02/P01-03, không phải lỗi bị bỏ qua của P01-01.
+Các giả định kinh doanh, giá trị giờ công, tỷ lệ lỗi, target và chi phí chưa được dữ liệu doanh nghiệp kiểm chứng. Tài liệu tham khảo Shopify/GHN hỗ trợ khái niệm nghiệp vụ, không hỗ trợ các con số của MODEVA. Chưa có stakeholder analysis, RACI, timeline, risk register hoặc feasibility đầy đủ; đây là phạm vi bước 01.02/bước 01.03, không phải lỗi bị bỏ qua của bước 01.01.
 
-Kết luận: **P01-01 đủ đầu ra theo phạm vi đã giao**, chưa hoàn thành toàn Phase 1 và chưa được chuyển sang lập trình. Phần tiếp theo là P01-02, chỉ thực hiện khi người dùng yêu cầu.
+Kết luận: **bước 01.01 đủ đầu ra theo phạm vi đã giao**, chưa hoàn thành toàn Phase 1 và chưa được chuyển sang lập trình. Phần tiếp theo là bước 01.02, chỉ thực hiện khi người dùng yêu cầu.

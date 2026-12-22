@@ -3,7 +3,7 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-SPEC-088 |
-| Phần / phiên bản | P05-01 / 0.1 |
+| Phần / phiên bản | bước 05.01 / 0.1 |
 | Trạng thái | Draft/Proposed; toàn bộ tình huống và số liệu là mô phỏng |
 | Trace | FR-003/010/023/024/025/028; UC-007/010/016/017/018/020/021/026; US-007/011/028/029/030/033/034/035/038 |
 

@@ -3,7 +3,7 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-SPEC-162 |
-| Phần / trạng thái | P06-05/P06-06 / Contract-Draft-Simulated, chưa implementation |
+| Phần / trạng thái | bước 06.05/bước 06.06 / Contract-Draft-Simulated, chưa implementation |
 
 [OpenAPI](api/openapi.yaml) · [Foundation guide](API_DESIGN_GUIDE.md) · [Commerce guide](TRANSACTION_API_GUIDE.md) · [Exact path links](api/api-trace.json) · [Decisions](COMMERCE_DECISIONS.md)
 

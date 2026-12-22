@@ -4,7 +4,7 @@
 |---|---|
 | Document ID | DOC-PROC-002 |
 | Version / ngày | 0.6 / 2026-12-20 |
-| Phần | P03-01, nguồn/trace cập nhật sau P03-06 |
+| Phần | bước 03.01, nguồn/trace cập nhật sau bước 03.06 |
 | Trạng thái | Tài liệu tổng quan Proposed; BPMN chi tiết theo tracking register, chưa BRL baseline hoặc quan sát thật |
 
 ## Cách đọc và giới hạn
@@ -26,7 +26,7 @@ Actor là nhóm vai trò, không phải thêm người: một owner + E01 quản
 
 **Output:** Kết quả đăng ký/xác thực hoặc từ chối có lý do phù hợp; Phiên truy cập đúng phạm vi hoặc đã đăng xuất; Dấu vết cấp/thu quyền theo policy.
 
-**Preconditions:** AS-IS không có tài khoản website MODEVA; TO-BE có ma trận quyền được chốt trước code; P03-01 chưa có ứng dụng.
+**Preconditions:** AS-IS không có tài khoản website MODEVA; TO-BE có ma trận quyền được chốt trước code; bước 03.01 chưa có ứng dụng.
 
 ### AS-IS — Digital absent; manual analogue
 
@@ -267,7 +267,7 @@ Actor là nhóm vai trò, không phải thêm người: một owner + E01 quản
 
 **Output:** Nghĩa vụ thu/kết quả thu/chờ xác minh có tham chiếu; Thông tin cho xử lý đơn và PROC-014; Việc cần kiểm nếu đến muộn hoặc không khớp.
 
-**Preconditions:** P03-01 không có giao dịch thật; Cần nguồn đủ tin và quy tắc kết quả muộn trước thiết kế.
+**Preconditions:** bước 03.01 không có giao dịch thật; Cần nguồn đủ tin và quy tắc kết quả muộn trước thiết kế.
 
 ### AS-IS — Manual simulated
 
@@ -361,7 +361,7 @@ Actor là nhóm vai trò, không phải thêm người: một owner + E01 quản
 **Business Rules — ghi chú Proposed, chưa BRL:**
 
 - Giữ tám trạng thái đơn gốc; chờ khách/chờ duyệt có thể là tác vụ, không tự thêm trạng thái thứ chín.
-- Ma trận chuyển trạng thái/quyền chưa baseline ở P03-01.
+- Ma trận chuyển trạng thái/quyền chưa baseline ở bước 03.01.
 
 **Improvement Opportunities:**
 
@@ -955,4 +955,4 @@ Nguồn gốc PP/giả thuyết: [Pain Point Analysis](../02-requirement-elicita
 
 Ưu tiên khép nghĩa vụ và kiểm soát nguồn: chuẩn SKU/size, một mốc cam kết, bản chốt có lịch sử, phân công/việc chờ, tách giao–thu–hủy, hậu mãi có kiểm, giá có điều kiện và báo cáo truy được. Cải tiến gồm cả quy ước/trách nhiệm/đo lường, không chỉ tự động hóa. Giữ ca quầy thuận lợi, không biến mọi sửa thông tin nhỏ thành chờ owner.
 
-Lợi ích chỉ là kỳ vọng theo BO. Khi có điều kiện thật phải kiểm tập request đầy đủ, lý do lỗi, mốc đối chứng, thời gian active/chờ và số đối soát; không dùng survey/role-play thay actual. Scope core/full và priority vẫn theo catalogue/MoSCoW; quy trình không tự đổi priority hoặc chốt policy. Ở snapshot P03-01 chưa có BPMN/XML/BPMNDI; sau P03-06 đủ chi tiết PROC-001…015 theo [tracking register](PROCESS_REGISTER.md),30 BPMN đã kiểm tài liệu. GAP và kế hoạch12 BPI được rà đủ15 quy trình, không đồng nghĩa cải tiến đã triển khai hoặc được đo. Chưa test thực thi quy trình hoặc ứng dụng.
+Lợi ích chỉ là kỳ vọng theo BO. Khi có điều kiện thật phải kiểm tập request đầy đủ, lý do lỗi, mốc đối chứng, thời gian active/chờ và số đối soát; không dùng survey/role-play thay actual. Scope core/full và priority vẫn theo catalogue/MoSCoW; quy trình không tự đổi priority hoặc chốt policy. Ở snapshot bước 03.01 chưa có BPMN/XML/BPMNDI; sau bước 03.06 đủ chi tiết PROC-001…015 theo [tracking register](PROCESS_REGISTER.md),30 BPMN đã kiểm tài liệu. GAP và kế hoạch12 BPI được rà đủ15 quy trình, không đồng nghĩa cải tiến đã triển khai hoặc được đo. Chưa test thực thi quy trình hoặc ứng dụng.

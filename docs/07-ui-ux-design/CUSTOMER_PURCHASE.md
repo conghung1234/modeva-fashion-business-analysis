@@ -3,14 +3,14 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-SPEC-115 |
-| Phần / trạng thái | P07-03 / Designed-Draft-Proposed / MÔ PHỎNG học tập |
+| Phần / trạng thái | bước 07.03 / Designed-Draft-Proposed / MÔ PHỎNG học tập |
 | Implementation / Product Test | Not Started / Not Run |
 
 [Mở mockup HTML](../../designs/mockups/customer-purchase/index.html) · [Wireframe](../../designs/wireframes/customer-purchase/index.html) · [Screenshot/cách xem](../../designs/mockups/customer-purchase/README.md) · [Customer function coverage](CUSTOMER_FUNCTION_COVERAGE.md)
 
-14 màn phía khách/shared hoàn thiện thiết kế cùng6 màn P07-02:20/44 Screen ID có low/high fidelity,24 màn vận hành còn Planned. Với SCR-015/016/017 chỉ customer view được thiết kế, staff views còn Planned. Không tạo ID theo viewport/modal. Stack/app/API/MongoDB chưa được dựng; đây là prototype HTML chỉnh sửa/offline, không bán hàng hoặc giao dịch thật.
+14 màn phía khách/shared hoàn thiện thiết kế cùng6 màn bước 07.02:20/44 Screen ID có low/high fidelity,24 màn vận hành còn Planned. Với SCR-015/016/017 chỉ customer view được thiết kế, staff views còn Planned. Không tạo ID theo viewport/modal. Stack/app/API/MongoDB chưa được dựng; đây là prototype HTML chỉnh sửa/offline, không bán hàng hoặc giao dịch thật.
 
-## Các màn P07-03
+## Các màn bước 07.03
 
 | Screen / spec | Loại | Phạm vi |
 |---|---|---|
@@ -43,20 +43,20 @@ Cart riêng: sơ mi459k +thun249k =708k; phí25k →733k. Mã mẫu15% cap50k/mi
 
 3 order snapshots khác cart hiện hành: A450k (unit425k +phí25k, Delivered/nguồn MOCK450k); B274k (thun249k +phí25k, Pending/COD chưa thu); COD350k (unit325k lịch sử +phí25k, Delivered/thu chưa rõ). Giá lịch sử cố ý khác catalogue; không trộn các ca để suy doanh thu/seed. Return case A chờ kiểm nhận, pending refund100k. Mốc thực chưa biết giữ null, giờ ghi minh họa không thay giờ giao.
 
-Asset AI/font/logo kế thừa [P07-02 credits](../../designs/mockups/customer-discovery/README.md) và [Design System](../../designs/design-system/ASSET_CREDITS.md); không asset bên ngoài mới. Input thông tin giả ở DOM; link chỉ mang Screen/scenario/order fixture, không credential/PII/giá để tin. Navigation nội bộ giữ cart draft trong cùng trang; reload/đổi fidelity đặt lại fixture, không cam kết persistence.
+Asset AI/font/logo kế thừa [bước 07.02 credits](../../designs/mockups/customer-discovery/README.md) và [Design System](../../designs/design-system/ASSET_CREDITS.md); không asset bên ngoài mới. Input thông tin giả ở DOM; link chỉ mang Screen/scenario/order fixture, không credential/PII/giá để tin. Navigation nội bộ giữ cart draft trong cùng trang; reload/đổi fidelity đặt lại fixture, không cam kết persistence.
 
 ## Trace và kiểm tra
 
-[Exact presentation trace](customer-purchase-trace.csv):59 Screen–AC links/44 AC duy nhất, 56 Partial-UI +3 Deferred-server. Cộng P07-02 có60/60 customer AC của20 stories với lý do/giới hạn; đây là coverage thiết kế, không60 AC Passed, không xóa downstream Planned trong RTM.
+[Exact presentation trace](customer-purchase-trace.csv):59 Screen–AC links/44 AC duy nhất, 56 Partial-UI +3 Deferred-server. Cộng bước 07.02 có60/60 customer AC của20 stories với lý do/giới hạn; đây là coverage thiết kế, không60 AC Passed, không xóa downstream Planned trong RTM.
 
 [Chrome evidence](../../designs/mockups/customer-purchase/qa-evidence.json):140 layout (2 fidelity×14×5 widths),224 common state render (2×14×8), toàn bộ declared domain scenarios cho2 fidelity;84 normal screenshot ở390/768/1440 +các trạng thái có trong evidence. Source/asset/screenshot hashes chống stale; checks hành vi thực nằm trong QA script. Không full WCAG/screen-reader/real-user UX/UAT hoặc test server authz/idempotency/race.
 
-Đối chiếu [Customer function coverage](CUSTOMER_FUNCTION_COVERAGE.md): auth/logout/profile/discovery/policy/cart/checkout/payment/order/hủy/trả/hoàn/claim core đã có điểm thiết kế; wishlist/media/full exchange/review/stacking và các phần full-scope vẫn hoãn, không vẽ nút giả. API P06-05/06 cần trước gate8/code; không tự P07-04.
+Đối chiếu [Customer function coverage](CUSTOMER_FUNCTION_COVERAGE.md): auth/logout/profile/discovery/policy/cart/checkout/payment/order/hủy/trả/hoàn/claim core đã có điểm thiết kế; wishlist/media/full exchange/review/stacking và các phần full-scope vẫn hoãn, không vẽ nút giả. API bước 06.05/06 cần trước gate8/code; không tự bước 07.04.
 
-## Cập nhật sau P07-04
+## Cập nhật sau bước 07.04
 
-Số lượng20 màn/24 Planned ở trên là snapshot phạm vi P07-03. [P07-04](ADMIN_DATA.md) đã thêm10 màn catalogue/kho/identity/grant/audit: hiện30/44 Screen ID có low/high design,14 màn còn Planned; staff-specific views SCR-015/016/017 vẫn cần phần vận hành. API/TC/implementation/Product Test không được nâng trạng thái bởi bản mẫu mới.
+Số lượng20 màn/24 Planned ở trên là snapshot phạm vi bước 07.03. [bước 07.04](ADMIN_DATA.md) đã thêm10 màn catalogue/kho/identity/grant/audit: hiện30/44 Screen ID có low/high design,14 màn còn Planned; staff-specific views SCR-015/016/017 vẫn cần phần vận hành. API/TC/implementation/Product Test không được nâng trạng thái bởi bản mẫu mới.
 
-## Cập nhật P07-05
+## Cập nhật bước 07.05
 
 [Operations](ADMIN_OPERATIONS.md) hoàn tất14 screen IDs còn lại và3 staff views trong cùng spec. Tổng44/44 low/high Designed-Draft. Xem [UI Review](UI_REVIEW.md) để đọc trace120 AC có lý do thiết kế; không nghiệm thu sản phẩm.

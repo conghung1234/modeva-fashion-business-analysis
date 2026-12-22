@@ -4,13 +4,13 @@
 |---|---|
 | Document ID | DOC-ELIC-009 |
 | Version / ngày soạn | 0.2 / 2026-12-19 |
-| Phần | P02-04 |
+| Phần | bước 02.04 |
 | Trạng thái | Ba phiên role-play bằng văn bản, không tổ chức workshop người thật |
 | Revision | 0.1: đối chiếu nguồn, phương án, sáu kết luận Proposed và action còn mở |
 
 ## Cách tổ chức mô phỏng
 
-Mục đích là tìm lỗ hổng và hệ quả của khuyến nghị P02-03 qua các hiện vật P02-04. Người soạn đóng vai BA điều phối, owner/SH-001, quản lý/SH-002, bán hàng/SH-003, kho/SH-004, xử lý đơn/SH-005 và khách/SH-006 theo từng phiên. TECH là góc nhìn phân tích khả thi, không đại diện vendor, carrier hay gateway thật. Owner kiêm Admin/SH-009 vẫn một người. Không có lời mời, người tham dự thật, phiếu biểu quyết, thời lượng actual hoặc chữ ký.
+Mục đích là tìm lỗ hổng và hệ quả của khuyến nghị bước 02.03 qua các hiện vật bước 02.04. Người soạn đóng vai BA điều phối, owner/SH-001, quản lý/SH-002, bán hàng/SH-003, kho/SH-004, xử lý đơn/SH-005 và khách/SH-006 theo từng phiên. TECH là góc nhìn phân tích khả thi, không đại diện vendor, carrier hay gateway thật. Owner kiêm Admin/SH-009 vẫn một người. Không có lời mời, người tham dự thật, phiếu biểu quyết, thời lượng actual hoặc chữ ký.
 
 Đầu vào chung: [survey/codebook](SURVEY_QUESTIONNAIRE.md), [báo cáo tính từ CSV](SURVEY_RESULTS.md), [bảy walkthrough](OBSERVATION_NOTES.md), [CFX](REQUIREMENT_CONFLICT_RESOLUTION.md), [candidate](CANDIDATE_SOURCE_MAP.md) và [OQ](OPEN_QUESTIONS_LOG.md). Ký hiệu WKS là phiên mô phỏng, WSD là kết luận làm việc **Proposed**, ACT-W là việc theo dõi, không trùng MTG/MD/ACT-M. Lời vai trò dưới đây là **lập luận được dựng**, không trích dẫn người thật hoặc sửa lời transcript cũ.
 
@@ -77,14 +77,14 @@ Trình tự mỗi phiên: đọc một hiện vật thường lệ/ngoại lệ 
 
 | Action ID | Việc cần làm / owner đề xuất | Điều kiện hoàn tất | Mốc / trạng thái |
 |---|---|---|---|
-| ACT-W01 | BA hợp nhất nguồn và tách candidate trùng, làm catalogue/phân loại/MoSCoW | Requirement có nguồn, giá trị/phụ thuộc và lý do; không tự coi lượt chọn survey là priority | P02-05 / Planned |
+| ACT-W01 | BA hợp nhất nguồn và tách candidate trùng, làm catalogue/phân loại/MoSCoW | Requirement có nguồn, giá trị/phụ thuộc và lý do; không tự coi lượt chọn survey là priority | bước 02.05 / Planned |
 | ACT-W02 | BA với SH-002/004/005 mô hình hóa giữ/nhả, tiền đến muộn và nhánh kết quả chưa rõ; TECH kiểm khả thi | Bảng tình huống và tham số còn thiếu được quyết định/giữ mở rõ; kiểm kỹ thuật sau | Phase 4–6 / Planned |
 | ACT-W03 | BA với SH-001/002/003/006 làm rõ ưu đãi/đổi trả và dữ liệu giá/size | Điều kiện, ngoại lệ, quyền, căn cứ và tác động hoàn có thể kiểm tra | Phase 4–5 / Planned |
 | ACT-W04 | BA với SH-001/002/004 xác định ma trận sửa/duyệt và kiêm nhiệm | Field × mốc × tác động, hạn mức/ủy quyền/kiểm soát bù; không duyệt độc lập giả | Phase 4–6 / Planned |
 | ACT-W05 | BA với SH-002/003/005 thiết kế lấy mẫu đo theo Success Metrics | Nguồn tập đầy đủ, cách lấy ca, missing, đồng hồ, cut-off và công thức; thực đo chỉ khi có môi trường/người được phép | Trước baseline/pilot thật / Planned |
 
-Các action ghi ở đây là kế hoạch phát sinh từ mô phỏng; không báo Completed chỉ vì đã viết tên việc. Sáu WSD đều **Proposed**, không thay quyết định kinh doanh có thẩm quyền. Sau P02-04 vẫn 21 CND Draft/Unprioritized, 20 OQ (7 Partially clarified — Proposed, 13 Open, 0 Closed); P02-05 chưa thực hiện.
+Các action ghi ở đây là kế hoạch phát sinh từ mô phỏng; không báo Completed chỉ vì đã viết tên việc. Sáu WSD đều **Proposed**, không thay quyết định kinh doanh có thẩm quyền. Sau bước 02.04 vẫn 21 CND Draft/Unprioritized, 20 OQ (7 Partially clarified — Proposed, 13 Open, 0 Closed); bước 02.05 chưa thực hiện.
 
-## Theo dõi sau P02-05 — không sửa kết luận workshop gốc
+## Theo dõi sau bước 02.05 — không sửa kết luận workshop gốc
 
-ACT-W01 hoàn thành **đầu ra catalogue/ưu tiên mô phỏng**: [catalogue](REQUIREMENTS_CATALOGUE.md), [MoSCoW](MOSCOW_PRIORITIZATION.md), mapping CND và OQ. Không dùng lượt chọn survey làm priority tự động, chưa có phê duyệt/capacity. ACT-W02…05 vẫn Planned; sáu WSD vẫn Proposed. Các số trạng thái “sau P02-04” phía trên giữ như snapshot; trạng thái OQ hiện hành xem sổ riêng (24 mục: 8 partial/16 Open).
+ACT-W01 hoàn thành **đầu ra catalogue/ưu tiên mô phỏng**: [catalogue](REQUIREMENTS_CATALOGUE.md), [MoSCoW](MOSCOW_PRIORITIZATION.md), mapping CND và OQ. Không dùng lượt chọn survey làm priority tự động, chưa có phê duyệt/capacity. ACT-W02…05 vẫn Planned; sáu WSD vẫn Proposed. Các số trạng thái “sau bước 02.04” phía trên giữ như snapshot; trạng thái OQ hiện hành xem sổ riêng (24 mục: 8 partial/16 Open).

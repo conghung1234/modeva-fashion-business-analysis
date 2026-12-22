@@ -4,7 +4,7 @@
 |---|---|
 | Document ID | DOC-INIT-015 |
 | Version / ngày | 0.1 / 2026-12-19 |
-| Phần | P01-03 |
+| Phần | bước 01.03 |
 | Trạng thái | Kế hoạch đo đề xuất; không có actual kinh doanh hoặc kết quả test sản phẩm |
 | Revision | 0.1: công thức, nguồn, cohort, người kiểm và xử lý dữ liệu thiếu |
 

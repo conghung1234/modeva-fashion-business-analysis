@@ -1,22 +1,22 @@
-# Review P07-01 — Nền tảng UI/UX và Design System
+# Review bước 07.01 — Nền tảng UI/UX và Design System
 
 | Thuộc tính | Giá trị |
 |---|---|
 | Control ID | CTRL-REVIEW-031 |
 | Ngày / trạng thái | 2026-12-20 / đủ đầu ra/review nội bộ / Draft-Proposed |
 | Bằng chứng | **MÔ PHỎNG phục vụ học tập; không nghiên cứu người dùng thật hoặc app chạy** |
-| Phạm vi | Prompt32/P07-01, theo steering ưu tiên UI/UX sau P06-04 và mục tiêu Developer Intern +BA Intern |
+| Phạm vi | Prompt32/bước 07.01, theo steering ưu tiên UI/UX sau bước 06.04 và mục tiêu Developer Intern +BA Intern |
 
 ## Đầu ra và quyết định
 
 - [UX Foundation](../07-ui-ux-design/UX_FOUNDATION.md), DOC-SPEC-104: refine6 persona/3 journey Phase3, nhu cầu→quyết định UI→tác vụ cần thử, IA4 vùng và utilities, ngôn ngữ khách/vận hành và nguyên tắc feedback. Admin là góc nhìn công việc kỹ thuật đã có, không persona/headcount mới. Không đổi ca quầy250k hoặc gộp dữ liệu gallery thành nghiên cứu nguồn.
 - [Screen Register](../07-ui-ux-design/SCREEN_REGISTER.md), DOC-SPEC-105:44 ID SCR-001…044, gồm39 page/3 dialog/1 drawer/1 state page, phân bổ Proposed cho27 UC/31 core FR. Có purpose/actor/components/fields/validation/buttons/navigation/rules/states và grant từng action. Không44 route hoặc44 màn đã dựng. [CSV](../07-ui-ux-design/screen-trace.csv) chỉ US/AC candidates qua UC∩FR; chưa từng-AC→Screen validation hoặc detailed Screen Specification. BRL chỉ lấy UC/Rn có FR giao thật, không kéo mọi rule để lấp gap.
-- [IA/Sitemap](../../diagrams/navigation/ui-sitemap.svg), [Screen Flow](../../diagrams/navigation/ui-screen-flow.svg), [Navigation Flow](../../diagrams/navigation/ui-navigation-flow.svg):3 view gắn Screen ID, SVG/PNG/Mermaid chỉnh sửa; giữ toàn bộ view P06-04. Mũi tên là điểm có thể điều hướng đủ quyền/ngữ cảnh, không nghiệp vụ chạy tự động hoặc state transition.
+- [IA/Sitemap](../../diagrams/navigation/ui-sitemap.svg), [Screen Flow](../../diagrams/navigation/ui-screen-flow.svg), [Navigation Flow](../../diagrams/navigation/ui-navigation-flow.svg):3 view gắn Screen ID, SVG/PNG/Mermaid chỉnh sửa; giữ toàn bộ view bước 06.04. Mũi tên là điểm có thể điều hướng đủ quyền/ngữ cảnh, không nghiệp vụ chạy tự động hoặc state transition.
 - [Design System](../../designs/design-system/DESIGN_SYSTEM.md), DOC-SPEC-106: trắng/đen/kem, typography Be Vietnam Pro cho UI/tiền và Lora display, spacing/grid/radius/breakpoint,44px control target theo lựa chọn MODEVA,14 cặp contrast và18 component contracts. Logo SVG gốc từ tọa độ M gấp nếp, wordmark outline từ Lora có OFL;4 biến thể ink/reverse/mark, không dùng logo thương hiệu khác.
 - [Asset Credits](../../designs/design-system/ASSET_CREDITS.md), DOC-SPEC-107:4 font file self-host +2 OFL nguyên bản, manifest source/git blob/SHA-256. Kiểm glyph tiếng Việt mẫu; phát hiện Lora thiếu ₫ nên tiền dùng Be Vietnam Pro. Không stock photo/ảnh thương hiệu hoặc chân dung thật; motif gallery là SVG/CSS hình học gốc. Ảnh thời trang cho phần mockup tiếp chưa chọn/chưa sử dụng.
-- [Gallery HTML](../../designs/design-system/index.html), [desktop preview](../../designs/design-system/previews/overview-desktop.png), [mobile](../../designs/design-system/previews/style-guide-mobile.png): mẫu component mở offline, có form lỗi/khôi phục, select/SKU/quantity/pricing/table/pagination/status/tabs/timeline/dialog/drawer/navigation. JS chỉ thay mẫu cục bộ; không HTTP/API/storage/auth thật/đơn/kho/tiền. Giá299−20+25=304k và stock specimen ghi rõ mô phỏng, không policy/seed/report database.
+- [Gallery HTML](../../designs/design-system/index.html), [desktop preview](https://github.com/conghung1234/modeva-fashion-commerce/blob/b114d5f/designs/design-system/previews/overview-desktop.png), [mobile](https://github.com/conghung1234/modeva-fashion-commerce/blob/b114d5f/designs/design-system/previews/style-guide-mobile.png): mẫu component mở offline, có form lỗi/khôi phục, select/SKU/quantity/pricing/table/pagination/status/tabs/timeline/dialog/drawer/navigation. JS chỉ thay mẫu cục bộ; không HTTP/API/storage/auth thật/đơn/kho/tiền. Giá299−20+25=304k và stock specimen ghi rõ mô phỏng, không policy/seed/report database.
 
-P06-05/06 API prerequisite gốc chưa làm. Theo DEC-096/097 và yêu cầu hiện hành, chỉ thực hiện concept/Draft UI/UX; API vẫn Planned và cần bổ sung trước gate8/code, không gọi toàn Phase6 hoặc prerequisite đã đạt. Dùng tên MODEVA — Fashion Commerce & Store Operations và phạm vi core hiện hành, không mở full wishlist/media/NCC-PO/dashboard/export/exchange/stacking qua UI.
+bước 06.05/06 API prerequisite gốc chưa làm. Theo DEC-096/097 và yêu cầu hiện hành, chỉ thực hiện concept/Draft UI/UX; API vẫn Planned và cần bổ sung trước gate8/code, không gọi toàn Phase6 hoặc prerequisite đã đạt. Dùng tên MODEVA — Fashion Commerce & Store Operations và phạm vi core hiện hành, không mở full wishlist/media/NCC-PO/dashboard/export/exchange/stacking qua UI.
 
 ## Kiểm đã thực hiện
 
@@ -45,4 +45,4 @@ Chưa test screen reader, full WCAG conformance,200% browser zoom, Safari/Firefo
 
 Đã push riêng và kiểm HEAD/remote main sau mỗi nhóm: A [bb9e5f6](https://github.com/conghung1234/modeva-fashion-commerce/commit/bb9e5f687ae6584da90895a1d1a1558204e7922b) Design System/gallery; B [30436ef](https://github.com/conghung1234/modeva-fashion-commerce/commit/30436ef5ab6759fa822ff2d220ec28988762504a) UX/register/flows. C README/review/tracking commit sau kiểm; mã cuối tra Git log/remote để tránh tự tham chiếu.
 
-Bước tiếp khi được giao: **P07-02** wireframe/mockup nhóm khám phá sản phẩm và tài khoản theo core, dùng lại SCR-001/002/003/008/009/010 và Design System, đủ viewport/states, nguồn asset và Screen Specification/exact AC mapping có căn cứ. Phần ngoài core vẫn hoãn nếu chưa có quyết định chọn. Tiếp DOC-SPEC-108/SCR-045 khi có nội dung thật; chưa tự P07-02 hoặc API.
+Bước tiếp khi được giao: **bước 07.02** wireframe/mockup nhóm khám phá sản phẩm và tài khoản theo core, dùng lại SCR-001/002/003/008/009/010 và Design System, đủ viewport/states, nguồn asset và Screen Specification/exact AC mapping có căn cứ. Phần ngoài core vẫn hoãn nếu chưa có quyết định chọn. Tiếp DOC-SPEC-108/SCR-045 khi có nội dung thật; chưa tự bước 07.02 hoặc API.

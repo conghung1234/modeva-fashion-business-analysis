@@ -1,10 +1,10 @@
-# Review P04-06 — Stories vận hành và backlog web core
+# Review bước 04.06 — Stories vận hành và backlog web core
 
 | Thuộc tính | Giá trị |
 |---|---|
 | Control ID | CTRL-REVIEW-021 |
 | Ngày / trạng thái | 2026-12-20 / đủ đầu ra và review nội bộ; mô phỏng/Draft-Proposed |
-| Phạm vi |20 stories vận hành mới, Product/Sprint Backlog core; chưa P04-07/code hoặc sprint cam kết |
+| Phạm vi |20 stories vận hành mới, Product/Sprint Backlog core; chưa bước 04.07/code hoặc sprint cam kết |
 
 ## Đầu ra
 
@@ -43,4 +43,4 @@ Không tạo thêm UML/BPMN, test suite tài liệu hoặc chạy lại editor/X
 
 Đã kiểm/push từng nhóm và đối chiếu main: A [933f240](https://github.com/conghung1234/modeva-fashion-business-analysis/commit/933f240d78070cedd4b52b5a27552ebcb90bdec2), B [ea0a500](https://github.com/conghung1234/modeva-fashion-business-analysis/commit/ea0a500a8ce9a371689c6f975449598860cab5c8), C [8af8545](https://github.com/conghung1234/modeva-fashion-business-analysis/commit/8af85458a051a53469928798148d1725edb165b9), D [90ae377](https://github.com/conghung1234/modeva-fashion-business-analysis/commit/90ae377387999be738af72fcc338b5330f810320). E review/README/tracking sau kiểm, mã tra Git log/remote tránh self-reference; không force/rewrite.
 
-DEC-076 mở đúng phần,077 chốt kết quả. Dừng sau P04-06. P04-07 khi được giao chốt rules/decision/state/validation/RTM theo core để chuẩn bị thiết kế, chưa thực hiện hoặc code ở lượt này.
+DEC-076 mở đúng phần,077 chốt kết quả. Dừng sau bước 04.06. bước 04.07 khi được giao chốt rules/decision/state/validation/RTM theo core để chuẩn bị thiết kế, chưa thực hiện hoặc code ở lượt này.

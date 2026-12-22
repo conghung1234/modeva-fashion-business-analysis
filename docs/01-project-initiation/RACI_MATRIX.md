@@ -4,7 +4,7 @@
 |---|---|
 | Document ID | DOC-INIT-010 |
 | Version / ngày | 0.3 / 2026-12-19 |
-| Phần | P01-02 |
+| Phần | bước 01.02 |
 | Trạng thái | Phân công đề xuất trong mô phỏng; không phải bằng chứng công việc đã thực hiện hoặc được nghiệm thu |
 | Revision | 0.1: trách nhiệm vận hành, trách nhiệm dự án và kiểm soát kiêm nhiệm; 0.2: điều chỉnh phạm vi công bố, giữ bản nguồn riêng; 0.3: khôi phục đầy đủ theo chỉ dẫn mới nhất |
 

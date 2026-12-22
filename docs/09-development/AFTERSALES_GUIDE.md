@@ -1,11 +1,11 @@
-# Hướng dẫn P09-16 — Trả hàng/hoàn tiền có nguồn
+# Hướng dẫn bước 09.16 — Trả hàng/hoàn tiền có nguồn
 
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-SPEC-202 |
 | Trạng thái | Lõi mô phỏng đã kiểm/CI; chưa production |
 
-Đọc [ADR201](ADR-016-SOURCED-RETURNS-REFUNDS.md), [hợp đồng triển khai](IMPLEMENTATION_CONTRACT.md) và guide P09-01…15. Không reset/seed dữ liệu hiện có để tạo demo.
+Đọc [ADR201](ADR-016-SOURCED-RETURNS-REFUNDS.md), [hợp đồng triển khai](IMPLEMENTATION_CONTRACT.md) và guide bước 09.01…15. Không reset/seed dữ liệu hiện có để tạo demo.
 
 ## Cài đặt additive
 
@@ -43,7 +43,7 @@ pnpm aftersales:source --kind qualification --file <verified-reinspection.json>
 
 ## Đề nghị, duyệt và thực hiện hoàn
 
-API070 chỉ tạo requestoperation từ case, chưa P; Sales/Manager lập proposal API088 dựa API112, đúng payment/case/amount. Paid cancellation dùng P15 cancellation root source và returnCaseId=null. Approver Manager C khác maker personKey, approve chưa reserve. Execute recheck live budget, current participants/decision/entitlement rồi giữ P trước adapter lookup. Nếu chưa có source, giữ unknown/P và original intent, không tạo lần hoàn mới.
+API070 chỉ tạo requestoperation từ case, chưa P; Sales/Manager lập proposal API088 dựa API112, đúng payment/case/amount. Paid cancellation dùng bước 15 cancellation root source và returnCaseId=null. Approver Manager C khác maker personKey, approve chưa reserve. Execute recheck live budget, current participants/decision/entitlement rồi giữ P trước adapter lookup. Nếu chưa có source, giữ unknown/P và original intent, không tạo lần hoàn mới.
 
 Nguồn hoàn độc lập chỉ đăng ký khi có original executed intent/P:
 
@@ -79,8 +79,8 @@ Hint chỉ machine codes/IDs/enum/qty/decimal amount/source refs, không free te
 
 ## Kết quả chốt
 
-Full `pnpm verify:aftersales` CI Ubuntu/Chromium Passed **59 unit / 264 Mongo / 154 browser**, lint/typecheck/build/peers/auditprod; 292 source hashes / 89 runtime screenshots. [Receipt](evidence/p09-16/validation.json), [exact app57d77ae CI success](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/50981892005), [CI receipt](evidence/p09-16/ci.json), [review055](../project-control/REVIEW_P09_16.md). `pnpm verify:aftersales-evidence` kiểm freshness riêng.154 browser =142 prior +12 P16;264 Mongo gồm26 P16.
+Full `pnpm verify:aftersales` CI Ubuntu/Chromium Passed **59 unit / 264 Mongo / 154 browser**, lint/typecheck/build/peers/auditprod; 292 source hashes / 89 runtime screenshots. [Receipt](evidence/p09-16/validation.json), [exact app57d77ae CI success](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/50981892005), [CI receipt](evidence/p09-16/ci.json), [review055](../project-control/REVIEW_P09_16.md). `pnpm verify:aftersales-evidence` kiểm freshness riêng.154 browser =142 prior +12 bước 16;264 Mongo gồm26 bước 16.
 
-Local59 unit/lint/typecheck/build,262 full Mongo trước2 counterexamples bổ sung,26 P16 targeted Passed/116 skipped và12 P16 browser bản cuối Passed. Những lượt đầu có schema missing occurredAt, fixture race amount giả định sai, build cycle và selector/aria-label đã được sửa, không gọi các lượt lỗi Passed. Full CI cuối không skipped/flaky/retries. Policy/adapter local cài additive, không grants/order/source/tiền/tồn/quota reset, credential không in; restart app nhận env, delegation/login riêng theo phần trên. Test namespaces owned generated/teardown, orphan check sạch.
+Local59 unit/lint/typecheck/build,262 full Mongo trước2 counterexamples bổ sung,26 bước 16 targeted Passed/116 skipped và12 bước 16 browser bản cuối Passed. Những lượt đầu có schema missing occurredAt, fixture race amount giả định sai, build cycle và selector/aria-label đã được sửa, không gọi các lượt lỗi Passed. Full CI cuối không skipped/flaky/retries. Policy/adapter local cài additive, không grants/order/source/tiền/tồn/quota reset, credential không in; restart app nhận env, delegation/login riêng theo phần trên. Test namespaces owned generated/teardown, orphan check sạch.
 
-Backend5a9a1ca/UI-runner57d77ae kiểm/push riêng; commit chốt docs/receipts không đổi application source. Giữ prompts/design/reference/evidence P09-01…15. Chưa full exchange/general amendments/reversal, report10metrics, production/full UAT/load/restore/deploy. Next DOC-SPEC-203 / DEC-147 / CTRL-REVIEW-056; P09-17 mới là đề xuất sau instruction/contract review, chưa làm.
+Backend5a9a1ca/UI-runner57d77ae kiểm/push riêng; commit chốt docs/receipts không đổi application source. Giữ prompts/design/reference/evidence bước 09.01…15. Chưa full exchange/general amendments/reversal, report10metrics, production/full UAT/load/restore/deploy. Next DOC-SPEC-203 / DEC-147 / CTRL-REVIEW-056; bước 09.17 mới là đề xuất sau instruction/contract review, chưa làm.

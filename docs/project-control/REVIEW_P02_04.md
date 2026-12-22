@@ -1,16 +1,16 @@
-# Rà soát P02-04 — Khảo sát, quan sát và workshop
+# Rà soát bước 02.04 — Khảo sát, quan sát và workshop
 
 | Thuộc tính | Giá trị |
 |---|---|
 | Review ID | CTRL-REVIEW-007 |
 | Version / ngày soạn | 0.1 / 2026-12-19 |
-| Phạm vi | Sáu đầu ra P02-04, nguồn bổ sung, trạng thái và điểm tiếp tục |
+| Phạm vi | Sáu đầu ra bước 02.04, nguồn bổ sung, trạng thái và điểm tiếp tục |
 | Loại | Review nội bộ cùng người soạn có AI hỗ trợ; Python kiểm cấu trúc/số học |
-| Trạng thái | Đủ đầu ra/review nội bộ P02-04; chưa catalogue P02-05, chưa đóng Phase 2 |
+| Trạng thái | Đủ đầu ra/review nội bộ bước 02.04; chưa catalogue bước 02.05, chưa đóng Phase 2 |
 
 ## Đầu vào, phạm vi và đầu ra
 
-Đã đọc prompt P02-04 cùng phần Phase 2 trích dẫn, trạng thái root, sáu transcript, CFX/candidate/OQ và giới hạn Phase 1. Git đầu phiên sạch, HEAD local/remote cùng `42adc780d8a9c4e35acde3f232b8b165eba7322a`. Quyền hiện hành là công bố đầy đủ theo prompt và commit/push từng nhóm đã kiểm tra; không phục hồi giới hạn công bố đã bị thay thế.
+Đã đọc prompt bước 02.04 cùng phần Phase 2 trích dẫn, trạng thái root, sáu transcript, CFX/candidate/OQ và giới hạn Phase 1. Git đầu phiên sạch, HEAD local/remote cùng `42adc780d8a9c4e35acde3f232b8b165eba7322a`. Quyền hiện hành là công bố đầy đủ theo prompt và commit/push từng nhóm đã kiểm tra; không phục hồi giới hạn công bố đã bị thay thế.
 
 | Đầu ra yêu cầu | Nội dung có thật | Giới hạn |
 |---|---|---|
@@ -46,23 +46,23 @@ Các kiểm đếm coverage, OQ, CSV độc lập và số học được chạy
 
 | Loại đầu ra theo prompt gốc | Hiện vật / phần | Trạng thái |
 |---|---|---|
-| 1. Elicitation Plan | [Plan](../02-requirement-elicitation/ELICITATION_PLAN.md), P02-01 và tracking bổ sung | Đã soạn/review nội bộ |
-| 2. Interview Questions | [Question bank](../02-requirement-elicitation/INTERVIEW_QUESTIONS.md), P02-01 | 12 câu chính × 6 vai trò, mô phỏng |
-| 3. Interview Transcripts | INT-001…006 liên kết trong Plan, P02-02/03 | 6 bản/72 cặp hỏi–đáp mô phỏng |
-| 4. Meeting Minutes | MTG-001…003 liên kết trong Plan, P02-02/03 | 3 biên bản; cập nhật action ghi sau tách riêng |
-| 5. Customer Survey Questionnaire | Questionnaire P02-04 ở bảng trên | Đã soạn |
-| 6. Simulated Survey Results | CSV + Results + JSON P02-04 | Đã tạo/tính/kiểm, không là thị trường thật |
-| 7. Observation Notes | 7 OBS P02-04 | Đã soạn mô phỏng |
-| 8. Workshop Notes | 3 WKS P02-04 | Đã soạn mô phỏng |
-| 9. Requirements Catalogue | P02-05 | **Chưa thực hiện**; 21 CND không thay catalogue |
-| 10. Pain Point Analysis | 9 PP P02-04 | Đã soạn, gắn PB/BO/nguồn |
-| 11. Conflict Resolution | [5 CFX](../02-requirement-elicitation/REQUIREMENT_CONFLICT_RESOLUTION.md), P02-03 | Phương án/khuyến nghị Proposed, không tự thành BRL |
-| 12. Open Questions Log | [20 OQ](../02-requirement-elicitation/OPEN_QUESTIONS_LOG.md), P02-02…04 | Còn 7 partial/13 Open, không giả đã đóng |
+| 1. Elicitation Plan | [Plan](../02-requirement-elicitation/ELICITATION_PLAN.md), bước 02.01 và tracking bổ sung | Đã soạn/review nội bộ |
+| 2. Interview Questions | [Question bank](../02-requirement-elicitation/INTERVIEW_QUESTIONS.md), bước 02.01 | 12 câu chính × 6 vai trò, mô phỏng |
+| 3. Interview Transcripts | INT-001…006 liên kết trong Plan, bước 02.02/03 | 6 bản/72 cặp hỏi–đáp mô phỏng |
+| 4. Meeting Minutes | MTG-001…003 liên kết trong Plan, bước 02.02/03 | 3 biên bản; cập nhật action ghi sau tách riêng |
+| 5. Customer Survey Questionnaire | Questionnaire bước 02.04 ở bảng trên | Đã soạn |
+| 6. Simulated Survey Results | CSV + Results + JSON bước 02.04 | Đã tạo/tính/kiểm, không là thị trường thật |
+| 7. Observation Notes | 7 OBS bước 02.04 | Đã soạn mô phỏng |
+| 8. Workshop Notes | 3 WKS bước 02.04 | Đã soạn mô phỏng |
+| 9. Requirements Catalogue | bước 02.05 | **Chưa thực hiện**; 21 CND không thay catalogue |
+| 10. Pain Point Analysis | 9 PP bước 02.04 | Đã soạn, gắn PB/BO/nguồn |
+| 11. Conflict Resolution | [5 CFX](../02-requirement-elicitation/REQUIREMENT_CONFLICT_RESOLUTION.md), bước 02.03 | Phương án/khuyến nghị Proposed, không tự thành BRL |
+| 12. Open Questions Log | [20 OQ](../02-requirement-elicitation/OPEN_QUESTIONS_LOG.md), bước 02.02…04 | Còn 7 partial/13 Open, không giả đã đóng |
 
-Đã có 11/12 loại hồ sơ, còn catalogue/phân loại/MoSCoW P02-05. Đây là coverage tài liệu, không phải % hoàn thành effort hoặc xác nhận vận hành. Các phần phỏng vấn/câu hỏi vẫn giữ đầy đủ theo chỉ dẫn công bố hiện hành.
+Đã có 11/12 loại hồ sơ, còn catalogue/phân loại/MoSCoW bước 02.05. Đây là coverage tài liệu, không phải % hoàn thành effort hoặc xác nhận vận hành. Các phần phỏng vấn/câu hỏi vẫn giữ đầy đủ theo chỉ dẫn công bố hiện hành.
 
 ## Kết luận và điểm tiếp tục
 
-P02-04 đủ đầu ra và review nội bộ, không có blocker tài liệu để **đề xuất** P02-05 khi người dùng giao. Chưa có dữ liệu đo/đối chứng thật, TTL, quyền/hạn mức, eligibility ưu đãi/đổi trả và nguồn ảnh/size vẫn phải refine. Không đổi 28 ASM, 9 BO, quy mô nhân sự, gate Phase 8 hoặc baseline thành actual.
+bước 02.04 đủ đầu ra và review nội bộ, không có blocker tài liệu để **đề xuất** bước 02.05 khi người dùng giao. Chưa có dữ liệu đo/đối chứng thật, TTL, quyền/hạn mức, eligibility ưu đãi/đổi trả và nguồn ảnh/size vẫn phải refine. Không đổi 28 ASM, 9 BO, quy mô nhân sự, gate Phase 8 hoặc baseline thành actual.
 
-Nhóm A đã push [fcc63f2](https://github.com/conghung1234/modeva-fashion-business-analysis/commit/fcc63f2c42204d91dc25e27a2cc95c87a4becf57), nhóm B đã push [0aa600c](https://github.com/conghung1234/modeva-fashion-business-analysis/commit/0aa600cf2a50a8b49a76b60fabc178e9fd8822da); từng nhóm đã đối chiếu SHA local/remote. Nhóm C gồm review/index/tiến độ, commit riêng sau kiểm tra; mã cuối tra Git log/remote sau push để tránh tự tham chiếu. Dừng ở P02-04; chưa thực hiện P02-05 hoặc code sản phẩm.
+Nhóm A đã push [fcc63f2](https://github.com/conghung1234/modeva-fashion-business-analysis/commit/fcc63f2c42204d91dc25e27a2cc95c87a4becf57), nhóm B đã push [0aa600c](https://github.com/conghung1234/modeva-fashion-business-analysis/commit/0aa600cf2a50a8b49a76b60fabc178e9fd8822da); từng nhóm đã đối chiếu SHA local/remote. Nhóm C gồm review/index/tiến độ, commit riêng sau kiểm tra; mã cuối tra Git log/remote sau push để tránh tự tham chiếu. Dừng ở bước 02.04; chưa thực hiện bước 02.05 hoặc code sản phẩm.

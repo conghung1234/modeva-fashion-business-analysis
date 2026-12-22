@@ -4,7 +4,7 @@
 |---|---|
 | Document ID | DOC-ELIC-010 |
 | Version / ngày soạn | 0.1 / 2026-12-19 |
-| Phần | P02-04 |
+| Phần | bước 02.04 |
 | Trạng thái | Tổng hợp giả thuyết nghiệp vụ từ nguồn mô phỏng, chưa xác thực thị trường/doanh nghiệp |
 | Revision | 0.1: chín pain point có nguồn, phản ví dụ, hướng xử lý và cách kiểm tiếp |
 
@@ -12,7 +12,7 @@
 
 PP là góc phân tích vấn đề, không phải Requirement ID. Mỗi PP nối [PB](../01-project-initiation/PROBLEM_STATEMENT.md), [BO](../01-project-initiation/BUSINESS_OBJECTIVES.md), candidate, OQ và nguồn cụ thể. Không tạo thêm PB/BO hoặc nhân số requirement theo số nguồn. Tần suất survey chỉ là số dòng được tạo bởi [generator/codebook](SURVEY_QUESTIONNAIRE.md); [báo cáo](SURVEY_RESULTS.md) tính trực tiếp CSV. OBS là walkthrough giấy, WKS là role-play; cùng một tác giả AI hỗ trợ, không phải ba phương pháp độc lập chứng minh cùng sự thật.
 
-**Mọi PP có độ tin cậy ngoài thực tế: chưa xác thực.** “Ảnh hưởng cao” dưới đây chỉ nghĩa nếu tình huống xảy ra sẽ tác động cam kết hàng/tiền, khách hoặc tính toàn vẹn; không phải điểm xác suất, RPN hay MoSCoW. Hướng xử lý là Proposed, cần phân loại/phân rã và lý do ưu tiên ở P02-05. Số 400 yêu cầu/tháng, 4% thiếu hàng, 8% lỗi nhập, 12 phút và 6 giờ báo cáo vẫn là assumption Phase 1, không được thay bằng tỷ lệ khảo sát tổng hợp.
+**Mọi PP có độ tin cậy ngoài thực tế: chưa xác thực.** “Ảnh hưởng cao” dưới đây chỉ nghĩa nếu tình huống xảy ra sẽ tác động cam kết hàng/tiền, khách hoặc tính toàn vẹn; không phải điểm xác suất, RPN hay MoSCoW. Hướng xử lý là Proposed, cần phân loại/phân rã và lý do ưu tiên ở bước 02.05. Số 400 yêu cầu/tháng, 4% thiếu hàng, 8% lỗi nhập, 12 phút và 6 giờ báo cáo vẫn là assumption Phase 1, không được thay bằng tỷ lệ khảo sát tổng hợp.
 
 <a id="pp-001"></a>
 ## PP-001 — Còn trên bảng nhưng không còn đúng biến thể có thể hứa
@@ -103,6 +103,6 @@ PP là góc phân tích vấn đề, không phải Requirement ID. Mỗi PP nố
 
 ## Handoff đúng phần tiếp theo
 
-Chuyển chín PP và 21 CND cùng nguồn/giới hạn sang P02-05 để phân loại và đánh giá ưu tiên theo BO, nghĩa vụ, rủi ro, phụ thuộc và công sức. Không loại PP-005/009 vì không có phiếu survey, không xếp SIZE_INFO tự động cao hơn tính toàn vẹn kho/tiền chỉ vì nhiều lựa chọn hơn. Survey không xác nhận baseline, không là nghiệm thu hoặc kiểm thử sản phẩm.
+Chuyển chín PP và 21 CND cùng nguồn/giới hạn sang bước 02.05 để phân loại và đánh giá ưu tiên theo BO, nghĩa vụ, rủi ro, phụ thuộc và công sức. Không loại PP-005/009 vì không có phiếu survey, không xếp SIZE_INFO tự động cao hơn tính toàn vẹn kho/tiền chỉ vì nhiều lựa chọn hơn. Survey không xác nhận baseline, không là nghiệm thu hoặc kiểm thử sản phẩm.
 
-Giữ 20 OQ: 7 Partially clarified — Proposed, 13 Open, 0 Closed. Sáu WSD Proposed không là sign-off; requirement catalogue/BR/FR/MoSCoW chưa làm ở P02-04. Build/test/UAT/pilot sản phẩm **Not Run**.
+Giữ 20 OQ: 7 Partially clarified — Proposed, 13 Open, 0 Closed. Sáu WSD Proposed không là sign-off; requirement catalogue/BR/FR/MoSCoW chưa làm ở bước 02.04. Build/test/UAT/pilot sản phẩm **Not Run**.

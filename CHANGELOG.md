@@ -1,59 +1,59 @@
 # MODEVA — Changelog
 
-## P09-16 — 2026-12-22
+## bước 09.16 — 2026-12-22
 
 - Sourced return claims, physical receipts/inspection, separate Manager eligibility, T09/T10/T11 and original-line commercial reductions.
 - Independent maker/checker refund proposals and live C−Rf−P/entitlement/source-request budgets; durable original intent, separate trusted receipts/postings and unknown/no-effect/alias recovery.
 - Role-specific API/SSR data and durable UI recovery across state changes. Full CI **59 unit / 264 Mongo / 154 browser**, 292 source hashes / 89 runtime screenshots; [CI57d77ae success](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/50981892005), [guide202](docs/09-development/AFTERSALES_GUIDE.md)/[review055](docs/project-control/REVIEW_P09_16.md).
 
-## P09-15 — 2026-12-22
+## bước 09.15 — 2026-12-22
 
 - Scoped cancellation request, independent current custody and stop-source receipts, separately delegated assessment and atomic T06/T07/T08 with R-only release.
 - Known paid money remains a separate liability; uncertain sources/ACK/physical handoff block forced cancellation. Separate Manager unpaid coupon restoration runs once.
 - Durable request/assessment/quota UI, scoped queue, response-loss recovery and full prior regression: **59 unit / 238 Mongo / 142 browser**, 270 source hashes / 79 runtime screenshots; [CI bbd3dfb success](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/50959621765), [guide200](docs/09-development/CANCELLATION_GUIDE.md)/[review054](docs/project-control/REVIEW_P09_15.md).
 
-## P09-14 — 2026-12-22
+## bước 09.14 — 2026-12-22
 
 - First-sourced Delivered recognition, immutable original revision/time and separately observed history, optional policy activation and per-order source-checked backfill.
 - Guarded T05 completion with current authority, consent/delivery/money/work evidence; COD and after-completion delivery claims preserve source history.
 - Scoped staff readiness/owner timeline and durable UI recovery. Full CI **59 unit / 218 Mongo / 132 browser**, 256 source hashes / 72 runtime screenshots, exact codeb36b284 success; [guide198](docs/09-development/COMPLETION_GUIDE.md)/[review053](docs/project-control/REVIEW_P09_14.md).
 
-## P09-13 — 2026-12-22
+## bước 09.13 — 2026-12-22
 
 - Consent-bound COD obligation, explicitly delegated scoped evidence/reconciliation and independent statement adapter; collection/gross, fee and shop net remain distinct.
 - Economic dedup, null/source completion, partial/late liabilities, current proofs, scoped asOf/cursor and durable browser recovery; owner payment progress preserves delivery history.
 - Full CI **59 unit / 200 Mongo / 123 browser**, 245 source hashes / 65 runtime screenshots, exact code4c3b397 success. [Guide196](docs/09-development/COD_GUIDE.md)/[review052](docs/project-control/REVIEW_P09_13.md); pending production/financial completion scopes remain explicit.
 
-## P09-12 — 2026-12-22
+## bước 09.12 — 2026-12-22
 
 - Scoped case queue, strict evidence-bound investigations and role/identity-bound delegated conclusions; immutable claims/source/history, public conclusion only.
 - Source drift blocks stale conclusions; material source reopens latest case with prior conclusion retained; source-linked case audit.
 - Durable replay/reload/no-storage dispatch, private/public projections, responsive UI. 56 unit / 182 Mongo / 114 browser, 230 source hashes / 59 runtime screenshots, exact-code CI 5858ba1 success.
 - [Guide194](docs/09-development/DISPUTE_WORK_GUIDE.md), [review051](docs/project-control/REVIEW_P09_12.md); future financial/deployment scopes remain pending.
 
-## P09-11 — 2026-12-22
+## bước 09.11 — 2026-12-22
 
 - Trusted carrier source mode105, T04 source/physical issue/time guards, duplicate/effect dedup, late/unknown/failure handling.
 - Own dispute request/read and Sales assigned view; source/customer claims remain separate; durable UI recovery and responsive source timeline.
 - 54 unit / 169 Mongo / 106 browser, 218 source hashes / 54 runtime screenshots; lint/typecheck/build/peers/audit and exact-code CI 4914b4b Passed. [Guide192](docs/09-development/DELIVERY_SOURCE_GUIDE.md), [review050](docs/project-control/REVIEW_P09_11.md).
 
-## P09-10 và cải tiến tham khảo — 2026-12-21
+## bước 09.10 và cải tiến tham khảo — 2026-12-21
 
 - SRS generated reading/verification map, implementation contract, reference audit, portfolio case study và AI review protocol/AGENTS; giữ phần đã đủ, không đổi Mongo/schema/IDs.
 - Scoped packing + independent simulated physical receipts; Warehouse minimum projection; explicit Manager delegation; T03/T12 atomic Q/R issue-once, no COD/recognition.
 - Durable pack/physical recovery; source uncertainty increments target version; regression 52 unit / 157 Mongo / 98 browser, 208 source hashes / 50 runtime screenshots, exact CI 4a7fc4e success.
 - [Guide186](docs/09-development/FULFILLMENT_GUIDE.md), [review049](docs/project-control/REVIEW_P09_10.md); unfinished scopes remain explicit.
 
-Lịch sử chi tiết các phần trước được giữ trong Git, PROGRESS.md và các review tương ứng. File này bắt đầu ghi từ P09-03; không dựng lại ngày phát hành hoặc kết quả chưa kiểm chứng.
+Lịch sử chi tiết các phần trước được giữ trong Git, PROGRESS.md và các review tương ứng. File này bắt đầu ghi từ bước 09.03; không dựng lại ngày phát hành hoặc kết quả chưa kiểm chứng.
 
-## P09-09 — 2026-12-21
+## bước 09.09 — 2026-12-21
 
 - Scoped queue/current receiver, atomic request/order handoff, explicit identity-bound Manager delegation; creator/history/next work preserved.
 - T01/T02 recheck consent/revision/R/ledger/coupon/payment source/posting and current scope; no duplicate capture/reservation/physical issue, no automatic release.
 - UI review/recovery/reload/storage failures and responsive layouts; 50unit/146Mongo/90browser, 197hashes/46ảnh Passed, CI code B2bcd05f success run50820530064. C only documentation/evidence.
 - Six new route-method pairs/72non-health+2health within scope; multi-mode/fullUAT/fulfillment/deploy remain incomplete.
 
-## P09-08 — 2026-12-21
+## bước 09.08 — 2026-12-21
 
 - Durable online mock payment intent trước dispatch, current owner/grants/order version/due/revision/reservation và strict request không client amount/paid/source authority.
 - Server-only bearer/audience/fixture; source receipt riêng posting, transport/economic dedup, unknown/late/extra capture cần đối soát; mất no-effect/posting proof giữ unknown/null, không thu mới.
@@ -61,7 +61,7 @@ Lịch sử chi tiết các phần trước được giữ trong Git, PROGRESS.m
 - Passed48unit/122Mongo/78browser, lint/typecheck/build/peers/auditprod,183hashes/40ảnh; A a39971f/B679a8af/C29cb050 đã kiểm/push riêng. CI code C success run50810705124, receipt đúng SHA; D README/tracking/bàn giao.
 - Tổng66non-health+2health theo scope; staff/COD/POS/refund/fullUAT/deploy chưa triển khai. Giữ các snapshots trước.
 
-## P09-07 — 2026-12-21
+## bước 09.07 — 2026-12-21
 
 - Atomic web checkout: current owner/grants/quote/consent/catalogue/policy/stock/quota; request→Pending order/revision/holds/journal/coupon/cart close/quote consume/registry/audit cùng transaction/fence.
 - Same key replay/unknown recovery, no double order bằng key/quote mới cùng cart; last-SKU/last-coupon race, multi-SKU/audit rollback toàn lô.
@@ -70,7 +70,7 @@ Lịch sử chi tiết các phần trước được giữ trong Git, PROGRESS.m
 - Bộ kiểm cuối Passed46unit/101Mongo/64browser +lint/typecheck/build/peers/auditprod,169hashes/34ảnh; A4504046/B0ba0760 đã kiểm/push riêng. CI code B success trên Ubuntu/Chromium (run50802990498), receipt xác minh đúng SHA; nhóm C chốt README/tracking/bàn giao.
 - Thêm3business route-method pairs/tổng63+2health; chưa xử lý tiền/staff workflows/POS/cancel/return/refund/report/UAT/load/restore/deploy.
 
-## P09-06 — 2026-12-21
+## bước 09.06 — 2026-12-21
 
 - Giỏ Guest/Customer đúng owner, cookie Guest24h kiểm DB expiry, không login merge;20SKU/qty1…99, replace/xóa và một coupon đề nghị.
 - Quote5phút immutable từ catalogue/known A/policy version; delivery25k/pickup0, integer half-up/cap/clamp/largest remainder; explicit coupon outcomes và quota/identity/effectivity guards.
@@ -78,7 +78,7 @@ Lịch sử chi tiết các phần trước được giữ trong Git, PROGRESS.m
 - UI /gio-hang và thêm SKU tại detail theo MODEVA;44unit/81Mongo/50browser +lint/typecheck/build/peers/auditprod Passed;154hashes/29ảnh riêng, giữ snapshots cũ. A bfde6ab/B fdef53f đã kiểm/push riêng; CI code B success trên Ubuntu/Chromium (run50795901327), receipt xác minh đúng SHA; nhóm C chốt README/tracking/bàn giao.
 - Thêm6business route-method pairs, tổng60+2health; API062 chỉ cart, chưa checkout/reserve/order/payment/POS/promotion management/UAT/load/restore/deploy.
 
-## P09-05 — 2026-12-21
+## bước 09.05 — 2026-12-21
 
 - Kiểm kê nhiều SKU có server book/version/time snapshot, ghi số đếm bất biến và submit không đổi kho.
 - Đề nghị đúng delta; Manager khác requester/counter theo personKey/evidence duyệt, người được giao áp. Quyền/identity/authority hiện hành kiểm lại cả retry.
@@ -87,7 +87,7 @@ Lịch sử chi tiết các phần trước được giữ trong Git, PROGRESS.m
 - UI /van-hanh/kiem-ke theo MODEVA, actual Warehouse→Manager→Warehouse và responsive320–1440;40unit/64Mongo/38browser Passed,138hashes/26ảnh. A0ad3539/Ba669297 đã kiểm và push riêng; CI code B success trên Ubuntu/Chromium (run50791755890), receipt xác minh đúng SHA; nhóm C chốt README/tracking/bàn giao.
 - Thêm5business route-method pairs, tổng54+2health; giữ snapshots cũ. Chưa unknown opening reconciliation/reject-cancel/return_receipt/giỏ/đơn/tiền/POS/report/fullUAT/load/restore/deploy.
 
-## P09-03 — 2026-12-21
+## bước 09.03 — 2026-12-21
 
 - Catalogue/category/SKU, ảnh core/bảng size, công bố/retire và đề xuất Kho theo server authority.
 - Public search/filter/sort/keyset, chi tiết/chọn SKU, availability unknown khi thiếu nguồn.
@@ -98,7 +98,7 @@ Lịch sử chi tiết các phần trước được giữ trong Git, PROGRESS.m
 - Sửa giữ selection ngoài trang đầu và loại trùng khi tải thêm (0b81482); kiểm lại toàn bộ và CI Ubuntu/Chromium success.
 
 
-## P09-04 — 2026-12-21
+## bước 09.04 — 2026-12-21
 
 - Đọc tồn theo quyền, Sales assigned availability, sổ biến động, phiếu nhập nhiều dòng/đợt và kiểm nhận/kiểm lại H→Q.
 - Registry/journal/projection/document/audit atomic; source ceiling, no duplicate physical receipt, rollback lô và race nhận phần cuối.
@@ -108,4 +108,4 @@ Lịch sử chi tiết các phần trước được giữ trong Git, PROGRESS.m
 
 - Chuẩn hóa stock mutation/recovery thành OperationView theo contract, hydrate chứng từ qua resultId/GET hiện hành; bản sửa8a2c913 kiểm lại toàn bộ37/48/30 và push riêng.
 
-- Chốt CI bản sửa8a2c913: run50752217601 success trên Ubuntu/Chromium; lưu receipt thực, hoàn tất README/tiến độ/review và prompt tiếp tục P09-05 đề xuất.
+- Chốt CI bản sửa8a2c913: run50752217601 success trên Ubuntu/Chromium; lưu receipt thực, hoàn tất README/tiến độ/review và prompt tiếp tục bước 09.05 đề xuất.

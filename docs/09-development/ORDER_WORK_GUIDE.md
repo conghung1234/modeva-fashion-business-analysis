@@ -3,14 +3,14 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-SPEC-184 |
-| Phần | P09-09 / MÔ PHỎNG |
+| Phần | bước 09.09 / MÔ PHỎNG |
 | Basis | [ADR183](ADR-009-ORDER-WORKFLOW.md), SIM-COM04/05; API074/076/078/080/081/106 và work064/lookup062 |
 
-Phần này tiếp nối checkout web và online mock. Hàng đợi chỉ web requests converted có đơn P09-07; chưa intake social/POS, physical fulfillment, cancel/return/refund/report. Giữ schema/stack/Design System. Thu mock, Confirmed và Processing là các mốc riêng; tiếp nhận soạn không xuất kho/giao hàng hoặc ghi nhận doanh thu.
+Phần này tiếp nối checkout web và online mock. Hàng đợi chỉ web requests converted có đơn bước 09.07; chưa intake social/POS, physical fulfillment, cancel/return/refund/report. Giữ schema/stack/Design System. Thu mock, Confirmed và Processing là các mốc riêng; tiếp nhận soạn không xuất kho/giao hàng hoặc ghi nhận doanh thu.
 
 ## Setup local và quyền
 
-Trên setup P09-08 đang có Mongo replica set, chạy `pnpm orders:bootstrap`. Lệnh chỉ cài policy commerce.order-work additive/no-reset, không tạo đơn/tồn/grants. Manager đọc domain; Sales đọc phần việc hiện được giao. Admin, Warehouse, Customer/Guest không vào work/money view này. Customer/Guest tiếp tục đọc own order bằng đúng session/order proof.
+Trên setup bước 09.08 đang có Mongo replica set, chạy `pnpm orders:bootstrap`. Lệnh chỉ cài policy commerce.order-work additive/no-reset, không tạo đơn/tồn/grants. Manager đọc domain; Sales đọc phần việc hiện được giao. Admin, Warehouse, Customer/Guest không vào work/money view này. Customer/Guest tiếp tục đọc own order bằng đúng session/order proof.
 
 Manager cần delegation mô phỏng riêng cho request.update_assigned và order.confirm_process. CLI chỉ dùng local demo với target verified active Manager, version hiện hành, key và lý do rõ; không phải phê duyệt doanh nghiệp hoặc Admin tự xử lý nghiệp vụ:
 
@@ -48,10 +48,10 @@ Strict Origin/intent/JSON/query, version/idempotency/store fence/audit. 200 comm
 
 ## Kiểm và giới hạn
 
-`pnpm verify:orders` chạy unit/Mongo/build và tất cả browser suites trước cộng order-work, peers/auditprod; `pnpm verify:orders-evidence` kiểm freshness source/ảnh. Bằng chứng mới ở evidence/p09-09, giữ P09-01…08 và ảnh thiết kế. Unit50 và Mongo146 đã Passed ở backend A; số đếm/bằng chứng/CI cuối ghi sau tích hợp UI. Test fixtures chỉ trong DBtest generated có ownership, không reset demo.
+`pnpm verify:orders` chạy unit/Mongo/build và tất cả browser suites trước cộng order-work, peers/auditprod; `pnpm verify:orders-evidence` kiểm freshness source/ảnh. Bằng chứng mới ở evidence/p09-09, giữ bước 09.01…08 và ảnh thiết kế. Unit50 và Mongo146 đã Passed ở backend A; số đếm/bằng chứng/CI cuối ghi sau tích hợp UI. Test fixtures chỉ trong DBtest generated có ownership, không reset demo.
 
-Thêm6route-method pairs, tổng72non-health+2health trong scope; các API đa mode vẫn partial, không đóng112API/120AC/full UAT. Ngoài phạm vi: social/POS conversion, physical pack/handoff/ship/delivery/complete, cancel/return/refund/COD settlement/report, load/restore/deploy và các phase sau. Chỉ tiếp P09-10 khi người dùng giao và rà phụ thuộc; chưa có prompt con gốc đầy đủ.
+Thêm6route-method pairs, tổng72non-health+2health trong scope; các API đa mode vẫn partial, không đóng112API/120AC/full UAT. Ngoài phạm vi: social/POS conversion, physical pack/handoff/ship/delivery/complete, cancel/return/refund/COD settlement/report, load/restore/deploy và các phase sau. Chỉ tiếp bước 09.10 khi người dùng giao và rà phụ thuộc; chưa có prompt con gốc đầy đủ.
 
 Nhóm B chốt local verify:orders Passed50unit/146Mongo/90browser, lint/typecheck/build/peers/auditprod,197source hashes/46ảnh runtime. Đã rà ảnh mobile/desktop; local demo đã cài policy/delegation Manager (cần đăng nhập lại), không reset hoặc tạo kho/đơn. CI code B đã success đúng SHA; receipt và kết quả chốt được ghi bên dưới.
 
-Kết quả chốt P09-09: 50unit/146Mongo/90browser, lint/typecheck/build/peers/auditprod Passed, 197source hashes/46ảnh runtime. [CI mã cuối success](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/50820530064), [receipt SHA](evidence/p09-09/ci.json). A b1814ea/B 2bcd05f đã push riêng, C bàn giao; snapshot/limitations cũ giữ nguyên.
+Kết quả chốt bước 09.09: 50unit/146Mongo/90browser, lint/typecheck/build/peers/auditprod Passed, 197source hashes/46ảnh runtime. [CI mã cuối success](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/50820530064), [receipt SHA](evidence/p09-09/ci.json). A b1814ea/B 2bcd05f đã push riêng, C bàn giao; snapshot/limitations cũ giữ nguyên.

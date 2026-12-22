@@ -1,4 +1,4 @@
-# Rà soát P03-01 — Quy trình tổng quan và ranh giới hệ thống
+# Rà soát bước 03.01 — Quy trình tổng quan và ranh giới hệ thống
 
 | Thuộc tính | Giá trị |
 |---|---|
@@ -6,13 +6,13 @@
 | Version / ngày soạn | 0.1 / 2026-12-19 |
 | Phạm vi | 15 quy trình, RCA/GAP/BPI, persona/journey, boundary/context và quy ước BPMN |
 | Loại | Review nội bộ cùng người soạn có AI hỗ trợ, checker Python và review PNG |
-| Trạng thái | Đủ đầu ra/review nội bộ P03-01; chưa hoàn thành bộ BPMN Phase3 hoặc gate code |
+| Trạng thái | Đủ đầu ra/review nội bộ bước 03.01; chưa hoàn thành bộ BPMN Phase3 hoặc gate code |
 
 ## Đầu vào và phạm vi được giao
 
-Git đầu phiên sạch, main local/remote cùng `26b0f8b55840fafc454e731ba77b28c8a52ddd4b`. Đã đọc prompt P03-01/Phase3 gốc, trạng thái root, Scope/BO/ASM, catalogue/MoSCoW, PP/OBS/CFX và OQ. Không có AGENTS.md áp dụng được tìm thấy ở các thư mục cha/repository/đầu ra đã kiểm. Người dùng cho phép công bố đầy đủ mô phỏng và commit/push từng nhóm đã kiểm.
+Git đầu phiên sạch, main local/remote cùng `26b0f8b55840fafc454e731ba77b28c8a52ddd4b`. Đã đọc prompt bước 03.01/Phase3 gốc, trạng thái root, Scope/BO/ASM, catalogue/MoSCoW, PP/OBS/CFX và OQ. Không có AGENTS.md áp dụng được tìm thấy ở các thư mục cha/repository/đầu ra đã kiểm. Người dùng cho phép công bố đầy đủ mô phỏng và commit/push từng nhóm đã kiểm.
 
-P03-01 chỉ lập nền phân tích tổng quan và context xem được. Không mở P03-02, không tạo30 file BPMN rồi gọi đã hoàn thành phần sau, không code ứng dụng. **Mọi AS-IS/TO-BE, persona, journey và tình huống là mô phỏng học tập**, không có phỏng vấn/quan sát/giao dịch/người dùng thật hoặc sign-off.
+bước 03.01 chỉ lập nền phân tích tổng quan và context xem được. Không mở bước 03.02, không tạo30 file BPMN rồi gọi đã hoàn thành phần sau, không code ứng dụng. **Mọi AS-IS/TO-BE, persona, journey và tình huống là mô phỏng học tập**, không có phỏng vấn/quan sát/giao dịch/người dùng thật hoặc sign-off.
 
 ## Đầu ra đã có
 
@@ -55,11 +55,11 @@ Review cùng người soạn không là independent QA. Kiểm semantic thực h
 - Giỏ/xem không giữ; lượng vật lý/được bán/đã dành/đang về khác nhau. Thu/hoàn mock, event muộn/lặp và chặn giao chưa rõ phải có đường kiểm; giao không tự là thu COD.
 - FR-033…038/040/041 full scope được gắn quy trình bổ trợ phù hợp; không bỏ wishlist/review/stacking vì sau core. FR-039 notification còn conditional, không hứa gửi SMS/email thật.
 - Nhân viên ngoài hộp context vẫn trong tổ chức; kho/nhà cung cấp/social/Excel không tự thành nhiều kho hoặc API. Context/Mermaid không thay BPMN. Ký pháp tham khảo [OMG BPMN2.0.2](https://www.omg.org/spec/BPMN/2.0.2/About-BPMN/) và PDF được dẫn ở register, không suy nguồn này xác minh nghiệp vụ MODEVA.
-- Tên gợi ý PR-001…015 trong prompt BPMN ánh xạ1:1 PROC-001…015 cùng phần số. Giữ canonical PROC, không renumber; dùng file tương đương theo register, nội dung/phạm vi vẫn đủ quy trình gốc. P03-02 chỉ mở ba quy trình đầu khi được giao.
+- Tên gợi ý PR-001…015 trong prompt BPMN ánh xạ1:1 PROC-001…015 cùng phần số. Giữ canonical PROC, không renumber; dùng file tương đương theo register, nội dung/phạm vi vẫn đủ quy trình gốc. bước 03.02 chỉ mở ba quy trình đầu khi được giao.
 
-## Coverage P03-01 và phần Phase3 còn lại
+## Coverage bước 03.01 và phần Phase3 còn lại
 
-Chín nhóm nội dung Phase3 đã có ở mức tổng quan: AS-IS/TO-BE (analysis), GAP/BPI (gap), RCA (analysis), Journey, Persona, Context và System Boundary. Danh mục15/quy ước đầy đủ cho P03-01. Đây không phải hoàn thành Phase3: còn15 AS-IS+15 TO-BE BPMN2.0 XML/BPMNDI và mô tả chi tiết/preview/kiểm công cụ theo các lượt sau. Quy tắc/checklist cho phần đó không được báo như kết quả đã chạy.
+Chín nhóm nội dung Phase3 đã có ở mức tổng quan: AS-IS/TO-BE (analysis), GAP/BPI (gap), RCA (analysis), Journey, Persona, Context và System Boundary. Danh mục15/quy ước đầy đủ cho bước 03.01. Đây không phải hoàn thành Phase3: còn15 AS-IS+15 TO-BE BPMN2.0 XML/BPMNDI và mô tả chi tiết/preview/kiểm công cụ theo các lượt sau. Quy tắc/checklist cho phần đó không được báo như kết quả đã chạy.
 
 Không tự đóng24 OQ hoặc coi core fit400 giờ, policy đã duyệt, persona được nghiên cứu hoặc BO đạt. Các assumption/chi phí/KPI của Phase1 vẫn chưa xác thực; không dùng kịch bản này thay dữ liệu thật. Gate trước code vẫn ở Phase8.
 
@@ -67,4 +67,4 @@ Không tự đóng24 OQ hoặc coi core fit400 giờ, policy đã duyệt, perso
 
 Nhóm A đã push [4b5c593](https://github.com/conghung1234/modeva-fashion-business-analysis/commit/4b5c593376c737df1cec3e08f348d624ab55e5f9), nhóm B đã push [fd08bdd](https://github.com/conghung1234/modeva-fashion-business-analysis/commit/fd08bdd957a80ca4155c81c59b6f6f7fabc45d90); local/remote khớp sau từng nhóm. Nhóm C review/index/trạng thái commit riêng sau kiểm; mã cuối tra Git log/remote sau push, tránh tự tham chiếu.
 
-Đủ đầu ra/review nội bộ P03-01, không có blocker tài liệu để đề xuất P03-02 khi người dùng giao. Chưa thực hiện P03-02 hoặc lập trình ứng dụng. Không có sign-off khách hàng hoặc kết quả vận hành thật.
+Đủ đầu ra/review nội bộ bước 03.01, không có blocker tài liệu để đề xuất bước 03.02 khi người dùng giao. Chưa thực hiện bước 03.02 hoặc lập trình ứng dụng. Không có sign-off khách hàng hoặc kết quả vận hành thật.

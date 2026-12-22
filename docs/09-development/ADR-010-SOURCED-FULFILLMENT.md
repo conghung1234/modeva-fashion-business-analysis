@@ -5,11 +5,11 @@
 | Document ID | DOC-SPEC-185 |
 | Trạng thái | Mô phỏng; cập nhật theo yêu cầu người dùng 2026-12-21 |
 
-Người dùng giao P09-10 và cải tiến toàn bộ project theo4mục tiêu tham khảo. Rà theo [review188](REFERENCE_IMPROVEMENT_REVIEW.md); giữ nguồn nghiệp vụ đã rõ, áp dụng các cải tiến có bằng chứng cụ thể.
+Người dùng giao bước 09.10 và cải tiến toàn bộ project theo4mục tiêu tham khảo. Rà theo [review188](REFERENCE_IMPROVEMENT_REVIEW.md); giữ nguồn nghiệp vụ đã rõ, áp dụng các cải tiến có bằng chứng cụ thể.
 
 ## Quyết định
 
-Dùng API084 PackRequest và085 PhysicalHandoff hiện có, mở Warehouse fulfillment mode064/106, handoff lookup062. Không thêm collection/field/API/state hoặc đổi stack. Nối web orders P09-07 và T01/T02 P09-09; chưa social/POS conversion/carrier delivery/COD settlement/completion/cancel/return/refund.
+Dùng API084 PackRequest và085 PhysicalHandoff hiện có, mở Warehouse fulfillment mode064/106, handoff lookup062. Không thêm collection/field/API/state hoặc đổi stack. Nối web orders bước 09.07 và T01/T02 bước 09.09; chưa social/POS conversion/carrier delivery/COD settlement/completion/cancel/return/refund.
 
 Policy commerce.fulfillment immutable order_stage SIM-COM-1 riêng, ID90000000000000000000000b; bootstrap additive/no-reset. Sales/Warehouse W chỉ assigned:self; Manager domain read nhưng C pack/handoff cần explicit identity-bound offline delegation +code trong cùng active grant. Không union quyền giữa các grant; Admin kỹ thuật không bypass. Delegation tăng authVersion và giữ lịch sử/replay không regrant.
 

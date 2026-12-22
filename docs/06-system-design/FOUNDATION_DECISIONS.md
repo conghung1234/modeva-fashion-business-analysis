@@ -3,10 +3,10 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-SPEC-160 |
-| Phần / phiên bản | P06-05 / SIM-FND-1 |
+| Phần / phiên bản | bước 06.05 / SIM-FND-1 |
 | Trạng thái | Quyết định thiết kế mô phỏng dùng cho contract, không khách hàng phê duyệt hoặc hệ thống đã chạy |
 
-Chốt ranh giới foundation để sớm dựng web. Giữ Next.js/Node.js/MongoDB,24 collections/368fields/6role; chỉ thêm2kind registry `profile` và `stock_document` để không lạm dụngkindđơn/tiền. Không tự chuyển P06-06/gate/P09. [Nguồn chi tiết](api/foundation-decisions.json).
+Chốt ranh giới foundation để sớm dựng web. Giữ Next.js/Node.js/MongoDB,24 collections/368fields/6role; chỉ thêm2kind registry `profile` và `stock_document` để không lạm dụngkindđơn/tiền. Không tự chuyển bước 06.06/gate/bước 09. [Nguồn chi tiết](api/foundation-decisions.json).
 
 ## Các quyết định áp dụng
 
@@ -18,7 +18,7 @@ Storage: users.loginKey/authHandle/grants; customers.userId/identityState/contac
 
 ### SIM-FND-02 — Phiên đăng nhập / mật khẩu
 
-Chọn iron-session làm cookie envelope, argon2 (node-argon2) hash/verify Argon2id theo defaults thư viện; khóa phiên bản tương thích trước P09, chưa cài app. Cookie chỉ chứa opaque sessionRef, không tin role/grants client. sessions.lookupVerifier là ref bên trong cookie được thư viện bảo vệ, không raw bearer cookie; users.authHandle giữ verifier do argon2 quản lý. Server đối chiếu sessions.userId/authVersion/expiresAt/revokedAt và users.state/authVersion mỗi request; critical write còn cùng fence. Phiên tuyệt đối8h, không sliding/remember-me; logout thu đúng phiên trong DB rồi xóa cookie. Password15…128 Unicode codepoints, không trim/truncate/complexity rule, đối chiếu blocklist local có nguồn khi bootstrap. Không chọn/viết thuật toán mật mã mới.
+Chọn iron-session làm cookie envelope, argon2 (node-argon2) hash/verify Argon2id theo defaults thư viện; khóa phiên bản tương thích trước bước 09, chưa cài app. Cookie chỉ chứa opaque sessionRef, không tin role/grants client. sessions.lookupVerifier là ref bên trong cookie được thư viện bảo vệ, không raw bearer cookie; users.authHandle giữ verifier do argon2 quản lý. Server đối chiếu sessions.userId/authVersion/expiresAt/revokedAt và users.state/authVersion mỗi request; critical write còn cùng fence. Phiên tuyệt đối8h, không sliding/remember-me; logout thu đúng phiên trong DB rồi xóa cookie. Password15…128 Unicode codepoints, không trim/truncate/complexity rule, đối chiếu blocklist local có nguồn khi bootstrap. Không chọn/viết thuật toán mật mã mới.
 
 Storage: users,sessions,auditLogs,storeConfig. FR: FR-029, FR-030. Liên quan: OQ-006, OQ-018.
 
@@ -30,7 +30,7 @@ Storage: auditLogs.subjectType/subjectKey/recordedAt/correlationRef; storeConfig
 
 ### SIM-FND-04 — Proof Guest / quota identity cho phần giao dịch sau
 
-Thiết kế chốt đểP06-06 dùng: cookie iron-session Guest riêng, hạn24h tuyệt đối, claim guestContextRef do server phát tại checkout đủ điều kiện và gắn orders.guestProofRef. Chỉ tra đúng đơn thuộc context, không từ sốđơn/contact/URL; hết proof chuyển hỗ trợ staff, không tự OTP/email hoặc hồi quyền theo phone. Guest không users/sessions row giả, không account grant. Mã giới hạn theo customer yêu cầu Customer authenticated đủ identity-policy; Guest vẫn mua không mã đó. Không merge context khi login. Chưa có API Guest/checkout trong P06-05.
+Thiết kế chốt đểP06-06 dùng: cookie iron-session Guest riêng, hạn24h tuyệt đối, claim guestContextRef do server phát tại checkout đủ điều kiện và gắn orders.guestProofRef. Chỉ tra đúng đơn thuộc context, không từ sốđơn/contact/URL; hết proof chuyển hỗ trợ staff, không tự OTP/email hoặc hồi quyền theo phone. Guest không users/sessions row giả, không account grant. Mã giới hạn theo customer yêu cầu Customer authenticated đủ identity-policy; Guest vẫn mua không mã đó. Không merge context khi login. Chưa có API Guest/checkout trong bước 06.05.
 
 Storage: orders.guestProofRef,policies(identity),couponUsages. FR: FR-009, FR-018, FR-029. Liên quan: OQ-018, OQ-014, OQ-019.
 
@@ -72,7 +72,7 @@ Storage: policies/storeConfig.policyBindings; users; UTC dates. FR: FR-028, FR-0
 
 ## Nguồn kỹ thuật đã đối chiếu
 
-Nguồn dưới kiểm ngày2026-12-21. Lựa chọn thư viện là hướng thiết kế, chưa cài app hoặc xác minh deploy/binary/runtime. Khóa phiên bản và kiểm tương thích tại P09. Không tự viết cơ chế mật mã.
+Nguồn dưới kiểm ngày2026-12-21. Lựa chọn thư viện là hướng thiết kế, chưa cài app hoặc xác minh deploy/binary/runtime. Khóa phiên bản và kiểm tương thích tại bước 09. Không tự viết cơ chế mật mã.
 
 - [OpenAPI 3.1.1](https://spec.openapis.org/oas/v3.1.1.html)
 - [iron-session official README](https://github.com/vvo/iron-session)
