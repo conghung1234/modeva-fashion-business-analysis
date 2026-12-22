@@ -7,7 +7,8 @@ export async function requireReplicaSet(db: Db) {
   if (!hello.setName || !hello.isWritablePrimary) throw new Error("WRITABLE_REPLICA_SET_REQUIRED");
 }
 
-export async function migrateDatabase(client: MongoClient, db: Db, verifyOnly = false) {
+export async function migrateDatabase(client: MongoClient, db: Db, verifyOnly = false, ownershipSource?: string) {
+  if (ownershipSource && (!/^SIM-SHOWCASE:[a-f0-9]{16}$/.test(ownershipSource) || db.databaseName !== `modeva_showcase_${ownershipSource.slice(-16)}`)) throw new Error("SHOWCASE_OWNERSHIP_REQUIRED");
   await requireReplicaSet(db);
   const existing = await db.listCollections({}, { nameOnly: true }).toArray();
   const receipt = existing.some((item) => item.name === "policies")
@@ -50,7 +51,7 @@ export async function migrateDatabase(client: MongoClient, db: Db, verifyOnly = 
       authorityRef: "SIM-GATE-1 / local development schema, not business approval", assetKey: null,
     }, { session });
     await db.collection("storeConfig").insertOne({
-      ...commonDocument(storeId, "SIM-P09-01:migration-0001"), storeCode: "MODEVA_MAIN", currency: "VND",
+      ...commonDocument(storeId, ownershipSource ?? "SIM-P09-01:migration-0001"), storeCode: "MODEVA_MAIN", currency: "VND",
       policyBindings: [{ policyKey: schemaPolicyKey, policyId: schemaPolicyId }],
     }, { session });
   }, { readConcern: { level: "snapshot" }, writeConcern: { w: "majority" } }));

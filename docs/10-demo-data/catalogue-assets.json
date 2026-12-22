@@ -1,0 +1,76 @@
+{
+  "evidenceType": "simulated",
+  "tool": "built-in imagegen",
+  "layout": {
+    "columns": 4,
+    "rows": 2,
+    "cellAspect": 0.75
+  },
+  "review": "All eight atlases visually reviewed: eight complete garments per 4x2 grid, matching category and original colours. Six unused cells are retained as part of the original atlas; no artificial extra products.",
+  "images": [
+    {
+      "name": "shirts",
+      "prompt": "Product-mockup / photorealistic apparel contact sheet for MODEVA simulated fashion catalogue. One landscape 3:2 image, precisely FOUR equal columns and TWO equal rows: eight equal rectangular cells, edge-to-edge regular grid with NO gutters, NO dividers, NO labels, NO text, NO logos or brand tags visible. Each cell uses the SAME very light cool blue-gray seamless studio background, has exactly ONE garment centered completely inside its own cell, all edges, sleeves and hems visible with 8% padding. No people, bodies, hangers, accessories or extra items. Natural true garment colours, crisp realistic fabric, soft even ecommerce lighting, front view pristine flat lay. Left-to-right top row then bottom row show exactly these eight DISTINCT garments: cream relaxed long-sleeve linen shirt; sky blue classic poplin shirt; blue and white vertical striped shirt; olive green band collar shirt; sand short sleeve shirt; burgundy button-up blouse; white oversized cotton shirt; pale pink rounded-collar shirt. Strict eight-cell four-by-two layout. Preserve vivid burgundy, blue and olive hues, no grayscale filter. Output is one atlas image to display as eight independently cropped product photos.",
+      "src": "/media/demo/shirts.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "623a03d77566d99e51c97904e76064d05c6342daa78d18c51fc9747e62ee225e"
+    },
+    {
+      "name": "tees",
+      "prompt": "Product-mockup / photorealistic apparel contact sheet for MODEVA simulated fashion catalogue. One landscape 3:2 image, precisely FOUR equal columns and TWO equal rows: eight equal rectangular cells, edge-to-edge regular grid with NO gutters, NO dividers, NO labels, NO text, NO logos or brand tags visible. Each cell uses the SAME very light cool blue-gray seamless studio background, has exactly ONE garment centered completely inside its own cell, all edges, sleeves and hems visible with 8% padding. No people, bodies, hangers, accessories or extra items. Natural true garment colours, crisp realistic fabric, soft even ecommerce lighting, front view pristine flat lay. Left-to-right top row then bottom row show exactly these eight DISTINCT garments: black plain crewneck t-shirt; navy plain crewneck t-shirt; burgundy relaxed t-shirt; olive pocket t-shirt; rust t-shirt; cream and navy horizontal striped t-shirt; white fitted crewneck t-shirt; lavender relaxed t-shirt. Strict eight-cell four-by-two layout. Preserve vivid burgundy, blue and olive hues, no grayscale filter. Output is one atlas image to display as eight independently cropped product photos.",
+      "src": "/media/demo/tees.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "f8c9053f6302e1d4be16377d8a43e3779dd2e8751ab26157faca6423117e7e5a"
+    },
+    {
+      "name": "knitwear",
+      "prompt": "Product-mockup / photorealistic apparel contact sheet for MODEVA simulated fashion catalogue. One landscape 3:2 image, precisely FOUR equal columns and TWO equal rows: eight equal rectangular cells, edge-to-edge regular grid with NO gutters, NO dividers, NO labels, NO text, NO logos or brand tags visible. Each cell uses the SAME very light cool blue-gray seamless studio background, has exactly ONE garment centered completely inside its own cell, all edges, sleeves and hems visible with 8% padding. No people, bodies, hangers, accessories or extra items. Natural true garment colours, crisp realistic fabric, soft even ecommerce lighting, front view pristine flat lay. Left-to-right top row then bottom row show exactly these eight DISTINCT garments: cream cable knit sweater; navy V-neck sweater; sage green knitted cardigan; burgundy ribbed sweater; chocolate knit polo; pale blue crewneck sweater; camel sleeveless knit vest; lavender short-sleeve knit top. Strict eight-cell four-by-two layout. Preserve vivid burgundy, blue and olive hues, no grayscale filter. Output is one atlas image to display as eight independently cropped product photos.",
+      "src": "/media/demo/knitwear.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "4d7020d4de0a7a60407cce66bc4652555aafa7b16ad9abe57b832f2af2682b0e"
+    },
+    {
+      "name": "outerwear",
+      "prompt": "Photorealistic product photography atlas for MODEVA fashion demo. One landscape 3:2 image with precisely FOUR equal columns and TWO equal rows, eight equal cells. No gutters, dividers, labels, text, logos, accessories, people or hangers. Same very light cool blue-gray studio background across all cells. Each cell contains exactly one complete front-view flat lay garment, centered with 8% margin so all hems and sleeves fit. True original fabric colours, soft natural studio light, crisp realistic texture. Left to right top row then bottom row: camel trench coat with belt; navy tailored blazer; olive utility jacket; burgundy cropped jacket; light gray open-front coat; black lightweight bomber jacket; cream collarless cropped jacket; chocolate single-breasted blazer. Exactly eight individual garments in strict 4x2 equal-cell layout for independent product-image cropping.",
+      "src": "/media/demo/outerwear.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "4105cd49f9469b17901a0f6603258e00571092d377aa57a6efa55278cc7bf55b"
+    },
+    {
+      "name": "trousers",
+      "prompt": "Photorealistic product photography atlas for MODEVA fashion demo. One landscape 3:2 image with precisely FOUR equal columns and TWO equal rows, eight equal cells. No gutters, dividers, labels, text, logos, accessories, people or hangers. Same very light cool blue-gray studio background across all cells. Each cell contains exactly one complete front-view flat lay garment, centered with 8% margin so all hems and sleeves fit. True original fabric colours, soft natural studio light, crisp realistic texture. Left to right top row then bottom row: black straight leg trousers; navy wide leg trousers; beige pleated trousers; olive cotton chinos; chocolate cropped trousers; light gray tailored trousers; burgundy palazzo trousers; cream relaxed linen trousers. Exactly eight individual garments in strict 4x2 equal-cell layout for independent product-image cropping.",
+      "src": "/media/demo/trousers.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "51235361189142f8b747ad2dbdd2f58f9441174ba147e10ae7d4874e81a4ab66"
+    },
+    {
+      "name": "skirts",
+      "prompt": "Photorealistic product photography atlas for MODEVA fashion demo. One landscape 3:2 image with precisely FOUR equal columns and TWO equal rows, eight equal cells. No gutters, dividers, labels, text, logos, accessories, people or hangers. Same very light cool blue-gray studio background across all cells. Each cell contains exactly one complete front-view flat lay garment, centered with 8% margin so all hems and sleeves fit. True original fabric colours, soft natural studio light, crisp realistic texture. Left to right top row then bottom row: black A-line midi skirt; navy pleated midi skirt; beige straight midi skirt; olive wrap midi skirt; burgundy long skirt; gray checked A-line skirt; chocolate satin midi skirt; cream button front midi skirt. Exactly eight individual garments in strict 4x2 equal-cell layout for independent product-image cropping.",
+      "src": "/media/demo/skirts.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "dada7ab2f89e603477b60301b8eaa0c3c116fd86124f372553adcda488d59e95"
+    },
+    {
+      "name": "dresses",
+      "prompt": "Photorealistic product photography atlas for MODEVA fashion demo. One landscape 3:2 image with precisely FOUR equal columns and TWO equal rows, eight equal cells. No gutters, dividers, labels, text, logos, accessories, people or hangers. Same very light cool blue-gray studio background across all cells. Each cell contains exactly one complete front-view flat lay garment, centered with 8% margin so all hems and sleeves fit. True original fabric colours, soft natural studio light, crisp realistic texture. Left to right top row then bottom row: navy wrap midi dress; burgundy sleeveless midi dress; sage green shirt dress; cream linen midi dress; black short sleeve midi dress; dusty rose belted dress; chocolate simple long sleeve dress; light blue A-line dress. Exactly eight individual garments in strict 4x2 equal-cell layout for independent product-image cropping.",
+      "src": "/media/demo/dresses.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "fa5b572ef5f11e706923e4e3611bdc3dd0bad4820211b1dc333e08c296b5775e"
+    },
+    {
+      "name": "denim",
+      "prompt": "Photorealistic product photography atlas for MODEVA fashion demo. One landscape 3:2 image with precisely FOUR equal columns and TWO equal rows, eight equal cells. No gutters, dividers, labels, text, logos, accessories, people or hangers. Same very light cool blue-gray studio background across all cells. Each cell contains exactly one complete front-view flat lay garment, centered with 8% margin so all hems and sleeves fit. True original denim colours and crisp denim texture, soft studio light. Left to right top row then bottom row: medium blue straight leg jeans; dark indigo wide leg jeans; black slim straight jeans; light blue relaxed jeans; gray tapered jeans; white cropped straight jeans; blue denim midi skirt; indigo denim jacket. Exactly eight garments in strict 4x2 equal-cell layout for independent product-image cropping.",
+      "src": "/media/demo/denim.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "38d29ea7447227bb4eaf4644d66d9c569ac2a598e56ba976dc69a8acef501168"
+    }
+  ]
+}

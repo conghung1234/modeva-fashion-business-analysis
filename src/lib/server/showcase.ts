@@ -3,7 +3,7 @@ import { Long } from "mongodb";
 import { getDatabase } from "../../../database/client";
 import { publicAssets } from "../assets";
 
-export type ShowcaseProduct = { id: string; name: string; description: string; priceVnd: string; sizes: string[]; image: string; panel: 0 | 1 | 2; alt: string };
+export type ShowcaseProduct = { id: string; name: string; description: string; priceVnd: string; sizes: string[]; image: string; panel: number; alt: string };
 export type Showcase = { state: "ready"; products: ShowcaseProduct[] } | { state: "unavailable"; products: [] };
 
 export async function loadShowcase(): Promise<Showcase> {
