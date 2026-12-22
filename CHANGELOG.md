@@ -1,3 +1,5 @@
+> Mới: báo cáo nguồn tại `/van-hanh/bao-cao`,10 công thức/API100/101/phân trang, producer coverage đầu kỳ và quyền Manager. 70 unit / 268 Mongo / 158 browser; [CI](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/50995334474), [guide](docs/09-development/REPORTING_GUIDE.md).
+
 > Hiện hành: MODEVA — Fashion & Everyday, nhận diện trắng/xanh theo mẫu mới. Xem [tiến độ](PROGRESS.md) và [nhận diện](docs/09-development/BRAND_REFRESH.md). Nội dung bên dưới giữ lịch sử từng bước; receipts cũ không kiểm chứng giao diện hiện tại.
 
 ## Nhận diện MODEVA mới — 22/12/2026

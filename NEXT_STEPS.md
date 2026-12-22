@@ -1,9 +1,7 @@
 # Điểm tiếp tục
 
-Đã chốt nhận diện MODEVA mới, kiểm chứng CI và công bố ảnh runtime. Giữ cơ chế nghiệp vụ đã hoàn thành đến trả hàng/hoàn tiền.
+Đã có báo cáo10 định nghĩa/công thức, quyền Manager hiện hành, query asOf, số tổng và drilldown phân trang trong giao diện MODEVA mới. CI đầy đủ và receipt tại PROGRESS; chưa đủ mọi nguồn cho số cuối của mọi chỉ số.
 
-Prompt đề xuất tiếp theo:
+Ưu tiên tiếp: chốt và cung cấp coverage lịch sử nhận diện/đổi hàng và incoming theo thời gian, rồi bổ sung test nguồn đầy đủ cho các metric đang null. Không thêm cờ complete từ client, không dùng fixture làm actual, không sửa lịch sử để làm đẹp số. POS/Sales report scope chỉ mở khi có POS producer và delegation được đặc tả.
 
-> Làm tiếp báo cáo và 10 chỉ số có nguồn: đối chiếu định nghĩa, công thức, quyền xem, thời điểm chốt và truy nguyên từng số về nguồn. Áp dụng tài liệu tham khảo phù hợp; giữ giao diện MODEVA mới, kiểm thử, kiểm tra CI, commit/push từng phần và cập nhật tài liệu.
-
-Chưa bắt đầu triển khai báo cáo. Phạm vi tiếp theo phải rà contract/API/permission và null/unknown, không lấy số giả làm kết quả kinh doanh. Các phần chưa hoàn thành khác: đổi hàng đầy đủ, amendment nhiều phiên bản, POS/social, bank/carrier thật, full UAT/load/restore/deploy.
+Các phần còn ngoài core: full exchange, amendment nhiều phiên bản, production bank/carrier/POS/social, full UAT/load/restore/deploy. Mọi bước mới cần yêu cầu tiếp theo và hợp đồng/quyền/nguồn rõ trước code.

@@ -54,3 +54,5 @@ Unit đối chiếu fixture gốc G850000/N605000/AOV260000, cohort hủy1/4/tr�
 Mongo chạy producer checkout→handoff→carrier→recognition thật trong DB test được sở hữu, kiểm tăng gross đúng459000, một source recognition, asOf cũ không thay, deny các role khác và stock read không ghi. Test phát hiện field createdAt không có trong model; adapter đã sửa dùng occurredAt chuẩn.
 
 Browser kiểm hai API/sáu role, strict query/cursor/method, cả10 mode và reflow320/390/768/1440, ảnh thật390/1440. Full CI dùng chuỗi account→stock→aftersales cùng report tests; receipts mới ở evidence/reporting, giữ bằng chứng nhận diện trước đó nguyên trạng. Xem PROGRESS cho kết quả cuối; self-review không phải QA độc lập/full UAT.
+
+Bản chốt runtime: **70 unit / 268 Mongo / 158 browser**, [CI đúng source](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/50995334474), [receipt](evidence/reporting/validation.json), [ảnh desktop](evidence/reporting/accounts/reports/report-1440.png) / [mobile](evidence/reporting/accounts/reports/report-390.png). [Review](../project-control/REVIEW_REPORTING.md).

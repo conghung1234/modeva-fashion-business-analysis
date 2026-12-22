@@ -1,3 +1,6 @@
+BÁO CÁO CÓ NGUỒN — BẢN HIỆN HÀNH
+70 unit / 268 Mongo / 158 browser Passed. Source 78509db7a7718a24b57862b6160e2106fd3d6912, CI https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/50995334474. Receipt docs/09-development/evidence/reporting/validation.json và ci.json; 302 source hashes / 91 runtime screenshots. Code commits b2eb841/639d559/917932f/78509db, cuối chỉ docs/evidence. Màn hình /van-hanh/bao-cao, API100/101;99business route-method+2health. Đọc REPORTING_GUIDE.md, REVIEW_REPORTING.md và PROGRESS/NEXT_STEPS. Return/repeat metrics còn null vì thiếu full exchange/history coverage; incoming kho null; policy phải có coverage từ đầu kỳ. Không tự grant/reset hoặc gọi fixture/KPI là actual. Original prompt bên dưới giữ nguyên.
+
 KẾT QUẢ CHỐT NHẬN DIỆN: 59 unit / 265 Mongo / 154 browser Passed; source 7a3d7163286c5d417e85c98b736510ad8004637e; CI https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/50989553093; 292 source hashes / 89 screenshot. Receipts docs/09-development/evidence/brand-refresh/validation.json và ci.json. Tiếp tục theo NEXT_STEPS.md, không dùng ảnh cũ làm chứng cứ UI mới.
 
 MODEVA — NHẬN DIỆN HIỆN HÀNH: FASHION & EVERYDAY

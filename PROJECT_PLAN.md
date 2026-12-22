@@ -1,3 +1,5 @@
+> Báo cáo có nguồn hiện hành:10 công thức, API tổng/nguồn và giao diện; coverage còn thiếu được giữ null. 70 unit / 268 Mongo / 158 browser trong [CI đúng source](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/50995334474); [guide](docs/09-development/REPORTING_GUIDE.md). Các đoạn báo cáo “chưa bắt đầu” bên dưới là lịch sử.
+
 > Nhận diện mới đã hoàn thành và kiểm chứng: 59 unit / 265 Mongo / 154 browser; [kết quả đúng source](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/50989553093), [ảnh và review](docs/09-development/BRAND_REFRESH.md). Báo cáo/10chỉ số chưa bắt đầu.
 
 > Hiện hành: MODEVA — Fashion & Everyday, nhận diện trắng/xanh theo mẫu mới. Xem [tiến độ](PROGRESS.md) và [nhận diện](docs/09-development/BRAND_REFRESH.md). Nội dung bên dưới giữ lịch sử từng bước; receipts cũ không kiểm chứng giao diện hiện tại.
@@ -12,7 +14,7 @@ Full `pnpm verify:aftersales` trên CI Ubuntu/Chromium Passed **59 unit / 264 Mo
 
 Đã áp dụng tham khảo phù hợp vào schema/reference/transaction, SRS preconditions/alternative flows, phản biện và consumer field scope; giữ phần đã đủ. Budget kiểm live C−Rf−P cùng entitlement dòng/case/source-request để chặn split bypass. Sales chỉ metadata/maker trong assignment, không C/Rf/P; Warehouse chỉ physical; owner chỉ hồ sơ mình. COD gross/phí/net giữ nguồn riêng khi refund. Original consent/recognition/history không bị viết lại. Recovery hint chỉ mã/enum/qty/amount/refs, persist trước POST; mất phản hồi sau state đổi vẫn tra original intent, storage lỗi chưa dispatch.
 
-Local đã cài policy/adapter server additive, không grants/order/source/tiền/tồn/quota reset; cần restart app để nhận env và explicit Manager delegation + đăng nhập lại.12 API methods mới trong scope:038/068…071/087…092/112, cùng các mode stock/062/066/105 mở rộng; tổng97 business route-method pairs +2 health,112 design APIs/120 AC vẫn partial. Giữ6roles/24collections/368fields/migration0001/stack/Design System/prompt/reference/design/evidence cũ.
+Local đã cài policy/adapter server additive, không grants/order/source/tiền/tồn/quota reset; cần restart app để nhận env và explicit Manager delegation + đăng nhập lại.12 API methods mới trong scope:038/068…071/087…092/112, cùng các mode stock/062/066/105 mở rộng; tổng99 business route-method pairs +2 health,112 design APIs/120 AC vẫn partial. Giữ6roles/24collections/368fields/migration0001/stack/Design System/prompt/reference/design/evidence cũ.
 
 Chưa full exchange, general commercial amendments/reversal, report10metrics, production bank/carrier/POS/social/full UAT/load/restore/deploy hoặc merchant sign-off. bước 09.17 mới đề xuất báo cáo theo nguồn/10metrics sau rà contract/phụ thuộc khi được giao; chưa thực hiện/chưa tìm thấy prompt con nguyên văn. Next IDs DOC-SPEC-203 / DEC-147 / CTRL-REVIEW-056.
 

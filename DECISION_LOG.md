@@ -1,3 +1,7 @@
+## DEC-148 — Báo cáo nguồn và coverage theo thời gian
+
+Chốt10 định nghĩa DOC-SPEC-096 cho core mô phỏng tại DOC-SPEC-204. Read-only API100/101, Manager W/current authority/shop scope; Admin/Sales C chưa provisioned không được nâng quyền. UTC/offset explicit, [start,end), observed và occurred tách biệt; nguồn phải được thiết lập từ đầu kỳ, không lùi effectiveFrom để bịa coverage. BigInt/decimal strings, grain trước join, không double-subtract refund/COD. Source type cancellation được thêm rõ vào schema/generator; metadata/PII riêng không đi trong report sources. Null/incomplete cho missing feed, historical coverage và incoming; không full exchange/POS/export hoặc business sign-off. [Review](docs/project-control/REVIEW_REPORTING.md).
+
 > Hiện hành: MODEVA — Fashion & Everyday, nhận diện trắng/xanh theo mẫu mới. Xem [tiến độ](PROGRESS.md) và [nhận diện](docs/09-development/BRAND_REFRESH.md). Nội dung bên dưới giữ lịch sử từng bước; receipts cũ không kiểm chứng giao diện hiện tại.
 
 ## DEC-147 — Áp dụng logo và giao diện người dùng chọn
