@@ -3,7 +3,7 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-SPEC-201 |
-| Trạng thái | Đang kiểm thử lõi mô phỏng; chưa production |
+| Trạng thái | Lõi mô phỏng đã kiểm/CI; chưa production |
 
 Nguồn chuẩn: OpenAPI API038/068…071/087…092/105/112/062, SIM-COM-04/08/09/10/11, permission matrix và mongo-data-model.json. Giữ6roles/24collections/368fields/migration0001/stack/Design System. Áp dụng tài liệu tham khảo vào BSON types/nullable/reference/transaction thay SQL mẫu, strict API resource versions và SRS preconditions/alternative flows/counterexamples. Không thay phần đã đủ.
 
@@ -32,3 +32,5 @@ Capture, COD collected gross/settled net/fee và refund out giữ grain riêng; 
 StoreConfig fence/snapshot/majority chung mọi critical write; source receipts/immutable movements/operations/audit trace cùng đối tượng. Same key khác canonical input409; reauthorize trước replay, original snapshot/ID trước stale version check. If-Match order/case/stockDocument/refund theo endpoint, không lấy child operation ETag thay target. Audit lỗi rollback enclosing effect; source confirmed đã commit không bị biến thành failed nếu post lỗi. Browser lưu machine intent trước POST, mất mạng/202/quyền đổi giữ cùng key/body/version; không storage thì không dispatch.
 
 Counterexamples cần kiểm: request≠received≠eligible≠refunded; wrong source/line/cumulative qty; partial/all return; H eligible; ngoài window/missing time; same person hai accounts; stale participant/assignment; two execute keys; C−Rf−P/entitlement drift; receipt-post fault; unknown/no_effect/alias; lost response/reload; Warehouse/Sales field scope; late sources và commercial history. Kết quả thực/CI và disposition sẽ chốt tại guide/review, không coi self-review là QA độc lập hay merchant acceptance.
+
+SSR private workspace cấp source finding/claim gốc chỉ cho Manager return.assess C; Sales/owner/Warehouse không nhận context xét đó. Case money panel không gửi actual C/Rf cho Sales dưới dạng PaymentOwn DTO; chỉ payment metadata, null vì field không được cấp. Recovery component vẫn mounted sau state transition, chỉ giấu controls khi không action/hint/error; không xóa hint chưa rõ để làm giao diện gọn.

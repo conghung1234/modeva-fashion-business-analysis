@@ -1,3 +1,17 @@
+MODEVA — BÀN GIAO HIỆN HÀNH P09-16 — 2026-12-22
+
+P09-16 core mô phỏng xong: return claim riêng, independent receipt/inspection good→Q/quarantine→H, Manager C eligibility riêng, T09/T10/T11 khi đầy đủ physical/source/eligible. Partial return giữ state cũ; H có thể đủ quyền hoàn lỗi. Commercial reduce theo line snapshot/cumulative budget, original recognition/revision/source không đổi; không full exchange/general reversal.
+
+Refund: API070 customer/Guest request chưa P;112 staff source metadata;088 staff maker proposal;089 Manager C khác maker personKey/evidence/authVersion;090 recheck live C−Rf−P/line-case-source-request entitlement/current participants rồi giữ P+original intent trước adapter lookup.105 audience modeva.mock-refunds/bearer server riêng, actual fixture lấy amount từ intent; receipt commit riêng trước posting. Unknown/confirmed-source-posting-unknown giữ P; no_effect có proof mới release; known posting mới P→Rf một lần.091 lookup original intent không tạo payout mới. Paid cancellation dùng P15 root với returnCaseId=null, không tạo fake physical case. COD gross/fee/net/refund giữ grain riêng.
+
+Full CI 59 unit / 264 Mongo / 154 browser Passed; 292 source hashes / 89 runtime screenshots. Exact application 57d77ae946c643dc59881a01a81d5161597ae944: https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/50981892005. Receipts docs/09-development/evidence/p09-16/validation.json và ci.json, freshness verify:aftersales-evidence. Backend5a9a1ca/UI-runner57d77ae kiểm/push riêng; final docs/evidence-only commit xem Git log. Local policy+server adapter additive no grants/order/source/tiền/tồn/quota/reset; restart app nhận env, Manager cần explicit current-version delegation+login mới. Credentials không in/track. Test namespaces owned/teardown/orphan sạch.
+
+Đọc README.vi.md/PROGRESS/NEXT_STEPS/TASKS/AGENTS, AFTERSALES_GUIDE.md, ADR-016-SOURCED-RETURNS-REFUNDS.md, REVIEW_P09_16.md, IMPLEMENTATION_CONTRACT.md và AI_REVIEW_PROTOCOL.md. Owner /don-hang/id → /tra-hang/caseId; staff /van-hanh/tra-hoan; refund /van-hanh/hoan-tien/refundId. Warehouse physical only; Sales maker metadata, C/Rf/P unavailable (không phải0/nguồn mất), Manager purpose C private claim/finding/budget. Browser machine-only hints persist trước POST và vẫn mounted sau state đổi; lost response/202 dùng cùng key/body/version, không storage thì chưa dispatch.
+
+Giữ6roles/24collections/368fields/migration0001/stack/Design System/master prompt/reference/design/evidence cũ.97business+2health,112APIs/120AC partial. Chưa full exchange/general amendments/reversal/report10metrics/production bank-carrier/POS/social/full UAT/load/restore/deploy. P09-17 mới đề xuất báo cáo theo nguồn/10metrics sau rà contract/phụ thuộc khi được giao; chưa triển khai/chưa tìm thấy prompt con nguyên văn. Next DOC-SPEC-203 / DEC-147 / CTRL-REVIEW-056. User mới nhất ưu tiên, không tạo lại handoff download đã hủy.
+
+===== LỊCH SỬ ĐẾN P09-15 =====
+
 MODEVA — BÀN GIAO HIỆN HÀNH P09-15 — 2026-12-22
 
 P09-15 core mô phỏng đã xong: API067 request W/own riêng với API086 C assessment. Positive current custody/latest source và money known mới T06/T07/T08: nhả R còn held, Q/consent/revision/captured money không đổi. Unknown/ACK/physical source/Shipping không ép Cancelled; durable stop intent trước callback API105 audience modeva.mock-cancellations/bearer server riêng. Paid giữ nghĩa vụ refund; chưa refund execution. API096 Manager C restore quota riêng chỉ known unpaid before-handoff, counter/usage/version fence, đúng một lần; Sales không restore.

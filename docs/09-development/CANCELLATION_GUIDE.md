@@ -61,3 +61,7 @@ Full `pnpm verify:cancellations` trên CI Ubuntu/Chromium Passed **59 unit / 238
 Local lint/types/59 unit/build Passed;234 Mongo full trước bổ sung4 counterexamples,20 P15 targeted Passed/96 skipped,10 browser P15 Passed trên bản cuối. Lần đầu3 assertions fixture dùng sai return/scenario/coupon đã sửa; browser selector trùng nội dung được thu hẹp đúng status, không bỏ assertion. Full CI cuối không skipped/flaky/retries. Test DB owned generated/teardown, orphan check sạch. Policy và adapter local đã cài additive; không grants/order/source/reset và credential không in. Khởi động lại app local để đọc env mới; Manager/Sales cần explicit delegation/login riêng theo phần trên.
 
 Backend ced5857/UI d21b85e/late-source bbd3dfb kiểm/push riêng; commit chốt docs/receipts không thay application source. Giữ prompts/design assets/evidence P09-01…14. Next IDs DOC-SPEC-201 / DEC-145 / CTRL-REVIEW-055. P09-16 mới đề xuất trả hàng/hoàn tiền có nguồn sau rà contract/phụ thuộc khi được giao; chưa thực hiện.
+
+## Nối tiếp P09-16
+
+Scope hiện hành/bằng chứng ở [hướng dẫn trả hàng và hoàn tiền](AFTERSALES_GUIDE.md). Physical return/eligibility/commercial reduce/cash refund có nguồn và quyền riêng; H không đồng nghĩa mất quyền hoàn, source unknown không cho lặp effect. Paid cancellation giữ nguồn P15, refund proposal không tạo case nhận hàng giả; Returned giữ recognition/COD history, cash refund không tự tăng Q hoặc hoàn quota. Các kết quả/giới hạn phía trên là historical snapshot từng phase.

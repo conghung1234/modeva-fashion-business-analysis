@@ -272,3 +272,10 @@ P09-09 A b1814ea/B 2bcd05f đã kiểm/push riêng: 50unit/146Mongo/90browser, 1
 |---|---|---|---|
 | DEC-143 | 2026-12-22 | Tách request W/own, source độc lập và assessment C, chỉ hủy trước bàn giao có positive current custody/money known; nhả R không tăng Q. | API067/086/SIM-COM-08/ADR199; actual physical/issue/unknown/ACK giữ needs_review, durable stop intent và API105 audience riêng. Known paid giữ liability, không tự refund; common transaction fence/audit rollback/lost ACK/current scope. |
 | DEC-144 | 2026-12-22 | Hoàn lượt mã là Manager C riêng, chỉ cancellation before-handoff xác định chưa thu và usage/counter còn đúng. | API096/SIM-COM-03/guide200; giữ quota khi request/cancel, Sales không restore, counter/version/quotaRevision và restoreOperationId chống trả hai lần. 59 unit / 238 Mongo / 142 browser, exact CI bbd3dfb success; chưa return/refund/production acceptance. |
+
+## Quyết định P09-16
+
+| ID | Ngày | Quyết định | Căn cứ và hệ quả |
+|---|---|---|---|
+| DEC-145 | 2026-12-22 | Request trả, physical receiving/inspection, eligibility, commercial return và cash refund giữ trigger/authority/source riêng. | SIM-COM-04/08/10, ADR201; Warehouse không eligibility/tiền, H không mất quyền hoàn; partial/all-source T09/T10/T11, original line budget/recognition/history giữ nguyên. |
+| DEC-146 | 2026-12-22 | Refund có internal maker và reviewer khác personKey, live C−Rf−P cùng entitlement/source-request cap tại execute; persist P/original intent trước adapter. | SIM-COM-09/11, guide202; source receipt và posting riêng, unknown giữ P/no-effect mới release, economic aliases không trả hai lần, Sales budget fields unavailable. 59 unit / 264 Mongo / 154 browser, exact CI57d77ae success; chưa production/full UAT/report acceptance. |

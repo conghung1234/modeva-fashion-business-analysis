@@ -1,6 +1,6 @@
 # Checklist phần hiện hành
 
-**Hiện hành: P09-15 hoàn thành hủy đơn có nguồn trong phạm vi mô phỏng.** Checklist cũ giữ trạng thái tại thời điểm bàn giao.
+**Hiện hành: P09-16 hoàn thành trả hàng/hoàn tiền có nguồn trong phạm vi mô phỏng.** Checklist cũ giữ trạng thái tại thời điểm bàn giao.
 
 ## P01-01 — Hoàn thành đầu ra và review nội bộ
 
@@ -545,3 +545,17 @@ Bản ghi review/README/trạng thái là nhóm riêng sau hai nhóm nghiệp v�
 - [x] 59 unit / 238 Mongo / 142 browser; 270 source hashes / 79 runtime screenshots; exact CI bbd3dfb success, receipts/freshness/document checks riêng.20 P15 Mongo +10 P15 browser nằm trong tổng CI, không cộng rerun.
 - [x] Backend ced5857/UI d21b85e/late-source bbd3dfb push riêng, README/tracking/guide/review/portfolio/handoff cập nhật, sources/prompts/evidence cũ giữ nguyên.
 - [ ] P09-16 trả hàng/hoàn tiền có nguồn mới là đề xuất sau rà contract/phụ thuộc khi được giao; chưa triển khai.
+
+## P09-16 — Trả hàng và hoàn tiền có nguồn
+
+- [x] Trace API038/068…071/087…092/105/112/062, SIM-COM-04/08/09/10/11 và field/purpose permission matrix.
+- [x] Case claim giữ unknown/từ chối, cumulative qty/window/physical source/condition riêng; choice không full exchange.
+- [x] Return receipts/count/inspection/tái kiểm cùng source identity; good→Q/quarantine→H/H→Q có proof, không nhập lại hoặc R effect.
+- [x] Manager C eligibility; partial state giữ nguyên, all-return T09/T10/T11 theo proof, commercial reduce snapshot/budget/semantic dedup giữ recognition gốc.
+- [x] Customer request/official staff maker/independent person-bound approval/execution riêng; C−Rf−P/entitlement/source-request budget rechecked tại nhận thực hiện.
+- [x] Original refund intent/P trước adapter lookup, independent audience/bearer/fixture, receipt trước posting, P→Rf một lần/no-effect release/unknown recovery/economic dedup.
+- [x] Role-specific API/SSR data: Sales metadata/null unavailable fields, Warehouse physical, owner own proof; privacy assertions trên data, không chỉ DOM.
+- [x] Scoped queue and durable machine hints/reload/no-storage; giữ controls mounted khi state đổi để phục hồi lost request/stock/approval/execute.
+- [x] 59 unit / 264 Mongo / 154 browser; 292 source hashes / 89 runtime screenshots; exact CI57d77ae success.26 P16 Mongo/12 P16 browser nằm trong tổng full CI, không cộng reruns/ảnh/docs checks.
+- [x] Backend5a9a1ca/UI57d77ae push riêng; README/tracking/guide/review/portfolio/handoff/receipts cập nhật, historical evidence giữ nguyên.
+- [ ] P09-17 báo cáo theo nguồn/10metrics chỉ đề xuất sau rà contract/phụ thuộc khi được giao; chưa triển khai.

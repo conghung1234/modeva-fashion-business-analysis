@@ -1,0 +1,114 @@
+{
+  "id": 50981892005,
+  "status": "completed",
+  "conclusion": "success",
+  "html_url": "https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/50981892005",
+  "head_sha": "57d77ae946c643dc59881a01a81d5161597ae944",
+  "run_started_at": "2026-12-22T05:32:38Z",
+  "updated_at": "2026-12-22T05:40:35Z",
+  "scope": "Final P09-16 application code: scoped return claims and physical receipts, independent current-source eligibility and commercial reductions/T09-T11, maker-checker refund proposals, live C-Rf-P/entitlement/source-request budgets, durable original refund execution, source/posting separation and unknown/no-effect recovery, scoped DTOs and durable browser replay, with full prior regression on Ubuntu/Chromium. Later documentation/evidence-only changes do not alter application sources.",
+  "jobs": [
+    {
+      "name": "validate",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run pnpm install --frozen-lockfile",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run cp .env.example .env.local",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run pnpm db:up",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run pnpm db:migrate",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run pnpm db:seed",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run pnpm db:verify",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run pnpm exec playwright install --with-deps chromium",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run pnpm verify:aftersales",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python3 scripts/check_documents.py",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Upload actual browser and foundation evidence",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Stop local test database",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ]
+}

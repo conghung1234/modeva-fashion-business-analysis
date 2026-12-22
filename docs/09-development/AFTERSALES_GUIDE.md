@@ -3,7 +3,7 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-SPEC-202 |
-| Trạng thái | Đang triển khai/kiểm thử mô phỏng |
+| Trạng thái | Lõi mô phỏng đã kiểm/CI; chưa production |
 
 Đọc [ADR201](ADR-016-SOURCED-RETURNS-REFUNDS.md), [hợp đồng triển khai](IMPLEMENTATION_CONTRACT.md) và guide P09-01…15. Không reset/seed dữ liệu hiện có để tạo demo.
 
@@ -69,4 +69,18 @@ Unknown giữ P; no_effect chỉ có proof độc lập mới release P. Source 
 
 ## Kiểm thử và giới hạn
 
-`pnpm check`, `pnpm test:integration`, `pnpm build`, `pnpm test:aftersales`; full regression `pnpm verify:aftersales`, freshness `pnpm verify:aftersales-evidence`. Số thực/CI và review cập nhật sau chạy. Chỉ mô phỏng nguồn/identity; chưa production bank/carrier, POS/social, full exchange/general amendments/reversal/report10metrics/full UAT/load/restore/deploy. Giữ master prompt, tài liệu tham khảo, design/evidence cũ.
+`pnpm check`, `pnpm test:integration`, `pnpm build`, `pnpm test:aftersales`; full regression `pnpm verify:aftersales`, freshness `pnpm verify:aftersales-evidence`. Số thực/CI và review chốt bên dưới. Chỉ mô phỏng nguồn/identity; chưa production bank/carrier, POS/social, full exchange/general amendments/reversal/report10metrics/full UAT/load/restore/deploy. Giữ master prompt, tài liệu tham khảo, design/evidence cũ.
+
+## Màn hình và recovery
+
+Chủ đơn mở `/don-hang/<orderId>` → chọn dòng/qty/reason/lựa chọn → `/tra-hang/<caseId>`. Staff dùng `/van-hanh/tra-hoan` và chi tiết case. Warehouse lập phiếu từ source, ghi count rồi áp inspection; Manager C xem claim/finding gốc và xét điều kiện. Người có W ghi refund request theo khoản, Sales maker mở nguồn request và lập proposal; Manager C độc lập duyệt tại `/van-hanh/hoan-tien/<refundId>`, nhận thực hiện rồi tra original intent khi có fixture. Sales không nhận C/Rf/P qua cả API/SSR; null do field unavailable không có nghĩa nguồn mất. Customer/Warehouse không nhận private assessment context.
+
+Hint chỉ machine codes/IDs/enum/qty/decimal amount/source refs, không free text/PII/bearer; persist trước POST. Network/202/401/403/404 giữ key/body/version và opaque actor binding. Sau reload, dù order hết remaining qty, receipt applied hoặc approval đã đổi, nút tra cùng action vẫn mount khi có hint. Storage/corrupt context khóa dispatch. Kết quả known mới đóng hint; stale/no-effect guard rõ yêu cầu rà lại, không tạo ý định mới để bỏ qua unknown. Áp inspection không cần eligibility, eligibility không refund, approve không reserve, execute reserve chưa refunded.
+
+## Kết quả chốt
+
+Full `pnpm verify:aftersales` CI Ubuntu/Chromium Passed **59 unit / 264 Mongo / 154 browser**, lint/typecheck/build/peers/auditprod; 292 source hashes / 89 runtime screenshots. [Receipt](evidence/p09-16/validation.json), [exact app57d77ae CI success](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/50981892005), [CI receipt](evidence/p09-16/ci.json), [review055](../project-control/REVIEW_P09_16.md). `pnpm verify:aftersales-evidence` kiểm freshness riêng.154 browser =142 prior +12 P16;264 Mongo gồm26 P16.
+
+Local59 unit/lint/typecheck/build,262 full Mongo trước2 counterexamples bổ sung,26 P16 targeted Passed/116 skipped và12 P16 browser bản cuối Passed. Những lượt đầu có schema missing occurredAt, fixture race amount giả định sai, build cycle và selector/aria-label đã được sửa, không gọi các lượt lỗi Passed. Full CI cuối không skipped/flaky/retries. Policy/adapter local cài additive, không grants/order/source/tiền/tồn/quota reset, credential không in; restart app nhận env, delegation/login riêng theo phần trên. Test namespaces owned generated/teardown, orphan check sạch.
+
+Backend5a9a1ca/UI-runner57d77ae kiểm/push riêng; commit chốt docs/receipts không đổi application source. Giữ prompts/design/reference/evidence P09-01…15. Chưa full exchange/general amendments/reversal, report10metrics, production/full UAT/load/restore/deploy. Next DOC-SPEC-203 / DEC-147 / CTRL-REVIEW-056; P09-17 mới là đề xuất sau instruction/contract review, chưa làm.

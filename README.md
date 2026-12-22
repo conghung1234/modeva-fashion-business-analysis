@@ -1,5 +1,17 @@
 # MODEVA — Fashion Commerce & Store Operations
 
+**Current implementation: P09-16, simulated core.** Return claims, sourced physical receiving/inspection, separately authorized eligibility and sourced T09/T10/T11 are implemented. Saleable goods enter Q; quarantine enters H, while damaged goods can still qualify for a refund. Commercial reductions preserve original line allocations and remain separate from cash. Customer request, internal maker, independent person-bound approval, live budget reservation P, trusted source receipt and refund posting are separate steps. Unknown or confirmed-source/posting-unknown retains P; only verified no-effect releases it, and known posting moves P→Rf once.
+
+[Setup/demo/recovery](docs/09-development/AFTERSALES_GUIDE.md) · [ADR201](docs/09-development/ADR-016-SOURCED-RETURNS-REFUNDS.md) · [Review055](docs/project-control/REVIEW_P09_16.md) · [Portfolio](docs/09-development/PORTFOLIO_CASE_STUDY.md).
+
+Full Ubuntu/Chromium CI: **59 unit / 264 Mongo / 154 browser**, lint/typecheck/build/peers/audit; [runtime receipt](docs/09-development/evidence/p09-16/validation.json), 292 source hashes / 89 runtime screenshots. [Exact application 57d77ae CI passed](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/50981892005), [CI receipt](docs/09-development/evidence/p09-16/ci.json). Backend5a9a1ca and UI/runner 57d77ae were tested/pushed separately; the final docs/evidence commit changes no application sources. Use `pnpm verify:aftersales` / `pnpm verify:aftersales-evidence`.
+
+Live C−Rf−P, original line/case entitlement and source-request budgets prevent competing/split over-refunds. Sales receive scoped maker metadata with financial budget fields unavailable; Warehouse receive physical fields only. COD gross/fee/net, original consent, recognition and history remain separate. Durable machine-only hints survive response loss after state changes; unavailable storage prevents dispatch. Local policy/adapter setup is additive with no grants, business sources or data reset; Manager delegation and a fresh sign-in are explicit.97 business route-method pairs +2 health remain partial against112 design operations/120AC. Six roles,24collections/368fields/migration0001, stack, Design System and historical sources are preserved. Full exchange, general commercial amendments/reversal, reports/10metrics, production sources/POS/social/full UAT/load/restore/deploy remain pending.
+
+![MODEVA sourced refund](docs/09-development/evidence/p09-16/refund-posted-1440.png)
+
+## Lịch sử đến P09-15 / earlier snapshot
+
 **Current implementation: P09-15, simulated core.** Cancellation requests remain separate from authorized decisions and independent custody/stop evidence. Sourced T06/T07/T08 release only held R, preserving Q, original consent/revision and captured money. ACK, uncertain money or actual physical handoff cannot force cancellation. Possible handoff retains the original stop/reconciliation intent. Coupon restoration is a separate Manager decision for a proven unpaid cancellation before handoff.
 
 [Setup/demo/recovery guide](docs/09-development/CANCELLATION_GUIDE.md) · [ADR](docs/09-development/ADR-015-SOURCED-CANCELLATION.md) · [Review](docs/project-control/REVIEW_P09_15.md) · [Portfolio](docs/09-development/PORTFOLIO_CASE_STUDY.md) · [Implementation contract](docs/09-development/IMPLEMENTATION_CONTRACT.md).

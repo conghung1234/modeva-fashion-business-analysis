@@ -1,5 +1,11 @@
 # MODEVA — Changelog
 
+## P09-16 — 2026-12-22
+
+- Sourced return claims, physical receipts/inspection, separate Manager eligibility, T09/T10/T11 and original-line commercial reductions.
+- Independent maker/checker refund proposals and live C−Rf−P/entitlement/source-request budgets; durable original intent, separate trusted receipts/postings and unknown/no-effect/alias recovery.
+- Role-specific API/SSR data and durable UI recovery across state changes. Full CI **59 unit / 264 Mongo / 154 browser**, 292 source hashes / 89 runtime screenshots; [CI57d77ae success](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/50981892005), [guide202](docs/09-development/AFTERSALES_GUIDE.md)/[review055](docs/project-control/REVIEW_P09_16.md).
+
 ## P09-15 — 2026-12-22
 
 - Scoped cancellation request, independent current custody and stop-source receipts, separately delegated assessment and atomic T06/T07/T08 with R-only release.

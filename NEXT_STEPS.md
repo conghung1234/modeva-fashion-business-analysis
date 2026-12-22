@@ -1,5 +1,19 @@
 # Điểm tiếp tục
 
+**Hiện hành: P09-16 hoàn thành phần lõi mô phỏng, chưa triển khai production.** Có yêu cầu trả theo dòng, chứng từ thực nhận/kiểm hàng, Manager xét điều kiện riêng và T09/T10/T11 theo nguồn. Hàng đạt kiểm vào Q, cách ly vào H; hàng ở H vẫn có thể đủ quyền hoàn do lỗi. Commercial reduce theo line snapshot tách cash refund. Đề nghị khách, staff maker, reviewer khác personKey, nhận thực hiện giữ P, nguồn xác nhận và ghi sổ hoàn là các bước riêng. Unknown/source-confirmed-posting-unknown giữ P; chỉ proof no-effect mới release, posting đủ mới P→Rf một lần.
+
+[Hướng dẫn P09-16](docs/09-development/AFTERSALES_GUIDE.md) · [ADR201](docs/09-development/ADR-016-SOURCED-RETURNS-REFUNDS.md) · [Review055](docs/project-control/REVIEW_P09_16.md) · [Portfolio](docs/09-development/PORTFOLIO_CASE_STUDY.md) · [Hợp đồng triển khai](docs/09-development/IMPLEMENTATION_CONTRACT.md).
+
+Full `pnpm verify:aftersales` trên CI Ubuntu/Chromium Passed **59 unit / 264 Mongo / 154 browser**, lint/typecheck/build/peers/audit production dependencies; [receipt](docs/09-development/evidence/p09-16/validation.json) có 292 source hashes / 89 runtime screenshots. [CI đúng application commit 57d77ae success](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/50981892005), [CI receipt](docs/09-development/evidence/p09-16/ci.json). `pnpm verify:aftersales-evidence` kiểm freshness riêng. Backend5a9a1ca/UI-runner 57d77ae kiểm/push từng phần; commit chốt chỉ docs/evidence.
+
+Đã áp dụng tham khảo phù hợp vào schema/reference/transaction, SRS preconditions/alternative flows, phản biện và consumer field scope; giữ phần đã đủ. Budget kiểm live C−Rf−P cùng entitlement dòng/case/source-request để chặn split bypass. Sales chỉ metadata/maker trong assignment, không C/Rf/P; Warehouse chỉ physical; owner chỉ hồ sơ mình. COD gross/phí/net giữ nguồn riêng khi refund. Original consent/recognition/history không bị viết lại. Recovery hint chỉ mã/enum/qty/amount/refs, persist trước POST; mất phản hồi sau state đổi vẫn tra original intent, storage lỗi chưa dispatch.
+
+Local đã cài policy/adapter server additive, không grants/order/source/tiền/tồn/quota reset; cần restart app để nhận env và explicit Manager delegation + đăng nhập lại.12 API methods mới trong scope:038/068…071/087…092/112, cùng các mode stock/062/066/105 mở rộng; tổng97 business route-method pairs +2 health,112 design APIs/120 AC vẫn partial. Giữ6roles/24collections/368fields/migration0001/stack/Design System/prompt/reference/design/evidence cũ.
+
+Chưa full exchange, general commercial amendments/reversal, report10metrics, production bank/carrier/POS/social/full UAT/load/restore/deploy hoặc merchant sign-off. P09-17 mới đề xuất báo cáo theo nguồn/10metrics sau rà contract/phụ thuộc khi được giao; chưa thực hiện/chưa tìm thấy prompt con nguyên văn. Next IDs DOC-SPEC-203 / DEC-147 / CTRL-REVIEW-056.
+
+## Lịch sử đến P09-15 / earlier snapshot
+
 **Hiện hành: P09-15 hoàn thành phần lõi mô phỏng, chưa triển khai production.** Đã có yêu cầu hủy riêng với quyết định C theo nguồn. T06/T07/T08 chỉ nhả R còn giữ khi nguồn lưu ký hiện hành xác nhận chưa bàn giao và tiền đã rõ; Q, consent/revision và khoản đã thu giữ nguyên. ACK, nguồn unknown hoặc actual physical handoff không đủ để ép Cancelled. Hàng có thể đã rời shop giữ ý định chặn giao/đối soát theo hồ sơ gốc. Hoàn lượt mã là hành động Manager C riêng khi đủ nguồn chưa thu.
 
 [Hướng dẫn P09-15](docs/09-development/CANCELLATION_GUIDE.md) · [Quyết định thiết kế](docs/09-development/ADR-015-SOURCED-CANCELLATION.md) · [Review và bằng chứng](docs/project-control/REVIEW_P09_15.md) · [Portfolio](docs/09-development/PORTFOLIO_CASE_STUDY.md) · [Hợp đồng triển khai](docs/09-development/IMPLEMENTATION_CONTRACT.md).

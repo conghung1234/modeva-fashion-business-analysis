@@ -110,3 +110,21 @@ flowchart LR
 ```
 
 Full CI **59 unit / 238 Mongo / 142 browser**, 270 source hashes / 79 runtime screenshots; [receipt](evidence/p09-15/validation.json), [CI bbd3dfb success](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/50959621765), [ảnh hủy mobile](evidence/p09-15/cancelled-390.png). Đây là bằng chứng kỹ thuật mô phỏng, không chỉ số kinh doanh đo thật hoặc merchant/full UAT/production acceptance. Return/refund execution/report10metrics chưa hoàn thành.
+
+## Bằng chứng P09-16 — Một yêu cầu, bốn đường kiểm soát
+
+[Trả hàng/hoàn tiền](AFTERSALES_GUIDE.md) chuyển policy thành trigger/source/current authority/transaction cụ thể. Nhận hàng, đủ quyền lợi, giảm giá trị bán và cash refund có thời điểm/authority riêng; damaged H không tự mất quyền hoàn, nhưng source unknown không phải0 hoặc refundpaid. [Review055](../project-control/REVIEW_P09_16.md) nối phản ví dụ tới actual assertions và consumer field scope, gồm một lỗi SSR data leak tiềm tàng đã được chặn bằng role-specific projection.
+
+```mermaid
+flowchart LR
+  Q["Yêu cầu trả: claim và dòng gốc"] --> P["Nguồn thực nhận/kiểm: good Q, quarantine H"]
+  P --> E["Manager C: policy/window/fault + source"]
+  E --> C["Commercial reduce + T09/T10/T11 khi đủ"]
+  E --> R["Refund request → staff maker"]
+  R --> A["Khác personKey: approve riêng"]
+  A --> B["Execute recheck C−Rf−P + entitlement; giữ P"]
+  B --> S["Trusted receipt; unknown vẫn P"]
+  S --> F["Posting đủ: P chuyển Rf một lần"]
+```
+
+Full CI **59 unit / 264 Mongo / 154 browser**, 292 source hashes / 89 runtime screenshots; [receipt](evidence/p09-16/validation.json), [CI57d77ae success](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/50981892005), [ảnh refund mobile](evidence/p09-16/refund-posted-390.png). Kết quả đo kỹ thuật mô phỏng, không business KPI/merchant pilot/full UAT/production acceptance; reports/10metrics và general commercial reversal còn ngoài scope.

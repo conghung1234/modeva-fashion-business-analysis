@@ -54,3 +54,7 @@ Counterexamples: unpaid Delivered vẫn có recognition nhưng không T05; old D
 ## Thực thi tiếp P09-15
 
 Phản biện request≠decision≠source, “không có shipment”≠positive custody, registration/ACK≠stop confirmed, paid cancel≠refund/quota restore và version root/order/promotion không thay nhau. Đọc source/money/current-work guards cùng UI hint và lịch sử sau quyết định. Named transaction/HTTP/browser assertions,3 fixture corrections và selector trùng cùng disposition ở [review054](../project-control/REVIEW_P09_15.md); actual CI/receipts giữ riêng khỏi self-review và business acceptance.
+
+## Thực thi tiếp P09-16
+
+Phản biện bốn đường độc lập: hàng, eligibility, commercial return và cash refund. Đọc actual source budget/line snapshot và participant proofs trước giả định “approved đủ tiền”. Kiểm cả API lẫn SSR payload: DOM giấu số không đủ nếu Sales vẫn nhận C/Rf. Lost-response controls cần còn mounted khi request/receipt/approval đã đổi state. [Review055](../project-control/REVIEW_P09_16.md) ghi named assertions và disposition của schema occurredAt, fixture race amount, production module cycle, aria-label, field-scope và snapshot scroll; không gọi run lỗi là Passed, không coi tự phản biện là independent QA.
