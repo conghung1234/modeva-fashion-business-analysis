@@ -57,3 +57,7 @@ API072/073 giữ claim khách và carrierClaim riêng, own proof/current capabil
 ## Ví dụ nối tiếp P09-12
 
 Investigation103 và conclusion104 dùng If-Match dispute, không order. Evidence refs phải giải được tới claim/carrier/latest investigation của đúng case; current source/context/version và conditional authority checked tại critical write. Customer claim và source không bị public conclusion ghi đè. Nguồn material mới mở lại latest case nhưng giữ kết luận trước và source-linked audit; duplicate aliases/ACK không tạo vòng đóng/mở. [ADR193](ADR-012-DISPUTE-INVESTIGATION.md)/[guide194](DISPUTE_WORK_GUIDE.md) ghi exact inputs, private SSR projection, scoped queue/replay và giới hạn no economic effects.
+
+## Ví dụ nối tiếp P09-13
+
+API097 annotation không biến input gross thành nguồn; statement độc lập phải đã có, đúng khoản/economic identity/mốc/physical proof. API098 chọn actual receipt, post collected gross memo và settled net cash-in; fee là thành phần. API111 ghi rõ asOf/recordedAt/purpose/cursor và canonical effect, không dùng projection hiện tại điền quá khứ. [ADR195](ADR-013-SOURCED-COD.md)/[guide196](COD_GUIDE.md) có pending obligation guard, strict input/transaction/error/recovery và boundaries cho COD-only modes.

@@ -1,6 +1,6 @@
 # Checklist phần hiện hành
 
-**Hiện hành: P09-12 hoàn thành điều tra/kết luận phản ánh giao hàng core local.** Checklist cũ giữ trạng thái tại thời điểm bàn giao.
+**Hiện hành: P09-13 hoàn thành thu/đối soát COD có nguồn trong phạm vi mô phỏng.** Checklist cũ giữ trạng thái tại thời điểm bàn giao.
 
 ## P01-01 — Hoàn thành đầu ra và review nội bộ
 
@@ -510,3 +510,14 @@ Bản ghi review/README/trạng thái là nhóm riêng sau hai nhóm nghiệp v�
 - [x] 56 unit / 182 Mongo / 114 browser; 230 source hashes / 59 runtime screenshots; lint/typecheck/build/peers/audit and CI exact code success.
 - [x] A f294c23/B c3a9e98/C 5858ba1 commit/push riêng, D README/tracking/guide/review/receipts chốt.
 - [ ] P09-13 COD nguồn và các phần còn lại chỉ đề xuất/chưa thực hiện.
+
+## P09-13 — Thu và đối soát COD có nguồn
+
+- [x] Trace FR012/026/028, UC023/026, AC109…111, API097/098/111; giữ schema/stack và tài liệu đã ổn.
+- [x] Pending obligation cùng consent/checkout; guard trước bàn giao chỉ chấp nhận nghĩa vụ unpaid đúng nguồn, không khoản thu/unknown.
+- [x] Explicit delegation/current assignment, independent statement/annotation, append-only receipt/posting và gross/phí/net đúng grain.
+- [x] Alias/economic dedup, partial/genuine equal effects, unknown/null bổ sung không sửa cũ, late liability/revocation/audit rollback/lost ACK.
+- [x] Scoped queue/owner DTO/asOf/cursor, durable hint/reload/no-storage dispatch và UI responsive.
+- [x] 59 unit / 200 Mongo / 123 browser, 245 source hashes / 65 runtime screenshots; exact CI4c3b397 success; tài liệu và freshness kiểm riêng.
+- [x] Backend 29fb961/UI4c3b397 push riêng; README/tracking/guide/review/handoff/receipts cập nhật.
+- [ ] P09-14 chỉ đề xuất hoàn tất/ghi nhận theo hợp đồng; chưa thực hiện.

@@ -1,5 +1,17 @@
 # MODEVA — Fashion Commerce & Store Operations
 
+**Current implementation: P09-13, simulated core.** COD now has consent-bound obligations, scoped staff work, independently sourced evidence and reconciliation. Delivery, carrier collection and shop settlement remain separate. Customer gross is a memo collection; shop cash-in is net after the fee component. Unknown amounts remain nullable, transport aliases do not duplicate effects, and distinct real effects are never deduplicated by amount. Manager/Sales actions require explicit role/identity-bound delegation; Sales remain assigned-only.
+
+[Setup/demo/recovery guide](docs/09-development/COD_GUIDE.md) · [ADR](docs/09-development/ADR-013-SOURCED-COD.md) · [Review](docs/project-control/REVIEW_P09_13.md) · [Portfolio](docs/09-development/PORTFOLIO_CASE_STUDY.md) · [Implementation contract](docs/09-development/IMPLEMENTATION_CONTRACT.md).
+
+Full Ubuntu/Chromium CI regression: **59 unit / 200 Mongo / 123 browser**, lint/typecheck/build/peers/audit. [Runtime receipt](docs/09-development/evidence/p09-13/validation.json), 245 source hashes / 65 runtime screenshots; [exact application code 4c3b397 CI passed](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/50949624552), [CI receipt](docs/09-development/evidence/p09-13/ci.json). Backend 29fb961 and UI/runner 4c3b397 were tested and pushed separately; the final docs/evidence commit changes no application sources. Use `pnpm verify:cod` and `pnpm verify:cod-evidence`.
+
+Local policy is installed without granting actions or resetting data. New delivery/COD checkouts create an unpaid obligation atomically; existing orders use the explicit per-order preparation CLI. Follow the guide to delegate and sign in again. API097/098/111 cover the COD slice; 062/066 extend lookup/own-payment modes. 81 business route-method pairs + 2 health remain partial against 112 design operations/120AC. No automatic stock, refund, order completion or recognition effects. Production bank/carrier, cash/POS, general online/refund reconciliation, report modes, cancellation/refund execution, full UAT/load/restore/deployment remain pending.
+
+![MODEVA sourced COD settlement](docs/09-development/evidence/p09-13/settled-1440.png)
+
+## Lịch sử đến P09-12 / earlier snapshot
+
 **Current implementation: P09-12, local simulated core.** Assigned staff can investigate delivery disputes; conclusions require separately delegated, role/identity-bound authority. A shared work queue and private case history preserve the original customer claim and carrier sources. Current evidence and the latest investigation are checked before conclusion. New material sources invalidate stale findings or reopen the latest case without deleting its previous public conclusion.
 
 [Demo/setup/recovery guide](docs/09-development/DISPUTE_WORK_GUIDE.md) · [ADR](docs/09-development/ADR-012-DISPUTE-INVESTIGATION.md) · [Review](docs/project-control/REVIEW_P09_12.md) · [Portfolio case study](docs/09-development/PORTFOLIO_CASE_STUDY.md) · [Implementation contract](docs/09-development/IMPLEMENTATION_CONTRACT.md).

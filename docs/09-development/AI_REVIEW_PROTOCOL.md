@@ -42,3 +42,7 @@ Counterexamples được kiểm qua runtime: staff cookie/payment bearer không 
 ## Thực thi tiếp P09-12
 
 Counterexamples: investigate W không conclude C; role union/identity drift không được nâng domain; evidence ID tùy ý không thành nguồn; stale finding không đủ kết luận; material source sau closure phải giữ lịch sử/mở lại đúng case. Source-refresh message phải giữ việc khách đang phản ánh. Named DB/HTTP/UI assertions và findings ở [review051](../project-control/REVIEW_P09_12.md); tài liệu/gate không thay kết quả runtime/CI.
+
+## Thực thi tiếp P09-13
+
+Counterexamples: obligation không paid và không làm kẹt giao; staff annotation không trusted source; gross+net không là hai khoản thu; amount bằng nhau không là cùng economic effect; unknown không0 hóa; nguồn đến muộn không hồi đơn; current projection không thay asOf history. Unit decimal validation và legacy COD guard đã phát hiện lỗi thật, sửa tại consumer với negative checks. Named DB/HTTP/UI evidence và disposition ở [review052](../project-control/REVIEW_P09_13.md); CI/receipts là runtime mô phỏng, không merchant approval hoặc full UAT.

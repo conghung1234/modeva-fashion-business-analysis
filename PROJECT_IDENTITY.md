@@ -1,5 +1,17 @@
 # MODEVA — Fashion Commerce & Store Operations
 
+**Hiện hành: P09-13 hoàn thành phần lõi mô phỏng, chưa triển khai production.** Đã có nghĩa vụ COD theo consent, hàng đợi theo phân công, ghi chứng từ độc lập và đối soát. Giữ riêng giao hàng, carrier thu gross và cửa hàng nhận net; phí là thành phần gross−phí=net. Nguồn chưa rõ giữ null; alias không thu hai lần, khoản thật khác identity không bị gộp theo amount. Sales chỉ xử lý đơn được giao; Manager/Sales cần ủy quyền COD/đối soát riêng.
+
+[Hướng dẫn P09-13](docs/09-development/COD_GUIDE.md) · [Quyết định thiết kế](docs/09-development/ADR-013-SOURCED-COD.md) · [Review và bằng chứng](docs/project-control/REVIEW_P09_13.md) · [Portfolio](docs/09-development/PORTFOLIO_CASE_STUDY.md) · [Hợp đồng triển khai](docs/09-development/IMPLEMENTATION_CONTRACT.md).
+
+`pnpm verify:cod` trên CI Ubuntu/Chromium Passed **59 unit / 200 Mongo / 123 browser**, cùng lint/typecheck/build/peers/audit production dependencies. [Receipt](docs/09-development/evidence/p09-13/validation.json) chứa 245 source hashes / 65 runtime screenshots; [CI đúng commit 4c3b397 thành công](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/50949624552), [receipt CI](docs/09-development/evidence/p09-13/ci.json). `pnpm verify:cod-evidence` kiểm độ khớp nguồn/ảnh. Backend 29fb961 và UI/runner 4c3b397 đã kiểm thử và push riêng; commit chốt chỉ tài liệu/bằng chứng.
+
+Local đã chạy `pnpm cod:bootstrap`: chỉ policy/binding, không grants/order/statement/tiền/reset. Checkout delivery/COD mới tạo pending obligation theo policy; đơn cũ chuẩn bị từng khoản bằng CLI, không GET backfill. Manager/Sales cần delegation riêng và đăng nhập lại theo hướng dẫn. API097/098/111 mới trong scope COD; 062/066 bổ sung lookup/own payment. Tổng 81 route-method nghiệp vụ + 2 health; 112 API thiết kế/120 AC vẫn chưa nghiệm thu toàn bộ. Giữ 6 vai trò, 24 collection, 368 field, migration 0001, stack và Design System.
+
+Đã áp dụng tham khảo vào contract, phân tách nguồn/ghi sổ, SRS preconditions và counterexample/portfolio evidence. Thu/đối soát COD không tự thay giao hàng, phản ánh, kho/quota, refund, Completed hoặc recognition. Chưa production bank/carrier, cash/POS, online/refund reconciliation và report modes, cancellation/refund execution, full UAT/load/restore/deploy. P09-14 chỉ đề xuất điều kiện hoàn tất/ghi nhận theo hợp đồng sau khi được giao; chưa triển khai.
+
+## Lịch sử đến P09-12 / earlier snapshot
+
 **Hiện hành: P09-12 hoàn thành phần lõi mô phỏng, chưa triển khai production.** Có hàng đợi phản ánh, hồ sơ điều tra và kết luận theo bằng chứng hiện hành. Sales điều tra đơn được phân công; Manager điều tra và Manager/Sales kết luận cần ủy quyền riêng gắn với vai trò và danh tính. Phản ánh gốc, nguồn giao hàng, ghi nhận điều tra và kết luận được lưu riêng. Nguồn mới làm mất hiệu lực ghi nhận cũ hoặc mở lại hồ sơ mới nhất, giữ lịch sử kết luận.
 
 [Hướng dẫn P09-12](docs/09-development/DISPUTE_WORK_GUIDE.md) · [Quyết định thiết kế](docs/09-development/ADR-012-DISPUTE-INVESTIGATION.md) · [Review và bằng chứng](docs/project-control/REVIEW_P09_12.md) · [Portfolio](docs/09-development/PORTFOLIO_CASE_STUDY.md) · [Hợp đồng triển khai](docs/09-development/IMPLEMENTATION_CONTRACT.md).

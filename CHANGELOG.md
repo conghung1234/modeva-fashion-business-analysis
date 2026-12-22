@@ -1,5 +1,11 @@
 # MODEVA — Changelog
 
+## P09-13 — 2026-12-22
+
+- Consent-bound COD obligation, explicitly delegated scoped evidence/reconciliation and independent statement adapter; collection/gross, fee and shop net remain distinct.
+- Economic dedup, null/source completion, partial/late liabilities, current proofs, scoped asOf/cursor and durable browser recovery; owner payment progress preserves delivery history.
+- Full CI **59 unit / 200 Mongo / 123 browser**, 245 source hashes / 65 runtime screenshots, exact code4c3b397 success. [Guide196](docs/09-development/COD_GUIDE.md)/[review052](docs/project-control/REVIEW_P09_13.md); pending production/financial completion scopes remain explicit.
+
 ## P09-12 — 2026-12-22
 
 - Scoped case queue, strict evidence-bound investigations and role/identity-bound delegated conclusions; immutable claims/source/history, public conclusion only.

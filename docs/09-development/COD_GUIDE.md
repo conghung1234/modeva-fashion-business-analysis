@@ -61,4 +61,12 @@ Hint `modeva.cod.pending.v1:{paymentId}` chỉ version/payment/binding/key/actio
 
 `asOf` dùng recordedAt của nguồn/posting, không occurredAt thay recordedAt; nguồn nhận sau cutoff không xuất hiện. Cursor khác actor/authVersion/purpose/operation/cutoff bị từ chối. Coverage incomplete/unknown không biến thành known0. Dòng alias được canonical theo economic identity; không cộng source receipt + posting hoặc collection + settlement thành hai lần cash-in.
 
-Kết quả local/CI sẽ chốt theo lượt thực chạy; tài liệu và design gate không thay runtime/QA/UAT acceptance. Chưa production bank/carrier, cash/POS, online/refund reconciliation, report modes, Completed/recognition, cancellation/refund, full UAT/load/restore/deploy. Giữ schema, prompt gốc và evidence lịch sử.
+Kết quả runtime đã chốt bên dưới; tài liệu và design gate không thay runtime/QA/UAT acceptance. Chưa production bank/carrier, cash/POS, online/refund reconciliation, report modes, Completed/recognition, cancellation/refund, full UAT/load/restore/deploy. Giữ schema, prompt gốc và evidence lịch sử.
+
+## Kết quả chốt
+
+`pnpm verify:cod` CI Ubuntu/Chromium Passed **59 unit / 200 Mongo / 123 browser**, lint/typecheck/build/peers/auditprod; 245 source hashes / 65 runtime screenshots. [Receipt](evidence/p09-13/validation.json), [CI exact code4c3b397 success](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/50949624552), [CI receipt](evidence/p09-13/ci.json). `pnpm verify:cod-evidence` Passed. Targeted local:59 unit,77-case Mongo run Passed,19 selected Passed/59 skipped sau thêm negative guard case;9 browser Passed và owner-after-payment-before-T04 check Passed. Không cộng targeted checks/screenshot/document checks vào tổng CI.
+
+Local đã cài policy không grant/reset/order/source/tiền. Test namespaces owned/teardown, orphan check sạch; evidence P09-01…12, prompt và design assets giữ nguyên. Backend 29fb961/UI4c3b397 kiểm/push riêng, commit chốt chỉ docs/evidence. Mode API066 own COD không cho chủ đơn xem private settlement/phí; API111 COD-only, chưa general report/online/refund modes.
+
+ID tiếp DOC-SPEC-197 / DEC-141 / CTRL-REVIEW-053. P09-14 chỉ đề xuất hoàn tất/ghi nhận theo nguồn và authority sau khi người dùng giao; chưa triển khai.

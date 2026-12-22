@@ -251,3 +251,10 @@ P09-09 A b1814ea/B 2bcd05f đã kiểm/push riêng: 50unit/146Mongo/90browser, 1
 |---|---|---|---|
 | DEC-137 | 2026-12-22 | Điều tra và kết luận là hai purpose; C riêng role/identity-bound, không default Admin/Manager business bypass. | ADR193/guide194; Sales assigned W, Manager investigate C, both conclude C, one complete active grant/proof, old session invalidated after explicit offline delegation. |
 | DEC-138 | 2026-12-22 | Kết luận chỉ dựa latest finding/current source và proof; nguồn material mới invalidates/reopens latest case, giữ lịch sử. | Root original claim immutable, child actions append-only, source refresh audit, no economic/order stage effects. 56 unit / 182 Mongo / 114 browser, CI 5858ba1 success; current source/evidence version checked before write and current scope before replay. |
+
+## Quyết định P09-13
+
+| ID | Ngày | Quyết định | Căn cứ và hệ quả |
+|---|---|---|---|
+| DEC-139 | 2026-12-22 | COD obligation, independent source receipt và posting là ba vai trò dữ liệu;097 không tự tạo trusted money. | ADR195/guide196; current identity/role-bound C, consent/assignment/physical proof, null vẫn unknown. Pending obligation đúng nguồn được xử lý/bàn giao; actual/unknown money không bypass. |
+| DEC-140 | 2026-12-22 | C là collected gross memo, shop cash-in là settled net, fee đã là thành phần; canonical economic identity và asOf đọc riêng. | Không gross+net hoặc net−fee lần hai; true equal effects giữ riêng, alias một effect. 59 unit / 200 Mongo / 123 browser, CI4c3b397 success; chưa production/full UAT/recognition/refund acceptance. |

@@ -1,3 +1,15 @@
+MODEVA — BÀN GIAO HIỆN HÀNH P09-13 — 2026-12-22
+
+P09-13 xong phần lõi mô phỏng: pending COD obligation theo consent, explicit Manager/Sales role/identity-bound delegation, scoped queue, independent statement adapter, API097 evidence/098 reconcile/111 asOf read. API062/066 thêm lookup/own COD. Sales assigned only, Admin/Warehouse/Customer/Guest không staff C. Giao/collected gross/shop settled net khác nhau, fee component không post/trừ lần hai; no gross+net double count. Null/unknown/partial/alias/late source giữ đúng liability và lịch sử.
+
+CI full59 unit / 200 Mongo / 123 browser Passed; 245 source hashes / 65 runtime screenshots. Exact code4c3b397c40893b88b6290e04c3480aba1d9ac7cb: https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/50949624552; receipts evidence/p09-13/validation.json và ci.json. Backend 29fb961/UI4c3b397 kiểm/push riêng; commit chốt chỉ docs/receipts, xem git log. Local policy cài không grants/reset/order/source/tiền, muốn C cần CLI delegation/current version và login lại; nguồn thật mô phỏng phải nhập riêng.
+
+Đọc README.vi.md, PROGRESS/NEXT_STEPS/TASKS/AGENTS, COD_GUIDE.md, ADR-013-SOURCED-COD.md, REVIEW_P09_13.md, IMPLEMENTATION_CONTRACT.md và AI_REVIEW_PROTOCOL.md. Runtime verify:cod/freshness verify:cod-evidence. Legacy pending-order guard giữ nguyên cho zero-payment; khi có COD obligation chỉ cho unpaid đúng consent, không actual/unknown money. API111 chỉ COD, chưa general online/refund/report modes.
+
+Giữ6roles/24collections/368fields/migration0001/stack/DS.81business+2health,112APIs/120AC partial. Không tự Completed/recognition/refund/stock/quota/claim/source edits. Chưa production carrier/bank/cash/POS/general report-reconcile/cancellation/refund/full UAT/load/restore/deploy. ID tiếp DOC-SPEC-197/DEC-141/CTRL-REVIEW-053. P09-14 chỉ đề xuất điều kiện hoàn tất/ghi nhận theo hợp đồng, chưa làm. User request mới nhất ưu tiên; giữ prompt gốc, sources/design/evidence cũ, không tạo lại file bàn giao download đã hủy.
+
+===== LỊCH SỬ ĐẾN P09-12 =====
+
 MODEVA — BÀN GIAO HIỆN HÀNH P09-12 — 2026-12-22
 
 P09-12 hoàn thành core local: case queue, investigation103/conclusion104 evidence-bound, scoped read073/work074/lookup062. Sales W assigned; Manager investigate C và Manager/Sales conclude C cần role/identity-bound explicit delegation. Giữ original claim/creator/source; private child actions append-only/public conclusion riêng. Current source/context/latest finding/proofs checked, source drift invalidates/reopens latest case, conclusion/history trước giữ nguyên và case/source audit đầy đủ. No economic/order-stage effects.

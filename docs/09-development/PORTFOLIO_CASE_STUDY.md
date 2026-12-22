@@ -65,3 +65,18 @@ Runtime hiện hành **54 unit / 169 Mongo / 106 browser**, 218 source hashes / 
 [Điều tra/kết luận phản ánh](DISPUTE_WORK_GUIDE.md) minh họa capability/purpose khác role label, evidence/context khác client flags, conclusion khác việc tự hoàn tiền hoặc sửa source. Phiên bản hồ sơ và nguồn được kiểm lại trước ghi; nguồn mới có thể mở lại case trong khi kết luận trước còn truy vết. Đây là kiểm chứng kỹ thuật trên mô phỏng, không số liệu vận hành thực.
 
 Runtime hiện hành **56 unit / 182 Mongo / 114 browser**, 230 source hashes / 59 runtime screenshots; [receipt](evidence/p09-12/validation.json), [CI exact-code 5858ba1 success](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/50943744611), [ảnh case reopened](evidence/p09-12/reopened-390.png). Giữ các giới hạn business pilot/fullUAT/production/load/restore đã nêu.
+
+## Bằng chứng P09-13 — Một khoản COD, nhiều mốc
+
+[Case COD](COD_GUIDE.md) tách nghĩa vụ, nguồn, annotation và posting để Dev không phải đoán “đã giao” có phải “đã thu” hay không. Conditional capability khác role label; gross/fee/net khác việc cộng tất cả số tiền nhìn thấy. [Review052](../project-control/REVIEW_P09_13.md) ghi counterexamples và lỗi guard/validation thực tế đã sửa, cùng giới hạn simulated/self-review.
+
+```mermaid
+flowchart LR
+  C["Nguồn carrier thu khách: gross"] --> M["C có nguồn: collected memo"]
+  S["Nguồn settlement: gross − phí = net"] --> N["Shop cash-in: net"]
+  M --> R["Đối chiếu nghĩa vụ và các mốc"]
+  N --> R
+  R --> U["Thiếu/lệch: giữ nghĩa vụ review"]
+```
+
+Runtime full CI **59 unit / 200 Mongo / 123 browser**, 245 source hashes / 65 runtime screenshots; [receipt](evidence/p09-13/validation.json), [CI4c3b397 success](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/50949624552), [ảnh đối soát](evidence/p09-13/settled-390.png). Không có số liệu merchant/kinh doanh thực; chưa production/full UAT/reporting acceptance.
