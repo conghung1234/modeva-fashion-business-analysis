@@ -64,3 +64,7 @@ Chưa separate case reassignment, carrier production, COD/recognition/reporting/
 Local đã cài policy additive, ordersCreated/grantsChanged/countersReset false; không case/source/order/stock hoặc grant demo mới. Muốn Manager/Sales kết luận phải explicit CLI delegation như trên, không lấy bootstrap làm approval. Test DB owned/teardown, snapshots P09-01…11 và design assets giữ nguyên.
 
 ID tiếp DOC-SPEC-195 / DEC-139 / CTRL-REVIEW-052. P09-13 chỉ đề xuất thu/đối soát COD có nguồn, cần rà contracts/authority trước code; chưa thực hiện.
+
+## Nối tiếp P09-14
+
+Phạm vi/kết quả P09-14 ở [hướng dẫn hoàn tất và ghi nhận](COMPLETION_GUIDE.md). Khi policy P14 được cài, first Delivered mới ghi nhận theo nguồn cùng transaction, T05 vẫn là action riêng có đủ guards. Completed giữ COD/claim/hậu mãi theo nguồn; các giới hạn và receipts P09-10…13 phía trên là snapshot của từng bước, không thay runtime hiện hành P14.

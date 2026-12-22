@@ -70,3 +70,7 @@ Kết quả runtime đã chốt bên dưới; tài liệu và design gate không
 Local đã cài policy không grant/reset/order/source/tiền. Test namespaces owned/teardown, orphan check sạch; evidence P09-01…12, prompt và design assets giữ nguyên. Backend 29fb961/UI4c3b397 kiểm/push riêng, commit chốt chỉ docs/evidence. Mode API066 own COD không cho chủ đơn xem private settlement/phí; API111 COD-only, chưa general report/online/refund modes.
 
 ID tiếp DOC-SPEC-197 / DEC-141 / CTRL-REVIEW-053. P09-14 chỉ đề xuất hoàn tất/ghi nhận theo nguồn và authority sau khi người dùng giao; chưa triển khai.
+
+## Nối tiếp P09-14
+
+Phạm vi/kết quả P09-14 ở [hướng dẫn hoàn tất và ghi nhận](COMPLETION_GUIDE.md). Khi policy P14 được cài, first Delivered mới ghi nhận theo nguồn cùng transaction, T05 vẫn là action riêng có đủ guards. Completed giữ COD/claim/hậu mãi theo nguồn; các giới hạn và receipts P09-10…13 phía trên là snapshot của từng bước, không thay runtime hiện hành P14.

@@ -53,4 +53,10 @@ Hint `modeva.completion.pending.v1:{orderId}` chỉ version/target/expected/key/
 
 Manager chưa C có thể đọc hồ sơ theo order scope nhưng không complete. Sales mất grant hoặc assignment sau render vẫn bị server từ chối. Completed không tự khóa hậu mãi, không gọi payment đã thu là nguồn recognition và không coi T05 là report acceptance.
 
-Kết quả runtime/CI sẽ chốt sau khi thực chạy; document/gate review không thay product/UAT. Giữ schema/stack/Design System/prompt/evidence cũ. Chưa multiple-revision amendment, return/refund execution,10metrics/report APIs, production sources/POS/full UAT/load/restore/deploy.
+Kết quả runtime/CI đã chốt bên dưới; document/gate review không thay product/UAT. Giữ schema/stack/Design System/prompt/evidence cũ. Chưa multiple-revision amendment, return/refund execution,10metrics/report APIs, production sources/POS/full UAT/load/restore/deploy.
+
+## Kết quả chốt
+
+`pnpm verify:completion` CI Ubuntu/Chromium Passed **59 unit / 218 Mongo / 132 browser**, lint/typecheck/build/peers/auditprod; 256 source hashes / 72 runtime screenshots. [Receipt](evidence/p09-14/validation.json), [CI exact application b36b284 success](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/50953893757), [CI receipt](evidence/p09-14/ci.json). `pnpm verify:completion-evidence` Passed. Local check59 unit/lint/types và build Passed;18 selected Mongo Passed/78 skipped,9 browser Passed, current pending-text check1 Passed. Không gọi targeted là full96/96 hoặc cộng targeted reruns/ảnh/document checks vào tổng full CI.
+
+Policy local additive không grants/reset/backfill/order/tiền/tồn. Test namespaces owned/teardown; orphan check sạch. Backend8324a46/UIb36b284 kiểm/push riêng, commit chốt docs/receipts không thay source ứng dụng. Giữ evidence P09-01…13/prompt/design assets và lịch sử định nghĩa P05. Next IDs DOC-SPEC-199 / DEC-143 / CTRL-REVIEW-054. P09-15 chỉ đề xuất hủy có nguồn sau rà hợp đồng/quyền khi được giao, chưa làm.

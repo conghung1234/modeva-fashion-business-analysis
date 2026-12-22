@@ -67,3 +67,7 @@ Chưa carrier production, COD collection/settlement, commercial recognition/repo
 Đã cài policy local và tạo credential carrier riêng trong .env.local ignored, không in/copy secret. Bootstrap ordersCreated/grantsChanged/countersReset false; không tạo source/order/stock hoặc đổi password/grants. Test DB có ownership/teardown; snapshots P09-01…10 và design assets giữ nguyên.
 
 ID tiếp DOC-SPEC-193 / DEC-137 / CTRL-REVIEW-051. Dừng ở P09-11; P09-12 chỉ đề xuất case investigation/conclusion theo contract và authority trước khi code.
+
+## Nối tiếp P09-14
+
+Phạm vi/kết quả P09-14 ở [hướng dẫn hoàn tất và ghi nhận](COMPLETION_GUIDE.md). Khi policy P14 được cài, first Delivered mới ghi nhận theo nguồn cùng transaction, T05 vẫn là action riêng có đủ guards. Completed giữ COD/claim/hậu mãi theo nguồn; các giới hạn và receipts P09-10…13 phía trên là snapshot của từng bước, không thay runtime hiện hành P14.

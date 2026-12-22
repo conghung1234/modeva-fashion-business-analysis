@@ -1,5 +1,17 @@
 # Kế hoạch thực hiện MODEVA
 
+**Hiện hành: P09-14 hoàn thành phần lõi mô phỏng, chưa triển khai production.** Đã có ghi nhận bán tại first Delivered có nguồn T04/T12, độc lập tiền, giữ thời điểm giao và phiên bản gốc. T05 hoàn tất là hành động riêng: Sales đúng assignment hoặc Manager có ủy quyền P14, tiền/đối soát đủ và không còn việc chưa rõ. Completed giữ hồ sơ ghi nhận; nguồn muộn hoặc phản ánh sau hoàn tất tiếp tục được lưu và xử lý riêng.
+
+[Hướng dẫn P09-14](docs/09-development/COMPLETION_GUIDE.md) · [Quyết định thiết kế](docs/09-development/ADR-014-SOURCED-COMPLETION.md) · [Review và bằng chứng](docs/project-control/REVIEW_P09_14.md) · [Portfolio](docs/09-development/PORTFOLIO_CASE_STUDY.md) · [Hợp đồng triển khai](docs/09-development/IMPLEMENTATION_CONTRACT.md).
+
+`pnpm verify:completion` trên CI Ubuntu/Chromium Passed **59 unit / 218 Mongo / 132 browser**, cùng lint/typecheck/build/peers/audit production dependencies. [Receipt](docs/09-development/evidence/p09-14/validation.json) có 256 source hashes / 72 runtime screenshots; [CI đúng commit b36b284 thành công](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/50953893757), [receipt CI](docs/09-development/evidence/p09-14/ci.json). `pnpm verify:completion-evidence` kiểm độ khớp nguồn/ảnh. Backend 8324a46 và UI/runner b36b284 đã kiểm và push riêng; commit chốt chỉ tài liệu/bằng chứng.
+
+Local đã chạy `pnpm completion:bootstrap`: chỉ policy/binding/audit, không grants/backfill/order/tiền/tồn/reset. Manager cần C hoàn tất riêng và đăng nhập lại; đơn Delivered cũ cần CLI rà nguồn/backfill từng đơn, GET không ghi. API082 mới trong scope;062/063/064/066/072/073 mở hành vi Completed trong shape cũ. Tổng 82 route-method nghiệp vụ + 2 health, 112 API thiết kế/120 AC vẫn chưa nghiệm thu toàn bộ. Giữ 6 vai trò, 24 collection, 368 field, migration0001, stack và Design System.
+
+Đã áp dụng tham khảo vào preconditions, nguồn/phiên bản/mốc, transaction và counterexamples tại consumer. Ghi nhận/T05 không phát sinh charge/refund/reserve/issue/quota lần nữa hoặc đóng phản ánh thay khách. Chưa commercial multi-revision amendment, hủy/trả/hoàn execution,10metrics/report APIs, production carrier/bank/POS/social/full UAT/load/restore/deploy. P09-15 chỉ đề xuất hủy đơn có nguồn sau rà hợp đồng/quyền khi được giao; chưa thực hiện.
+
+## Lịch sử đến P09-13 / earlier snapshot
+
 **Hiện hành: P09-13 hoàn thành phần lõi mô phỏng, chưa triển khai production.** Đã có nghĩa vụ COD theo consent, hàng đợi theo phân công, ghi chứng từ độc lập và đối soát. Giữ riêng giao hàng, carrier thu gross và cửa hàng nhận net; phí là thành phần gross−phí=net. Nguồn chưa rõ giữ null; alias không thu hai lần, khoản thật khác identity không bị gộp theo amount. Sales chỉ xử lý đơn được giao; Manager/Sales cần ủy quyền COD/đối soát riêng.
 
 [Hướng dẫn P09-13](docs/09-development/COD_GUIDE.md) · [Quyết định thiết kế](docs/09-development/ADR-013-SOURCED-COD.md) · [Review và bằng chứng](docs/project-control/REVIEW_P09_13.md) · [Portfolio](docs/09-development/PORTFOLIO_CASE_STUDY.md) · [Hợp đồng triển khai](docs/09-development/IMPLEMENTATION_CONTRACT.md).

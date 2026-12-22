@@ -258,3 +258,10 @@ P09-09 A b1814ea/B 2bcd05f đã kiểm/push riêng: 50unit/146Mongo/90browser, 1
 |---|---|---|---|
 | DEC-139 | 2026-12-22 | COD obligation, independent source receipt và posting là ba vai trò dữ liệu;097 không tự tạo trusted money. | ADR195/guide196; current identity/role-bound C, consent/assignment/physical proof, null vẫn unknown. Pending obligation đúng nguồn được xử lý/bàn giao; actual/unknown money không bypass. |
 | DEC-140 | 2026-12-22 | C là collected gross memo, shop cash-in là settled net, fee đã là thành phần; canonical economic identity và asOf đọc riêng. | Không gross+net hoặc net−fee lần hai; true equal effects giữ riêng, alias một effect. 59 unit / 200 Mongo / 123 browser, CI4c3b397 success; chưa production/full UAT/recognition/refund acceptance. |
+
+## Quyết định P09-14
+
+| ID | Ngày | Quyết định | Căn cứ và hệ quả |
+|---|---|---|---|
+| DEC-141 | 2026-12-22 | Recognition tại first sourced Delivered, độc lập money/T05, giữ revision/occurredAt và observed operation recordedAt. | SIM-COM-10/ADR197; T04/T12 cùng transaction, source replay/GET không backfill; CLI lịch sử từng đơn không hồi thời điểm nhập hoặc đổi snapshot. Không phải triển khai report10metrics. |
+| DEC-142 | 2026-12-22 | T05 là action riêng có current role/identity/purpose/assignment/version và nguồn tiền/work đủ, không tự theo ngày hoặc Delivered. | SIM-COM-04/API082/guide198; COD known gross/fee/net, no open disputes/returns/refunds/source work. Completed giữ hậu mãi/nguồn muộn; 59 unit / 218 Mongo / 132 browser, exact CIb36b284 success. |

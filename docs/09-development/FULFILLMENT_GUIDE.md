@@ -74,3 +74,7 @@ Chưa carrier delivery T04/COD settlement/Completed/cancel/returns/refunds/POS/s
 Local policy bootstrap đã thực hiện, ordersCreated/grantsChanged/countersReset đều false. Không tự áp Manager delegation, không tạo physical source hoặc đơn demo. Để demo dùng assignment Sales/Warehouse hiện hành hoặc delegation explicit trong guide. Nguồn/ảnh UI test là từ DB test có ownership đã teardown; không reset DB demo.
 
 ID tiếp DOC-SPEC-191/DEC-135/CTRL-REVIEW-050. Chỉ đề xuất P09-11 nguồn giao đến khách/T04 sau rà contract; dừng sau P09-10 theo yêu cầu.
+
+## Nối tiếp P09-14
+
+Phạm vi/kết quả P09-14 ở [hướng dẫn hoàn tất và ghi nhận](COMPLETION_GUIDE.md). Khi policy P14 được cài, first Delivered mới ghi nhận theo nguồn cùng transaction, T05 vẫn là action riêng có đủ guards. Completed giữ COD/claim/hậu mãi theo nguồn; các giới hạn và receipts P09-10…13 phía trên là snapshot của từng bước, không thay runtime hiện hành P14.

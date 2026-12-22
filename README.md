@@ -1,5 +1,17 @@
 # MODEVA — Fashion Commerce & Store Operations
 
+**Current implementation: P09-14, simulated core.** First sourced Delivered (T04/T12) records the original sales revision and delivery time independently of money. T05 completion is separate: current assigned Sales authority or separately delegated Manager authority, full sourced payment/COD reconciliation and no unresolved work. Later claims and sources remain visible after Completed without erasing recognition or silently reverting the order.
+
+[Setup/demo/recovery guide](docs/09-development/COMPLETION_GUIDE.md) · [ADR](docs/09-development/ADR-014-SOURCED-COMPLETION.md) · [Review](docs/project-control/REVIEW_P09_14.md) · [Portfolio](docs/09-development/PORTFOLIO_CASE_STUDY.md) · [Implementation contract](docs/09-development/IMPLEMENTATION_CONTRACT.md).
+
+Full Ubuntu/Chromium CI regression: **59 unit / 218 Mongo / 132 browser**, lint/typecheck/build/peers/audit. [Runtime receipt](docs/09-development/evidence/p09-14/validation.json), 256 source hashes / 72 runtime screenshots; [exact application code b36b284 CI passed](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/50953893757), [CI receipt](docs/09-development/evidence/p09-14/ci.json). Backend8324a46 and UI/runnerb36b284 were tested/pushed separately; the final docs/evidence commit changes no application source. Use `pnpm verify:completion` / `pnpm verify:completion-evidence`.
+
+Local policy is installed without granting actions, backfilling old orders or resetting data. Manager completion needs a separate explicit delegation and fresh sign-in. New first-delivery writes recognize atomically; older Delivered orders use explicit per-order source-checked backfill with historical occurredAt and actual recordedAt. API082 adds T05; existing lookup/order/payment/dispute modes retain their schemas.82 business route-method pairs +2 health remain partial against112 design operations/120AC. No additional charge, refund, stock issue/reservation, quota or automatic dispute closure. Multi-revision amendment, cancellation/return/refund execution,10metrics/report APIs, production sources/POS/full UAT/load/restore/deploy remain pending.
+
+![MODEVA sourced order completion](docs/09-development/evidence/p09-14/completed-1440.png)
+
+## Lịch sử đến P09-13 / earlier snapshot
+
 **Current implementation: P09-13, simulated core.** COD now has consent-bound obligations, scoped staff work, independently sourced evidence and reconciliation. Delivery, carrier collection and shop settlement remain separate. Customer gross is a memo collection; shop cash-in is net after the fee component. Unknown amounts remain nullable, transport aliases do not duplicate effects, and distinct real effects are never deduplicated by amount. Manager/Sales actions require explicit role/identity-bound delegation; Sales remain assigned-only.
 
 [Setup/demo/recovery guide](docs/09-development/COD_GUIDE.md) · [ADR](docs/09-development/ADR-013-SOURCED-COD.md) · [Review](docs/project-control/REVIEW_P09_13.md) · [Portfolio](docs/09-development/PORTFOLIO_CASE_STUDY.md) · [Implementation contract](docs/09-development/IMPLEMENTATION_CONTRACT.md).

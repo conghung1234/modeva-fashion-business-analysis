@@ -80,3 +80,18 @@ flowchart LR
 ```
 
 Runtime full CI **59 unit / 200 Mongo / 123 browser**, 245 source hashes / 65 runtime screenshots; [receipt](evidence/p09-13/validation.json), [CI4c3b397 success](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/50949624552), [ảnh đối soát](evidence/p09-13/settled-390.png). Không có số liệu merchant/kinh doanh thực; chưa production/full UAT/reporting acceptance.
+
+## Bằng chứng P09-14 — Hai mốc khác nhau
+
+[Hoàn tất/ghi nhận](COMPLETION_GUIDE.md) biến rule thành trigger, quyền, nguồn và error/recovery cụ thể. Unpaid Delivered có thể ghi nhận theo SIM-COM-10 nhưng chưa đủ T05; cash period, source delivery và observed time của recognition giữ riêng. [Review053](../project-control/REVIEW_P09_14.md) chỉ ra consumer text/version cần kiểm cùng backend guard, tránh portfolio chỉ có diagram và happy path.
+
+```mermaid
+flowchart LR
+  D["First Delivered đủ nguồn: T04/T12"] --> R["Ghi nhận bản/mốc gốc; observed time riêng"]
+  D --> G["Rà quyền, tiền, nguồn và open work"]
+  G -->|"Chưa đủ"| W["Giữ Delivered và nghĩa vụ"]
+  G -->|"Đủ + hành động có quyền"| C["Completed / T05"]
+  C --> A["Nguồn mới và hậu mãi giữ hồ sơ riêng"]
+```
+
+Full CI **59 unit / 218 Mongo / 132 browser**, 256 source hashes / 72 runtime screenshots; [receipt](evidence/p09-14/validation.json), [CIb36b284 success](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/50953893757), [ảnh hoàn tất](evidence/p09-14/completed-390.png). Đây là bằng chứng kỹ thuật mô phỏng; chưa10metrics/report API/business pilot/full UAT/production acceptance.

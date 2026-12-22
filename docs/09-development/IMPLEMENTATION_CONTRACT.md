@@ -61,3 +61,7 @@ Investigation103 và conclusion104 dùng If-Match dispute, không order. Evidenc
 ## Ví dụ nối tiếp P09-13
 
 API097 annotation không biến input gross thành nguồn; statement độc lập phải đã có, đúng khoản/economic identity/mốc/physical proof. API098 chọn actual receipt, post collected gross memo và settled net cash-in; fee là thành phần. API111 ghi rõ asOf/recordedAt/purpose/cursor và canonical effect, không dùng projection hiện tại điền quá khứ. [ADR195](ADR-013-SOURCED-COD.md)/[guide196](COD_GUIDE.md) có pending obligation guard, strict input/transaction/error/recovery và boundaries cho COD-only modes.
+
+## Ví dụ nối tiếp P09-14
+
+First sourced Delivered T04/T12 và T05 là hai trigger riêng: recognition giữ first revision/occurredAt cùng observed operation recordedAt, độc lập tiền. API082 chỉ ReasonRequest/If-Match order; current authority/assignment/source/money/work kiểm lại trước commit, không charge/issue mới hoặc đóng claim thay người có trách nhiệm. [ADR197](ADR-014-SOURCED-COMPLETION.md)/[guide198](COMPLETION_GUIDE.md) chốt explicit Manager C, historical backfill boundary, target ETag sau pickup metadata và after-completion claims. Report asOf cần observed time của operation; report endpoints chưa triển khai.

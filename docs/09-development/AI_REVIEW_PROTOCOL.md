@@ -46,3 +46,7 @@ Counterexamples: investigate W không conclude C; role union/identity drift khô
 ## Thực thi tiếp P09-13
 
 Counterexamples: obligation không paid và không làm kẹt giao; staff annotation không trusted source; gross+net không là hai khoản thu; amount bằng nhau không là cùng economic effect; unknown không0 hóa; nguồn đến muộn không hồi đơn; current projection không thay asOf history. Unit decimal validation và legacy COD guard đã phát hiện lỗi thật, sửa tại consumer với negative checks. Named DB/HTTP/UI evidence và disposition ở [review052](../project-control/REVIEW_P09_13.md); CI/receipts là runtime mô phỏng, không merchant approval hoặc full UAT.
+
+## Thực thi tiếp P09-14
+
+Counterexamples: unpaid Delivered vẫn có recognition nhưng không T05; old Delivered không tự backfill; metadata không chứng minh tiền/work đã đủ; ghi recognition không được trả pickup version cũ; nguồn sau Completed không xóa claim hoặc lịch sử. Đọc cả private readiness và owner pending/timeline: text cũ “chưa ghi nhận” phải khớp metadata đã có. Sales W identity change kiểm session epoch như supported flow; Manager C có proof identity-bound riêng. [Review053](../project-control/REVIEW_P09_14.md) nối từng assertion/receipt và disposition, không biến self-review thành independent QA/business acceptance.

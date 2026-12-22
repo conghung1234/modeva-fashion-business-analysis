@@ -1,5 +1,11 @@
 # MODEVA — Changelog
 
+## P09-14 — 2026-12-22
+
+- First-sourced Delivered recognition, immutable original revision/time and separately observed history, optional policy activation and per-order source-checked backfill.
+- Guarded T05 completion with current authority, consent/delivery/money/work evidence; COD and after-completion delivery claims preserve source history.
+- Scoped staff readiness/owner timeline and durable UI recovery. Full CI **59 unit / 218 Mongo / 132 browser**, 256 source hashes / 72 runtime screenshots, exact codeb36b284 success; [guide198](docs/09-development/COMPLETION_GUIDE.md)/[review053](docs/project-control/REVIEW_P09_14.md).
+
 ## P09-13 — 2026-12-22
 
 - Consent-bound COD obligation, explicitly delegated scoped evidence/reconciliation and independent statement adapter; collection/gross, fee and shop net remain distinct.

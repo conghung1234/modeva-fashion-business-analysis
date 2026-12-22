@@ -1,6 +1,6 @@
 # Checklist phần hiện hành
 
-**Hiện hành: P09-13 hoàn thành thu/đối soát COD có nguồn trong phạm vi mô phỏng.** Checklist cũ giữ trạng thái tại thời điểm bàn giao.
+**Hiện hành: P09-14 hoàn thành hoàn tất đơn/ghi nhận theo nguồn trong phạm vi mô phỏng.** Checklist cũ giữ trạng thái tại thời điểm bàn giao.
 
 ## P01-01 — Hoàn thành đầu ra và review nội bộ
 
@@ -521,3 +521,14 @@ Bản ghi review/README/trạng thái là nhóm riêng sau hai nhóm nghiệp v�
 - [x] 59 unit / 200 Mongo / 123 browser, 245 source hashes / 65 runtime screenshots; exact CI4c3b397 success; tài liệu và freshness kiểm riêng.
 - [x] Backend 29fb961/UI4c3b397 push riêng; README/tracking/guide/review/handoff/receipts cập nhật.
 - [ ] P09-14 chỉ đề xuất hoàn tất/ghi nhận theo hợp đồng; chưa thực hiện.
+
+## P09-14 — Hoàn tất đơn và ghi nhận theo nguồn
+
+- [x] Trace API082/FR006/014/UC015/AC073…075, SIM-COM-04/10; giữ schema/stack/IDs và tài liệu đã đủ.
+- [x] First Delivered T04/T12 recognition cùng transaction, immutable revision/source timestamp, observed recordedAt và allowlist snapshot; GET không backfill.
+- [x] T05 separate Sales assigned/Manager explicit role-identity-purpose C; exact source/consent/money/work/current version guards, atomic stage/registry/audit.
+- [x] COD continuity on Completed, source drift/claim sau hoàn tất giữ lịch sử; không lặp charge/stock/quota/refund/recognition.
+- [x] Scoped readiness/source card/owner timeline, durable hint/reload/no-storage and responsive screenshots.
+- [x] 59 unit / 218 Mongo / 132 browser; 256 source hashes / 72 runtime screenshots; CI exact code b36b284 success; document/freshness/gate checks riêng.
+- [x] Backend8324a46/UIb36b284 push riêng; README/tracking/guide/review/handoff và receipts cập nhật.
+- [ ] P09-15 chỉ đề xuất hủy đơn có nguồn sau rà hợp đồng/quyền; chưa thực hiện.
