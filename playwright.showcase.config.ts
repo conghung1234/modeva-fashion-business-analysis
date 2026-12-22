@@ -1,0 +1,5 @@
+import {randomBytes} from "node:crypto";
+import {defineConfig,devices} from "@playwright/test";
+process.env.MODEVA_SHOWCASE_TEST_DB??=`modeva_showcase_${randomBytes(8).toString("hex")}`;
+process.env.MODEVA_SHOWCASE_TEST_SECRET??=randomBytes(48).toString("hex");
+export default defineConfig({testDir:"./tests/showcase-browser",outputDir:"test-results/showcase-artifacts",workers:1,retries:0,fullyParallel:false,timeout:60000,globalSetup:"./tests/showcase-browser/setup.ts",globalTeardown:"./tests/showcase-browser/teardown.ts",reporter:[["list"],["json",{outputFile:"test-results/showcase-e2e.json"}]],use:{baseURL:"http://127.0.0.1:4600",trace:"off",screenshot:"off"},projects:[{name:"showcase-chrome",use:{...devices["Desktop Chrome"],channel:process.env.CI?undefined:"chrome"}}],webServer:{command:"pnpm start --port 4600",url:"http://127.0.0.1:4600/api/health/live",reuseExistingServer:false,timeout:60000,env:{MONGODB_DB:process.env.MODEVA_SHOWCASE_TEST_DB,SESSION_PASSWORD:process.env.MODEVA_SHOWCASE_TEST_SECRET,APP_ORIGIN:"http://127.0.0.1:4600",MODEVA_ALLOW_DEMO_SETUP:"true"}}});
