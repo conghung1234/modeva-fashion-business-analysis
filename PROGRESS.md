@@ -1,3 +1,13 @@
+# Phase13 — triển khai và bàn giao đang kiểm chứng
+
+Đã soạn đủ [20đầu ra](docs/13-deployment-handover/README.md), Docker multi-stage pinned Node/glibc, non-root/read-only, runtime-only secrets/config guards, Compose HTTPS edge và Render Blueprint. Người dùng xác nhận chưa có hosting/Atlas accounts/config, available Sites không rawTCP/nativeNode: **online Blocked, URL=null**, không đổi stack hoặc giả URL.
+
+Local đã Passed92unit,3backup integration, quiesced dump/restore24collections/300orders vào replica set riêng,638balances/12refunds và restored RPT01/02/03; exercise21619ms, source fingerprint/data giữ nguyên. Docker HTTPS smoke6nhóm Passed: actual five-role native login/cookies/scope, images/brand/mobile, restart và live200/ready503 khi DB outage/recover. Chưa nhận full current-source CI; local preparation receipts được ghi riêng, không cộng đúp các suite.
+
+Đã sửa assertion TC143 đọc đúng orders.revisions có1revision thay vì query collection rỗng, giữ logic ứng dụng. Active QA chuyển Phase13,150cases/141bindings/9blockers/15journeys; restoreTC134 là supporting measured drill không production SLA/full infrastructureDR. [Review063](docs/project-control/REVIEW_PHASE13.md); final execution và CI cập nhật sau source push. Dataset/credentials/old Phase10–12 receipts và ảnh giao diện giữ nguyên. Hai local web4700/4800 đã mở lại.
+
+---
+
 # Phase12 — Change Management đã chốt trong phạm vi mô phỏng
 
 Đã lập **3 CR đủ16trường phân tích và quyết định mô phỏng**, triển khai **CR-001: chọn địa chỉ own đã lưu khi giao hàng**. [Register](docs/12-change-management/CHANGE_REQUESTS.md) · [spec](docs/12-change-management/CR-001.md) · [impact/RTM](docs/12-change-management/IMPACT_AND_TRACE.md) · [trước/sau](docs/12-change-management/BEFORE_AFTER.md) · [self-review062](docs/project-control/REVIEW_PHASE12.md). CR-002 loyalty và CR-003 freeship Deferred vì cần policy/ledger/activation; không UI/giá/điểm giả.

@@ -11,12 +11,14 @@ test-results/
 .env
 .env.*
 !.env.example
+!deploy/.env.deploy.example
 *.pem
 *.key
 *.p12
 *.pfx
 .credentials/
 .demo-data/
+.backups/
 
 # Local databases and temporary files
 *.db

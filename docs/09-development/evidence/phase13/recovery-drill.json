@@ -1,0 +1,22 @@
+{
+  "result": "Passed",
+  "evidenceType": "Simulated",
+  "provenance": "Local pre-commit drill using read-only existing owned demo; current-source CI still pending",
+  "method": "quiesced mongodump/mongorestore; separate rs_recovery",
+  "collections": 24,
+  "orders": 300,
+  "inventory": 638,
+  "refunds": 12,
+  "sourceFingerprint": "c991609110b685011e80d3afbeb302ada4de2b60a83f52f7cafa2a451215c767",
+  "restoredFingerprint": "c991609110b685011e80d3afbeb302ada4de2b60a83f52f7cafa2a451215c767",
+  "elapsedMs": 21618,
+  "backupAgeAtVerificationMs": 16328,
+  "targets": {
+    "rpoHours": 24,
+    "rtoMinutes": 60,
+    "authority": "SIM-COM-12 simulated target, not production SLA"
+  },
+  "archiveSha256": "ab66c0ba74fc8371838ec4664dd65d65f63014b510d111b457a5640b7cebe8de",
+  "sourcePreserved": true,
+  "scope": "Typed BSON/validators/indexes and restored Manager RPT01/02/03; no production/offsite acceptance"
+}

@@ -1,0 +1,94 @@
+{
+  "version": "HANDOVER-1",
+  "baselineCommit": "ff737e6f5207e9c5ec4f07f9f144536e0bc9b716",
+  "documents": [
+    {
+      "file": "INSTALLATION_GUIDE.md",
+      "id": "DOC-SPEC-242"
+    },
+    {
+      "file": "ENVIRONMENT_SETUP_GUIDE.md",
+      "id": "DOC-SPEC-243"
+    },
+    {
+      "file": "DEPLOYMENT_GUIDE.md",
+      "id": "DOC-SPEC-244"
+    },
+    {
+      "file": "USER_MANUAL_CUSTOMER.md",
+      "id": "DOC-SPEC-245"
+    },
+    {
+      "file": "USER_MANUAL_ADMIN.md",
+      "id": "DOC-SPEC-246"
+    },
+    {
+      "file": "USER_MANUAL_SALES.md",
+      "id": "DOC-SPEC-247"
+    },
+    {
+      "file": "USER_MANUAL_WAREHOUSE.md",
+      "id": "DOC-SPEC-248"
+    },
+    {
+      "file": "API_DOCUMENTATION.md",
+      "id": "DOC-SPEC-249"
+    },
+    {
+      "file": "DATABASE_DOCUMENTATION.md",
+      "id": "DOC-SPEC-250"
+    },
+    {
+      "file": "BACKUP_RECOVERY_GUIDE.md",
+      "id": "DOC-SPEC-251"
+    },
+    {
+      "file": "TROUBLESHOOTING_GUIDE.md",
+      "id": "DOC-SPEC-252"
+    },
+    {
+      "file": "RELEASE_NOTES.md",
+      "id": "DOC-SPEC-253"
+    },
+    {
+      "file": "HANDOVER_CHECKLIST.md",
+      "id": "DOC-SPEC-254"
+    },
+    {
+      "file": "TRAINING_MATERIALS.md",
+      "id": "DOC-SPEC-255"
+    },
+    {
+      "file": "UAT_SIGNOFF_TEMPLATE.md",
+      "id": "DOC-SPEC-256"
+    },
+    {
+      "file": "MAINTENANCE_PLAN.md",
+      "id": "DOC-SPEC-257"
+    },
+    {
+      "file": "KNOWN_ISSUES.md",
+      "id": "DOC-SPEC-258"
+    },
+    {
+      "file": "FUTURE_IMPROVEMENTS.md",
+      "id": "DOC-SPEC-259"
+    },
+    {
+      "file": "PROJECT_RETROSPECTIVE.md",
+      "id": "DOC-SPEC-260"
+    },
+    {
+      "file": "LESSONS_LEARNED.md",
+      "id": "DOC-SPEC-261"
+    }
+  ],
+  "onlineDeployment": {
+    "status": "Blocked",
+    "url": null,
+    "ownerConfirmedNoAccounts": true,
+    "reason": "No hosting/Atlas account or configuration; connected Sites supports HTTP Worker/no raw TCP, incompatible with this native Node/Mongo backend",
+    "preparedTarget": "Docker-compatible hosting; Render Blueprint and Atlas instructions, not provisioned"
+  },
+  "simulation": "AI-assisted engineering evidence; no business/production approval"
+}

@@ -16,7 +16,7 @@
     "test:showcase": "playwright test --config playwright.showcase.config.ts",
     "build": "next build",
     "start": "next start --hostname 127.0.0.1",
-    "lint": "eslint src database tests qa next.config.ts playwright.config.ts playwright.accounts.config.ts playwright.stock.config.ts playwright.inventory.config.ts playwright.cart.config.ts playwright.checkout.config.ts playwright.payments.config.ts playwright.orders.config.ts playwright.fulfillment.config.ts playwright.delivery.config.ts playwright.disputes.config.ts playwright.cod.config.ts playwright.completion.config.ts playwright.cancellations.config.ts playwright.aftersales.config.ts playwright.showcase.config.ts vitest.config.ts",
+    "lint": "eslint src database tests qa deploy next.config.ts playwright.config.ts playwright.accounts.config.ts playwright.stock.config.ts playwright.inventory.config.ts playwright.cart.config.ts playwright.checkout.config.ts playwright.payments.config.ts playwright.orders.config.ts playwright.fulfillment.config.ts playwright.delivery.config.ts playwright.disputes.config.ts playwright.cod.config.ts playwright.completion.config.ts playwright.cancellations.config.ts playwright.aftersales.config.ts playwright.showcase.config.ts vitest.config.ts",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run --project unit --reporter=default --reporter=json --outputFile=test-results/qa-unit.json",
     "test:integration": "vitest run --project integration --reporter=default --reporter=json --outputFile=test-results/qa-integration.json",
@@ -100,7 +100,13 @@
     "verify:qa-evidence": "node scripts/qa-validation.mjs --check",
     "qa:design": "tsx qa/cli.ts --design",
     "qa:report": "tsx qa/cli.ts --publish",
-    "qa:check": "tsx qa/cli.ts --check"
+    "qa:check": "tsx qa/cli.ts --check",
+    "deploy:preflight": "tsx database/deployment-preflight.ts",
+    "backup:create": "tsx database/backup-cli.ts create",
+    "backup:verify": "tsx database/backup-cli.ts verify",
+    "backup:restore": "tsx database/backup-cli.ts restore",
+    "verify:release": "node scripts/release-validation.mjs",
+    "verify:release-evidence": "node scripts/release-validation.mjs --check"
   },
   "dependencies": {
     "argon2": "0.45.3",

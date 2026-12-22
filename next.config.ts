@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
+  output: process.env.MODEVA_STANDALONE_BUILD === "true" ? "standalone" : undefined,
   poweredByHeader: false,
   turbopack: { root: process.cwd() },
   async headers() {

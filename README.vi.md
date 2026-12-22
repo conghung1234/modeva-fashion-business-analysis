@@ -1,5 +1,7 @@
 # MODEVA — Fashion & Everyday
 
+**Triển khai và bàn giao:** [20đầu ra vận hành](docs/13-deployment-handover/README.md), Docker/HTTPS/Render config và backup/restore có kiểm soát. Local92unit/3backup tests, phục hồi300đơn trên replica set riêng và6nhóm HTTPS container Passed; đang chờ CI đầy đủ đúng source. **Online còn Blocked:** bạn chưa có hosting/Atlas account/config, chưa có URL live.
+
 **Đã chốt quản lý thay đổi:** [3 CR mô phỏng](docs/12-change-management/CHANGE_REQUESTS.md); triển khai chọn địa chỉ đã lưu cho lần mua, giữ consent và snapshot đơn; tích điểm/freeship hoãn. [CI đúng source `b6f4732`](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/51054615637): **88 unit / 280 integration / 170 Playwright Passed**,133TC đạt/10Blocked,13/14SimulatedUAT đạt; 383 source hashes / 105 ảnh. [Tổng kết và giới hạn](docs/12-change-management/TEST_SUMMARY_REPORT.md). Bước tiếp theo: triển khai và bàn giao.
 
 **QA Phase 11:** [13 đầu ra](docs/11-testing/TEST_PLAN.md), [137 test case](docs/11-testing/TEST_CASES.md): **127 Passed /10 Blocked**; Simulated UAT12/13 đạt, native exchange còn Blocked. [CI đúng source](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/51047314349) (`db40b70`): **88 unit /280 integration /164 Playwright Passed**,367hashes/103ảnh. [Tổng kết và giới hạn](docs/11-testing/TEST_SUMMARY_REPORT.md). Lệnh `pnpm verify:qa`/`verify:qa-evidence`; chỉ xác nhận phạm vi web mô phỏng đã triển khai, chưa full business/production acceptance.

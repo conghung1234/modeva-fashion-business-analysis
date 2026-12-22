@@ -1,3 +1,7 @@
+## Đóng gói triển khai và20tài liệu bàn giao
+
+Docker standalone/Linux native/non-root/read-only; runtime config/private build context; Compose HTTPS edge/Render Blueprint, online Blocked do owner chưa accounts/config. Thêm standard quiesced mongodump/mongorestore, private config/archive, occupied/corrupt/concurrent guards và isolated replica-set300-order report drill. Local92unit/3backup/6HTTPS container groups Passed; full CI pending. Sửa raw snapshot assertion sang orders.revisions thật; case134 là supporting measured recovery, không production SLA. Tài liệu/test/evidence tách release Phase13, giữ dữ liệu/brand/schema/API và các batch trước.
+
 ## Chọn địa chỉ đã lưu và quản lý thay đổi sau MVP
 
 CR-001 nối own address book với delivery quote: explicit selection, editable copy, manual fallback, current-session reads, no implicit profile update/email reuse, new quote/consent after edits and immutable historical order address. Added6 browser cases;32cart/checkout and88unit/lint/typecheck/build Passed locally. CR-002 loyalty/CR-003 freeship remain Deferred.3full impact profiles, before/after, versioned addenda across BRD/SRS/rules/process/stories/backlog/data/UI/RTM; Phase12 evidence isolated from Phase11. Full [CI `b6f4732`](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/51054615637) Passed: 88 unit / 280 integration / 170 Playwright;133TC Passed/10Blocked,13/14SimulatedUAT Passed; 383 source hashes / 105 ảnh. Verified archive digest and evidence freshness. No new schema/API or pricing policy.

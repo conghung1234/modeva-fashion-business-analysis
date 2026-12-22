@@ -13,6 +13,7 @@ import {requireShowcaseOwner} from "../../database/showcase";
 import {startSession} from "../../database/account-auth";
 import {loadReport,type ReportQuery} from "../../database/reporting";
 import {chromium,expect as browserExpect} from "@playwright/test";
+import {backupDatabase,restoreDatabase,databaseFingerprint} from "../../database/backup";
 
 describe("owned Phase10 business-producer dataset",()=>{
  const suffix=randomBytes(8).toString("hex"),file=path.resolve(".credentials",`phase10-${suffix}.json`);let r:DemoReceipt,client:MongoClient,db:Db,owned=false;
@@ -41,6 +42,23 @@ describe("owned Phase10 business-producer dataset",()=>{
   expect((await loadReport(client,db,manager,"RPT-04",q)).view.value).toMatchObject({numerator:"24",denominator:"300"});expect((await loadReport(client,db,manager,"RPT-05",q)).view.coverage).toBe("incomplete");expect((await loadReport(client,db,manager,"RPT-09",q)).view.value.numerator).toBeNull();
   const customer=r.accounts.find(c=>c.email==="customer@modeva.test")!,ref=(await startSession(client,db,{loginEmail:customer.email,password:customer.password})).ref;await expect(loadReport(client,db,ref,"RPT-03",q)).rejects.toMatchObject({status:403});
  },60000);
+ it("restores all 300 orders on an isolated replica set and verifies BSON, stock, money and sourced reports",async()=>{
+  const uri=process.env.MODEVA_RECOVERY_TEST_URI,container=process.env.MODEVA_RECOVERY_TOOLS_CONTAINER;if(!uri||!container)throw Error("RECOVERY_REPLICA_SET_FIXTURE_REQUIRED_RUN_VERIFY_RELEASE");
+  const folder=path.resolve(".backups",`snapshot-${randomBytes(8).toString("hex")}`),target=`modeva_restore_${randomBytes(8).toString("hex")}`,recovery=createDatabaseClient(uri),started=Date.now();
+  await recovery.connect();const clone=recovery.db(target);let retained=false;
+  try{
+   expect(await clone.listCollections().toArray()).toHaveLength(0);const original=await verifyDemo(db,r),before=await databaseFingerprint(client,db);
+   const manifest=await backupDatabase(client,db,folder,{uri:databaseEnvironment().uri,container:process.env.MODEVA_SOURCE_TOOLS_CONTAINER??"modeva-foundation-mongo-1"},r.database);
+   const result=await restoreDatabase(recovery,clone,folder,{uri,container});expect(result.fingerprint).toBe(before.fingerprint);expect((await databaseFingerprint(client,db)).fingerprint).toBe(before.fingerprint);expect(await clone.collection("orders").countDocuments()).toBe(300);expect(await clone.collection("inventory").countDocuments()).toBe(638);expect(await clone.collection("refunds").countDocuments()).toBe(12);
+   const account=r.accounts.find(c=>c.email==="manager@modeva.test")!,ref=(await startSession(recovery,clone,{loginEmail:account.email,password:account.password})).ref;
+   const q:ReportQuery={start:r.start,end:r.end,asOf:new Date().toISOString(),channel:"web",definitionVersion:"SIM-COM-1"};
+   for(const [metric,expected]of [["RPT-01",original.manifest.reportExpectations.RPT01],["RPT-02",original.manifest.reportExpectations.RPT02],["RPT-03","300"]]){const report=await loadReport(recovery,clone,ref,metric,q);expect(report.view.coverage).toBe("complete");expect(metric==="RPT-03"?report.view.value.count:report.view.value.amountVnd).toBe(expected);}
+   const elapsedMs=Date.now()-started,ageMs=Date.now()-Date.parse(manifest.startedAt);expect(elapsedMs).toBeLessThan(60*60*1000);expect(ageMs).toBeLessThan(24*60*60*1000);
+   const evidence=process.env.MODEVA_RECOVERY_EVIDENCE??"docs/09-development/evidence/phase13",receipt=process.env.MODEVA_RECOVERY_RECEIPT;mkdirSync(evidence,{recursive:true});
+   writeFileSync(path.join(evidence,"recovery-drill.json"),JSON.stringify({result:"Passed",evidenceType:"Simulated",method:"quiesced mongodump/mongorestore; separate rs_recovery",collections:24,orders:300,inventory:638,refunds:12,sourceFingerprint:before.fingerprint,restoredFingerprint:result.fingerprint,elapsedMs,backupAgeAtVerificationMs:ageMs,targets:{rpoHours:24,rtoMinutes:60,authority:"SIM-COM-12 simulated target, not production SLA"},archiveSha256:manifest.archiveSha256,sourcePreserved:true,scope:"All BSON/validators/indexes verified; restored live Manager reports RPT01/02/03 match; external assets/config/hosting disaster recovery remains separate"},null,2)+"\n");
+   if(receipt&&process.env.MODEVA_KEEP_RECOVERY_FIXTURE==="true"){const dest=path.resolve(receipt);expect(path.dirname(dest)).toBe(path.resolve(".credentials"));writeFileSync(dest,JSON.stringify({database:target,folder,start:r.start,end:r.end,accounts:r.accounts}),{mode:0o600});retained=true;}
+  }finally{if(!retained){await clone.dropDatabase();if(path.dirname(folder)===path.resolve(".backups")&&existsSync(folder)){for(const name of ["manifest.json","snapshot.archive.gz"]){const f=path.join(folder,name);if(existsSync(f))rmSync(f);}const {rmdirSync}=await import("node:fs");rmdirSync(folder);}}await recovery.close();}
+ },180000);
  it("renders the 300-order report and source pagination in the selected desktop and mobile identity",async()=>{
   const origin="http://127.0.0.1:4850",server=spawn(process.execPath,["node_modules/next/dist/bin/next","start","--hostname","127.0.0.1","--port","4850"],{windowsHide:true,env:{...process.env,MONGODB_DB:r.database,SESSION_PASSWORD:r.secret,APP_ORIGIN:origin},stdio:"ignore"});
   const evidence=process.env.MODEVA_DEMO_EVIDENCE??"docs/10-demo-data/evidence/runtime";let browser:Awaited<ReturnType<typeof chromium.launch>>|undefined;

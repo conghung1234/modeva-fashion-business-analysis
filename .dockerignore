@@ -1,0 +1,26 @@
+# Allow only application build inputs. Credentials, snapshots and evidence stay out.
+*
+!package.json
+!pnpm-lock.yaml
+!pnpm-workspace.yaml
+!next.config.ts
+!postcss.config.mjs
+!tsconfig.json
+!eslint.config.mjs
+!.node-version
+!src/**
+!database/**
+!public/**
+!qa/**
+!deploy/**
+!docs/06-system-design/mongo-data-model.json
+!docs/04-requirements-specification/access-policy.json
+!docs/06-system-design/api/foundation-decisions.json
+!designs/design-system/tokens.json
+!designs/design-system/assets/fonts/**
+**/.env*
+**/.credentials/**
+**/.backups/**
+**/node_modules/**
+**/evidence/**
+**/*.log

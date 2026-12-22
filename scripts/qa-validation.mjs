@@ -1,8 +1,8 @@
 import fs from "node:fs";
 import {spawnSync} from "node:child_process";
 process.env.MODEVA_VALIDATION_PART="P09-16";
-process.env.MODEVA_VALIDATION_RELEASE="phase12";
-const evidence="docs/09-development/evidence/phase12",checking=process.argv.includes("--check");
+process.env.MODEVA_VALIDATION_RELEASE="phase13";
+const evidence="docs/09-development/evidence/phase13",checking=process.argv.includes("--check");
 function cli(mode){const r=spawnSync(process.execPath,["node_modules/tsx/dist/cli.mjs","qa/cli.ts",mode],{stdio:"inherit",windowsHide:true});if(r.error||r.status!==0)throw new Error(`QA_CLI_FAILED:${mode}`);}
 if(checking){await import("./foundation-validation.mjs");cli("--check");}
 else{

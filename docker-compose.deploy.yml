@@ -1,0 +1,43 @@
+name: modeva-deployment
+services:
+  app:
+    image: ${MODEVA_IMAGE:-modeva-app:local}
+    build:
+      context: .
+      target: runtime
+      args:
+        MODEVA_RELEASE_SHA: ${MODEVA_RELEASE_SHA:-unknown}
+    env_file:
+      - ${MODEVA_DEPLOY_ENV_FILE:-.credentials/deploy.env}
+    environment:
+      HOSTNAME: 0.0.0.0
+      PORT: "3000"
+      NODE_ENV: production
+      MODEVA_ALLOW_DEMO_SETUP: "false"
+    ports:
+      - "127.0.0.1:${MODEVA_HTTP_PORT:-4900}:3000"
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m,mode=1777
+      - /app/.next/cache:size=64m,uid=1000,gid=1000
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    stop_grace_period: 30s
+  edge:
+    image: caddy:2.10.2-alpine
+    profiles: [edge]
+    environment:
+      MODEVA_DOMAIN: ${MODEVA_DOMAIN:-}
+    ports: ["80:80", "443:443", "443:443/udp"]
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - modeva-tls-data:/data
+      - modeva-tls-config:/config
+    depends_on:
+      app:
+        condition: service_healthy
+    restart: unless-stopped
+volumes:
+  modeva-tls-data:
+  modeva-tls-config:

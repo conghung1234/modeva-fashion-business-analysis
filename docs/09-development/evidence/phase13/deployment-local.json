@@ -1,0 +1,43 @@
+{
+  "result": "Passed",
+  "startedAt": "2026-12-22T12:53:51.104Z",
+  "finishedAt": "2026-12-22T12:54:04.379Z",
+  "imageId": "sha256:dc37411bb75233eb6b04be0e87a094e900e4c48ffcb65953eea75dca05d66e96",
+  "imageRevision": "ff737e6f5207e9c5ec4f07f9f144536e0bc9b716",
+  "checks": [
+    {
+      "name": "non-root read-only runtime / private build inputs absent",
+      "result": "Passed"
+    },
+    {
+      "name": "live/ready endpoints and redacted no-store health response",
+      "result": "Passed"
+    },
+    {
+      "name": "native argon2 login for five account roles / Secure HttpOnly __Host cookies / Guest and report scope",
+      "result": "Passed"
+    },
+    {
+      "name": "actual HTTPS container UI / logo, hero, product images, footer and mobile/desktop reflow",
+      "result": "Passed"
+    },
+    {
+      "name": "same-image restart preserves database-backed serving",
+      "result": "Passed"
+    },
+    {
+      "name": "database outage separates liveness/readiness and recovers after restart",
+      "result": "Passed"
+    }
+  ],
+  "screenshotSha256": {
+    "docs/09-development/evidence/phase13/container-home-390.png": "842b7293b5a704455ea76daad14b3ea18a22f5a5a32329750abef68468fd8f66",
+    "docs/09-development/evidence/phase13/container-home-1440.png": "d9b3faaf4ebe1e3ac4e3758b13e5360b431511792d27f81f1c0f09372fc2fb16"
+  },
+  "tls": "local internal CA for owned test only; production certificate not issued",
+  "onlineDeployment": {
+    "status": "Blocked",
+    "url": null,
+    "reason": "Owner confirmed no online hosting/Atlas accounts; available Sites runtime has no raw TCP for this MongoDB/Node backend"
+  }
+}

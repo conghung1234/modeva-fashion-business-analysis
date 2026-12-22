@@ -88,7 +88,7 @@ test("checkout preserves the selected delivery snapshot when the address book ch
   await page.getByRole("button",{name:"Tải sổ địa chỉ của tôi",exact:true}).click();await page.getByLabel("Chọn địa chỉ đã lưu",{exact:true}).selectOption(original.addressKey);await page.getByRole("button",{name:"Xem báo giá 5 phút",exact:true}).click();await expect(page.getByRole("heading",{name:"Đã có báo giá tham khảo.",exact:true})).toBeVisible();
   await replace({...original,addressText:"Địa chỉ hồ sơ thay trước checkout"});await consentUI(page);await expect(page).toHaveURL(/\/don-hang\/[a-f0-9]{24}$/);const id=page.url().split("/").pop()!;
   const before=await data<OwnOrder>(await page.request.get(`/api/v1/orders/${id}`));expect(before.address).toEqual({recipient:{...original.recipient,email:null},addressText:original.addressText});expect(before.state).toBe("Pending");
-  let revision="";await ownedDb(async db=>{revision=JSON.stringify(await db.collection("orderRevisions").find({orderId:new ObjectId(id)}).toArray());});
+  let revision="";await ownedDb(async db=>{const order=await db.collection("orders").findOne({_id:new ObjectId(id)});expect(order?.revisions).toHaveLength(1);revision=JSON.stringify(order!.revisions);});
   await replace({...original,addressText:"Địa chỉ hồ sơ thay sau checkout"});await page.reload();expect(await data(await page.request.get(`/api/v1/orders/${id}`))).toEqual(before);await expect(page.locator(".order-address")).toContainText(original.addressText);
-  await ownedDb(async db=>{expect(JSON.stringify(await db.collection("orderRevisions").find({orderId:new ObjectId(id)}).toArray())).toBe(revision);expect(await db.collection("orders").countDocuments({_id:new ObjectId(id)})).toBe(1);});
+  await ownedDb(async db=>{expect(JSON.stringify((await db.collection("orders").findOne({_id:new ObjectId(id)}))!.revisions)).toBe(revision);expect(await db.collection("orders").countDocuments({_id:new ObjectId(id)})).toBe(1);});
 });
