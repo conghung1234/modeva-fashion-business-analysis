@@ -1,0 +1,29 @@
+name: MODEVA portfolio documentation
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'README*.md'
+      - 'ASSET_CREDITS.md'
+      - 'docs/14-github-portfolio/**'
+      - 'docs/project-control/REVIEW_PHASE14.md'
+      - 'scripts/check_portfolio.py'
+      - '.github/workflows/portfolio.yml'
+  pull_request:
+    paths:
+      - 'README*.md'
+      - 'ASSET_CREDITS.md'
+      - 'docs/14-github-portfolio/**'
+      - 'docs/project-control/REVIEW_PHASE14.md'
+      - 'scripts/check_portfolio.py'
+      - '.github/workflows/portfolio.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  documentation:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - run: python3 scripts/check_portfolio.py
+      - run: python3 scripts/check_documents.py

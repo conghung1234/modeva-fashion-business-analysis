@@ -1,3 +1,9 @@
+# DEC-157 — Trình bày Phase14 trên canonical repository
+
+User ưu tiênPhase14 trước và yêu cầu dừng sau khi hoàn thành. Giữ repo modeva-fashion-commerce đã nối Render, không tạo/đổi remote theo tên gợi ý; giữ canonicaldoc/API/model/evidence paths và thêm docs/14-github-portfolio. HaiREADME26nhóm/12shortcutBA+web, actualpreview/hash/editablesources, nofabricatedROI/employment/UAT. DOC277–280/reviewCTRL064. CI tài liệu riêng không thay fullapplicationgate; công khai failure e8ce730. Không triển khai webrequests/policy/QR hoặcCV trong mốc này. [Review](docs/project-control/REVIEW_PHASE14.md).
+
+---
+
 ## DEC-156 — Deployment/handover đúng stack và recovery có nguồn
 
 Nguồn: MASTER_PROMPT Phase13 và người dùng yêu cầu làm đầy đủ, deploy nếu đủ điều kiện; người dùng xác nhận chưa có online account/config. Giữ Next/Node native/Mongo replica-set, Docker pinned Node/glibc standalone/runtime-only secrets, non-root/read-only; Render Blueprint/manual deploy, không Sites HTTP Worker thay D1/static và không tạo URL giả/tài khoản phí. Quiesced mongodump/mongorestore theo SIM-COM-12, private tools config/archive, exact fresh restore namespace/occupied/concurrent guards, separate rs_recovery và compare typed BSON/reports; measured drill không production RPO/RTO SLA/offsite/PITR.20deliverables DOC242–261 +index262; activeQA DOC263–275,150cases/141bindings/9blockers/15SimulatedUAT, giữ Phase12 history. Sửa TC143 đọc đúng orders.revisions thay query collection không tồn tại, không sửa hành vi snapshot. [Index](docs/13-deployment-handover/README.md), [review063](docs/project-control/REVIEW_PHASE13.md). CI/closure actual theo PROGRESS; sau chốt tiếp DOC276/DEC157/CTRL064, Phase14 GitHub Portfolio; online blocker còn theo dõi tới khi có tài khoản.

@@ -1,3 +1,17 @@
+# Phase14 — mốc hoàn thành repository presentation
+
+- [x] README Anh/Việt:26nhóm/12shortcut BA/live demo/logo.
+- [x] Diagram previews và editable source; website/dashboard actual images+sourcehash.
+- [x] Index, repository mapping, case study, evidence/limits, asset credits.
+- [x] Checker local sections/links/visualreceipts/privacy; workflow docs riêng.
+- [x] Review064 và cập nhật tiến độ/bàn giao.
+- [ ] Sửa liveauth, cải tiếnUI/policies/QR:chờ lượt sau, không phảiPhase14.
+- [ ] Phase15/16/17:chờ user yêu cầu.
+
+CI thực tế theoGitHubcommit; CI auto-deploy e8ce730 fullFailed được ghi riêng, không sửa lịch sử.
+
+---
+
 > Hiện hành: Nam/Nữ và100 mẫu mới (45 nam/45 nữ/10 bộ liền thân unisex), tổng160 sản phẩm/638SKU/11danh mục; giữ nổi bật và hero. **75 unit / 273 Mongo / 164 browser Passed**, [CI](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/51013208499), [guide](docs/10-demo-data/COLLECTIONS_GUIDE.md). Lịch sử bên dưới không thay trạng thái tại PROGRESS; bước tiếp vẫn là dữ liệu giao dịch.
 
 > Hero bên phải: người mẫu AI mặc đầm xanh nhạt, đội nón cói và kính đen; giữ nguyên hình bên trái. 74 unit / 272 Mongo / 162 browser Passed, [CI đúng source](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/51007866018); [nguồn/prompt](docs/10-demo-data/hero-summer-dress.json). Lịch sử bên dưới giữ nguyên; bước tiếp vẫn là dữ liệu giao dịch demo.

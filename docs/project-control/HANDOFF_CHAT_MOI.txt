@@ -1,3 +1,9 @@
+PHASE14 — GITHUB PORTFOLIO
+Đã hoàn thiệnREADMEAnhViệt26sections/12BAshortcuts+website, docs14index277/map278/case279/evidence280, rootassetcredits/manifest/hashchecker/workflowdocs/review064. Giữcode/DB/ảnh/canonicalpaths. LocalchecksPassed; CItheoactualGitHubcommit. FullCIe8ce730trướcFailedcontainerSmoke,applicationQAPassed; khôngclaimfullgreen; lastfullreceipt30e225d.
+Dừngchờuser;chưaPhase15/16/17hoặcwebimprovements. Webrequestsđãchốt:4featured/4NamNữ,onesiesgiữ,policy30ngàyconditionsđãduyệt,liveauthAPP_ORIGINfix,MoMoQRcánhânchờảnhmanualconfirmkhôngPSPAPIthật. Livehttps://modeva-demo.onrender.com;khôngreseedAtlas. NextDOC281/DEC158/CTRL065.
+
+---
+
 CẬP NHẬT 2026-12-22 — ONLINE / AUTO DEPLOY
 URL thật do Render cấp: https://modeva-demo.onrender.com. Owner đã gửi ảnh Deploy succeeded/Live của3ac01a0. Restore Atlas Passed24collections/18141documents/160products/638SKU/300orders; URI và operator password chỉ ở.credentials, không commit/log/chat.
 Yêu cầu mới:push main là tự cập nhật. render.yaml dùng autoDeployTrigger:commit (On Commit), cần Blueprint sync và kiểm Dashboard; không chờ CI. Không seed/restore khi startup. Chi tiết docs/13-deployment-handover/AUTODEPLOY.md. Chưa full live smoke/role acceptance; cần thu hồi operator tạm sau kiểm. Các block onlineBlocked và receiptCI bên dưới là lịch sử, không sửa/nhận lại thành bằng chứng mới.

@@ -1,3 +1,7 @@
+> Bản trình bày hiện hành ở [Phase14 case study](../14-github-portfolio/CASE_STUDY.md) và [evidence guide](../14-github-portfolio/EVIDENCE_GUIDE.md). Nội dung dưới là lịch sử từng giai đoạn; online đã có, liveauth/CI smoke mới vẫn còn lỗi được công khai. Không dùng nhãn “hiện hành” của snapshot cũ thay status mới.
+
+---
+
 > Deployment/handover: [20đầu ra](../13-deployment-handover/README.md), Docker/runtime/TLS và native quiesced restore300đơn sang replica set riêng, measured exercise5810ms. [CI source 30e225d](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/51063479331) đạt 92 unit / 284 integration / 170 Playwright +6Docker groups,141TC/14SimulatedUAT Passed và9TC/1journeyBlocked. OnlineBlocked vì owner chưa accounts/config; không public URL/production SLA/business ROI. Source/model assertion được rà tới mảng orders.revisions thật.
 
 > Quản lý thay đổi sau MVP: [3 CR / impact / quyết định mô phỏng](../12-change-management/CHANGE_REQUESTS.md); chọn CR-001 nối own address book với quote/checkout, có bản trước/sau và6browser counterexamples. Tích điểm/freeship Deferred có policy/schema/risk/effort analysis, không claim đã triển khai hoặc đo ROI. [CI source b6f4732](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/51054615637) đạt 88 unit / 280 integration / 170 Playwright;133TC/13SimulatedUAT Passed,10TC/1journeyBlocked; 383 source hashes / 105 ảnh. Exact-source evidence ở Phase12, giữ Phase11 lịch sử.

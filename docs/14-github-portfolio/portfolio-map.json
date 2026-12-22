@@ -1,0 +1,89 @@
+{
+  "version": "PORTFOLIO-1",
+  "source": "MASTER_PROMPT Phase14",
+  "readmes": [
+    "README.md",
+    "README.vi.md"
+  ],
+  "sections": [
+    "overview",
+    "business-problem",
+    "solution",
+    "ba-role",
+    "scope",
+    "approach",
+    "sdlc",
+    "stakeholders",
+    "requirements",
+    "as-is-to-be",
+    "bpmn",
+    "use-cases",
+    "erd",
+    "ui-ux",
+    "website-screenshots",
+    "dashboard",
+    "features",
+    "stack",
+    "documentation",
+    "testing",
+    "installation",
+    "demo",
+    "live",
+    "lessons",
+    "roadmap",
+    "ai"
+  ],
+  "navigation": {
+    "BRD": "docs/04-requirements-specification/BRD.md",
+    "SRS": "docs/04-requirements-specification/SRS.md",
+    "BPMN": "docs/03-business-process-analysis/PROCESS_REGISTER.md",
+    "Use Cases": "docs/04-requirements-specification/use-cases.json",
+    "User Stories": "docs/04-requirements-specification/web-core-stories.json",
+    "Business Rules": "docs/04-requirements-specification/BUSINESS_RULES_CATALOGUE.md",
+    "RTM": "docs/04-requirements-specification/RTM.md",
+    "Wireframes": "designs/wireframes/customer-purchase/README.md",
+    "ERD": "diagrams/erd/README.md",
+    "Test Cases": "docs/13-deployment-handover/TEST_CASES.md",
+    "UAT": "docs/13-deployment-handover/UAT_PLAN.md",
+    "Change Requests": "docs/12-change-management/CHANGE_REQUESTS.md"
+  },
+  "visuals": [
+    {
+      "kind": "storefront",
+      "path": "docs/09-development/evidence/phase13/container-home-1440.png",
+      "sha256": "37b12f1630e33de521539232e30c1d976978cf372c94d17ef7d2d934e2ae5f1a"
+    },
+    {
+      "kind": "dashboard",
+      "path": "docs/09-development/evidence/phase13/demo/report-1440.png",
+      "sha256": "577c03c3d29b5830263969beeb82c2f7f8dd0d995d8d9760d9ddec10730b2c47"
+    },
+    {
+      "kind": "bpmn-as-is",
+      "path": "diagrams/bpmn/PROC-003/as-is.svg",
+      "sha256": "9382ff265ef451f37d2a399ef34bc0c078695754528eae9c02a6691cd7812a0a"
+    },
+    {
+      "kind": "bpmn-to-be",
+      "path": "diagrams/bpmn/PROC-003/to-be.svg",
+      "sha256": "0a28b23c4903f4607533c9bdaa2f15eeb36c50eaa0ee883f15e5ae4aa653671f"
+    },
+    {
+      "kind": "use-case",
+      "path": "diagrams/uml/use-cases.svg",
+      "sha256": "9af5f09cf823cca2f2bfdf245ce62b6f6185ca0919cd5b688541d93bb6cded86"
+    },
+    {
+      "kind": "erd",
+      "path": "diagrams/erd/database-overview.svg",
+      "sha256": "1c27dde1aafe8393ad13dc59cf4ad9ff7e3ee30eed0a31170c7da55f3221427e"
+    },
+    {
+      "kind": "ui-reference",
+      "path": "designs/brand/interface-selected.png",
+      "sha256": "1614563a317280cdb2c5b80a040e6c14ff401f921a892c11fb3ac2376dc3c810"
+    }
+  ],
+  "checks": "python scripts/check_portfolio.py",
+  "applicationBehaviourChanged": false
+}

@@ -1,3 +1,13 @@
+# Phase14 — GitHub Portfolio
+
+Đã viết lại README Anh/Việt theo26nhóm nội dung của prompt, logo/live demo,12shortcut BA +website, diagram/editable sources, actual website/report previews và claims/limits rõ. Có docs/14-github-portfolio: index277/map278/case279/evidence280/manifest, root ASSET_CREDITS, checker và workflow tài liệu riêng. [Index](docs/14-github-portfolio/README.md), [review064](docs/project-control/REVIEW_PHASE14.md). Giữ paths/remote/DB/code/UI/source receipts, không bulk move hoặc tạo repo mới. Bản README trước còn trong Git e8ce730.
+
+Local portfolio checker và link/ID checker Passed; ảnh đã xem thực và so SHA256 đúng receipts. CI actual theo commit GitHub, không product regression mới từ doc checks. CI auto-deploy e8ce730 trước đó full Failed tại HTTPS container smoke dù applicationQA141Passed/9Blocked; last full green có receipt30e225d. Không che failure hoặc claim current-sourcegreen. Website online đã có; liveauth origin issue và provider auto-deploy confirmation còn mở.
+
+Theo yêu cầu mới chỉ hoànPhase14 rồi dừng. Chưa triển khai cải tiến4gợi ý/auth/policies/QR MoMo, chưaPhase15WordExcelPDF/Phase16CVinterview/Phase17audit. Đổi size30ngày/conditions userđãduyệt, MoMoQRcánhân chờảnh và manualconfirm; không paymentAPI thật. Next DOC281/DEC158/CTRL065.
+
+---
+
 # Cập nhật online và tự triển khai — 2026-12-22
 
 Người dùng đã triển khai [MODEVA](https://modeva-demo.onrender.com) trên Render Docker Free + Atlas; ảnh Dashboard xác nhận commit `3ac01a0` Deploy succeeded / Live lúc21:16 GMT+7. Guarded restore vào DB mới đã Passed:24collections/18141documents,160products/638SKU/300orders, fingerprint khớp archive. Đây là bằng chứng owner cung cấp và receipt restore riêng, chưa là full live role/browser acceptance.

@@ -1,3 +1,13 @@
+# Điểm dừng sau Phase14
+
+Phase14 GitHub Portfolio đã có [đầu ra](docs/14-github-portfolio/README.md), README song ngữ và checks tài liệu. **Dừng chờ người dùng yêu cầu tiếp**, không tự thực hiện Phase15/16/17 hoặc các thay đổi web.
+
+Việc web chờ: giới hạn4featured và4Nam/Nữ; giữonesies/hero; nội dung khách hàng; policy đổi size30ngày đãduyệt; sửa liveAPP_ORIGIN (hiện origin thật bị403, origin tạm đi qua guard); MoMoQRcánhân cầnảnh, xác nhận chuyển khoản thủ công, không tích hợpPSPAPI/auto paid. Giữ dữ liệu Atlas; không reseed/restore. CI e8ce730 còn full failure tại Docker smoke; đọc evidenceguide, không dùng QA xanh che gate lỗi. Tiếp tục kiểm CI mới/Render khi làm đợt sau.
+
+Prompt chính sauPhase14 làPhase15 xuất bộBAWordExcelPDF,Phase16CVinterview,Phase17finalaudit, đều chưa tự triển khai. Next DOC281/DEC158/CTRL065. Các mục phía dưới là lịch sử.
+
+---
+
 # Cập nhật triển khai hiện hành — 2026-12-22
 
 Website đã được chủ tài khoản đưa lên Render tại https://modeva-demo.onrender.com, restore Atlas đã Passed. Áp dụng Blueprint từ `main` với `autoDeployTrigger: commit`, kiểm Settings → Auto-Deploy → On Commit và deploy ứng với commit mới. [Hướng dẫn](docs/13-deployment-handover/AUTODEPLOY.md). Tiếp tục live smoke đăng nhập/giỏ hàng/phân quyền và thu hồi tài khoản nhập dữ liệu tạm sau khi kiểm xong. Phase14 vẫn là bước nội dung tiếp theo; ghi chú chưa có tài khoản bên dưới là lịch sử.
