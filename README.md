@@ -1,10 +1,12 @@
 # MODEVA — Fashion & Everyday
 
+The right hero portrait now shows an AI model in a light-blue dress, straw hat and black sunglasses. The left portrait remains byte-for-byte and visually unchanged. [Image source and prompt](docs/10-demo-data/hero-summer-dress.json).
+
 **Catalogue and account demo ready:** 60 products, 8 categories, 238 SKUs, 50 fictional customers and 5 staff. Sourced AI garment images retain their colours and the selected MODEVA identity. A separately owned local database supports repeatable seeding; credentials stay private. [Guide](docs/10-demo-data/SHOWCASE_GUIDE.md) · [Image credits and prompts](docs/10-demo-data/ASSET_CREDITS.md).
 
-**Current validation: 74 unit / 272 Mongo / 162 browser Passed** on [exact-source CI](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/51004751733) (`0176c1f`); [receipt](docs/09-development/evidence/showcase/validation.json), 322 source hashes / 95 runtime screenshots. Later docs/evidence preserve validated sources.
+**Current validation: 74 unit / 272 Mongo / 162 browser Passed** on [exact-source CI](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/51007866018) (`add3b44`); [receipt](docs/09-development/evidence/hero-dress/validation.json), 324 source hashes / 95 runtime screenshots. Later docs/evidence preserve validated sources.
 
-![MODEVA catalogue — actual runtime](docs/09-development/evidence/showcase/showcase/catalogue-1440.png)
+![MODEVA storefront — updated hero](docs/09-development/evidence/hero-dress/foundation/home-1440.png)
 
 [Tiếng Việt](README.vi.md) · [Portfolio case study](docs/09-development/PORTFOLIO_CASE_STUDY.md) · [Brand implementation](docs/09-development/BRAND_REFRESH.md)
 
@@ -12,9 +14,8 @@
 
 A fashion commerce and store operations portfolio built with Next.js, TypeScript and MongoDB. The selected white-and-blue identity applies across storefront, accounts, shopping and operational workspaces. Garments retain their original colours. This is a simulated learning project, not a live merchant.
 
-![MODEVA storefront — actual runtime](docs/09-development/evidence/brand-refresh/foundation/home-1440.png)
 
-[Mobile](docs/09-development/evidence/brand-refresh/foundation/home-390.png) · [Operations](docs/09-development/evidence/brand-refresh/accounts/workspace-1440.png) · [Selected design reference](designs/brand/interface-selected.png)
+[Mobile](docs/09-development/evidence/hero-dress/foundation/home-390.png) · [Operations](docs/09-development/evidence/hero-dress/accounts/workspace-1440.png) · [Selected design reference](designs/brand/interface-selected.png)
 
 ## Implemented scope
 

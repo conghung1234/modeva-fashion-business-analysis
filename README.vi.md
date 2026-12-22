@@ -1,10 +1,12 @@
 # MODEVA — Fashion & Everyday
 
+Hero bên phải đã đổi sang người mẫu mặc đầm xanh nhạt, đội nón cói và đeo kính đen theo yêu cầu. Hình bên trái giữ nguyên byte và cách hiển thị. [Ảnh và prompt gốc](docs/10-demo-data/hero-summer-dress.json).
+
 **Demo catalogue và tài khoản đã sẵn sàng:** 60 sản phẩm, 8 danh mục, 238 SKU, 50 khách hàng giả lập và 5 nhân viên. Ảnh AI nhiều màu có nguồn/prompt; giao diện MODEVA trắng–xanh được giữ nguyên. DB showcase riêng, seed chạy lặp an toàn và credential local không đưa lên GitHub. [Hướng dẫn](docs/10-demo-data/SHOWCASE_GUIDE.md) · [Credits ảnh](docs/10-demo-data/ASSET_CREDITS.md).
 
-**Kiểm chứng hiện hành: 74 unit / 272 Mongo / 162 browser Passed** trên [CI đúng source](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/51004751733) (`0176c1f`); [receipt](docs/09-development/evidence/showcase/validation.json), 322 source hashes / 95 ảnh runtime. Commit tài liệu/bằng chứng sau không đổi nguồn đã kiểm.
+**Kiểm chứng hiện hành: 74 unit / 272 Mongo / 162 browser Passed** trên [CI đúng source](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/51007866018) (`add3b44`); [receipt](docs/09-development/evidence/hero-dress/validation.json), 324 source hashes / 95 ảnh runtime. Commit tài liệu/bằng chứng sau không đổi nguồn đã kiểm.
 
-![Catalogue MODEVA thực tế](docs/09-development/evidence/showcase/showcase/catalogue-1440.png)
+![Trang chủ MODEVA với ảnh hero mới](docs/09-development/evidence/hero-dress/foundation/home-1440.png)
 
 [English](README.md) · [Hồ sơ portfolio](docs/09-development/PORTFOLIO_CASE_STUDY.md) · [Nhận diện mới](docs/09-development/BRAND_REFRESH.md)
 
@@ -12,9 +14,8 @@
 
 Ứng dụng thương mại thời trang và vận hành cửa hàng, phục vụ portfolio Dev & BA. Giao diện trắng–xanh theo mẫu người dùng chọn, giữ màu nguyên bản của sản phẩm. Đây là mô phỏng học tập, chưa mở bán hoặc triển khai production.
 
-![Giao diện MODEVA thực tế](docs/09-development/evidence/brand-refresh/foundation/home-1440.png)
 
-[Điện thoại](docs/09-development/evidence/brand-refresh/foundation/home-390.png) · [Vận hành](docs/09-development/evidence/brand-refresh/accounts/workspace-1440.png) · [Thiết kế tham khảo được chọn](designs/brand/interface-selected.png)
+[Điện thoại](docs/09-development/evidence/hero-dress/foundation/home-390.png) · [Vận hành](docs/09-development/evidence/hero-dress/accounts/workspace-1440.png) · [Thiết kế tham khảo được chọn](designs/brand/interface-selected.png)
 
 ## Chức năng hiện có
 

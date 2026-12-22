@@ -1,5 +1,7 @@
 # Tiến độ MODEVA
 
+Hero bên phải đã đổi sang người mẫu mặc đầm xanh nhạt, đội nón cói và đeo kính đen theo yêu cầu. Hình bên trái giữ nguyên byte và cách hiển thị. [Ảnh và prompt gốc](docs/10-demo-data/hero-summer-dress.json).
+
 **Hoàn thành phần đầu dữ liệu demo theo prompt chính:** 60 sản phẩm, 8 danh mục, 238 SKU, 50 khách hàng giả lập và 5 nhân viên. DB showcase riêng; dữ liệu được đọc qua API/Mongo thật, không thay bằng mảng sản phẩm trên UI. Giữ nhận diện trắng–xanh, logo đã chọn và màu nguyên bản của quần áo.
 
 ## Phạm vi và an toàn dữ liệu
@@ -12,11 +14,11 @@ Hai mẫu/6 SKU nền giữ nguyên; thêm 58 mẫu × 4 SKU và 6 danh mục. 8
 
 ## Kiểm chứng bản cuối
 
-Full `pnpm verify:aftersales` bao gồm reporting và showcase trên Ubuntu/Chromium: **74 unit / 272 Mongo / 162 browser Passed**, lint/typecheck/build/peers/audit. [CI đúng source `0176c1f`](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/51004751733) · [CI receipt](docs/09-development/evidence/showcase/ci.json) · [runtime receipt](docs/09-development/evidence/showcase/validation.json): 322 source hashes / 95 ảnh runtime. `pnpm verify:aftersales-evidence` kiểm freshness riêng; commit tài liệu/bằng chứng không đổi nguồn đã kiểm.
+Full `pnpm verify:aftersales` bao gồm reporting và showcase trên Ubuntu/Chromium: **74 unit / 272 Mongo / 162 browser Passed**, lint/typecheck/build/peers/audit. [CI đúng source `add3b44`](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/51007866018) · [CI receipt](docs/09-development/evidence/hero-dress/ci.json) · [runtime receipt](docs/09-development/evidence/hero-dress/validation.json): 324 source hashes / 95 ảnh runtime. `pnpm verify:aftersales-evidence` kiểm freshness riêng; commit tài liệu/bằng chứng không đổi nguồn đã kiểm.
 
-Local: check 74 unit, build, 4 Mongo showcase và 4 browser showcase Passed. Browser kiểm pagination 50+10, 8 danh mục, 4 biến thể/mẫu, đăng nhập 5 staff và customer mới, report authority, media editor và reflow 320/390/768/1440. Seed thực + seed lặp + verify đạt 60/8/238/50/5; lần lặp inserted=0 và `.env.local` không đổi. Không cộng lặp các run local vào tổng CI. Hai contract generator --check và document/link checks là kiểm tài liệu riêng, không phải runtime/UAT.
+Local lần đổi ảnh: check 74 unit và kiểm hero ở 320/390/768/1440 Passed; byte ảnh trái khớp Git blob trước thay đổi. Local của phần dữ liệu demo trước đó: check 74 unit, build, 4 Mongo showcase và 4 browser showcase Passed. Browser kiểm pagination 50+10, 8 danh mục, 4 biến thể/mẫu, đăng nhập 5 staff và customer mới, report authority, media editor và reflow 320/390/768/1440. Seed thực + seed lặp + verify đạt 60/8/238/50/5; lần lặp inserted=0 và `.env.local` không đổi. Không cộng lặp các run local vào tổng CI. Hai contract generator --check và document/link checks là kiểm tài liệu riêng, không phải runtime/UAT.
 
-Các phần đã push: `153da1f` dữ liệu/ownership/ảnh/tests; `0176c1f` browser/media editor/CI/guide; nhóm cuối docs/evidence xem Git log. Model vẫn 6 vai trò/24 collection/368 field, 99 business route-method +2 health so với thiết kế 112 API/120 AC còn partial. Không đồng nhất việc chuyển sang dữ liệu demo với hoàn thành toàn bộ chức năng của prompt.
+Các phần đã push: `153da1f` dữ liệu/ownership/ảnh/tests; `0176c1f` browser/media editor/CI/guide; `add3b44` đổi riêng ảnh hero bên phải; nhóm cuối docs/evidence xem Git log. Model vẫn 6 vai trò/24 collection/368 field, 99 business route-method +2 health so với thiết kế 112 API/120 AC còn partial. Không đồng nhất việc chuyển sang dữ liệu demo với hoàn thành toàn bộ chức năng của prompt.
 
 Báo cáo đã có 10 công thức, quyền Manager, kỳ [start,end), UTC/offset/asOf và nguồn phân trang; missing exchange/history/incoming giữ null/incomplete. Các phần còn thiếu gồm full exchange, general amendments, POS/social, production bank/carrier, full UAT/load/restore/deploy. Không tuyên bố KPI/ROI hoặc nghiệm thu kinh doanh thực.
 

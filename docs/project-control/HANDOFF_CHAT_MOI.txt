@@ -1,3 +1,9 @@
+ẢNH HERO PHẢI — HIỆN HÀNH
+Đã thay riêng ô áo đen bằng ảnh người mẫu AI mặc đầm xanh nhạt, đội nón cói và kính đen. public/media/hero-summer-dress.png, prompt/hash tại docs/10-demo-data/hero-summer-dress.json; built-in imagegen. Hình trái everyday-collection.png cùng renderer panel0 giữ nguyên byte so với8d5c7cc (đã so hash và Git blob); catalogue áo thun giữ nguyên. App preview127.0.0.1:4700 đang chạy nếu chưa dừng. Source add3b4419757c9c2ca06f50fdac2007b26764ee0, CI https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/51007866018:74unit/272Mongo/162browser, 324 hashes/95ảnh. Evidence docs/09-development/evidence/hero-dress (không ghi đè showcase). Code đã push; commit chốt chỉ docs/evidence xem Git log. Tiếp tục dữ liệu giao dịch demo trong NEXT_STEPS, không tự chuyển mục tiêu. Next DOC-SPEC-206 / DEC-151 / CTRL-REVIEW-059.
+
+===== LỊCH SỬ TRƯỚC THAY ẢNH HERO =====
+
+
 DỮ LIỆU DEMO — CATALOGUE VÀ TÀI KHOẢN — BẢN HIỆN HÀNH
 
 User yêu cầu bước tiếp theo trong prompt chính sau trả/hoàn và nhắc push. Đọc MASTER_PROMPT Phase10 và WBS WP-10 có hai phần; không tìm thấy prompt con nguyên văn. Đã hoàn tất phần đầu: 60 sản phẩm,8 danh mục,238 SKU,50 khách giả lập,5 staff (Admin/Manager/Warehouse/2Sales). DB showcase riêng, sourceRef ownership; CLI showcase:seed/verify/dev. Không đổi .env.local hoặc DB modeva_demo; .credentials/showcase.json private/ignored, không copy credential vào chat/Git/artifact. Không xóa DB demo vừa tạo. Rerun inserted0, giữ user/hash/lock/grants/hồ sơ/catalogue/store; user sửa catalogue thì reject no-overwrite. 8 atlas AI có prompt/hash tại docs/10-demo-data/catalogue-assets.json, credits/guide cùng thư mục; giữ logo/UI/màu đã chọn, media editor đúng ảnh hiện hành.

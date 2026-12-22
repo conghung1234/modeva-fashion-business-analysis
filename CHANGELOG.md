@@ -1,3 +1,8 @@
+## Ảnh hero người mẫu mặc đầm — 22/12/2026
+
+Chỉ thay ô bên phải bằng ảnh AI đầm xanh nhạt/nón cói/kính đen. File ảnh và renderer bên trái giữ nguyên, catalogue áo thun không đổi. Ảnh riêng dùng Next Image trong khung hiện có; crop giữ nón/mặt/dáng đầm ở desktop/mobile. Prompt/hash trong manifest và ASSET_CREDITS. Local check 74 unit và kiểm ảnh/reflow 4 chiều rộng Passed; full CI **74 unit / 272 Mongo / 162 browser**, [đúng source](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/51007866018), 324 source hashes / 95 ảnh. Không thay nghiệp vụ hoặc dữ liệu DB.
+
+
 ## Dữ liệu demo: catalogue và tài khoản — 22/12/2026
 
 60 sản phẩm, 8 danh mục, 238 SKU, 50 khách hàng và 5 staff giả lập. CLI seed/verify/dev dùng DB localhost sở hữu riêng, giữ nguyên môi trường/DB hiện tại, không reset hash/lock/quyền hoặc ghi đè catalogue đã chỉnh. 8 atlas AI có nguồn và renderer 4×2, editor giữ media hiện hành. Full **74 unit / 272 Mongo / 162 browser Passed**; [CI](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/51004751733) / [receipt](docs/09-development/evidence/showcase/validation.json), 322 source hashes / 95 ảnh. Chưa seed giao dịch/kho/tiền/khuyến mãi; phần tiếp là 300 đơn/6 tháng theo prompt chính.

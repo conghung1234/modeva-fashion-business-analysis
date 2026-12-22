@@ -1,3 +1,8 @@
+## DEC-150 — Thay riêng ảnh hero phải, bảo toàn nguồn ảnh trái
+
+Yêu cầu trực tiếp từ screenshot: thay áo đen bằng một nhân vật mặc đầm, đội nón, đeo kính đen; hình trái giữ nguyên. Tạo ảnh AI riêng thay vì sửa atlas chung vì atlas đang phục vụ hình trái và ảnh sản phẩm. Dùng Next Image chỉ tại ô phải, alt tiếng Việt đúng nội dung, fit/crop trong khung có sẵn; không đổi shared renderer, CSS, product media hoặc DB. [Prompt/hash và hash ảnh trái](docs/10-demo-data/hero-summer-dress.json). Giữ lịch sử evidence showcase, release ảnh mới có thư mục hero-dress riêng.
+
+
 ## DEC-149 — Demo catalogue/tài khoản có ownership, tách phần giao dịch
 
 Theo MASTER_PROMPT Phase10 và hai phần WP-10, hoàn thành trước 60 sản phẩm/8 danh mục/238 SKU/50 khách/5 staff. Namespace local sinh mới và sourceRef cùng transaction migration; không mở guard DB gốc hoặc thêm schema field/endpoint. Receipt và credential ngẫu nhiên chỉ local; rerun giữ state/hash/grants, catalogue khác fixture báo xung đột. 8 atlas AI có prompt/hash, chỉ assetKey allowlist, primary colour có SKU và secondary chưa ảnh ghi rõ; không giả availability hoặc report totals. 300 đơn/6 tháng và 10 khuyến mãi cần producer/authority/chronology/đối soát riêng ở phần sau, không cấy trạng thái cuối. [Guide](docs/10-demo-data/SHOWCASE_GUIDE.md) · [Counterexamples](docs/project-control/REVIEW_SHOWCASE.md).
