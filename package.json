@@ -72,7 +72,8 @@
     "cod:source": "tsx database/register-cod-source.ts",
     "test:cod": "playwright test --config playwright.cod.config.ts",
     "verify:cod": "node scripts/cod-validation.mjs",
-    "verify:cod-evidence": "node scripts/cod-validation.mjs --check"
+    "verify:cod-evidence": "node scripts/cod-validation.mjs --check",
+    "completion:bootstrap": "tsx database/bootstrap-completion.ts"
   },
   "dependencies": {
     "argon2": "0.45.3",
