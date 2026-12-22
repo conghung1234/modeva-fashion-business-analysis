@@ -53,3 +53,7 @@ Trace đến FR/UC/AC/API/model và named tests; compile/lint/DB/HTTP/UI phù h�
 API105 giữ strict MockEvent và thêm shipment source mode: credential/audience riêng, original physical intent/T03/issue proof và timestamp nguồn phải đủ trước T04. Transport replay trả receipt gốc; alias cùng delivery effect không thêm mốc. ACK/unknown/failure không Delivered/Returned; thiếu mốc không dùng recordedAt thay thế. T04 không thu COD, issue kho hoặc commercial recognition.
 
 API072/073 giữ claim khách và carrierClaim riêng, own proof/current capabilities hoặc Sales assigned purpose; không tự kết luận, refund hoặc rewrite nguồn. [ADR191](ADR-011-CARRIER-DELIVERY.md)/[guide192](DELIVERY_SOURCE_GUIDE.md) nối guards/transaction/errors/unknown đến named tests và receipts, không tạo schema/API song song.
+
+## Ví dụ nối tiếp P09-12
+
+Investigation103 và conclusion104 dùng If-Match dispute, không order. Evidence refs phải giải được tới claim/carrier/latest investigation của đúng case; current source/context/version và conditional authority checked tại critical write. Customer claim và source không bị public conclusion ghi đè. Nguồn material mới mở lại latest case nhưng giữ kết luận trước và source-linked audit; duplicate aliases/ACK không tạo vòng đóng/mở. [ADR193](ADR-012-DISPUTE-INVESTIGATION.md)/[guide194](DISPUTE_WORK_GUIDE.md) ghi exact inputs, private SSR projection, scoped queue/replay và giới hạn no economic effects.

@@ -1,3 +1,15 @@
+MODEVA — BÀN GIAO HIỆN HÀNH P09-12 — 2026-12-22
+
+P09-12 hoàn thành core local: case queue, investigation103/conclusion104 evidence-bound, scoped read073/work074/lookup062. Sales W assigned; Manager investigate C và Manager/Sales conclude C cần role/identity-bound explicit delegation. Giữ original claim/creator/source; private child actions append-only/public conclusion riêng. Current source/context/latest finding/proofs checked, source drift invalidates/reopens latest case, conclusion/history trước giữ nguyên và case/source audit đầy đủ. No economic/order-stage effects.
+
+56 unit / 182 Mongo / 114 browser Passed; 230 source hashes / 59 runtime screenshots; lint/typecheck/build/peers/auditprod. CI code 5858ba1b6d44ee411223fbac8c6be315a844b2d0 success https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/50943744611; receipts p09-12/validation.json và ci.json. A f294c23/B c3a9e98/C 5858ba1 đã kiểm/push riêng; D docs/receipts, hash theo Git log.
+
+Đọc README.vi.md/PROGRESS.md/NEXT_STEPS.md/TASKS.md/AGENTS.md, docs/09-development/DISPUTE_WORK_GUIDE.md, ADR-012-DISPUTE-INVESTIGATION.md và docs/project-control/REVIEW_P09_12.md. Runtime pnpm verify:disputes/freshness verify:disputes-evidence. Local disputes:bootstrap đã cài policy no grant/reset/data. Operator muốn C phải CLI --delegate target --version current --key --reason, session cũ invalid; đừng coi đây là merchant approval.
+
+78non-health+ 2 health routes scoped,112APIs/120AC partial;6roles/24collections/368fields/migration0001/stack/DS giữ nguyên. Chưa separate case reassignment/carrier production/COD/recognition/reporting/Completed/cancel/return/refund/POS/social/fullUAT/load/restore/deploy. Mọi dữ liệu/nguồn/người/tiền mô phỏng. P09-13 chỉ đề xuất COD source/settlement sau rà contracts/authority, chưa làm. ID tiếp195/DEC139/CTRL052; yêu cầu người dùng mới nhất ưu tiên. Master prompt và snapshots/design sources giữ nguyên; không tạo lại file handoff download đã hủy.
+
+===== LỊCH SỬ ĐẾN P09-11 =====
+
 MODEVA — BÀN GIAO HIỆN HÀNH P09-11 — 2026-12-22
 
 P09-11 hoàn thành core local: carrier source API105 riêng bearer/audience, verified physical/issue chain, T04 Shipping→Delivered source-time và dedup một lần. API072/073 own/Sales-assigned dispute giữ lời khách và nguồn carrier riêng; no auto conclusion/refund. Đọc README.vi.md, PROGRESS.md, NEXT_STEPS.md, TASKS.md, AGENTS.md, docs/09-development/DELIVERY_SOURCE_GUIDE.md/ADR-011-CARRIER-DELIVERY.md và docs/project-control/REVIEW_P09_11.md.

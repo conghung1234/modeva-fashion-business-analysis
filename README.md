@@ -1,5 +1,17 @@
 # MODEVA — Fashion Commerce & Store Operations
 
+**Current implementation: P09-12, local simulated core.** Assigned staff can investigate delivery disputes; conclusions require separately delegated, role/identity-bound authority. A shared work queue and private case history preserve the original customer claim and carrier sources. Current evidence and the latest investigation are checked before conclusion. New material sources invalidate stale findings or reopen the latest case without deleting its previous public conclusion.
+
+[Demo/setup/recovery guide](docs/09-development/DISPUTE_WORK_GUIDE.md) · [ADR](docs/09-development/ADR-012-DISPUTE-INVESTIGATION.md) · [Review](docs/project-control/REVIEW_P09_12.md) · [Portfolio case study](docs/09-development/PORTFOLIO_CASE_STUDY.md) · [Implementation contract](docs/09-development/IMPLEMENTATION_CONTRACT.md).
+
+Final full regression on Ubuntu/Chromium CI: **56 unit / 182 Mongo / 114 browser**, lint/typecheck/build/peers/audit; [receipt](docs/09-development/evidence/p09-12/validation.json), 230 source hashes / 59 runtime screenshots. [Exact application code CI passed](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/50943744611) at 5858ba1; [verified receipt](docs/09-development/evidence/p09-12/ci.json). Backend f294c23, UI/runner c3a9e98 and test synchronization fix 5858ba1 were tested and pushed separately; later docs/evidence do not change application sources. Use `pnpm verify:disputes` / `pnpm verify:disputes-evidence`.
+
+`pnpm disputes:bootstrap` installs policy without granting actions or resetting data. Follow the guide for explicit Manager/Sales delegation and sign in again. API103/104 implement strict investigation/conclusion commands with case versioning; 073/074/062 extend their existing scoped modes. 78 non-health route-method pairs + 2 health remain partial against 112 design operations. Case conclusions do not change stock, money, refunds, COD, recognition or order stages. Separate case reassignment, carrier production, COD/reporting/completion/cancellation/returns/POS/fullUAT/load/restore/deployment remain pending. All identities, evidence and outcomes are simulated.
+
+![MODEVA evidence-based dispute conclusion](docs/09-development/evidence/p09-12/concluded-1440.png)
+
+## Lịch sử đến P09-11 / earlier snapshot
+
 **Current implementation: P09-11, local simulated core.** A separately authorized carrier adapter now supports shipment events on API105. Verified original handoff/issue sources enable T04 Shipping→Delivered once. ACK, unknown, missing source time and failure remain distinct; late callbacks cannot regress or resurrect an order. Own dispute request/read and assigned Sales read preserve the customer's claim beside carrier truth, with no automatic conclusion, refund or payment.
 
 [Demo/source/recovery guide](docs/09-development/DELIVERY_SOURCE_GUIDE.md) · [ADR](docs/09-development/ADR-011-CARRIER-DELIVERY.md) · [Review](docs/project-control/REVIEW_P09_11.md) · [Portfolio case study](docs/09-development/PORTFOLIO_CASE_STUDY.md) · [Implementation contract](docs/09-development/IMPLEMENTATION_CONTRACT.md).

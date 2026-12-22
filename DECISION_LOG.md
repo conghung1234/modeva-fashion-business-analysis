@@ -244,3 +244,10 @@ P09-09 A b1814ea/B 2bcd05f đã kiểm/push riêng: 50unit/146Mongo/90browser, 1
 |---|---|---|---|
 | DEC-135 | 2026-12-22 | Mở shipment source mode105 và T04 có nguồn, policy/bearer/audience carrier riêng. | ADR191/guide192; current physical/issue proof, source timestamp, transport/effect dedup, unknown/late/failure giữ lịch sử. Không tác động kho/tiền/COD/recognition/reporting. |
 | DEC-136 | 2026-12-22 | Giữ customer claim và carrier claim riêng qua API072/073, current own/Sales-assigned purpose. | Một case mở/order, version/replay/audit; UI hint chỉ refs/codes/binding, no PII/secret; investigation/conclusion/C authority để bước sau. 54 unit / 169 Mongo / 106 browser, CI 4914b4b success. |
+
+## Quyết định P09-12
+
+| ID | Ngày | Quyết định | Cơ sở và hệ quả |
+|---|---|---|---|
+| DEC-137 | 2026-12-22 | Điều tra và kết luận là hai purpose; C riêng role/identity-bound, không default Admin/Manager business bypass. | ADR193/guide194; Sales assigned W, Manager investigate C, both conclude C, one complete active grant/proof, old session invalidated after explicit offline delegation. |
+| DEC-138 | 2026-12-22 | Kết luận chỉ dựa latest finding/current source và proof; nguồn material mới invalidates/reopens latest case, giữ lịch sử. | Root original claim immutable, child actions append-only, source refresh audit, no economic/order stage effects. 56 unit / 182 Mongo / 114 browser, CI 5858ba1 success; current source/evidence version checked before write and current scope before replay. |

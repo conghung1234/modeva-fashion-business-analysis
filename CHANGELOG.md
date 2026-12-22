@@ -1,5 +1,12 @@
 # MODEVA — Changelog
 
+## P09-12 — 2026-12-22
+
+- Scoped case queue, strict evidence-bound investigations and role/identity-bound delegated conclusions; immutable claims/source/history, public conclusion only.
+- Source drift blocks stale conclusions; material source reopens latest case with prior conclusion retained; source-linked case audit.
+- Durable replay/reload/no-storage dispatch, private/public projections, responsive UI. 56 unit / 182 Mongo / 114 browser, 230 source hashes / 59 runtime screenshots, exact-code CI 5858ba1 success.
+- [Guide194](docs/09-development/DISPUTE_WORK_GUIDE.md), [review051](docs/project-control/REVIEW_P09_12.md); future financial/deployment scopes remain pending.
+
 ## P09-11 — 2026-12-22
 
 - Trusted carrier source mode105, T04 source/physical issue/time guards, duplicate/effect dedup, late/unknown/failure handling.

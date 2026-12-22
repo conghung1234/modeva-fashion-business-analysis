@@ -53,6 +53,14 @@ Hint browser `modeva.disputework.pending.v1:{caseId}`: version/action/target/exp
 |NFR001/002 + source rules | Common transaction/fence, concurrent source/conclusion, audit rollback, original ID after lost commit ACK |
 |UI/ref-review protocol | Case queue no PII, owner public-only result, responsive320/390/768/1440, durable response-loss reload, no-storage dispatch |
 
-`pnpm verify:disputes` chạy toàn bộ regression trước +8 browser case-work. `pnpm verify:disputes-evidence` kiểm source/screenshot freshness. Evidence ở evidence/p09-12; snapshots P09-01…11/design assets giữ nguyên. DB tests chỉ namespace generated có ownership/teardown, không reset demo. Kết quả local/CI ghi sau khi thực chạy, không dùng document review làm product/UAT Passed.
+`pnpm verify:disputes` chạy toàn bộ regression trước +8 browser case-work. `pnpm verify:disputes-evidence` kiểm source/screenshot freshness. Evidence ở evidence/p09-12; snapshots P09-01…11/design assets giữ nguyên. DB tests chỉ namespace generated có ownership/teardown, không reset demo. Kết quả runtime thực tế chốt bên dưới; document review/gate vẫn riêng với product/UAT acceptance.
 
 Chưa separate case reassignment, carrier production, COD/recognition/reporting/completion/cancel/return/refund/POS/social/fullUAT/load/restore/deploy. Case conclusion không đồng nghĩa mọi việc đơn đã hoàn tất. Phần tiếp theo chỉ khi người dùng giao và rà hợp đồng/phụ thuộc.
+
+## Kết quả chốt
+
+`pnpm verify:disputes` trên CI Ubuntu/Chromium Passed **56 unit / 182 Mongo / 114 browser**, lint/typecheck/build/peers/auditprod; 230 source hashes / 59 runtime screenshots. [Receipt](evidence/p09-12/validation.json), [CI exact code 5858ba1 success](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/50943744611), [CI receipt](evidence/p09-12/ci.json). Freshness Passed. A f294c23/B c3a9e98/C 5858ba1 đã kiểm/push từng nhóm; D chỉ docs/receipts.
+
+Local đã cài policy additive, ordersCreated/grantsChanged/countersReset false; không case/source/order/stock hoặc grant demo mới. Muốn Manager/Sales kết luận phải explicit CLI delegation như trên, không lấy bootstrap làm approval. Test DB owned/teardown, snapshots P09-01…11 và design assets giữ nguyên.
+
+ID tiếp DOC-SPEC-195 / DEC-139 / CTRL-REVIEW-052. P09-13 chỉ đề xuất thu/đối soát COD có nguồn, cần rà contracts/authority trước code; chưa thực hiện.

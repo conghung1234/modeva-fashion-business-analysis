@@ -38,3 +38,7 @@ Review hoàn tất khi finding có disposition, checks phù hợp Passed và ph�
 ## Thực thi tiếp P09-11
 
 Counterexamples được kiểm qua runtime: staff cookie/payment bearer không được thay credential carrier; request không set state/amount/verified; source có label/unknown hoặc thiếu giờ không phải T04; alias/race không thêm mốc; source delivery và customer claim giữ hai phía. Named evidence và disposition ở [review050](../project-control/REVIEW_P09_11.md). Một selector UI ban đầu thiếu nhãn in đậm đã được sửa để kiểm đúng cả nhãn/nội dung; không bỏ assertion hoặc gọi failed run là Passed.
+
+## Thực thi tiếp P09-12
+
+Counterexamples: investigate W không conclude C; role union/identity drift không được nâng domain; evidence ID tùy ý không thành nguồn; stale finding không đủ kết luận; material source sau closure phải giữ lịch sử/mở lại đúng case. Source-refresh message phải giữ việc khách đang phản ánh. Named DB/HTTP/UI assertions và findings ở [review051](../project-control/REVIEW_P09_12.md); tài liệu/gate không thay kết quả runtime/CI.

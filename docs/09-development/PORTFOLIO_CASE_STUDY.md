@@ -59,3 +59,9 @@ MODEVA is a simulated fashion commerce and store operations portfolio. It connec
 [Nguồn giao/T04 và phản ánh nhận hàng](DELIVERY_SOURCE_GUIDE.md) bổ sung một ví dụ có thể bảo vệ khi phỏng vấn: event identity khác business effect; carrier reported delivery khác lời khách và khác COD settlement. Cùng nguồn không tạo T04 lặp; thiếu occurredAt không dùng giờ nhập thay thế; customer claim giữ nguyên trước/sau callback. Đây là kiểm chứng kỹ thuật trên dữ liệu mô phỏng, không kết quả kinh doanh.
 
 Runtime hiện hành **54 unit / 169 Mongo / 106 browser**, 218 source hashes / 54 runtime screenshots; [receipt](evidence/p09-11/validation.json), [CI exact-code 4914b4b success](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/50936627714), [ảnh hai phía của phản ánh](evidence/p09-11/dispute-390.png). Giữ các giới hạn full UAT, production carrier, reporting và business pilot đã nêu.
+
+## Bổ sung bằng chứng P09-12
+
+[Điều tra/kết luận phản ánh](DISPUTE_WORK_GUIDE.md) minh họa capability/purpose khác role label, evidence/context khác client flags, conclusion khác việc tự hoàn tiền hoặc sửa source. Phiên bản hồ sơ và nguồn được kiểm lại trước ghi; nguồn mới có thể mở lại case trong khi kết luận trước còn truy vết. Đây là kiểm chứng kỹ thuật trên mô phỏng, không số liệu vận hành thực.
+
+Runtime hiện hành **56 unit / 182 Mongo / 114 browser**, 230 source hashes / 59 runtime screenshots; [receipt](evidence/p09-12/validation.json), [CI exact-code 5858ba1 success](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/50943744611), [ảnh case reopened](evidence/p09-12/reopened-390.png). Giữ các giới hạn business pilot/fullUAT/production/load/restore đã nêu.

@@ -1,5 +1,17 @@
 # Tiến độ MODEVA
 
+**Hiện hành: P09-12 hoàn thành phần lõi mô phỏng, chưa triển khai production.** Có hàng đợi phản ánh, hồ sơ điều tra và kết luận theo bằng chứng hiện hành. Sales điều tra đơn được phân công; Manager điều tra và Manager/Sales kết luận cần ủy quyền riêng gắn với vai trò và danh tính. Phản ánh gốc, nguồn giao hàng, ghi nhận điều tra và kết luận được lưu riêng. Nguồn mới làm mất hiệu lực ghi nhận cũ hoặc mở lại hồ sơ mới nhất, giữ lịch sử kết luận.
+
+[Hướng dẫn P09-12](docs/09-development/DISPUTE_WORK_GUIDE.md) · [Quyết định thiết kế](docs/09-development/ADR-012-DISPUTE-INVESTIGATION.md) · [Review và bằng chứng](docs/project-control/REVIEW_P09_12.md) · [Portfolio](docs/09-development/PORTFOLIO_CASE_STUDY.md) · [Hợp đồng triển khai](docs/09-development/IMPLEMENTATION_CONTRACT.md).
+
+`pnpm verify:disputes` trên CI Ubuntu/Chromium Passed **56 unit / 182 Mongo / 114 browser**, cùng lint, typecheck, build, kiểm tra peer dependencies và audit production dependencies. [Receipt hồi quy](docs/09-development/evidence/p09-12/validation.json) chứa 230 source hashes / 59 runtime screenshots; [CI đúng commit 5858ba1 thành công](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/50943744611), [receipt CI](docs/09-development/evidence/p09-12/ci.json). `pnpm verify:disputes-evidence` kiểm độ khớp của nguồn và ảnh. Đã kiểm thử và push riêng backend f294c23, UI/runner c3a9e98 và bản sửa đồng bộ kiểm thử 5858ba1; commit chốt chỉ cập nhật tài liệu và bằng chứng.
+
+Local đã chạy `pnpm disputes:bootstrap` để cài policy, không thêm quyền hoặc tạo/reset dữ liệu nghiệp vụ. Manager/Sales cần ủy quyền riêng theo hướng dẫn và đăng nhập lại. API103/104 kiểm input, bằng chứng và If-Match của hồ sơ; API073/074/062 bổ sung chế độ đọc, hàng đợi và tra thao tác theo đúng quyền. Lịch sử riêng tư chỉ xuất hiện trên trang nhân viên đã được kiểm quyền. Đã triển khai theo phạm vi 78 route-method nghiệp vụ và 2 health; 112 API thiết kế/120 AC vẫn chưa được nghiệm thu toàn bộ. Giữ 6 vai trò, 24 collection, 368 field, migration 0001, stack và Design System.
+
+Đã bổ sung hợp đồng, case study và quy trình tự phản biện bằng các tình huống phản chứng và bằng chứng chạy thật. Kết luận phản ánh không phát sinh nghiệp vụ kho, thu/hoàn tiền, COD hoặc chuyển trạng thái đơn. Chưa làm phân công lại hồ sơ riêng, carrier production, thu/đối soát COD, ghi nhận doanh thu/báo cáo, hoàn tất/hủy/trả/hoàn tiền, POS/social, full UAT, tải, phục hồi hoặc deploy. Dừng ở P09-12; P09-13 chỉ đề xuất thu/đối soát COD có nguồn sau khi rà hợp đồng và quyền, chưa thực hiện.
+
+## Lịch sử đến P09-11 / earlier snapshot
+
 **Hiện hành: P09-11 hoàn thành core local, chưa deploy.** Nguồn carrier riêng trên API105 áp Shipping→Delivered/T04 sau chuỗi physical handoff/issue có nguồn. Duplicate transport/effect chỉ một T04; ACK/unknown/thiếu giờ/failure giữ đúng review, callback muộn không hồi sinh/lùi đơn. API072/073 lưu và đọc phản ánh own/Sales assigned, giữ lời khách và nguồn carrier riêng, chưa tự kết luận/hoàn tiền.
 
 [Guide P09-11](docs/09-development/DELIVERY_SOURCE_GUIDE.md) · [ADR191](docs/09-development/ADR-011-CARRIER-DELIVERY.md) · [Review050](docs/project-control/REVIEW_P09_11.md) · [Portfolio](docs/09-development/PORTFOLIO_CASE_STUDY.md) · [Hợp đồng triển khai](docs/09-development/IMPLEMENTATION_CONTRACT.md).
