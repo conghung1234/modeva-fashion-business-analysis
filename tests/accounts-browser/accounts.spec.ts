@@ -27,7 +27,8 @@ async function ownTestDatabase(action: (db: import("mongodb").Db) => Promise<voi
 test("Guest is redirected and unsafe/malformed requests are rejected before side effects", async ({ page, request }) => {
   await page.goto("/tai-khoan"); await expect(page).toHaveURL(/\/dang-nhap$/);
   expect((await request.get("/api/v1/me/account")).status()).toBe(401);
-  const input = { loginEmail: "new@modeva.test", password: randomBytes(24).toString("hex"), displayName: "Mô phỏng" };
+  const password = "A" + randomBytes(24).toString("hex");
+  const input = { loginEmail: "new@modeva.test", password, confirmPassword: password, displayName: "Mô phỏng" };
   expect((await request.post("/api/v1/auth/registrations", { data: input })).status()).toBe(403);
   expect((await request.post("/api/v1/auth/registrations", { headers: { ...headers, Origin: "https://other.example" }, data: input })).status()).toBe(403);
   expect((await request.post("/api/v1/auth/registrations", { headers: { ...headers, "Sec-Fetch-Site": "cross-site" }, data: input })).status()).toBe(403);
@@ -37,13 +38,15 @@ test("Guest is redirected and unsafe/malformed requests are rejected before side
   expect((await request.post("/api/v1/auth/registrations", { headers, data: " ".repeat(17000) })).status()).toBe(413);
   expect((await request.post("/api/v1/auth/registrations?unexpected=1", { headers, data: input })).status()).toBe(400);
 });
-test("registration is generic, has no automatic session, and the form works with keyboard", async ({ page, request }) => {
+test("registration rejects duplicates, has no automatic session, and the form works with keyboard", async ({ page, request }) => {
+  const password = "A" + randomBytes(24).toString("hex");
   await page.goto("/dang-ky"); await page.getByLabel("Họ và tên", { exact: true }).fill("Khách mới (mô phỏng)");
-  await page.getByLabel("Email", { exact: true }).fill("registered@modeva.test"); await page.getByLabel("Mật khẩu", { exact: true }).fill(randomBytes(24).toString("hex"));
-  await page.getByRole("button", { name: "Tạo tài khoản", exact: true }).click(); await expect(page.getByRole("heading", { name: "Yêu cầu đã được tiếp nhận." })).toBeVisible();
+  await page.getByLabel("Email", { exact: true }).fill("registered@modeva.test"); await page.getByLabel("Mật khẩu", { exact: true }).fill(password);
+  await page.getByLabel("Xác nhận mật khẩu", { exact: true }).fill(password);
+  await page.getByRole("button", { name: "Tạo tài khoản", exact: true }).click(); await expect(page.getByRole("heading", { name: "Đăng ký thành công." })).toBeVisible();
   expect((await page.context().cookies()).some(c => c.name.includes("session"))).toBe(false);
-  const c = credential("Customer"); const result = await request.post("/api/v1/auth/registrations", { headers, data: { loginEmail: c.email, password: randomBytes(24).toString("hex"), displayName: "Duplicate" } });
-  expect(result.status()).toBe(202); expect((await result.json()).data).toEqual({ status: "accepted", next: "login" }); expect(result.headers()["set-cookie"]).toBeUndefined();
+  const c = credential("Customer"); const result = await request.post("/api/v1/auth/registrations", { headers, data: { loginEmail: c.email, password, confirmPassword: password, displayName: "Duplicate" } });
+  expect(result.status()).toBe(409); expect((await result.json()).error.fields).toContainEqual({ field: "loginEmail", code: "DUPLICATE", message: "Email này đã được đăng ký. Vui lòng đăng nhập." }); expect(result.headers()["set-cookie"]).toBeUndefined();
   await page.goto("/dang-nhap"); await page.keyboard.press("Tab"); await expect(page.getByRole("link", { name: "Đến nội dung chính" })).toBeFocused();
 });
 test("Customer edits own contact and addresses; logout revokes captured session", async ({ page, request }) => {

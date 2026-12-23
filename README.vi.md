@@ -18,6 +18,10 @@ Dự án thương mại thời trang và vận hành cửa hàng, nối phân t�
 
 <a id="business-problem"></a>
 
+Đăng ký mới kiểm email/mật khẩu theo quy tắc chủ website đã chốt, có xác nhận
+và lỗi tiếng Việt tại trường; giữ khả năng đăng nhập tài khoản cũ. Xem
+[contract hiện hành và giới hạn kiểm chứng](docs/09-development/AUTH_CREDENTIAL_POLICY.md).
+
 ## Bài toán nghiệp vụ
 
 Tin nhắn và bảng tính thủ công dễ làm lệch biến thể sản phẩm, cam kết tồn, xử lý đơn và ghi nhận tiền. Bài toán là tránh cam kết mâu thuẫn và giải thích từng biến động hàng/tiền. Đây là [bài toán giả định có nguồn](docs/01-project-initiation/PROBLEM_STATEMENT.md), chưa phải tổn thất đo tại cửa hàng thật.

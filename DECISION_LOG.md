@@ -1,3 +1,19 @@
+# DEC-159 — Email/password đăng ký mới và tương thích tài khoản cũ
+
+Nguồn: người dùng giao Prompt 2 ngày 2026-12-23 theo ràng buộc đã chốt.
+Email đăng ký chỉ ASCII chữ/số/@/dot, trim/lower, đúng định dạng và duy nhất;
+password15–128 ASCII chữ/số, ít nhất một uppercase, không space/special/dấu.
+Không yêu cầu số/chữ thường; giữ blocklist. Confirmation bắt buộc client/server,
+request-only; lỗi tiếng Việt theo field. Duplicate409 thay generic202 được chủ
+website yêu cầu, không thay credential/profile cũ. Login generic lỗi và giữ
+email/password legacy nguyên vẹn; không claim email verified. Giữ Atlas,
+origin, throttle, session, grants/index/model và snapshots nội bộ. Một commit
+cho prompt; kiểm CI/Render theo đúng SHA, không mở prompt khác.
+[Guide](docs/09-development/AUTH_CREDENTIAL_POLICY.md),
+[review](docs/project-control/REVIEW_AUTH_CREDENTIAL_POLICY.md).
+
+---
+
 # DEC-158 — Origin online và thống kê tài khoản theo quyền kỹ thuật
 
 Nguồn: người dùng giao Prompt 1 và yêu cầu tài khoản tập trung, xem số đăng

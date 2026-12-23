@@ -1,6 +1,7 @@
 import { createHmac, randomBytes } from "node:crypto";
 import * as argon2 from "argon2";
 import { configuredOrigin } from "../deploy/origin-config.mjs";
+import { normalizeLoginEmail } from "../src/lib/auth-validation";
 import { Long, type Db, type MongoClient, type ClientSession } from "mongodb";
 import { AccountError, requireCondition, type ContactInput } from "./account-input";
 import { type Actor, type User, record, fence, audit, defaultGrant, authorityAvailable } from "./account-policy";
@@ -46,12 +47,13 @@ export async function throttle(client: MongoClient, db: Db, kind: "login" | "reg
   if (!allowed) throw new AccountError(429, "RATE_LIMITED", undefined, windowSeconds);
 }
 export async function registerCustomer(client: MongoClient, db: Db, input: { loginEmail: string; password: string; displayName: string }) {
+  input = { ...input, loginEmail: normalizeLoginEmail(input.loginEmail) };
   // Hash even duplicate registrations. Never persist the request or log credentials.
   const verifier = await argon2.hash(input.password);
   await client.withSession(s => s.withTransaction(async () => {
     await fence(db, s);
     requireCondition(await authorityAvailable(db, s), 503, "UNAVAILABLE");
-    if (await db.collection("users").findOne({ loginKey: input.loginEmail }, { session: s })) return;
+    if (await db.collection("users").findOne({ loginKey: input.loginEmail }, { session: s })) throw new AccountError(409, "EMAIL_ALREADY_REGISTERED", [{ field: "loginEmail", code: "DUPLICATE", message: "Email này đã được đăng ký. Vui lòng đăng nhập." }]);
     const user = { ...record("SIM-P09-02:customer"), loginKey: input.loginEmail, authHandle: verifier, state: "active", personKey: null, identityEvidenceRef: null, grants: [defaultGrant("Customer")], authVersion: Long.ONE };
     await db.collection("users").insertOne(user, { session: s });
     await db.collection("customers").insertOne({ ...record("SIM-P09-02:registration", user._id), userId: user._id, identityState: "unverified", contact: contactRecord({ name: input.displayName, phone: null, email: input.loginEmail }), addresses: [] }, { session: s });
@@ -61,6 +63,7 @@ export async function registerCustomer(client: MongoClient, db: Db, input: { log
 // A per-process library-generated dummy verifier evens out unknown-account password verification work.
 let dummy: Promise<string> | undefined;
 export async function startSession(client: MongoClient, db: Db, input: { loginEmail: string; password: string }) {
+  input = { ...input, loginEmail: normalizeLoginEmail(input.loginEmail) };
   const user = await db.collection<User>("users").findOne({ loginKey: input.loginEmail });
   dummy ??= argon2.hash(randomBytes(32).toString("hex"));
   const valid = await argon2.verify(user?.authHandle ?? await dummy, input.password);

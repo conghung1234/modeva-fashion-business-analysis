@@ -1,3 +1,11 @@
+## 2026-12-23 — Ràng buộc email và mật khẩu đăng ký
+
+- Kiểm email/password mới thống nhất ở form và server; xác nhận bắt buộc,
+  hiện/ẩn riêng, lỗi tiếng Việt tại trường, không cắt mật khẩu khi dán.
+- Email trùng trả409; giữ credential legacy đăng nhập, không sửa dữ liệu cũ.
+- Thêm 46 unit và 4 browser cases; review lại hai binding QA bị thay đổi.
+- [Phạm vi, bằng chứng và giới hạn](docs/09-development/AUTH_CREDENTIAL_POLICY.md).
+
 ## 2026-12-23 — Đăng nhập online và thống kê tài khoản
 
 - Sửa origin Render/Blueprint, chặn origin .invalid từ startup và auth config.

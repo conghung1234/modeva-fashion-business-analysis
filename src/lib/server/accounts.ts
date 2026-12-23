@@ -5,7 +5,8 @@ import { catalogueOperation } from "../../../database/catalogue";
 import { cookies } from "next/headers";
 import { getIronSession, sealData, unsealData } from "iron-session";
 import { getDatabase, getDatabaseClient } from "../../../database/client";
-import { AccountError, requireCondition, parseInput, strictJson, registerInput, loginInput, ownProfileInput, addressesInput, profileInput, customerInput, staffCreateInput, staffStateInput, grantsInput, versionHeader } from "../../../database/account-input";
+import { AccountError, requireCondition, parseInput, parseAuthInput, strictJson, registrationRequestInput, loginInput, ownProfileInput, addressesInput, profileInput, customerInput, staffCreateInput, staffStateInput, grantsInput, versionHeader } from "../../../database/account-input";
+import { LOGIN_FAILURE_MESSAGE } from "../auth-validation";
 import { authConfiguration, sessionSeconds, resolveActor, accountView, throttle, registerCustomer, startSession, endSession } from "../../../database/account-auth";
 import { actions, type Actor } from "../../../database/account-policy";
 import { ownProfile, profileView, staffView, getStaff, listStaff, listCustomers, customerView, assignedCustomer, requirePermission, updateOwn, changeStaff, changeCustomer, readOperation } from "../../../database/account-service";
@@ -23,7 +24,7 @@ export async function listCursor(actor: Actor, resource: string, after: string) 
   return sealData({ scope: `${actor.user._id.toHexString()}:${actor.user.authVersion.toString()}:${resource}`, after }, { password: authConfiguration().secret, ttl: 900 });
 }
 const messages: Record<string, string> = {
-  BAD_REQUEST: "Yêu cầu không hợp lệ.", UNAUTHENTICATED: "Email hoặc mật khẩu không đúng.", FORBIDDEN: "Bạn chưa được cấp quyền cho thao tác này.", ORIGIN_REJECTED: "Vui lòng tải lại trang MODEVA rồi thử lại.", NOT_FOUND: "Không tìm thấy nội dung trong phạm vi được phép.",
+  BAD_REQUEST: "Yêu cầu không hợp lệ.", UNAUTHENTICATED: LOGIN_FAILURE_MESSAGE, EMAIL_ALREADY_REGISTERED: "Email này đã được đăng ký. Vui lòng đăng nhập.", FORBIDDEN: "Bạn chưa được cấp quyền cho thao tác này.", ORIGIN_REJECTED: "Vui lòng tải lại trang MODEVA rồi thử lại.", NOT_FOUND: "Không tìm thấy nội dung trong phạm vi được phép.",
   VALIDATION_FAILED: "Vui lòng kiểm tra các trường thông tin.", COVERAGE_REQUIRED: "Nhân viên chưa có thông tin định danh và thông tin đăng nhập qua bootstrap.", STATE_CONFLICT: "Trạng thái hiện tại không cho phép thao tác này.", PRECONDITION_FAILED: "Dữ liệu đã thay đổi. Hãy tải lại trước khi lưu.", PRECONDITION_REQUIRED: "Cần phiên bản dữ liệu trước khi lưu.", IDEMPOTENCY_CONFLICT: "Mã gửi lại đã được dùng cho nội dung khác.", RATE_LIMITED: "Bạn đã thử quá nhiều lần. Vui lòng chờ rồi thử lại.", PAYLOAD_TOO_LARGE: "Nội dung vượt quá giới hạn.", UNSUPPORTED_MEDIA_TYPE: "Chỉ nhận JSON.", UNAVAILABLE: "Dịch vụ tài khoản chưa sẵn sàng. Vui lòng thử lại.",
 };
 function response(data: unknown, requestId: string, status = 200, headers?: Record<string, string>) {
@@ -71,14 +72,14 @@ export async function accountRoute(request: Request, segments: string[]) {
     const db = await getDatabase(); const client = await getDatabaseClient();
     const envelope = await sessionEnvelope();
     if (path === "auth/registrations" && method === "POST") {
-      const input = parseInput(registerInput, await jsonBody(request, true));
+      const input = parseAuthInput(registrationRequestInput, await jsonBody(request, true));
       // This local app binds loopback only. Do not trust a caller-supplied forwarding header.
       // HTTPS deployment uses a conservative shared ingress bucket until a trusted IP adapter is configured.
       await throttle(client, db, "register", input.loginEmail, authConfiguration().secure ? "shared-ingress" : "loopback", authConfiguration().secret);
       await registerCustomer(client, db, input); return response({ status: "accepted", next: "login" }, requestId, 202);
     }
     if (path === "auth/session" && method === "POST") {
-      const input = parseInput(loginInput, await jsonBody(request, true));
+      const input = parseAuthInput(loginInput, await jsonBody(request, true));
       await throttle(client, db, "login", input.loginEmail, authConfiguration().secure ? "shared-ingress" : "loopback", authConfiguration().secret);
       const login = await startSession(client, db, input);
       // Revoke the previous browser session and rotate to a new opaque ref on every successful login.

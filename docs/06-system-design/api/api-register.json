@@ -9,7 +9,7 @@
       "operationId": "registerCustomer",
       "method": "post",
       "path": "/auth/registrations",
-      "summary": "Đăng ký Customer, phản hồi generic202",
+      "summary": "Đăng ký Customer mới: 202; email trùng: 409 với lỗi trường email (DEC-159)",
       "actions": [
         "auth.start"
       ],

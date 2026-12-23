@@ -31,9 +31,11 @@ describe("MongoDB account lifecycle and authorization", () => {
     expect(await bootstrapAccounts(client, db, credentials)).toMatchObject({ inserted: 0, guestAccount: false });
     expect(await db.collection("sessions").countDocuments()).toBe(5);
   });
-  it("registers only Customer with an unverified new profile and generic duplicate behavior", async () => {
+  it("registers only one normalized Customer and rejects concurrent duplicates without changing credentials", async () => {
     const input = { loginEmail: "new@modeva.test", displayName: "Tên mô phỏng", password: randomBytes(24).toString("base64url") };
-    await Promise.all([registerCustomer(client, db, input), registerCustomer(client, db, input)]);
+    const results = await Promise.allSettled([registerCustomer(client, db, input), registerCustomer(client, db, { ...input, loginEmail: "  NEW@MODEVA.TEST  " })]);
+    expect(results.filter(result => result.status === "fulfilled")).toHaveLength(1);
+    expect(results.find(result => result.status === "rejected")).toMatchObject({ reason: { status: 409, code: "EMAIL_ALREADY_REGISTERED", fields: [{ field: "loginEmail", code: "DUPLICATE" }] } });
     expect(await db.collection("users").countDocuments({ loginKey: input.loginEmail })).toBe(1);
     const login = await startSession(client, db, input); const profile = await ownProfile(db, login.actor);
     expect(profile.identityState).toBe("unverified"); expect(profile.userId.equals(login.actor.user._id)).toBe(true);

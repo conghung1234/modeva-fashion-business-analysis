@@ -1,5 +1,11 @@
 # ADR-002 — Tài khoản và sáu vai trò
 
+**Bổ sung hiện hành 2026-12-23:** DEC-159 / Prompt 2 thay riêng password/email
+đăng ký mới, yêu cầu xác nhận và trả409 duplicate theo yêu cầu chủ website.
+Login giữ legacy, hash/session/quyền giữ nguyên. Đọc
+[chính sách hiện hành](AUTH_CREDENTIAL_POLICY.md); đoạn generic202/Unicode
+đăng ký bên dưới là quyết định triển khai ban đầu, không còn là rule đăng ký mới.
+
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-SPEC-169 |

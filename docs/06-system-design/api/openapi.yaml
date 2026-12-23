@@ -13,7 +13,7 @@ paths:
   /auth/registrations:
     post:
       operationId: registerCustomer
-      summary: Đăng ký Customer, phản hồi generic202
+      summary: 'Đăng ký Customer mới: 202; email trùng: 409 với lỗi trường email (DEC-159)'
       description: SIM-FND-1. Reject unknown fields/query, enforce server action/object/field scope; controls in
         API_DESIGN_GUIDE.md. No client role/authority override.
       tags:
@@ -40,6 +40,13 @@ paths:
           $ref: '#/components/responses/E500'
         '503':
           $ref: '#/components/responses/E503'
+        '409':
+          description: EMAIL_ALREADY_REGISTERED; fields[].field=loginEmail, code=DUPLICATE; no account/session identifier
+            or credential replacement. Owner-approved duplicate disclosure, DEC-159.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
         '202':
           description: Design outcome only. No live endpoint.
           headers:
@@ -12950,6 +12957,7 @@ components:
               enum:
               - BAD_REQUEST
               - UNAUTHENTICATED
+              - EMAIL_ALREADY_REGISTERED
               - FORBIDDEN
               - ORIGIN_REJECTED
               - NOT_FOUND
@@ -12997,14 +13005,42 @@ components:
       maxLength: 128
       writeOnly: true
       description: 'SIM-FND-02: do not normalize, truncate, return or persist in operation/audit input.'
+    RegistrationEmail:
+      type: string
+      minLength: 3
+      maxLength: 254
+      pattern: ^(?=[A-Za-z0-9.]{1,64}@)[A-Za-z0-9]+(?:\.[A-Za-z0-9]+)*@(?:[A-Za-z0-9]{1,63}\.)+[A-Za-z]{2,63}$
+      description: 'DEC-159: trim outer whitespace and lowercase before validation/storage. ASCII letters/digits/@/dot
+        only; one @; no inner whitespace, accents, hyphen, plus or underscore. Any provider; not proof of email
+        ownership.'
+    RegistrationPassword:
+      type: string
+      minLength: 15
+      maxLength: 128
+      pattern: ^(?=.*[A-Z])[A-Za-z0-9]+(?![\s\S])
+      writeOnly: true
+      description: 'DEC-159: exact input; at least one uppercase ASCII letter; no spaces, accents or special characters;
+        no lowercase/digit requirement. Retain offline common-password rejection. Never normalize, truncate, log
+        or persist plaintext.'
+    LoginPassword:
+      type: string
+      minLength: 1
+      maxLength: 128
+      writeOnly: true
+      description: 'DEC-159: preserve legacy credentials, up to 128 Unicode code points exactly as entered; no new
+        registration composition/minimum rule. Never trim or normalize.'
     RegisterRequest:
       type: object
       additionalProperties: false
       properties:
         loginEmail:
-          $ref: '#/components/schemas/Email'
+          $ref: '#/components/schemas/RegistrationEmail'
         password:
-          $ref: '#/components/schemas/Password'
+          $ref: '#/components/schemas/RegistrationPassword'
+        confirmPassword:
+          $ref: '#/components/schemas/RegistrationPassword'
+          description: Required; must exactly equal password. Cross-field equality is enforced by server validation.
+            Request-only; discarded before persistence.
         displayName:
           type: string
           minLength: 1
@@ -13012,6 +13048,7 @@ components:
       required:
       - loginEmail
       - password
+      - confirmPassword
       - displayName
     LoginRequest:
       type: object
@@ -13020,7 +13057,7 @@ components:
         loginEmail:
           $ref: '#/components/schemas/Email'
         password:
-          $ref: '#/components/schemas/Password'
+          $ref: '#/components/schemas/LoginPassword'
       required:
       - loginEmail
       - password

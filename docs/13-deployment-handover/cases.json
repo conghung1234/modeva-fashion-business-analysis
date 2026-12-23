@@ -40,7 +40,7 @@
         "title": "Guest is redirected and unsafe/malformed requests are rejected before side effects",
         "report": "test-results/accounts-e2e.json",
         "command": "pnpm test:accounts",
-        "bodySha256": "6d3d3f90cb21d7765f494149bea3d7e58a90caade5487119331968f4833a55ea"
+        "bodySha256": "cf2f102cdecd8a9fe9ec162df740fd5114d2d2a908525fc272e3f0ff2a5163a7"
       },
       "blockedReason": null,
       "scopeSource": null
@@ -54,22 +54,22 @@
         "AC-001"
       ],
       "module": "accounts",
-      "scenario": "registration is generic, has no automatic session, and the form works with keyboard",
+      "scenario": "registration rejects duplicates, has no automatic session, and the form works with keyboard",
       "preconditions": [
         "Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.",
         "Guest mới và email Customer có sẵn; mật khẩu giả lập sinh tại runtime"
       ],
       "steps": [
         "Chạy đầy đủ pnpm test:accounts; test có thể dùng trạng thái từ các ca trước trong cùng suite.",
-        "Điền form đăng ký và gửi",
+        "Điền form đăng ký với mật khẩu hợp lệ và xác nhận khớp rồi gửi",
         "đăng ký lại email có sẵn",
         "dùng Tab vào liên kết bỏ qua"
       ],
       "data": "Guest mới và email Customer có sẵn; mật khẩu giả lập sinh tại runtime; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.",
       "expected": [
-        "Phản hồi accepted chung",
-        "không auto-login",
-        "không lộ email tồn tại",
+        "Đăng ký mới hợp lệ trả 202 accepted",
+        "không auto-login hoặc trả định danh phiên",
+        "Email đã tồn tại trả 409 với lỗi loginEmail; DEC-159 thay hành vi generic duplicate cũ theo yêu cầu chủ website",
         "focus bàn phím dùng được"
       ],
       "priority": "P1",
@@ -80,10 +80,10 @@
       "binding": {
         "kind": "playwright",
         "file": "tests/accounts-browser/accounts.spec.ts",
-        "title": "registration is generic, has no automatic session, and the form works with keyboard",
+        "title": "registration rejects duplicates, has no automatic session, and the form works with keyboard",
         "report": "test-results/accounts-e2e.json",
         "command": "pnpm test:accounts",
-        "bodySha256": "d7303297a11f5d1de31c6a1cf288de5da90c7bae38ff7594b986c05510a6ce5a"
+        "bodySha256": "335807fbe31ff896ff5237765b09af5b0c04ed3a9a8dbc43250009cd90e973ae"
       },
       "blockedReason": null,
       "scopeSource": null

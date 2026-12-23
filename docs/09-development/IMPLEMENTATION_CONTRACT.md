@@ -1,5 +1,13 @@
 # Hợp đồng triển khai và đường tra nguồn
 
+## Bổ sung Prompt 2 — 2026-12-23
+
+DEC-159 áp chính sách email/password đăng ký mới theo yêu cầu chủ website;
+confirmPassword là request-only và duplicate trả409 lỗi trường email.
+Đăng nhập giữ credential legacy, không trim password hoặc reset dữ liệu.
+[Contract chi tiết và giới hạn kiểm chứng](AUTH_CREDENTIAL_POLICY.md) thay
+riêng các đoạn chính sách đăng ký cũ; không đổi model, quyền hoặc phiên.
+
 ## Bổ sung theo yêu cầu người dùng 2026-12-23 — tài khoản online
 
 Prompt 1 sửa cấu hình origin, giữ session/authorization. Trang SSR quản trị

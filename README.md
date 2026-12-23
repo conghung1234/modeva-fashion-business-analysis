@@ -18,6 +18,10 @@ A fashion commerce and store operations project that connects business analysis 
 
 <a id="business-problem"></a>
 
+New registrations use the owner's agreed email/password rules, confirmation and
+inline Vietnamese errors; existing credentials keep working. See the
+[current credential contract and verification limits](docs/09-development/AUTH_CREDENTIAL_POLICY.md).
+
 ## Business problem
 
 Manual messages and spreadsheets can separate product variants, stock promises, order work and payment records. The analysis asks how a small store can avoid contradictory commitments and explain each stock or money movement. These are [modelled problems](docs/01-project-initiation/PROBLEM_STATEMENT.md), not measured losses.

@@ -1,3 +1,38 @@
+# Prompt 2 — email và mật khẩu — 2026-12-23
+
+Người dùng đã cho phép thay riêng commit đầu `fa7e109` để Prompt 2 vẫn chỉ
+có một commit công bố. Bản đầu Render `dep-dcliep7f3r2c73c5mk5g` Live đúng
+SHA; kiểm online đăng ký, email trùng, login sai/đúng với email uppercase,
+reload/logout và chặn trang riêng sau logout đạt. Không dùng kết quả bản đầu
+để nhận CI/Render của bản thay thế. Đã sửa focus form trống về Họ và tên theo
+thứ tự hiển thị; kiểm local UI390/1440, unit và build lại Passed. CI bản đầu
+51221204988 đạt140 unit/285 integration/26 trong27 accounts browser; một bài
+dừng đúng ở focus Họ tên, 3 bài chính sách mới còn lại Passed. Release gate
+Failed và không có receipt Passed giả. CI/Render và online phải kiểm lại đúng
+SHA thay thế cuối; không coi các bài chưa chạy sau lỗi là Passed.
+Giữ parent57cf9e7, nhánh archive local fa7e109 và lịch sử trước đó.
+
+Đã triển khai chính sách đăng ký mới, confirmation client/server, duplicate409
+và lỗi trường tiếng Việt; login giữ credential legacy, không normalize password.
+Không đổi Atlas, schema/index/quyền/origin/session/throttle. [Guide](docs/09-development/AUTH_CREDENTIAL_POLICY.md),
+[review](docs/project-control/REVIEW_AUTH_CREDENTIAL_POLICY.md), DEC-159.
+
+Snapshot trước công bố: local lint/typecheck/140 unit Passed; discovery27 bài
+accounts (15 auth +8 catalogue +4 report) khớp release gate. Production build,
+foundation OpenAPI và kiểm tài liệu/README song ngữ Passed. DB/browser local chưa chạy
+do Mongo replica set/Docker daemon không sẵn; không dùng Atlas thay thế.
+Gom mã/test/docs trong một commit mới; CI và Render phải kiểm đúng SHA sau
+công bố, báo riêng kết quả. Không lấy CI/receipt lịch sử làm pass cho mã mới.
+Prompt tiếp theo, portfolio/CV/phỏng vấn vẫn tạm hoãn.
+
+Đóng mốc Prompt 1: source `57cf9e7b36ee04b42a83a614ac972583172ad6aa`, CI
+`51215033513` và docs `51215033834` success; Render `dep-dclht7ou01pc73dviv50`
+Live đúng SHA. Có94 unit/285 integration/171 browser/6 nhóm HTTPS Docker checks.
+Các đoạn Pending/Failed bên dưới là lịch sử trước bản thay thế đã đạt, không
+phải yêu cầu sửa lại origin hoặc chạy lại dữ liệu.
+
+---
+
 # Prompt 1 — đăng nhập online và thống kê tài khoản — 2026-12-23
 
 Người dùng đã cho phép **thay commit vừa tạo** để giữ một commit mới trên

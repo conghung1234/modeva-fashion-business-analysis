@@ -1,3 +1,27 @@
+# Điểm tiếp tục — Prompt 2 — 2026-12-23
+
+Đã có fa7e109 trên GitHub/Render Live; kiểm online auth/duplicate/reload/logout
+đạt. Phát hiện và sửa focus lỗi đầu form; local UI390/1440/unit/build đạt.
+Người dùng đã cho phép thay riêng fa7e109 để giữ một commit Prompt 2; giữ
+parent57cf9e7. CI đầu51221204988:140 unit/285 integration/26 trong27 accounts
+browser Passed, lỗi duy nhất focus Họ tên; release Failed đúng như kiểm thực.
+Công bố bản thay thế và kiểm CI/Render/website lại đúng SHA cuối, không dùng
+kết quả cũ thay thế hoặc nhận các bài chưa chạy Passed.
+
+Đang hoàn tất riêng Prompt 2: chính sách email/password đăng ký mới và
+confirmation client/server, duplicate409, login legacy. Lint/typecheck/140unit
+Passed; build/foundation OpenAPI/tài liệu Passed, discovery27 accounts khớp gate.
+[Phạm vi và kiểm chứng](docs/09-development/AUTH_CREDENTIAL_POLICY.md).
+Gom một commit mới, theo dõi Actions đúng SHA và Render Live, rồi kiểm online.
+Tài liệu là snapshot trước công bố, không nhận CI hoặc deploy tương lai Passed.
+
+Prompt 1 đã đóng ở57cf9e7: CI51215033513/docs51215033834 success, Render
+dep-dclht7ou01pc73dviv50 Live. Những pending/failure bên dưới là lịch sử.
+Giữ Atlas và giới hạn ingress hiện hành; không seed/restore/reset. Chưa mở
+prompt shopping/redirect, trang chủ/chính sách/MoMo hoặc portfolio/CV/phỏng vấn.
+
+---
+
 # Điểm tiếp tục — Prompt 1 — 2026-12-23
 
 Đã có source `512ab24` online và CI 94 unit / 285 integration / 171 browser

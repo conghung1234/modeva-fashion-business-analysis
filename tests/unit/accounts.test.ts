@@ -1,12 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { strictJson, parseInput, registerInput, addressesInput, versionHeader, passwordInput } from "../../database/account-input";
+import { strictJson, parseInput, registerInput, loginInput, addressesInput, versionHeader, passwordInput } from "../../database/account-input";
 import { authConfiguration } from "../../database/account-auth";
 import { defaultGrant, eligible, validateGrants } from "../../database/account-policy";
 
 describe("account input and six-role boundaries", () => {
   it("normalizes email and name but keeps password whitespace/codepoints", () => {
-    const result = parseInput(registerInput, { loginEmail: "  A@EXAMPLE.TEST ", displayName: "  Tên mô phỏng  ", password: "  mật khẩu mô phỏng  " });
-    expect(result.loginEmail).toBe("a@example.test"); expect(result.displayName).toBe("Tên mô phỏng"); expect(result.password).toBe("  mật khẩu mô phỏng  ");
+    const result = parseInput(registerInput, { loginEmail: "  A@EXAMPLE.TEST ", displayName: "  Tên mô phỏng  ", password: "Abcdefghijklmno" });
+    expect(result.loginEmail).toBe("a@example.test"); expect(result.displayName).toBe("Tên mô phỏng"); expect(result.password).toBe("Abcdefghijklmno");
+    expect(parseInput(loginInput, { loginEmail: "  Old+tag@EXAMPLE.TEST ", password: "  mật khẩu mô phỏng  " })).toEqual({ loginEmail: "old+tag@example.test", password: "  mật khẩu mô phỏng  " });
     expect(passwordInput.safeParse("🧵".repeat(14)).success).toBe(false); expect(passwordInput.safeParse("🧵".repeat(15)).success).toBe(true);
   });
   it("rejects mass-assignment staff role and password examples", () => {
