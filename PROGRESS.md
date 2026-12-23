@@ -1,3 +1,20 @@
+# Prompt 3 — còn smoke Docker HTTPS — 2026-12-23
+
+Source9c701f9 đã Live đúng SHA (Render dep-dclm9tbl550s73cm46e0).
+CI51262509647:165unit/285integration/180browser Passed; QA150ca có
+141Passed/9Blocked/0Failed/0NotRun, hardGate Passed trong phạm vi mô phỏng.
+Build ảnh Docker cũng Passed, nhưng smoke HTTPS cuối Failed; toàn bộ release
+chưa Passed. Không dùng QA runtime Passed thay kết quả deployment gate.
+
+Runner cũ chỉ in lỗi tổng quát và artifact chưa lấy được do kết nối tải file
+bị chặn/treo. Đã thêm diagnostic chỉ gồm mã lỗi, vị trí file/dòng và giá trị
+assertion dạng số/boolean hoặc chuỗi allowlist; không in message/body/cookie/
+header/secret/stack nguyên bản. Giữ nguyên fail gate và mọi assertion smoke.
+Chờ CI source diagnostic để xác định lỗi cụ thể, không đoán nguyên nhân hoặc
+nới kiểm tra. Không đổi website, dữ liệu Atlas hoặc mở prompt tiếp theo.
+
+---
+
 # Prompt 3 — hoàn tất phân biệt Customer và Guest trong hồi quy — 2026-12-23
 
 e18c3be đã Live đúng SHA; online guard giỏ và readiness ready đã kiểm lại.

@@ -78,6 +78,14 @@ review cùng DEC-160; snapshots và receipts lịch sử giữ nguyên.
 
 ## Kiểm chứng và phần chờ ở mốc trước công bố
 
+Source9c701f9/CI51262509647 đã Passed165unit/285integration/180browser;
+QA141Passed/9Blocked/0Failed/0NotRun trong phạm vi mô phỏng. Docker image
+build Passed nhưng smoke HTTPS Failed; release tổng thể chưa đạt. Runner
+được bổ sung diagnostic allowlist để xác định assertion/file-line, không
+in thông điệp lỗi tùy ý, request/cookie/secret hoặc đổi bất kỳ smoke assertion.
+Source này đã Live trên Render; deployment online và local-container gate
+là hai bằng chứng riêng. Cần kiểm/sửa phần smoke còn lỗi trước khi đóng Prompt3.
+
 CI51260386291/e18c3be đã qua toàn bộ cart17/checkout15/payments14/orders12/
 fulfillment8/delivery8 và các suite trước đó. Disputes7Passed/1Failed vì
 request tạo đơn đã là Customer, cần403 ở ops thay401. Đã rà/sửa cùng mẫu

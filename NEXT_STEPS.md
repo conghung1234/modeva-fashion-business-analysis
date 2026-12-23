@@ -1,3 +1,13 @@
+# Điểm tiếp tục — Docker HTTPS Prompt 3 — 2026-12-23
+
+9c701f9 Live, CI51262509647 Passed165unit/285integration/180browser và QA
+141Passed/9Blocked. Docker build Passed nhưng smoke cuối Failed, release
+chưa đạt. Đã thêm diagnostic an toàn (mã lỗi/file-line/numeric allowlist),
+giữ nguyên assertions/fail gate. Chạy CI source mới để lấy đúng lỗi rồi sửa;
+không đọc kết quả runtime thành full release Passed, không mở prompt khác.
+
+---
+
 # Điểm tiếp tục — Customer403 và Guest401 Prompt 3 — 2026-12-23
 
 e18c3be Live/ready/guard online đã kiểm. CI51260386291 Passed165unit/285integration,

@@ -28,6 +28,15 @@ if(checking){
   const result=await smokeDeployment(infra,receipt,evidence,image);
   fs.writeFileSync(`${evidence}/deployment.json`,JSON.stringify({...result,sourceCommit:source,qaRuntimeSha256:sha(`${evidence}/validation.json`),recoverySha256:sha(`${evidence}/recovery-drill.json`)},null,2)+"\n");
   console.log(JSON.stringify({deploymentGate:result.result,checks:result.checks.length,screenshots:Object.keys(result.screenshotSha256).length,online:result.onlineDeployment.status}));
- }catch(error){fs.writeFileSync(`${evidence}/deployment-failure.json`,JSON.stringify({result:"Failed",createdAt:new Date().toISOString(),reason:error instanceof Error&&/^[A-Z_]+$/.test(error.message)?error.message:"RELEASE_VALIDATION_FAILED"})+"\n");console.error("RELEASE_VALIDATION_FAILED: inspect current CI logs; no passing deployment receipt published");process.exitCode=1;}
+ }catch(error){
+  // Keep diagnostics useful without publishing request bodies, cookies or secrets.
+  const reason=error instanceof Error&&/^[A-Z_]+$/.test(error.message)?error.message:"RELEASE_VALIDATION_FAILED";
+  const locations=error instanceof Error?[...error.stack?.matchAll(/(?:deploy\/smoke\.mjs|scripts\/release-validation\.mjs):\d+:\d+/g)??[]].map(match=>match[0]):[];
+  const matcher=error?.matcherResult;
+  const safeValue=value=>typeof value==="number"||typeof value==="boolean"?value:typeof value==="string"&&/^(?:\d+|\/dang-nhap|\/gio-hang|private inputs absent)$/.test(value)?value:undefined;
+  const diagnostic={reason,locations,...(matcher?{assertion:matcher.name,expected:safeValue(matcher.expected),actual:safeValue(matcher.actual)}:{})};
+  fs.writeFileSync(`${evidence}/deployment-failure.json`,JSON.stringify({result:"Failed",createdAt:new Date().toISOString(),...diagnostic})+"\n");
+  console.error(JSON.stringify({deploymentFailure:diagnostic}));console.error("RELEASE_VALIDATION_FAILED: no passing deployment receipt published");process.exitCode=1;
+ }
  finally{if(infra)cleanupRecovery(infra);}
 }
