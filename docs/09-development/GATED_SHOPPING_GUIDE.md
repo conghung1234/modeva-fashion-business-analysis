@@ -78,6 +78,15 @@ review cùng DEC-160; snapshots và receipts lịch sử giữ nguyên.
 
 ## Kiểm chứng và phần chờ ở mốc trước công bố
 
+Tiếp tục ngày2026-12-23: source9cc3461 đã push, docsCI51229640223 Passed,
+Render dep-dclj76jncjis73b2711g Live đúng SHA. ApplicationCI51229640389 Failed:
+165unit/285integration Passed, foundation browser1Passed/3Failed; các suite
+phía sau chưa chạy. Fixture foundation cũ thiếu SESSION_PASSWORD và origin3100,
+ca status còn đòi trang public. Bản sửa dùng account setup/teardown với namespace
+localhost generated và receipt riêng; status kiểm redirect rồi login thật,
+kiểm API refresh như cũ. Auth traces tắt; không đổi guard/runtime/Atlas.
+CI mới phải chạy lại toàn bộ gate trước khi nhận hoàn thành kiểm chứng.
+
 Local lint/typecheck,165 unit và production build đã chạy đạt trong quá trình
 triển khai; lần sửa sau phải kiểm lại phần chịu ảnh hưởng. Discovery32 accounts
 cases gồm5 ca navigation mới; gate dự kiến32 và auth subset20. Đã dùng trình

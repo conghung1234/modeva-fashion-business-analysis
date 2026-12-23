@@ -1,4 +1,19 @@
-# Prompt 3 — đăng nhập trước mua sắm — 2026-12-23
+# Prompt 3 — tiếp tục kiểm chứng CI — 2026-12-23
+
+Source `9cc3461` đã push và Render `dep-dclj76jncjis73b2711g` Live đúng SHA.
+CI docs `51229640223` Passed; application `51229640389` Failed tại foundation
+browser: 165 unit/285 integration Passed, browser 1 Passed/3 Failed; các suite
+sau chưa chạy. Không nhận full release Passed hoặc dùng kết quả Prompt 2 thay thế.
+
+Đã sửa fixture foundation dùng namespace localhost generated, receipt sở hữu,
+session secret riêng và origin3100; teardown chỉ xóa đúng namespace sở hữu.
+Ca trạng thái kiểm redirect rồi đăng nhập thật trước kiểm API/reload; ca Guest
+và outage vẫn kiểm guard. Tắt auth traces, không bỏ assertion hay nới guard.
+Đang kiểm bản sửa trước commit mới; CI/Render và online phải xác minh lại.
+
+---
+
+# Prompt 3 - đăng nhập trước mua sắm - 2026-12-23
 
 Đã thêm guard33 trang, HTTP giỏ/checkout chỉ account, next nội bộ qua hai form,
 khôi phục SKU/qty và cart draft khi hết phiên. Giữ preview homepage/policy public,

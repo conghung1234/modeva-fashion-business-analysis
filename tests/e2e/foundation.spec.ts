@@ -1,5 +1,6 @@
 import { execFileSync } from "node:child_process";
 import { mkdir } from "node:fs/promises";
+import fs from "node:fs";
 import { expect, test } from "@playwright/test";
 const evidence = process.env.MODEVA_FOUNDATION_EVIDENCE ?? "docs/09-development/evidence/p09-01";
 
@@ -43,6 +44,13 @@ test("desktop and mobile layout preserve the design system", async ({ page }) =>
 
 test("status page queries the API and keyboard navigation has a visible skip link", async ({ page }) => {
   await page.goto("/trang-thai");
+  await expect(page).toHaveURL(/\/dang-nhap\?/);
+  expect(new URL(page.url()).searchParams.get("next")).toBe("/trang-thai");
+  const customer = JSON.parse(fs.readFileSync(".credentials/foundation-e2e.json", "utf8")).accounts.find((account: { role: string }) => account.role === "Customer");
+  await page.getByLabel("Email", { exact: true }).fill(customer.email);
+  await page.getByLabel("Mật khẩu", { exact: true }).fill(customer.password);
+  await page.getByRole("button", { name: "Đăng nhập", exact: true }).click();
+  await expect(page).toHaveURL(/\/trang-thai$/);
   await expect(page.getByRole("heading", { name: "Nền tảng đã kết nối" })).toBeVisible();
   await page.getByRole("button", { name: "Kiểm tra lại" }).click();
   await expect(page.getByRole("heading", { name: "Nền tảng đã kết nối" })).toBeVisible();

@@ -1,3 +1,13 @@
+# Điểm tiếp tục — sửa CI Prompt 3 — 2026-12-23
+
+`9cc3461` đã online đúng SHA nhưng application CI51229640389 Failed ở
+foundation browser (165unit/285integration Passed; 1browser Passed/3Failed).
+Bản sửa cấu hình fixture/session foundation và login ca trạng thái đang kiểm.
+Commit/push bản sửa quan trọng, theo dõi CI mới, Render Live và kiểm online.
+Không rewrite commit đã công bố, không seed/restore/reset Atlas, không mở prompt khác.
+
+---
+
 # Điểm tiếp tục — Prompt 3 — 2026-12-23
 
 Đang hoàn tất riêng đăng nhập trước mua sắm và return target/selection.

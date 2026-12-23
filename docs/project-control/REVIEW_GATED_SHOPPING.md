@@ -20,6 +20,7 @@
 | Guest contract cũ bị xóa cùng dữ liệu | Model/service Guest compatibility integration giữ nguyên; HTTP/browser cases cập nhật theo owner override | Không reset/migrate Atlas, không gắn account vào Guest data cũ |
 | Test mới nhưng gate đếm cũ | Playwright discovery32 và gate32/auth20 | Giữ unexpected/skipped/flaky checks |
 | Thiếu Mongo local bị gọi Passed | Docker daemon unavailable; chỉ unit/build/manual anonymous local | CI/online phải kiểm riêng theo SHA, không fallback Atlas |
+| Foundation thiếu cấu hình phiên hoặc vẫn kỳ vọng trang trạng thái public | CI51229640389:165unit/285integration Passed, foundation1Passed/3Failed | Fixture riêng localhost/receipt/session/origin3100; kiểm redirect trước login thật rồi kiểm refresh status; Guest/outage guard giữ nguyên; chờ CI bản sửa |
 
 Đã đọc và điều chỉnh các ca QA001/003/045/053/058/059/067/068/071/141/142 bị
 ảnh hưởng bởi query redirect và HTTP Customer-only. Các đổi tên scope khác giữ
