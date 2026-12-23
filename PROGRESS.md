@@ -1,3 +1,20 @@
+# Prompt 3 — hoàn tất phân biệt Customer và Guest trong hồi quy — 2026-12-23
+
+e18c3be đã Live đúng SHA; online guard giỏ và readiness ready đã kiểm lại.
+CI51260386291 đạt165unit/285integration và toàn bộ foundation/accounts/stock/
+inventory/cart17/checkout15/payments14/orders12/fulfillment8/delivery8.
+Disputes7Passed/1Failed: request tạo đơn nay là Customer nên ops trả403,
+không còn là Guest401. Runtime giữ đúng phân quyền; assertion cũ sai actor.
+
+Đã rà các suite còn lại, sửa cùng mẫu trong disputes/COD/completion: giữ
+Customer403, thêm context mới xác minh cookies rỗng và Guest401, dispose sau
+kiểm. Giữ mọi kiểm origin/version/evidence/input/role cũ; không nới guard.
+Chỉ cập nhật binding QA hiện hành nếu test đã có binding, không tạo test case
+hoặc pass mới từ prose. Chờ local checks và CI source mới; các suite sau
+disputes ở run trên chưa chạy. Không sửa runtime/Atlas hoặc mở prompt khác.
+
+---
+
 # Prompt 3 — sửa binding kiểm thử expiry giỏ tài khoản — 2026-12-23
 
 Bản b8a58fa đã Live trên Render dep-dclls28u01pc73e4n45g; đã kiểm online

@@ -1,3 +1,14 @@
+# Điểm tiếp tục — Customer403 và Guest401 Prompt 3 — 2026-12-23
+
+e18c3be Live/ready/guard online đã kiểm. CI51260386291 Passed165unit/285integration,
+cart17/checkout15/payment14/order12/fulfillment8/delivery8 và các suite trước;
+disputes7Passed/1Failed vì buyer request đã login nhưng còn đòi401 thay403.
+Đã sửa disputes/COD/completion: Customer403 + context cookies rỗng Guest401,
+giữ các assertions khác. Kiểm local, công bố và xác minh CI/Render source mới;
+các suite sau disputes chưa chạy, không mở prompt tiếp theo.
+
+---
+
 # Điểm tiếp tục — kiểm chứng TC-QA-053 Prompt 3 — 2026-12-23
 
 b8a58fa Live, online thông báo mới/login/cart/logout đã kiểm. CI51257887866

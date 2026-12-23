@@ -78,6 +78,14 @@ review cùng DEC-160; snapshots và receipts lịch sử giữ nguyên.
 
 ## Kiểm chứng và phần chờ ở mốc trước công bố
 
+CI51260386291/e18c3be đã qua toàn bộ cart17/checkout15/payments14/orders12/
+fulfillment8/delivery8 và các suite trước đó. Disputes7Passed/1Failed vì
+request tạo đơn đã là Customer, cần403 ở ops thay401. Đã rà/sửa cùng mẫu
+trong disputes/COD/completion: Customer403 và context riêng cookies rỗng
+Guest401, giữ mọi assertion origin/version/input/evidence/role. Không đổi
+runtime/quyền/Atlas; bindings hiện hành được review nếu có, không đổi receipt
+lịch sử. Các suite sau disputes chưa chạy ở source này; chờ CI source sửa.
+
 b8a58fa/CI51257887866 attempt2 đã Passed165unit/285integration,
 foundation4/accounts32/stock8/inventory8. Cart16Passed/1Failed tại setup
 TC-QA-053 vì còn tìm source Guest create-context thay operation của account.
