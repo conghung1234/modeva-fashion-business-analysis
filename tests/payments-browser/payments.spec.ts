@@ -34,6 +34,7 @@ const clickPay=(page:Page)=>page.getByRole("button",{name:"Thử thanh toán the
 const paid=(page:Page)=>expect(page.getByText("Đã ghi nhận kết quả thu thử nghiệm. Không thu tiền thật.",{exact:true})).toBeVisible();
 
 test("MoMo original QR and lost response recover one unverified report after reload on mobile and desktop",async({page})=>{
+  const cod=await pending(page.request,delivery);await page.goto(`/don-hang/${cod.id}`);await expect(page.locator(".order-code")).toHaveText(cod.orderCode);await expect(page.locator(".momo-qr")).toHaveCount(0);await expect(page.locator(".momo-panel")).toHaveCount(0);
   const o=await pending(page.request);await page.goto(`/don-hang/${o.id}`);
   await expect(page.getByRole("heading",{name:"Chuyển khoản qua QR MoMo",exact:true})).toBeVisible();
   await expect(page.getByText("Chuyển khoản cần được cửa hàng xác nhận",{exact:true})).toBeVisible();
@@ -44,6 +45,7 @@ test("MoMo original QR and lost response recover one unverified report after rel
   await page.getByRole("button",{name:"Tôi đã chuyển khoản",exact:true}).click();await expect(page.getByRole("alert")).toBeVisible();
   await page.reload();await expect(page.getByText("Đã gửi thông báo — chờ cửa hàng kiểm tra.",{exact:true})).toBeVisible();
   await expect(page.getByRole("button",{name:"Tôi đã chuyển khoản",exact:true})).toHaveCount(0);
+  await expect(page.locator(".momo-qr")).toHaveCount(0);
   const panel=await data<MomoPanel>(await page.request.get(`/api/v1/orders/${o.id}/momo-transfer`));expect(panel.report).toMatchObject({receiptConfirmed:false,evidenceType:"simulated",amountVnd:o.pricing.totalVnd});
   const retry=await data<MomoReport>(await command(page.request,`orders/${o.id}/momo-transfer`,{},o.version));expect(retry.id).toBe(panel.report!.id);
   const current=await data<OwnOrder>(await page.request.get(`/api/v1/orders/${o.id}`));expect(current.state).toBe("Pending");expect(current.paymentSummary).toBe("not_confirmed");

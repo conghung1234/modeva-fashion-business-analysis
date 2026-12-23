@@ -23,16 +23,17 @@ export function MomoTransfer({ panel }: { panel: MomoPanel }) {
     try { await navigator.clipboard.writeText(panel.memo); setCopy("Đã sao chép nội dung chuyển khoản."); }
     catch { setCopy("Chưa sao chép được. Bạn có thể chọn và sao chép nội dung trong ô bên dưới."); }
   }
+  if (!panel.canReport && !report) return null;
   return <section className="panel momo-panel" aria-labelledby="momo-title">
     <p className="eyebrow">MOMO CÁ NHÂN · XÁC NHẬN THỦ CÔNG</p><h2 id="momo-title">Chuyển khoản qua QR MoMo</h2>
     <p className="notice"><strong>Đơn thử nghiệm — không chuyển tiền thật.</strong> QR là ảnh thật do chủ cửa hàng cung cấp. Thông báo thử nghiệm không phải bằng chứng nhận tiền.</p>
     <p><strong>{momoTransfer.notice}</strong></p>
-    <div className="momo-layout"><Image className="momo-qr" src={momoTransfer.image} alt={`Ảnh QR MoMo gốc của ${momoTransfer.recipient}; đơn hiện tại là thử nghiệm, không chuyển tiền thật`} width={1142} height={1249} unoptimized />
+    {!report&&<div className="momo-layout"><Image className="momo-qr" src={momoTransfer.image} alt={`Ảnh QR MoMo gốc của ${momoTransfer.recipient}; đơn hiện tại là thử nghiệm, không chuyển tiền thật`} width={1142} height={1249} unoptimized />
       <div><dl><dt>Mã đơn</dt><dd>{panel.orderCode}</dd><dt>Số tiền theo đơn</dt><dd><strong>{formatVnd(panel.amountVnd)}</strong></dd><dt>Người nhận trên ảnh</dt><dd>{momoTransfer.recipient}</dd></dl>
         <label className="field" htmlFor="momo-memo">Nội dung chuyển khoản</label><input id="momo-memo" readOnly value={panel.memo} onFocus={e => e.target.select()} />
         <button type="button" className="button button-secondary" onClick={() => void copyMemo()}>Sao chép nội dung</button><p role="status">{copy}</p>
         <ol><li>Kiểm tra mã đơn, số tiền và tên người nhận trên ảnh.</li><li>Khi cửa hàng tiếp nhận thanh toán thật, dùng ảnh QR gốc và nhập đúng số tiền, nội dung chuyển khoản.</li><li>Gửi thông báo để cửa hàng kiểm tra chứng từ. Không chuyển lại khi chưa rõ kết quả.</li></ol>
-      </div></div>
+      </div></div>}
     <AccountFeedback error={error} />
     {report ? <div role="status" className="notice"><strong>Đã gửi thông báo — chờ cửa hàng kiểm tra.</strong><p>Chưa xác nhận nhận tiền. Không chuyển khoản lại.</p><p>Số tiền tại lúc báo: {formatVnd(report.amountVnd)} · Nội dung: {report.memo}</p><p>Mã thông báo: {report.id}</p></div> : panel.canReport ? <><p>Nút này chỉ gửi thông báo thử nghiệm; không tự đánh dấu đã thanh toán hoặc hoàn tất đơn.</p><button type="button" className="button" disabled={busy} onClick={() => void send()}>{busy ? "Đang gửi thông báo…" : "Tôi đã chuyển khoản"}</button></> : <p>Trạng thái hoặc phương thức của đơn chưa cho phép gửi thông báo MoMo. Kiểm tra khoản thu hiện có trước khi thao tác.</p>}
     <button type="button" className="text-link payment-refresh" disabled={busy} onClick={() => router.refresh()}>Kiểm tra lại thông báo</button>

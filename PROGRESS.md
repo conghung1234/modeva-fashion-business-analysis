@@ -1,3 +1,19 @@
+# Prompt6 — công bố phần QR/thông báo và rà hiển thị — 2026-12-23
+
+Chủ website đồng ý công khai QR trong GitHub và deploy Render. eb5d08b đã Live
+đúng source tại dep-dclu0qbncjis738m3gh0. Online đã xem QR gốc1142x1249, bài payment
+với cảnh báo chờ kiểm tra và guard đăng nhập của /don-hang. CI51361471871 đạt178unit/289 trong290integration, dừng1testfixture dùng
+If-Match cũ sau mock capture tăng order version. Đã giữ assert412 cho phiên bản
+cũ, đọc version hiện hành rồi assert409/MOMO_REPORT_NOT_ALLOWED; không sửa guard.
+Browser và deployment smoke chưa chạy tại run này. Không write/seed/reset Atlas.
+Rà tiếp thấy QR còn trưng ở COD hoặc sau khi báo; đã ẩn panel không eligible và
+ẩn QR/hướng dẫn sau report. Browser case mới kiểm COD và reload sau báo, giữ17ca.
+Local lint/typecheck/178unit Passed cho bản rà; build/tài liệu Passed. Bản rà và sửa fixture sẽ được kiểm CI source mới. Phần xác nhận nhận tiền thật còn chờ chủ website
+chỉ định email phụ trách tài chính và hợp đồng nguồn/domain tiền thật; không tự
+cấp quyền cho Admin hoặc tái dùng COD. Không coi toàn bộ Prompt6 đã hoàn tất.
+
+---
+
 # Prompt6 — QR MoMo và thông báo chờ kiểm tra — 2026-12-23
 
 Đã xác định ảnh gốc D:\web\anh1.jpg, kiểm SHA256 và chép nguyên byte vào source.

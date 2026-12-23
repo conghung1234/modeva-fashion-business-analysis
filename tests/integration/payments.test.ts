@@ -89,7 +89,8 @@ describe("durable online mock payments",()=>{
   it("MoMo report checks target version and cannot open alongside COD or a competing mock payment attempt",async()=>{
     const p=await pending(pickup,actors.get("customer")!);await expect(reportMomo({...p,version:"99"})).rejects.toMatchObject({status:412});
     const cod=await pending(delivery,actors.get("customer")!);await expect(reportMomo(cod)).rejects.toMatchObject({status:409});
-    await pay(p);await expect(reportMomo(p)).rejects.toMatchObject({status:409});
+    await pay(p);await expect(reportMomo(p)).rejects.toMatchObject({status:412,code:"PRECONDITION_FAILED"});
+    const current=await readOwnOrder(db,p.ctx,p.id);await expect(reportMomo({...p,version:current.version})).rejects.toMatchObject({status:409,code:"MOMO_REPORT_NOT_ALLOWED"});
     expect((await ownMomoPanel(db,p.ctx,p.id)).report).toBeNull();
     const race=await pending(pickup,actors.get("customer")!),results=await Promise.allSettled([reportMomo(race),pay(race)]);expect(results.filter(x=>x.status==="fulfilled")).toHaveLength(1);
     expect(await db.collection("operations").countDocuments({orderId:new ObjectId(race.id),$or:[{sourceRef:"SIM-P06:momo-customer-report"},{kind:"capture"}]})).toBe(1);

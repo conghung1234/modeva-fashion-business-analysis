@@ -14,6 +14,8 @@ số tiền, nội dung dễ sao chép và câu “Chuyển khoản cần đư�
 Đã đối chiếu ảnh: NGUYEN NGO CONG HUNG. Không suy số ví từ số liên hệ hay phần bị che.
 `public/payments/momo-owner.jpg` được chép nguyên byte; Next Image unoptimized;
 không tạo, vẽ lại hoặc biến đổi QR. Chủ website cho phép dùng ảnh trên website.
+Sau chặn tự động ở bước upload, chủ website đã đồng ý rõ công khai ảnh trong
+repository conghung1234/modeva-fashion-commerce và tiếp tục deploy Render.
 
 ## Biên nghiệp vụ hiện hành
 
@@ -21,6 +23,9 @@ Toàn bộ đơn checkout hiện có evidenceType=simulated, method online_mock/
 quyền có điều kiện và chứng từ COD cũng chỉ áp dụng nguồn mô phỏng riêng. Không
 đổi ý nghĩa enum hay migration0001 để biến đơn cũ thành giao dịch thật. QR thật
 không chứng minh cửa hàng đã nhận tiền. Cảnh báo không chuyển tiền thật đặt trước QR.
+Chỉ hiện QR khi đơn được phép gửi báo mới; ẩn toàn bộ panel với COD/đơn đã có
+capture hoặc cancellation mà chưa có report. Sau khi báo chỉ hiện trạng thái chờ,
+không tiếp tục trưng QR hoặc nội dung hướng dẫn tạo lần chuyển khác.
 
 Đợt này triển khai phần trình bày/thông báo/đọc để kiểm tra của Prompt6. Phần xác
 nhận nhận tiền thật **chưa triển khai**, không gọi Prompt6 hoàn tất toàn bộ yêu cầu

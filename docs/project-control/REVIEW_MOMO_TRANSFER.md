@@ -23,3 +23,29 @@
 phải ghi riêng theo source hiện hành. Không seed/reset/restore Atlas. Trường hợp
 cancellation là guard bảo thủ: bất kỳ cancellation operation hiện có đều chặn báo
 mới; không tự xóa báo cũ. Không nới auth, CI assertion hoặc blocker để tuyên bố đạt.
+
+## Rà sau công bố
+
+Chủ website đã đồng ý rõ công khai ảnh QR trong repository và deploy Render.
+eb5d08b đã Live đúng source (dep-dclu0qbncjis738m3gh0); online đã đọc bài payment,
+xem ảnh QR1142x1249 và kiểm /don-hang chuyển về login giữ next. CI51361471871
+sau đó dừng1/290integration ở assertion409 dùng stale If-Match sau mock capture;
+289integration/178unit Passed riêng, browser chưa chạy. Những quan sát này không phải test
+mua hàng/thu tiền trên Atlas.
+
+Finding: UI vẫn trưng QR trên COD hoặc sau thông báo dù POST đã chặn. Đã thêm guard
+ẩn panel khi không có report và không eligible; khi đã có report chỉ hiện trạng thái.
+Browser case MoMo original QR nay tạo COD, chờ .order-code thật trước kiểm không
+panel/QR; sau lost-response/reload cũng kiểm không QR. Không đổi số lượng test/gate.
+Phần xác nhận tiền thật chờ chủ website chỉ định tài khoản phụ trách, không tự
+chuyển Admin kỹ thuật hay delegation COD thành quyền tài chính MoMo.
+
+Finding từ CI: report trả412 trước guard409 vì p.version vẫn1 sau capture. Đã giữ
+kiểm stale412, đọc đúng own order version rồi kiểm409/MOMO_REPORT_NOT_ALLOWED.
+Không nới API hoặc đổi thứ tự guard chỉ để khớp test. Race với mock giữ nguyên
+assert một operation/canonical intent. Lịch sử run thất bại vẫn được giữ.
+
+Rà fixture browser trước chạy lại: suite payments chưa cài order-work read policy,
+nên Manager không thể là positive scoped-reader fixture. Đã bootstrapOrderWork
+chỉ trong namespace test được xác minh; không cấp delegation/quyền tài chính hoặc
+thay dữ liệu live. Giữ assertion Manager200, Sales unassigned404, Admin403.
