@@ -1,3 +1,8 @@
+> Prompt5/DEC-162 bổ sung [7 bài thông tin công khai](STOREFRONT_INFORMATION_GUIDE.md),
+> giữ publication hiện hành cho4key cũ và không seed Atlas. Nội dung website
+> được duyệt chỉ dùng khi chưa có publication; lỗi đọc không coi là thiếu bản.
+> Contract nghiệp vụ và bằng chứng cũ bên dưới là lịch sử.
+
 > Nhận diện hiện hành đã đổi theo [logo/UI người dùng chọn](BRAND_REFRESH.md). Hướng dẫn nghiệp vụ/thiết lập bên dưới vẫn theo hợp đồng từng tính năng; số kiểm thử, receipt và ảnh đánh số bước là lịch sử. Bằng chứng UI hiện tại xem [tiến độ](../../PROGRESS.md); dùng `pnpm verify:aftersales` và `pnpm verify:aftersales-evidence` cho toàn bộ nguồn hiện hành, không dùng receipt cũ để xác nhận giao diện mới.
 
 # MODEVA — Catalogue và sản phẩm

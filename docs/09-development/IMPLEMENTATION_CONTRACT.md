@@ -1,5 +1,13 @@
 # Hợp đồng triển khai và đường tra nguồn
 
+## Prompt5 — thông tin và chính sách — 2026-12-23
+
+DEC-162 bổ sung7 bài public theo FR-031 và điều kiện đổi size30 ngày do chủ
+website duyệt. Publication Mongo hiện hành giữ quyền ưu tiên; chỉ confirmed404
+dùng bản website được duyệt, lỗi khác báo unavailable. Ba key hướng dẫn mới
+không mở API/model. Không đổi eligibility return/refund, full exchange hoặc
+payment thật. [Contract nội dung, nguồn và kiểm chứng](STOREFRONT_INFORMATION_GUIDE.md).
+
 ## Prompt 4 — trang chủ và lời văn khách hàng — 2026-12-23
 
 DEC-161 giới hạn4 featured và4 gợi ý theo Nam/Nữ, giữ đường xem toàn bộ,

@@ -20,6 +20,8 @@ Trang mua sắm và giỏ/checkout yêu cầu đăng nhập; đăng nhập xong 
 
 Trang chủ hiển thị tối đa4 sản phẩm nổi bật và4 gợi ý theo lựa chọn Nam/Nữ, giữ nút xem toàn bộ. Lời văn khách hàng được làm gọn, vẫn công bố thanh toán thử nghiệm và chưa mở bán; xem [contract hiển thị và giới hạn kiểm chứng](docs/09-development/STOREFRONT_PRESENTATION_GUIDE.md).
 
+Mục Thông tin & chính sách có7 bài công khai, giữ bản đã công bố và bổ sung điều kiện đổi size30 ngày chủ website đã duyệt khi chưa có publication. Nội dung mô tả đúng giới hạn mua hàng, thanh toán thử nghiệm và dữ liệu cá nhân; xem [contract](docs/09-development/STOREFRONT_INFORMATION_GUIDE.md) và [phạm vi tham khảo](docs/09-development/STOREFRONT_INFORMATION_SOURCES.md).
+
 <a id="business-problem"></a>
 
 Đăng ký mới kiểm email/mật khẩu theo quy tắc chủ website đã chốt, có xác nhận

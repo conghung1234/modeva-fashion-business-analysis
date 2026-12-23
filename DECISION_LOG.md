@@ -1,3 +1,23 @@
+# DEC-162 — Bảy bài thông tin và chính sách MODEVA
+
+Nguồn: người dùng giao Prompt5 ngày2026-12-23, tiếp tục bộ cải tiến đã chốt.
+Hoàn thiện giới thiệu/liên hệ/mua hàng/giao nhận/đổi size/thanh toán/bảo mật.
+Đổi size30 ngày từ khi nhận, chưa mặc/giặt, còn tem nhãn và mã đơn, tùy tồn;
+MODEVA chịu phí giao sai/lỗi, khách chịu phí tự đổi size; gọi0989413460 trước
+khi gửi. Không tự thêm hạn hoàn tiền, miễn phí vận chuyển hoặc giao nhanh.
+Nội dung khớp chức năng thực có, tham khảo nguồn chính thức có URL/phạm vi.
+
+Website dùng bản được duyệt khi4 key publication cũ xác nhận chưa có bản công
+bố; giữ nguyên publication hiện hành nếu có. Lỗi đọc không thay bằng default.
+Ba hướng dẫn mới chỉ là website copy, không mở key API/schema. Không write,
+seed hoặc reset Atlas. Không tự triển khai full exchange/refund, payment thật,
+email/SMS/chat/tự xóa/export chưa có. [Contract](docs/09-development/STOREFRONT_INFORMATION_GUIDE.md),
+[nguồn](docs/09-development/STOREFRONT_INFORMATION_SOURCES.md),
+[review](docs/project-control/REVIEW_STOREFRONT_INFORMATION.md). FR-031 được bổ
+sung theo quyết định chủ website; tài liệu phân tích cũ tiếp tục là lịch sử.
+
+---
+
 # DEC-161 — Trang chủ bốn gợi ý và lời văn dành cho khách
 
 Nguồn: người dùng giao Prompt 4 ngày 2026-12-23. Giới hạn featured và preview

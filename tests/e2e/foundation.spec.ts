@@ -78,10 +78,15 @@ test("real database outage returns503 without fake catalogue; recovery succeeds"
     await page.goto("/");
     await expect(page.getByRole("heading", { name: "Chưa tải được bộ sưu tập" })).toBeVisible({ timeout: 15000 });
     await expect(page.getByRole("heading", { name: "Sơ mi linen phom thoải mái" })).toHaveCount(0);
+    await page.goto("/thong-tin/returns");
+    await expect(page.getByRole("heading", { name: "Chưa tải được bản thông tin hiện hành", exact: true })).toBeVisible();
+    await expect(page.locator(".information-article")).not.toContainText("30 ngày");
   } finally {
     execFileSync("node", ["scripts/db-up.mjs"], { stdio: "pipe", timeout: 60000 });
   }
   await expect.poll(async () => (await request.get("/api/health/ready")).status(), { timeout: 20000 }).toBe(200);
   await page.goto("/");
   await expect(page.getByRole("heading", { name: "Sơ mi linen phom thoải mái" })).toBeVisible();
+  await page.goto("/thong-tin/returns");
+  await expect(page.locator(".information-article")).toContainText("30 ngày kể từ ngày nhận hàng");
 });

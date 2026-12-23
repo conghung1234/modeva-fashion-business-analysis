@@ -1,3 +1,18 @@
+# Prompt5 — mốc đang được giao — 2026-12-23
+
+Đã triển khai7 nội dung “Thông tin & chính sách” theo DEC-162 và điều kiện đổi
+size30 ngày do chủ website duyệt. Local lint/typecheck/178unit/build Passed,
+accounts discovery34; cần kiểm tài liệu, CI183browser dự kiến và Render đúng
+SHA mới sau push. Mongo/Docker local không khả dụng, không dùng Atlas để test.
+[Contract và giới hạn](docs/09-development/STOREFRONT_INFORMATION_GUIDE.md).
+
+Giữ9 QA Blocked và giới hạn full exchange/refund/production; không mở prompt
+kế tiếp hoặc tự thêm thanh toán thật, cam kết giao/hoàn/miễn phí. Prompt4 đã
+đóng ởf26bd61/CI51340566717/Render Live; pending trong snapshot cũ bên dưới
+không phải việc còn phải làm của Prompt4. Chỉ làm Prompt5 được giao hiện tại.
+
+---
+
 # Prompt 4 — mốc đang được giao — 2026-12-23
 
 Đã triển khai tối đa4gợi ý featured/Nam/Nữ, link xem toàn bộ, responsive và

@@ -20,6 +20,8 @@ Shopping pages and cart/checkout now require a current account. Sign-in returns 
 
 The homepage now previews up to four featured products and four choices per men’s/women’s collection, with links to the full catalogue. Customer copy is clearer while keeping the trial-payment and not-open-for-sale disclosures; see the [presentation contract and validation limits](docs/09-development/STOREFRONT_PRESENTATION_GUIDE.md).
 
+Seven public information pages now cover MODEVA, contact, shopping, delivery, size exchanges, trial payments and privacy. They preserve existing publications, use the owner-approved 30-day size-exchange conditions when no publication exists, and explain current feature limits. See the [content contract](docs/09-development/STOREFRONT_INFORMATION_GUIDE.md) and [reference scope](docs/09-development/STOREFRONT_INFORMATION_SOURCES.md).
+
 <a id="business-problem"></a>
 
 New registrations use the owner's agreed email/password rules, confirmation and

@@ -1,3 +1,37 @@
+# Prompt5 — Thông tin & chính sách — 2026-12-23
+
+Snapshot trước công bố: đã thêm7 bài public và index/mục lục/điều hướng/liên
+hệ; chính sách đổi size30 ngày đúng điều kiện/phí/gọi trước đã duyệt. Hướng
+dẫn mua/tiền/privacy chỉ mô tả chức năng có thật; không bổ sung SLA giao/hoàn,
+miễn phí, payment thật hoặc full exchange. Giữ publication hiện hành, chỉ dùng
+bản được duyệt khi xác nhận chưa có publication; lỗi DB không dùng default.
+Không write/seed/reset Atlas, không đổi model/API/grant hoặc ảnh/nhận diện.
+[Contract](docs/09-development/STOREFRONT_INFORMATION_GUIDE.md),
+[nguồn](docs/09-development/STOREFRONT_INFORMATION_SOURCES.md), DEC-162.
+
+Local lint/typecheck/178unit/production build Passed; accounts discovery34
+(thêm2ca thông tin), tổng browser dự kiến183. Foundation outage mở rộng để
+kiểm không dùng điều kiện30 ngày khi DB không đọc được. Docker local vẫn
+chưa có daemon; suite Mongo/DB browser/Docker smoke chờ CI source mới, không
+dùng Atlas thay test DB. 4screenshot responsive mới được đăng ký freshness;
+review giữ QA catalogue/body hash và receipts cũ. Kiểm tài liệu Passed450MD/
+337IDs/18016links. UI local production với Mongo URI localhost59999 không kết
+nối đã kiểm privacy4width/index7cards/4unavailable và không fallback30ngày;
+đã xem screenshot390/1440, không phải test policy DB active. Chờ công bố đúng
+source và kiểm CI/Render riêng; chưa mở prompt tiếp theo.
+
+## Đóng mốc Prompt4 theo kiểm chứng sau công bố
+
+f26bd61f4168ccd64ce984d8cfcdad6d5ad1224e đã đạt
+[CI51340566717](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/51340566717):
+170unit/285integration/181browser, QA141Passed/9Blocked,6nhóm smoke HTTPS và
+kiểm tài liệu. Render dep-dclsgvijnfac73eqlarg đã Live đúng source; online đã
+kiểm4featured/4Nam/4Nữ/4onesies, desktop/mobile/keyboard và category gate.
+Đây là bằng chứng Prompt4; không gán cho Prompt5. Các đoạn pending bên dưới
+là snapshot trước công bố, không phải yêu cầu chạy lại mốc đã đóng.
+
+---
+
 # Prompt 4 — trang chủ và lời văn khách hàng — 2026-12-23
 
 Snapshot trước công bố: featured và Nam/Nữ tối đa4 thẻ, link đầy đủ giữ nguyên;
