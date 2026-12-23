@@ -79,7 +79,9 @@ test("Customer login and reload preserve its own cart and leave another account 
 });
 test("DB expiry overrides a still-present account cookie before lookup or same-key replay",async({request})=>{
  await ensureBuyer(request,origin);const user=(await(await request.get('/api/v1/me/account')).json()).data;const key=crypto.randomUUID(),c=await data<CartView>(await command(request,'carts',{},undefined,key));let operationId='';
- await ownedDb(async db=>{operationId=(await db.collection('operations').findOne({resultRef:`cart:${c.id}`,sourceRef:'SIM-P09-06:create-context'}))!._id.toHexString();await db.collection('sessions').updateMany({userId:new ObjectId(user.id)},{$set:{expiresAt:new Date(Date.now()-1000)}});});
+ await ownedDb(async db=>{const operation=await db.collection('operations').findOne({resultRef:`cart:${c.id}`,intentKey:key,kind:'cart',sourceRef:'SIM-P09-06:operation',scopeKey:`account:${user.id}`});expect(operation).not.toBeNull();expect(JSON.parse(operation!.inputSnapshot).action).toBe('create');operationId=operation!._id.toHexString();});
+ expect((await request.get(`/api/v1/commerce/operations/${operationId}`)).status()).toBe(200);
+ await ownedDb(db=>db.collection('sessions').updateMany({userId:new ObjectId(user.id)},{$set:{expiresAt:new Date(Date.now()-1000)}}).then(()=>{}));
  expect((await request.get(`/api/v1/carts/${c.id}`)).status()).toBe(401);expect((await command(request,'carts',{},undefined,key)).status()).toBe(401);expect((await request.get(`/api/v1/commerce/operations/${operationId}`)).status()).toBe(401);
 });
 test("the UI marks a quote expired after five minutes and never presents it as a reservation",async({page})=>{

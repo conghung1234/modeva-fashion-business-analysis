@@ -1,3 +1,22 @@
+# Prompt 3 — sửa binding kiểm thử expiry giỏ tài khoản — 2026-12-23
+
+Bản b8a58fa đã Live trên Render dep-dclls28u01pc73e4n45g; đã kiểm online
+login về giỏ, giỏ vẫn trống, thông báo giỏ/đơn theo tài khoản và logout.
+CI51257887866 attempt1 dừng lúc khởi tạo recovery container, trước runtime;
+attempt2 đạt165unit/285integration/foundation4/accounts32/stock8/inventory8.
+Cart16Passed/1Failed: TC-QA-053 còn query sourceRef Guest create-context,
+trong khi operation của Customer dùng SIM-P09-06:operation và account scope.
+Đây là lỗi setup assertion; chưa tới bước expiry, không phải guard đã fail.
+
+Đã sửa query theo cartId + exact intentKey + kind + account scope + source
+thật; assert operation tồn tại/action=create và GET200 trước expiry. Sau đó
+expire sessions trong owned generated DB và giữ đủ cart/replay/lookup401.
+Đã review lại body binding TC-QA-053; giữ lịch sử Phase11/12/13 receipts.
+Chỉ đổi test/binding/tài liệu; chờ kiểm local và CI mới đúng source sửa.
+Không nhận các suite sau cart Passed; Atlas không được dùng cho test expiry.
+
+---
+
 # Prompt 3 — chốt nội dung mua sắm và kiểm online — 2026-12-23
 
 Bản sửa fixture đã công bố tại `17ae492`, Render `dep-dcllnioae00c73aa190g`

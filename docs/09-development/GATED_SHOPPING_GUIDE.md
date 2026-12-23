@@ -78,6 +78,14 @@ review cùng DEC-160; snapshots và receipts lịch sử giữ nguyên.
 
 ## Kiểm chứng và phần chờ ở mốc trước công bố
 
+b8a58fa/CI51257887866 attempt2 đã Passed165unit/285integration,
+foundation4/accounts32/stock8/inventory8. Cart16Passed/1Failed tại setup
+TC-QA-053 vì còn tìm source Guest create-context thay operation của account.
+Đã sửa selector theo cart/intent/kind/source/account thật và assert GET200
+trước expiry, giữ ba401 sau expiry (read/replay/lookup). Binding TC-QA-053
+được review lại; không đổi runtime hoặc receipts lịch sử. Các suite sau cart
+chưa chạy, cần CI source mới. Attempt1 dừng trước runtime ở recovery startup.
+
 Kiểm online trên17ae492/Render dep-dcllnioae00c73aa190g: một Customer có nhãn
 thử nghiệm được đăng ký qua UI; login/register giữ sort/q và đích sản phẩm,
 SKU M/CRM cùngqty3 giữ qua reload và logout/login; giỏ vẫn trống, không tự thêm

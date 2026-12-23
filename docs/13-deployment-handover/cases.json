@@ -2188,7 +2188,7 @@
         "title": "DB expiry overrides a still-present account cookie before lookup or same-key replay",
         "report": "test-results/cart-e2e.json",
         "command": "pnpm test:cart",
-        "bodySha256": "acd3b60ab40472723514a25dd7cbb47d90b998b45ca3be998d79748632846dd0"
+        "bodySha256": "44996d16169ec1ca3c17b45d6b6b9ace82be5c24c9f1124443646d5d3c14624c"
       },
       "blockedReason": null,
       "scopeSource": null

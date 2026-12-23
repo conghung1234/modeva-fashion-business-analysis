@@ -22,6 +22,7 @@
 | Thiếu Mongo local bị gọi Passed | Docker daemon unavailable; chỉ unit/build/manual anonymous local | CI/online phải kiểm riêng theo SHA, không fallback Atlas |
 | Foundation thiếu cấu hình phiên hoặc vẫn kỳ vọng trang trạng thái public | CI51229640389:165unit/285integration Passed, foundation1Passed/3Failed | Fixture riêng localhost/receipt/session/origin3100; kiểm redirect trước login thật rồi kiểm refresh status; Guest/outage guard giữ nguyên; chờ CI bản sửa |
 | Điền hai form có cùng label khi App Router còn đang chuyển trang | CI51256390277: foundation4Passed, accounts31Passed/1Failed ở login sau detour; online thao tác sau khi form hiện đã đạt | Helper chờ URL/heading login trước điền, kiểm response login200 và giữ nguyên target/query/fragment assertions; không tăng timeout hoặc bỏ ca |
+| Expiry giỏ account nhưng setup vẫn tìm nguồn tạo Guest | CI51257887866 attempt2: accounts32Passed/cart16Passed1Failed, query trả null trước expiry | Đọc database/cart.ts: source SIM-P09-06:operation và scope account; query exact intent/cart, assert create + GET200 trước expiry, giữ read/replay/lookup401 sau expiry; review binding TC-QA-053 mới |
 
 Đã đọc và điều chỉnh các ca QA001/003/045/053/058/059/067/068/071/141/142 bị
 ảnh hưởng bởi query redirect và HTTP Customer-only. Các đổi tên scope khác giữ

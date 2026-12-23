@@ -1,3 +1,14 @@
+# Điểm tiếp tục — kiểm chứng TC-QA-053 Prompt 3 — 2026-12-23
+
+b8a58fa Live, online thông báo mới/login/cart/logout đã kiểm. CI51257887866
+attempt2 Passed165unit/285integration/foundation4/accounts32/stock8/inventory8;
+cart16Passed/1Failed vì query operation còn source Guest trong TC-QA-053.
+Đã sửa sang exact intent/account/source thật, GET200 trước expiry rồi giữ đủ
+ba401 sau expiry; binding mới được review. Kiểm local, công bố và theo dõi
+CI/Render đúng SHA mới. Các suite sau cart chưa chạy; không mở prompt khác.
+
+---
+
 # Điểm tiếp tục — bản chốt Prompt 3 — 2026-12-23
 
 Fixture fix17ae492 đã Live; online registration/login return query và SKU/qty,
