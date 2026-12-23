@@ -21,7 +21,7 @@ services:
       - key: MONGODB_DB
         sync: false
       - key: APP_ORIGIN
-        sync: false
+        value: https://modeva-demo.onrender.com
       - key: SESSION_PASSWORD
         generateValue: true
       - key: MODEVA_MOCK_PAYMENT_BEARER

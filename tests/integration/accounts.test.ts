@@ -9,6 +9,7 @@ import { startSession, endSession, resolveActor, registerCustomer, throttle } fr
 import { defaultGrant, permits, record, type Actor } from "../../database/account-policy";
 import { ownProfile, profileView, updateOwn, changeStaff, changeCustomer, assignedCustomer, listCustomers, listStaff, readOperation } from "../../database/account-service";
 import { pruneAuthAudit } from "../../database/auth-maintenance";
+import { accountActivity } from "../../database/account-activity";
 
 describe("MongoDB account lifecycle and authorization", () => {
   const name = `modeva_test_${randomBytes(8).toString("hex")}`; const secret = randomBytes(48).toString("hex");
@@ -37,6 +38,22 @@ describe("MongoDB account lifecycle and authorization", () => {
     const login = await startSession(client, db, input); const profile = await ownProfile(db, login.actor);
     expect(profile.identityState).toBe("unverified"); expect(profile.userId.equals(login.actor.user._id)).toBe(true);
     expect(login.actor.user.grants.map(g => g.role)).toEqual(["Customer"]);
+  });
+  it("shows only aggregate registration and login counts to a currently authorized administrator", async () => {
+    const data = await accountActivity(db, actor("admin").ref);
+    expect(data).toMatchObject({ accounts: 2, newAccounts: 2, successfulLogins: 6, signedInAccounts: 6 });
+    const c = credentials.find(c => c.email === "admin@modeva.test")!;
+    const second = await startSession(client, db, { loginEmail: c.email, password: c.password });
+    expect(await accountActivity(db, second.ref)).toMatchObject({ successfulLogins: 7, signedInAccounts: 6 });
+    await endSession(client, db, second.ref);
+    await expect(accountActivity(db, second.ref)).rejects.toMatchObject({ status: 401 });
+    for (const role of ["customer", "sales", "warehouse", "manager"]) await expect(accountActivity(db, actor(role).ref)).rejects.toMatchObject({ status: 403 });
+    await expect(accountActivity(db, undefined)).rejects.toMatchObject({ status: 401 });
+    expect(Object.keys(data).sort()).toEqual(["accounts", "asOf", "newAccounts", "signedInAccounts", "since", "successfulLogins"]);
+    const admin = actor("admin").actor.user;
+    await db.collection("users").updateOne({ _id: admin._id }, { $set: { state: "locked" } });
+    await expect(accountActivity(db, actor("admin").ref)).rejects.toMatchObject({ status: 401 });
+    await db.collection("users").updateOne({ _id: admin._id }, { $set: { state: "active" } });
   });
   it("rejects unknown and locked accounts generically", async () => {
     await expect(startSession(client, db, { loginEmail: "unknown@modeva.test", password: randomBytes(24).toString("hex") })).rejects.toMatchObject({ status: 401, code: "UNAUTHENTICATED" });

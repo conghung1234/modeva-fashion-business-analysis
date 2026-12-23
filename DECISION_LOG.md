@@ -1,3 +1,20 @@
+# DEC-158 — Origin online và thống kê tài khoản theo quyền kỹ thuật
+
+Nguồn: người dùng giao Prompt 1 và yêu cầu tài khoản tập trung, xem số đăng
+ký/đăng nhập ngày 2026-12-23. Dùng Atlas runtime hiện có; mật khẩu chỉ argon2,
+không cho owner xem mật khẩu rõ/hash. Sửa APP_ORIGIN thật cả Render service
+(merge một key) và Blueprint; parser startup/auth chung chặn .invalid và
+mismatch metadata service, giữ exact origin/intent/cookie guards.
+
+Thêm trang SSR /van-hanh/tai-khoan đọc tổng hợp users và auth.login 24 giờ;
+kiểm account.inspect_scope technical qua current session/policy. Không thêm
+API/schema/quyền, không mở hồ sơ khách cho Admin. Số liệu gồm data mẫu và
+nhân viên theo nhãn; không phải số người online hay khách hàng đã xác minh.
+Giữ retention/throttle cũ; chưa tuyên bố tải lớn/trusted ingress/production
+readiness. [Guide](docs/09-development/CUSTOMER_AUTH_GUIDE.md).
+
+---
+
 # DEC-157 — Trình bày Phase14 trên canonical repository
 
 User ưu tiênPhase14 trước và yêu cầu dừng sau khi hoàn thành. Giữ repo modeva-fashion-commerce đã nối Render, không tạo/đổi remote theo tên gợi ý; giữ canonicaldoc/API/model/evidence paths và thêm docs/14-github-portfolio. HaiREADME26nhóm/12shortcutBA+web, actualpreview/hash/editablesources, nofabricatedROI/employment/UAT. DOC277–280/reviewCTRL064. CI tài liệu riêng không thay fullapplicationgate; công khai failure e8ce730. Không triển khai webrequests/policy/QR hoặcCV trong mốc này. [Review](docs/project-control/REVIEW_PHASE14.md).

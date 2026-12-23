@@ -3,12 +3,16 @@ import { ArrowUpRight, ShieldCheck, UsersRound, UserRound, PackageCheck } from "
 import { workspaceAccount } from "@/lib/server/account-pages";
 import { AccountShell, AccessDenied } from "@/components/account-shell";
 import { roleLabels } from "@/lib/account-ui";
+import { permits } from "../../../database/account-policy";
+import { getDatabase } from "../../../database/client";
 export const metadata = { title: "Không gian làm việc" };
 export const dynamic = "force-dynamic";
 export default async function WorkspacePage() {
   const current = await workspaceAccount(); const { account, staff, customers, catalogue, stock, inventory, isStaff } = current;
   if (!isStaff) return <AccessDenied />;
+  const activity = await permits(await getDatabase(), current.actor.user, "account.inspect_scope", "technical");
   return <AccountShell workspace orders={current.orders} inventory={inventory} stock={stock} catalogue={catalogue} staff={staff} customers={customers} active="/van-hanh" email={account.displayLogin}><div className="page-heading"><p className="eyebrow">MODEVA WORKSPACE</p><h1>Một ngày làm việc<br /><em>gọn gàng hơn.</em></h1><p>{account.roles.map(r => roleLabels[r]).join(" · ")}</p></div><div className="workspace-banner"><ShieldCheck size={22} /><div><strong>Đúng vai trò. Đúng phần việc.</strong><p>Quyền truy cập dựa trên phân công hiện tại của tài khoản.</p></div><span className="badge">Mô phỏng</span></div><div className="workspace-cards">{current.reports&&<Link className="workspace-card" href="/van-hanh/bao-cao"><PackageCheck size={25}/><h2>Báo cáo có nguồn</h2><p>Mười chỉ số, mốc chốt và truy nguyên. Chỉ tài khoản có quyền báo cáo được xem dữ liệu.</p><span>Mở báo cáo →</span></Link>}
+    {activity && <Link className="workspace-card" href="/van-hanh/tai-khoan"><UsersRound size={25}/><h2>Thống kê tài khoản</h2><p>Tổng tài khoản khách hàng, đăng ký mới và đăng nhập trong 24 giờ.</p><span>Xem thống kê →</span></Link>}
     {current.aftersales && <Link className="workspace-card" href="/van-hanh/tra-hoan"><PackageCheck size={25}/><h2>Trả hàng &amp; hoàn tiền</h2><p>Nhận/kiểm hàng, xét điều kiện và duyệt hoàn theo nguồn riêng.</p><span>Mở hàng đợi trả/hoàn →</span></Link>}
     {current.cancellations && <Link className="workspace-card" href="/van-hanh/huy-don"><PackageCheck size={25}/><h2>Hủy đơn theo nguồn</h2><p>Rà lưu ký, chặn giao, tiền và lượt mã theo quyền riêng.</p><span>Mở hàng đợi hủy →</span></Link>}
     {current.completion && <Link className="workspace-card" href="/van-hanh/hoan-tat"><PackageCheck size={25}/><h2>Hoàn tất &amp; ghi nhận</h2><p>Rà nguồn giao, bản ghi nhận gốc và các nghĩa vụ còn lại.</p><span>Mở hàng đợi hoàn tất →</span></Link>}

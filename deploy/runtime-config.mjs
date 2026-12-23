@@ -1,3 +1,4 @@
+import { configuredOrigin } from "./origin-config.mjs";
 // Startup checks return field names/codes only, never configuration values.
 export function runtimeConfiguration(env = process.env) {
   const issues = [];
@@ -6,8 +7,7 @@ export function runtimeConfiguration(env = process.env) {
   if (env.MONGODB_URI && !/^mongodb(?:\+srv)?:\/\//.test(env.MONGODB_URI)) issues.push("MONGODB_URI:FORMAT");
   if (env.MONGODB_DB && !/^[a-z][a-z0-9_]{2,62}$/.test(env.MONGODB_DB)) issues.push("MONGODB_DB:FORMAT");
   try {
-    const origin = new URL(env.APP_ORIGIN);
-    if (origin.origin !== env.APP_ORIGIN || origin.protocol !== "https:" || origin.username || origin.password) issues.push("APP_ORIGIN:HTTPS_ORIGIN_REQUIRED");
+    configuredOrigin(env);
   } catch { if (env.APP_ORIGIN) issues.push("APP_ORIGIN:FORMAT"); }
   if (env.SESSION_PASSWORD && (env.SESSION_PASSWORD.length < 32 || /^(?:REPLACE_|example|changeme)/i.test(env.SESSION_PASSWORD))) issues.push("SESSION_PASSWORD:GENERATED_SECRET_REQUIRED");
   if (env.MODEVA_ALLOW_DEMO_SETUP === "true") issues.push("MODEVA_ALLOW_DEMO_SETUP:DISABLE_ON_HOSTING");

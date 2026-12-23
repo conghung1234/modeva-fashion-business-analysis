@@ -18,7 +18,7 @@ LABEL org.opencontainers.image.source="https://github.com/conghung1234/modeva-fa
 COPY --from=build --chown=node:node /app/.next/standalone ./
 COPY --from=build --chown=node:node /app/.next/static ./.next/static
 COPY --from=build --chown=node:node /app/public ./public
-COPY --chown=node:node deploy/runtime-config.mjs deploy/start.mjs ./deploy/
+COPY --chown=node:node deploy/runtime-config.mjs deploy/origin-config.mjs deploy/start.mjs ./deploy/
 USER node
 EXPOSE 3000
 HEALTHCHECK --interval=30s --timeout=8s --start-period=30s --retries=3 \

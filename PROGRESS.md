@@ -1,3 +1,71 @@
+# Prompt 1 — đăng nhập online và thống kê tài khoản — 2026-12-23
+
+Người dùng đã cho phép **thay commit vừa tạo** để giữ một commit mới trên
+main, gồm quy tắc chung và toàn bộ Prompt 1. Chỉ thay source `512ab24` bằng
+bản đã sửa bộ đếm CI; kiểm expected SHA trước khi thay, giữ parent `b574f17`
+và bản lưu local của commit cũ. Không thay lịch sử trước đợt cải tiến.
+Syntax Node, diff/text/link checks và Playwright discovery 23 accounts cases
+đạt cho bản sửa gate. CI/Render của commit thay thế phải kiểm lại riêng.
+
+CI `51211113743` attempt 2 của source `512ab24` đã đạt 94 unit / 285
+integration / 171 browser, gồm bài thống kê tài khoản mới. Release gate vẫn
+Failed do bộ đếm accounts cố định 22 thay vì 23. Đã chuẩn bị sửa expected
+count và metadata subset; chờ công bố/CI mới, chưa nhận full release Passed.
+Render source `512ab24` đã tự deploy Live với trigger new_commit; kiểm lại
+online mật khẩu sai, hai hồ sơ khách, reload/logout, Customer bị chặn thống
+kê Admin và reflow 390/1440 đạt. Bản local quy tắc cũ giữ tại nhánh archive.
+
+Theo yêu cầu mới, tiếp tục Prompt 1 và bổ sung số liệu quản trị tài khoản.
+[Hướng dẫn/giới hạn](docs/09-development/CUSTOMER_AUTH_GUIDE.md),
+[tự review](docs/project-control/REVIEW_CUSTOMER_AUTH.md), DEC-158.
+
+Đã tái hiện lỗi origin bằng trình duyệt thật. Đã merge riêng APP_ORIGIN đúng
+https://modeva-demo.onrender.com trên Render, redeploy cấu hình
+`dep-dclhf0c0916s7395oh2g` Live trên source b574f17. Đã tạo một tài khoản
+kiểm thử mới bằng UI online, đăng nhập, reload giữ phiên, logout và kiểm
+trang riêng sau logout chuyển về đăng nhập. Không seed/restore/reset Atlas.
+Source cấu hình chưa có bản sửa mã mới tại mốc kiểm trên; không gọi đây là
+bằng chứng deployment của commit sắp push.
+
+Mã mới: Blueprint lưu origin chuẩn; parser dùng chung chặn .invalid và origin
+khác service Render; giữ guard/cookie/phiên. Có trang SSR quản trị thống kê
+users và auth success 24 giờ, technical capability riêng, không lộ mật khẩu.
+Tài khoản tập trung ở Atlas, mật khẩu argon2, không gửi mật khẩu rõ cho owner.
+
+Local lint/typecheck/94 unit/build Passed; integration không chạy do MongoDB
+127.0.0.1:27018 ECONNREFUSED, 17 ca chưa chạy. CI và deployment bản mã mới
+chờ xuất bản/kiểm chứng đúng SHA, không dùng receipt lịch sử thay thế.
+HTTPS rate limit vẫn có bucket chung (30 login/15m, 10 register/h): chưa
+kiểm tải nhiều người hoặc xác minh adapter ingress riêng từng IP.
+Chưa triển khai Prompt 2 hoặc các phần trang chủ/chính sách/QR/phase khác.
+
+---
+
+# Quy tắc chung cải tiến website — 2026-12-23
+
+Đã đọc hướng dẫn, tiến độ và hợp đồng triển khai/review; working tree sạch trên
+`main`, HEAD ban đầu `b574f175340108aeacf971f2bf1d8cb32aacfc07`.
+Đã ghi tám quy tắc chung vào [AGENTS.md](AGENTS.md): bảo toàn nhận diện và dữ
+liệu Atlas, giữ bảo mật và bằng chứng, kiểm thử đúng phạm vi, gom commit theo
+prompt, xác minh riêng local/CI/Render và ưu tiên trải nghiệm khách hàng.
+
+Phạm vi đợt này chỉ là quy tắc làm việc và cập nhật điểm tiếp tục; chưa sửa
+ứng dụng, cấu hình Render hoặc dữ liệu. Prompt 1 trước đó đã được người dùng
+dừng, chưa sửa origin/đăng nhập; chỉ tiếp tục khi được giao lại. Portfolio
+tuyển dụng, CV và phỏng vấn tạm hoãn; không tự mở phase khác.
+
+Local: `scripts/check_documents.py` Passed — 439 Markdown, 331 Document IDs,
+17.950 local links/anchors; `git diff --check` Passed. Đây là kiểm tra tài liệu,
+không phải kiểm thử ứng dụng. Không chạy build hoặc test cần database cho
+thay đổi chỉ gồm quy tắc và tiến độ.
+
+Kết nối Git tới GitHub thất bại tại cổng 443 khi kiểm remote; chưa xác minh
+được remote main, CI mới hoặc phiên bản Render. Kết quả commit/push sẽ báo
+theo thực tế khi bàn giao; các kết quả lịch sử bên dưới không chứng minh
+trạng thái phiên bản mới.
+
+---
+
 CI Phase14 documentation f5cb9e3: SUCCESS — https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/51086388236 . Full application CI riêng, không nhận kết quả doc checks thành product gate. Bản chốt thêm logo hash:8visuals, local439Markdown/331IDs/17948links Passed.
 
 # Phase14 — GitHub Portfolio

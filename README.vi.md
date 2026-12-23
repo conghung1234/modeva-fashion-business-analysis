@@ -14,7 +14,7 @@ Dự án thương mại thời trang và vận hành cửa hàng, nối phân t�
 
 ## Website online
 
-[Mở MODEVA](https://modeva-demo.onrender.com). Render Docker + Atlas; chủ tài khoản đã cung cấp ảnh triển khai Live thành công. Đăng nhập online hiện bị chặn do cấu hình origin; xem [lỗi đã biết và giới hạn bằng chứng](docs/14-github-portfolio/EVIDENCE_GUIDE.md). Có thể bắt đầu bằng xem sản phẩm; không công bố tài khoản nhân viên hoặc tuyên bố đã tích hợp thanh toán thật.
+[Mở MODEVA](https://modeva-demo.onrender.com). Render Docker + Atlas; chủ tài khoản đã cung cấp ảnh triển khai Live thành công. Đã sửa cấu hình origin và kiểm tra đăng ký/đăng nhập khách hàng online. Bổ sung thống kê tài khoản cho quản trị kỹ thuật; xem [phạm vi, kiểm chứng và giới hạn còn lại](docs/09-development/CUSTOMER_AUTH_GUIDE.md). Có thể bắt đầu bằng xem sản phẩm; không công bố tài khoản nhân viên hoặc tuyên bố đã tích hợp thanh toán thật.
 
 <a id="business-problem"></a>
 

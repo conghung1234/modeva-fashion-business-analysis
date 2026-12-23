@@ -1,3 +1,47 @@
+# Điểm tiếp tục — Prompt 1 — 2026-12-23
+
+Đã có source `512ab24` online và CI 94 unit / 285 integration / 171 browser
+Passed. Release gate vẫn Failed vì đếm accounts 22 thay vì 23; đã sửa
+expected count và metadata, giữ mọi kiểm lỗi/skipped/flaky. Người dùng đã
+cho phép thay riêng commit mới này để giữ một commit công bố; cần kiểm
+CI và Render đúng SHA thay thế. Các đoạn chờ công bố phía dưới là lịch sử
+trước lần công bố đầu, không phải yêu cầu làm lại tính năng hoặc dữ liệu.
+
+Đang hoàn tất Prompt 1 và bổ sung thống kê tài khoản theo yêu cầu mới.
+Cấu hình origin đã sửa trên Render; UI online đã đăng ký/đăng nhập/reload/
+logout/chặn trang riêng sau logout thành công ở deploy cấu hình b574f17.
+[Chi tiết nguồn và giới hạn](docs/09-development/CUSTOMER_AUTH_GUIDE.md).
+
+Cần công bố phần mã + kiểm thử + tài liệu đã gom, theo dõi CI đúng SHA và
+Render deploy đúng commit, kiểm lại website. Trang quản trị thống kê mới
+chưa được xác nhận online ở mốc tài liệu này. Không gọi local integration
+Passed khi MongoDB/Docker chưa chạy. Giữ Atlas; không seed/restore/reset.
+
+Giới hạn: HTTPS ingress dùng chung rate limit cần được xác minh/thay adapter
+trước khi nhận đã hỗ trợ lượng lớn khách đồng thời. Không hiển thị mật khẩu
+cho owner. Các prompt 2–7, portfolio tuyển dụng, CV/phỏng vấn và phase khác
+chưa được giao triển khai trong đợt này.
+
+---
+
+# Điểm tiếp tục hiện hành — 2026-12-23
+
+Đã thiết lập [quy tắc chung](AGENTS.md) cho các đợt cải tiến website. Ưu tiên
+một commit cho mỗi prompt hoàn thành, gom mã/kiểm thử/tài liệu và sửa nhỏ;
+push mốc hoàn thành, kiểm riêng local, CI đúng SHA và Render đúng phiên bản.
+
+**Chờ người dùng giao prompt triển khai tiếp theo.** Prompt 1 sửa origin và
+đăng nhập online đã bị dừng trước khi sửa file; lần này chỉ thực hiện nguyên
+tắc chung. Chưa triển khai ràng buộc email/mật khẩu, chặn trang mua sắm,
+trang chủ, chính sách hoặc QR MoMo. Portfolio tuyển dụng, CV và phỏng vấn
+đang tạm hoãn. Không tự chuyển sang Phase 15/16/17.
+
+Giữ Atlas, nhận diện, ảnh và các chức năng tốt; không seed/restore/reset hoặc
+nới bảo mật. Giữ nhật ký và nguồn kỹ thuật. Các mục bên dưới là lịch sử,
+không thay thế phạm vi người dùng vừa giao hoặc trạng thái CI/online mới.
+
+---
+
 # Điểm dừng sau Phase14
 
 Phase14 GitHub Portfolio đã có [đầu ra](docs/14-github-portfolio/README.md), README song ngữ và checks tài liệu. **Dừng chờ người dùng yêu cầu tiếp**, không tự thực hiện Phase15/16/17 hoặc các thay đổi web.

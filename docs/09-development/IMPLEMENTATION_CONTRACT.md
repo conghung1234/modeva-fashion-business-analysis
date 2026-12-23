@@ -1,5 +1,14 @@
 # Hợp đồng triển khai và đường tra nguồn
 
+## Bổ sung theo yêu cầu người dùng 2026-12-23 — tài khoản online
+
+Prompt 1 sửa cấu hình origin, giữ session/authorization. Trang SSR quản trị
+`/van-hanh/tai-khoan` tiêu thụ `account.inspect_scope` technical để đọc số
+tổng hợp users/auth.login trong 24 giờ; không mở hồ sơ khách, password/token,
+quyền nghiệp vụ hoặc API mới. Không đổi model 24 collections/368 fields.
+[Hợp đồng số liệu, kiểm chứng và giới hạn](CUSTOMER_AUTH_GUIDE.md).
+
+
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | DOC-SPEC-187 |

@@ -38,4 +38,9 @@ describe("account input and six-role boundaries", () => {
     expect(authConfiguration({ ...env, APP_ORIGIN: "https://modeva.example" })).toMatchObject({ secure: true, cookieName: "__Host-modeva_session" });
     expect(() => authConfiguration({ ...env, SESSION_PASSWORD: "" })).toThrow(); expect(() => authConfiguration({ ...env, APP_ORIGIN: "http://modeva.example" })).toThrow();
   });
+  it("uses only configured origins, rejects the old placeholder and keeps hosted cookies secure", () => {
+    const env = { SESSION_PASSWORD: "s".repeat(48), APP_ORIGIN: "https://modeva-demo.onrender.com" };
+    expect(authConfiguration(env)).toMatchObject({ origin: env.APP_ORIGIN, secure: true, cookieName: "__Host-modeva_session" });
+    for (const APP_ORIGIN of ["https://modeva.invalid", "https://sub.modeva.invalid", "https://modeva-demo.onrender.com/", "https://modeva-demo.onrender.com/path", "https://user:pass@modeva-demo.onrender.com", "https://modeva-demo.onrender.com?x=1"]) expect(() => authConfiguration({ ...env, APP_ORIGIN })).toThrow();
+  });
 });

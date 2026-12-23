@@ -14,7 +14,7 @@ A fashion commerce and store operations project that connects business analysis 
 
 ## Live demo
 
-[Open MODEVA](https://modeva-demo.onrender.com). Render Docker + Atlas; the owner supplied a successful Live deployment. Online sign-in currently rejects the actual site origin; see [known issues and evidence limits](docs/14-github-portfolio/EVIDENCE_GUIDE.md). Browsing is the public entry point; no working public staff credentials or real payment integration are claimed.
+[Open MODEVA](https://modeva-demo.onrender.com). Render Docker + Atlas; the owner supplied a successful Live deployment. The hosted origin configuration has been corrected and customer registration/sign-in checked online. Technical administrators can inspect aggregate account activity; see [scope, validation and remaining limits](docs/09-development/CUSTOMER_AUTH_GUIDE.md). Browsing is the public entry point; no working public staff credentials or real payment integration are claimed.
 
 <a id="business-problem"></a>
 

@@ -18,6 +18,39 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 ## MODEVA project context and review
 
+### Quy tắc chung cho đợt cải tiến website — 2026-12-23
+
+Các quy tắc sau áp dụng cho từng prompt cải tiến được người dùng giao:
+
+- Tiếp tục trong repository `D:\web\modeva-fashion-commerce`. Trước khi sửa,
+  đọc file này, đầu `PROGRESS.md`, `NEXT_STEPS.md`, hợp đồng triển khai và nguồn
+  nghiệp vụ liên quan. Kiểm tra Git trước khi sửa và commit; bảo toàn thay đổi
+  chưa commit của người dùng, không ghi đè hoặc đưa chúng vào commit của mình.
+- Giữ logo, tông trắng–xanh, hai hình nhân vật hiện tại, màu nguyên bản của
+  quần áo và các chức năng đang hoạt động tốt, trừ phần được giao thay đổi.
+- Bảo toàn dữ liệu Atlas: không seed, restore, reset hoặc ghi đè database đang
+  dùng. Kiểm thử phá hủy chỉ chạy trên môi trường riêng, xác minh rõ quyền sở
+  hữu và database/container đích trước khi khởi tạo hoặc dọn dữ liệu.
+- Giữ kiểm tra origin, phân quyền, giới hạn thử đăng nhập và bảo vệ phiên;
+  sửa nguyên nhân của lỗi, không xóa hoặc nới kiểm tra để che lỗi.
+- Giữ nhật ký, nguồn dữ liệu, tài liệu kỹ thuật nội bộ và bằng chứng lịch sử.
+  Cập nhật tài liệu liên quan khi hành vi website thay đổi; không gắn bằng
+  chứng kiểm thử cũ cho phiên bản mã mới.
+- Kiểm thử phù hợp phạm vi thay đổi trước khi commit. Ưu tiên một commit cho
+  một prompt đã hoàn thành, gồm mã, kiểm thử và tài liệu liên quan; gom các
+  chỉnh sửa nhỏ trước khi commit. Chỉ tách thêm khi có phần độc lập hoặc bản
+  sửa quan trọng. Push mốc hoàn thành, kiểm CI đúng SHA và xác nhận Render
+  triển khai đúng phiên bản; không tự viết lại lịch sử hoặc force-push.
+- Báo riêng kiểm tra local, CI và website online; ghi rõ phần còn chờ, lỗi
+  và giới hạn. Khi không truy cập được GitHub/Render, báo chưa xác minh;
+  không suy deploy thành công từ push hoặc CI. Deploy không phải nghiệm thu
+  kinh doanh hoặc xác nhận sẵn sàng kinh doanh đầy đủ.
+- Ưu tiên trải nghiệm khách hàng. Tạm hoãn portfolio tuyển dụng, CV và phỏng
+  vấn. Chỉ làm prompt đang được giao; không tự mở prompt/phase kế tiếp hoặc
+  coi backlog là sự cho phép triển khai. Prompt bị dừng phải chờ được giao lại.
+
+### Traceability and review
+
 Group commits around meaningful completed features, important fixes or reviewable
 deliverables, including their related tests and documentation. Avoid tiny commits
 per file or command. Push each completed meaningful milestone promptly. This is a

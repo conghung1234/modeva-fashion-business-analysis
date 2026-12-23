@@ -1,5 +1,6 @@
 import { createHmac, randomBytes } from "node:crypto";
 import * as argon2 from "argon2";
+import { configuredOrigin } from "../deploy/origin-config.mjs";
 import { Long, type Db, type MongoClient, type ClientSession } from "mongodb";
 import { AccountError, requireCondition, type ContactInput } from "./account-input";
 import { type Actor, type User, record, fence, audit, defaultGrant, authorityAvailable } from "./account-policy";
@@ -8,11 +9,9 @@ export const sessionSeconds = 8 * 60 * 60;
 export function authConfiguration(env: Record<string, string | undefined> = process.env) {
   const secret = env.SESSION_PASSWORD;
   requireCondition(secret && secret.length >= 32 && !secret.startsWith("REPLACE_"), 503, "UNAVAILABLE");
-  let origin: URL;
-  try { origin = new URL(env.APP_ORIGIN ?? ""); } catch { throw new AccountError(503, "UNAVAILABLE"); }
-  const local = origin.protocol === "http:" && ["127.0.0.1", "localhost"].includes(origin.hostname) && env.MODEVA_ALLOW_DEMO_SETUP === "true";
-  requireCondition(origin.origin === env.APP_ORIGIN && (origin.protocol === "https:" || local) && !origin.username && !origin.password, 503, "UNAVAILABLE");
-  return { secret, origin: origin.origin, secure: !local, cookieName: local ? "modeva_session_dev" : "__Host-modeva_session" };
+  let config: ReturnType<typeof configuredOrigin>;
+  try { config = configuredOrigin(env, true); } catch { throw new AccountError(503, "UNAVAILABLE"); }
+  return { secret, origin: config.origin, secure: !config.local, cookieName: config.local ? "modeva_session_dev" : "__Host-modeva_session" };
 }
 export function opaqueBucket(kind: string, value: string, secret: string) {
   return createHmac("sha256", secret).update(`${kind}\0${value}`).digest("hex");

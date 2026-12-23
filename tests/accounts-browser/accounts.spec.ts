@@ -123,6 +123,19 @@ test("durable login limits return 429 Retry-After without leaking unknown accoun
   const blocked = await request.post("/api/v1/auth/session", { headers, data: { loginEmail: "unknown-rate@modeva.test", password: randomBytes(24).toString("hex") } });
   expect(blocked.status()).toBe(429); expect(Number(blocked.headers()["retry-after"])).toBeGreaterThan(0);
 });
+
+test("account statistics are private, role-scoped and responsive", async ({ page }) => {
+  await ownTestDatabase(async db => { await db.collection("auditLogs").deleteMany({ subjectType: "auth_bucket" }); });
+  await page.goto("/van-hanh/tai-khoan"); await expect(page).toHaveURL(/\/dang-nhap$/);
+  await uiLogin(page, "Customer"); await page.goto("/van-hanh/tai-khoan");
+  await expect(page.getByRole("heading", { name: "Chưa có quyền truy cập" })).toBeVisible();
+  await uiLogin(page, "Admin"); await page.getByRole("link", { name: /Thống kê tài khoản/ }).click();
+  await expect(page.getByRole("heading", { name: "Đăng ký & đăng nhập" })).toBeVisible();
+  await expect(page.getByText("Tổng tài khoản khách hàng", { exact: true })).toBeVisible();
+  await expect(page.getByText("Mật khẩu được băm an toàn và không hiển thị cho quản trị viên.")).toBeVisible();
+  for (const width of [390, 1440]) { await page.setViewportSize({ width, height: 1000 }); expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true); }
+  await page.reload(); await expect(page.getByRole("heading", { name: "Đăng ký & đăng nhập" })).toBeVisible();
+});
 test("responsive login, profile and workspace keep readable layouts and real screenshots", async ({ page }) => {
   fs.mkdirSync(evidence, { recursive: true });
   for (const width of [320, 390, 768, 1440]) {

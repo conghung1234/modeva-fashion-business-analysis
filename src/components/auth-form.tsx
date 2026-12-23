@@ -24,7 +24,7 @@ export function AuthForm({ register = false }: { register?: boolean }) {
       <label>Email<input required type="email" name="loginEmail" autoComplete="username" maxLength={254} placeholder="ban@example.com" aria-invalid={error?.fields.some(f => f.field === "loginEmail") || undefined} /></label>
       <label>Mật khẩu<span className="password-field"><input required type={visible ? "text" : "password"} name="password" autoComplete={register ? "new-password" : "current-password"} minLength={15} maxLength={256} aria-describedby="password-hint" aria-invalid={error?.fields.some(f => f.field === "password") || undefined} /><button type="button" onClick={() => setVisible(!visible)} aria-label={visible ? "Ẩn mật khẩu" : "Hiện mật khẩu"} aria-pressed={visible}>{visible ? <EyeOff size={19} /> : <Eye size={19} />}</button></span></label>
       <p id="password-hint" className="field-hint">15–128 ký tự. Có thể dùng một cụm từ dài, dễ nhớ.</p>
-      <AccountFeedback error={error} />
+      <AccountFeedback error={error} fieldLabels={{ loginEmail: "Email", password: "Mật khẩu", displayName: "Họ và tên" }} />
       <button className="button button-primary full-width" disabled={busy}>{busy ? "Đang xử lý…" : register ? "Tạo tài khoản" : "Đăng nhập"}<ArrowRight size={18} /></button>
     </form>
     <p className="auth-switch">{register ? "Đã có tài khoản?" : "Lần đầu ghé MODEVA?"} <Link className="text-link" href={register ? "/dang-nhap" : "/dang-ky"}>{register ? "Đăng nhập" : "Tạo tài khoản"}</Link></p>

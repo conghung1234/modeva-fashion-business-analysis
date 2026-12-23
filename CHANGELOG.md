@@ -1,3 +1,11 @@
+## 2026-12-23 — Đăng nhập online và thống kê tài khoản
+
+- Sửa origin Render/Blueprint, chặn origin .invalid từ startup và auth config.
+- Thêm thống kê tài khoản/đăng nhập 24 giờ bằng SSR, chỉ quyền technical.
+- Giữ băm mật khẩu, session, rate limit và dữ liệu Atlas; cải thiện lỗi tài khoản.
+- [Phạm vi và kiểm chứng](docs/09-development/CUSTOMER_AUTH_GUIDE.md); không
+  dùng kết quả deploy cấu hình để nhận đã kiểm mã mới hoặc sẵn sàng kinh doanh.
+
 # Phase14 — GitHub Portfolio
 
 Viết lại README tiếngAnh/Việt, thêm mục lục/case study/map/evidenceguide, previews có nguồn, assetcreditindex, manifestSHA và documentCI. Giữ app/DB/design và historicalreceipts. Không sửa liveauth/UI hoặc MoMo. Xem [portfolio index](docs/14-github-portfolio/README.md).
