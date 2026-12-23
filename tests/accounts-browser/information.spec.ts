@@ -12,7 +12,7 @@ test("seven information pages are public, preserve approved exchange terms and d
   expect(new Set(await cards.evaluateAll(links => links.map(link => link.getAttribute("href")))).size).toBe(7);
   for (const key of keys) {
     await page.goto(`/thong-tin/${key}`);
-    await expect(page.locator("main h1")).toBeVisible();
+    await expect(page.locator(".information-heading h1")).toBeVisible();
     expect(new URL(page.url()).pathname).toBe(`/thong-tin/${key}`);
     await expect(page.getByRole("navigation", { name: "Thông tin và chính sách MODEVA", exact: true }).locator('[aria-current="page"]')).toHaveAttribute("href", `/thong-tin/${key}`);
   }
@@ -45,7 +45,7 @@ test("information navigation, anchors and guarded shopping links work across pho
   for (const width of [320, 390, 768, 1440]) {
     await page.setViewportSize({ width, height: 1000 });
     for (const [path, name] of [["/thong-tin", "information"], ["/thong-tin/returns", "exchange"], ["/thong-tin/privacy", "privacy"]]) {
-      await page.goto(path);await expect(page.locator("main h1")).toBeVisible();await page.evaluate(() => document.fonts.ready);
+      await page.goto(path);await expect(page.locator(".information-heading h1")).toBeVisible();await page.evaluate(() => document.fonts.ready);
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
       if ([390, 1440].includes(width) && name !== "privacy") await page.screenshot({ path: `${evidence}/${name}-${width}.png`, fullPage: true });
     }

@@ -1,5 +1,10 @@
 # Prompt5 — mốc đang được giao — 2026-12-23
 
+fde9191 đã Live và kiểm online7 bài; CI mốc đó chưa chốt. Bản sửa kiểm thử
+tiếp theo chỉ chờ heading nội dung thay h1 loading của Next trước chụp ảnh;
+cần kiểm CI/Render đúng source cuối, không gán UI hoặc CI cũ thành toàn bộ
+bằng chứng source mới. Không thay runtime ở bản sửa điểm chờ.
+
 Đã triển khai7 nội dung “Thông tin & chính sách” theo DEC-162 và điều kiện đổi
 size30 ngày do chủ website duyệt. Local lint/typecheck/178unit/build Passed,
 accounts discovery34; cần kiểm tài liệu, CI183browser dự kiến và Render đúng

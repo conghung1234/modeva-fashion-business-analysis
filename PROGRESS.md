@@ -1,3 +1,15 @@
+# Prompt5 — chờ đúng nội dung khi kiểm responsive — 2026-12-23
+
+fde9191 đã Live: kiểm online đủ7 bài public, điều kiện đổi size30ngày/phí/tồn/
+gọi trước, contact/giờ, payment/privacy và TOC Enter390px; CTA mua về login
+giữ next=/san-pham. CI51345865633 của mốc này còn đang chạy, chưa gọi Passed.
+Quan sát Next streaming cho thấy main h1 có thể còn là heading loading khi
+bài đang tải. Hai test thông tin mới nay chờ .information-heading h1 để kiểm
+và chụp đúng bài thật; không sửa runtime, giảm assertion hoặc tăng timeout.
+Kiểm local/tài liệu và CI của source sửa kiểm thử được theo dõi riêng.
+
+---
+
 # Prompt5 — Thông tin & chính sách — 2026-12-23
 
 Snapshot trước công bố: đã thêm7 bài public và index/mục lục/điều hướng/liên

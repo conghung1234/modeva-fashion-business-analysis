@@ -100,7 +100,9 @@ không thay đánh giá pháp lý trước khi mở bán.
 dùng điều kiện cũ, static guide không đọc DB và một key lỗi không che key khác.
 2 browser mới kiểm public7 bài, điều kiện30 ngày/phí/điện thoại, nội dung thanh
 toán/bảo mật, API boundary, TOC bàn phím, shopping/account guard và responsive
-320/390/768/1440. Bốn screenshot index/returns390/1440 được đăng ký freshness.
+320/390/768/1440. Chờ riêng information-heading h1 của bài đã tải, không dùng
+h1 tổng quát có thể là trạng thái loading khi Next đang stream. Bốn screenshot
+index/returns390/1440 được đăng ký freshness.
 Ca Mongo outage thật trong foundation nay kiểm không rơi về30 ngày khi DB
 không đọc được, rồi đọc lại bản đã duyệt sau recovery. Ca Manager publication
 hiện có tiếp tục kiểm title mới do Manager công bố được hiển thị.

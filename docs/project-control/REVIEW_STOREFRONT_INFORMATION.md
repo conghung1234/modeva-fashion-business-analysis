@@ -18,6 +18,7 @@
 | Điện thoại/email/giờ giữa footer và bài bị lệch | store-contact dùng chung; browser kiểm tel/mailto/địa chỉ/giờ | Giữ đúng giá trị hiện hữu; không tự gửi liên hệ |
 | Mục lục/bài dài tràn mobile, keyboard không dùng được | Browser320/390/768/1440, anchor Enter, 4 screenshot mới và no pageerror | CSS scope information; không sửa hình hoặc màu gốc |
 | Key lạ render nhầm default hoặc test épHTTP404 dù đã stream | Load definition trước reader; browser not-found/no information-article | Dùng notFound tại render path; kiểm consumer giao diện, không nhầm streaming200 với bài hợp lệ |
+| Test/screenshot chờ nhầm h1 của loading thay vì bài đã tải | Kiểm online fde9191: một lần đọc main h1 còn trả “Đang chuẩn bị không gian…” dù phần bài đang stream; chờ information-heading h1 trả đúng title | Hai test mới chờ heading riêng của nội dung trước assert/screenshot; không đổi website, bỏ assertion hoặc tăng timeout |
 
 8 unit resolver mới và2 browser mới được đọc assertion thực; foundation outage
 được mở rộng, không bỏ assertion cũ. Unit kiểm QA catalogue vẫn Passed, không
