@@ -1,3 +1,21 @@
+# Prompt 3 — đã tái hiện nguyên nhân smoke redirect — 2026-12-23
+
+Local production build, origin HTTPS chuẩn và anonymous GET/gio-hang trả200,
+không có Location, nhưng có meta __next-page-redirect tới login next=/gio-hang
+reason=required; không có nội dung giỏ. Không cần DB cho phép thử anonymous,
+URI local và DB probe riêng; không dùng Atlas. Hướng dẫn redirect của Next.js
+đang cài xác nhận redirect trong streaming context được gửi bằng meta tag.
+
+Smoke cũ dùng APIRequestContext và đòi response.url=/dang-nhap; HTTP client
+không thực thi meta redirect. Đã đổi riêng assertion trang sau restart sang
+trình duyệt thật: chờ login, đúng origin/path/next/reason, heading login hiện
+và heading nội dung giỏ không hiện. Giữ readiness Mongo và mọi nhóm smoke khác.
+Không sửa guard/runtime để phục vụ kiểm thử. Diagnostic allowlist vẫn giữ.
+Chờ CI đúng source sửa; runtime9c701f9 trước đó165unit/285integration/180browser
+Passed không tự xác nhận deployment gate của bản mới.
+
+---
+
 # Prompt 3 — còn smoke Docker HTTPS — 2026-12-23
 
 Source9c701f9 đã Live đúng SHA (Render dep-dclm9tbl550s73cm46e0).

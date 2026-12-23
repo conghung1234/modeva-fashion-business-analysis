@@ -1,3 +1,14 @@
+# Điểm tiếp tục — browser redirect smoke Prompt 3 — 2026-12-23
+
+Đã tái hiện local anonymous/gio-hang200 + HTML meta redirect, không Location
+và không nội dung giỏ. Next.js streaming redirect hoạt động qua browser;
+APIRequestContext không thực thi meta. Smoke sau restart đã đổi sang browser,
+giữ origin/path/next/reason/login heading/no cart body cùng readiness và các
+nhóm kiểm cũ. Kiểm local, công bố rồi xác minh CI/Render đúng SHA. Giữ Atlas,
+chỉ Prompt3; không nhận full release Passed trước CI source mới.
+
+---
+
 # Điểm tiếp tục — Docker HTTPS Prompt 3 — 2026-12-23
 
 9c701f9 Live, CI51262509647 Passed165unit/285integration/180browser và QA

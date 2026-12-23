@@ -78,6 +78,15 @@ review cùng DEC-160; snapshots và receipts lịch sử giữ nguyên.
 
 ## Kiểm chứng và phần chờ ở mốc trước công bố
 
+Đã tái hiện bằng production build local: anonymous GET/gio-hang có HTTP200,
+không Location, HTML chứa meta redirect tới /dang-nhap?next=/gio-hang và
+reason=required; không chứa nội dung giỏ. Đây là streaming redirect đúng
+hướng dẫn Next.js đang cài. Smoke APIRequestContext không thực thi meta tag,
+nên không được dùng response.url làm kết luận browser guard thất bại.
+Smoke sau restart nay dùng browser và giữ kiểm đúng origin/path/next/reason,
+heading login hiện/no cart heading; readiness Mongo và mọi kiểm khác giữ.
+Phép thử anonymous local không kết nối hay thay đổi Atlas. Cần CI source sửa.
+
 Source9c701f9/CI51262509647 đã Passed165unit/285integration/180browser;
 QA141Passed/9Blocked/0Failed/0NotRun trong phạm vi mô phỏng. Docker image
 build Passed nhưng smoke HTTPS Failed; release tổng thể chưa đạt. Runner
