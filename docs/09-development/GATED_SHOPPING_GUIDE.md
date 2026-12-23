@@ -78,6 +78,24 @@ review cùng DEC-160; snapshots và receipts lịch sử giữ nguyên.
 
 ## Kiểm chứng và phần chờ ở mốc trước công bố
 
+Kiểm online trên17ae492/Render dep-dcllnioae00c73aa190g: một Customer có nhãn
+thử nghiệm được đăng ký qua UI; login/register giữ sort/q và đích sản phẩm,
+SKU M/CRM cùngqty3 giữ qua reload và logout/login; giỏ vẫn trống, không tự thêm
+hoặc tạo đơn. Width390 không tràn ngang; trang thông tin vẫn công khai.
+External next không được truyền vào link đăng ký. Không sửa expiry trong Atlas;
+expiry và cách ly giỏ thuộc CI localhost. Không seed/restore/reset dữ liệu.
+
+Rà UI sau smoke: các dòng giỏ/đơn cũ hướng dẫn Guest đã đổi sang tài khoản
+khách hàng và quyền xem đơn của chính mình; không thay service/proof lịch sử.
+Local lint/typecheck/165unit Passed; commit chốt chứa phần chữ này phải được
+CI và Render xác minh lại. Bằng chứng online17ae492 không tự xác nhận commit sau.
+
+CI51256390277 đạt165unit/285integration/foundation4 và31/32accounts; một ca
+login sau register detour còn lỗi. Helper chờ URL và heading đúng form login
+trước điền vì hai form có cùng label, đồng thời kiểm HTTP login200 rồi mới
+kiểm target. Giữ nguyên query/fragment/invalid-target assertions và timeout;
+không nhận các suite chưa chạy Passed. Cần CI mới cho helper và UI messages.
+
 Tiếp tục ngày2026-12-23: source9cc3461 đã push, docsCI51229640223 Passed,
 Render dep-dclj76jncjis73b2711g Live đúng SHA. ApplicationCI51229640389 Failed:
 165unit/285integration Passed, foundation browser1Passed/3Failed; các suite

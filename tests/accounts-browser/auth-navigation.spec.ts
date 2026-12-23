@@ -4,7 +4,16 @@ import { expect, test, type Page } from "@playwright/test";
 import { ownedDatabase } from "./owned-database";
 const origin="http://127.0.0.1:3200",product="200000000000000000000001",sku="300000000000000000000001";
 const headers={Origin:origin,"X-Modeva-Intent":"web","Content-Type":"application/json"};
-async function signIn(page:Page){const c=JSON.parse(fs.readFileSync(".credentials/p09-02.e2e.json","utf8")).accounts.find((c:{role:string})=>c.role==="Customer");await page.getByLabel("Email",{exact:true}).fill(c.email);await page.getByLabel("Mật khẩu",{exact:true}).fill(c.password);await page.getByRole("button",{name:"Đăng nhập",exact:true}).click();}
+async function signIn(page:Page){
+  // Register and login share field labels. Wait for the destination form before
+  // filling so an in-flight App Router transition cannot discard those inputs.
+  await expect(page).toHaveURL(/\/dang-nhap(?:\?|$)/);
+  await expect(page.getByRole("heading",{name:"Chào bạn trở lại.",exact:true})).toBeVisible();
+  const c=JSON.parse(fs.readFileSync(".credentials/p09-02.e2e.json","utf8")).accounts.find((c:{role:string})=>c.role==="Customer");
+  await page.getByLabel("Email",{exact:true}).fill(c.email);await page.getByLabel("Mật khẩu",{exact:true}).fill(c.password);
+  const response=page.waitForResponse(r=>new URL(r.url()).pathname==="/api/v1/auth/session"&&r.request().method()==="POST");
+  await page.getByRole("button",{name:"Đăng nhập",exact:true}).click();expect((await response).status()).toBe(200);
+}
 async function expire(page:Page){const user=(await(await page.request.get("/api/v1/me/account")).json()).data;await ownedDatabase(db=>db.collection("sessions").updateMany({userId:new ObjectId(user.id)},{$set:{expiresAt:new Date(Date.now()-1000)}}));}
 test.beforeEach(async()=>{await ownedDatabase(db=>db.collection("auditLogs").deleteMany({subjectType:"auth_bucket"}));});
 

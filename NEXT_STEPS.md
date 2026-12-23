@@ -1,3 +1,19 @@
+# Điểm tiếp tục — bản chốt Prompt 3 — 2026-12-23
+
+Fixture fix17ae492 đã Live; online registration/login return query và SKU/qty,
+reload/logout/empty cart/390px/public information đã kiểm. Local check Passed.
+Đã sửa thông báo giỏ/đơn còn hướng dẫn Guest; công bố cùng ghi nhận kiểm chứng.
+Theo dõi CI/Render đúng commit chốt, xác minh nội dung online và chỉ nhận gate
+Passed khi toàn bộ suite đã chạy. Không nhận source cũ là kiểm chứng source mới.
+Chỉ Prompt3, giữ Atlas và bảo mật, không mở prompt tiếp theo.
+
+CI51256390277 thực tế Failed:165unit/285integration/foundation4Passed,
+accounts31Passed/1Failed ở login sau register detour. Helper đã bổ sung chờ
+đúng form và response200; giữ assertions và timeout. Công bố bản sửa cùng UI
+messages rồi kiểm lại toàn bộ CI; các suite sau accounts chưa chạy ở mốc này.
+
+---
+
 # Điểm tiếp tục — sửa CI Prompt 3 — 2026-12-23
 
 `9cc3461` đã online đúng SHA nhưng application CI51229640389 Failed ở

@@ -1,3 +1,31 @@
+# Prompt 3 — chốt nội dung mua sắm và kiểm online — 2026-12-23
+
+Bản sửa fixture đã công bố tại `17ae492`, Render `dep-dcllnioae00c73aa190g`
+Live đúng SHA; CI application51256390277 được mở lại. Local lint/typecheck,
+165unit, discovery4foundation và tài liệu445Markdown/334IDs/17984links Passed.
+Docker local chưa sẵn; không nhận DB/browser local Passed.
+
+Đã kiểm online bằng một Customer có nhãn thử nghiệm: shopping redirect,
+đăng ký giữ target, login về đúng query sort/q, lựa chọn M/CRM/qty3 và reload,
+logout/login giữ lựa chọn, giỏ vẫn trống, chính sách vẫn public. Width390
+không tràn ngang. Không tạo giỏ/đơn/thanh toán, không seed/restore/reset Atlas;
+chỉ đăng ký một account mô phỏng và audit/session qua luồng website bình thường.
+Expiry DB/cross-account drafts chờ hồi quy CI, không can thiệp Atlas để thử.
+
+Sau smoke, sửa riêng các thông báo giỏ/đơn còn hướng dẫn mua bằng Guest cho
+khớp website bắt buộc đăng nhập. Không đổi quyền/luồng dữ liệu lịch sử.
+Local lint/typecheck/165unit đã kiểm lại; CI/Render cần xác minh đúng commit
+chốt có nội dung này. Không dùng kết quả source17ae492 thay cho bản mới.
+
+Kết quả CI51256390277:165unit/285integration, foundation4Passed;
+accounts31Passed/1Failed tại login sau detour register. Các ca Guest guard,
+navigation390/1440, expirySKU/qty và expirycart Passed. Suite sau chưa chạy.
+Helper mới chờ URL/heading login trước điền (hai form cùng label), kiểm
+login response200 và giữ nguyên assertions query/fragment/invalid target.
+Chạy lại CI cho bản chốt; không nhận release Passed từ phần suite đã qua.
+
+---
+
 # Prompt 3 — tiếp tục kiểm chứng CI — 2026-12-23
 
 Source `9cc3461` đã push và Render `dep-dclj76jncjis73b2711g` Live đúng SHA.

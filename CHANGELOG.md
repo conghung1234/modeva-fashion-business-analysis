@@ -1,5 +1,8 @@
 ## 2026-12-23 — Đăng nhập trước mua sắm
 
+- Sửa fixture nền tảng có phiên riêng và login thật cho trang trạng thái;
+  đồng bộ hướng dẫn giỏ/đơn với việc mua sắm bằng tài khoản.
+
 - Kiểm phiên máy chủ cho33 trang riêng và HTTP giỏ/checkout; public preview
   Nam/Nữ và thông tin/chính sách tiếp tục mở.
 - Giữ target nội bộ/query/fragment qua login/register; báo hết phiên và giữ
