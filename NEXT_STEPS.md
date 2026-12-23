@@ -1,3 +1,17 @@
+# Prompt 3 — recovery giới hạn cho ERR_NETWORK_CHANGED — 2026-12-23
+
+CI51329923648/source d258711 đã đạt runtime QA141Passed/9Blocked, nhưng
+smoke trả mã xác định DEPLOY_HOME_NAVIGATION_ERR_NETWORK_CHANGED.
+Chỉ bước đọc trang chủ của smoke được thử lại đúng một lần khi Chromium báo
+mã này; lần lỗi thứ hai hoặc lỗi khác vẫn fail, giữ cause và mọi assertion.
+Không retry POST/checkout/thanh toán, không thay TLS/auth/origin hoặc website.
+Mỗi recovery được ghi trong log và navigationRetries của receipt deployment.
+Có unit kiểm success không retry, recovery một lần, lỗi lặp dừng ở2calls và
+certificate/connection error không retry. Local lint/typecheck/170unit Passed;
+kiểm tài liệu Passed. Chờ CI source mới.
+
+---
+
 # Prompt 3 — bảo toàn cause trong chẩn đoán navigation — 2026-12-23
 
 CI51329022136/source618250c dừng tại lint preserve-caught-error, chưa chạy

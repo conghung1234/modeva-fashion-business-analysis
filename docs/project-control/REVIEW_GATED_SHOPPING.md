@@ -34,3 +34,5 @@ guard hoặc thay response mock. Đây là tự review, không phải independen
 pentest, nghiệm thu nghiệp vụ hoặc xác nhận sẵn sàng kinh doanh.
 
 CI51269694823 xác định failure ở smoke page.goto trang chủ (36:93), trước restart. Giữ finding streaming redirect là ca riêng đã tái hiện, không nhận là root cause của lỗi goto. Smoke chờ DOMContentLoaded, assert đúng URL/hero và giữ ảnh/footer/reflow; lỗi navigation xuất enum an toàn, không retry hoặc bỏ qua. Chờ CI source mới.
+
+ERR_NETWORK_CHANGED ở CI51329923648 được xử lý riêng trong read-only home navigation: tối đa một recovery có log/receipt, lỗi lặp hoặc mã khác fail và giữ cause. Unit quan sát số lần gọi, response và failure; không bỏ assertion, không retry command nghiệp vụ hoặc nới TLS.

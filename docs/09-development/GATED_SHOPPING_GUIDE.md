@@ -157,3 +157,5 @@ Nguồn đã đọc: hợp đồng tài khoản/giỏ/checkout hiện có và h�
 cài trong node_modules về proxy, redirect, server/client components. Quy tắc
 nghiệp vụ mới lấy trực tiếp từ yêu cầu chủ website, không tự thêm chính sách bán hàng.
 [Tự review](../project-control/REVIEW_GATED_SHOPPING.md).
+
+CI51329923648 xác định lỗi navigation ERR_NETWORK_CHANGED. Smoke đọc trang chủ được recovery đúng một lần cho mã này; lần thứ hai/lỗi khác vẫn fail. Không retry business requests hoặc nới TLS/auth. Log và receipt deployment giữ navigationRetries; có unit kiểm giới hạn và certificate/connection failures. Chờ CI source mới, chưa full release Passed.
