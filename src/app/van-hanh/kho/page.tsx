@@ -1,3 +1,4 @@
+import { requirePageAccount } from "@/lib/server/account-pages";
 import { workspaceAccount } from "@/lib/server/account-pages";
 import { getDatabase } from "../../../../database/client";
 import { operationalStock, assignedSkuIds } from "../../../../database/stock";
@@ -6,6 +7,7 @@ import { AccountShell, AccessDenied } from "@/components/account-shell";
 import { StockManager } from "@/components/stock-manager";
 export const dynamic = "force-dynamic";
 export default async function StockPage() {
+  await requirePageAccount();
   const { orders, actor, account, staff, catalogue, customers, inventory } = await workspaceAccount(); const db = await getDatabase(); const full = await operationalStock(db, actor);
   if (!full && !await permits(db, actor.user, "stock.read_operational", "assigned")) return <AccessDenied />;
   const ids = full ? null : await assignedSkuIds(db, actor);

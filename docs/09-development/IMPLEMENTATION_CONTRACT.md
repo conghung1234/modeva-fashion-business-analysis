@@ -1,5 +1,12 @@
 # Hợp đồng triển khai và đường tra nguồn
 
+## Prompt 3 — đăng nhập trước mua sắm — 2026-12-23
+
+DEC-160 áp guard máy chủ cho trang mua sắm/tài khoản, HTTP giỏ/checkout yêu
+cầu phiên account và scope hiện hành. Login giữ target nội bộ an toàn và
+lựa chọn nháp, không tự tạo cart/order/payment. Giữ mô hình và dữ liệu Guest
+cũ, không tự merge hoặc migration. [Contract hiện hành](GATED_SHOPPING_GUIDE.md).
+
 ## Bổ sung Prompt 2 — 2026-12-23
 
 DEC-159 áp chính sách email/password đăng ký mới theo yêu cầu chủ website;

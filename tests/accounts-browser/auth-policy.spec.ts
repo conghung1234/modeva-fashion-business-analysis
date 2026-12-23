@@ -95,7 +95,7 @@ test("legacy credentials remain exact while registration supports paste, manager
   await page.getByLabel("Mật khẩu", { exact: true }).fill(legacy.password);
   await page.getByRole("button", { name: "Đăng nhập", exact: true }).click(); await expect(page).toHaveURL(/\/tai-khoan$/);
   await page.reload(); await expect(page).toHaveURL(/\/tai-khoan$/);
-  await page.getByRole("button", { name: "Đăng xuất", exact: true }).click(); await expect(page).toHaveURL(/\/dang-nhap$/);
+  await page.getByRole("button", { name: "Đăng xuất", exact: true }).click(); await expect(page).toHaveURL(/\/dang-nhap(?:\?|$)/);
   const altered = await request.post("/api/v1/auth/session", { headers, data: { loginEmail: legacy.loginEmail, password: legacy.password.trim() } });
   expect(altered.status()).toBe(401); expect((await altered.json()).error.message).toBe("Email hoặc mật khẩu không đúng");
   await page.goto("/dang-ky"); await page.getByLabel("Họ và tên", { exact: true }).fill(valid.displayName);

@@ -1,3 +1,4 @@
+import { requirePageAccount } from "@/lib/server/account-pages";
 import Link from "next/link";
 import { ArrowUpRight, ShieldCheck, UsersRound, UserRound, PackageCheck } from "lucide-react";
 import { workspaceAccount } from "@/lib/server/account-pages";
@@ -8,6 +9,7 @@ import { getDatabase } from "../../../database/client";
 export const metadata = { title: "Không gian làm việc" };
 export const dynamic = "force-dynamic";
 export default async function WorkspacePage() {
+  await requirePageAccount();
   const current = await workspaceAccount(); const { account, staff, customers, catalogue, stock, inventory, isStaff } = current;
   if (!isStaff) return <AccessDenied />;
   const activity = await permits(await getDatabase(), current.actor.user, "account.inspect_scope", "technical");

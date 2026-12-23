@@ -16,6 +16,8 @@ A fashion commerce and store operations project that connects business analysis 
 
 [Open MODEVA](https://modeva-demo.onrender.com). Render Docker + Atlas; the owner supplied a successful Live deployment. The hosted origin configuration has been corrected and customer registration/sign-in checked online. Technical administrators can inspect aggregate account activity; see [scope, validation and remaining limits](docs/09-development/CUSTOMER_AUTH_GUIDE.md). Browsing is the public entry point; no working public staff credentials or real payment integration are claimed.
 
+Shopping pages and cart/checkout now require a current account. Sign-in returns to the requested internal page and keeps eligible shopping choices; see the [navigation contract and verification limits](docs/09-development/GATED_SHOPPING_GUIDE.md).
+
 <a id="business-problem"></a>
 
 New registrations use the owner's agreed email/password rules, confirmation and

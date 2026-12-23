@@ -1,3 +1,24 @@
+# Prompt 3 — đăng nhập trước mua sắm — 2026-12-23
+
+Đã thêm guard33 trang, HTTP giỏ/checkout chỉ account, next nội bộ qua hai form,
+khôi phục SKU/qty và cart draft khi hết phiên. Giữ preview homepage/policy public,
+phân quyền/origin/session/throttle và dữ liệu Atlas; không merge Guest/account.
+[Guide](docs/09-development/GATED_SHOPPING_GUIDE.md), [review](docs/project-control/REVIEW_GATED_SHOPPING.md), DEC-160.
+
+Snapshot trước công bố: lint/typecheck,165unit và build đã Passed ở các lần
+kiểm trong quá trình sửa; discovery32 accounts khớp gate32/auth20. Đã kiểm
+anonymous browser local: URL có query→login, qua register giữ next, giỏ đúng
+target, external next bị loại. Mongo/Docker local chưa sẵn; DB/browser đầy đủ
+chỉ nhận sau CI đúng commit. Gom một commit mới, kiểm Actions/Render/online
+riêng. Không dùng dữ liệu Atlas làm test phá hủy hoặc mở prompt khác.
+
+Đóng Prompt 2 tại83ecd4731a4ea51d5e227d37a77640ba10c5f05c: CI51222808957
+và docs51222808978 success;140unit/285integration/175browser/6Docker checks,
+Render dep-dclijg5bedkc73a59vqg Live đúng SHA. Đã kiểm online auth/duplicate/
+reload/logout/390–1440. Các Pending/Failed phía dưới là lịch sử trước bản cuối.
+
+---
+
 # Prompt 2 — email và mật khẩu — 2026-12-23
 
 Người dùng đã cho phép thay riêng commit đầu `fa7e109` để Prompt 2 vẫn chỉ

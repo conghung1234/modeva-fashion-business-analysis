@@ -11,7 +11,7 @@ test("home reads the seeded catalogue, navigation and disclosure work", async ({
   await expect(page.getByRole("heading", { name: "Sơ mi linen phom thoải mái" })).toBeVisible();
   await expect(page.getByText(/459\.000/)).toBeVisible();
   await page.getByRole("link", { name: "Mua sắm ngay" }).click();
-  await expect(page).toHaveURL(/\/san-pham$/);
+  await expect(page).toHaveURL(/\/dang-nhap\?/); expect(new URL(page.url()).searchParams.get("next")).toBe("/san-pham");
   await page.goto("/#bo-suu-tap");
   await expect(page).toHaveURL(/#bo-suu-tap$/);
   const details = page.locator("details").first();
@@ -65,7 +65,7 @@ test("real database outage returns503 without fake catalogue; recovery succeeds"
     await expect.poll(async () => (await request.get("/api/health/ready")).status(), { timeout: 20000 }).toBe(503);
     expect((await request.get("/api/health/live")).status()).toBe(200);
     await page.goto("/trang-thai");
-    await expect(page.getByRole("heading", { name: "Chưa kết nối được dữ liệu" })).toBeVisible({ timeout: 15000 });
+    await expect(page).toHaveURL(/\/dang-nhap\?/); expect(new URL(page.url()).searchParams.get("next")).toBe("/trang-thai");
     await page.screenshot({ path: `${evidence}/status-unavailable.png`, fullPage: true });
     await page.goto("/");
     await expect(page.getByRole("heading", { name: "Chưa tải được bộ sưu tập mẫu" })).toBeVisible({ timeout: 15000 });

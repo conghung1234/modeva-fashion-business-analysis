@@ -1,3 +1,4 @@
+import { requirePageAccount } from "@/lib/server/account-pages";
 import { getDatabase } from "../../../../database/client";
 import { listStaff, staffView } from "../../../../database/account-service";
 import { actions, eligible, permits } from "../../../../database/account-policy";
@@ -9,6 +10,7 @@ import { listCursor } from "@/lib/server/accounts";
 export const metadata = { title: "Phân quyền" };
 export const dynamic = "force-dynamic";
 export default async function GrantsPage() {
+  await requirePageAccount();
   const current = await workspaceAccount(); const db = await getDatabase(); if (!current.staff || !await permits(db, current.actor.user, "role.manage_grant", "technical")) return <AccessDenied />;
   const rows = await listStaff(db, current.actor, 50);
   const cursor = rows.length > 50 ? await listCursor(current.actor, "ops/staff", rows[49]._id.toHexString()) : null;

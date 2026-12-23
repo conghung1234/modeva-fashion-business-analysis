@@ -25,7 +25,7 @@ async function ownTestDatabase(action: (db: import("mongodb").Db) => Promise<voi
   try { await client.connect(); await action(client.db(name)); } finally { await client.close(); }
 }
 test("Guest is redirected and unsafe/malformed requests are rejected before side effects", async ({ page, request }) => {
-  await page.goto("/tai-khoan"); await expect(page).toHaveURL(/\/dang-nhap$/);
+  await page.goto("/tai-khoan"); await expect(page).toHaveURL(/\/dang-nhap(?:\?|$)/);
   expect((await request.get("/api/v1/me/account")).status()).toBe(401);
   const password = "A" + randomBytes(24).toString("hex");
   const input = { loginEmail: "new@modeva.test", password, confirmPassword: password, displayName: "Mô phỏng" };
@@ -58,7 +58,7 @@ test("Customer edits own contact and addresses; logout revokes captured session"
   const address = page.getByRole("form", { name: "Sổ địa chỉ", exact: true }); await address.getByRole("button", { name: "Thêm địa chỉ", exact: true }).click();
   await address.getByLabel("Địa chỉ nhận hàng", { exact: true }).fill("Địa chỉ mô phỏng tại TP.HCM"); await address.getByRole("button", { name: "Lưu sổ địa chỉ" }).click(); await expect(address.getByRole("status")).toContainText("Đã lưu");
   await page.reload(); await expect(page.getByRole("textbox", { name: "Địa chỉ nhận hàng", exact: true })).toHaveValue("Địa chỉ mô phỏng tại TP.HCM");
-  await page.getByRole("button", { name: "Đăng xuất", exact: true }).click(); await expect(page).toHaveURL(/\/dang-nhap$/);
+  await page.getByRole("button", { name: "Đăng xuất", exact: true }).click(); await expect(page).toHaveURL(/\/dang-nhap(?:\?|$)/);
   expect((await request.get("/api/v1/me/account", { headers: { Cookie: `${sessionCookie.name}=${sessionCookie.value}` } })).status()).toBe(401); expect(errors).toEqual([]);
 });
 test("all five authenticated roles enforce server routes; Guest remains without a role grant", async ({ playwright }) => {
@@ -129,7 +129,7 @@ test("durable login limits return 429 Retry-After without leaking unknown accoun
 
 test("account statistics are private, role-scoped and responsive", async ({ page }) => {
   await ownTestDatabase(async db => { await db.collection("auditLogs").deleteMany({ subjectType: "auth_bucket" }); });
-  await page.goto("/van-hanh/tai-khoan"); await expect(page).toHaveURL(/\/dang-nhap$/);
+  await page.goto("/van-hanh/tai-khoan"); await expect(page).toHaveURL(/\/dang-nhap(?:\?|$)/);
   await uiLogin(page, "Customer"); await page.goto("/van-hanh/tai-khoan");
   await expect(page.getByRole("heading", { name: "Chưa có quyền truy cập" })).toBeVisible();
   await uiLogin(page, "Admin"); await page.getByRole("link", { name: /Thống kê tài khoản/ }).click();

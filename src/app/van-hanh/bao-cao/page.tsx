@@ -10,6 +10,7 @@ import { loadReport,reportQuery,reportActor,metricNames,metricFormulas } from ".
 export const dynamic="force-dynamic";
 export const metadata={title:"Báo cáo có nguồn"};
 export default async function Page({searchParams}:{searchParams:Promise<Record<string,string|string[]|undefined>>}){
+  await requirePageAccount();
  await requirePageAccount();const db=await getDatabase(),ref=(await sessionEnvelope()).sessionRef;try{await reportActor(db,ref);}catch(e){if(e instanceof AccountError&&e.status===403)return <AccessDenied/>;throw e;}
  const now=new Date().toISOString(),raw=await searchParams,p=new URLSearchParams();for(const [k,v] of Object.entries(raw)){if(Array.isArray(v))v.forEach(x=>p.append(k,x));else if(v)p.append(k,v);}const metric=p.get("metric")??"RPT-01";p.delete("metric");
  if(!p.size){p.set("start",new Date(Date.now()-7*86400000).toISOString());p.set("end",now);p.set("asOf",now);p.set("channel","web");p.set("definitionVersion","SIM-COM-1");}

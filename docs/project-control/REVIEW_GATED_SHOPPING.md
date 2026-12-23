@@ -1,0 +1,28 @@
+# Review đăng nhập trước mua sắm
+
+| Thuộc tính | Giá trị |
+|---|---|
+| Document ID | DOC-CTRL-REVIEW-067 |
+| Nguồn | Prompt 3 / DEC-160 / 2026-12-23 |
+
+| Phản ví dụ | Consumer và assertion | Disposition |
+|---|---|---|
+| Chặn click nhưng URL trực tiếp/RSC vẫn trả trang | 33 page gọi requirePageAccount trước body; browser mở route và query trực tiếp | Guard máy chủ tại page; proxy chỉ chuyển target thật, không auth bằng cookie presence |
+| Header next do client giả mạo | Proxy ghi đè header, safeReturnTo kiểm target lần nữa | Không dùng header làm danh tính/quyền |
+| next trỏ site khác hoặc auth loop | 25 unit cases, browser login với external/protocol-relative/auth next | Chỉ nhóm route nội bộ; role fallback khi không hợp lệ |
+| Khách mất query/fragment hoặc đi qua đăng ký mất đích | Browser detour và login target/query/fragment | Truyền target đã kiểm qua hai form, không auto-login sau đăng ký |
+| Mất phiên sau chọn màu/size/qty | Browser expiry ở DB, bấm thêm, login lại thấy SKU/qty cũ; đếm cart/order trước–sau | URL giữ lựa chọn, không tự thêm hoặc đặt đơn |
+| Mất phiên giữa lúc sửa giỏ | Browser expiry rồi save401, kiểm draft field allowlist, restore và server lines vẫn cũ | Draft sessionStorage theo cartId/TTL, cần xem và lưu lại |
+| Account B nhận draft A | Chỉ restore khi cartId trùng cart đã được server authorize; nội dung không là bằng chứng quyền | Không merge Guest/account, không chuyển cart owner |
+| Bỏ trang nhưng gọi API vẫn mua Guest | Browser test anonymous POST carts/checkouts/payment intent401, không cookie/DB effects | Gate phiên tại HTTP, service tiếp tục Customer own scope; callback có bearer riêng giữ nguyên |
+| Auth gate làm che lỗi phân quyền staff | Hồi quy six-role vẫn kiểm403, hai Customer kiểm404 chéo cart/order/operation | Không coi đăng nhập là quyền mua hoặc quyền nhân viên |
+| Lỗi login401 thành vòng lặp | accountFetch chỉ auto-resume ngoài auth path; test wrong login cũ vẫn giữ | Thông báo generic, không bounce khi nhập sai mật khẩu |
+| Guest contract cũ bị xóa cùng dữ liệu | Model/service Guest compatibility integration giữ nguyên; HTTP/browser cases cập nhật theo owner override | Không reset/migrate Atlas, không gắn account vào Guest data cũ |
+| Test mới nhưng gate đếm cũ | Playwright discovery32 và gate32/auth20 | Giữ unexpected/skipped/flaky checks |
+| Thiếu Mongo local bị gọi Passed | Docker daemon unavailable; chỉ unit/build/manual anonymous local | CI/online phải kiểm riêng theo SHA, không fallback Atlas |
+
+Đã đọc và điều chỉnh các ca QA001/003/045/053/058/059/067/068/071/141/142 bị
+ảnh hưởng bởi query redirect và HTTP Customer-only. Các đổi tên scope khác giữ
+assertion gốc khi hành vi không đổi. Fixture chuẩn bị account riêng không bỏ
+guard hoặc thay response mock. Đây là tự review, không phải independent QA,
+pentest, nghiệm thu nghiệp vụ hoặc xác nhận sẵn sàng kinh doanh.

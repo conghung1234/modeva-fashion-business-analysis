@@ -40,7 +40,7 @@
         "title": "Guest is redirected and unsafe/malformed requests are rejected before side effects",
         "report": "test-results/accounts-e2e.json",
         "command": "pnpm test:accounts",
-        "bodySha256": "cf2f102cdecd8a9fe9ec162df740fd5114d2d2a908525fc272e3f0ff2a5163a7"
+        "bodySha256": "c68b93296d7690baf427aaf1ac18af1728f1816161a142039c8ac3bb670e7451"
       },
       "blockedReason": null,
       "scopeSource": null
@@ -127,7 +127,7 @@
         "title": "Customer edits own contact and addresses; logout revokes captured session",
         "report": "test-results/accounts-e2e.json",
         "command": "pnpm test:accounts",
-        "bodySha256": "1db4e720cc5380964b46d5052d470f14bd1d1b63fd4909083dd5c14e2d938df7"
+        "bodySha256": "5e8ccb7a6cec02fa3686fbf3aa4a059567b4a30d6b8fe166c14d4a725ca64aae"
       },
       "blockedReason": null,
       "scopeSource": null
@@ -472,7 +472,7 @@
         "AC-016"
       ],
       "module": "catalogue",
-      "scenario": "Guest searches and filters from the UI with persistent URL and honest empty state",
+      "scenario": "Customer searches and filters from the UI with persistent URL and honest empty state",
       "preconditions": [
         "Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.",
         "Guest; từ khóa có/không khớp sản phẩm công bố"
@@ -497,7 +497,7 @@
       "binding": {
         "kind": "playwright",
         "file": "tests/accounts-browser/catalogue.spec.ts",
-        "title": "Guest searches and filters from the UI with persistent URL and honest empty state",
+        "title": "Customer searches and filters from the UI with persistent URL and honest empty state",
         "report": "test-results/accounts-e2e.json",
         "command": "pnpm test:accounts",
         "bodySha256": "d55e1300357b1c9cc1ef2dffbb3bc1cca3f528ddca62e13f7c248558cd09ce31"
@@ -1832,21 +1832,20 @@
         "AC-023"
       ],
       "module": "cart",
-      "scenario": "Guest cart cookie is scoped and private; unsafe, malformed and mass-assignment requests have no effects",
+      "scenario": "Customer cart session is scoped and private; unsafe, malformed and mass-assignment requests have no effects",
       "preconditions": [
         "Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.",
-        "Guest cookie; Origin/query/JSON sai; mass assignment"
+        "DEC-160: phiên Customer hiện hành hoặc Guest bị chặn theo tình huống; fixture/DB generated localhost do suite sở hữu."
       ],
       "steps": [
         "Chạy đầy đủ pnpm test:cart; test có thể dùng trạng thái từ các ca trước trong cùng suite.",
-        "Tạo giỏ",
-        "gửi lệnh unsafe và dữ liệu thừa giá/quyền"
+        "Customer cart session is scoped and private; unsafe, malformed and mass-assignment requests have no effects"
       ],
-      "data": "Guest cookie; Origin/query/JSON sai; mass assignment; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.",
+      "data": "Dữ liệu kiểm thử có nguồn trong named test/setup hiện hành; HTTP shopping yêu cầu Customer, không lấy Guest contract lịch sử làm quyền web mới.",
       "expected": [
-        "Cookie private",
-        "input sai không tạo effects",
-        "không nhận giá client"
+        "Cookie session Customer HttpOnly/SameSite=Lax/path=/; không cấp cookie Guest mới",
+        "Unsafe/malformed/mass assignment bị từ chối; cart DTO không lộ scope/proof",
+        "Own cart no-store và ETag đúng"
       ],
       "priority": "P1",
       "techniques": [
@@ -1856,10 +1855,10 @@
       "binding": {
         "kind": "playwright",
         "file": "tests/cart-browser/cart.spec.ts",
-        "title": "Guest cart cookie is scoped and private; unsafe, malformed and mass-assignment requests have no effects",
+        "title": "Customer cart session is scoped and private; unsafe, malformed and mass-assignment requests have no effects",
         "report": "test-results/cart-e2e.json",
         "command": "pnpm test:cart",
-        "bodySha256": "3f8418740eb42c98b0169a4900102a3aa6b7319cfa44f0a9c56e037ff21d16f6"
+        "bodySha256": "3df20c30cb0d744980c0140a139d0f0de32b45f091798914809f9113cfcc8c66"
       },
       "blockedReason": null,
       "scopeSource": null
@@ -1874,19 +1873,20 @@
         "AC-023"
       ],
       "module": "cart",
-      "scenario": "six-role server scope permits Customer/Guest and denies staff even with a valid Guest cookie",
+      "scenario": "six-role server scope permits account-owned Customer carts and denies staff",
       "preconditions": [
         "Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.",
-        "Guest/Customer và bốn vai trò staff; cookie Guest hợp lệ"
+        "DEC-160: phiên Customer hiện hành hoặc Guest bị chặn theo tình huống; fixture/DB generated localhost do suite sở hữu."
       ],
       "steps": [
         "Chạy đầy đủ pnpm test:cart; test có thể dùng trạng thái từ các ca trước trong cùng suite.",
-        "Gọi cart routes bằng từng danh tính kể cả staff có Guest cookie"
+        "six-role server scope permits account-owned Customer carts and denies staff"
       ],
-      "data": "Guest/Customer và bốn vai trò staff; cookie Guest hợp lệ; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.",
+      "data": "Dữ liệu kiểm thử có nguồn trong named test/setup hiện hành; HTTP shopping yêu cầu Customer, không lấy Guest contract lịch sử làm quyền web mới.",
       "expected": [
-        "Guest/Customer đúng chủ được dùng",
-        "staff không fallback Guest"
+        "Customer chỉ đọc/sửa giỏ own",
+        "Staff không được quyền mua từ session hay cookie của buyer khác",
+        "Hai tài khoản nhận404 cho giỏ của nhau"
       ],
       "priority": "P1",
       "techniques": [
@@ -1896,7 +1896,7 @@
       "binding": {
         "kind": "playwright",
         "file": "tests/cart-browser/cart.spec.ts",
-        "title": "six-role server scope permits Customer/Guest and denies staff even with a valid Guest cookie",
+        "title": "six-role server scope permits account-owned Customer carts and denies staff",
         "report": "test-results/cart-e2e.json",
         "command": "pnpm test:cart",
         "bodySha256": "af2d3fed25d5e33ea12cc855f2ebdf94541bbefd1fceb8982790cd6297adf7ce"
@@ -2124,21 +2124,19 @@
         "AC-006"
       ],
       "module": "cart",
-      "scenario": "Customer login and reload preserve its own cart and leave the Guest cart separate",
+      "scenario": "Customer login and reload preserve its own cart and leave another account cart separate",
       "preconditions": [
         "Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.",
-        "Giỏ Guest khác giỏ account; Customer đăng nhập"
+        "DEC-160: phiên Customer hiện hành hoặc Guest bị chặn theo tình huống; fixture/DB generated localhost do suite sở hữu."
       ],
       "steps": [
         "Chạy đầy đủ pnpm test:cart; test có thể dùng trạng thái từ các ca trước trong cùng suite.",
-        "Tạo giỏ Guest",
-        "login Customer",
-        "reload và đọc lại"
+        "Customer login and reload preserve its own cart and leave another account cart separate"
       ],
-      "data": "Giỏ Guest khác giỏ account; Customer đăng nhập; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.",
+      "data": "Dữ liệu kiểm thử có nguồn trong named test/setup hiện hành; HTTP shopping yêu cầu Customer, không lấy Guest contract lịch sử làm quyền web mới.",
       "expected": [
-        "Cart riêng theo owner",
-        "không auto-merge hoặc mở giỏ Guest cho account"
+        "Đăng nhập account khác không merge hoặc nhận giỏ account trước",
+        "Reload giữ đúng giỏ của account hiện tại"
       ],
       "priority": "P1",
       "techniques": [
@@ -2147,7 +2145,7 @@
       "binding": {
         "kind": "playwright",
         "file": "tests/cart-browser/cart.spec.ts",
-        "title": "Customer login and reload preserve its own cart and leave the Guest cart separate",
+        "title": "Customer login and reload preserve its own cart and leave another account cart separate",
         "report": "test-results/cart-e2e.json",
         "command": "pnpm test:cart",
         "bodySha256": "334cfb9fb2bfa9e881d53f193d40769fda4ac89648855c90c359993d561cc4a2"
@@ -2165,19 +2163,19 @@
         "AC-023"
       ],
       "module": "cart",
-      "scenario": "DB expiry overrides a still-present Guest cookie before lookup or same-key replay",
+      "scenario": "DB expiry overrides a still-present account cookie before lookup or same-key replay",
       "preconditions": [
         "Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.",
-        "Cookie Guest còn nhưng DB expiry đã qua"
+        "DEC-160: phiên Customer hiện hành hoặc Guest bị chặn theo tình huống; fixture/DB generated localhost do suite sở hữu."
       ],
       "steps": [
         "Chạy đầy đủ pnpm test:cart; test có thể dùng trạng thái từ các ca trước trong cùng suite.",
-        "Đọc/ghi/tra và replay cùng key sau DB expiry"
+        "DB expiry overrides a still-present account cookie before lookup or same-key replay"
       ],
-      "data": "Cookie Guest còn nhưng DB expiry đã qua; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.",
+      "data": "Dữ liệu kiểm thử có nguồn trong named test/setup hiện hành; HTTP shopping yêu cầu Customer, không lấy Guest contract lịch sử làm quyền web mới.",
       "expected": [
-        "DB expiry là căn cứ",
-        "không mở context chỉ vì cookie còn"
+        "Session quá hạn trong DB bị401 dù cookie vẫn còn",
+        "Lookup và same-key replay không bỏ qua expiry"
       ],
       "priority": "P1",
       "techniques": [
@@ -2187,10 +2185,10 @@
       "binding": {
         "kind": "playwright",
         "file": "tests/cart-browser/cart.spec.ts",
-        "title": "DB expiry overrides a still-present Guest cookie before lookup or same-key replay",
+        "title": "DB expiry overrides a still-present account cookie before lookup or same-key replay",
         "report": "test-results/cart-e2e.json",
         "command": "pnpm test:cart",
-        "bodySha256": "1bc073936657f8d52b89ffebf09d04aed87591c7e8c7586c92cf0bba2bdfb7be"
+        "bodySha256": "acd3b60ab40472723514a25dd7cbb47d90b998b45ca3be998d79748632846dd0"
       },
       "blockedReason": null,
       "scopeSource": null
@@ -2365,21 +2363,20 @@
         "AC-034"
       ],
       "module": "checkout",
-      "scenario": "Guest checkout returns exact operation DTO, separate private order cookie and atomic Pending effects",
+      "scenario": "Customer checkout returns exact operation DTO, private account session and atomic Pending effects",
       "preconditions": [
         "Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.",
-        "Guest có quote đúng consent; chưa có order"
+        "DEC-160: phiên Customer hiện hành hoặc Guest bị chặn theo tình huống; fixture/DB generated localhost do suite sở hữu."
       ],
       "steps": [
         "Chạy đầy đủ pnpm test:checkout; test có thể dùng trạng thái từ các ca trước trong cùng suite.",
-        "Submit checkout",
-        "kiểm DTO/proof cookie và dữ liệu liên kết"
+        "Customer checkout returns exact operation DTO, private account session and atomic Pending effects"
       ],
-      "data": "Guest có quote đúng consent; chưa có order; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.",
+      "data": "Dữ liệu kiểm thử có nguồn trong named test/setup hiện hành; HTTP shopping yêu cầu Customer, không lấy Guest contract lịch sử làm quyền web mới.",
       "expected": [
-        "Một Pending",
-        "request/order/hold/quota/cart close nguyên tử",
-        "chưa paid"
+        "Checkout Customer trả operation allowlist và no-store",
+        "Chỉ dùng account session, không cấp Guest cart/order cookies",
+        "Pending và reservation/quota cùng commit; chưa ghi thu tiền"
       ],
       "priority": "P1",
       "techniques": [
@@ -2389,10 +2386,10 @@
       "binding": {
         "kind": "playwright",
         "file": "tests/checkout-browser/checkout.spec.ts",
-        "title": "Guest checkout returns exact operation DTO, separate private order cookie and atomic Pending effects",
+        "title": "Customer checkout returns exact operation DTO, private account session and atomic Pending effects",
         "report": "test-results/checkout-e2e.json",
         "command": "pnpm test:checkout",
-        "bodySha256": "1e7b753e55db5829621c1b8388bbc7c34026b003d1515a13b3e8fe579a9fd83d"
+        "bodySha256": "5b763615d001ea3c81152141867c4cc0762459d412fa7c8a05c6ff9a3a7dff00"
       },
       "blockedReason": null,
       "scopeSource": null
@@ -2409,20 +2406,20 @@
         "AC-047"
       ],
       "module": "checkout",
-      "scenario": "cart proof cannot read order PII; order proof cannot read carts; six-role object scope is enforced",
+      "scenario": "Guest is denied and Customer sessions cannot read another account cart, order or operation",
       "preconditions": [
         "Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.",
-        "Cart proof và order proof riêng; owner khác; sáu role"
+        "DEC-160: phiên Customer hiện hành hoặc Guest bị chặn theo tình huống; fixture/DB generated localhost do suite sở hữu."
       ],
       "steps": [
         "Chạy đầy đủ pnpm test:checkout; test có thể dùng trạng thái từ các ca trước trong cùng suite.",
-        "Dùng từng proof sai mục đích để đọc carts/orders và PII"
+        "Guest is denied and Customer sessions cannot read another account cart, order or operation"
       ],
-      "data": "Cart proof và order proof riêng; owner khác; sáu role; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.",
+      "data": "Dữ liệu kiểm thử có nguồn trong named test/setup hiện hành; HTTP shopping yêu cầu Customer, không lấy Guest contract lịch sử làm quyền web mới.",
       "expected": [
-        "Không hoán đổi proof",
-        "không lộ đơn người khác",
-        "staff không dùng own route"
+        "Guest không đọc cart/order/operation riêng",
+        "Customer khác nhận404; staff không tự có quyền Customer",
+        "Các route own kiểm scope hiện hành"
       ],
       "priority": "P1",
       "techniques": [
@@ -2432,10 +2429,10 @@
       "binding": {
         "kind": "playwright",
         "file": "tests/checkout-browser/checkout.spec.ts",
-        "title": "cart proof cannot read order PII; order proof cannot read carts; six-role object scope is enforced",
+        "title": "Guest is denied and Customer sessions cannot read another account cart, order or operation",
         "report": "test-results/checkout-e2e.json",
         "command": "pnpm test:checkout",
-        "bodySha256": "1c26ed9efc37fa79a65b8b49d4e0eab93b43749565da506d18251bd38541ae26"
+        "bodySha256": "a49f14774f0b5f5aef57b4c5eaeb1a921562ef8235c10fc6981f2d96ce6dc90a"
       },
       "blockedReason": null,
       "scopeSource": null
@@ -2534,20 +2531,19 @@
         "AC-033"
       ],
       "module": "checkout",
-      "scenario": "two Guest checkouts racing for the last SKU get one Pending order and no oversell",
+      "scenario": "two Customer checkouts racing for the last SKU get one Pending order and no oversell",
       "preconditions": [
         "Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.",
-        "Hai Guest có quote hợp lệ cho SKU cuối cùng"
+        "DEC-160: phiên Customer hiện hành hoặc Guest bị chặn theo tình huống; fixture/DB generated localhost do suite sở hữu."
       ],
       "steps": [
         "Chạy đầy đủ pnpm test:checkout; test có thể dùng trạng thái từ các ca trước trong cùng suite.",
-        "Gửi checkout đồng thời",
-        "kiểm orders và tồn khả dụng"
+        "two Customer checkouts racing for the last SKU get one Pending order and no oversell"
       ],
-      "data": "Hai Guest có quote hợp lệ cho SKU cuối cùng; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.",
+      "data": "Dữ liệu kiểm thử có nguồn trong named test/setup hiện hành; HTTP shopping yêu cầu Customer, không lấy Guest contract lịch sử làm quyền web mới.",
       "expected": [
-        "Chỉ một Pending thắng",
-        "không oversell hoặc A âm"
+        "Hai Customer tranh SKU cuối chỉ một Pending, một409",
+        "Không oversell: Q=1/R=1"
       ],
       "priority": "P1",
       "techniques": [
@@ -2557,7 +2553,7 @@
       "binding": {
         "kind": "playwright",
         "file": "tests/checkout-browser/checkout.spec.ts",
-        "title": "two Guest checkouts racing for the last SKU get one Pending order and no oversell",
+        "title": "two Customer checkouts racing for the last SKU get one Pending order and no oversell",
         "report": "test-results/checkout-e2e.json",
         "command": "pnpm test:checkout",
         "bodySha256": "6d085abb6b3ad5997c9a50737932ffee37c633213b5eeabb04bb1be295e9ec2f"
@@ -2743,19 +2739,19 @@
         "AC-047"
       ],
       "module": "checkout",
-      "scenario": "DB expiry denies a still-present order cookie for detail, history and order-purpose operation lookup",
+      "scenario": "DB expiry denies a still-present account cookie for order detail, history and operation lookup",
       "preconditions": [
         "Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.",
-        "Order cookie còn nhưng proof DB hết hạn"
+        "DEC-160: phiên Customer hiện hành hoặc Guest bị chặn theo tình huống; fixture/DB generated localhost do suite sở hữu."
       ],
       "steps": [
         "Chạy đầy đủ pnpm test:checkout; test có thể dùng trạng thái từ các ca trước trong cùng suite.",
-        "Gọi detail/history/operation lookup"
+        "DB expiry denies a still-present account cookie for order detail, history and operation lookup"
       ],
-      "data": "Order cookie còn nhưng proof DB hết hạn; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.",
+      "data": "Dữ liệu kiểm thử có nguồn trong named test/setup hiện hành; HTTP shopping yêu cầu Customer, không lấy Guest contract lịch sử làm quyền web mới.",
       "expected": [
-        "Đều bị từ chối theo nguồn DB",
-        "không dùng envelope làm quyền"
+        "DB session expiry phủ định cookie còn trên client",
+        "Order detail/history/operation lookup đều401"
       ],
       "priority": "P1",
       "techniques": [
@@ -2765,10 +2761,10 @@
       "binding": {
         "kind": "playwright",
         "file": "tests/checkout-browser/checkout.spec.ts",
-        "title": "DB expiry denies a still-present order cookie for detail, history and order-purpose operation lookup",
+        "title": "DB expiry denies a still-present account cookie for order detail, history and operation lookup",
         "report": "test-results/checkout-e2e.json",
         "command": "pnpm test:checkout",
-        "bodySha256": "2f8d2ded7745f60dcc9085aed62898c4fa33b13f1644fff04a8fbf0966cb3493"
+        "bodySha256": "78605957a9b60dd0a68945ab77b8798e0fe7230edfa78da821cebe34b6ac15a7"
       },
       "blockedReason": null,
       "scopeSource": null
@@ -2783,19 +2779,20 @@
         "AC-044"
       ],
       "module": "checkout",
-      "scenario": "owned history cursors bind the proof and reject unknown/duplicate filters while skipping expired orders",
+      "scenario": "owned history cursors bind the account and reject unknown or duplicate filters",
       "preconditions": [
         "Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.",
-        "History cursor khác proof; filter trùng/lạ; order expired"
+        "DEC-160: phiên Customer hiện hành hoặc Guest bị chặn theo tình huống; fixture/DB generated localhost do suite sở hữu."
       ],
       "steps": [
         "Chạy đầy đủ pnpm test:checkout; test có thể dùng trạng thái từ các ca trước trong cùng suite.",
-        "Phân trang và thử cursor/filter sai"
+        "owned history cursors bind the account and reject unknown or duplicate filters"
       ],
-      "data": "History cursor khác proof; filter trùng/lạ; order expired; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.",
+      "data": "Dữ liệu kiểm thử có nguồn trong named test/setup hiện hành; HTTP shopping yêu cầu Customer, không lấy Guest contract lịch sử làm quyền web mới.",
       "expected": [
-        "Không lộ history/total ngoài owner",
-        "bỏ order hết proof đúng scope"
+        "History cursor gắn đúng account, trang kế tiếp không lặp",
+        "Không dùng Guest-expiry để ẩn đơn account",
+        "Bộ lọc sai/trùng và cursor account khác bị400"
       ],
       "priority": "P1",
       "techniques": [
@@ -2805,10 +2802,10 @@
       "binding": {
         "kind": "playwright",
         "file": "tests/checkout-browser/checkout.spec.ts",
-        "title": "owned history cursors bind the proof and reject unknown/duplicate filters while skipping expired orders",
+        "title": "owned history cursors bind the account and reject unknown or duplicate filters",
         "report": "test-results/checkout-e2e.json",
         "command": "pnpm test:checkout",
-        "bodySha256": "f279090aa6a7c7fb33b8b27f720dc6f5bac04314ad0482a610dca9c94364f249"
+        "bodySha256": "de971233478fe65e44764b5fe2391efb30d050c0178af0361af6977a11faa85a"
       },
       "blockedReason": null,
       "scopeSource": null
@@ -2928,7 +2925,7 @@
         "title": "six-role inventory access and wrong-kind/unsafe commands are checked on the server",
         "report": "test-results/inventory-e2e.json",
         "command": "pnpm test:inventory",
-        "bodySha256": "6537638f9d497812d669cf67c7b0c40edb32db0c0cfc243484eb9350fc2644d6"
+        "bodySha256": "162df6b3e07ff8fe67a8e35bc1dc23138e4b0a8941d8d551645723f0c2716c38"
       },
       "blockedReason": null,
       "scopeSource": null
@@ -5655,17 +5652,16 @@
       "scenario": "CR-001: hết quyền phiên hiện hành sau khi tải sổ",
       "preconditions": [
         "DB test sinh mới có ownership; Customer fixture hoặc Guest theo test; sổ địa chỉ mô phỏng",
-        "Chạy đầy đủ browser suite để cài nguồn kho/policy đúng"
+        "DEC-160: phiên Customer hiện hành hoặc Guest bị chặn theo tình huống; fixture/DB generated localhost do suite sở hữu."
       ],
       "steps": [
         "Customer tải và chọn A",
-        "Kết thúc đúng phiên trên server, tải sổ lại",
-        "Thử quote từ form cũ"
+        "CR-001: hết quyền phiên hiện hành sau khi tải sổ"
       ],
-      "data": "Logout cùng session; old cart ID",
+      "data": "Dữ liệu kiểm thử có nguồn trong named test/setup hiện hành; HTTP shopping yêu cầu Customer, không lấy Guest contract lịch sử làm quyền web mới.",
       "expected": [
-        "Own profile bị từ chối, không còn saved choices",
-        "Quote cũ không được cấp lại bằng cookie/profile cache;401/404 và không kết quả quote"
+        "Saved address request sau logout bị từ chối và chuyển login",
+        "next=/gio-hang, reason=expired; không còn vùng quote riêng trên login"
       ],
       "priority": "P1",
       "techniques": [
@@ -5677,7 +5673,7 @@
         "kind": "playwright",
         "file": "tests/cart-browser/cart.spec.ts",
         "title": "expired account sessions cannot reload saved addresses or quote an old visible delivery copy",
-        "bodySha256": "0a55ee0d1ea92333178d7b69202b54a9804a67c5aebb8dc2e9e00933c2fab1e2",
+        "bodySha256": "f2eafdd03a1d5c0a1727fae42382a77b6c9233eb2f39b71c0ac7931153e96e90",
         "report": "test-results/cart-e2e.json",
         "command": "pnpm test:cart"
       },
@@ -5691,18 +5687,19 @@
       ],
       "acIds": [],
       "module": "Change management / saved delivery address",
-      "scenario": "CR-001: Guest nhập tay không đọc profile",
+      "scenario": "Guest delivery requires login before address or checkout controls",
       "preconditions": [
         "DB test sinh mới có ownership; Customer fixture hoặc Guest theo test; sổ địa chỉ mô phỏng",
-        "Chạy đầy đủ browser suite để cài nguồn kho/policy đúng"
+        "DEC-160: phiên Customer hiện hành hoặc Guest bị chặn theo tình huống; fixture/DB generated localhost do suite sở hữu."
       ],
       "steps": [
         "Guest chọn SKU và delivery",
-        "Kiểm không có nút sổ địa chỉ, nhập tay và báo giá"
+        "Guest delivery requires login before address or checkout controls"
       ],
-      "data": "Guest riêng; địa chỉ mô phỏng",
+      "data": "Dữ liệu kiểm thử có nguồn trong named test/setup hiện hành; HTTP shopping yêu cầu Customer, không lấy Guest contract lịch sử làm quyền web mới.",
       "expected": [
-        "Không request me/profile; báo giá nhập tay thành công"
+        "Guest mở giỏ chuyển login với next=/gio-hang",
+        "Không hiển thị address-book/checkout controls hoặc đọc profile"
       ],
       "priority": "P1",
       "techniques": [
@@ -5713,8 +5710,8 @@
       "binding": {
         "kind": "playwright",
         "file": "tests/cart-browser/cart.spec.ts",
-        "title": "Guest delivery stays manual and never requests a customer address book",
-        "bodySha256": "805c2f042e619b38efcf8ee9208eae100d2990df57eb053b90a07c93266caf15",
+        "title": "Guest delivery requires login before address or checkout controls",
+        "bodySha256": "2d2acbebab3f1b1f74deeaf505182f0b02cc78c1c2ba2e3e287ea32bd94ee9cf",
         "report": "test-results/cart-e2e.json",
         "command": "pnpm test:cart"
       },

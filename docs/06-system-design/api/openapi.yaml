@@ -5875,7 +5875,8 @@ paths:
         guards and idempotency; no request flag grants authority.
       tags:
       - Core commerce
-      security: []
+      security:
+      - sessionCookie: []
       parameters:
       - $ref: '#/components/parameters/Origin'
       - $ref: '#/components/parameters/X-Modeva-Intent'
@@ -5926,12 +5927,6 @@ paths:
                 minLength: 1
                 maxLength: 40
               description: Current resource version only; operation ETag is not target ETag.
-            Set-Cookie:
-              schema:
-                type: string
-                minLength: 1
-                maxLength: 4096
-              description: Library-generated scoped context envelope. No raw proof in JSON/URL.
           content:
             application/json:
               schema:
@@ -5955,6 +5950,8 @@ paths:
         guard: Current actor/grant AND object/owner/assignment AND field AND policy/version; per-source-mode below
         capabilitySemantics: all capabilities for action command; mode/source alternatives require corresponding
           original capability
+        runtimeOverlay: 'DEC-160: current authenticated account plus existing Customer own-scope capability; no
+          Guest writes or cart reads through these HTTP routes.'
       x-access-mode: cart-create
       x-trace:
         uc:
@@ -5978,6 +5975,12 @@ paths:
         registryKind: cart
         sameKeyDifferentInput: '409'
         replayAfterCurrentAuthorization: true
+      x-runtime-access:
+        decision: DEC-160
+        requiresCurrentAccount: true
+        guestShoppingAllowed: false
+        scope: Public HTTP storefront; retain historical Guest database records and compatibility service tests.
+          No migration or automatic merge.
       requestBody:
         required: true
         content:
@@ -5994,7 +5997,6 @@ paths:
       - Core commerce
       security:
       - sessionCookie: []
-      - guestCartCookie: []
       parameters:
       - name: cartId
         in: path
@@ -6062,6 +6064,8 @@ paths:
         guard: Current actor/grant AND object/owner/assignment AND field AND policy/version; per-source-mode below
         capabilitySemantics: all capabilities for action command; mode/source alternatives require corresponding
           original capability
+        runtimeOverlay: 'DEC-160: current authenticated account plus existing Customer own-scope capability; no
+          Guest writes or cart reads through these HTTP routes.'
       x-access-mode: cart
       x-trace:
         uc:
@@ -6084,6 +6088,12 @@ paths:
         registryKind: null
         sameKeyDifferentInput: '409'
         replayAfterCurrentAuthorization: true
+      x-runtime-access:
+        decision: DEC-160
+        requiresCurrentAccount: true
+        guestShoppingAllowed: false
+        scope: Public HTTP storefront; retain historical Guest database records and compatibility service tests.
+          No migration or automatic merge.
   /carts/{cartId}/lines:
     put:
       operationId: replaceCartLines
@@ -6094,7 +6104,6 @@ paths:
       - Core commerce
       security:
       - sessionCookie: []
-      - guestCartCookie: []
       parameters:
       - name: cartId
         in: path
@@ -6174,6 +6183,8 @@ paths:
         guard: Current actor/grant AND object/owner/assignment AND field AND policy/version; per-source-mode below
         capabilitySemantics: all capabilities for action command; mode/source alternatives require corresponding
           original capability
+        runtimeOverlay: 'DEC-160: current authenticated account plus existing Customer own-scope capability; no
+          Guest writes or cart reads through these HTTP routes.'
       x-access-mode: cart
       x-trace:
         uc:
@@ -6197,6 +6208,12 @@ paths:
         registryKind: cart
         sameKeyDifferentInput: '409'
         replayAfterCurrentAuthorization: true
+      x-runtime-access:
+        decision: DEC-160
+        requiresCurrentAccount: true
+        guestShoppingAllowed: false
+        scope: Public HTTP storefront; retain historical Guest database records and compatibility service tests.
+          No migration or automatic merge.
       requestBody:
         required: true
         content:
@@ -6213,7 +6230,6 @@ paths:
       - Core commerce
       security:
       - sessionCookie: []
-      - guestCartCookie: []
       parameters:
       - name: cartId
         in: path
@@ -6293,6 +6309,8 @@ paths:
         guard: Current actor/grant AND object/owner/assignment AND field AND policy/version; per-source-mode below
         capabilitySemantics: all capabilities for action command; mode/source alternatives require corresponding
           original capability
+        runtimeOverlay: 'DEC-160: current authenticated account plus existing Customer own-scope capability; no
+          Guest writes or cart reads through these HTTP routes.'
       x-access-mode: cart
       x-trace:
         uc:
@@ -6317,6 +6335,12 @@ paths:
         registryKind: cart
         sameKeyDifferentInput: '409'
         replayAfterCurrentAuthorization: true
+      x-runtime-access:
+        decision: DEC-160
+        requiresCurrentAccount: true
+        guestShoppingAllowed: false
+        scope: Public HTTP storefront; retain historical Guest database records and compatibility service tests.
+          No migration or automatic merge.
       requestBody:
         required: true
         content:
@@ -6333,7 +6357,6 @@ paths:
       - Core commerce
       security:
       - sessionCookie: []
-      - guestCartCookie: []
       parameters:
       - name: cartId
         in: path
@@ -6413,6 +6436,8 @@ paths:
         guard: Current actor/grant AND object/owner/assignment AND field AND policy/version; per-source-mode below
         capabilitySemantics: all capabilities for action command; mode/source alternatives require corresponding
           original capability
+        runtimeOverlay: 'DEC-160: current authenticated account plus existing Customer own-scope capability; no
+          Guest writes or cart reads through these HTTP routes.'
       x-access-mode: cart
       x-trace:
         uc:
@@ -6449,6 +6474,12 @@ paths:
         registryKind: cart
         sameKeyDifferentInput: '409'
         replayAfterCurrentAuthorization: true
+      x-runtime-access:
+        decision: DEC-160
+        requiresCurrentAccount: true
+        guestShoppingAllowed: false
+        scope: Public HTTP storefront; retain historical Guest database records and compatibility service tests.
+          No migration or automatic merge.
       requestBody:
         required: true
         content:
@@ -6465,7 +6496,6 @@ paths:
       - Core commerce
       security:
       - sessionCookie: []
-      - guestCartCookie: []
       parameters:
       - $ref: '#/components/parameters/Origin'
       - $ref: '#/components/parameters/X-Modeva-Intent'
@@ -6516,12 +6546,6 @@ paths:
                 minLength: 1
                 maxLength: 40
               description: Current resource version only; operation ETag is not target ETag.
-            Set-Cookie:
-              schema:
-                type: string
-                minLength: 1
-                maxLength: 4096
-              description: Library-generated scoped context envelope. No raw proof in JSON/URL.
           content:
             application/json:
               schema:
@@ -6547,6 +6571,8 @@ paths:
         capabilitySemantics: all capabilities for action command; mode/source alternatives require corresponding
           original capability
         allOf: *id035
+        runtimeOverlay: 'DEC-160: current authenticated account plus existing Customer own-scope capability; no
+          Guest writes or cart reads through these HTTP routes.'
       x-access-mode: cart
       x-trace:
         uc:
@@ -6590,6 +6616,12 @@ paths:
         registryKind: checkout
         sameKeyDifferentInput: '409'
         replayAfterCurrentAuthorization: true
+      x-runtime-access:
+        decision: DEC-160
+        requiresCurrentAccount: true
+        guestShoppingAllowed: false
+        scope: Public HTTP storefront; retain historical Guest database records and compatibility service tests.
+          No migration or automatic merge.
       requestBody:
         required: true
         content:
@@ -6955,7 +6987,6 @@ paths:
       - Core commerce
       security:
       - sessionCookie: []
-      - guestOrderCookie: []
       parameters:
       - name: orderId
         in: path
@@ -7035,6 +7066,8 @@ paths:
         guard: Current actor/grant AND object/owner/assignment AND field AND policy/version; per-source-mode below
         capabilitySemantics: all capabilities for action command; mode/source alternatives require corresponding
           original capability
+        runtimeOverlay: 'DEC-160: current authenticated account plus existing Customer own-scope capability; no
+          Guest writes or cart reads through these HTTP routes.'
       x-access-mode: order-actor
       x-trace:
         uc:
@@ -7061,6 +7094,12 @@ paths:
         registryKind: capture
         sameKeyDifferentInput: '409'
         replayAfterCurrentAuthorization: true
+      x-runtime-access:
+        decision: DEC-160
+        requiresCurrentAccount: true
+        guestShoppingAllowed: false
+        scope: Public HTTP storefront; retain historical Guest database records and compatibility service tests.
+          No migration or automatic merge.
       requestBody:
         required: true
         content:

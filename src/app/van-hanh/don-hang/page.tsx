@@ -1,3 +1,4 @@
+import { requirePageAccount } from "@/lib/server/account-pages";
 import { workspaceAccount } from "@/lib/server/account-pages";
 import { AccountShell,AccessDenied } from "@/components/account-shell";
 import { OrderQueue } from "@/components/order-workspace";
@@ -8,6 +9,7 @@ import { getDatabase } from "../../../../database/client";
 import { sessionEnvelope } from "@/lib/server/accounts";
 export const dynamic="force-dynamic";
 export default async function Page(){
+  await requirePageAccount();
  const c=await workspaceAccount();if(!c.orders)return <AccessDenied/>;
  const db=await getDatabase(),ref=(await sessionEnvelope()).sessionRef,a=await orderStaff(db,ref,["work.read_handoff"]),page=await listOrderWork(db,ref,20);
  const nextCursor=page.after?await sealData({binding:`${c.account.id}:${c.account.authVersion}:${a.domain?"domain":"assigned"}:ops/work`,after:page.after},{password:authConfiguration().secret,ttl:900}):null;

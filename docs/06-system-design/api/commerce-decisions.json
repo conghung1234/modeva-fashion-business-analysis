@@ -289,5 +289,13 @@
       "refund.request",
       "dispute.request"
     ]
+  },
+  "runtime_overrides": {
+    "DEC-160": {
+      "date": "2026-12-23",
+      "authority": "Owner request Prompt 3",
+      "scope": "Public storefront pages and cart/checkout HTTP routes require current authenticated account; retain existing own-scope roles, origin, sessions and rate limits. Public homepage previews and policies remain accessible. Preserve historical Guest model/data/service compatibility and scoped legacy order-proof reads; no automatic merge or migration.",
+      "guide": "docs/09-development/GATED_SHOPPING_GUIDE.md"
+    }
   }
 }

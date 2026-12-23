@@ -1,3 +1,4 @@
+import { ensureBuyer } from "../support/buyer";
 import fs from "node:fs";
 import { ObjectId, type Db } from "mongodb";
 import { expect, test, type APIRequestContext, type Page } from "@playwright/test";
@@ -14,10 +15,10 @@ async function login(r:APIRequestContext,role:string){const c=credential(role);e
 async function ownedDb(run:(db:Db,client:ReturnType<typeof createDatabaseClient>)=>Promise<void>){loadLocalEnvironment();const name=process.env.MODEVA_AUTH_TEST_DB,receipt=JSON.parse(fs.readFileSync(".credentials/p09-06.e2e.json","utf8"));expect(name).toMatch(/^modeva_test_[a-f0-9]{16}$/);expect(receipt.database).toBe(name);const env=assertLocalDemoSetup({...process.env,NODE_ENV:"test",MONGODB_DB:name}),client=createDatabaseClient(env.uri);try{await client.connect();await run(client.db(name),client);}finally{await client.close();}}
 const command=(r:APIRequestContext,path:string,data:unknown,version?:string,key=crypto.randomUUID(),method="POST")=>r.fetch(`/api/v1/${path}`,{method,headers:{...headers,"Idempotency-Key":key,...(version?{"If-Match":`"v${version}"`}:{})},data});
 async function data<T>(response:Awaited<ReturnType<typeof command>>):Promise<T>{expect(response.status(),await response.text()).toBe(200);return(await response.json()).data;}
-const create=async(r:APIRequestContext)=>data<CartView>(await command(r,"carts",{}));
+const create=async(r:APIRequestContext)=>{await ensureBuyer(r,origin);return data<CartView>(await command(r,"carts",{}));};
 const read=async(r:APIRequestContext,id:string)=>data<CartView>(await r.get(`/api/v1/carts/${id}`));
 async function fill(r:APIRequestContext,id=sku){const c=await create(r);return data<CartView>(await command(r,`carts/${c.id}/lines`,{lines:[{skuId:id,qty:1}]},c.version,undefined,"PUT"));}
-async function addUI(page:Page){await page.goto(`/san-pham/${product}`);await expect(page.getByRole("button",{name:"Thêm vào giỏ",exact:true})).toBeDisabled();await page.getByRole("button",{name:"M / CRM",exact:true}).click();await page.getByRole("button",{name:"Thêm vào giỏ",exact:true}).click();await expect(page.getByText("Đã thêm vào giỏ nháp. Chưa giữ hàng.",{exact:true})).toBeVisible();await page.getByRole("link",{name:"Xem giỏ hàng →",exact:true}).click();await expect(page.getByRole("form",{name:"Sửa giỏ hàng",exact:true})).toBeVisible();}
+async function addUI(page:Page){await ensureBuyer(page.request,origin);await page.goto(`/san-pham/${product}`);await expect(page.getByRole("button",{name:"Thêm vào giỏ",exact:true})).toBeDisabled();await page.getByRole("button",{name:"M / CRM",exact:true}).click();await page.getByRole("button",{name:"Thêm vào giỏ",exact:true}).click();await expect(page.getByText("Đã thêm vào giỏ nháp. Chưa giữ hàng.",{exact:true})).toBeVisible();await page.getByRole("link",{name:"Xem giỏ hàng →",exact:true}).click();await expect(page.getByRole("form",{name:"Sửa giỏ hàng",exact:true})).toBeVisible();}
 async function previewUI(page:Page){await page.getByRole("button",{name:"Xem báo giá 5 phút",exact:true}).click();await expect(page.getByRole("heading",{name:"Đã có báo giá tham khảo.",exact:true})).toBeVisible();}
 const savedAddresses: Address[] = [
   {addressKey:"sim-home",recipient:{name:"Khách thử A",phone:"0900000001",email:"address@example.test"},addressText:"Địa chỉ A mô phỏng",isDefault:true},
@@ -32,14 +33,15 @@ test.beforeAll(async({playwright})=>{
   await data(await command(r,`ops/stock-documents/${op.resultId}/record-count`,{physicalReceiptRef:label,occurredAt:null,lines:[{lineId:"line0001",receivedQty:100}],reason:label},"1"));await data(await command(r,`ops/stock-documents/${op.resultId}/accept-receipt`,{lines:[{lineId:"line0001",goodQty:100,quarantineQty:0,inspectionRef:label}],reason:label},"2"));
 });
 test.afterAll(async()=>{for(const r of contexts.values())await r.dispose();});
-test("Guest cart cookie is scoped and private; unsafe, malformed and mass-assignment requests have no effects",async({request})=>{
+test("Customer cart session is scoped and private; unsafe, malformed and mass-assignment requests have no effects",async({request})=>{
+ await ensureBuyer(request,origin);
   expect((await request.post("/api/v1/carts",{data:{}})).status()).toBe(403);expect((await command(request,"carts",{userId:sku})).status()).toBe(422);
   expect((await request.post("/api/v1/carts",{headers:{...headers,"Idempotency-Key":crypto.randomUUID()},data:'{"x":1,"x":2}'})).status()).toBe(400);
   expect((await command(request,"carts?role=Customer",{})).status()).toBe(400);const c=await create(request);expect(Object.keys(c).sort()).toEqual(["id","version","state","lines","requestedCouponCode","reservationCreated"].sort());
-  const cookie=(await request.storageState()).cookies.find(c=>c.name==="modeva_cart_dev")!;expect(cookie).toMatchObject({httpOnly:true,sameSite:"Lax",path:"/",secure:false});expect(cookie.expires-Date.now()/1000).toBeGreaterThan(86300);expect(JSON.stringify(c)).not.toMatch(/guestContextKey|scopeKey|proof|inputSnapshot/);
+  const cookie=(await request.storageState()).cookies.find(c=>c.name==="modeva_session_dev")!;expect(cookie).toMatchObject({httpOnly:true,sameSite:"Lax",path:"/",secure:false});expect(cookie.expires-Date.now()/1000).toBeGreaterThan(28700);expect(JSON.stringify(c)).not.toMatch(/guestContextKey|scopeKey|proof|inputSnapshot/);
   const response=await request.get(`/api/v1/carts/${c.id}`);expect(response.headers()["cache-control"]).toBe("no-store");expect(response.headers().etag).toBe('"v1"');
 });
-test("six-role server scope permits Customer/Guest and denies staff even with a valid Guest cookie",async({request})=>{
+test("six-role server scope permits account-owned Customer carts and denies staff",async({request})=>{
   const guest=await create(request);for(const role of ["Admin","Store Manager","Sales Staff","Warehouse Staff"]){const r=contexts.get(role)!;expect((await command(r,"carts",{})).status()).toBe(403);expect((await r.get(`/api/v1/carts/${guest.id}`)).status()).toBe(403);}
   const customer=contexts.get("Customer")!,own=await create(customer);expect((await request.get(`/api/v1/carts/${own.id}`)).status()).toBe(404);expect((await customer.get(`/api/v1/carts/${guest.id}`)).status()).toBe(404);
   await login(request,"Store Manager");expect((await command(request,"carts",{})).status()).toBe(403);
@@ -71,14 +73,14 @@ test("invalid coupon is explicit in the UI, removal re-quotes and draft line del
   await page.getByLabel("Mã đề nghị",{exact:true}).fill("");await expect(page.getByRole("heading",{name:"Đã có báo giá tham khảo.",exact:true})).toHaveCount(0);await page.getByRole("button",{name:"Lưu hoặc bỏ mã"}).click();await expect(page.getByRole("button",{name:"Xem báo giá 5 phút"})).toBeEnabled();await previewUI(page);await expect(page.getByText("Không dùng mã",{exact:true})).toBeVisible();
   await page.getByRole("button",{name:"Xóa SIM-LIN-CRM-M",exact:true}).click();await page.getByRole("button",{name:"Lưu giỏ hàng",exact:true}).click();await expect(page.getByText("Đã lưu giỏ. Chưa giữ hàng.",{exact:true})).toBeVisible();await expect(page.getByText("Giỏ chưa có sản phẩm.",{exact:false})).toBeVisible();await page.reload();await expect(page.getByRole("button",{name:"Xem báo giá 5 phút"})).toBeDisabled();
 });
-test("Customer login and reload preserve its own cart and leave the Guest cart separate",async({page})=>{
+test("Customer login and reload preserve its own cart and leave another account cart separate",async({page})=>{
   await addUI(page);const guest=await create(page.request);await page.goto("/dang-nhap");const c=credential("Customer");await page.getByLabel("Email",{exact:true}).fill(c.email);await page.getByLabel("Mật khẩu",{exact:true}).fill(c.password);await page.getByRole("button",{name:"Đăng nhập",exact:true}).click();await expect(page).toHaveURL(/\/tai-khoan$/);
   await page.getByRole("banner").getByRole("link",{name:"Giỏ hàng",exact:true}).click();const account=await create(page.request);expect(account.id).not.toBe(guest.id);expect((await page.request.get(`/api/v1/carts/${guest.id}`)).status()).toBe(404);await page.reload();expect((await read(page.request,account.id)).id).toBe(account.id);
 });
-test("DB expiry overrides a still-present Guest cookie before lookup or same-key replay",async({request})=>{
-  const key=crypto.randomUUID(),c=await data<CartView>(await command(request,"carts",{},undefined,key));let operationId="";
-  await ownedDb(async db=>{const op=(await db.collection("operations").findOne({resultRef:`cart:${c.id}`,sourceRef:"SIM-P09-06:create-context"}))!;operationId=op._id.toHexString();const snapshot=JSON.parse(op.inputSnapshot);snapshot.guestExpiresAt=new Date(Date.now()-1).toISOString();await db.collection("operations").updateOne({_id:op._id},{$set:{inputSnapshot:JSON.stringify(snapshot)}});});
-  expect((await request.get(`/api/v1/carts/${c.id}`)).status()).toBe(401);expect((await command(request,"carts",{},undefined,key)).status()).toBe(401);expect((await request.get(`/api/v1/commerce/operations/${operationId}`)).status()).toBe(401);
+test("DB expiry overrides a still-present account cookie before lookup or same-key replay",async({request})=>{
+ await ensureBuyer(request,origin);const user=(await(await request.get('/api/v1/me/account')).json()).data;const key=crypto.randomUUID(),c=await data<CartView>(await command(request,'carts',{},undefined,key));let operationId='';
+ await ownedDb(async db=>{operationId=(await db.collection('operations').findOne({resultRef:`cart:${c.id}`,sourceRef:'SIM-P09-06:create-context'}))!._id.toHexString();await db.collection('sessions').updateMany({userId:new ObjectId(user.id)},{$set:{expiresAt:new Date(Date.now()-1000)}});});
+ expect((await request.get(`/api/v1/carts/${c.id}`)).status()).toBe(401);expect((await command(request,'carts',{},undefined,key)).status()).toBe(401);expect((await request.get(`/api/v1/commerce/operations/${operationId}`)).status()).toBe(401);
 });
 test("the UI marks a quote expired after five minutes and never presents it as a reservation",async({page})=>{
   await addUI(page);await page.clock.install();await previewUI(page);await page.clock.fastForward(301000);await expect(page.getByRole("heading",{name:"Báo giá đã hết hạn.",exact:true})).toBeVisible();await expect(page.getByText("Chưa giữ hàng · chưa dùng lượt mã",{exact:true})).toBeVisible();
@@ -124,12 +126,10 @@ test("address-book empty and unavailable states preserve manual delivery and dis
 });
 
 test("expired account sessions cannot reload saved addresses or quote an old visible delivery copy",async({page})=>{
-  await accountDelivery(page);await page.getByRole("button",{name:"Tải sổ địa chỉ của tôi",exact:true}).click();await page.getByLabel("Chọn địa chỉ đã lưu",{exact:true}).selectOption("sim-home");
-  expect((await page.request.post("/api/v1/auth/session/logout",{headers,data:{}})).status()).toBe(204);await page.getByRole("button",{name:"Tải sổ địa chỉ của tôi",exact:true}).click();await expect(page.getByRole("form",{name:"Xem báo giá",exact:true}).getByRole("alert")).toBeVisible();await expect(page.getByLabel("Chọn địa chỉ đã lưu",{exact:true})).toHaveCount(0);
-  const response=page.waitForResponse(r=>r.url().endsWith("/quotes"));await page.getByRole("button",{name:"Xem báo giá 5 phút",exact:true}).click();expect([401,404]).toContain((await response).status());await expect(page.getByRole("region",{name:"Kết quả báo giá",exact:true})).toHaveCount(0);
+ await accountDelivery(page);await page.getByRole('button',{name:'Tải sổ địa chỉ của tôi',exact:true}).click();await page.getByLabel('Chọn địa chỉ đã lưu',{exact:true}).selectOption('sim-home');
+ expect((await page.request.post('/api/v1/auth/session/logout',{headers,data:{}})).status()).toBe(204);await page.getByRole('button',{name:'Tải sổ địa chỉ của tôi',exact:true}).click();await expect(page).toHaveURL(/\/dang-nhap\?/);expect(new URL(page.url()).searchParams.get('next')).toBe('/gio-hang');expect(new URL(page.url()).searchParams.get('reason')).toBe('expired');await expect(page.getByRole('region',{name:'Kết quả báo giá',exact:true})).toHaveCount(0);
 });
 
-test("Guest delivery stays manual and never requests a customer address book",async({page})=>{
-  let profileReads=0;page.on("request",r=>{if(r.url().endsWith("/api/v1/me/profile"))profileReads++;});await addUI(page);await page.getByLabel("Cách nhận",{exact:true}).selectOption("delivery");await expect(page.getByRole("button",{name:"Tải sổ địa chỉ của tôi",exact:true})).toHaveCount(0);
-  await page.getByLabel("Người nhận",{exact:true}).fill("Khách Guest mô phỏng");await page.getByLabel("Điện thoại",{exact:true}).fill("0900000003");await page.getByLabel("Địa chỉ nhận",{exact:true}).fill("Địa chỉ Guest mô phỏng");await previewUI(page);expect(profileReads).toBe(0);
+test("Guest delivery requires login before address or checkout controls",async({page})=>{
+ let profileReads=0;page.on('request',r=>{if(r.url().endsWith('/api/v1/me/profile'))profileReads++;});await page.goto('/gio-hang');await expect(page).toHaveURL(/\/dang-nhap\?/);expect(new URL(page.url()).searchParams.get('next')).toBe('/gio-hang');await expect(page.getByRole('button',{name:'Tải sổ địa chỉ của tôi',exact:true})).toHaveCount(0);expect(profileReads).toBe(0);
 });

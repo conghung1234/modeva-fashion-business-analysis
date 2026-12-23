@@ -10,6 +10,7 @@ export const metadata = { title: "Thống kê tài khoản" };
 export const dynamic = "force-dynamic";
 
 export default async function AccountActivityPage() {
+  await requirePageAccount();
   const { account } = await requirePageAccount();
   let data;
   try { data = await accountActivity(await getDatabase(), (await sessionEnvelope()).sessionRef); }

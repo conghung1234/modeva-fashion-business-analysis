@@ -1,3 +1,4 @@
+import { requirePageAccount } from "@/lib/server/account-pages";
 import { getDatabase } from "../../../../database/client";
 import { listCustomers, customerView } from "../../../../database/account-service";
 import { workspaceAccount } from "@/lib/server/account-pages";
@@ -9,6 +10,7 @@ import type { Contact } from "@/lib/account-ui";
 export const metadata = { title: "Khách được giao" };
 export const dynamic = "force-dynamic";
 export default async function CustomersPage() {
+  await requirePageAccount();
   const current = await workspaceAccount(); if (!current.customers) return <AccessDenied />;
   const db = await getDatabase(); const rows = await listCustomers(db, current.actor, 20);
   const canCreate = await permits(db, current.actor.user, "profile.update_current", "assigned") && await permits(db, current.actor.user, "request.update_assigned", "assigned");

@@ -134,7 +134,7 @@ if (process.argv.includes("--check")) {
   const report = JSON.parse(fs.readFileSync(browserReport, "utf8"));
   if (report.stats.expected !== 4 || report.stats.unexpected || report.stats.skipped || report.stats.flaky) throw new Error("BROWSER_CASES_NOT_ALL_PASSED");
   const authReport = accounts ? JSON.parse(fs.readFileSync(path.join(root, "test-results/accounts-e2e.json"), "utf8")) : null;
-  if (authReport && (authReport.stats.expected !== (catalogue ? 27 : 19) || authReport.stats.unexpected || authReport.stats.skipped || authReport.stats.flaky)) throw new Error("ACCOUNT_BROWSER_CASES_NOT_ALL_PASSED");
+  if (authReport && (authReport.stats.expected !== (catalogue ? 32 : 24) || authReport.stats.unexpected || authReport.stats.skipped || authReport.stats.flaky)) throw new Error("ACCOUNT_BROWSER_CASES_NOT_ALL_PASSED");
   const stockReport = stock ? JSON.parse(fs.readFileSync(path.join(root, "test-results/stock-e2e.json"), "utf8")) : null;
   if (stockReport && (stockReport.stats.expected !== 8 || stockReport.stats.unexpected || stockReport.stats.skipped || stockReport.stats.flaky)) throw new Error("STOCK_BROWSER_CASES_NOT_ALL_PASSED");
   const inventoryReport = inventory ? JSON.parse(fs.readFileSync(path.join(root, "test-results/inventory-e2e.json"), "utf8")) : null;
@@ -186,7 +186,7 @@ if (process.argv.includes("--check")) {
     ...(payments ? { paymentBrowserTests: paymentReport.stats.expected } : {}),
     ...(checkout ? { checkoutBrowserTests: checkoutReport.stats.expected } : {}),
     ...(cart ? { cartBrowserTests: cartReport.stats.expected } : {}),
-    ...(accounts ? { foundationBrowserTests: report.stats.expected, accountBrowserTests: catalogue ? 15 : authReport.stats.expected, ...(catalogue ? { catalogueBrowserTests: 8, ...(stock ? { stockBrowserTests: 8, ...(inventory ? { inventoryBrowserTests: 8 } : {}) } : {}) } : {}) } : {}),
+    ...(accounts ? { foundationBrowserTests: report.stats.expected, accountBrowserTests: catalogue ? 20 : authReport.stats.expected, ...(catalogue ? { catalogueBrowserTests: 8, ...(stock ? { stockBrowserTests: 8, ...(inventory ? { inventoryBrowserTests: 8 } : {}) } : {}) } : {}) } : {}),
     runs, hashPolicy: "Text normalized to LF, binary raw; environment secrets/build outputs excluded",
     sourceSha256: after,
     screenshotSha256: Object.fromEntries(screenshots.map((name) => [name, hash(name)])),

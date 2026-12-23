@@ -1,3 +1,4 @@
+import { requirePageAccount } from "@/lib/server/account-pages";
 import { workspaceAccount } from "@/lib/server/account-pages";
 import { getDatabase } from "../../../../database/client";
 import { permits } from "../../../../database/account-policy";
@@ -6,6 +7,7 @@ import { AccountShell, AccessDenied } from "@/components/account-shell";
 import { InventoryManager } from "@/components/inventory-manager";
 export const dynamic = "force-dynamic";
 export default async function InventoryPage() {
+  await requirePageAccount();
   const current = await workspaceAccount(); const db = await getDatabase(); const permissions = await Promise.all(inventoryCodes.map(code => permits(db, current.actor.user, code, "stock")));
   if (!permissions.some(Boolean)) return <AccessDenied />;
   const rows = await db.collection("skus").find({}, { projection: { code: 1 } }).sort({ code: 1 }).toArray(); const known = new Set((await db.collection("inventory").distinct("skuId", { coverage: "known" })).map(id => id.toHexString()));

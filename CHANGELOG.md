@@ -1,3 +1,12 @@
+## 2026-12-23 — Đăng nhập trước mua sắm
+
+- Kiểm phiên máy chủ cho33 trang riêng và HTTP giỏ/checkout; public preview
+  Nam/Nữ và thông tin/chính sách tiếp tục mở.
+- Giữ target nội bộ/query/fragment qua login/register; báo hết phiên và giữ
+  lựa chọn SKU/quantity hoặc cart draft, không tự đặt đơn/ghi nhận thanh toán.
+- Bổ sung25 unit/5 browser cases; chuyển hồi quy HTTP Guest sang account riêng.
+- [Phạm vi và kiểm chứng](docs/09-development/GATED_SHOPPING_GUIDE.md).
+
 ## 2026-12-23 — Ràng buộc email và mật khẩu đăng ký
 
 - Kiểm email/password mới thống nhất ở form và server; xác nhận bắt buộc,

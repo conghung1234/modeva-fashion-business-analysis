@@ -17,6 +17,7 @@ export async function sessionEnvelope() {
 }
 export async function pageAccount() {
   const session = await sessionEnvelope();
+  requireCondition(session.sessionRef, 401, "UNAUTHENTICATED");
   const actor = await resolveActor(await getDatabase(), session.sessionRef);
   return { actor, account: accountView(actor) };
 }

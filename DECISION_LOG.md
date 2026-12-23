@@ -1,3 +1,19 @@
+# DEC-160 — Đăng nhập trước mua sắm và quay lại điểm đến nội bộ
+
+Nguồn: người dùng giao Prompt 3 ngày 2026-12-23. Public chỉ homepage/preview,
+login/register và thông tin/liên hệ/chính sách hiện có. Các trang mua sắm,
+tài khoản/vận hành và trạng thái cần phiên hiện hành; HTTP cart/checkout cũng
+kiểm account, giữ own-scope và bảo vệ origin/session/rate limit. Target chỉ
+nội bộ, không auth/API/external loops. Giữ SKU/size/màu/qty và cart draft khi
+có thể; không auto-add/order/consent/payment sau login. Không xóa Guest model,
+nguồn, nhật ký hoặc dữ liệu cũ; không merge Guest cart/order vào account.
+Hợp đồng Guest mua qua HTTP cũ được thay có chủ ý; dịch vụ compatibility và
+proof đọc lịch sử giữ scope hiện có. Không thêm dữ liệu/migration/seed Atlas.
+[Guide](docs/09-development/GATED_SHOPPING_GUIDE.md),
+[review](docs/project-control/REVIEW_GATED_SHOPPING.md).
+
+---
+
 # DEC-159 — Email/password đăng ký mới và tương thích tài khoản cũ
 
 Nguồn: người dùng giao Prompt 2 ngày 2026-12-23 theo ràng buộc đã chốt.

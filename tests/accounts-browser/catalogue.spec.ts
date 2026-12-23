@@ -1,3 +1,4 @@
+import { ensureBuyer } from "../support/buyer";
 import fs from "node:fs";
 import { expect, test, type APIRequestContext } from "@playwright/test";
 const origin = "http://127.0.0.1:3200";
@@ -6,6 +7,7 @@ const evidence = process.env.MODEVA_CATALOGUE_EVIDENCE ?? "docs/09-development/e
 const linen = "200000000000000000000001";
 async function login(request: APIRequestContext, role: string) { const c = JSON.parse(fs.readFileSync(".credentials/p09-02.e2e.json", "utf8")).accounts.find((c: { role: string }) => c.role === role); const response = await request.post("/api/v1/auth/session", { headers, data: { loginEmail: c.email, password: c.password } }); expect(response.status()).toBe(200); }
 
+test.beforeEach(async({page})=>{await ensureBuyer(page.request,origin);});
 test("catalogue public HTTP validates filters, binds opaque cursors and masks private fields", async ({ request }) => {
   const response = await request.get("/api/v1/catalogue/products?limit=1&sort=price_asc"); expect(response.status()).toBe(200); expect(response.headers()["cache-control"]).toBe("no-store");
   const first = (await response.json()).data; expect(first.items).toHaveLength(1); expect(first.nextCursor).toBeTruthy();
@@ -16,7 +18,7 @@ test("catalogue public HTTP validates filters, binds opaque cursors and masks pr
   const avail = await request.get("/api/v1/catalogue/skus/300000000000000000000001/availability"); expect((await avail.json()).data).toMatchObject({ availability: "unknown", reservationCreated: "none" });
   expect((await request.get("/api/v1/catalogue/products/200000000000000000000099")).status()).toBe(404);
 });
-test("Guest searches and filters from the UI with persistent URL and honest empty state", async ({ page }) => {
+test("Customer searches and filters from the UI with persistent URL and honest empty state", async ({ page }) => {
   await page.goto("/san-pham"); await expect(page.getByRole("heading", { name: "Những điều vừa đủ." })).toBeVisible();
   await page.getByLabel("Tìm sản phẩm").fill("linen"); await page.getByRole("button", { name: "Áp dụng" }).click(); await expect(page).toHaveURL(/q=linen/); await expect(page.getByRole("heading", { name: "Sơ mi linen phom thoải mái" })).toBeVisible(); await expect(page.getByRole("heading", { name: "Áo thun cotton cổ tròn" })).toHaveCount(0);
   await page.getByLabel("Tìm sản phẩm").fill("khong-co-mau-nay"); await page.getByRole("button", { name: "Áp dụng" }).click(); await expect(page.getByRole("heading", { name: "Chưa tìm thấy mẫu phù hợp" })).toBeVisible();

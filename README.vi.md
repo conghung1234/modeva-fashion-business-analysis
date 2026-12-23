@@ -16,6 +16,8 @@ Dự án thương mại thời trang và vận hành cửa hàng, nối phân t�
 
 [Mở MODEVA](https://modeva-demo.onrender.com). Render Docker + Atlas; chủ tài khoản đã cung cấp ảnh triển khai Live thành công. Đã sửa cấu hình origin và kiểm tra đăng ký/đăng nhập khách hàng online. Bổ sung thống kê tài khoản cho quản trị kỹ thuật; xem [phạm vi, kiểm chứng và giới hạn còn lại](docs/09-development/CUSTOMER_AUTH_GUIDE.md). Có thể bắt đầu bằng xem sản phẩm; không công bố tài khoản nhân viên hoặc tuyên bố đã tích hợp thanh toán thật.
 
+Trang mua sắm và giỏ/checkout yêu cầu đăng nhập; đăng nhập xong trở lại trang nội bộ vừa chọn và giữ lựa chọn khi có thể. Xem [contract và giới hạn kiểm chứng](docs/09-development/GATED_SHOPPING_GUIDE.md).
+
 <a id="business-problem"></a>
 
 Đăng ký mới kiểm email/mật khẩu theo quy tắc chủ website đã chốt, có xác nhận

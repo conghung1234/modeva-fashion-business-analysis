@@ -1,3 +1,4 @@
+import { ensureBuyer } from "../support/buyer";
 import type { WorkOrder,RequestView,WorkItem } from "../../database/order-work";
 import fs from "node:fs";
 import { ObjectId,type Db } from "mongodb";
@@ -15,7 +16,7 @@ async function login(r:APIRequestContext,role:string){const c=credential(role);e
 async function ownedDb(run:(db:Db,client:ReturnType<typeof createDatabaseClient>)=>Promise<void>){loadLocalEnvironment();const name=process.env.MODEVA_AUTH_TEST_DB,r=JSON.parse(fs.readFileSync(".credentials/p09-09.e2e.json","utf8"));expect(name).toMatch(/^modeva_test_[a-f0-9]{16}$/);expect(r.database).toBe(name);const env=assertLocalDemoSetup({...process.env,NODE_ENV:"test",MONGODB_DB:name}),client=createDatabaseClient(env.uri);try{await client.connect();await run(client.db(name),client);}finally{await client.close();}}
 const command=(r:APIRequestContext,path:string,data:unknown,version?:string,key=crypto.randomUUID(),method="POST")=>r.fetch(`/api/v1/${path}`,{method,headers:{...headers,"Idempotency-Key":key,...(version?{"If-Match":`"v${version}"`}:{})},data});
 async function data<T>(r:Awaited<ReturnType<typeof command>>):Promise<T>{expect(r.status(),await r.text()).toBe(200);return(await r.json()).data;}
-async function quote(r:APIRequestContext,lines=[{skuId:sku,qty:1}],code:string|null=null,fulfillment:unknown=pickup){let c=await data<CartView>(await command(r,"carts",{}));c=await data<CartView>(await command(r,`carts/${c.id}/lines`,{lines},c.version,undefined,"PUT"));c=await data<CartView>(await command(r,`carts/${c.id}/coupon`,{couponCode:code},c.version,undefined,"PUT"));const q=await data<QuoteView>(await command(r,`carts/${c.id}/quotes`,fulfillment,c.version));return{c,q};}
+async function quote(r:APIRequestContext,lines=[{skuId:sku,qty:1}],code:string|null=null,fulfillment:unknown=pickup){await ensureBuyer(r,origin);let c=await data<CartView>(await command(r,"carts",{}));c=await data<CartView>(await command(r,`carts/${c.id}/lines`,{lines},c.version,undefined,"PUT"));c=await data<CartView>(await command(r,`carts/${c.id}/coupon`,{couponCode:code},c.version,undefined,"PUT"));const q=await data<QuoteView>(await command(r,`carts/${c.id}/quotes`,fulfillment,c.version));return{c,q};}
 const checkout=(r:APIRequestContext,q:QuoteView,key?:string)=>command(r,"checkouts",{quoteId:q.id,consent:true},undefined,key);
 test.beforeAll(async({playwright})=>{
   for(const role of ["Admin","Store Manager","Sales Staff","Warehouse Staff","Customer"]){const r=await playwright.request.newContext({baseURL:origin});await login(r,role);accounts.set(role,r);}

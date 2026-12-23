@@ -212,6 +212,12 @@ def extend(doc,foundation_ops):
         if o['mode']=='mock-adapter':auth={'policy':'SIM-COM-06','execution':'external_mock','applicationRoles':[],'guard':'Adapter bearer audience/sourceKind AND server-known scenario/intent/economic source, then source/posting/order fence. No actor chosen by body.'}
         op=dict(operationId=o['operationId'],summary=o['summary'],description='SIM-COM-1 design only. See TRANSACTION_API_GUIDE.md. Strict unknown-field/query rejection, source/policy guards and idempotency; no request flag grants authority.',tags=['Trusted mock adapter' if o['mode']=='mock-adapter' else 'Core commerce'],security=security,parameters=params,responses=responses)
         op.update({'x-api-id':o['id'],'x-part':o['part'],'x-capabilities':o['actions'],'x-authorization':auth,'x-access-mode':o['mode'],'x-trace':{k:o[k] for k in ['uc','fr','ac','screens']},'x-mongo-collections':o['collections'],'x-design-status':'Draft-Simulated','x-operation-kind':o['kind'],'x-if-match-resource':o['precondition'],'x-idempotency':{'required':write,'registryKind':o['kind'],'sameKeyDifferentInput':'409','replayAfterCurrentAuthorization':True}})
+        if o['operationId'] in ['createCart','getOwnedCart','replaceCartLines','setCartCoupon','quoteCart','submitCheckout','startOnlineMockPayment']:
+            op['security']=[{'sessionCookie':[]}]
+            op['x-runtime-access']={'decision':'DEC-160','requiresCurrentAccount':True,'guestShoppingAllowed':False,'scope':'Public HTTP storefront; retain historical Guest database records and compatibility service tests. No migration or automatic merge.'}
+            op['x-authorization']={**auth,'runtimeOverlay':'DEC-160: current authenticated account plus existing Customer own-scope capability; no Guest writes or cart reads through these HTTP routes.'}
+            op['responses']['401']={'$ref':'#/components/responses/E401'}
+            op['responses']['200'].get('headers',{}).pop('Set-Cookie',None)
         if o['mode']=='mock-adapter':op['x-demo-only']=True
         if o['mode']=='mock-adapter':op['x-client-callable']=False
         if o['operationId'] in ['getScopedCoreReport','drillDownReportSources']:

@@ -1,3 +1,4 @@
+import { requirePageAccount } from "@/lib/server/account-pages";
 import { afterOrderPanel } from "../../../../../database/aftersales-workspace";
 import { ReturnOrderPanel } from "@/components/aftersales-workspace";
 import { cancellationPanel } from "../../../../../database/cancellation";
@@ -14,6 +15,7 @@ import { AccountError } from "../../../../../database/account-input";
 import { opaqueBucket,authConfiguration } from "../../../../../database/account-auth";
 export const dynamic="force-dynamic";
 export default async function Page({params}:{params:Promise<{requestId:string}>}){
+  await requirePageAccount();
  const c=await workspaceAccount();if(!c.orders)return <AccessDenied/>;
  const shell={workspace:true,orders:true,stock:c.stock,inventory:c.inventory,catalogue:c.catalogue,customers:c.customers,staff:c.staff,active:"/van-hanh/don-hang",email:c.account.displayLogin};
  try{const{requestId}=await params,db=await getDatabase(),ref=(await sessionEnvelope()).sessionRef,request=await readWorkRequest(db,ref,requestId),work=await readWorkOrder(db,ref,request.orderId),canHandoff=!!await orderScope(db,c.actor.user,["work.read_handoff","request.intake","request.update_assigned"]),canStage=!!await orderScope(db,c.actor.user,["order.read_scope","order.confirm_process"]),receivers=canHandoff?await orderAssignees(db,ref):[],cancellation=await cancellationPanel(db,{sessionRef:ref},request.orderId),aftersales=await afterOrderPanel(db,{sessionRef:ref},request.orderId);return <AccountShell {...shell}><WorkOrderDetail work={work} request={request} receivers={receivers} canHandoff={canHandoff} canStage={canStage} binding={opaqueBucket("order-work-browser-context",c.account.id,authConfiguration().secret)}/>{cancellation.enabled&&<CancellationRequest staff orderId={work.order.id} version={work.order.version} {...cancellation} binding={opaqueBucket("cancellation-request-browser",cancellation.binding,authConfiguration().secret)}/>}{aftersales&&<ReturnOrderPanel staff panel={aftersales} binding={opaqueBucket("aftersales-browser",aftersales.binding,authConfiguration().secret)}/>}</AccountShell>;

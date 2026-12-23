@@ -8,6 +8,7 @@ import { roleLabels, type Profile } from "@/lib/account-ui";
 export const metadata = { title: "Tài khoản của bạn" };
 export const dynamic = "force-dynamic";
 export default async function AccountPage() {
+  await requirePageAccount();
   const { actor, account } = await requirePageAccount();
   const customer = account.roles.includes("Customer");
   const profile = customer ? profileView(await ownProfile(await getDatabase(), actor)) as Profile : null;

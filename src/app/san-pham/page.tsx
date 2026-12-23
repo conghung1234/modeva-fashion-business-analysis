@@ -1,3 +1,4 @@
+import { requirePageAccount } from "@/lib/server/account-pages";
 import Link from "next/link";
 import { publicSearch, categoryPage } from "@/lib/server/catalogue";
 import { type Product, type Category, type Sku } from "@/lib/catalogue-ui";
@@ -7,6 +8,7 @@ import { publicAssets } from "@/lib/assets";
 import { formatVnd } from "@/lib/money";
 export const dynamic = "force-dynamic";
 export default async function CataloguePage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+  await requirePageAccount();
   const raw = await searchParams; const params = new URLSearchParams(); for (const [k, v] of Object.entries(raw)) { if (Array.isArray(v)) v.forEach(x => params.append(k, x)); else if (v) params.set(k, v); }
   let result; let categories: Category[] = [];
   try { result = await publicSearch(params); let cursor: string | null = null; do { const page = await categoryPage(new URLSearchParams({ limit: "50", ...(cursor ? { cursor } : {}) })); categories = [...categories, ...page.items]; cursor = page.nextCursor; } while (cursor); }

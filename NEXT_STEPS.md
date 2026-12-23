@@ -1,3 +1,17 @@
+# Điểm tiếp tục — Prompt 3 — 2026-12-23
+
+Đang hoàn tất riêng đăng nhập trước mua sắm và return target/selection.
+33 page guards, API giỏ/checkout account-only; public homepage/preview/policies.
+Local165unit/build Passed và browser anonymous redirect đã kiểm; discovery32
+accounts. Cần chốt kiểm lint/typecheck/docs, công bố một commit, xác minh
+CI đúng SHA, Render Live đúng SHA và online. [Chi tiết](docs/09-development/GATED_SHOPPING_GUIDE.md).
+Giữ Atlas, source/log/data Guest cũ và mọi bảo vệ bảo mật. Không mở prompt khác.
+
+Prompt 2 đã đóng83ecd47: CI51222808957/docs51222808978 success, Render
+dep-dclijg5bedkc73a59vqg Live; kết quả Pending phía dưới là lịch sử.
+
+---
+
 # Điểm tiếp tục — Prompt 2 — 2026-12-23
 
 Đã có fa7e109 trên GitHub/Render Live; kiểm online auth/duplicate/reload/logout

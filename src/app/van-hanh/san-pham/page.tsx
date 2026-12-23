@@ -1,3 +1,4 @@
+import { requirePageAccount } from "@/lib/server/account-pages";
 import { workspaceAccount } from "@/lib/server/account-pages";
 import { getDatabase } from "../../../../database/client";
 import { catalogueAccess, workProducts } from "../../../../database/catalogue";
@@ -9,6 +10,7 @@ import { sealData } from "iron-session";
 import { authConfiguration } from "../../../../database/account-auth";
 export const dynamic = "force-dynamic";
 export default async function WorkCataloguePage() {
+  await requirePageAccount();
   const { orders, actor, account, staff, customers } = await workspaceAccount(); const db = await getDatabase();
   if (!await catalogueAccess(db, actor)) return <AccessDenied />;
   const canWrite = await catalogueAccess(db, actor, true); const products = await workProducts(db, actor); const scope = `${actor.user._id}:${actor.user.authVersion}`;
