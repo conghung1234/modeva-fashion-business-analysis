@@ -1,3 +1,12 @@
+# Prompt 3 — bảo toàn cause trong chẩn đoán navigation — 2026-12-23
+
+CI51329022136/source618250c dừng tại lint preserve-caught-error, chưa chạy
+runtime/smoke. Đã giữ cause khi ném mã lỗi navigation; logger chỉ in enum và
+vị trí đã lọc, không in cause/message gốc. Chạy đầy đủ lint/typecheck/unit local
+trước công bố và kiểm CI source mới. Chưa nhận Prompt3/full release Passed.
+
+---
+
 # Prompt 3 — kiểm tra điều hướng trang chủ HTTPS — 2026-12-23
 
 ff428c8 đã Live, CI51269694823 vẫn Failed tại deploy/smoke.mjs:36:93,
