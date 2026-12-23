@@ -18,6 +18,8 @@ Dự án thương mại thời trang và vận hành cửa hàng, nối phân t�
 
 Trang mua sắm và giỏ/checkout yêu cầu đăng nhập; đăng nhập xong trở lại trang nội bộ vừa chọn và giữ lựa chọn khi có thể. Xem [contract và giới hạn kiểm chứng](docs/09-development/GATED_SHOPPING_GUIDE.md).
 
+Trang chủ hiển thị tối đa4 sản phẩm nổi bật và4 gợi ý theo lựa chọn Nam/Nữ, giữ nút xem toàn bộ. Lời văn khách hàng được làm gọn, vẫn công bố thanh toán thử nghiệm và chưa mở bán; xem [contract hiển thị và giới hạn kiểm chứng](docs/09-development/STOREFRONT_PRESENTATION_GUIDE.md).
+
 <a id="business-problem"></a>
 
 Đăng ký mới kiểm email/mật khẩu theo quy tắc chủ website đã chốt, có xác nhận

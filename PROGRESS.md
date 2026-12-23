@@ -1,3 +1,31 @@
+# Prompt 4 — trang chủ và lời văn khách hàng — 2026-12-23
+
+Snapshot trước công bố: featured và Nam/Nữ tối đa4 thẻ, link đầy đủ giữ nguyên;
+featured4/2/1cột, logo/hai ảnh hero/màu gốc không đổi. Rà khung giới thiệu,
+auth, tài khoản, mua sắm và payment bằng lời văn khách hàng; giữ contact/giờ,
+ảnh AI, chưa mở bán/không thu tiền thật và unknown không thanh toán lại bằng lần mới.
+Nguồn MongoDB/policy content/API/data model và lịch sử giữ nguyên; không seed
+Atlas. [Contract](docs/09-development/STOREFRONT_PRESENTATION_GUIDE.md),
+[review](docs/project-control/REVIEW_STOREFRONT_PRESENTATION.md), DEC-161.
+
+Local lint/typecheck/170unit và production build Passed. Unit ban đầu phát
+hiện4 QA body hash đổi; đọc lại QA063/090/092/110 rồi cập nhật đúng binding,
+không đổi receipt lịch sử hoặc blocker. Browser discovery tăng showcase6→7,
+thêm context anonymous kiểm4 thẻ thật và exact login next ở hai nút xem đủ.
+Docker local chưa có daemon; không chạy integration/browser/Docker smoke local.
+CI và Render của source Prompt4 còn phải xác nhận sau push, không dùng kết quả
+Prompt3 làm bằng chứng cho Prompt4. Chưa mở prompt tiếp theo.
+
+## Đóng mốc Prompt 3 theo kiểm chứng sau công bố
+
+Source167d8b0859d07243dc68d39e09390938d1ed2d40 đã đạt
+[CI51334709141](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/51334709141):
+170unit/285integration/180browser, QA141Passed/9Blocked và6nhóm smoke HTTPS.
+Render dep-dcls2oqjnfac73eptm9g đã Live đúng source này; đây là kết quả Prompt3,
+không phải nghiệm thu kinh doanh. Các đoạn “chờ CI” phía dưới là snapshot cũ.
+
+---
+
 # Prompt 3 — recovery giới hạn cho ERR_NETWORK_CHANGED — 2026-12-23
 
 CI51329923648/source d258711 đã đạt runtime QA141Passed/9Blocked, nhưng

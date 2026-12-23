@@ -11,7 +11,7 @@ export async function loadShowcase(): Promise<Showcase> {
     const db = await getDatabase();
     const products = await db.collection("products").find({ state: "published", evidenceType: "simulated" }, {
       projection: { name: 1, description: 1, media: 1 },
-    }).sort({ _id: 1 }).limit(6).toArray();
+    }).sort({ _id: 1 }).limit(4).toArray();
     const result: ShowcaseProduct[] = [];
     for (const product of products) {
       const media = product.media?.find((item: { state: string }) => item.state === "published");

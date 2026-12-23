@@ -2598,7 +2598,7 @@
         "title": "actual UI requires explicit consent to reviewed address/totals and opens a truthful Pending receipt",
         "report": "test-results/checkout-e2e.json",
         "command": "pnpm test:checkout",
-        "bodySha256": "00785c0f8c753fdb59b5b27c3d927ff5797fdf06b53beefd30c2bad9e73f2b7f"
+        "bodySha256": "daa52dbf962d292643dd7b4bcfae4f9ed093aeb0c08cb1c1cfbebad822c1d199"
       },
       "blockedReason": null,
       "scopeSource": null
@@ -3701,7 +3701,7 @@
         "title": "UI unknown retains same intent and hides new scenario/payment even after reload",
         "report": "test-results/payments-e2e.json",
         "command": "pnpm test:payments",
-        "bodySha256": "1d8af8571b0ea514a831c8934bc9002d09fc6d3498560bc9b66525338efff0b6"
+        "bodySha256": "dbcdec0b76e3186ceeb03b052fc734f82f7692c6916e9cbd1f3b4c141b63e139"
       },
       "blockedReason": null,
       "scopeSource": null
@@ -3781,7 +3781,7 @@
         "title": "UI definitive fail unlocks a new attempt, while disabled storage prevents dispatch",
         "report": "test-results/payments-e2e.json",
         "command": "pnpm test:payments",
-        "bodySha256": "57e840dab5fdbe3e8732e0d2adfb6143b30eb6af366be9b0c421361f8632871e"
+        "bodySha256": "b230fc5360b4142c561af5106c3b1d23b09ffaf84d951a7fd8038701e1a2abc3"
       },
       "blockedReason": null,
       "scopeSource": null
@@ -4527,7 +4527,7 @@
         "title": "Nam and Nu select the matching collection without changing featured products or hero portraits",
         "report": "test-results/showcase-e2e.json",
         "command": "pnpm test:showcase",
-        "bodySha256": "5f58ed72e1be79f12a9fa8efec0e99fdaea6d7b74e88193562c88fcaba95d419"
+        "bodySha256": "202b47af9d4df952e0e679d4fea8d00f76696938b0090518ab4db8292dcc921a"
       },
       "blockedReason": null,
       "scopeSource": null

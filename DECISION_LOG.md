@@ -1,3 +1,17 @@
+# DEC-161 — Trang chủ bốn gợi ý và lời văn dành cho khách
+
+Nguồn: người dùng giao Prompt 4 ngày 2026-12-23. Giới hạn featured và preview
+Nam/Nữ mỗi phần tối đa4 sản phẩm thật; giữ link đầy đủ và Bộ liền thân độc lạ.
+Giữ logo, trắng–xanh, hai ảnh hero và màu gốc; lưới thích ứng màn hình hẹp.
+Thay lời văn kỹ thuật trong khung UI bằng tiếng Việt tự nhiên, giữ liên hệ/giờ
+mở cửa và công bố chưa mở bán/không thu tiền thật. Thanh toán chưa xác minh
+không được hiểu là đã thu hoặc tự tạo lần thu mới. Không đổi API, nguồn công
+bố MongoDB, nghiệp vụ/quyền/auth, provenance hoặc tài liệu lịch sử; không seed
+hoặc ghi đè Atlas. [Guide](docs/09-development/STOREFRONT_PRESENTATION_GUIDE.md),
+[review](docs/project-control/REVIEW_STOREFRONT_PRESENTATION.md).
+
+---
+
 # DEC-160 — Đăng nhập trước mua sắm và quay lại điểm đến nội bộ
 
 Nguồn: người dùng giao Prompt 3 ngày 2026-12-23. Public chỉ homepage/preview,

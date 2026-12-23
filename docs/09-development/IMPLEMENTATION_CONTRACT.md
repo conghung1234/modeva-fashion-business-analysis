@@ -1,5 +1,13 @@
 # Hợp đồng triển khai và đường tra nguồn
 
+## Prompt 4 — trang chủ và lời văn khách hàng — 2026-12-23
+
+DEC-161 giới hạn4 featured và4 gợi ý theo Nam/Nữ, giữ đường xem toàn bộ,
+Bộ liền thân độc lạ và nhận diện hiện hành. Khung UI dùng lời văn khách hàng,
+giữ disclosure chưa mở bán/không thu tiền thật và thanh toán chưa xác minh.
+Nguồn sản phẩm/chính sách MongoDB, API, auth/quyền và giao dịch không đổi.
+[Contract hiển thị và kiểm chứng](STOREFRONT_PRESENTATION_GUIDE.md).
+
 ## Prompt 3 — đăng nhập trước mua sắm — 2026-12-23
 
 DEC-160 áp guard máy chủ cho trang mua sắm/tài khoản, HTTP giỏ/checkout yêu

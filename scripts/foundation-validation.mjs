@@ -162,7 +162,7 @@ if (process.argv.includes("--check")) {
   const aftersalesReport = aftersales ? JSON.parse(fs.readFileSync(path.join(root,"test-results/aftersales-e2e.json"),"utf8")) : null;
   if (aftersalesReport && (aftersalesReport.stats.expected !== 12 || aftersalesReport.stats.unexpected || aftersalesReport.stats.skipped || aftersalesReport.stats.flaky)) throw new Error("AFTERSALES_BROWSER_CASES_NOT_ALL_PASSED");
   const showcaseReport = aftersales ? JSON.parse(fs.readFileSync(path.join(root,"test-results/showcase-e2e.json"),"utf8")) : null;
-  if (showcaseReport && (showcaseReport.stats.expected !== 6 || showcaseReport.stats.unexpected || showcaseReport.stats.skipped || showcaseReport.stats.flaky)) throw new Error("SHOWCASE_BROWSER_CASES_NOT_ALL_PASSED");
+  if (showcaseReport && (showcaseReport.stats.expected !== 7 || showcaseReport.stats.unexpected || showcaseReport.stats.skipped || showcaseReport.stats.flaky)) throw new Error("SHOWCASE_BROWSER_CASES_NOT_ALL_PASSED");
   const unitTests = Number(runs.find((run) => run.command === "pnpm check").output.match(/\bTests\s+(\d+)\s+passed/)?.[1]);
   const mongoIntegrationTests = Number(runs.find((run) => run.command === "pnpm test:integration").output.match(/\bTests\s+(\d+)\s+passed/)?.[1]);
   if (!unitTests || !mongoIntegrationTests) throw new Error("MISSING_EXECUTED_TEST_COUNTS");

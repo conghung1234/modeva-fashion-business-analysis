@@ -11,7 +11,7 @@ const bodyFont = localFont({ src: [
 
 export const metadata: Metadata = {
   title: { default: "MODEVA — Fashion & Everyday", template: "%s | MODEVA" },
-  description: "Không gian thời trang và vận hành cửa hàng MODEVA — portfolio mô phỏng Dev & BA.",
+  description: "Khám phá thời trang MODEVA: thiết kế dễ mặc, màu sắc dễ phối và cảm hứng cho mỗi ngày.",
   robots: { index: false, follow: false },
 };
 

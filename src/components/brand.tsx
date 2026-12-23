@@ -9,7 +9,7 @@ export function SiteHeader() {
 }
 export function SiteFooter() {
   return <footer className="site-footer"><div className="container footer-content">
-    <div className="footer-brand"><Brand /><p>Đơn giản tinh tế, chuẩn gu mỗi ngày.</p><div className="footer-links"><Link href="/thong-tin">Thông tin &amp; chính sách</Link><Link href="/don-hang">Đơn của bạn</Link><Link href="/trang-thai">Trạng thái demo</Link></div></div>
+    <div className="footer-brand"><Brand /><p>Đơn giản tinh tế, chuẩn gu mỗi ngày.</p><div className="footer-links"><Link href="/thong-tin">Thông tin &amp; chính sách</Link><Link href="/don-hang">Đơn của bạn</Link><Link href="#footer-contact-title">Liên hệ hỗ trợ</Link></div></div>
     <section className="footer-contact" aria-labelledby="footer-contact-title"><h2 id="footer-contact-title">Liên hệ</h2><address className="footer-details">
       <p><MapPin size={20} strokeWidth={1.75} aria-hidden="true" /><span>33B Tân Trụ, phường Tân Sơn,<br />Thành phố Hồ Chí Minh</span></p>
       <p><Phone size={20} strokeWidth={1.75} aria-hidden="true" /><a href="tel:+84989413460">0989413460</a></p>
@@ -19,5 +19,5 @@ export function SiteFooter() {
       <p><Clock size={20} strokeWidth={1.75} aria-hidden="true" /><span>Thứ 2 – Thứ 6: <span className="opening-time">7:00 – 22:00</span></span></p>
       <p><Clock size={20} strokeWidth={1.75} aria-hidden="true" /><span>Thứ 7 – CN: <span className="opening-time">6:30 – 23:00</span></span></p>
     </div></section>
-  </div><div className="container footer-bottom"><p className="footer-disclosure">Portfolio mô phỏng phục vụ học tập Dev &amp; BA.<br />Sản phẩm, giá và ảnh AI chỉ để minh họa; chưa mở bán.</p></div></footer>;
+  </div><div className="container footer-bottom"><p className="footer-disclosure">Ảnh AI minh họa · Giá tham khảo.<br />Chức năng đặt hàng đang được thử nghiệm; chưa mở bán và không thu tiền thật.</p></div></footer>;
 }

@@ -76,7 +76,7 @@ test("real database outage returns503 without fake catalogue; recovery succeeds"
     await expect(page).toHaveURL(/\/dang-nhap\?/); expect(new URL(page.url()).searchParams.get("next")).toBe("/trang-thai");
     await page.screenshot({ path: `${evidence}/status-unavailable.png`, fullPage: true });
     await page.goto("/");
-    await expect(page.getByRole("heading", { name: "Chưa tải được bộ sưu tập mẫu" })).toBeVisible({ timeout: 15000 });
+    await expect(page.getByRole("heading", { name: "Chưa tải được bộ sưu tập" })).toBeVisible({ timeout: 15000 });
     await expect(page.getByRole("heading", { name: "Sơ mi linen phom thoải mái" })).toHaveCount(0);
   } finally {
     execFileSync("node", ["scripts/db-up.mjs"], { stdio: "pipe", timeout: 60000 });

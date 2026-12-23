@@ -25,7 +25,7 @@ export async function loadCollectionSelections():Promise<CollectionSelections>{
     return{id:p.id,name:p.name,priceVnd:prices.reduce((price,value)=>BigInt(value)<BigInt(price)?value:price),image:asset.src,panel:asset.panel,alt:media.alt};
    })};
   };
-  const [men,women,onesies]=await Promise.all([load("thoi-trang-nam",8,"thoi-trang-nu"),load("thoi-trang-nu",8,"thoi-trang-nam"),load("bo-lien-than-doc-la",4)]);
+  const [men,women,onesies]=await Promise.all([load("thoi-trang-nam",4,"thoi-trang-nu"),load("thoi-trang-nu",4,"thoi-trang-nam"),load("bo-lien-than-doc-la",4)]);
   return{state:"ready",men,women,onesies};
  }catch{return{state:"unavailable",men:empty(),women:empty(),onesies:empty()};}
 }

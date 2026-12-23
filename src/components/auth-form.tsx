@@ -71,6 +71,6 @@ export function AuthForm({ register = false, next, reason }: { register?: boolea
       <button className="button button-primary full-width" disabled={busy}>{busy ? "Đang xử lý…" : register ? "Tạo tài khoản" : "Đăng nhập"}<ArrowRight size={18} /></button>
     </form>
     <p className="auth-switch">{register ? "Đã có tài khoản?" : "Lần đầu ghé MODEVA?"} <Link className="text-link" href={register ? loginHref : registerHref}>{register ? "Đăng nhập" : "Tạo tài khoản"}</Link></p>
-    <p className="form-footnote"><LockKeyhole size={15} aria-hidden="true" />Demo mô phỏng. Chỉ dùng thông tin thử nghiệm.</p>
+    <p className="form-footnote"><LockKeyhole size={15} aria-hidden="true" />Giữ riêng mật khẩu của bạn. Chỉ dùng thông tin thử nghiệm.</p>
   </>;
 }

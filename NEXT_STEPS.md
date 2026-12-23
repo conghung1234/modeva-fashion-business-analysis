@@ -1,3 +1,19 @@
+# Prompt 4 — mốc đang được giao — 2026-12-23
+
+Đã triển khai tối đa4gợi ý featured/Nam/Nữ, link xem toàn bộ, responsive và
+lời văn khách hàng theo DEC-161. Local lint/typecheck/170unit/build Passed;
+đang hoàn tất kiểm tài liệu và kiểm source mới qua CI/Render. Docker local
+không khả dụng; không dùng Atlas để thay test DB. Xem
+[phạm vi và giới hạn](docs/09-development/STOREFRONT_PRESENTATION_GUIDE.md).
+
+Sau push, kiểm CI đúng SHA gồm showcase7 ca (tổng browser dự kiến181) và Render
+đúng cùng commit; báo local, CI và online riêng. Giữ9 QA Blocked ngoài phạm vi.
+Prompt3 đã đóng ở167d8b0/CI51334709141/Render Live; các yêu cầu pending ở snapshot
+cũ phía dưới không phải lệnh làm lại. Chỉ làm Prompt4, chưa mở prompt/phase mới,
+portfolio tuyển dụng, CV hoặc phỏng vấn. Chủ website giao tiếp mới thực hiện.
+
+---
+
 # Prompt 3 — recovery giới hạn cho ERR_NETWORK_CHANGED — 2026-12-23
 
 CI51329923648/source d258711 đã đạt runtime QA141Passed/9Blocked, nhưng

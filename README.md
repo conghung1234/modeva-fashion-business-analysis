@@ -18,6 +18,8 @@ A fashion commerce and store operations project that connects business analysis 
 
 Shopping pages and cart/checkout now require a current account. Sign-in returns to the requested internal page and keeps eligible shopping choices; see the [navigation contract and verification limits](docs/09-development/GATED_SHOPPING_GUIDE.md).
 
+The homepage now previews up to four featured products and four choices per men’s/women’s collection, with links to the full catalogue. Customer copy is clearer while keeping the trial-payment and not-open-for-sale disclosures; see the [presentation contract and validation limits](docs/09-development/STOREFRONT_PRESENTATION_GUIDE.md).
+
 <a id="business-problem"></a>
 
 New registrations use the owner's agreed email/password rules, confirmation and
