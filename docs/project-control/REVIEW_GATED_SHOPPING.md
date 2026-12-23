@@ -32,3 +32,5 @@
 assertion gốc khi hành vi không đổi. Fixture chuẩn bị account riêng không bỏ
 guard hoặc thay response mock. Đây là tự review, không phải independent QA,
 pentest, nghiệm thu nghiệp vụ hoặc xác nhận sẵn sàng kinh doanh.
+
+CI51269694823 xác định failure ở smoke page.goto trang chủ (36:93), trước restart. Giữ finding streaming redirect là ca riêng đã tái hiện, không nhận là root cause của lỗi goto. Smoke chờ DOMContentLoaded, assert đúng URL/hero và giữ ảnh/footer/reflow; lỗi navigation xuất enum an toàn, không retry hoặc bỏ qua. Chờ CI source mới.

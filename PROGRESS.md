@@ -1,3 +1,18 @@
+# Prompt 3 — kiểm tra điều hướng trang chủ HTTPS — 2026-12-23
+
+ff428c8 đã Live, CI51269694823 vẫn Failed tại deploy/smoke.mjs:36:93,
+chính là page.goto(origin), trước restart. Runtime165unit/285integration/
+180browser và QA141Passed/9Blocked vẫn Passed. Phép thử streaming redirect
+local là finding riêng, chưa chứng minh nguyên nhân failure trang chủ HTTPS.
+
+Smoke nay chờ DOMContentLoaded rồi assert URL trang chủ và đúng hero heading,
+font/ảnh/footer/reflow vẫn kiểm đầy đủ. Nếu goto thất bại, xuất mã net::ERR_*
+hoặc enum INTERRUPTED/TIMEOUT/UNKNOWN, không in message tùy ý/URL/secret.
+Không retry hoặc bỏ qua lỗi; không nới TLS/auth/origin. Chờ CI đúng source mới
+để xác định hoặc xác nhận hết lỗi. Chỉ Prompt3; giữ Atlas và dữ liệu lịch sử.
+
+---
+
 # Prompt 3 — đã tái hiện nguyên nhân smoke redirect — 2026-12-23
 
 Local production build, origin HTTPS chuẩn và anonymous GET/gio-hang trả200,
