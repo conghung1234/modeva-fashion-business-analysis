@@ -1,3 +1,10 @@
+# Bổ sung Prompt6 — DEC-163 / MOMO-REPORT-1
+
+[Hợp đồng QR và thông báo](MOMO_TRANSFER_GUIDE.md) triển khai owner QR nguyên byte,
+own notification và scoped staff read. Không mở nhận/xác nhận tiền thật, không đổi
+24 collections/migration0001 hay dùng mô phỏng làm chứng từ thật. Phần xác nhận
+nhận tiền thật của yêu cầu Prompt6 còn thiếu hợp đồng nguồn/quyền/ledger tương ứng.
+
 # Hợp đồng triển khai và đường tra nguồn
 
 ## Prompt5 — thông tin và chính sách — 2026-12-23

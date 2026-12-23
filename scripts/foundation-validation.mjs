@@ -96,7 +96,7 @@ if (cart) screenshots.push(...["quote-delivery-1440.png", "cart-390.png", "cart-
 if (qa) screenshots.push(...["saved-address-390.png", "saved-address-1440.png"].map(name => `${process.env.MODEVA_CART_EVIDENCE}/${name}`));
 if (checkout) screenshots.push(...["checkout-390.png", "checkout-1440.png", "pending-390.png", "pending-1440.png", "orders-1440.png"].map(name => `${process.env.MODEVA_CHECKOUT_EVIDENCE ?? evidenceFolder}/${name}`));
 
-if (payments) screenshots.push(...["payment-390.png", "payment-1440.png", "paid-390.png", "paid-1440.png", "unknown-390.png", "failed-1440.png"].map(name => `${process.env.MODEVA_PAYMENT_EVIDENCE ?? evidenceFolder}/${name}`));
+if (payments) screenshots.push(...["momo-390.png", "momo-1440.png", "payment-390.png", "payment-1440.png", "paid-390.png", "paid-1440.png", "unknown-390.png", "failed-1440.png"].map(name => `${process.env.MODEVA_PAYMENT_EVIDENCE ?? evidenceFolder}/${name}`));
 if (orders) screenshots.push(...["work-queue-390.png","work-queue-1440.png","work-pending-1440.png","work-confirmed-1440.png","work-processing-390.png","work-blocked-390.png"].map(name=>`${process.env.MODEVA_ORDER_EVIDENCE ?? evidenceFolder}/${name}`));
 if (fulfillment) screenshots.push(...["packing-1440.png","handed-over-1440.png","handed-over-390.png","handoff-unknown-390.png"].map(name=>`${process.env.MODEVA_FULFILLMENT_EVIDENCE ?? evidenceFolder}/${name}`));
 if (delivery) screenshots.push(...["delivery-1440.png","delivery-390.png","dispute-390.png","unknown-delivery-390.png"].map(name=>`${process.env.MODEVA_DELIVERY_EVIDENCE ?? evidenceFolder}/${name}`));
@@ -145,7 +145,7 @@ if (process.argv.includes("--check")) {
   const checkoutReport = checkout ? JSON.parse(fs.readFileSync(path.join(root, "test-results/checkout-e2e.json"), "utf8")) : null;
   if (checkoutReport && (checkoutReport.stats.expected !== 15 || checkoutReport.stats.unexpected || checkoutReport.stats.skipped || checkoutReport.stats.flaky)) throw new Error("CHECKOUT_BROWSER_CASES_NOT_ALL_PASSED");
   const paymentReport = payments ? JSON.parse(fs.readFileSync(path.join(root, "test-results/payments-e2e.json"), "utf8")) : null;
-  if (paymentReport && (paymentReport.stats.expected !== 14 || paymentReport.stats.unexpected || paymentReport.stats.skipped || paymentReport.stats.flaky)) throw new Error("PAYMENT_BROWSER_CASES_NOT_ALL_PASSED");
+  if (paymentReport && (paymentReport.stats.expected !== 17 || paymentReport.stats.unexpected || paymentReport.stats.skipped || paymentReport.stats.flaky)) throw new Error("PAYMENT_BROWSER_CASES_NOT_ALL_PASSED");
   const orderReport = orders ? JSON.parse(fs.readFileSync(path.join(root,"test-results/orders-e2e.json"),"utf8")) : null;
   if (orderReport && (orderReport.stats.expected !== 12 || orderReport.stats.unexpected || orderReport.stats.skipped || orderReport.stats.flaky)) throw new Error("ORDER_BROWSER_CASES_NOT_ALL_PASSED");
   const fulfillmentReport = fulfillment ? JSON.parse(fs.readFileSync(path.join(root,"test-results/fulfillment-e2e.json"),"utf8")) : null;

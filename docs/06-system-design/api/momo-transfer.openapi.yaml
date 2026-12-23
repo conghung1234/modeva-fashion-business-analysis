@@ -1,0 +1,75 @@
+openapi: 3.1.1
+info:
+  title: MODEVA MOMO-REPORT-1 runtime overlay
+  version: 1.0.0-simulated-report
+  description: DEC-163. Customer notification only; no receipt confirmation or real-money posting.
+servers:
+  - url: /api/v1
+security:
+  - sessionCookie: []
+paths:
+  /orders/{orderId}/momo-transfer:
+    parameters:
+      - $ref: '#/components/parameters/OrderId'
+    get:
+      operationId: readOwnMomoReportPanel
+      description: Current account + order.read_scope own + checkout source. No guest access; no-store. Server amount/memo and nullable report, receiptConfirmed always false.
+      responses:
+        '200': {description: MomoPanel with evidenceType simulated}
+        '401': {description: Current session required}
+        '403': {description: Current own capability denied}
+        '404': {description: No owned sourced order}
+        '503': {description: Unavailable; never empty-success fallback}
+    post:
+      operationId: reportOwnMomoTransfer
+      description: Strict empty JSON, exact Origin and X-Modeva-Intent web, non-cross-site, transport Idempotency-Key 8..100. If-Match vN required for first report. One server-deduplicated report/order. Auth before replay, original report before stale-version check. No money effects; no real-money confirmation.
+      parameters:
+        - name: If-Match
+          in: header
+          schema: {type: string}
+        - name: Idempotency-Key
+          in: header
+          required: true
+          schema: {type: string, minLength: 8, maxLength: 100}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {type: object, additionalProperties: false, maxProperties: 0}
+      responses:
+        '200': {description: MomoReport needs_review, receiptConfirmed false, server amount and original recordedAt/id}
+        '400': {description: Invalid key or If-Match syntax}
+        '401': {description: Current session required}
+        '403': {description: Origin or own permission rejected}
+        '404': {description: No owned sourced order or unexpected query/path}
+        '409': {description: Not Pending online_mock or existing capture/cancellation/source gap}
+        '412': {description: Stale order version, first report only}
+        '413': {description: Existing bounded JSON limit exceeded}
+        '415': {description: JSON content required}
+        '422': {description: Non-empty or invalid JSON object}
+        '428': {description: First report needs If-Match}
+        '503': {description: Outcome unknown; GET or replay original notification, never transfer again}
+  /ops/orders/{orderId}/momo-transfer:
+    parameters:
+      - $ref: '#/components/parameters/OrderId'
+    get:
+      operationId: readScopedMomoNotification
+      description: Existing current readWorkOrder identity/assignment/order-source contract. Read permission is not financial authority. POST is unsupported404.
+      responses:
+        '200': {description: Nullable MomoReport; no real receipt evidence}
+        '401': {description: Current session required}
+        '403': {description: No current staff order-read scope}
+        '404': {description: Outside assignment/order scope}
+        '503': {description: Unavailable}
+components:
+  securitySchemes:
+    sessionCookie:
+      type: apiKey
+      in: cookie
+      name: __Host-modeva_session
+  parameters:
+    OrderId:
+      name: orderId
+      in: path
+      required: true
+      schema: {type: string, pattern: '^[a-f0-9]{24}$'}

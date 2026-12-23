@@ -1,3 +1,11 @@
+## DEC-163 — QR MoMo và báo chuyển khoản
+
+[Overlay MOMO-REPORT-1](../09-development/MOMO_TRANSFER_GUIDE.md): Customer chỉ báo
+trên đơn own qua order.read_scope hiện hành; staff chỉ đọc theo readWorkOrder và
+phân công hiện hành. Admin kỹ thuật không có quyền tài chính. Không mở action xác
+nhận nhận tiền thật, không tái dùng delegation COD làm quyền MoMo. Thông báo không
+paid/Completed, không phải receipt, không cấp mới quyền từ browser.
+
 # MODEVA — Role & Permission Matrix theo hành động/đối tượng
 
 | Thuộc tính | Giá trị |

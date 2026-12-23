@@ -1,3 +1,4 @@
+import { ownMomoPanel, reportMomoTransfer, workMomoReport } from "../../database/momo-transfer";
 import { lostCommitAcknowledgement } from "./commit-ack";
 import { startOnlinePayment,readPayment,readPaymentOperation,ingestMockPayment,authorizeMockPayment } from "../../database/payments";
 import { bootstrapPayments,paymentPolicyId } from "../../database/payment-policy";
@@ -56,4 +57,46 @@ describe("durable online mock payments",()=>{
   it("does not claim paid after posting evidence or counters are missing",async()=>{const p=await pending(),r=await pay(p),post=(await db.collection("moneyEvents").findOne({operationId:new ObjectId(r.id),recordType:"posting"}))!;await db.collection("moneyEvents").deleteOne({_id:post._id});try{expect(await readPayment(db,p.ctx,r.resultId!)).toMatchObject({status:"unknown",capturedVnd:null});expect((await readOwnOrder(db,p.ctx,p.id)).paymentSummary).toBe("unknown");}finally{await db.collection("moneyEvents").insertOne(post);}});
   it("missing definitive failure receipt cannot become zero money or permission for a new attempt",async()=>{const p=await pending(),r=await pay(p,"SIM-PAY-FAIL"),receipt=(await db.collection("moneyEvents").findOne({operationId:new ObjectId(r.id),recordType:"source_receipt"}))!;await db.collection("moneyEvents").deleteOne({_id:receipt._id});try{expect(await readPayment(db,p.ctx,r.resultId!)).toMatchObject({status:"unknown",capturedVnd:null,refundedVnd:null});p.version=(await readOwnOrder(db,p.ctx,p.id)).version;await expect(pay(p)).rejects.toMatchObject({code:"PAYMENT_INTENT_EXISTS"});}finally{await db.collection("moneyEvents").insertOne(receipt);}});
   it("requires separate adapter bearer audience and refuses altered policy without resetting money",async()=>{expect(()=>authorizeMockPayment(null,null)).toThrow();expect(()=>authorizeMockPayment(`Bearer ${secret}`,"shipment")).toThrow();expect(()=>authorizeMockPayment(`Bearer ${secret}`,"modeva.mock-payments")).not.toThrow();const before=await snapshot();await bootstrapPayments(client,db);expect(await snapshot()).toEqual(before);const p=(await db.collection("policies").findOne({_id:paymentPolicyId}))!;await db.collection("policies").updateOne({_id:p._id},{$set:{contentText:"SIM-altered"}});try{await expect(bootstrapPayments(client,db)).rejects.toMatchObject({status:409});}finally{await db.collection("policies").updateOne({_id:p._id},{$set:{contentText:p.contentText}});}});
+  const reportMomo=(p:{ctx:OrderContext;id:string;version:string},body:unknown={},database=db,connection=client)=>reportMomoTransfer(connection,database,p.ctx,{orderId:p.id,expected:p.version,body});
+  it("MoMo customer notification snapshots the server amount and cannot post money or transition the order",async()=>{
+    const p=await pending(pickup,actors.get("customer")!),before=await snapshot(),panel=await ownMomoPanel(db,p.ctx,p.id),r=await reportMomo(p),after=await snapshot();
+    expect(r).toMatchObject({state:"needs_review",evidenceType:"simulated",receiptConfirmed:false,amountVnd:panel.amountVnd,memo:panel.memo});
+    for(const name of ["orders","payments","moneyEvents","inventory","stockReservations","couponUsages"]){expect(after.find(x=>x[0]===name)).toEqual(before.find(x=>x[0]===name));}
+    expect((await ownMomoPanel(db,p.ctx,p.id))).toMatchObject({canReport:false,report:r});
+    expect(await db.collection("auditLogs").countDocuments({action:"momo.customer_reported",operationId:new ObjectId(r.id)})).toBe(1);
+    expect((await readOwnOrder(db,p.ctx,p.id)).paymentSummary).toBe("not_confirmed");
+    await expect(pay(p)).rejects.toMatchObject({code:"PAYMENT_INTENT_EXISTS"});
+  });
+  it("MoMo report recovers lost acknowledgement, reload and concurrent different keys as one unverified notification",async()=>{
+    const p=await pending(pickup,actors.get("customer")!);
+    await expect(reportMomo(p,{},db,lostCommitAcknowledgement(client))).rejects.toThrow("lost commit acknowledgement");
+    const saved=(await ownMomoPanel(db,p.ctx,p.id)).report!;
+    const results=await Promise.all([reportMomo(p),reportMomo(p)]);expect(results.map(x=>x!.id)).toEqual([saved.id,saved.id]);
+    await db.collection("orders").updateOne({_id:new ObjectId(p.id)},{$inc:{version:Long.ONE}});
+    expect((await reportMomo(p))!.id).toBe(saved.id);expect(await db.collection("operations").countDocuments({sourceRef:"SIM-P06:momo-customer-report",orderId:new ObjectId(p.id)})).toBe(1);
+    const user=await db.collection("users").findOne({loginKey:"customer@modeva.test"});await db.collection("users").updateOne({_id:user!._id},{$set:{state:"locked"}});
+    try{await expect(reportMomo(p)).rejects.toMatchObject({status:401});}finally{await db.collection("users").updateOne({_id:user!._id},{$set:{state:"active"}});}
+  });
+  it("MoMo report rejects mass assignment, guest, unrelated owner, technical Admin and out-of-scope staff",async()=>{
+    const p=await pending(pickup,actors.get("customer")!);
+    for(const body of [{paid:true},{amountVnd:"1"},{state:"confirmed"},{evidenceType:"actual"},{receiptRef:"forged"}])await expect(reportMomo(p,body)).rejects.toMatchObject({status:422});
+    await expect(reportMomo({...p,ctx:{}})).rejects.toMatchObject({status:401});
+    const foreign=await pending();await expect(ownMomoPanel(db,p.ctx,foreign.id)).rejects.toMatchObject({status:404});
+    for(const role of ["admin","manager","sales","warehouse"])await expect(reportMomo({...p,ctx:actors.get(role)!})).rejects.toMatchObject({status:403});
+    await expect(workMomoReport(db,actors.get("admin")!.sessionRef,p.id)).rejects.toMatchObject({status:403});
+    expect(await db.collection("operations").countDocuments({sourceRef:"SIM-P06:momo-customer-report",orderId:new ObjectId(p.id)})).toBe(0);
+  });
+  it("MoMo report checks target version and cannot open alongside COD or a competing mock payment attempt",async()=>{
+    const p=await pending(pickup,actors.get("customer")!);await expect(reportMomo({...p,version:"99"})).rejects.toMatchObject({status:412});
+    const cod=await pending(delivery,actors.get("customer")!);await expect(reportMomo(cod)).rejects.toMatchObject({status:409});
+    await pay(p);await expect(reportMomo(p)).rejects.toMatchObject({status:409});
+    expect((await ownMomoPanel(db,p.ctx,p.id)).report).toBeNull();
+    const race=await pending(pickup,actors.get("customer")!),results=await Promise.allSettled([reportMomo(race),pay(race)]);expect(results.filter(x=>x.status==="fulfilled")).toHaveLength(1);
+    expect(await db.collection("operations").countDocuments({orderId:new ObjectId(race.id),$or:[{sourceRef:"SIM-P06:momo-customer-report"},{kind:"capture"}]})).toBe(1);
+  });
+  it("MoMo report and audit roll back together on write failure",async()=>{
+    const p=await pending(pickup,actors.get("customer")!),before=await snapshot();await expect(reportMomo(p,{},fault("auditLogs"))).rejects.toThrow("SIM-TEST");expect(await snapshot()).toEqual(before);
+    expect((await ownMomoPanel(db,p.ctx,p.id)).report).toBeNull();
+  });
+
 });

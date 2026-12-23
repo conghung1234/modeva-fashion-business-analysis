@@ -1,3 +1,21 @@
+# Prompt6 — QR MoMo và thông báo chờ kiểm tra — 2026-12-23
+
+Đã xác định ảnh gốc D:\web\anh1.jpg, kiểm SHA256 và chép nguyên byte vào source.
+Đã thêm QR/mã đơn/server amount/memo copy, cảnh báo đơn thử nghiệm và thông báo
+một lần/đơn với audit. Current own/staff scope, origin, strict input, replay/rollback
+được giữ; không đổi paid/Completed/ledger và không thêm collection/migration.
+[Contract DEC-163](docs/09-development/MOMO_TRANSFER_GUIDE.md) ghi rõ phần xác nhận
+nhận tiền thật **chưa triển khai**: thiếu hợp đồng nguồn nhận tiền thật, quyền tài
+chính MoMo và ledger tách mô phỏng. Không coi phần thông báo là hoàn tất toàn bộ
+Prompt6. Không tự mở Prompt7, mở bán hoặc dùng Atlas làm test database.
+
+Local178unit/lint/typecheck/production build Passed; tài liệu Passed452MD/339IDs/18025links;
+5 integration+3 browser mới chờ CI có Docker. Gate mới17payment browser, tổng dự
+kiến186browser/290integration. CI, Render và online phải kiểm đúng SHA sau push.
+Giữ9 QA Blocked; receipts lịch sử không đổi. Đây là snapshot trước công bố.
+
+---
+
 # Prompt5 — mốc đang được giao — 2026-12-23
 
 fde9191 đã Live và kiểm online7 bài; CI mốc đó chưa chốt. Bản sửa kiểm thử

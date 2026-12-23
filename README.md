@@ -1,5 +1,7 @@
 # MODEVA — Fashion & Everyday
 
+Owner-supplied personal MoMo QR now appears on owned orders with a copyable memo and a deduplicated, audited customer notification. Orders remain simulated: do not transfer real money. Real receipt confirmation is not implemented; see the [contract and remaining Prompt6 work](docs/09-development/MOMO_TRANSFER_GUIDE.md).
+
 ![MODEVA logo](designs/brand/logo-selected.png)
 
 [English](README.md) · [Tiếng Việt](README.vi.md) · [Documentation hub](docs/14-github-portfolio/README.md) · [Live website](https://modeva-demo.onrender.com)

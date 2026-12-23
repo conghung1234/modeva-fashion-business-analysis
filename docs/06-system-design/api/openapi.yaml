@@ -1,4 +1,6 @@
 openapi: 3.1.1
+x-runtime-overlays:
+- momo-transfer.openapi.yaml
 info:
   title: MODEVA core API — foundation and commerce
   version: 0.3.0-SIM-GATE-1

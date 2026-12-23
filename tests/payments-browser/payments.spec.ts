@@ -1,4 +1,6 @@
 import { ensureBuyer } from "../support/buyer";
+import { createHash } from "node:crypto";
+import type { MomoPanel, MomoReport } from "../../src/lib/momo-transfer";
 import type { PaymentOwnView } from "../../database/payment-ledger";
 import fs from "node:fs";
 import { ObjectId,type Db,type Document } from "mongodb";
@@ -30,6 +32,40 @@ const ingress=(r:APIRequestContext,opId:string,scenarioEventRef:string,sourceEve
 async function openPayment(page:Page,scenario="SIM-PAY-SUCCESS"){const order=await pending(page.request);await page.goto(`/don-hang/${order.id}`);await expect(page.getByRole("heading",{name:"Thanh toán thử nghiệm",exact:true})).toBeVisible();await page.getByLabel("Tình huống thử nghiệm",{exact:true}).selectOption(scenario);return order;}
 const clickPay=(page:Page)=>page.getByRole("button",{name:"Thử thanh toán theo đơn",exact:true}).click();
 const paid=(page:Page)=>expect(page.getByText("Đã ghi nhận kết quả thu thử nghiệm. Không thu tiền thật.",{exact:true})).toBeVisible();
+
+test("MoMo original QR and lost response recover one unverified report after reload on mobile and desktop",async({page})=>{
+  const o=await pending(page.request);await page.goto(`/don-hang/${o.id}`);
+  await expect(page.getByRole("heading",{name:"Chuyển khoản qua QR MoMo",exact:true})).toBeVisible();
+  await expect(page.getByText("Chuyển khoản cần được cửa hàng xác nhận",{exact:true})).toBeVisible();
+  await expect(page.getByLabel("Nội dung chuyển khoản",{exact:true})).toHaveValue(`MODEVA ${o.orderCode}`);
+  const image=await page.request.get("/payments/momo-owner.jpg");expect(image.status()).toBe(200);expect(createHash("sha256").update(await image.body()).digest("hex")).toBe("96073f12cab5833aa0dbb2e82e3a89f5f80ef50a85b85e90dea19a14bab3f2da");
+  for(const width of [390,1440]){await page.setViewportSize({width,height:900});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);await page.locator(".momo-panel").screenshot({path:`${evidence}/momo-${width}.png`});}
+  await page.route(`**/api/v1/orders/${o.id}/momo-transfer`,async route=>{await route.fetch();await route.abort("failed");},{times:1});
+  await page.getByRole("button",{name:"Tôi đã chuyển khoản",exact:true}).click();await expect(page.getByRole("alert")).toBeVisible();
+  await page.reload();await expect(page.getByText("Đã gửi thông báo — chờ cửa hàng kiểm tra.",{exact:true})).toBeVisible();
+  await expect(page.getByRole("button",{name:"Tôi đã chuyển khoản",exact:true})).toHaveCount(0);
+  const panel=await data<MomoPanel>(await page.request.get(`/api/v1/orders/${o.id}/momo-transfer`));expect(panel.report).toMatchObject({receiptConfirmed:false,evidenceType:"simulated",amountVnd:o.pricing.totalVnd});
+  const retry=await data<MomoReport>(await command(page.request,`orders/${o.id}/momo-transfer`,{},o.version));expect(retry.id).toBe(panel.report!.id);
+  const current=await data<OwnOrder>(await page.request.get(`/api/v1/orders/${o.id}`));expect(current.state).toBe("Pending");expect(current.paymentSummary).toBe("not_confirmed");
+  await ownedDb(async db=>{expect(await db.collection("operations").countDocuments({sourceRef:"SIM-P06:momo-customer-report",orderId:new ObjectId(o.id)})).toBe(1);expect(await db.collection("moneyEvents").countDocuments({orderId:new ObjectId(o.id)})).toBe(0);});
+});
+test("MoMo notification API keeps origin, strict inputs, target version and owner boundaries",async({request})=>{
+  const o=await pending(request),path=`orders/${o.id}/momo-transfer`;
+  expect((await request.post(`/api/v1/${path}`,{data:{}})).status()).toBe(403);
+  expect((await command(request,path,{})).status()).toBe(428);expect((await command(request,path,{},"99")).status()).toBe(412);
+  for(const extra of [{amountVnd:"1"},{paid:true},{receiptRef:"forged"},{role:"Admin"}])expect((await command(request,path,extra,o.version)).status()).toBe(422);
+  expect((await accounts.get("Customer")!.get(`/api/v1/${path}`)).status()).toBe(404);
+  expect((await command(accounts.get("Admin")!,path,{},o.version)).status()).toBe(403);
+  const report=await data<MomoReport>(await command(request,path,{},o.version));expect(report.receiptConfirmed).toBe(false);
+  expect((await pay(request,o)).status()).toBe(409);
+});
+test("MoMo review reader follows current staff scope and provides no receipt confirmation command",async({request})=>{
+  const o=await pending(request),report=await data<MomoReport>(await command(request,`orders/${o.id}/momo-transfer`,{},o.version)),path=`ops/orders/${o.id}/momo-transfer`;
+  expect(await data<MomoReport>(await accounts.get("Store Manager")!.get(`/api/v1/${path}`))).toMatchObject({id:report.id,receiptConfirmed:false});
+  for(const role of ["Admin","Customer","Warehouse Staff"])expect((await accounts.get(role)!.get(`/api/v1/${path}`)).status()).toBe(403);
+  expect((await accounts.get("Sales Staff")!.get(`/api/v1/${path}`)).status()).toBe(404);
+  expect((await command(accounts.get("Store Manager")!,path,{confirmed:true},o.version)).status()).toBe(404);
+});
 
 test("strict start API rejects CSRF/query/JSON/mass assignment and missing/stale order version",async({request})=>{
   const o=await pending(request),path=`orders/${o.id}/online-payments`;expect((await request.post(`/api/v1/${path}`,{data:{scenarioKey:"SIM-PAY-SUCCESS"}})).status()).toBe(403);
