@@ -1,5 +1,7 @@
 # MODEVA — Fashion & Everyday
 
+Prompt7 regression and handover scope, access rules and outstanding financial activation are documented in the [storefront handover](docs/09-development/STOREFRONT_HANDOVER.md).
+
 Owner-supplied personal MoMo QR now appears on owned orders with a copyable memo and a deduplicated, audited customer notification. Orders remain simulated: do not transfer real money. Real receipt confirmation is not implemented; see the [contract and remaining Prompt6 work](docs/09-development/MOMO_TRANSFER_GUIDE.md).
 
 ![MODEVA logo](designs/brand/logo-selected.png)

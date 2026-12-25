@@ -1,3 +1,16 @@
+# Prompt7 — kiểm thử tổng thể và bàn giao — 2026-12-25
+
+Người dùng đã giao Prompt7. [Bàn giao và mapping kiểm thử](docs/09-development/STOREFRONT_HANDOVER.md)
+rà auth/navigation/giỏ/chính sách/QR, giữ phạm vi web và9QA Blocked. Bổ sung kiểm
+QR decode đúng kích thước trước screenshot ở320/390/768/1440 và clipboard thật qua
+keyboard Enter. Không đổi runtime/API/model/grants, không seed/reset/restore Atlas,
+không thu tiền thật. Xác nhận tiền thật của Prompt6 vẫn còn chờ quyết định tài chính.
+Baseline0884514 đã Passed178unit/290integration/186browser và Render Live; đó là
+kết quả cũ. Source Prompt7 phải kiểm local, CI, Render và online riêng sau push.
+Docker local chưa có daemon; DB/browser runtime dùng owned CI namespace.
+
+---
+
 # Prompt6 — công bố phần QR/thông báo và rà hiển thị — 2026-12-23
 
 Chủ website đồng ý công khai QR trong GitHub và deploy Render. eb5d08b đã Live

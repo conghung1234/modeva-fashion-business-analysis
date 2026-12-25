@@ -33,14 +33,15 @@ async function openPayment(page:Page,scenario="SIM-PAY-SUCCESS"){const order=awa
 const clickPay=(page:Page)=>page.getByRole("button",{name:"Thử thanh toán theo đơn",exact:true}).click();
 const paid=(page:Page)=>expect(page.getByText("Đã ghi nhận kết quả thu thử nghiệm. Không thu tiền thật.",{exact:true})).toBeVisible();
 
-test("MoMo original QR and lost response recover one unverified report after reload on mobile and desktop",async({page})=>{
+test("MoMo original QR and lost response recover one unverified report after reload on mobile and desktop",async({page,context})=>{
   const cod=await pending(page.request,delivery);await page.goto(`/don-hang/${cod.id}`);await expect(page.locator(".order-code")).toHaveText(cod.orderCode);await expect(page.locator(".momo-qr")).toHaveCount(0);await expect(page.locator(".momo-panel")).toHaveCount(0);
   const o=await pending(page.request);await page.goto(`/don-hang/${o.id}`);
   await expect(page.getByRole("heading",{name:"Chuyển khoản qua QR MoMo",exact:true})).toBeVisible();
   await expect(page.getByText("Chuyển khoản cần được cửa hàng xác nhận",{exact:true})).toBeVisible();
   await expect(page.getByLabel("Nội dung chuyển khoản",{exact:true})).toHaveValue(`MODEVA ${o.orderCode}`);
   const image=await page.request.get("/payments/momo-owner.jpg");expect(image.status()).toBe(200);expect(createHash("sha256").update(await image.body()).digest("hex")).toBe("96073f12cab5833aa0dbb2e82e3a89f5f80ef50a85b85e90dea19a14bab3f2da");
-  for(const width of [390,1440]){await page.setViewportSize({width,height:900});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);await page.locator(".momo-panel").screenshot({path:`${evidence}/momo-${width}.png`});}
+  for(const width of [320,390,768,1440]){await page.setViewportSize({width,height:900});const qr=page.locator(".momo-qr");await qr.scrollIntoViewIfNeeded();await expect(qr).toHaveJSProperty("naturalWidth",1142);await expect(qr).toHaveJSProperty("naturalHeight",1249);expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);if(width===390||width===1440)await page.locator(".momo-panel").screenshot({path:`${evidence}/momo-${width}.png`});}
+  await context.grantPermissions(["clipboard-read","clipboard-write"]);await page.getByRole("button",{name:"Sao chép nội dung",exact:true}).focus();await page.getByRole("button",{name:"Sao chép nội dung",exact:true}).press("Enter");await expect(page.getByText("Đã sao chép nội dung chuyển khoản.",{exact:true})).toBeVisible();expect(await page.evaluate(()=>navigator.clipboard.readText())).toBe(`MODEVA ${o.orderCode}`);
   await page.route(`**/api/v1/orders/${o.id}/momo-transfer`,async route=>{await route.fetch();await route.abort("failed");},{times:1});
   await page.getByRole("button",{name:"Tôi đã chuyển khoản",exact:true}).click();await expect(page.getByRole("alert")).toBeVisible();
   await page.reload();await expect(page.getByText("Đã gửi thông báo — chờ cửa hàng kiểm tra.",{exact:true})).toBeVisible();

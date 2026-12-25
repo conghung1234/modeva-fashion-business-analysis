@@ -1,5 +1,7 @@
 # MODEVA — Fashion & Everyday
 
+Phạm vi kiểm thử Prompt7, quyền truy cập và phần tài chính còn chờ được ghi trong [bàn giao website](docs/09-development/STOREFRONT_HANDOVER.md).
+
 Đã thêm QR MoMo gốc của chủ cửa hàng, nội dung dễ sao chép và thông báo chuyển khoản một lần/đơn có audit. Đơn vẫn là thử nghiệm: không chuyển tiền thật. Phần xác nhận nhận tiền thật chưa triển khai; xem [hợp đồng và phần Prompt6 còn thiếu](docs/09-development/MOMO_TRANSFER_GUIDE.md).
 
 ![MODEVA logo](designs/brand/logo-selected.png)
